@@ -27,7 +27,7 @@ let activeServer;
   const base = `http://127.0.0.1:${server.address().port}`;
   const source = await (await fetch(base + '/api/board')).text();
   const data = JSON.parse(source);
-  const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board; explicit mock cases for error and untrusted text. No IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
+  const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot; explicit mock cases for outages, empty/populated bug registers, and untrusted text. No IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
   const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || '/usr/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -107,6 +107,13 @@ let activeServer;
       await page.getByRole('heading', { name: 'Required proof', exact: true }).waitFor({ state: 'visible' });
       await page.keyboard.press('Escape');
     }
+    const emptyRegister = structuredClone(data);
+    emptyRegister.bugs = [];
+    await page.route('**/api/board', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(emptyRegister) }));
+    await page.click('#refresh');
+    await page.getByText('No observed bugs logged', { exact: true }).waitFor({ state: 'visible' });
+    assert.ok((await page.locator('#bug-list').innerText()).includes('not a product-quality verdict'));
+    await page.unroute('**/api/board');
     check('Separate bug and risk registers with honest empty bug state');
 
     const injected = structuredClone(data);

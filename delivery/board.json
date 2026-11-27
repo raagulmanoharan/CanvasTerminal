@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 77,
+  "revision": 78,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T23:35:25.735254+00:00",
+    "updatedAt": "2026-11-27T23:37:49.969866+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted. Repaired collaborative source candidate is in independent native verification;17 baseline groups,9 actual negative controls and2 scratch regressions remain the acceptance gate. Live provider acceptance stays deferred.",
+    "summary": "Six foundation/proof increments accepted. Repaired source passes native formatting, atomic text and structural state checks, but Undo exposed a native view-range error. Independent acceptance remains incomplete; live provider tests stay deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -470,7 +470,7 @@
         "ARCH-01",
         "CID-005"
       ],
-      "status": "verification",
+      "status": "building",
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
@@ -514,7 +514,8 @@
         "EV-BUG-050-independent-component-8fc5426",
         "EV-BUG-051-independent-component-6d5f7f7",
         "EV-ARCH02-build-658a7df",
-        "EV-ARCH02-composition-658a7df"
+        "EV-ARCH02-composition-658a7df",
+        "EV-BUG-052-native-initial-658a7df"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -549,7 +550,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete exact658 native acceptance:17 baseline groups,9 actual negative controls and2 scratch regressions. Preserve all failures; no ARCH-03 implementation before accepted result.",
+      "nextAction": "Repair BUG-052 native visible-range update ordering after renamed-file Undo, retaining exact before timing/state. Preserve bounded actual049/050 after observations without claiming complete A02-06 or gate acceptance.",
       "contributors": [
         "F",
         "I"
@@ -4009,6 +4010,36 @@
       "fixCommit": null,
       "verification": null,
       "candidateFixCommit": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a"
+    },
+    {
+      "id": "BUG-052",
+      "title": "Native Undo after rename reads a stale visible line range",
+      "owner": "I",
+      "severity": "S2",
+      "status": "open",
+      "affectedCommit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "sourceUncommitted": false,
+      "environment": "Real pinned Theia/Monaco in two Chromium browsers with PostgreSQL source authority; captured native Undo shrinks three lines to two.",
+      "reproductionSteps": [
+        "After supported standalone rename and native typing, invoke native Undo op-81cbf068-245a-4244-8d80-08c682da33ae, committed sequence17. Observe subsequent TextEditorPropertiesMain visible-range callback."
+      ],
+      "expected": "Native Undo updates model and view state in consistent order; view/property observers never read a line beyond the current model.",
+      "observed": "Unhandled Illegal value for lineNumber from TextModel.getLineMaxColumn through ViewModel.getVisibleRanges and TextEditorPropertiesMain.readFromEditor/updateProperties at1795822479194. Error follows undo and predates later structural batch by4.4s. The later accumulated-error assertion labels the broad window BUG-050; actual trigger classification is separate BUG-052. Root cause under review.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-bug052-initial-658a7df/archive-index.json",
+        "delivery/evidence/arch02-bug052-initial-658a7df/tmp/canvas-arch02-658a7df-normal-execution.json",
+        "delivery/evidence/arch02-bug052-initial-658a7df/tmp/canvas-arch02-658a7df-normal/report.json",
+        "delivery/evidence/arch02-bug052-initial-658a7df/tmp/canvas-arch02-independent-658a7df.mjs"
+      ],
+      "evidence": [
+        "EV-BUG-052-native-initial-658a7df"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-052",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -15229,6 +15260,44 @@
           "sha256": "bf5624caadd835a71d157a727694eed807fa2772c08834bd667b833ec19be7bf"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-052-native-initial-658a7df",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-052",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-052"
+      ],
+      "command": "Frozen independent normal acceptance, actual native Undo after standalone rename",
+      "environment": "A02-00..05 pass. A02-06 accumulated browser-error assertion fails. Full timestamp correction: error follows native undo at seq17 shrinking3lines to2,4.4s before structural batch. Later batch commitshead21 and passes client/callback/projection assertions. No later groups/mutants/scratch ran.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-bug052-initial-658a7df/archive-index.json",
+          "sha256": "848bf4fd48670eddc824212fc102d3fa7a886c3a41f4eda9cc0d4a2fc36aa3b2"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug052-initial-658a7df/tmp/canvas-arch02-658a7df-normal-execution.json",
+          "sha256": "5bd78cd0aca98e905291bda9d47f72fcde53d3f42db26f4da940ba197c5a2115"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug052-initial-658a7df/tmp/canvas-arch02-658a7df-normal/report.json",
+          "sha256": "88ea87fb7a0a8f1e7cdaeb7ab525d66588020f509d8a728d335a05226243a27d"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug052-initial-658a7df/tmp/canvas-arch02-independent-658a7df.mjs",
+          "sha256": "2c14868345fd9548198caa33b3f314f03d116e51bfe1440b68ec731c3c207537"
+        }
+      ]
     }
   ],
   "history": [
@@ -15722,6 +15791,13 @@
       "action": "candidate_in_independent_verification",
       "cardId": "ARCH-02",
       "reason": "Reviewed source composition and all three frozen images pass build; hand off exclusive fresh fixture to Q. Independent runtime acceptance pending."
+    },
+    {
+      "at": "2026-11-27T23:37:49.969866+00:00",
+      "actor": "L",
+      "action": "native_undo_bug_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Record distinct BUG-052 with timestamp-refined Undo trigger, preserve original accumulated-error assertion and command exit1. Stop dependent acceptance and return card to building."
     }
   ]
 }

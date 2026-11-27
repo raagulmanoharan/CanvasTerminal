@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 1,
+  "description": "Pinned native-content deferral and existing plugin document publication bridge",
+  "files": [
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "src/main/browser/main-context.ts",
+      "beforeSha256": "06581062156e815c47ef268ef8fb09c5ba3065b6b6379e4561274fe89d478b9c",
+      "afterSha256": "021c304ddda1fb2e46818b0ac57b511f2f5e6d907913b7cc636eb10857ab1300",
+      "replacements": [
+        {
+          "before": "openerService, shell, untitledResourceResolver, languageService);",
+          "after": "openerService, shell, untitledResourceResolver, languageService,\n        container.isBound(Symbol.for('canvas.source.publication.v1')) ? (container.get(Symbol.for('canvas.source.publication.v1')) as { forHost(rpc: RPCProtocol): any }).forHost(rpc) : undefined);"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "src/main/browser/documents-main.ts",
+      "beforeSha256": "a48e45f29a076de64e70040386fd785b158b6e3cf48dbb7bdd02ff3eb12f2b58",
+      "afterSha256": "11ff92b2423f38da3aadbf823068d296cfa705d07b3751a4720ec1b051eec46e",
+      "replacements": [
+        {
+          "before": "private languageService: MonacoLanguages\n    )",
+          "after": "private languageService: MonacoLanguages,\n        publication?: { documents(proxy: DocumentsExt): DocumentsExt }\n    )"
+        },
+        {
+          "before": "this.proxy = rpc.getProxy(MAIN_RPC_CONTEXT.DOCUMENTS_EXT);",
+          "after": "const nativeProxy = rpc.getProxy(MAIN_RPC_CONTEXT.DOCUMENTS_EXT);\n        this.proxy = publication ? publication.documents(nativeProxy) : nativeProxy;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "src/main/browser/editors-and-documents-main.ts",
+      "beforeSha256": "ab5d5dcb38904975ceb97f0d5eeb72c35db882d52751f44ddd8641e37c8d55bf",
+      "afterSha256": "e61eac0ef1e75d7b7f08880a4ad276dbd27b15ff5a29a5ab5a2050eef206fcf3",
+      "replacements": [
+        {
+          "before": "this.proxy = rpc.getProxy(MAIN_RPC_CONTEXT.EDITORS_AND_DOCUMENTS_EXT);",
+          "after": "const nativeProxy = rpc.getProxy(MAIN_RPC_CONTEXT.EDITORS_AND_DOCUMENTS_EXT);\n        const publication = container.isBound(Symbol.for('canvas.source.publication.v1')) ? (container.get(Symbol.for('canvas.source.publication.v1')) as { forHost(rpc: RPCProtocol): any }).forHost(rpc) : undefined;\n        this.proxy = publication ? publication.editors(nativeProxy) : nativeProxy;"
+        },
+        {
+          "before": "this.modelService, tabsMain);",
+          "after": "this.modelService, tabsMain, publication);"
+        },
+        {
+          "before": "private readonly tabsMain: TabsMainImpl\n    )",
+          "after": "private readonly tabsMain: TabsMainImpl,\n        private readonly publication?: { deferStateUpdate(key: object, update: () => void): boolean }\n    )"
+        },
+        {
+          "before": "    private onModelAdded(model: MonacoEditorModel): void {",
+          "after": "    private onModelAdded(model: MonacoEditorModel): void {\n        if (this.publication?.deferStateUpdate(this, () => this.update())) return;"
+        },
+        {
+          "before": "    private update(): void {",
+          "after": "    private update(): void {\n        if (this.publication?.deferStateUpdate(this, () => this.update())) return;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "src/plugin/editors-and-documents.ts",
+      "beforeSha256": "bccc68505eab724e26c2cdf3c0295dc34f59081dda7e74cd58e31ce9a85fe46b",
+      "afterSha256": "0773997ae684dd444132a24c9900596008ed288378758ae2c588a90de5d423f4",
+      "replacements": [
+        {
+          "before": "    acceptEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): void {",
+          "after": "    acceptEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): void {\n        this.installEditorsAndDocumentsDelta(delta)();\n    }\n\n    installEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): () => void {"
+        },
+        {
+          "before": "// TODO investigate how to get rid of it to align with VS Code extension host code",
+          "after": "let activeCleared = false;\n        // TODO investigate how to get rid of it to align with VS Code extension host code"
+        },
+        {
+          "before": "this._onDidChangeActiveTextEditor.fire(undefined);",
+          "after": "activeCleared = true;"
+        },
+        {
+          "before": "// now that the internal state is complete, fire events",
+          "after": "return () => {\n        if (activeCleared) this._onDidChangeActiveTextEditor.fire(undefined);\n        // All peer document mirrors are installed before any public callback."
+        },
+        {
+          "before": "this._onDidChangeActiveTextEditor.fire(this.activeEditor());\n        }\n    }",
+          "after": "this._onDidChangeActiveTextEditor.fire(this.activeEditor());\n        }\n        };\n    }"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "src/plugin/documents.ts",
+      "beforeSha256": "bc6d95ac1b559880ff9be1907e8332d5b8abf8a0bb541ccbb11d347ebe34c665",
+      "afterSha256": "9754e81f40ba63f234ced5802ccdaff392620c65d31e27a3e576978df7cffc29",
+      "replacements": [
+        {
+          "before": "export class DocumentsExtImpl implements DocumentsExt {",
+          "after": "import { applyDocumentPublication } from './document-publication.js';\n\nexport class DocumentsExtImpl implements DocumentsExt {\n    $acceptDocumentBatch(batch: any): void {\n        applyDocumentPublication(this, batch);\n    }"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/main/browser/main-context.js",
+      "beforeSha256": "db41ea96a3dba39a60b740000c64ead0cd95019436a1138a3e26797055048380",
+      "afterSha256": "83f8054ece4595483e5332aec6e6dac1c4b2470f78a3661a917a2cf44288695d",
+      "replacements": [
+        {
+          "before": "openerService, shell, untitledResourceResolver, languageService);",
+          "after": "openerService, shell, untitledResourceResolver, languageService,\n        container.isBound(Symbol.for('canvas.source.publication.v1')) ? container.get(Symbol.for('canvas.source.publication.v1')).forHost(rpc) : undefined);"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/main/browser/documents-main.js",
+      "beforeSha256": "169c9744dac88413b9df1332f257d8d9724abc206c71a2bd782b2a906195ab0e",
+      "afterSha256": "a9e17b2feaacbe08738383a082315ab441d7554ef4e192674b538f91c35f343c",
+      "replacements": [
+        {
+          "before": "untitledResourceResolver, languageService) {",
+          "after": "untitledResourceResolver, languageService, publication) {"
+        },
+        {
+          "before": "this.proxy = rpc.getProxy(MAIN_RPC_CONTEXT.DOCUMENTS_EXT);",
+          "after": "const nativeProxy = rpc.getProxy(MAIN_RPC_CONTEXT.DOCUMENTS_EXT);\n        this.proxy = publication ? publication.documents(nativeProxy) : nativeProxy;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/main/browser/editors-and-documents-main.js",
+      "beforeSha256": "156444880819262c8c155608f881820802bf297d368c0180465f048222e87cdf",
+      "afterSha256": "15735c6b55802c8ce8750fb496cb0bf198edd1ddece6973724faecea394024f9",
+      "replacements": [
+        {
+          "before": "this.proxy = rpc.getProxy(MAIN_RPC_CONTEXT.EDITORS_AND_DOCUMENTS_EXT);",
+          "after": "const nativeProxy = rpc.getProxy(MAIN_RPC_CONTEXT.EDITORS_AND_DOCUMENTS_EXT);\n        const publication = container.isBound(Symbol.for('canvas.source.publication.v1')) ? container.get(Symbol.for('canvas.source.publication.v1')).forHost(rpc) : undefined;\n        this.proxy = publication ? publication.editors(nativeProxy) : nativeProxy;"
+        },
+        {
+          "before": "this.modelService, tabsMain);",
+          "after": "this.modelService, tabsMain, publication);"
+        },
+        {
+          "before": "constructor(callback, editorService, cellEditorService, notebookWidgetService, modelService, tabsMain) {",
+          "after": "constructor(callback, editorService, cellEditorService, notebookWidgetService, modelService, tabsMain, publication) {\n        this.publication = publication;"
+        },
+        {
+          "before": "    onModelAdded(model) {",
+          "after": "    onModelAdded(model) {\n        if (this.publication?.deferStateUpdate(this, () => this.update())) return;"
+        },
+        {
+          "before": "    update() {",
+          "after": "    update() {\n        if (this.publication?.deferStateUpdate(this, () => this.update())) return;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/plugin/editors-and-documents.js",
+      "beforeSha256": "5d46a9c2209361f9946b4a7adf2b6af18a1552f7dd1776c9ea5d966fc523c457",
+      "afterSha256": "4aae77b7df50ca706cb35f75fa5eb1d637d4a7f38222a2f5b4826d1cfdf26a38",
+      "replacements": [
+        {
+          "before": "    acceptEditorsAndDocumentsDelta(delta) {",
+          "after": "    acceptEditorsAndDocumentsDelta(delta) {\n        this.installEditorsAndDocumentsDelta(delta)();\n    }\n\n    installEditorsAndDocumentsDelta(delta) {"
+        },
+        {
+          "before": "// TODO investigate how to get rid of it to align with VS Code extension host code",
+          "after": "let activeCleared = false;\n        // TODO investigate how to get rid of it to align with VS Code extension host code"
+        },
+        {
+          "before": "this._onDidChangeActiveTextEditor.fire(undefined);",
+          "after": "activeCleared = true;"
+        },
+        {
+          "before": "// now that the internal state is complete, fire events",
+          "after": "return () => {\n        if (activeCleared) this._onDidChangeActiveTextEditor.fire(undefined);\n        // All peer document mirrors are installed before any public callback."
+        },
+        {
+          "before": "this._onDidChangeActiveTextEditor.fire(this.activeEditor());\n        }\n    }",
+          "after": "this._onDidChangeActiveTextEditor.fire(this.activeEditor());\n        }\n        };\n    }"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/plugin/documents.js",
+      "beforeSha256": "cc90961020830431e8cacd3c958c7d124a87eb94cf1b8c3b553dd77b036c5f42",
+      "afterSha256": "69130710a8d2c25e9950ebc6031617d1c87e388739df54dc7304689d52126218",
+      "replacements": [
+        {
+          "before": "export class DocumentsExtImpl {",
+          "after": "import { applyDocumentPublication } from './document-publication.js';\n\nexport class DocumentsExtImpl {\n    $acceptDocumentBatch(batch) {\n        applyDocumentPublication(this, batch);\n    }"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/plugin/document-publication.js",
+      "beforeSha256": null,
+      "afterSha256": "b34e33e430c8cbc65a847ea0049a2e0352b450d458c702cddf41ef6e235394c0",
+      "replacements": [
+        {
+          "before": null,
+          "after": "// Canvas source publication adapter for Theia 1.77.0.\n// The surrounding patched Theia files retain their EPL-2.0 / GPL-2.0 Classpath headers.\nimport { DocumentDataExt } from './document-data.js';\nimport { URI, Position } from './types-impl.js';\nimport * as Converter from './type-converters.js';\n\n/** Validate on isolated mirrors before touching any public TextDocument. */\nexport function applyDocumentPublication(receiver, batch) {\n  if (!batch || typeof batch.id !== 'string' || !Array.isArray(batch.events) || batch.events.length > 4096) throw new Error('Invalid document publication batch');\n  const manager = receiver.editorsAndDocuments;\n  const staged = new Map();\n  const editorIds = new Set(manager.allEditors().map(editor => editor.id));\n  for (const data of manager.allDocuments()) {\n    const doc = data.document;\n    staged.set(doc.uri.toString(), new DocumentDataExt(receiver.proxy, doc.uri, doc.getText().split(/\\r\\n|\\n/), data.eol, doc.languageId, doc.version, doc.isDirty, data.encoding));\n  }\n  for (const event of batch.events) {\n    if (!event || typeof event.kind !== 'string') throw new Error('Invalid document publication event');\n    if (event.kind === 'lifecycle') {\n      const delta = event.delta;\n      if (!delta || typeof delta !== 'object') throw new Error('Invalid document lifecycle');\n      for (const uri of delta.removedDocuments ?? []) staged.delete(URI.revive(uri).toString());\n      for (const added of delta.addedDocuments ?? []) {\n        const uri = URI.revive(added.uri);\n        if (staged.has(uri.toString()) || !Array.isArray(added.lines) || !added.lines.every(line => typeof line === 'string') || !Number.isSafeInteger(added.versionId)) throw new Error('Invalid document addition');\n        staged.set(uri.toString(), new DocumentDataExt(receiver.proxy, uri, added.lines, added.EOL, added.modeId, added.versionId, added.isDirty, added.encoding));\n      }\n      for (const id of delta.removedEditors ?? []) editorIds.delete(id);\n      for (const added of delta.addedEditors ?? []) {\n        if (editorIds.has(added.id) || typeof added.id !== 'string' || !staged.has(URI.revive(added.documentUri).toString()) || !Array.isArray(added.selections) || !Array.isArray(added.visibleRanges) || !added.options || typeof added.options !== 'object') throw new Error('Invalid editor in document publication');\n        editorIds.add(added.id);\n      }\n      if (delta.newActiveEditor !== undefined && delta.newActiveEditor !== null && !editorIds.has(delta.newActiveEditor)) throw new Error('Invalid active editor in publication');\n      continue;\n    }\n    const key = URI.revive(event.uri).toString();\n    const data = staged.get(key);\n    if (!data || typeof event.dirty !== 'boolean') throw new Error('Unknown document in publication');\n    if (event.kind === 'change') {\n      const e = event.change;\n      if (!e || !Array.isArray(e.changes) || !Number.isSafeInteger(e.versionId) || e.versionId <= data.document.version || !['\\n', '\\r\\n'].includes(e.eol)) throw new Error('Invalid document publication version');\n      const old = data.document.getText();\n      for (const change of e.changes) {\n        if (typeof change.text !== 'string' || !Number.isSafeInteger(change.rangeOffset) || !Number.isSafeInteger(change.rangeLength) || change.rangeOffset < 0 || change.rangeLength < 0 || change.rangeOffset + change.rangeLength > old.length) throw new Error('Invalid document publication range');\n        const r = change.range;\n        if (!r || ![r.startLineNumber, r.startColumn, r.endLineNumber, r.endColumn].every(value => Number.isSafeInteger(value) && value > 0) || r.startLineNumber > data.document.lineCount || r.endLineNumber > data.document.lineCount || r.startColumn > data.document.lineAt(r.startLineNumber - 1).text.length + 1 || r.endColumn > data.document.lineAt(r.endLineNumber - 1).text.length + 1) throw new Error('Invalid document publication position');\n        const start = data.document.offsetAt(new Position(r.startLineNumber - 1, r.startColumn - 1));\n        const end = data.document.offsetAt(new Position(r.endLineNumber - 1, r.endColumn - 1));\n        if (end < start || change.rangeOffset !== start || change.rangeLength !== end - start) throw new Error('Inconsistent document publication offsets');\n      }\n      data.onEvents(e);\n    } else if (event.kind === 'saved') {\n      if (!Array.isArray(event.barrier) || !event.barrier.every(id => typeof id === 'string')) throw new Error('Invalid source save barrier');\n    } else if (event.kind !== 'dirty') throw new Error('Unsupported document publication event');\n    data.acceptIsDirty(event.dirty);\n  }\n  // Installation is synchronous; extension callbacks cannot run between documents.\n  const notifications = [];\n  for (const event of batch.events) {\n    if (event.kind === 'lifecycle') {\n      notifications.push(manager.installEditorsAndDocumentsDelta(event.delta));\n      continue;\n    }\n    const data = manager.getDocument(URI.revive(event.uri).toString());\n    data.acceptIsDirty(event.dirty);\n    if (event.kind === 'change') {\n      data.onEvents(event.change);\n      notifications.push(() => receiver._onDidChangeDocument.fire({\n        document: data.document,\n        reason: event.change.reason,\n        contentChanges: event.change.changes.map(change => ({ range: Converter.toRange(change.range), rangeOffset: change.rangeOffset, rangeLength: change.rangeLength, text: change.text })),\n      }));\n    } else if (event.kind === 'dirty') {\n      notifications.push(() => receiver._onDidChangeDocument.fire({ document: data.document, reason: undefined, contentChanges: [] }));\n    } else if (event.kind === 'saved') {\n      // An older completed barrier must not clear a newer dirty edit.\n      notifications.push(() => receiver._onDidSaveTextDocument.fire(data.document));\n    }\n  }\n  for (const notify of notifications) notify();\n}\n"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "src/plugin/document-publication.ts",
+      "beforeSha256": null,
+      "afterSha256": "bb46782437d426cadc24d7efa3230e1e37a9274e029d52c9a3f822ec9aab9658",
+      "replacements": [
+        {
+          "before": null,
+          "after": "// @ts-nocheck\n// Runtime validation is tested through the real patched plugin bridge.\n// Canvas source publication adapter for Theia 1.77.0.\n// The surrounding patched Theia files retain their EPL-2.0 / GPL-2.0 Classpath headers.\nimport { DocumentDataExt } from './document-data.js';\nimport { URI, Position } from './types-impl.js';\nimport * as Converter from './type-converters.js';\n\n/** Validate on isolated mirrors before touching any public TextDocument. */\nexport function applyDocumentPublication(receiver, batch) {\n  if (!batch || typeof batch.id !== 'string' || !Array.isArray(batch.events) || batch.events.length > 4096) throw new Error('Invalid document publication batch');\n  const manager = receiver.editorsAndDocuments;\n  const staged = new Map();\n  const editorIds = new Set(manager.allEditors().map(editor => editor.id));\n  for (const data of manager.allDocuments()) {\n    const doc = data.document;\n    staged.set(doc.uri.toString(), new DocumentDataExt(receiver.proxy, doc.uri, doc.getText().split(/\\r\\n|\\n/), data.eol, doc.languageId, doc.version, doc.isDirty, data.encoding));\n  }\n  for (const event of batch.events) {\n    if (!event || typeof event.kind !== 'string') throw new Error('Invalid document publication event');\n    if (event.kind === 'lifecycle') {\n      const delta = event.delta;\n      if (!delta || typeof delta !== 'object') throw new Error('Invalid document lifecycle');\n      for (const uri of delta.removedDocuments ?? []) staged.delete(URI.revive(uri).toString());\n      for (const added of delta.addedDocuments ?? []) {\n        const uri = URI.revive(added.uri);\n        if (staged.has(uri.toString()) || !Array.isArray(added.lines) || !added.lines.every(line => typeof line === 'string') || !Number.isSafeInteger(added.versionId)) throw new Error('Invalid document addition');\n        staged.set(uri.toString(), new DocumentDataExt(receiver.proxy, uri, added.lines, added.EOL, added.modeId, added.versionId, added.isDirty, added.encoding));\n      }\n      for (const id of delta.removedEditors ?? []) editorIds.delete(id);\n      for (const added of delta.addedEditors ?? []) {\n        if (editorIds.has(added.id) || typeof added.id !== 'string' || !staged.has(URI.revive(added.documentUri).toString()) || !Array.isArray(added.selections) || !Array.isArray(added.visibleRanges) || !added.options || typeof added.options !== 'object') throw new Error('Invalid editor in document publication');\n        editorIds.add(added.id);\n      }\n      if (delta.newActiveEditor !== undefined && delta.newActiveEditor !== null && !editorIds.has(delta.newActiveEditor)) throw new Error('Invalid active editor in publication');\n      continue;\n    }\n    const key = URI.revive(event.uri).toString();\n    const data = staged.get(key);\n    if (!data || typeof event.dirty !== 'boolean') throw new Error('Unknown document in publication');\n    if (event.kind === 'change') {\n      const e = event.change;\n      if (!e || !Array.isArray(e.changes) || !Number.isSafeInteger(e.versionId) || e.versionId <= data.document.version || !['\\n', '\\r\\n'].includes(e.eol)) throw new Error('Invalid document publication version');\n      const old = data.document.getText();\n      for (const change of e.changes) {\n        if (typeof change.text !== 'string' || !Number.isSafeInteger(change.rangeOffset) || !Number.isSafeInteger(change.rangeLength) || change.rangeOffset < 0 || change.rangeLength < 0 || change.rangeOffset + change.rangeLength > old.length) throw new Error('Invalid document publication range');\n        const r = change.range;\n        if (!r || ![r.startLineNumber, r.startColumn, r.endLineNumber, r.endColumn].every(value => Number.isSafeInteger(value) && value > 0) || r.startLineNumber > data.document.lineCount || r.endLineNumber > data.document.lineCount || r.startColumn > data.document.lineAt(r.startLineNumber - 1).text.length + 1 || r.endColumn > data.document.lineAt(r.endLineNumber - 1).text.length + 1) throw new Error('Invalid document publication position');\n        const start = data.document.offsetAt(new Position(r.startLineNumber - 1, r.startColumn - 1));\n        const end = data.document.offsetAt(new Position(r.endLineNumber - 1, r.endColumn - 1));\n        if (end < start || change.rangeOffset !== start || change.rangeLength !== end - start) throw new Error('Inconsistent document publication offsets');\n      }\n      data.onEvents(e);\n    } else if (event.kind === 'saved') {\n      if (!Array.isArray(event.barrier) || !event.barrier.every(id => typeof id === 'string')) throw new Error('Invalid source save barrier');\n    } else if (event.kind !== 'dirty') throw new Error('Unsupported document publication event');\n    data.acceptIsDirty(event.dirty);\n  }\n  // Installation is synchronous; extension callbacks cannot run between documents.\n  const notifications = [];\n  for (const event of batch.events) {\n    if (event.kind === 'lifecycle') {\n      notifications.push(manager.installEditorsAndDocumentsDelta(event.delta));\n      continue;\n    }\n    const data = manager.getDocument(URI.revive(event.uri).toString());\n    data.acceptIsDirty(event.dirty);\n    if (event.kind === 'change') {\n      data.onEvents(event.change);\n      notifications.push(() => receiver._onDidChangeDocument.fire({\n        document: data.document,\n        reason: event.change.reason,\n        contentChanges: event.change.changes.map(change => ({ range: Converter.toRange(change.range), rangeOffset: change.rangeOffset, rangeLength: change.rangeLength, text: change.text })),\n      }));\n    } else if (event.kind === 'dirty') {\n      notifications.push(() => receiver._onDidChangeDocument.fire({ document: data.document, reason: undefined, contentChanges: [] }));\n    } else if (event.kind === 'saved') {\n      // An older completed barrier must not clear a newer dirty edit.\n      notifications.push(() => receiver._onDidSaveTextDocument.fire(data.document));\n    }\n  }\n  for (const notify of notifications) notify();\n}\n"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "src/common/plugin-api-rpc.ts",
+      "beforeSha256": "7238a10ab964d14fa2868832b017bb8408168d5dff0d2feb80ebd57c93d22c91",
+      "afterSha256": "b34a115df54870cd361e165ba1dcd70865b8ef2471b0ee4398adc712b2e0ba1e",
+      "replacements": [
+        {
+          "before": "export interface DocumentsExt {",
+          "after": "export interface DocumentsExt {\n    /** Internal presentation batch; not an authoritative source append. */\n    $acceptDocumentBatch(batch: { id: string; events: readonly unknown[] }): void;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/common/plugin-api-rpc.d.ts",
+      "beforeSha256": "a3606a2282042613feba47875000725696e537caf86d80142d29225718717f55",
+      "afterSha256": "3aa623f744ca30258fc4cf95c572d9b1bee5223a5a467237b616d05f03d57a15",
+      "replacements": [
+        {
+          "before": "export interface DocumentsExt {",
+          "after": "export interface DocumentsExt {\n    $acceptDocumentBatch(batch: { id: string; events: readonly unknown[] }): void;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/plugin/documents.d.ts",
+      "beforeSha256": "451193de8daeb3082489f3435aa5c26a5c60b9fd3d3d41fc9016faf86f24d80c",
+      "afterSha256": "1a985e534af3ff91e8ccf52cb19df51064d8d3547126985c5999e33de99c05d5",
+      "replacements": [
+        {
+          "before": "export declare class DocumentsExtImpl implements DocumentsExt {",
+          "after": "export declare class DocumentsExtImpl implements DocumentsExt {\n    $acceptDocumentBatch(batch: { id: string; events: readonly unknown[] }): void;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/plugin/editors-and-documents.d.ts",
+      "beforeSha256": "d423113ee9405cd8c5250aae370632abae8ab0201e61ac2662a5a524f83d49a8",
+      "afterSha256": "441d4f41ff71643b1742ef42f54d1c8b5e732e56e393a8653b901f065783fc26",
+      "replacements": [
+        {
+          "before": "acceptEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): void;",
+          "after": "acceptEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): void;\n    installEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): () => void;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/common/model/textModel.js",
+      "beforeSha256": "3ceea3c2cdcb29af1fa7340560a8937aac835fc9b1a9b75149ba5ec842ef9a95",
+      "afterSha256": "b8d1966a0c34fdaa2904ddd2ac91a186d2e7f72498f54b9d1bc9340a5f381ebe",
+      "replacements": [
+        {
+          "before": "    onDidChangeContent(listener) {",
+          "after": "    beginCanvasSourceUpdate() {\n        if (this._isDisposed) throw new Error('Cannot defer a disposed model');\n        this._eventEmitter.beginDeferredEmit();\n        this._onDidChangeDecorations.beginDeferredEmit();\n        let ended = false;\n        return () => {\n            if (ended) throw new Error('Source model deferral already ended');\n            ended = true;\n            try { this._eventEmitter.endDeferredEmit(); }\n            finally { this._onDidChangeDecorations.endDeferredEmit(); }\n        };\n    }\n    onDidChangeContent(listener) {"
+        },
+        {
+          "before": "    setEOL(eol) {",
+          "after": "    setEOL(eol) {\n        if (this.canvasSourceAdapter && !this.canvasSourceAdapter.applying) throw new Error('unsupported_writer: use the source EOL command');"
+        },
+        {
+          "before": "    pushEOL(eol) {",
+          "after": "    pushEOL(eol) {\n        if (this.canvasSourceAdapter && !this.canvasSourceAdapter.applying) throw new Error('unsupported_writer: use the source EOL command');"
+        },
+        {
+          "before": "    undo() {\n        return this._undoRedoService.undo(this.uri);",
+          "after": "    undo() {\n        if (this.canvasSourceAdapter) return this.canvasSourceAdapter.history('undo');\n        return this._undoRedoService.undo(this.uri);"
+        },
+        {
+          "before": "    redo() {\n        return this._undoRedoService.redo(this.uri);",
+          "after": "    redo() {\n        if (this.canvasSourceAdapter) return this.canvasSourceAdapter.history('redo');\n        return this._undoRedoService.redo(this.uri);"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/common/model/textModel.d.ts",
+      "beforeSha256": "856f55dd5cdc8b6be0587384a3119abd320450dbe9114327023e1c682f37eec8",
+      "afterSha256": "f35b40a1fddd87afe7c254954c542505e27861d04c5e465d3c9c324a7d4331d4",
+      "replacements": [
+        {
+          "before": "    private readonly _eventEmitter;",
+          "after": "    private readonly _eventEmitter;\n    beginCanvasSourceUpdate(): () => void;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/contrib/format/browser/format.js",
+      "beforeSha256": "c7150c2e854c6ff1aa33d5bd4a64ddbfdcd879d8c817d210cb4d210a43ef85da",
+      "afterSha256": "d3c0259aa4000fc938f65ae43f76df2449764a53271042375773cfaecfaaa723",
+      "replacements": [
+        {
+          "before": "    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits",
+          "after": "    const canvasFormat = model.canvasSourceAdapter?.beginFormat(provider);\n    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits"
+        },
+        {
+          "before": "const rawEdits = await provider.provideDocumentFormattingEdits(model, model.getFormattingOptions(), cts.token);",
+          "after": "const rawEdits = await provider.provideDocumentFormattingEdits(model, model.getFormattingOptions(), cts.token);\n        if (canvasFormat) await model.canvasSourceAdapter.formatResponse(canvasFormat, rawEdits);"
+        },
+        {
+          "before": "edits = await workerService.computeMoreMinimalEdits(model.uri, rawEdits);\n        if (cts.token.isCancellationRequested) {\n            return true;",
+          "after": "edits = await workerService.computeMoreMinimalEdits(model.uri, rawEdits);\n        if (cts.token.isCancellationRequested) {\n            if (canvasFormat) throw new Error('stale_source: formatter result was cancelled after a model change');\n            return true;"
+        },
+        {
+          "before": "    if (!edits || edits.length === 0) {\n        return false;\n    }\n    if (isCodeEditor(editorOrModel)) {",
+          "after": "    if (!edits || edits.length === 0) {\n        return false;\n    }\n    if (canvasFormat) {\n        await model.canvasSourceAdapter.applyFormat(edits, canvasFormat);\n        return true;\n    }\n    if (isCodeEditor(editorOrModel)) {"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/contrib/format/browser/formattingEdit.js",
+      "beforeSha256": "0978cbc22eeb3cbf428d69e7f4e4d343a804897808bf8b8b92802eb77df0fc5e",
+      "afterSha256": "ae403715427dcab1a2fd8ed53a3be28406d5c1cdc11fffaecf82cfc7e513a945",
+      "replacements": [
+        {
+          "before": "    static execute(editor, _edits, addUndoStops) {",
+          "after": "    static execute(editor, _edits, addUndoStops) {\n        if (editor.getModel()?.canvasSourceAdapter) throw new Error('unsupported_writer: only the guarded whole-document formatter is admitted');"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/common/services/modelService.js",
+      "beforeSha256": "bd7e8bc5b3c57e854c197a840b7d24f9c9ebf03c792d4044b6e5753c5fcd78a4",
+      "afterSha256": "85a0a2b217fb8c08411cfaaafe9e3d9a5400369460a3d213935106f558656427",
+      "replacements": [
+        {
+          "before": "import { Emitter } from '../../../base/common/event.js';",
+          "after": "import { Emitter, PauseableEmitter } from '../../../base/common/event.js';"
+        },
+        {
+          "before": "this._onModelAdded = this._register(new Emitter());",
+          "after": "this._onModelAdded = this._register(new PauseableEmitter());"
+        },
+        {
+          "before": "this._onModelRemoved = this._register(new Emitter());",
+          "after": "this._onModelRemoved = this._register(new PauseableEmitter());"
+        },
+        {
+          "before": "    createModel(value, languageSelection, resource, isForSimpleWidget = false) {",
+          "after": "    beginCanvasSourceLifecycle() {\n        this._onModelAdded.pause(); this._onModelRemoved.pause();\n        let ended = false;\n        return () => {\n            if (ended) throw new Error('Source lifecycle deferral already ended');\n            ended = true;\n            try { this._onModelRemoved.resume(); } finally { this._onModelAdded.resume(); }\n        };\n    }\n    createModel(value, languageSelection, resource, isForSimpleWidget = false) {"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco",
+      "version": "1.77.0",
+      "path": "src/browser/monaco-text-model-service.ts",
+      "beforeSha256": "fc15e9439a57f6f71c994a5cf09dff4ea3b5775345291e853d1661b8e691a957",
+      "afterSha256": "4fc160cc8cd512168ec92aee16033ad1709c338a517eeacd449e57dde8697eec",
+      "replacements": [
+        {
+          "before": "    get models(): MonacoEditorModel[] {",
+          "after": "    async canvasWaitForModels(uris: readonly string[]) {\n        const collection = (this._models as any);\n        while (uris.some(uri => collection.pendingValues.has(JSON.stringify(uri)))) {\n            await Promise.allSettled(uris.map(uri => collection.pendingValues.get(JSON.stringify(uri))).filter(Boolean));\n        }\n    }\n    canvasAdoptPrepared(uri: string, model: MonacoEditorModel, notify: (callback: () => void) => void) {\n        const collection = (this._models as any);\n        const key = JSON.stringify(uri);\n        if (collection.pendingValues.has(key) || collection._values.has(key) || collection.references.has(key)) throw new Error('Cannot adopt over an existing/pending source model');\n        collection._keys.set(key, uri); collection._values.set(key, model);\n        const reference = collection.doAcquire(key, model);\n        this._visibleModels.add(model);\n        const remove = model.onWillDispose(() => { this._visibleModels.delete(model); remove.dispose(); });\n        notify(() => { if (!model.isDisposed()) this.onDidCreateEmitter.fire(model); });\n        return reference;\n    }\n    get models(): MonacoEditorModel[] {"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco",
+      "version": "1.77.0",
+      "path": "lib/browser/monaco-text-model-service.js",
+      "beforeSha256": "edd7f1d6145391fe49bc37108106620037b28284e638af9fb668b231f4230805",
+      "afterSha256": "19709d754e9b4402fc6f2591f24a1552839ad9083297a00f93264f65cadbda17",
+      "replacements": [
+        {
+          "before": "    get models() {",
+          "after": "    async canvasWaitForModels(uris) {\n        const collection = this._models;\n        while (uris.some(uri => collection.pendingValues.has(JSON.stringify(uri)))) {\n            await Promise.allSettled(uris.map(uri => collection.pendingValues.get(JSON.stringify(uri))).filter(Boolean));\n        }\n    }\n    canvasAdoptPrepared(uri, model, notify) {\n        const collection = this._models;\n        const key = JSON.stringify(uri);\n        if (collection.pendingValues.has(key) || collection._values.has(key) || collection.references.has(key)) throw new Error('Cannot adopt over an existing/pending source model');\n        collection._keys.set(key, uri); collection._values.set(key, model);\n        const reference = collection.doAcquire(key, model);\n        this._visibleModels.add(model);\n        const remove = model.onWillDispose(() => { this._visibleModels.delete(model); remove.dispose(); });\n        notify(() => { if (!model.isDisposed()) this.onDidCreateEmitter.fire(model); });\n        return reference;\n    }\n    get models() {"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco",
+      "version": "1.77.0",
+      "path": "lib/browser/monaco-text-model-service.d.ts",
+      "beforeSha256": "f246c4554d803a43ad10334b059c12e5cd1818e0ca675dd232af4ffeb8585e71",
+      "afterSha256": "5c278e68b421850af33bbe8ff3f0d3f8d51ef4f6934a74b9650dbb4b0862d1ca",
+      "replacements": [
+        {
+          "before": "    get models(): MonacoEditorModel[];",
+          "after": "    canvasWaitForModels(uris: readonly string[]): Promise<void>;\n    canvasAdoptPrepared(uri: string, model: MonacoEditorModel, notify: (callback: () => void) => void): IReference<MonacoEditorModel>;\n    get models(): MonacoEditorModel[];"
+        }
+      ]
+    },
+    {
+      "package": "@theia/core",
+      "version": "1.77.0",
+      "path": "src/common/reference.ts",
+      "beforeSha256": "13050e77c4198530bd388cfc7c44adf1548ae63119d6d5b00361b5801288e1cf",
+      "afterSha256": "aabba76d336b54455743b5de38f1405391719850016ff73f846045f657ed183f",
+      "replacements": [
+        {
+          "before": "const disposeObject = value.dispose.bind(value);\n        value.dispose = () => {",
+          "after": "const disposeObject = value.dispose.bind(value);\n        let canvasDisposed = false;\n        value.dispose = () => {\n            if ((value as V & { canvasSourceReferenceSafety?: boolean }).canvasSourceReferenceSafety && canvasDisposed) return;\n            canvasDisposed = true;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/core",
+      "version": "1.77.0",
+      "path": "lib/common/reference.js",
+      "beforeSha256": "4748ed16c30d61044ce7b3f905ae4e8fb7de1aac5dfa30b78577a116853daf29",
+      "afterSha256": "5e2d7f3f3d9b2688410ff49e6f4fe75c078aade86fd95d0e987d79459a6ca6fd",
+      "replacements": [
+        {
+          "before": "const disposeObject = value.dispose.bind(value);\n        value.dispose = () => {",
+          "after": "const disposeObject = value.dispose.bind(value);\n        let canvasDisposed = false;\n        value.dispose = () => {\n            if (value.canvasSourceReferenceSafety && canvasDisposed) return;\n            canvasDisposed = true;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/common/services/model.d.ts",
+      "beforeSha256": "63bd8e92dd5f267c5b82b8879633876e1236861902c47ed4762a87ebd9f52d63",
+      "afterSha256": "770bac5a918301c22129c1d680dd678e3d5341d4c3ff53a7f7311d6e9548662b",
+      "replacements": [
+        {
+          "before": "    createModel(value: string | ITextBufferFactory,",
+          "after": "    beginCanvasSourceLifecycle(): () => void;\n    createModel(value: string | ITextBufferFactory,"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/common/services/modelService.d.ts",
+      "beforeSha256": "f9a94076b9d0a551073d724536194b4f4840657b2bfa3c8c96078e47dbf041d1",
+      "afterSha256": "b20fdc70795dd41317ac2db2fc98c46233c91370482a1b5e9bac2f14ac4a5993",
+      "replacements": [
+        {
+          "before": "    createModel(value: string | ITextBufferFactory,",
+          "after": "    beginCanvasSourceLifecycle(): () => void;\n    createModel(value: string | ITextBufferFactory,"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "source-collaboration-proof",
+  "publisher": "canvas-ide",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.cjs",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "canvasSourceProof.snapshot", "title": "Canvas Source Proof: Snapshot Documents" },
+      { "command": "canvasSourceProof.observe", "title": "Canvas Source Proof: Observe Native Documents" },
+      { "command": "canvasSourceProof.observations", "title": "Canvas Source Proof: Export Observations" },
+      { "command": "canvasSourceProof.apply", "title": "Canvas Source Proof: Apply WorkspaceEdit" },
+      { "command": "canvasSourceProof.save", "title": "Canvas Source Proof: Save Document" },
+      { "command": "canvasSourceProof.format", "title": "Canvas Source Proof: Format Document" },
+      { "command": "canvasSourceProof.writeProbe", "title": "Canvas Source Proof: Exercise Writer Boundary" },
+      { "command": "canvasSourceProof.frontend", "title": "Canvas Source Proof: Read Frontend Evidence" }
+    ]
+  }
+}

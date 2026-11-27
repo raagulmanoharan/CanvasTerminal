@@ -5,12 +5,19 @@
   "license": "MIT",
   "engines": { "node": ">=24 <25" },
   "scripts": {
-    "postinstall": "theia-patch",
+    "postinstall": "theia-patch && node ../../packages/theia-source/patches/apply.mjs --node-modules=node_modules",
     "rebuild": "theia rebuild:browser",
+    "prebuild": "node ../../packages/theia-source/patches/apply.mjs --node-modules=node_modules --verify",
     "build": "theia build --app-target=browser --mode development",
     "start": "theia start /workspace/repo --hostname=0.0.0.0 --port=3001 --plugins=local-dir:/opt/canvas/plugins"
   },
   "dependencies": {
+    "@canvas/contracts": "file:../../packages/contracts",
+    "@canvas/source-runtime": "file:../../packages/source-runtime",
+    "@canvas/theia-source": "file:../../packages/theia-source",
+    "@hocuspocus/provider": "4.9.0",
+    "yjs": "13.6.33",
+    "y-protocols": "1.0.7",
     "@theia/core": "1.77.0",
     "@theia/editor": "1.77.0",
     "@theia/filesystem": "1.77.0",
@@ -41,7 +48,7 @@
     "target": "browser",
     "frontend": {
       "config": {
-        "applicationName": "Canvas IDE · ARCH-01",
+        "applicationName": "Canvas IDE · Source collaboration proof",
         "defaultTheme": "dark",
         "defaultIconTheme": "theia-file-icons",
         "startupTimeout": -1,

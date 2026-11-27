@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "sourceUncommitted": true,
+  "boundary": "Integration scaffold checkpoint only; no live collaborative source service or ARCH-02 acceptance",
+  "tests": {
+    "command": "node --test --test-isolation=none packages/theia-source/test/*.test.mjs",
+    "passed": 13,
+    "failed": 0
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "logSha256": "63e81d95faaa256d747c93a3c806bf7e312c1506ac864dca79b467e5e66d9743",
+    "patchManifestSha256": "806c8211f72eb32a8893a8705a7b9f3c841db7d1ba19020bdd7a7909ec52051f",
+    "lockSha256": "a8566a537e01bc6897a626ad6c97bb76ef0d9c8d1cc0a8fde22fa5545bce55d3",
+    "yjsInputs": [
+      "node_modules/yjs/dist/yjs.mjs"
+    ],
+    "monacoRoots": [
+      "node_modules/"
+    ]
+  },
+  "ordinaryBrowserSmoke": {
+    "boundary": "Real current Theia build; ordinary mode only; source service absent",
+    "backendPid": 59573,
+    "errors": [],
+    "navigation": [
+      "http://127.0.0.1:4352/",
+      "http://127.0.0.1:4352/#/workspace/canvas-ide-theia-collaboration/.local/ordinary-smoke"
+    ],
+    "config": {
+      "enabled": false,
+      "root": "/workspace/repo",
+      "proofInstrumentation": false
+    },
+    "state": {
+      "enabled": false,
+      "initialized": true,
+      "online": false,
+      "pending": [],
+      "draft": null,
+      "fault": null,
+      "files": [],
+      "models": [],
+      "runtimeIdentity": {
+        "sharedDocConstructor": true,
+        "sharedTextConstructor": true,
+        "applicationReplicasUseSharedConstructor": true,
+        "replicasAreDistinct": true,
+        "sameMonacoRegistry": true,
+        "uniqueCanonicalUris": true,
+        "everyBoundModelInNativeRegistry": true,
+        "canonicalUris": []
+      },
+      "events": [],
+      "publication": [],
+      "proofControls": {
+        "entries": [],
+        "trace": []
+      }
+    }
+  },
+  "knownGaps": [
+    "Foreign EOL replay can be overwritten by own history continuation; reviewer reproduction in progress",
+    "Exact snapshot/current-head identity checks need reviewer-directed repair",
+    "Integrated source/formatter/undo/lifecycle/save/offline/mount behaviors have not been verified",
+    "Browser negative-control variants are not implemented in this checkpoint"
+  ]
+}

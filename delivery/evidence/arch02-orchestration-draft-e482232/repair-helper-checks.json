@@ -1,0 +1,29 @@
+{
+  "sourceUncommitted": true,
+  "scope": "Pure extracted helper fixtures; no Docker calls, state-file mutations, resources or services",
+  "sourceSha256": "7cc8905a1b9de81290ace1862239c2e9cbb302c3c8a5a46a37d077157b55fa4f",
+  "files": [
+    {
+      "path": "scripts/proofs/source-collaboration.mjs",
+      "sha256": "7cc8905a1b9de81290ace1862239c2e9cbb302c3c8a5a46a37d077157b55fa4f",
+      "snapshot": "/tmp/canvas-arch02-orchestration-draft-review/repaired-src/source-collaboration.mjs"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-build.mjs",
+      "sha256": "32d36b03ee51daeadea790a823b2b137e9c918d1372e03732ff3f48a53cc2e74",
+      "snapshot": "/tmp/canvas-arch02-orchestration-draft-review/repaired-src/source-collaboration-build.mjs"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-fixtures.mjs",
+      "sha256": "bcc05c3f04368b0826abcff639c7f243a185ca4cca03c1d020e08247a0bd2229",
+      "snapshot": "/tmp/canvas-arch02-orchestration-draft-review/repaired-src/source-collaboration-fixtures.mjs"
+    }
+  ],
+  "casesPassed": 9,
+  "observations": [
+    "Missing/malformed image hashes and wrong role rejected; valid role/hash identity retained",
+    "Unrecorded exact-owned resources recovered; missing recorded objects marked absent; unrelated names ignored",
+    "Role/run mismatches and reappeared removed objects rejected",
+    "Listing failure is fatal rather than absence"
+  ]
+}

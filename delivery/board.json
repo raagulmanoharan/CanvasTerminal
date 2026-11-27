@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 52,
+  "revision": 53,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T20:51:11.075278+00:00",
+    "updatedAt": "2026-11-27T20:56:50.404731+00:00",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -3309,6 +3309,117 @@
       "fixCommit": null,
       "verification": null,
       "draftFinding": "SOURCE-DRAFT-04"
+    },
+    {
+      "id": "BUG-034",
+      "title": "Build context is not bound to the recorded clean commit",
+      "severity": "S1",
+      "owner": "L",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "sourceUncommitted": true,
+      "environment": "Source inspection, no Docker/build execution",
+      "reproductionSteps": [
+        "In an isolated test fixture, add an ignored .env sentinel under a copied directory and verify the current cp filter includes it despite git status remaining clean.",
+        "Change a tracked source file after the initial status check or advance HEAD while staging; current manifest labels the copied context clean without checking committed bytes."
+      ],
+      "expected": "Resolve one commit before staging; extract only approved tracked paths from git archive of that exact commit; ensure the executed runner equals its committed bytes.",
+      "observed": "The script checks status once, recursively copies working-tree paths using basename exclusions, then reads HEAD. Ignored .env or logs pass this filter; tracked files changed during copying can also be labelled sourceUncommitted:false under a later HEAD. There were zero ignored nonexcluded files in the current inspected source paths, so no actual secret inclusion is claimed.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-orchestration-draft-e482232/review.json",
+        "delivery/evidence/arch02-orchestration-draft-e482232/source-manifest.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-034",
+      "fixCommit": null,
+      "verification": null,
+      "draftFinding": "ORCHESTRATION-DRAFT-01"
+    },
+    {
+      "id": "BUG-035",
+      "title": "Cleanup loses ownership inventory across state-persistence windows",
+      "severity": "S2",
+      "owner": "L",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "sourceUncommitted": true,
+      "environment": "Source inspection, no Docker/cleanup execution",
+      "reproductionSteps": [
+        "With a fake Docker harness or isolated owned resources, fail state persistence immediately after resource creation and require stop to discover only the exact run/proof/role-labelled resource.",
+        "Fail persistence immediately after rm, rerun stop, and require missing recorded resources to be tolerated while remaining exact-owned resources are cleaned.",
+        "Mismatch ID/name/proof/run/role labels and require cleanup refusal; no broad prune."
+      ],
+      "expected": "Reconcile actual exact-run fixed-role resources and recorded state before cleanup; tolerate already-absent recorded objects; retain mismatch refusals and final exact-label absence evidence.",
+      "observed": "Resource creation and state persistence are separate; an owned container/network/volume created before a failed state write is absent from stop traversal. Conversely, rm may succeed before removedAt persistence; a subsequent stop throws at inspect of the already-removed resource and never cleans remaining owned resources.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-orchestration-draft-e482232/review.json",
+        "delivery/evidence/arch02-orchestration-draft-e482232/source-manifest.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-035",
+      "fixCommit": null,
+      "verification": null,
+      "draftFinding": "ORCHESTRATION-DRAFT-02"
+    },
+    {
+      "id": "BUG-036",
+      "title": "Missing context hashes pass image provenance checks",
+      "severity": "S2",
+      "owner": "L",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "sourceUncommitted": true,
+      "environment": "Observed by a pure extracted-function fixture probe; no Docker images inspected or run",
+      "reproductionSteps": [
+        "imageFor validates revision but accepts a missing contextSha256. All three missing values satisfy Set equality, so the startup guard accepts an image set with no context binding."
+      ],
+      "expected": "Require a canonical 64-character lowercase SHA256 before comparing contexts; bind role-specific images to the recorded completed build IDs/labels.",
+      "observed": "imageFor validates revision but accepts a missing contextSha256. All three missing values satisfy Set equality, so the startup guard accepts an image set with no context binding.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-orchestration-draft-e482232/review.json",
+        "delivery/evidence/arch02-orchestration-draft-e482232/source-manifest.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-036",
+      "fixCommit": null,
+      "verification": null,
+      "draftFinding": "ORCHESTRATION-DRAFT-03"
+    },
+    {
+      "id": "BUG-037",
+      "title": "Service superuser configuration defeats the existing real storage-failure test",
+      "severity": "S1",
+      "owner": "L",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "sourceUncommitted": true,
+      "environment": "Source/configuration inspection and comparison to F real-service test setup; no PostgreSQL executed by reviewer",
+      "reproductionSteps": [
+        "POSTGRES_USER=canvas_source creates the initial administrative superuser and source.json uses that same role. F integration uses separate canvas_admin and non-superuser canvas_app, then revokes INSERT on source_commits. That permission fault does not fail for a superuser, so the integrated configuration cannot use the same failed-storage acceptance control."
+      ],
+      "expected": "Keep separate administrative and non-superuser service roles with private credential handling; give the service sufficient database/schema ownership for initialization while preserving real permission-denial controls.",
+      "observed": "POSTGRES_USER=canvas_source creates the initial administrative superuser and source.json uses that same role. F integration uses separate canvas_admin and non-superuser canvas_app, then revokes INSERT on source_commits. That permission fault does not fail for a superuser, so the integrated configuration cannot use the same failed-storage acceptance control.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-orchestration-draft-e482232/review.json",
+        "delivery/evidence/arch02-orchestration-draft-e482232/source-manifest.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-037",
+      "fixCommit": null,
+      "verification": null,
+      "draftFinding": "ORCHESTRATION-DRAFT-04"
     }
   ],
   "evidence": [
@@ -10498,6 +10609,79 @@
           "sha256": "62ef34506afc391cf9b53ed0e65f102ebe9fdb5df56ec346cb83fc2bb88fffa3"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH02-orchestration-draft-review-e482232",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "checks": [
+        "draft:source-orchestration"
+      ],
+      "command": "Independent source review plus pure missing-context-label and byte-fixture probes; no Docker/runtime operations",
+      "result": "failed",
+      "exitCode": null,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "environment": "Uncommitted orchestration draft identified by retained source snapshots/digests",
+      "sourceDirty": true,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/canvas-ide-source-authority/services/source/Dockerfile",
+          "sha256": "a432bebe0f9f389c2a5def9ad01bcb63bb33ce58be31cf940335be709b6721da"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/canvas-ide-source-orchestration/proofs/source-collaboration/gateway/Dockerfile",
+          "sha256": "7217a1c0d18f223da53d4770e42a1193d56a5ed98ab97396d60d17762f35523e"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/canvas-ide-source-orchestration/scripts/proofs/source-collaboration-build.mjs",
+          "sha256": "7e99588c7b6d9f7a6f64010b97cce758da80b78cae71af08e756e4e76ef65155"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/canvas-ide-source-orchestration/scripts/proofs/source-collaboration-fixtures.mjs",
+          "sha256": "bcc05c3f04368b0826abcff639c7f243a185ca4cca03c1d020e08247a0bd2229"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/canvas-ide-source-orchestration/scripts/proofs/source-collaboration.mjs",
+          "sha256": "cb2138d4d1ec3827202f32c02e9f553b48ebd037b65141dac64e00ed8a782811"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/canvas-ide-theia-collaboration/apps/theia/Dockerfile",
+          "sha256": "0ce23e64cddac105c57291fad3593193953d085f993ab0001f580e960e4edbf4"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/missing-context-label.json",
+          "sha256": "8ae8980b5a90444e86d8e58cdf4005d949b0c33ffc1e4c2be9269a2a6fae5a88"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/repair-helper-checks.json",
+          "sha256": "539515b1a9dd748131eeb50d21102bee07c7318d7af1728b3517bf07c589092e"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/repaired-src/source-collaboration-build.mjs",
+          "sha256": "32d36b03ee51daeadea790a823b2b137e9c918d1372e03732ff3f48a53cc2e74"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/repaired-src/source-collaboration-fixtures.mjs",
+          "sha256": "bcc05c3f04368b0826abcff639c7f243a185ca4cca03c1d020e08247a0bd2229"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/repaired-src/source-collaboration.mjs",
+          "sha256": "7cc8905a1b9de81290ace1862239c2e9cbb302c3c8a5a46a37d077157b55fa4f"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/review.json",
+          "sha256": "cb6369d6517e90fc2f9a32758a143e18ae9c30d6930f21f7e30cb0687f64e5ce"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-draft-e482232/source-manifest.json",
+          "sha256": "f062966eaf5468d9f71a44fc07088ab29aba8d46acdf2b2d97d86da36b501991"
+        }
+      ]
     }
   ],
   "history": [
@@ -10816,6 +11000,13 @@
       "action": "bugs_recorded",
       "cardId": "ARCH-02",
       "reason": "Independent component verification closes gateway BUG-025–027; V source review records BUG-028–031 for service repair. Architecture acceptance and live-provider gates remain unpassed."
+    },
+    {
+      "at": "2026-11-27T20:56:50.404731+00:00",
+      "actor": "L",
+      "action": "bugs_recorded",
+      "cardId": "ARCH-02",
+      "reason": "BUG-034–037 record independently observed orchestration defects; draft repairs await committed verification and actual runtime. BUG-032/033 IDs reserved for builder-reproduced adapter/source findings."
     }
   ]
 }

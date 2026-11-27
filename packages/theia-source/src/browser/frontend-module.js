@@ -29,8 +29,22 @@ import { IModelService } from '@theia/monaco-editor-core/esm/vs/editor/common/se
 import { StandaloneServices } from '@theia/monaco-editor-core/esm/vs/editor/standalone/browser/standaloneServices.js';
 import { canonicalPath } from '../common/positions.js';
 import * as monaco from '@theia/monaco-editor-core';
+import { IContextKeyService } from '@theia/monaco-editor-core/esm/vs/platform/contextkey/common/contextkey.js';
 
 class SourceEditorProvider extends MonacoEditorProvider {
+  doCreateEditor(uri, factory) {
+    return super.doCreateEditor(uri, async (overrides, toDispose) => {
+      try { return await factory(overrides, toDispose); }
+      catch (error) {
+        if (this.sourceSession.enabled && canonicalPath(uri) !== undefined) {
+          toDispose.dispose();
+          for (const [service, instance] of overrides ?? []) if (service === IContextKeyService) instance.dispose();
+          this.sourceSession.notify('widget-open-rejected', { uri: uri.toString(), code: error.code ?? error.message });
+        }
+        throw error;
+      }
+    });
+  }
   async runSaveParticipants(editor, token, options) {
     if (!(editor.document instanceof SourceEditorModel)) return super.runSaveParticipants(editor, token, options);
     // Native format action is patched at its real provider/result boundary. No snapshot rollback.
@@ -68,7 +82,7 @@ class SourceFrontend {
     const native = StandaloneServices.get(IModelService).getModels();
     const publicModels = monaco.editor.getModels();
     const canonical = native.filter(model => canonicalPath(model.uri) !== undefined);
-    return { ...this.session.status(), files: [...this.session.files.values()], models: bindings.map(binding => ({ fileId: binding.fileId, uri: binding.model.uri, text: binding.model.textEditorModel.getValue(), eol: binding.model.textEditorModel.getEOL(), dirty: binding.model.dirty, version: binding.model.textEditorModel.getVersionId(), history: binding.history.describe() })), runtimeIdentity: { ...this.session.runtimeIdentity(), sameMonacoRegistry: native.length === publicModels.length && native.every(model => publicModels.includes(model)), uniqueCanonicalUris: new Set(canonical.map(model => model.uri.toString())).size === canonical.length, everyBoundModelInNativeRegistry: bindings.every(binding => native.includes(binding.model.textEditorModel)), canonicalUris: canonical.map(model => model.uri.toString()) }, events: this.session.events, publication: this.session.publication.trace, proofControls: this.session.proofControls.inspect() };
+    return { ...this.session.status(), files: [...this.session.files.values()], models: bindings.map(binding => ({ fileId: binding.fileId, uri: binding.model.uri, modelId: binding.model.textEditorModel.id, text: binding.model.textEditorModel.getValue(), eol: binding.model.textEditorModel.getEOL(), dirty: binding.model.dirty, version: binding.model.textEditorModel.getVersionId(), history: binding.history.describe() })), runtimeIdentity: { ...this.session.runtimeIdentity(), sameMonacoRegistry: native.length === publicModels.length && native.every(model => publicModels.includes(model)), uniqueCanonicalUris: new Set(canonical.map(model => model.uri.toString())).size === canonical.length, everyBoundModelInNativeRegistry: bindings.every(binding => native.includes(binding.model.textEditorModel)), canonicalUris: canonical.map(model => model.uri.toString()), nativeEditors: monaco.editor.getEditors().map(editor => ({ editorId: editor.getId(), modelId: editor.getModel()?.id ?? null, uri: editor.getModel()?.uri.toString() ?? null })) }, events: this.session.events, publication: this.session.publication.trace, proofControls: this.session.proofControls.inspect() };
   }
   async onStart() {
     try {
@@ -108,9 +122,15 @@ class SourceFrontend {
     } });
     registry.registerCommand({ id: 'canvas.source.observeNative', label: 'Observe source native model publication' }, { execute: paths => {
       this.nativeObservers?.forEach(disposable => disposable.dispose()); this.nativeObservations = [];
-      const bindings = paths.map(path => { const file = this.session.fileForPath(path); return [...(this.session.bindings.get(file?.id) ?? [])][0]; });
+      const bindings = paths.map(path => { const file = this.session.fileForPath(path); return [...(this.session.bindings.get(file?.id) ?? [])].find(binding => !binding.disposed); });
       if (bindings.some(binding => !binding)) throw new Error('Open every observed source file first');
-      this.nativeObservers = bindings.map(binding => binding.model.textEditorModel.onDidChangeContent(() => { this.nativeObservations.push(bindings.map(value => ({ fileId: value.fileId, text: value.model.textEditorModel.getValue(), eol: value.model.textEditorModel.getEOL(), dirty: value.model.dirty }))); }));
+      const snapshot = () => bindings.map(({ fileId }) => {
+        const binding = [...(this.session.bindings.get(fileId) ?? [])].find(value => !value.disposed && !value.model.textEditorModel.isDisposed());
+        if (!binding) return { fileId, absent: true };
+        const model = binding.model.textEditorModel;
+        return { fileId, uri: binding.model.uri, modelId: model.id, version: model.getVersionId(), text: model.getValue(), eol: model.getEOL(), dirty: binding.model.dirty };
+      });
+      this.nativeObservers = bindings.map(binding => binding.model.textEditorModel.onDidChangeContent(() => { this.nativeObservations.push(snapshot()); }));
       return true;
     } });
     registry.registerCommand({ id: 'canvas.source.nativeObservations' }, { execute: () => this.nativeObservations ?? [] });

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "6ab2597296960da24444829b0f38f37ceebedf08",
+  "sourceUncommitted": true,
+  "purpose": "Anticipated native pending-widget lifecycle coverage from source review, not an observed collaborative runtime defect",
+  "boundary": "Pinned Theia patches, packed component/library checks and real ordinary-mode Chromium open/type/save. Collaborative pending-widget pause/rename/delete and cleanup await independent runtime verification.",
+  "sources": [
+    {
+      "path": "packages/theia-source/src/browser/model.js",
+      "sha256": "154f52f662ad96f9412929c7bda7fa7a932e30e6032c2a129cf9d03bdb3de60e"
+    },
+    {
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "sha256": "a25931ee50d567e5e060ec0179820629d39f72848ac0c7c05aa9268dd96ad71e"
+    },
+    {
+      "path": "packages/theia-source/src/browser/lifecycle.js",
+      "sha256": "42b7de7d0d0ca9e7fa1b6f59c02ae38aac2d84fea074a18fe64953939834aa90"
+    },
+    {
+      "path": "packages/theia-source/src/browser/proof-controls.js",
+      "sha256": "ccedeac783fd5120f3519421fe24da7fe0ed7f84c1325463fbd157b19d4ff5c8"
+    }
+  ],
+  "patches": {
+    "count": 30,
+    "manifestSha256": "1a5a72701b9cda3b93246bf5f63257f8a7ecf48a04134535d3f8196b85d71db1",
+    "widget": [
+      {
+        "package": "@theia/monaco",
+        "version": "1.77.0",
+        "path": "src/browser/monaco-editor.ts",
+        "beforeSha256": "a76ab56ca1ea0bad2d229f71402dcf33761280ab99c40d9b87c56f3ee02c4287",
+        "afterSha256": "ae6bb3a92da82d8f8fc6b5226b53c0399e9058df8486c1e0701b2e8873531d0c"
+      },
+      {
+        "package": "@theia/monaco",
+        "version": "1.77.0",
+        "path": "lib/browser/monaco-editor.js",
+        "beforeSha256": "516418130323115d28b23841847a7df07291ea117fff59f640be5965a2fa77ac",
+        "afterSha256": "66b88df4cadb91e0a814ae35a529f281072e3d6e8ecd2b29fc82d44c2dadf61b"
+      }
+    ]
+  },
+  "tests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 33,
+    "failed": 0,
+    "artifact": "widget-packed.tap",
+    "sha256": "7c275d4c76d084f75ca02ba41889865268ab6f2bf9294b371490dc4be4540b4a"
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "log": ".local/widget-build.log",
+    "logSha256": "a5de4e3bcd0afee17203bc7041698edd0148ef51b94601d3cd71ca96b50b6fe3"
+  },
+  "browser": {
+    "command": "node /tmp/canvas-arch02-widget-ordinary-smoke.mjs",
+    "runnerSha256": "a0d9a19f49cc3c56d062a0ca4c45c799821b4384425bd0f27bf277e4a345630f",
+    "host": "127.0.0.1",
+    "port": 4352,
+    "chromium": "/usr/bin/chromium",
+    "ownedBackendStopped": true,
+    "attempt1": {
+      "artifact": "widget-ordinary-attempt1.json",
+      "passed": false,
+      "classification": "Author runner focused a textarea while native widget activation was settling; file stayed unchanged, no page errors. Failure retained.",
+      "sha256": "26b087bafd47e62751e27728e6836d408f7ae142afd5763a2334bfc40d1fb41e"
+    },
+    "attempt2": {
+      "artifact": "widget-ordinary-attempt2.json",
+      "passed": true,
+      "change": "Only runner changed: clicked real visible view-lines, typed at native focus, and observed text before Ctrl+S. Product source unchanged.",
+      "sha256": "72ae876b20fe0583420c99a5141a616baa2bd13fd8046e98e527f6410b9d3c80",
+      "screenshot": ".local/widget-ordinary-attempt2.png",
+      "screenshotSha256": "671bfee31fc81ae579eb03788bbacd57853ccb2576c7e82957ab6db91328f49b"
+    }
+  },
+  "independentReviewPending": true
+}

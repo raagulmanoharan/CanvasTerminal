@@ -40,16 +40,20 @@ const labels = ['--label', 'org.canvas-ide.proof=ARCH-02', '--label', `org.canva
 const quote = value => `'${value.replaceAll("'", "'\\''")}'`;
 async function dockerfileFor(file, role) {
   const original = await readFile(join(context, file), 'utf8');
+  let ignore = null;
+  try { ignore = await readFile(join(context, `${file}.dockerignore`)); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  if (ignore) await writeFile(join(output, `Dockerfile.${role}.ignore.used`), ignore, { flag: 'wx' });
+  const ignoreSha256 = ignore ? sha256(ignore) : null;
   if (!process.env.CODEX_PROXY_CERT) {
     await writeFile(join(output, `Dockerfile.${role}.used`), original, { flag: 'wx' });
-    return { file, secrets: [], sha256: sha256(original), sessionTrust: false };
+    return { file, secrets: [], sha256: sha256(original), ignoreSha256, sessionTrust: false };
   }
   if (role === 'source') {
     // The source image already has a reviewed, ephemeral npm trust mount.
     // Preserve its Dockerfile and pass that exact secret contract.
     if (!original.includes('RUN --mount=type=secret,id=npm_ca,required=false')) throw new Error('Source Dockerfile trust contract changed; review before building');
     await writeFile(join(output, `Dockerfile.${role}.used`), original, { flag: 'wx' });
-    return { file, secrets: ['--secret', `id=npm_ca,src=${process.env.CODEX_PROXY_CERT}`], sha256: sha256(original), sessionTrust: true };
+    return { file, secrets: ['--secret', `id=npm_ca,src=${process.env.CODEX_PROXY_CERT}`], sha256: sha256(original), ignoreSha256, sessionTrust: true };
   }
   // Adapt only the private build context. Session trust stays in ephemeral
   // BuildKit mounts and is never copied into the image or repository.
@@ -67,8 +71,11 @@ async function dockerfileFor(file, role) {
   }).join('\n');
   const name = `Dockerfile.${role}.session`;
   await writeFile(join(context, name), adapted);
+  // Docker selects ignore policy by the Dockerfile's exact path. Preserve the
+  // reviewed allowlist when this environment's trust adapter relocates it.
+  if (ignore) await writeFile(join(context, `${name}.dockerignore`), ignore);
   await writeFile(join(output, `Dockerfile.${role}.used`), adapted, { flag: 'wx' });
-  return { file: name, secrets: ['--secret', `id=proxy_ca,src=${process.env.CODEX_PROXY_CERT}`, '--secret', 'id=combined_ca,src=/etc/ssl/certs/ca-certificates.crt'], sha256: sha256(adapted), sessionTrust: true };
+  return { file: name, secrets: ['--secret', `id=proxy_ca,src=${process.env.CODEX_PROXY_CERT}`, '--secret', 'id=combined_ca,src=/etc/ssl/certs/ca-certificates.crt'], sha256: sha256(adapted), ignoreSha256, sessionTrust: true };
 }
 const results = [], images = {};
 for (const [role, file] of [['source', 'services/source/Dockerfile'], ['theia', 'apps/theia/Dockerfile'], ['gateway', 'proofs/source-collaboration/gateway/Dockerfile']]) {
@@ -77,7 +84,7 @@ for (const [role, file] of [['source', 'services/source/Dockerfile'], ['theia', 
   const args = ['build', '--progress=plain', '--platform', 'linux/amd64', '-t', tag, ...labels, '--label', `org.canvas-ide.proof.role=${role}`, ...prepared.secrets, '-f', prepared.file, context];
   console.log(JSON.stringify({ phase: 'building', role, commit: manifest.commit, context, output }));
   const result = await loggedProcess('docker', args, { cwd: context, env: { ...process.env, DOCKER_BUILDKIT: '1' }, logPath: join(output, `${role}.log`), echo: false });
-  results.push({ role, dockerfile: { source: file, used: prepared.file, sha256: prepared.sha256, sessionTrust: prepared.sessionTrust }, ...result });
+  results.push({ role, dockerfile: { source: file, used: prepared.file, sha256: prepared.sha256, ignoreSha256: prepared.ignoreSha256, sessionTrust: prepared.sessionTrust }, ...result });
   if (result.exitCode !== 0 || result.signal) break;
   const value = JSON.parse(execFileSync('docker', ['image', 'inspect', tag], { encoding: 'utf8' }))[0];
   if (value.Config.Labels['org.canvas-ide.source-context-sha256'] !== manifest.contextSha256 || value.Config.Labels['org.canvas-ide.source-revision'] !== manifest.commit) throw new Error('Image provenance labels do not match the build context');

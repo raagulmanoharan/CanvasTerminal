@@ -1,0 +1,58 @@
+{
+  "sourceCommit": "da6738cce5f789a22168a48c23fcdc28f1cccd1f",
+  "sourceUncommitted": false,
+  "boundary": "Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot; explicit mock cases for outages, empty/populated bug registers, and untrusted text. No IDE/runtime/provider gates evaluated.",
+  "boardSha256": "01ed7b62be3704d5879dfe146e407f7f225689fd8a996f17f274af2da073e020",
+  "checks": [
+    {
+      "name": "Canonical counts and verified-build distinction",
+      "result": "passed"
+    },
+    {
+      "name": "Sprint, owner, type, blocked and reset filters",
+      "result": "passed"
+    },
+    {
+      "name": "WIP excludes blocked cards while preserving total stage count",
+      "result": "passed"
+    },
+    {
+      "name": "Search shortcut, empty state and clear filters",
+      "result": "passed"
+    },
+    {
+      "name": "Card details, keyboard open, dialog focus trap and focus restoration",
+      "result": "passed"
+    },
+    {
+      "name": "Gate details and sprint-to-board navigation",
+      "result": "passed"
+    },
+    {
+      "name": "Separate bug and risk registers with honest empty bug state",
+      "result": "passed"
+    },
+    {
+      "name": "Synthetic populated bug detail and untrusted text remain inert",
+      "result": "passed"
+    },
+    {
+      "name": "Failed refresh preserves last loaded record and reports failure",
+      "result": "passed"
+    },
+    {
+      "name": "Unavailable initial board never renders inferred progress",
+      "result": "passed"
+    },
+    {
+      "name": "320px viewport has no page overflow; kanban scroll and details remain available",
+      "result": "passed"
+    },
+    {
+      "name": "No uncaught browser application errors",
+      "result": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "result": "passed"
+}

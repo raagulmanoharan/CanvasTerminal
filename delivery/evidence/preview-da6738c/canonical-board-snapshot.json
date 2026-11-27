@@ -1,0 +1,4467 @@
+{
+  "schemaVersion": 1,
+  "revision": 22,
+  "metadata": {
+    "title": "Canvas IDE · Delivery",
+    "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
+    "updatedAt": "2026-11-27T17:43:30.564Z",
+    "releaseState": "not_ready",
+    "summary": "Four foundation increments accepted. Real Theia workspace routing proof is next; live E2B/Claude/Codex acceptance remains deferred by the user.",
+    "verifiedProductBuilds": 0,
+    "workingPolicy": [
+      "One builder per packet; independent review and verification.",
+      "No dependent implementation before prerequisites are verified.",
+      "Mocked results cannot pass live-runtime requirements.",
+      "Only the lead updates the canonical board; UI is read-only."
+    ]
+  },
+  "columns": [
+    {
+      "id": "backlog",
+      "label": "Backlog",
+      "wipLimit": null
+    },
+    {
+      "id": "ready",
+      "label": "Ready",
+      "wipLimit": null
+    },
+    {
+      "id": "building",
+      "label": "Building",
+      "wipLimit": 4
+    },
+    {
+      "id": "review",
+      "label": "Review",
+      "wipLimit": 2
+    },
+    {
+      "id": "verification",
+      "label": "Verification",
+      "wipLimit": 2
+    },
+    {
+      "id": "ready_to_merge",
+      "label": "Ready to merge",
+      "wipLimit": 1
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "wipLimit": null
+    }
+  ],
+  "agents": [
+    {
+      "id": "L",
+      "name": "Lead & integrator"
+    },
+    {
+      "id": "F",
+      "name": "Foundation & contracts"
+    },
+    {
+      "id": "I",
+      "name": "IDE & collaboration"
+    },
+    {
+      "id": "R",
+      "name": "Runtime & agents"
+    },
+    {
+      "id": "W",
+      "name": "Canvas & workflows"
+    },
+    {
+      "id": "Q",
+      "name": "QA & evaluations"
+    },
+    {
+      "id": "V",
+      "name": "Independent reviewer"
+    }
+  ],
+  "sprints": [
+    {
+      "id": "S0",
+      "title": "Foundation and architecture proofs",
+      "weeks": "1–2",
+      "gateId": "G0"
+    },
+    {
+      "id": "S1",
+      "title": "Private rooms and shared canvas",
+      "weeks": "3–4",
+      "gateId": "G1"
+    },
+    {
+      "id": "S2",
+      "title": "Durable collaborative IDE",
+      "weeks": "5–6",
+      "gateId": "G2"
+    },
+    {
+      "id": "S3",
+      "title": "Controlled execution",
+      "weeks": "7–8",
+      "gateId": "G3"
+    },
+    {
+      "id": "S4",
+      "title": "Agents and explicit context",
+      "weeks": "9–10",
+      "gateId": "G4"
+    },
+    {
+      "id": "S5",
+      "title": "Reviewed contributions",
+      "weeks": "11–12",
+      "gateId": "G5"
+    },
+    {
+      "id": "S6",
+      "title": "Integrated feature delivery",
+      "weeks": "13–14",
+      "gateId": "G6"
+    },
+    {
+      "id": "S7",
+      "title": "Qualification",
+      "weeks": "15–16",
+      "gateId": "G7"
+    },
+    {
+      "id": "S8",
+      "title": "Pilot onboarding",
+      "weeks": "17–18",
+      "gateId": "G8"
+    },
+    {
+      "id": "S9",
+      "title": "Pilot outcomes",
+      "weeks": "19–20",
+      "gateId": "G9"
+    }
+  ],
+  "cards": [
+    {
+      "id": "CID-001",
+      "sprint": "S0",
+      "title": "Standalone scaffold, kanban and CI",
+      "owner": "F",
+      "dependsOn": [],
+      "status": "done",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [
+        "EV-CID-001-review-7ef6d8e",
+        "EV-CID-001-verify-7ef6d8e",
+        "EV-CID001-integration-7ef6d8e"
+      ],
+      "type": "feature",
+      "description": "A clean checkout runs the delivery policy tests and validation without credentials.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "A clean checkout runs the delivery policy tests and validation without credentials.",
+        "The read-only kanban accurately renders cards, gates, bugs, risks, dependencies, and evidence at desktop and mobile sizes.",
+        "State transitions reject unmet dependencies, stale revisions, self-verification, and unsupported completion claims."
+      ],
+      "requiredChecks": [
+        "delivery_policy",
+        "board_browser",
+        "build"
+      ],
+      "liveRequirements": [],
+      "scope": [
+        "apps/delivery",
+        "scripts",
+        "tests",
+        "package.json",
+        "package-lock.json",
+        ".github",
+        "docs/delivery-operating-system.md"
+      ],
+      "blocked": null,
+      "review": {
+        "actor": "V",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "decision": "approved",
+        "evidenceId": "EV-CID-001-review-7ef6d8e"
+      },
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-CID-001-verify-7ef6d8e"
+      },
+      "integratedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "nextAction": "Accepted foundation increment; product architecture gates remain unverified."
+    },
+    {
+      "id": "CID-002",
+      "sprint": "S0",
+      "title": "Foundation and extension compatibility audit",
+      "owner": "V",
+      "dependsOn": [],
+      "status": "done",
+      "reviewer": "L",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [
+        "EV-CID002-review-7ef6d8e",
+        "EV-CID-002-verify-7ef6d8e",
+        "EV-CID002-integration-7ef6d8e"
+      ],
+      "type": "feature",
+      "description": "Pin verified published foundation versions and distinguish registry evidence from documentation claims.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Pin verified published foundation versions and distinguish registry evidence from documentation claims.",
+        "Document the supported Theia extension envelope, distribution constraints, and unresolved architecture proofs."
+      ],
+      "requiredChecks": [
+        "foundation_audit"
+      ],
+      "liveRequirements": [],
+      "scope": [
+        "docs/foundation-audit.md",
+        "docs/risks.md",
+        "scripts/audit"
+      ],
+      "blocked": null,
+      "review": {
+        "actor": "L",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "decision": "approved",
+        "evidenceId": "EV-CID002-review-7ef6d8e"
+      },
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-CID-002-verify-7ef6d8e"
+      },
+      "integratedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "nextAction": "Accepted foundation increment; product architecture gates remain unverified."
+    },
+    {
+      "id": "CID-003",
+      "sprint": "S0",
+      "title": "Acceptance fixtures and oracle protocols",
+      "owner": "Q",
+      "dependsOn": [],
+      "status": "done",
+      "reviewer": "V",
+      "verifier": "F",
+      "gateStatus": "not_run",
+      "evidence": [
+        "EV-CID-003-review-7ef6d8e",
+        "EV-CID003-verify-7ef6d8e",
+        "EV-CID003-integration-7ef6d8e"
+      ],
+      "type": "evaluation",
+      "description": "Version architecture and platform acceptance scenarios without claiming product passage.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Version architecture and platform acceptance scenarios without claiming product passage.",
+        "An independent CSV oracle accepts its known-good solution and rejects representative broken candidates."
+      ],
+      "requiredChecks": [
+        "fixture_oracle",
+        "acceptance_catalog"
+      ],
+      "liveRequirements": [],
+      "scope": [
+        "evals",
+        "fixtures",
+        "docs/evaluation-protocol.md"
+      ],
+      "blocked": null,
+      "review": {
+        "actor": "V",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "decision": "approved",
+        "evidenceId": "EV-CID-003-review-7ef6d8e"
+      },
+      "verification": {
+        "actor": "F",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-CID003-verify-7ef6d8e"
+      },
+      "integratedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "nextAction": "Accepted foundation increment; product architecture gates remain unverified."
+    },
+    {
+      "id": "CID-004",
+      "sprint": "S0",
+      "title": "Freeze source, runtime and revision contracts",
+      "owner": "F",
+      "dependsOn": [
+        "CID-001",
+        "CID-002",
+        "CID-003"
+      ],
+      "status": "done",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [
+        "EV-CID004-review-d3d14bb",
+        "EV-CID004-verification-d3d14bb",
+        "EV-CID004-integration-d3d14bb",
+        "EV-CID004-contract-gap-before"
+      ],
+      "type": "feature",
+      "description": "Specify distinct source, execution, context, provider-session and attempt identities.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Specify distinct source, execution, context, provider-session and attempt identities.",
+        "Freeze checkpoint persistence, patch acceptance, lifecycle and authorization contracts with independent review."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-004"
+      ],
+      "liveRequirements": [],
+      "scope": [
+        "packages/contracts",
+        "docs/architecture-contracts.md",
+        "tests/contracts",
+        "package.json",
+        "package-lock.json"
+      ],
+      "blocked": null,
+      "review": {
+        "actor": "V",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "decision": "approved",
+        "evidenceId": "EV-CID004-review-d3d14bb"
+      },
+      "verification": {
+        "actor": "Q",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "result": "passed",
+        "evidenceId": "EV-CID004-verification-d3d14bb"
+      },
+      "integratedCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "nextAction": "Contract v1 accepted; implement architecture proofs against these boundaries."
+    },
+    {
+      "id": "ARCH-01",
+      "sprint": "S0",
+      "title": "Theia workspace routing proof",
+      "owner": "I",
+      "dependsOn": [
+        "CID-004"
+      ],
+      "status": "building",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "proof",
+      "description": "Two real Theia backends with identical file paths and ports route every operation to the explicit workspace.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Two real Theia backends with identical file paths and ports route every operation to the explicit workspace.",
+        "Focus changes and closing views do not retarget requests or terminate processes."
+      ],
+      "requiredChecks": [
+        "acceptance:ARCH-01"
+      ],
+      "liveRequirements": [],
+      "scope": [
+        "apps/theia",
+        "proofs/workspace-routing",
+        "scripts/proofs",
+        "docs/proofs/ARCH-01.md"
+      ],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete proof and attach independent evidence."
+    },
+    {
+      "id": "ARCH-02",
+      "sprint": "S0",
+      "title": "Collaborative writer compatibility proof",
+      "owner": "I",
+      "dependsOn": [
+        "ARCH-01"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "proof",
+      "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
+        "Enumerate file writers; unsupported direct writes fail visibly without whole-file overwrite workarounds."
+      ],
+      "requiredChecks": [
+        "acceptance:ARCH-02"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete proof and attach independent evidence."
+    },
+    {
+      "id": "ARCH-03",
+      "sprint": "S0",
+      "title": "Durable source and checkpoint crash proof",
+      "owner": "I",
+      "dependsOn": [
+        "ARCH-02"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "proof",
+      "description": "Crash before/after persistence, acknowledgment, projection and checkpoint publication; all acknowledged revisions survive.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Crash before/after persistence, acknowledgment, projection and checkpoint publication; all acknowledged revisions survive.",
+        "A stale writer cannot commit; checkpoint hashes and manifests replay coherently after failure."
+      ],
+      "requiredChecks": [
+        "acceptance:ARCH-03"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete proof and attach independent evidence."
+    },
+    {
+      "id": "ARCH-04",
+      "sprint": "S0",
+      "title": "Patch acceptance concurrency proof",
+      "owner": "F",
+      "dependsOn": [
+        "ARCH-03"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "proof",
+      "description": "Accept a patch while humans edit overlapping and nonoverlapping files; conflicts are explicit.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Accept a patch while humans edit overlapping and nonoverlapping files; conflicts are explicit.",
+        "Duplicate requests apply once; affected-file review versions are checked and unrelated edits survive."
+      ],
+      "requiredChecks": [
+        "acceptance:ARCH-04"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete proof and attach independent evidence."
+    },
+    {
+      "id": "ARCH-05",
+      "sprint": "S0",
+      "title": "Stable terminal capture proof",
+      "owner": "R",
+      "dependsOn": [
+        "CID-004"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "proof",
+      "description": "Capture a generator with background child writers into a stable revision, or fail explicitly.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Capture a generator with background child writers into a stable revision, or fail explicitly.",
+        "Demonstrate snapshot extraction/quiescence and cancellation; never publish mixed file revisions."
+      ],
+      "requiredChecks": [
+        "acceptance:ARCH-05"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete proof and attach independent evidence."
+    },
+    {
+      "id": "ARCH-06",
+      "sprint": "S0",
+      "title": "Headless harness lifecycle proof",
+      "owner": "R",
+      "dependsOn": [
+        "CID-004"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "proof",
+      "description": "A real harness run continues after every browser disconnects.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "A real harness run continues after every browser disconnects.",
+        "Controller restart, cancellation, approval and VM destruction produce truthful states without blind reruns."
+      ],
+      "requiredChecks": [
+        "acceptance:ARCH-06"
+      ],
+      "liveRequirements": [
+        "e2b",
+        "claude"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete proof and attach independent evidence."
+    },
+    {
+      "id": "ARCH-07",
+      "sprint": "S0",
+      "title": "Tenant and credential boundary proof",
+      "owner": "F",
+      "dependsOn": [
+        "ARCH-02",
+        "ARCH-05",
+        "ARCH-06"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "proof",
+      "description": "Wrong-room source, artifact, PTY, preview and run requests are denied server-side; revocation affects live connections.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Wrong-room source, artifact, PTY, preview and run requests are denied server-side; revocation affects live connections.",
+        "Preview code cannot read canvas credentials; no platform or GitHub-write secrets reside in execution environments.",
+        "External application databases are separately namespaced or explicitly marked shared."
+      ],
+      "requiredChecks": [
+        "acceptance:ARCH-07"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete proof and attach independent evidence."
+    },
+    {
+      "id": "ARCH-08",
+      "sprint": "S0",
+      "title": "Capacity, compatibility and cost proof",
+      "owner": "Q",
+      "dependsOn": [
+        "ARCH-02",
+        "ARCH-05",
+        "ARCH-06"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "F",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "proof",
+      "description": "Measure ten users, six terminals, two agents and actual authoring/extension-host resources.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Measure ten users, six terminals, two agents and actual authoring/extension-host resources.",
+        "Record full active and idle costs, latency and one upstream compatibility smoke result."
+      ],
+      "requiredChecks": [
+        "acceptance:ARCH-08"
+      ],
+      "liveRequirements": [
+        "e2b",
+        "claude",
+        "codex"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete proof and attach independent evidence."
+    },
+    {
+      "id": "CID-101",
+      "sprint": "S1",
+      "title": "Accounts, rooms and roles",
+      "owner": "F",
+      "dependsOn": [
+        "G0"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Owner, editor and viewer permissions are enforced at every mutation boundary.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Owner, editor and viewer permissions are enforced at every mutation boundary.",
+        "Invite, join, revoke and room reopen workflows are tested with independent identities."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-101"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-102",
+      "sprint": "S1",
+      "title": "GitHub import and setup configuration",
+      "owner": "F",
+      "dependsOn": [
+        "CID-101"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Repository access and setup commands are confirmed before execution.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Repository access and setup commands are confirmed before execution.",
+        "Import and setup failures preserve configuration and offer a specific recovery action."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-102"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-103",
+      "sprint": "S1",
+      "title": "Canvas frames, navigation and list view",
+      "owner": "W",
+      "dependsOn": [
+        "CID-101"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Pan, zoom, frame navigation, search and list view work with independent user viewports.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Pan, zoom, frame navigation, search and list view work with independent user viewports.",
+        "Canvas layout actions never execute code or accept changes."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-103"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-104",
+      "sprint": "S1",
+      "title": "Persistent layout, presence and comments",
+      "owner": "W",
+      "dependsOn": [
+        "CID-103"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Layout persists after restart while presence remains ephemeral.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Layout persists after restart while presence remains ephemeral.",
+        "Two users observe shared cards and comments without sharing viewport control."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-104"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-201",
+      "sprint": "S2",
+      "title": "Production collaborative source persistence",
+      "owner": "I",
+      "dependsOn": [
+        "G1"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Saved is emitted only after durable commit; restore retains acknowledged source.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Saved is emitted only after durable commit; restore retains acknowledged source.",
+        "Database failure and stale-worker fencing are covered by executable recovery tests."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-201"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-202",
+      "sprint": "S2",
+      "title": "File provider and language-tool compatibility",
+      "owner": "I",
+      "dependsOn": [
+        "CID-201"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Supported diagnostics, search, formatting and refactors use the collaborative source boundary.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Supported diagnostics, search, formatting and refactors use the collaborative source boundary.",
+        "Language services consume coherent projected revisions and expose lag."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-202"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-203",
+      "sprint": "S2",
+      "title": "Undo, file operations and offline recovery",
+      "owner": "I",
+      "dependsOn": [
+        "CID-202"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Undo preserves others' independent edits; rename retains file identity.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Undo preserves others' independent edits; rename retains file identity.",
+        "Unsent edits survive authorized reconnect and remain exportable after access loss."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-203"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-204",
+      "sprint": "S2",
+      "title": "Focused Theia bridge and keyboard workflows",
+      "owner": "W",
+      "dependsOn": [
+        "CID-202"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "One focused Theia workbench per browser opens the correct file and diff.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "One focused Theia workbench per browser opens the correct file and diff.",
+        "Keyboard navigation and iframe messages preserve workspace identity and origin checks."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-204"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-205",
+      "sprint": "S2",
+      "title": "Source cards and shared notes",
+      "owner": "W",
+      "dependsOn": [
+        "CID-204"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Source cards distinguish live content from pinned snapshots.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Source cards distinguish live content from pinned snapshots.",
+        "Shared notes, selections and attachments retain origin and revision metadata."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-205"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-301",
+      "sprint": "S3",
+      "title": "Runtime scheduling and environment lifecycle",
+      "owner": "R",
+      "dependsOn": [
+        "G2"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Environment requests, provisioning, suspend, resume and lost states are durable.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Environment requests, provisioning, suspend, resume and lost states are durable.",
+        "Quotas queue new work without terminating unrelated active sessions."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-301"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-302",
+      "sprint": "S3",
+      "title": "Terminals, control leases and reconnect",
+      "owner": "R",
+      "dependsOn": [
+        "CID-301"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Only the active driver lease can send terminal input; stale owners are rejected.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Only the active driver lease can send terminal input; stale owners are rejected.",
+        "Output reconnects without replaying shell commands; closing a card detaches only."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-302"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-303",
+      "sprint": "S3",
+      "title": "Managed setup, development and check tasks",
+      "owner": "R",
+      "dependsOn": [
+        "CID-301",
+        "CID-202"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Setup, development and verification tasks use the intended source checkpoint.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Setup, development and verification tasks use the intended source checkpoint.",
+        "Structured task records distinguish process exit, failure and interruption."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-303"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-304",
+      "sprint": "S3",
+      "title": "Authenticated previews and revision status",
+      "owner": "W",
+      "dependsOn": [
+        "CID-301",
+        "CID-303"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Preview health, startup logs and source identity are visible.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Preview health, startup logs and source identity are visible.",
+        "Preview origins and access tokens cannot inherit application credentials."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-304"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-305",
+      "sprint": "S3",
+      "title": "Stable terminal-change proposals",
+      "owner": "R",
+      "dependsOn": [
+        "CID-302",
+        "ARCH-05"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Terminal changes are captured against their execution base using a proven stable capture.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Terminal changes are captured against their execution base using a proven stable capture.",
+        "Publishing a proposal cannot mutate canonical shared source."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-305"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-401",
+      "sprint": "S4",
+      "title": "Claude harness adapter",
+      "owner": "R",
+      "dependsOn": [
+        "G3"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Claude's native harness streams real events, approvals, results and usage through a capability-aware adapter.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Claude's native harness streams real events, approvals, results and usage through a capability-aware adapter.",
+        "Browser closure, cancellation and failure preserve truthful session state."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-401"
+      ],
+      "liveRequirements": [
+        "claude"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-402",
+      "sprint": "S4",
+      "title": "Codex harness adapter",
+      "owner": "R",
+      "dependsOn": [
+        "G3"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Codex app-server runs real turns through its structured lifecycle protocol.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Codex app-server runs real turns through its structured lifecycle protocol.",
+        "Provider-specific capability and recovery differences remain explicit."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-402"
+      ],
+      "liveRequirements": [
+        "codex"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-403",
+      "sprint": "S4",
+      "title": "Pinned context and artifact materialization",
+      "owner": "F",
+      "dependsOn": [
+        "G3",
+        "CID-205"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Every run pins exact file, note, output, image and patch attachments.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Every run pins exact file, note, output, image and patch attachments.",
+        "Oversized or unsupported context is reported instead of silently discarded."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-403"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-404",
+      "sprint": "S4",
+      "title": "Shared agent controls and approvals",
+      "owner": "W",
+      "dependsOn": [
+        "CID-401",
+        "CID-402",
+        "CID-403"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Teammates see shared sessions and attributable control actions.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Teammates see shared sessions and attributable control actions.",
+        "One active turn per session; queued prompts, approval races and cancellation are verified."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-404"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-405",
+      "sprint": "S4",
+      "title": "Quotas, usage and budget visibility",
+      "owner": "F",
+      "dependsOn": [
+        "CID-401",
+        "CID-402"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Admission limits queue excess execution; usage is attributed to team and run.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Admission limits queue excess execution; usage is attributed to team and run.",
+        "Estimates and late provider usage are not presented as guaranteed spending caps."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-405"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-501",
+      "sprint": "S5",
+      "title": "Patch review and atomic acceptance",
+      "owner": "F",
+      "dependsOn": [
+        "G4",
+        "ARCH-04"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Three-way patch review validates affected-file versions and persists one acceptance.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Three-way patch review validates affected-file versions and persists one acceptance.",
+        "Conflicts, duplicate submissions and lost responses cannot silently overwrite changes."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-501"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-502",
+      "sprint": "S5",
+      "title": "Cross-workspace handoffs and freshness",
+      "owner": "W",
+      "dependsOn": [
+        "CID-501",
+        "CID-403"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Destination receives an explicit artifact revision only after acceptance.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Destination receives an explicit artifact revision only after acceptance.",
+        "Newer source marks a handoff stale without silently refreshing prior context."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-502"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-503",
+      "sprint": "S5",
+      "title": "Conflict resolution and inverse proposals",
+      "owner": "W",
+      "dependsOn": [
+        "CID-501",
+        "CID-502"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Conflict resolutions create a newly reviewable result.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Conflict resolutions create a newly reviewable result.",
+        "Revert creates an inverse proposal against current source rather than resetting others' work."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-503"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-504",
+      "sprint": "S5",
+      "title": "Human-agent handoff race qualification",
+      "owner": "Q",
+      "dependsOn": [
+        "CID-503"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "F",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "evaluation",
+      "description": "Delayed human updates, simultaneous acceptance and agent output race fixtures pass.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Delayed human updates, simultaneous acceptance and agent output race fixtures pass.",
+        "No stale checks or false success states remain after subsequent edits."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-504"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-601",
+      "sprint": "S6",
+      "title": "Integration candidate composition",
+      "owner": "F",
+      "dependsOn": [
+        "G5"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Candidate records base, ordered contributions, resulting source and environment fingerprints.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Candidate records base, ordered contributions, resulting source and environment fingerprints.",
+        "Merge conflicts are explicit and do not produce a verified candidate."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-601"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-602",
+      "sprint": "S6",
+      "title": "Required checks and stale-result detection",
+      "owner": "R",
+      "dependsOn": [
+        "CID-601"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Required checks execute against the exact candidate; missing checks mean unverified.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Required checks execute against the exact candidate; missing checks mean unverified.",
+        "Relevant changes invalidate previously passing results."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-602"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-603",
+      "sprint": "S6",
+      "title": "PR creation and target-branch changes",
+      "owner": "F",
+      "dependsOn": [
+        "CID-602",
+        "CID-102"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "PR includes candidate provenance and check evidence; it is not automatically merged.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "PR includes candidate provenance and check evidence; it is not automatically merged.",
+        "Target-branch advancement marks integration stale and requires refreshed verification."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-603"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-604",
+      "sprint": "S6",
+      "title": "Review inbox and return-to-room activity",
+      "owner": "W",
+      "dependsOn": [
+        "CID-502",
+        "CID-603"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Returning teammates can find completed/failed runs, reviews and stale context.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Returning teammates can find completed/failed runs, reviews and stale context.",
+        "Notifications and actor attribution agree with durable activity events."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-604"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-605",
+      "sprint": "S6",
+      "title": "Complete CSV-export journey",
+      "owner": "Q",
+      "dependsOn": [
+        "CID-601",
+        "CID-602",
+        "CID-603",
+        "CID-604"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "F",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "evaluation",
+      "description": "Three users and both harnesses deliver the CSV export reference feature through a checked PR.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Three users and both harnesses deliver the CSV export reference feature through a checked PR.",
+        "Filtering, streaming, escaping, Unicode, authorization and error-state acceptance are demonstrated."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-605"
+      ],
+      "liveRequirements": [
+        "e2b",
+        "claude",
+        "codex"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-701",
+      "sprint": "S7",
+      "title": "Crash recovery and backup restore",
+      "owner": "F",
+      "dependsOn": [
+        "G6"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Recovery drills preserve saved source and classify unknown execution outcomes.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Recovery drills preserve saved source and classify unknown execution outcomes.",
+        "A backup is actually restored and verified by source/artifact hashes."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-701"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-702",
+      "sprint": "S7",
+      "title": "Security and permission qualification",
+      "owner": "V",
+      "dependsOn": [
+        "G6"
+      ],
+      "status": "backlog",
+      "reviewer": "L",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Permission matrix, live revocation, browser origins and credential boundaries pass.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Permission matrix, live revocation, browser origins and credential boundaries pass.",
+        "No critical integrity or unauthorized execution defect remains open."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-702"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-703",
+      "sprint": "S7",
+      "title": "Full native-versus-product agent evaluation",
+      "owner": "Q",
+      "dependsOn": [
+        "G6"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "F",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "evaluation",
+      "description": "Run 40 tasks across two harnesses, native/product conditions and three trials.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Run 40 tasks across two harnesses, native/product conditions and three trials.",
+        "Independent hidden verifiers, trial counts, uncertainty and infrastructure failures are recorded."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-703"
+      ],
+      "liveRequirements": [
+        "e2b",
+        "claude",
+        "codex"
+      ],
+      "scope": [],
+      "blocked": {
+        "reason": "Live credentials are not configured; user requested live acceptance remain blocked.",
+        "owner": "L",
+        "nextAction": "Complete independent local prerequisites; retain live gate until separately configured.",
+        "since": "2026-11-27T17:07:39.814Z"
+      },
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-704",
+      "sprint": "S7",
+      "title": "Performance, accessibility and soak tests",
+      "owner": "W",
+      "dependsOn": [
+        "G6"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Ten-user/100-card/six-terminal/two-agent load meets agreed targets or blocks release.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Ten-user/100-card/six-terminal/two-agent load meets agreed targets or blocks release.",
+        "Keyboard, narrow-screen, eight-hour soak and 24-hour lifecycle results are recorded."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-704"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-705",
+      "sprint": "S7",
+      "title": "Operational dashboards, cost and runbooks",
+      "owner": "F",
+      "dependsOn": [
+        "G6"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Dashboards expose persistence lag, runtime failures, resource cost and recovery.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Dashboards expose persistence lag, runtime failures, resource cost and recovery.",
+        "Support and incident ownership and runbooks are actionable without raw-code telemetry."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-705"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-706",
+      "sprint": "S7",
+      "title": "Clean clone, upgrade and release rehearsal",
+      "owner": "F",
+      "dependsOn": [
+        "CID-701",
+        "CID-702",
+        "CID-703",
+        "CID-704",
+        "CID-705"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Clean checkout, build, startup, migration and restore rehearsal pass.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Clean checkout, build, startup, migration and restore rehearsal pass.",
+        "Supported dependency upgrade and rollback have reproducible evidence."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-706"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-801",
+      "sprint": "S8",
+      "title": "Six-team pilot onboarding",
+      "owner": "W",
+      "dependsOn": [
+        "G7"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Six teams receive tested onboarding after release qualification.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Six teams receive tested onboarding after release qualification.",
+        "A named human product owner coordinates outreach and operating support."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-801"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-802",
+      "sprint": "S8",
+      "title": "Activation and baseline workflow observations",
+      "owner": "Q",
+      "dependsOn": [
+        "CID-801"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "F",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "evaluation",
+      "description": "Activation and matched workflow baseline observations are recorded with denominators.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Activation and matched workflow baseline observations are recorded with denominators.",
+        "Incidents and unsupported paths are logged without hiding failures."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-802"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-901",
+      "sprint": "S9",
+      "title": "Four-week retention and coordination outcomes",
+      "owner": "Q",
+      "dependsOn": [
+        "G8"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "F",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "evaluation",
+      "description": "Four actual weeks of multiplayer use, coordination and quality are observed.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Four actual weeks of multiplayer use, coordination and quality are observed.",
+        "Meaningful human contributions and delivered features are measured separately from agent launches."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-901"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-902",
+      "sprint": "S9",
+      "title": "Unit economics and paid continuation",
+      "owner": "L",
+      "dependsOn": [
+        "G8"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "Real paid continuation, compute cost and support burden are recorded.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "Real paid continuation, compute cost and support burden are recorded.",
+        "Pricing remains an experiment rather than an established willingness-to-pay claim."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-902"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    },
+    {
+      "id": "CID-903",
+      "sprint": "S9",
+      "title": "Continue, revise or stop decision packet",
+      "owner": "L",
+      "dependsOn": [
+        "CID-901",
+        "CID-902"
+      ],
+      "status": "backlog",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "feature",
+      "description": "A human product owner receives evidence for continue, revise or stop.",
+      "priority": "P1",
+      "acceptanceCriteria": [
+        "A human product owner receives evidence for continue, revise or stop.",
+        "Expansion is justified by product outcomes and engineering readiness together."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-903"
+      ],
+      "liveRequirements": [],
+      "scope": [],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+    }
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "sprint": "S0",
+      "dependsOn": [
+        "CID-001",
+        "CID-002",
+        "CID-003",
+        "CID-004",
+        "ARCH-01",
+        "ARCH-02",
+        "ARCH-03",
+        "ARCH-04",
+        "ARCH-05",
+        "ARCH-06",
+        "ARCH-07",
+        "ARCH-08"
+      ],
+      "status": "blocked",
+      "title": "Architecture viable",
+      "requiredChecks": [
+        "sprint:S0"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null,
+      "blocked": {
+        "reason": "Live E2B/Claude/Codex acceptance deferred by user; local architecture proofs remain pending.",
+        "owner": "L",
+        "nextAction": "Complete unblocked local proofs; retain live boundaries as blocked.",
+        "since": "2026-11-27"
+      }
+    },
+    {
+      "id": "G1",
+      "sprint": "S1",
+      "dependsOn": [
+        "CID-101",
+        "CID-102",
+        "CID-103",
+        "CID-104"
+      ],
+      "status": "not_run",
+      "title": "Private shared room",
+      "requiredChecks": [
+        "sprint:S1"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    },
+    {
+      "id": "G2",
+      "sprint": "S2",
+      "dependsOn": [
+        "CID-201",
+        "CID-202",
+        "CID-203",
+        "CID-204",
+        "CID-205"
+      ],
+      "status": "not_run",
+      "title": "Collaborative source",
+      "requiredChecks": [
+        "sprint:S2"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    },
+    {
+      "id": "G3",
+      "sprint": "S3",
+      "dependsOn": [
+        "CID-301",
+        "CID-302",
+        "CID-303",
+        "CID-304",
+        "CID-305"
+      ],
+      "status": "not_run",
+      "title": "Controlled execution",
+      "requiredChecks": [
+        "sprint:S3"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    },
+    {
+      "id": "G4",
+      "sprint": "S4",
+      "dependsOn": [
+        "CID-401",
+        "CID-402",
+        "CID-403",
+        "CID-404",
+        "CID-405"
+      ],
+      "status": "not_run",
+      "title": "Agent integration",
+      "requiredChecks": [
+        "sprint:S4"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    },
+    {
+      "id": "G5",
+      "sprint": "S5",
+      "dependsOn": [
+        "CID-501",
+        "CID-502",
+        "CID-503",
+        "CID-504"
+      ],
+      "status": "not_run",
+      "title": "Reviewed changes",
+      "requiredChecks": [
+        "sprint:S5"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    },
+    {
+      "id": "G6",
+      "sprint": "S6",
+      "dependsOn": [
+        "CID-601",
+        "CID-602",
+        "CID-603",
+        "CID-604",
+        "CID-605"
+      ],
+      "status": "not_run",
+      "title": "Feature delivery",
+      "requiredChecks": [
+        "sprint:S6"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    },
+    {
+      "id": "G7",
+      "sprint": "S7",
+      "dependsOn": [
+        "CID-701",
+        "CID-702",
+        "CID-703",
+        "CID-704",
+        "CID-705",
+        "CID-706"
+      ],
+      "status": "not_run",
+      "title": "Release candidate",
+      "requiredChecks": [
+        "sprint:S7"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    },
+    {
+      "id": "G8",
+      "sprint": "S8",
+      "dependsOn": [
+        "CID-801",
+        "CID-802"
+      ],
+      "status": "not_run",
+      "title": "Pilot operational",
+      "requiredChecks": [
+        "sprint:S8"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    },
+    {
+      "id": "G9",
+      "sprint": "S9",
+      "dependsOn": [
+        "CID-901",
+        "CID-902",
+        "CID-903"
+      ],
+      "status": "not_run",
+      "title": "Product outcome",
+      "requiredChecks": [
+        "sprint:S9"
+      ],
+      "liveRequirements": [],
+      "evidence": [],
+      "decision": null
+    }
+  ],
+  "risks": [
+    {
+      "id": "R-01",
+      "title": "Extensions bypass collaborative source ownership",
+      "owner": "I",
+      "proofId": "ARCH-02",
+      "status": "open",
+      "blocks": [
+        "ARCH-02"
+      ]
+    },
+    {
+      "id": "R-02",
+      "title": "In-memory state is falsely acknowledged after persistence failure",
+      "owner": "I",
+      "proofId": "ARCH-03",
+      "status": "open",
+      "blocks": [
+        "ARCH-03"
+      ]
+    },
+    {
+      "id": "R-03",
+      "title": "Terminal capture misses a background writer",
+      "owner": "R",
+      "proofId": "ARCH-05",
+      "status": "open",
+      "blocks": [
+        "ARCH-05"
+      ]
+    },
+    {
+      "id": "R-04",
+      "title": "Provider history resumes against incompatible filesystem state",
+      "owner": "R",
+      "proofId": "ARCH-06",
+      "status": "open",
+      "blocks": [
+        "ARCH-06"
+      ]
+    },
+    {
+      "id": "R-05",
+      "title": "Independent VMs share one writable external database",
+      "owner": "F",
+      "proofId": "ARCH-07",
+      "status": "open",
+      "blocks": [
+        "ARCH-07"
+      ]
+    },
+    {
+      "id": "R-06",
+      "title": "Authoring and extension-host costs exceed the capacity envelope",
+      "owner": "Q",
+      "proofId": "ARCH-08",
+      "status": "open",
+      "blocks": [
+        "ARCH-08"
+      ]
+    },
+    {
+      "id": "R-07",
+      "title": "Required extensions have incompatible behavior or distribution terms",
+      "owner": "V",
+      "proofId": "CID-002",
+      "status": "open",
+      "blocks": [
+        "CID-002"
+      ]
+    },
+    {
+      "id": "R-08",
+      "title": "Preview, websocket or iframe controls bypass room authorization",
+      "owner": "V",
+      "proofId": "ARCH-07",
+      "status": "open",
+      "blocks": [
+        "ARCH-07"
+      ]
+    }
+  ],
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "title": "Keyboard focus escapes the delivery card detail dialog",
+      "severity": "S2",
+      "status": "closed",
+      "owner": "W",
+      "description": "Author browser acceptance found repeated Tab navigation could place focus outside the open native details dialog.",
+      "affectedCommit": "2acabde9dc8d9c086f2804e08ba67fb26a128a89",
+      "sourceUncommitted": true,
+      "environment": "Local delivery-dashboard worktree, Chromium, author browser smoke",
+      "reproductionSteps": [
+        "Open a card detail dialog",
+        "Press Tab repeatedly",
+        "Inspect document.activeElement containment"
+      ],
+      "expected": "Keyboard focus remains within the open modal until it is closed.",
+      "observed": "The containment assertion failed during repeated Tab navigation.",
+      "reproductionRate": "Observed in the first author browser acceptance run; preserved report pending independent verification.",
+      "evidence": [
+        "EV-BUG-001-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "delivery-dialog-focus-containment",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-001-verify-7ef6d8e"
+      },
+      "failureArtifacts": [
+        "delivery/evidence/BUG-001-initial.json"
+      ]
+    },
+    {
+      "id": "BUG-002",
+      "title": "Contradictory execution evidence can qualify as passed",
+      "severity": "S1",
+      "status": "closed",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Reject contradictory or incomplete passing evidence.",
+      "observed": "A passed result with exitCode 17, or truncated output, is accepted by the policy.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "EV-BUG-002-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-002",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-002-verify-7ef6d8e"
+      },
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
+    },
+    {
+      "id": "BUG-003",
+      "title": "Passing retry hides an unclassified failed acceptance",
+      "severity": "S1",
+      "status": "closed",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Retain failure history and require independent classification/resolution.",
+      "observed": "A same-card failed acceptance followed by a passing retry can complete without a resolution record.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "EV-BUG-003-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-003",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-003-verify-7ef6d8e"
+      },
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
+    },
+    {
+      "id": "BUG-004",
+      "title": "Unrelated live heartbeat can qualify mocked acceptance",
+      "severity": "S1",
+      "status": "closed",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Bind required live boundaries to the specific acceptance check.",
+      "observed": "Mock acceptance plus an unrelated live provider heartbeat satisfies global live requirements.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "EV-BUG-004-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-004",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-004-verify-7ef6d8e"
+      },
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
+    },
+    {
+      "id": "BUG-005",
+      "title": "Reviewed and integrated revisions can differ without proof",
+      "severity": "S1",
+      "status": "closed",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Require review, verification and integrated acceptance of the same candidate.",
+      "observed": "Review and verification on commit A plus integration evidence on arbitrary commit B is accepted.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "EV-BUG-005-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-005",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-005-verify-7ef6d8e"
+      },
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
+    },
+    {
+      "id": "BUG-006",
+      "title": "Bug closure accepts an unknown verifier without evidence",
+      "severity": "S1",
+      "status": "closed",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Require a known independent verifier and evidence matching the fix revision.",
+      "observed": "A closed critical bug with an unknown verification actor and no matching evidence passes validation.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "EV-BUG-006-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-006",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-006-verify-7ef6d8e"
+      },
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
+    },
+    {
+      "id": "BUG-007",
+      "title": "A gate with no required checks can pass",
+      "severity": "S1",
+      "owner": "F",
+      "status": "closed",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1; isolated local regression fixture",
+      "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
+      "observed": "G0 with no requiredChecks and no evidence passes validation.",
+      "evidence": [
+        "EV-BUG-007-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-007",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-007-verify-7ef6d8e"
+      },
+      "reproductionSteps": [
+        "G0 with no requiredChecks and no evidence passes validation."
+      ]
+    },
+    {
+      "id": "BUG-008",
+      "title": "CSV oracle rejects valid quoted header fields",
+      "severity": "S2",
+      "owner": "Q",
+      "status": "closed",
+      "affectedCommit": "593053260a84bd740e7112b62d42fffa222cf984",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1; isolated local regression fixture",
+      "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
+      "observed": "A correctly quoted CSV header is rejected by FIX-CSV-07.",
+      "evidence": [
+        "EV-BUG-008-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-003"
+      ],
+      "regressionScenario": "regression:BUG-008",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "F",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-008-verify-7ef6d8e"
+      },
+      "reproductionSteps": [
+        "A correctly quoted CSV header is rejected by FIX-CSV-07."
+      ],
+      "failureArtifacts": [
+        "delivery/evidence/BUG-008-before.txt"
+      ]
+    },
+    {
+      "id": "BUG-009",
+      "title": "Evidence recorder follows output directory symlinks",
+      "severity": "S2",
+      "owner": "F",
+      "status": "closed",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1; isolated local regression fixture",
+      "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
+      "observed": "An existing delivery/evidence symlink allows logs outside repository root.",
+      "evidence": [
+        "EV-BUG-009-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-009",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-009-verify-7ef6d8e"
+      },
+      "reproductionSteps": [
+        "An existing delivery/evidence symlink allows logs outside repository root."
+      ]
+    },
+    {
+      "id": "BUG-010",
+      "title": "CSV streaming oracle rejects split header chunks",
+      "severity": "S2",
+      "owner": "Q",
+      "status": "closed",
+      "affectedCommit": "49110db24d958841ef9f5d40b8e898dab414d115",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1 independent oracle review",
+      "expected": "Accept every task-compliant candidate and reject the demonstrated permission regression.",
+      "observed": "Valid header split across chunks fails FIX-CSV-07 despite no record consumption.",
+      "evidence": [
+        "EV-BUG-010-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-003"
+      ],
+      "regressionScenario": "regression:BUG-010",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "F",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-010-verify-7ef6d8e"
+      },
+      "reproductionSteps": [
+        "Valid header split across chunks fails FIX-CSV-07 despite no record consumption."
+      ],
+      "failureArtifacts": [
+        "delivery/evidence/CID003-review-before.txt"
+      ]
+    },
+    {
+      "id": "BUG-011",
+      "title": "CSV oracle misses export-only authorization regression",
+      "severity": "S2",
+      "owner": "Q",
+      "status": "closed",
+      "affectedCommit": "49110db24d958841ef9f5d40b8e898dab414d115",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1 independent oracle review",
+      "expected": "Accept every task-compliant candidate and reject the demonstrated permission regression.",
+      "observed": "A mutant requiring records:read for CSV export passes despite an export-only user being authorized.",
+      "evidence": [
+        "EV-BUG-011-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-003"
+      ],
+      "regressionScenario": "regression:BUG-011",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "F",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-011-verify-7ef6d8e"
+      },
+      "reproductionSteps": [
+        "A mutant requiring records:read for CSV export passes despite an export-only user being authorized."
+      ],
+      "failureArtifacts": [
+        "delivery/evidence/CID003-review-before.txt"
+      ]
+    },
+    {
+      "id": "BUG-012",
+      "title": "Dashboard WIP includes blocked cards excluded by policy",
+      "severity": "S2",
+      "owner": "F",
+      "status": "closed",
+      "affectedCommit": "24d72221014d0ac4b076fe0ea18f6bc0bac2787f",
+      "sourceUncommitted": false,
+      "environment": "Dashboard source and policy review",
+      "expected": "Show four active WIP; total card count can remain five.",
+      "observed": "WIP incorrectly shows 5/4 over-limit.",
+      "evidence": [
+        "EV-BUG-012-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-012",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-012-verify-7ef6d8e"
+      },
+      "reproductionSteps": [
+        "Compare five Building cards, one blocked, against a WIP limit of four."
+      ]
+    },
+    {
+      "id": "BUG-013",
+      "title": "Initial bug records use fields inconsistent with dashboard",
+      "severity": "S2",
+      "owner": "F",
+      "status": "closed",
+      "affectedCommit": "cf44a1abe12d5714b5cc11824cd0ea1ef227e825",
+      "sourceUncommitted": true,
+      "environment": "Integrated board and dashboard review",
+      "reproductionSteps": [
+        "Open initial bug details and inspect reproduction and original artifact fields."
+      ],
+      "expected": "Show reproduction steps and retain failure file paths separately from attestation IDs.",
+      "observed": "Steps missing and original failure file paths displayed as missing evidence IDs.",
+      "failureArtifacts": [],
+      "evidence": [
+        "EV-BUG-013-verify-7ef6d8e"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-013",
+      "fixCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verification": {
+        "actor": "Q",
+        "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+        "result": "passed",
+        "evidenceId": "EV-BUG-013-verify-7ef6d8e"
+      }
+    },
+    {
+      "id": "BUG-014",
+      "title": "Source contract cannot represent an atomic structural batch",
+      "severity": "S1",
+      "owner": "F",
+      "status": "closed",
+      "affectedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+      "sourceUncommitted": false,
+      "environment": "Independent contract review; TypeScript5.9.3 / Node24.22.1",
+      "reproductionSteps": [
+        "Source append accepts only a single file update despite multi-file/structural transaction requirements."
+      ],
+      "expected": "Contracts express atomic operations and durable ambiguous outcomes; logical paths reject Unicode control characters.",
+      "observed": "Source append accepts only a single file update despite multi-file/structural transaction requirements.",
+      "failureArtifacts": [
+        "delivery/evidence/EV-CID004-contract-gap-before.txt",
+        "delivery/evidence/contract-review-initial-473ec89.json"
+      ],
+      "evidence": [
+        "EV-BUG-014-verification-d3d14bb"
+      ],
+      "blocks": [
+        "CID-004"
+      ],
+      "regressionScenario": "regression:BUG-014",
+      "fixCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "verification": {
+        "actor": "Q",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "result": "passed",
+        "evidenceId": "EV-BUG-014-verification-d3d14bb"
+      }
+    },
+    {
+      "id": "BUG-015",
+      "title": "Unknown native launch loses durable attempt receipt",
+      "severity": "S1",
+      "owner": "F",
+      "status": "closed",
+      "affectedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+      "sourceUncommitted": false,
+      "environment": "Independent contract review; TypeScript5.9.3 / Node24.22.1",
+      "reproductionSteps": [
+        "Provider start requires a native session in every success result and lacks a preallocated durable attempt input."
+      ],
+      "expected": "Contracts express atomic operations and durable ambiguous outcomes; logical paths reject Unicode control characters.",
+      "observed": "Provider start requires a native session in every success result and lacks a preallocated durable attempt input.",
+      "failureArtifacts": [
+        "delivery/evidence/EV-CID004-contract-gap-before.txt",
+        "delivery/evidence/contract-review-initial-473ec89.json"
+      ],
+      "evidence": [
+        "EV-BUG-015-verification-d3d14bb"
+      ],
+      "blocks": [
+        "CID-004"
+      ],
+      "regressionScenario": "regression:BUG-015",
+      "fixCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "verification": {
+        "actor": "Q",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "result": "passed",
+        "evidenceId": "EV-BUG-015-verification-d3d14bb"
+      }
+    },
+    {
+      "id": "BUG-016",
+      "title": "Logical path guard accepts C1 control characters",
+      "severity": "S2",
+      "owner": "F",
+      "status": "closed",
+      "affectedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+      "sourceUncommitted": false,
+      "environment": "Independent contract review; TypeScript5.9.3 / Node24.22.1",
+      "reproductionSteps": [
+        "relativePath accepts U+0085 and U+009F although the contract forbids control characters."
+      ],
+      "expected": "Contracts express atomic operations and durable ambiguous outcomes; logical paths reject Unicode control characters.",
+      "observed": "relativePath accepts U+0085 and U+009F although the contract forbids control characters.",
+      "failureArtifacts": [
+        "delivery/evidence/contract-review-initial-473ec89.json"
+      ],
+      "evidence": [
+        "EV-BUG-016-verification-d3d14bb"
+      ],
+      "blocks": [
+        "CID-004"
+      ],
+      "regressionScenario": "regression:BUG-016",
+      "fixCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "verification": {
+        "actor": "Q",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "result": "passed",
+        "evidenceId": "EV-BUG-016-verification-d3d14bb"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-CID-001-review-7ef6d8e",
+      "cardId": "CID-001",
+      "kind": "review",
+      "actor": "V",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "code_review"
+      ],
+      "command": "Independent bounded code review and integrated Node suite; commands and findings in artifact",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; independent reviewer agent /root/architecture_review",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-review-7ef6d8e.json",
+          "sha256": "6e6843e344ca39e72c62f0d21607a4760e6da4749df1ed766e5e864b9533b7da"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID-001-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "delivery_policy",
+        "board_browser",
+        "build"
+      ],
+      "command": "Independent npm run check; npm run test:browser; original probes; audit assertions (see exact commands in report)",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; Chromium; independent verifier agent /root/quality_gates",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID-002-verify-7ef6d8e",
+      "cardId": "CID-002",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "foundation_audit"
+      ],
+      "command": "Independent npm run check; npm run test:browser; original probes; audit assertions (see exact commands in report)",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; Chromium; independent verifier agent /root/quality_gates",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID-003-review-7ef6d8e",
+      "cardId": "CID-003",
+      "kind": "review",
+      "actor": "V",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "code_review"
+      ],
+      "command": "Independent bounded code review and integrated Node suite; commands and findings in artifact",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; independent reviewer agent /root/architecture_review",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-review-7ef6d8e.json",
+          "sha256": "6e6843e344ca39e72c62f0d21607a4760e6da4749df1ed766e5e864b9533b7da"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID001-integration-7ef6d8e",
+      "cardId": "CID-001",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "delivery_policy",
+        "build"
+      ],
+      "command": "\"npm\" \"run\" \"check\"",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "linux/x64; Node v24.22.1",
+      "sourceDirty": false,
+      "sourceChanges": [],
+      "startedAt": "2026-11-27T17:23:50.834Z",
+      "finishedAt": "2026-11-27T17:23:52.258Z",
+      "truncated": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID001-integration-7ef6d8e.txt",
+          "sha256": "c114b93fae35398834b83e4c33e85c2f18993ba1070933c0a776b11a2fa05ef1"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID002-integration-7ef6d8e",
+      "cardId": "CID-002",
+      "kind": "integration",
+      "actor": "L",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "foundation_audit"
+      ],
+      "command": "Independent audit review + git diff 335cab3 HEAD -- docs/foundation-audit.md docs/evidence scripts/audit; node --check; node audit --list",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "environment": "Node 24.22.1; local source and committed registry evidence",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/CID002-root-review.json",
+          "sha256": "69a5fd79fc7cdb45c8b36833d5a7a761d0e83164d22a6b010325b795f0647c47"
+        }
+      ],
+      "notes": "Root repeated audit syntax/list and exact payload diff on integrated candidate, as documented in review."
+    },
+    {
+      "id": "EV-CID002-review-7ef6d8e",
+      "cardId": "CID-002",
+      "kind": "review",
+      "actor": "L",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "foundation_audit"
+      ],
+      "command": "Independent audit review + git diff 335cab3 HEAD -- docs/foundation-audit.md docs/evidence scripts/audit; node --check; node audit --list",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "environment": "Node 24.22.1; local source and committed registry evidence",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/CID002-root-review.json",
+          "sha256": "69a5fd79fc7cdb45c8b36833d5a7a761d0e83164d22a6b010325b795f0647c47"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID003-integration-7ef6d8e",
+      "cardId": "CID-003",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "fixture_oracle",
+        "acceptance_catalog"
+      ],
+      "command": "\"node\" \"--test\" \"--test-isolation=none\" \"evals/catalog.test.mjs\" \"fixtures/csv-export/tests/oracle.test.mjs\" \"fixtures/csv-export/workspace/test/baseline.test.mjs\"",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "linux/x64; Node v24.22.1",
+      "sourceDirty": false,
+      "sourceChanges": [],
+      "startedAt": "2026-11-27T17:22:44.247Z",
+      "finishedAt": "2026-11-27T17:22:44.926Z",
+      "truncated": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID003-verify-7ef6d8e.txt",
+          "sha256": "3cc81c053f9489c4aa40a74cdb5d5e9357841dc3b44f68d683f260da25f0e216"
+        }
+      ],
+      "notes": "Same captured run independently verified the combined candidate; no separate duplicate execution claimed."
+    },
+    {
+      "id": "EV-CID003-verify-7ef6d8e",
+      "cardId": "CID-003",
+      "actor": "F",
+      "kind": "verification",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "fixture_oracle",
+        "acceptance_catalog"
+      ],
+      "command": "\"node\" \"--test\" \"--test-isolation=none\" \"evals/catalog.test.mjs\" \"fixtures/csv-export/tests/oracle.test.mjs\" \"fixtures/csv-export/workspace/test/baseline.test.mjs\"",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "linux/x64; Node v24.22.1",
+      "sourceDirty": false,
+      "sourceChanges": [],
+      "startedAt": "2026-11-27T17:22:44.247Z",
+      "finishedAt": "2026-11-27T17:22:44.926Z",
+      "truncated": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID003-verify-7ef6d8e.txt",
+          "sha256": "3cc81c053f9489c4aa40a74cdb5d5e9357841dc3b44f68d683f260da25f0e216"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-001-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-001",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "delivery-dialog-focus-containment"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-002-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-002",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-002"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-003-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-003",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-003"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-004-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-004",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-004"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-005-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-005",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-005"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-006-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-006",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-006"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-007-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-007",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-007"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-008-verify-7ef6d8e",
+      "cardId": "CID-003",
+      "bugId": "BUG-008",
+      "kind": "verification",
+      "actor": "F",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-008"
+      ],
+      "command": "Independent fixture/oracle regression execution",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID003-verify-7ef6d8e.txt",
+          "sha256": "3cc81c053f9489c4aa40a74cdb5d5e9357841dc3b44f68d683f260da25f0e216"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-009-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-009",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-009"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-010-verify-7ef6d8e",
+      "cardId": "CID-003",
+      "bugId": "BUG-010",
+      "kind": "verification",
+      "actor": "F",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-010"
+      ],
+      "command": "Independent fixture/oracle regression execution",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID003-verify-7ef6d8e.txt",
+          "sha256": "3cc81c053f9489c4aa40a74cdb5d5e9357841dc3b44f68d683f260da25f0e216"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-011-verify-7ef6d8e",
+      "cardId": "CID-003",
+      "bugId": "BUG-011",
+      "kind": "verification",
+      "actor": "F",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-011"
+      ],
+      "command": "Independent fixture/oracle regression execution",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID003-verify-7ef6d8e.txt",
+          "sha256": "3cc81c053f9489c4aa40a74cdb5d5e9357841dc3b44f68d683f260da25f0e216"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-012-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-012",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-012"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-013-verify-7ef6d8e",
+      "cardId": "CID-001",
+      "bugId": "BUG-013",
+      "kind": "verification",
+      "actor": "Q",
+      "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "checks": [
+        "regression:BUG-013"
+      ],
+      "command": "Independent policy or Chromium regression execution; exact bug mapping in verification report",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; controlled local regression; Chromium where documented",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-verification.json",
+          "sha256": "d32aa245dfaa54c592ec1248c0cc6231d06164a5428e6c880c5d4cb62f5a6156"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-check.txt",
+          "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-browser.txt",
+          "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-governance.txt",
+          "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit.json",
+          "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-foundation-audit-list.json",
+          "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-CID002-verification.json",
+          "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canvas-governance-regressions.test.mjs",
+          "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/report.json",
+          "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/canonical-board-snapshot.json",
+          "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/desktop.png",
+          "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-320.png",
+          "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367"
+        },
+        {
+          "path": "delivery/evidence/foundation-7ef6d8e/mobile-detail.png",
+          "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
+        }
+      ]
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "acceptance:CID-004"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-CID004-review-d3d14bb",
+      "kind": "review",
+      "actor": "V"
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "acceptance:CID-004"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-CID004-verification-d3d14bb",
+      "kind": "verification",
+      "actor": "Q"
+    },
+    {
+      "id": "EV-CID004-integration-d3d14bb",
+      "cardId": "CID-004",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "acceptance:CID-004"
+      ],
+      "command": "\"npm\" \"run\" \"check\"",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "linux/x64; Node v24.22.1",
+      "sourceDirty": false,
+      "sourceChanges": [],
+      "startedAt": "2026-11-27T17:41:03.949Z",
+      "finishedAt": "2026-11-27T17:41:05.653Z",
+      "truncated": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID004-integration-d3d14bb.txt",
+          "sha256": "772c3839b48231f021f5e70c45517d62ca2b696188d237c3a66d723995e7e68c"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID004-contract-gap-before",
+      "cardId": "CID-004",
+      "actor": "F",
+      "kind": "check",
+      "commit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+      "checks": [
+        "acceptance:CID-004"
+      ],
+      "command": "\"npm\" \"run\" \"typecheck:contracts\"",
+      "result": "failed",
+      "exitCode": 2,
+      "signal": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "linux/x64; Node v24.22.1",
+      "sourceDirty": true,
+      "sourceChanges": [
+        "?? packages/contracts/type-tests/transactions.ts"
+      ],
+      "startedAt": "2026-11-27T17:37:45.500Z",
+      "finishedAt": "2026-11-27T17:37:46.155Z",
+      "truncated": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "resolution": {
+        "classification": "fixed",
+        "actor": "Q",
+        "reason": "Explicit transaction and ambiguous-launch shapes now compile; independent type fixtures and review confirm protocol repairs. Original failed evidence retained.",
+        "evidenceId": "EV-CID004-verification-d3d14bb"
+      }
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "regression:BUG-014"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-BUG-014-verification-d3d14bb",
+      "bugId": "BUG-014",
+      "kind": "verification",
+      "actor": "Q"
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "regression:BUG-015"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-BUG-015-verification-d3d14bb",
+      "bugId": "BUG-015",
+      "kind": "verification",
+      "actor": "Q"
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "regression:BUG-016"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-BUG-016-verification-d3d14bb",
+      "bugId": "BUG-016",
+      "kind": "verification",
+      "actor": "Q"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-11-27T16:59:48.098Z",
+      "actor": "L",
+      "action": "initialize",
+      "reason": "User authorized implementation; 3 foundation packets assigned. No product evidence inherited."
+    },
+    {
+      "at": "2026-11-27T17:18:23.288385+00:00",
+      "actor": "L",
+      "id": "foundation-review",
+      "reason": "Log independent findings and retain original failures; no feature completion claimed."
+    },
+    {
+      "at": "2026-11-27T17:28:00.996Z",
+      "actor": "L",
+      "id": "CID-001",
+      "from": "building",
+      "to": "review",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.000Z",
+      "actor": "L",
+      "id": "CID-001",
+      "from": "review",
+      "to": "verification",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.000Z",
+      "actor": "L",
+      "id": "CID-001",
+      "from": "verification",
+      "to": "ready_to_merge",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.002Z",
+      "actor": "L",
+      "id": "CID-001",
+      "from": "ready_to_merge",
+      "to": "done",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.004Z",
+      "actor": "L",
+      "id": "CID-002",
+      "from": "building",
+      "to": "review",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.005Z",
+      "actor": "L",
+      "id": "CID-002",
+      "from": "review",
+      "to": "verification",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.006Z",
+      "actor": "L",
+      "id": "CID-002",
+      "from": "verification",
+      "to": "ready_to_merge",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.007Z",
+      "actor": "L",
+      "id": "CID-002",
+      "from": "ready_to_merge",
+      "to": "done",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.009Z",
+      "actor": "L",
+      "id": "CID-003",
+      "from": "building",
+      "to": "review",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.011Z",
+      "actor": "L",
+      "id": "CID-003",
+      "from": "review",
+      "to": "verification",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.011Z",
+      "actor": "L",
+      "id": "CID-003",
+      "from": "verification",
+      "to": "ready_to_merge",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.012Z",
+      "actor": "L",
+      "id": "CID-003",
+      "from": "ready_to_merge",
+      "to": "done",
+      "reason": "Independent review, verification and integrated checks accepted at exact 7ef6d8e candidate."
+    },
+    {
+      "at": "2026-11-27T17:28:01.012Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "backlog",
+      "to": "ready",
+      "reason": "All three foundation prerequisites independently accepted."
+    },
+    {
+      "at": "2026-11-27T17:28:01.013Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "ready",
+      "to": "building",
+      "reason": "Lead implements versioned source/runtime interfaces; V reviews and Q verifies."
+    },
+    {
+      "at": "2026-11-27T17:43:30.553Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "building",
+      "to": "review",
+      "reason": "Exact d3d14bb contract candidate approved and independently verified; failed type-representability regression explicitly resolved."
+    },
+    {
+      "at": "2026-11-27T17:43:30.558Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "review",
+      "to": "verification",
+      "reason": "Exact d3d14bb contract candidate approved and independently verified; failed type-representability regression explicitly resolved."
+    },
+    {
+      "at": "2026-11-27T17:43:30.559Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "verification",
+      "to": "ready_to_merge",
+      "reason": "Exact d3d14bb contract candidate approved and independently verified; failed type-representability regression explicitly resolved."
+    },
+    {
+      "at": "2026-11-27T17:43:30.561Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "ready_to_merge",
+      "to": "done",
+      "reason": "Exact d3d14bb contract candidate approved and independently verified; failed type-representability regression explicitly resolved."
+    },
+    {
+      "at": "2026-11-27T17:43:30.564Z",
+      "actor": "L",
+      "id": "ARCH-01",
+      "from": "backlog",
+      "to": "ready",
+      "reason": "CID004 accepted; IDE builder assigned real two-backend Theia routing proof. Docker support observed; no live provider boundary required."
+    },
+    {
+      "at": "2026-11-27T17:43:30.564Z",
+      "actor": "L",
+      "id": "ARCH-01",
+      "from": "ready",
+      "to": "building",
+      "reason": "CID004 accepted; IDE builder assigned real two-backend Theia routing proof. Docker support observed; no live provider boundary required."
+    }
+  ]
+}

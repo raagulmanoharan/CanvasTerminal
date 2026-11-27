@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 22,
+  "revision": 23,
   "metadata": {
-    "title": "Canvas IDE · Delivery",
+    "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
     "updatedAt": "2026-11-27T17:43:30.564Z",
     "releaseState": "not_ready",
@@ -86,61 +86,61 @@
     {
       "id": "S0",
       "title": "Foundation and architecture proofs",
-      "weeks": "1–2",
+      "weeks": "1\u20132",
       "gateId": "G0"
     },
     {
       "id": "S1",
       "title": "Private rooms and shared canvas",
-      "weeks": "3–4",
+      "weeks": "3\u20134",
       "gateId": "G1"
     },
     {
       "id": "S2",
       "title": "Durable collaborative IDE",
-      "weeks": "5–6",
+      "weeks": "5\u20136",
       "gateId": "G2"
     },
     {
       "id": "S3",
       "title": "Controlled execution",
-      "weeks": "7–8",
+      "weeks": "7\u20138",
       "gateId": "G3"
     },
     {
       "id": "S4",
       "title": "Agents and explicit context",
-      "weeks": "9–10",
+      "weeks": "9\u201310",
       "gateId": "G4"
     },
     {
       "id": "S5",
       "title": "Reviewed contributions",
-      "weeks": "11–12",
+      "weeks": "11\u201312",
       "gateId": "G5"
     },
     {
       "id": "S6",
       "title": "Integrated feature delivery",
-      "weeks": "13–14",
+      "weeks": "13\u201314",
       "gateId": "G6"
     },
     {
       "id": "S7",
       "title": "Qualification",
-      "weeks": "15–16",
+      "weeks": "15\u201316",
       "gateId": "G7"
     },
     {
       "id": "S8",
       "title": "Pilot onboarding",
-      "weeks": "17–18",
+      "weeks": "17\u201318",
       "gateId": "G8"
     },
     {
       "id": "S9",
       "title": "Pilot outcomes",
-      "weeks": "19–20",
+      "weeks": "19\u201320",
       "gateId": "G9"
     }
   ],
@@ -2719,6 +2719,35 @@
         "result": "passed",
         "evidenceId": "EV-BUG-016-verification-d3d14bb"
       }
+    },
+    {
+      "id": "BUG-017",
+      "title": "Non-root proof containers cannot read packaged entrypoint",
+      "severity": "S1",
+      "owner": "I",
+      "status": "fixing",
+      "affectedCommit": "da6738cce5f789a22168a48c23fcdc28f1cccd1f",
+      "affectedImage": "sha256:daa91d979b790cc1a0c7883d975ea96c57f47b84b87a24d2f6cf4cfd7107631a",
+      "sourceUncommitted": true,
+      "environment": "Real Theia Docker proof image; USER node",
+      "reproductionSteps": [
+        "Build initial proof image with copied workspace file modes.",
+        "Start proof container as non-root node user."
+      ],
+      "expected": "Node can read the packaged entrypoint and start actual Theia.",
+      "observed": "EACCES reading /opt/canvas/entrypoint.mjs because copied files/directories retained restrictive0600/0700 modes.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-arch01-BUG017-startup-confirmed.log",
+        "delivery/evidence/canvas-arch01-BUG017-first-browser-timeout.txt",
+        "delivery/evidence/canvas-arch01-startup-failure.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-01"
+      ],
+      "regressionScenario": "regression:BUG-017",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -4462,6 +4491,12 @@
       "from": "ready",
       "to": "building",
       "reason": "CID004 accepted; IDE builder assigned real two-backend Theia routing proof. Docker support observed; no live provider boundary required."
+    },
+    {
+      "actor": "L",
+      "id": "BUG-017",
+      "reason": "Log observed image packaging failure before accepting runtime checks.",
+      "at": "2026-11-27T18:02:00Z"
     }
   ]
 }

@@ -1,0 +1,16 @@
+Retained verbatim exception from initial browser attempt at uncommitted image daa91d979b790cc1a0c7883d975ea96c57f47b84b87a24d2f6cf4cfd7107631a. Browser started before actual application readiness; this is not a routing assertion.
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByLabel('Principal')
+
+    at /workspace/canvas-ide-routing/[eval1]:7:36 {
+  log: [ "  - waiting for getByLabel('Principal')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.1

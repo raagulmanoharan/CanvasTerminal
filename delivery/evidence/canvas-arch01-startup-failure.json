@@ -1,0 +1,11 @@
+{
+  "scenario": "ARCH-01 startup",
+  "sourceUncommitted": true,
+  "imageId": "sha256:daa91d979b790cc1a0c7883d975ea96c57f47b84b87a24d2f6cf4cfd7107631a",
+  "observed": "Node.js v24.22.1 Error: EACCES: permission denied, open /opt/canvas/entrypoint.mjs",
+  "cause": "Task source modes0600/0700 copied into image; non-root runtime user could not read app entrypoint",
+  "expected": "Non-root runtime user can read shipped application code",
+  "regression": "Launch two non-root backend containers and gateway; assert running and actual Theia loads",
+  "authorFix": "Normalize image application read/search modes with chmod -R a+rX /opt/canvas; no user permission change",
+  "status": "fixing; independent verification pending"
+}

@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03",
+    "A02-04",
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "omittedPreparedGroups": [],
+  "startedAt": "2026-11-27T23:33:57.385Z",
+  "sourceDirty": false,
+  "result": "failed",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-4495a77368",
+  "origin": "http://arch02-4495a77368.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:db354a5ea46abb1cd870fe53c7e60e14a63b9a7988d2f5149a14c00d4c4a9168",
+      "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "contextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:5fa8b62345c4a573accab20d0c2fb4d5abdab29d4db20b075cd37e753563f4da",
+      "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "contextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:b102fd219dbd1f295a0333f9772dc1d49b2ce3770f925a32049baf10a8aea129",
+      "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "contextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01"
+    }
+  },
+  "sourceContextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01",
+  "runnerSha256": "2c14868345fd9548198caa33b3f314f03d116e51bfe1440b68ec731c3c207537",
+  "checks": [
+    {
+      "id": "A02-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-27T23:33:57.795Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "f7fadef120298df6c6c3cb71dd7cc3a93d28dc88f1bdcf61267ea62baace163a",
+            "image": "sha256:db354a5ea46abb1cd870fe53c7e60e14a63b9a7988d2f5149a14c00d4c4a9168",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-4495a77368-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-4495a77368-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-4495a77368-internal"
+            ]
+          },
+          "theia": {
+            "id": "0f59af78aae2539c75e9f78b547e15cc3bfd7d8bc5e06cabd56fe42c86b287ae",
+            "image": "sha256:5fa8b62345c4a573accab20d0c2fb4d5abdab29d4db20b075cd37e753563f4da",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-4495a77368-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-4495a77368-internal"
+            ]
+          },
+          "gateway": {
+            "id": "eab28ce9da69856740394f90b92634d4768ebf9de0dba7945a8fc4c021ca10b6",
+            "image": "sha256:b102fd219dbd1f295a0333f9772dc1d49b2ce3770f925a32049baf10a8aea129",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-4495a77368-edge",
+              "arch02-4495a77368-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "applicationRole": {
+          "role": {
+            "currentUser": "canvas_source",
+            "sessionUser": "canvas_source",
+            "rolsuper": false,
+            "rolcreatedb": false,
+            "rolcreaterole": false
+          },
+          "authority": [
+            {
+              "user": "canvas_source",
+              "applicationName": "canvas-source-arch02-4495a77368"
+            }
+          ]
+        },
+        "committedEvidenceArtifacts": 2212
+      },
+      "finishedAt": "2026-11-27T23:34:03.108Z"
+    },
+    {
+      "id": "A02-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-27T23:34:03.108Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          151891,
+          152045
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "fixtures": 13,
+        "revision": {
+          "id": "46fa0f99-7520-40f8-82d1-1058c6da2589",
+          "scope": {
+            "tenantId": "t-arch02-4495a77368",
+            "roomId": "r-arch02-4495a77368",
+            "workspaceId": "w-arch02-4495a77368"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        }
+      },
+      "finishedAt": "2026-11-27T23:34:15.568Z"
+    },
+    {
+      "id": "A02-02",
+      "title": "Actual interleaved Unicode editor deltas preserve both people",
+      "startedAt": "2026-11-27T23:34:15.571Z",
+      "result": "passed",
+      "observation": [
+        {
+          "path": "src/identity.ts",
+          "heldOperationId": "op-38936282-0a00-4511-bffc-9fed6aa45b4f",
+          "revision": {
+            "id": "233debad-ff82-49ee-a149-d12de3adb2a5",
+            "scope": {
+              "tenantId": "t-arch02-4495a77368",
+              "roomId": "r-arch02-4495a77368",
+              "workspaceId": "w-arch02-4495a77368"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "peerMarkersPreserved": true
+        },
+        {
+          "path": "src/crlf.ts",
+          "heldOperationId": "op-821322af-c6e0-4bd0-b063-2fc503bd6ef4",
+          "revision": {
+            "id": "4e753172-3b1c-4200-b4af-f38f0ce1257f",
+            "scope": {
+              "tenantId": "t-arch02-4495a77368",
+              "roomId": "r-arch02-4495a77368",
+              "workspaceId": "w-arch02-4495a77368"
+            },
+            "sequence": 7,
+            "writerEpoch": 1
+          },
+          "peerMarkersPreserved": true
+        }
+      ],
+      "finishedAt": "2026-11-27T23:34:27.098Z"
+    },
+    {
+      "id": "A02-03",
+      "title": "Real save barrier cannot clear a later unsaved edit",
+      "startedAt": "2026-11-27T23:34:27.107Z",
+      "result": "passed",
+      "observation": {
+        "gate": {
+          "fileId": "fixture-3",
+          "operationIds": [
+            "op-bc489c6b-0ebe-492c-aa35-29f16b16dd5b",
+            "op-7f11956c-5282-4cc7-b6e1-ed26a099a650",
+            "op-38936282-0a00-4511-bffc-9fed6aa45b4f",
+            "op-8bcb8f86-f196-419d-ba2c-76b40448437d"
+          ],
+          "watermark": 5,
+          "revision": {
+            "id": "db5ebe6f-f0ec-4186-82dd-61e38150bff6",
+            "scope": {
+              "tenantId": "t-arch02-4495a77368",
+              "roomId": "r-arch02-4495a77368",
+              "workspaceId": "w-arch02-4495a77368"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          }
+        },
+        "laterOperationId": "op-d7d09f78-bbd4-471a-860a-df8d4ee0143f",
+        "pluginDirtyAtOlderSave": true
+      },
+      "finishedAt": "2026-11-27T23:34:30.170Z"
+    },
+    {
+      "id": "A02-04",
+      "title": "Actual curated formatter stale/failure boundaries",
+      "startedAt": "2026-11-27T23:34:30.170Z",
+      "result": "passed",
+      "observation": {
+        "provider": "vscode.typescript-language-features",
+        "staleResultProducedNoCommit": true,
+        "providerResultFailureProducedNoCommit": true,
+        "continuedPriorStaleSubcase": null
+      },
+      "finishedAt": "2026-11-27T23:34:34.462Z"
+    },
+    {
+      "id": "A02-05",
+      "title": "Native and plugin callbacks see an entire two-file commit",
+      "startedAt": "2026-11-27T23:34:34.462Z",
+      "result": "passed",
+      "observation": {
+        "oneSourceRevision": true,
+        "callbackCounts": {
+          "alice": {
+            "plugin": 6,
+            "nonemptyPerFile": [
+              "src/identity.ts",
+              "src/consumer.ts"
+            ],
+            "native": 2,
+            "nativeCallbackVersionsAvailable": true
+          },
+          "bob": {
+            "plugin": 2,
+            "nonemptyPerFile": [
+              "src/identity.ts",
+              "src/consumer.ts"
+            ],
+            "native": 2,
+            "nativeCallbackVersionsAvailable": true
+          }
+        }
+      },
+      "finishedAt": "2026-11-27T23:34:37.866Z"
+    },
+    {
+      "id": "A02-06",
+      "title": "Real lifecycle batches and native widget construction remain atomic",
+      "startedAt": "2026-11-27T23:34:37.868Z",
+      "result": "failed",
+      "error": {
+        "name": "AssertionError",
+        "message": "BUG-050: supported native lifecycle batch produced an unhandled browser/plugin error\n\n1 !== 0\n",
+        "code": "ERR_ASSERTION"
+      },
+      "finishedAt": "2026-11-27T23:34:47.430Z"
+    }
+  ],
+  "browserErrors": [
+    {
+      "principal": "alice",
+      "at": 1795822471192,
+      "group": "A02-04",
+      "message": "stale_source: formatter result was cancelled after a model change",
+      "stack": "Error: stale_source: formatter result was cancelled after a model change\n    at formatDocumentWithProvider (http://arch02-4495a77368.ide.localhost:4342/bundle.js:470582:31)\n    at async formatDocumentWithSelectedProvider (http://arch02-4495a77368.ide.localhost:4342/bundle.js:470559:7)\n    at async StandaloneEditorProgressService.showWhile (http://arch02-4495a77368.ide.localhost:4342/bundle.js:193558:11)\n    at async FormatDocumentAction.run (http://arch02-4495a77368.ide.localhost:4342/bundle.js:471011:13)\n    at async CommandRegistry.executeCommand (http://arch02-4495a77368.ide.localhost:4342/bundle.js:213727:30)"
+    },
+    {
+      "principal": "alice",
+      "at": 1795822471571,
+      "group": "A02-04",
+      "message": "Proof-injected formatter-response failure after the genuine native operation",
+      "stack": "Error: Proof-injected formatter-response failure after the genuine native operation\n    at SourceProofControls.reached (http://arch02-4495a77368.ide.localhost:4342/bundle.js:706022:19)\n    at SourceBinding.formatResponse (http://arch02-4495a77368.ide.localhost:4342/bundle.js:706880:44)\n    at Object.formatResponse (http://arch02-4495a77368.ide.localhost:4342/bundle.js:706778:75)\n    at formatDocumentWithProvider (http://arch02-4495a77368.ide.localhost:4342/bundle.js:470579:29)\n    at async formatDocumentWithSelectedProvider (http://arch02-4495a77368.ide.localhost:4342/bundle.js:470559:7)\n    at async StandaloneEditorProgressService.showWhile (http://arch02-4495a77368.ide.localhost:4342/bundle.js:193558:11)\n    at async FormatDocumentAction.run (http://arch02-4495a77368.ide.localhost:4342/bundle.js:471011:13)\n    at async CommandRegistry.executeCommand (http://arch02-4495a77368.ide.localhost:4342/bundle.js:213727:30)"
+    },
+    {
+      "principal": "alice",
+      "at": 1795822479194,
+      "group": "A02-06",
+      "message": "Illegal value for lineNumber\n\nError: Illegal value for lineNumber",
+      "stack": "Error: Illegal value for lineNumber\n\nError: Illegal value for lineNumber\n    at TextModel2.getLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:167944:19)\n    at IdentityModelLineProjection.getViewLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:428468:24)\n    at ViewModelLinesFromProjectedModel.getViewLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:429372:71)\n    at ViewModel.getLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430525:30)\n    at ViewModel.getCompletelyVisibleViewRange (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430434:118)\n    at ViewModel.getVisibleRanges (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430392:41)\n    at StandaloneEditor2.getVisibleRanges (http://arch02-4495a77368.ide.localhost:4342/bundle.js:431516:44)\n    at TextEditorPropertiesMain.getVisibleRangesFromEditor (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680806:41)\n    at TextEditorPropertiesMain.readFromEditor (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680717:59)\n    at TextEditorMain.updateProperties (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680440:55)\n    at TextModel2.getLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:167944:19)\n    at IdentityModelLineProjection.getViewLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:428468:24)\n    at ViewModelLinesFromProjectedModel.getViewLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:429372:71)\n    at ViewModel.getLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430525:30)\n    at ViewModel.getCompletelyVisibleViewRange (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430434:118)\n    at ViewModel.getVisibleRanges (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430392:41)\n    at StandaloneEditor2.getVisibleRanges (http://arch02-4495a77368.ide.localhost:4342/bundle.js:431516:44)\n    at TextEditorPropertiesMain.getVisibleRangesFromEditor (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680806:41)\n    at TextEditorPropertiesMain.readFromEditor (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680717:59)\n    at TextEditorMain.updateProperties (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680440:55)\n    at http://arch02-4495a77368.ide.localhost:4342/bundle.js:90940:23"
+    }
+  ],
+  "networkOperations": [
+    {
+      "principal": "alice",
+      "operationId": "op-bc489c6b-0ebe-492c-aa35-29f16b16dd5b",
+      "digest": "bfde15bc302ceb840ec19d112f74e5e5062dd46fe21554e95f1eb35ce0ea04c7",
+      "artifactPath": "source-append-request-0.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822455705
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-7f11956c-5282-4cc7-b6e1-ed26a099a650",
+      "digest": "03b6a935da63865a9a5ff0113c1a208aaffcabe0ddadc4e2189b54b215e15937",
+      "artifactPath": "source-append-request-1.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822458221
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-38936282-0a00-4511-bffc-9fed6aa45b4f",
+      "digest": "3d9ff1eacae252af5fa4db56f817961c5288c1a8bad73717f87e71797c36d88a",
+      "artifactPath": "source-append-request-2.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822461035
+    },
+    {
+      "principal": "bob",
+      "operationId": "op-279bd5ab-c29c-44bc-a615-fa3bb38b7cf7",
+      "digest": "f907f47f18904eec2c544ad9459981dd190a036e927a95fc5f9526772de6ab50",
+      "artifactPath": "source-append-request-3.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822461098
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-821322af-c6e0-4bd0-b063-2fc503bd6ef4",
+      "digest": "f367e5b9fc7fab9b46d60e678730182134cc7816492b2f9e5b7e9c3448546c4d",
+      "artifactPath": "source-append-request-4.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-5"
+      ],
+      "at": 1795822464341
+    },
+    {
+      "principal": "bob",
+      "operationId": "op-d2d0bc41-40fb-4f6d-842d-0f7b3175ab2a",
+      "digest": "795f25df26515c4527a53b3fd866bfd164b6c7c353d697412595fa23f1fdb08e",
+      "artifactPath": "source-append-request-5.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-5"
+      ],
+      "at": 1795822464386
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-8bcb8f86-f196-419d-ba2c-76b40448437d",
+      "digest": "c43f7a155bc615adcedf5ce1f3eb2317c28aab94ff75e5939bc297c8357111f9",
+      "artifactPath": "source-append-request-6.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822467285
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-d7d09f78-bbd4-471a-860a-df8d4ee0143f",
+      "digest": "ebcdd35363db38cb6a756bfc8241cc450fecb1027010c8a9644453b335a683a7",
+      "artifactPath": "source-append-request-7.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822467539
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-233fa360-09cd-4c27-ba45-303559d4de3d",
+      "digest": "24d5be989218cbc18f7288b36ca8d0237ac175d25248fe131ed3b95e52949829",
+      "artifactPath": "source-append-request-8.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822470206
+    },
+    {
+      "principal": "bob",
+      "operationId": "op-5a9c7a48-d518-4078-a39a-8bb571983445",
+      "digest": "864907919d252c77ce689bcd3dc85595db0ab5d4f23fd16ac92fca2c0b4c9733",
+      "artifactPath": "source-append-request-9.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822470724
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-c82b9d1f-e0a5-4076-bbfe-11d7a4c84966",
+      "digest": "af88f262d5bca7527866de72ccf655d4ef63ac86945a85463d48011f4704e80e",
+      "artifactPath": "source-append-request-10.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795822471867
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-6bb8395c-bdcc-4199-ad16-a7532dab7526",
+      "digest": "ab6e52d9a21fe0912209bee13326b05cb75596fa866cd33db710fae9a373c78c",
+      "artifactPath": "source-append-request-11.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3",
+        "fixture-4"
+      ],
+      "at": 1795822474978
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-bc0b890f-23d3-4d4b-8651-e5dc7afcc8bf",
+      "digest": "b9f5bc1653a8c01f59e47131077d03f56320ac6e03db4f72cec78a81bec5688a",
+      "artifactPath": "source-append-request-12.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-46f98872-34be-4981-9a07-d7269b62f641"
+      ],
+      "at": 1795822477896
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-81ecca1d-5443-4ce5-b045-edba89a8121d",
+      "digest": "65a4018fa6ce5c6a85b946120e8b7360b2bc5e4e6191c2e12ae7edbc396caaf3",
+      "artifactPath": "source-append-request-13.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-46f98872-34be-4981-9a07-d7269b62f641"
+      ],
+      "at": 1795822478270
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-dc5a80a0-5333-44b1-8ce2-65b19e1a3dff",
+      "digest": "dcf097fd571e9aec72eceb2b28878cd1e012ffc50b4d3aa19240dcc6335694d8",
+      "artifactPath": "source-append-request-14.json",
+      "kinds": [
+        "rename"
+      ],
+      "fileIds": [
+        "file-46f98872-34be-4981-9a07-d7269b62f641"
+      ],
+      "at": 1795822478607
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-81cbf068-245a-4244-8d80-08c682da33ae",
+      "digest": "5fc146235a36e27ed11599904ead761ae11ea63910cb0b7f0e579bdf516dc08b",
+      "artifactPath": "source-append-request-15.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-46f98872-34be-4981-9a07-d7269b62f641"
+      ],
+      "at": 1795822479196
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-4ad15007-f428-4128-b86a-d10adca6fab7",
+      "digest": "b86d04805b1824631b885907722a73a6a30beab70f900b61298dc2f08b584186",
+      "artifactPath": "source-append-request-16.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-26c4c472-8722-461e-82aa-11587bae1dd0"
+      ],
+      "at": 1795822482061
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-64e1b622-2eec-46da-a841-b0799e30084f",
+      "digest": "621390e52cb325e366cc5b10c25befac0f9fb4e59892f170f4ef46cc0ec18a50",
+      "artifactPath": "source-append-request-17.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-807baff6-2368-472d-b2cc-46c18831fd4d"
+      ],
+      "at": 1795822482159
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-4f2800ee-047e-47e6-b7ac-108b1f422b0d",
+      "digest": "6f4730bb988a99649ae893a6ea6e12a9aec134836bf8f4824361685083a07703",
+      "artifactPath": "source-append-request-18.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-97f7870e-54a7-405b-871f-89ce947ac6ad"
+      ],
+      "at": 1795822482243
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-ead470e4-75ac-4329-baa9-c3a08a6d31f9",
+      "digest": "12ddc6d09765a0d60883ceeea352156f85f537c34a8060ae66bee7303711d55b",
+      "artifactPath": "source-append-request-19.json",
+      "kinds": [
+        "edit",
+        "rename",
+        "delete",
+        "create"
+      ],
+      "fileIds": [
+        "file-97f7870e-54a7-405b-871f-89ce947ac6ad",
+        "file-26c4c472-8722-461e-82aa-11587bae1dd0",
+        "file-807baff6-2368-472d-b2cc-46c18831fd4d",
+        "file-17c9015e-b592-4692-b625-4c4e182c3ebd"
+      ],
+      "at": 1795822483631
+    }
+  ],
+  "remainingGroups": [
+    "all actual negative-control executions",
+    "same-image scratch ownership/interruption regressions"
+  ],
+  "boundary": "Real integrated local core writer checks, if executed. This partial runner cannot qualify ARCH-02; no ARCH-03, hosted identity, provider or release claim.",
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  },
+  "failure": {
+    "name": "AssertionError",
+    "message": "BUG-050: supported native lifecycle batch produced an unhandled browser/plugin error\n\n1 !== 0\n",
+    "stack": "AssertionError [ERR_ASSERTION]: BUG-050: supported native lifecycle batch produced an unhandled browser/plugin error\n\n1 !== 0\n\n    at file:///tmp/canvas-arch02-independent-658a7df.mjs:659:12\n    at async check (file:///tmp/canvas-arch02-independent-658a7df.mjs:108:29)\n    at async file:///tmp/canvas-arch02-independent-658a7df.mjs:629:3"
+  },
+  "finalCommit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+  "sourceDirtyAfter": false,
+  "finishedAt": "2026-11-27T23:34:47.846Z"
+}

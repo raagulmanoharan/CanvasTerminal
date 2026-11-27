@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/product_research",
+  "role": "V",
+  "recordedAt": "2026-11-27T23:34:07.619218+00:00",
+  "kind": "independent_planning_review",
+  "decision": "approved_planning_packet_revision_2",
+  "implementationAuthorized": false,
+  "runtimeAcceptance": false,
+  "architectureGatePassed": false,
+  "sourceRevision": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+  "inventoryBaseline": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "inventoryVerification": {
+    "baselineGitObjectsMatch": 20,
+    "sourceOnlyPresentAndExact": 17,
+    "expectedIntegratedOnlyPaths": [
+      "scripts/proofs/source-collaboration.mjs",
+      "scripts/proofs/source-collaboration-build.mjs",
+      "proofs/source-collaboration/gateway/gateway.mjs"
+    ],
+    "sourceWorktreeClean": true
+  },
+  "resolvedFindings": [
+    {
+      "issue": "History bound ambiguous between cumulative retained update bytes and reconstructed snapshot",
+      "resolution": "Bound each reconstructed Y.encodeStateAsUpdate(doc) snapshot to64 MiB. M02 must accept cumulative updates over64 MiB when all reconstructed snapshots stay below limit."
+    },
+    {
+      "issue": "D09 lacked deterministic interruption inside obsolete-file deletion",
+      "resolution": "Add projection.after_delete after each actual unlink; observe partial deletion including empty target before real kill/recovery."
+    },
+    {
+      "issue": "D12 omitted promised startup rejection for historical-only/checkpoint corruption",
+      "resolution": "Separate restart cases for corrupt historical-only blob and published checkpoint manifest; no ready state, bounded startup failure, unchanged durable records and no repair/reseed."
+    },
+    {
+      "issue": "Initial and periodic projection could overlap",
+      "resolution": "Require one serialized initial/periodic projection pump."
+    }
+  ],
+  "designConclusions": [
+    "Checkpoint references one exact committed revision and verified bytes/format; durable canonical CAS publication precedes SQL metadata; original operation identity survives uncertain responses.",
+    "New genesis is immutable; legacy migration preserves recorded later revisions and rejects unavailable old genesis instead of fabricating identity.",
+    "Append/checkpoint share one operation namespace with authorized identical results before new-work fencing and cross-kind/changed-body conflicts.",
+    "Source fence and filesystem ownership remain separate; replacement follows confirmed old-projector death.",
+    "D01-D12 retain actual transport, process/filesystem failure, independent observations and meaningful negative controls."
+  ],
+  "prerequisites": [
+    "ARCH-02 independently accepted",
+    "Recheck source hashes against accepted integration revision",
+    "Root bounded implementation assignment"
+  ],
+  "inspectionBoundary": "Read-only source/Git/packet inspection. Reviewer performed no writes, browser, Docker, database, network or runtime tests. Root transcribed this disposition from the independent agent message; root did not author the review judgment.",
+  "packetArtifactHashes": {
+    "handoff.json": "4f70be82f851efa2a4463df21557fe08fb856ee83fde03d67048245f7dbbb35f",
+    "handoff.v1.json": "217868c9f6ad99fbc2c408a9ce2aaccce2251fa73b727ff771b4b45034f2ce01",
+    "CHANGELOG.md": "44d3ef1eda7939fa67c3fbef89ca050b5c06cc468386c6a91bbf7675627340e9",
+    "ARCH-03-implementation-packet.v1.md": "2ec722219f24a7c8a70d6f7fe4b7f63d304a5eb4133c0ddde704f0a5acde79ce",
+    "sources.json": "5d1d8c14682d4bd9f2547961bb213f72fddbeb3bad3c1df8a6bfa9e2218fc1cd",
+    "sources.tsv": "b1cb2eff4bb4de7f1053e20e1da83b8e102b74f0c37a4451d3855787c4883c57",
+    "ARCH-03-implementation-packet.md": "757cf8b29f120e514cae6b022235451d20c00ca105b43ec176492a108fa1289d"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "classification": "evidence_packaging_historical_path",
+  "firstArchiveCommandExit": 1,
+  "observed": "Generic archiver dereferenced original v1 handoff path, now occupied by reviewed v2 packet; SHA comparison correctly failed before copying evidence or changing board.",
+  "resolution": "Preserve both versioned packet files and both handoff files byte-for-byte. Archive explicit roots without dereferencing historical path values. The original v1 packet hash is mapped to ARCH-03-implementation-packet.v1.md by the versioned change log.",
+  "productOrRuntimeFailure": false
+}

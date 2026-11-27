@@ -1,0 +1,2338 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-27T23:31:07.372694+00:00",
+  "candidate": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+  "baseline": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+  "reviewedAdapter": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a",
+  "worktreeClean": true,
+  "comparison": "Git tree object ID + file mode/type comparison across complete tracked trees. Only delivery metadata may differ outside exact reviewed adapter scope.",
+  "changedSourceAndAdapterEvidencePaths": [
+    "packages/theia-source/patches/generate.mjs",
+    "packages/theia-source/patches/manifest.json",
+    "packages/theia-source/patches/publication-receiver.js",
+    "packages/theia-source/src/browser/lifecycle.js",
+    "packages/theia-source/src/browser/publication.js",
+    "packages/theia-source/src/browser/session.js",
+    "packages/theia-source/test/draft-recovery.test.mjs",
+    "packages/theia-source/test/lifecycle-pending.test.mjs",
+    "packages/theia-source/test/native-disposal.test.mjs",
+    "packages/theia-source/test/plugin-metadata.test.mjs",
+    "proofs/source-collaboration/adapter/.gitattributes",
+    "proofs/source-collaboration/adapter/README.md",
+    "proofs/source-collaboration/adapter/evidence/BUG-049-author.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-049-component-after.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-049-component-before.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-049-native-artifact-map.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-049-packed.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-049-reviewer-probe-after-author.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-049-reviewer-probe-before.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-050-author.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-050-before-source-hashes.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-050-component-after.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-050-component-before.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-050-native-before.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-050-packed-after.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-051-author.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-051-component-after.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-051-component-before.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-051-delete-probe-after.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-051-packed-after.tap",
+    "proofs/source-collaboration/adapter/evidence/BUG-051-reviewer-before.json",
+    "proofs/source-collaboration/adapter/evidence/BUG-051-reviewer-probe-after.json"
+  ],
+  "deliveryMetadataChangedPaths": [
+    "delivery/board.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/archive-index.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-dependency-verification.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-existing-publication-command.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-existing-publication.log",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-native-disposal-command.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-native-disposal.log",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-plugin-metadata-command.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-plugin-metadata.log",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/artifact-manifest.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/before-native-disposal-command.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/before-native-disposal.log",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/before-plugin-metadata-command.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/before-plugin-metadata.log",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/review.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/setup-manifest.json",
+    "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-source-review/review.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/archive-index.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-366910d-BUG050-diagnostic-dossier.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic.mjs",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/after-alice.png",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/after-bob.png",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/after-rename-alice.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/after-rename-authority.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/after-rename-bob.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/after-rename-source-wire.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/before-rename-alice.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/before-rename-authority.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/before-rename-bob.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/before-rename-source-wire.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/collection.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/gateway.stderr.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/gateway.stdout.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/postgres.stderr.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/postgres.stdout.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/source.stderr.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/source.stdout.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/theia.stderr.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/theia.stdout.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/final-draft-alice.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/final-draft-bob.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/initial-authority.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/native-callbacks-alice.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/native-callbacks-bob.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/native-samples.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/network-operations.ndjson",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/plugin-callbacks-alice.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/plugin-callbacks-bob.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/report.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/responses-alice.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/responses-bob.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/runner.mjs",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-request-0.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-request-1.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-request-2.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-response-alice-0.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-response-alice-1.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-response-alice-2.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-diagnostic/timeline.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-execution.json",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-execution.json.stderr.log",
+    "delivery/evidence/arch02-bug050-native-diagnostic-366910d/tmp/canvas-arch02-BUG050-rename-execution.json.stdout.log",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/archive-index.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.mjs",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug049-review/lifecycle-delete-probe.mjs",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/after-dependency-verification.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/artifact-manifest.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-after.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-before-8fc5426.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/deletion-after.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/draft-recovery-command.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/draft-recovery.log",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/history-command.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/history.log",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/lifecycle-pending-command.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/lifecycle-pending.log",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/review.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/setup-manifest.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-before-8fc5426-command.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-before-8fc5426.log",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-command.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding.log",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-deletion-command.json",
+    "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-deletion.log",
+    "delivery/evidence/arch02-build-366910d/archive-index.json",
+    "delivery/evidence/arch02-build-366910d/build/Dockerfile.gateway.used",
+    "delivery/evidence/arch02-build-366910d/build/Dockerfile.source.ignore.used",
+    "delivery/evidence/arch02-build-366910d/build/Dockerfile.source.used",
+    "delivery/evidence/arch02-build-366910d/build/Dockerfile.theia.ignore.used",
+    "delivery/evidence/arch02-build-366910d/build/Dockerfile.theia.used",
+    "delivery/evidence/arch02-build-366910d/build/gateway.log",
+    "delivery/evidence/arch02-build-366910d/build/result.json",
+    "delivery/evidence/arch02-build-366910d/build/source-manifest.json",
+    "delivery/evidence/arch02-build-366910d/build/source.log",
+    "delivery/evidence/arch02-build-366910d/build/theia.log",
+    "delivery/evidence/arch02-build-366910d/tmp/canvas-arch02-build-366910d.txt",
+    "delivery/evidence/arch02-build-366910d/tmp/canvas-arch02-foundation-366910d.txt",
+    "delivery/evidence/arch02-composition-366910d/archive-index.json",
+    "delivery/evidence/arch02-composition-366910d/tmp/canvas-arch02-bug048-review/review-combined-8cbc44f.json",
+    "delivery/evidence/arch02-composition-366910d/tmp/canvas-arch02-bug048-review/review-initial-a3813c5.json",
+    "delivery/evidence/arch02-composition-366910d/tmp/canvas-arch02-bug048-review/review-observer-8cbc44f.json",
+    "delivery/evidence/arch02-composition-366910d/tmp/canvas-arch02-bug048-review/review-repair-87e3562.json",
+    "delivery/evidence/arch02-composition-366910d/tmp/canvas-arch02-integration-review-366910d/review.json",
+    "delivery/evidence/arch02-composition-366910d/tmp/canvas-arch02-integration-review-a3813c5/review.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/archive-index.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/before-source-manifest.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/BUG-051-assignment.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/authored-regressions-command.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/authored-regressions-direct-command.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/authored-regressions-direct.log",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/authored-regressions.log",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion-command.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.log",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.mjs",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/lifecycle-delete-after.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/review.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/source-manifest.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/unchanged-probe-command.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/unchanged-probe.log",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/lifecycle-delete-before.json",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/lifecycle-delete-probe.mjs",
+    "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug050-source-review/review.json",
+    "delivery/evidence/arch02-native-366910d-complete/archive-index.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-BUG049-dossier.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-BUG050-observation.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-authority-dossier.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal-execution.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal-execution.json.stderr.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal-execution.json.stdout.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/application-database-role.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/atomic-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/bootstrap-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/concurrent-crlf.ts-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/concurrent-identity.ts-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/collection.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/gateway.stderr.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/gateway.stdout.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/postgres.stderr.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/postgres.stdout.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/source.stderr.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/source.stdout.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/theia.stderr.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/container-logs/theia.stdout.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-alice-draft.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-alice-native.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-alice-responses.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-alice.png",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-bob-draft.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-bob-native.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-bob-responses.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-bob.png",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/failure-database.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/formatter-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/native-atomic-alice.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/native-atomic-bob.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/network-operations.ndjson",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/q_248817616cf3_alice_atomic.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/q_248817616cf3_alice_save.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/q_248817616cf3_bob_atomic.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/report.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/report.partial.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/runner.mjs",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/save-barrier-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/single-keystroke-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/single-keystroke-undo-input-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/single-rename-history-consistency.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-0.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-1.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-10.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-11.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-12.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-13.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-14.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-15.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-16.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-17.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-18.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-19.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-2.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-3.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-4.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-5.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-6.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-7.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-8.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-request-9.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-0.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-1.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-10.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-11.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-12.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-13.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-14.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-15.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-16.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-17.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-18.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-19.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-2.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-5.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-6.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-7.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-alice-8.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-bob-3.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-bob-4.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/source-append-response-bob-9.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-normal/topology.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-positive-dossier.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-projection-capture/report.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-projection-capture/source-mounted-files.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-projection-capture/theia-mounted-files.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-release.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-source-state/commit-page-0.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-source-state/projection-wire.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-source-state/report.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-366910d-source-state/snapshot-wire.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-BUG049-artifact-map.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-core-verification-366910d.json",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-independent-366910d.mjs",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-preserve-projection-366910d.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-preserve-projection-366910d.mjs",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-preserve-source-366910d.log",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-preserve-source-366910d.mjs",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-record-command.mjs",
+    "delivery/evidence/arch02-native-366910d-complete/tmp/canvas-arch02-stop-366910d.txt",
+    "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-366910d-normal-execution.json",
+    "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-BUG049-artifact-map.json",
+    "delivery/evidence/arch02-native-366910d-initial/failure-alice-draft.json",
+    "delivery/evidence/arch02-native-366910d-initial/failure-alice-native.json",
+    "delivery/evidence/arch02-native-366910d-initial/failure-alice.png",
+    "delivery/evidence/arch02-native-366910d-initial/failure-bob-native.json",
+    "delivery/evidence/arch02-native-366910d-initial/failure-database.json",
+    "delivery/evidence/arch02-native-366910d-initial/report.json",
+    "delivery/evidence/arch02-native-366910d-initial/runner.mjs",
+    "delivery/evidence/arch02-native-366910d-initial/single-rename-history-consistency.json",
+    "delivery/evidence/arch02-native-366910d-initial/source-append-request-19.json",
+    "delivery/evidence/arch02-native-366910d-initial/source-append-response-alice-19.json"
+  ],
+  "adapterExactMatches": [
+    {
+      "path": "packages/theia-source/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "07e6e472cc75fafa944e2a6d4b0f101bc476c060"
+    },
+    {
+      "path": "packages/theia-source/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "fd35526599bb60853a43fc11aeae579c28b78c5a"
+    },
+    {
+      "path": "packages/theia-source/patches/NOTICE.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ce98cbbde874c8a9e6943f1dab2e4aeed7e150d0"
+    },
+    {
+      "path": "packages/theia-source/patches/apply.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ce793e1beb1a6afdb7dab1510c664e10ddf71dc5"
+    },
+    {
+      "path": "packages/theia-source/patches/generate.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "607ba8d41dfe7381e25e2c8c6395ad952fd15321"
+    },
+    {
+      "path": "packages/theia-source/patches/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1dd3d6b591888fa988e2571b8415d90174b8c76f"
+    },
+    {
+      "path": "packages/theia-source/patches/publication-receiver.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "175ed7a243b6f20d14b17aff8789a9487d05cc52"
+    },
+    {
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "daff8879e1214e2ca81d5535efa1ff82e49b221b"
+    },
+    {
+      "path": "packages/theia-source/src/browser/file-service.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "28b6584ce23474d65f87d30f6b032eb3e304e958"
+    },
+    {
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "891b145c0855a06f2cea441f0eb656ab47a1c95b"
+    },
+    {
+      "path": "packages/theia-source/src/browser/history.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "0591ad9557ca5acfe468ad8c5d9163ee9bf61b82"
+    },
+    {
+      "path": "packages/theia-source/src/browser/lifecycle.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "4bd4141700c55230bbccf1a18e798487b93179e6"
+    },
+    {
+      "path": "packages/theia-source/src/browser/model.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "96c219e1c2a29548bb1debe0727c03ecd31832ee"
+    },
+    {
+      "path": "packages/theia-source/src/browser/pending-store.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ee71608638698016b280794457171dd167e37374"
+    },
+    {
+      "path": "packages/theia-source/src/browser/proof-controls.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "57b24b2d35f329ffe620671308452d8eba8dbf79"
+    },
+    {
+      "path": "packages/theia-source/src/browser/proof-observer.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a3b8fa2b898ad986a77ee3a9777fa6e5e62af2b5"
+    },
+    {
+      "path": "packages/theia-source/src/browser/publication.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6eeba2e53755536ac64a087c634cbd84a968add2"
+    },
+    {
+      "path": "packages/theia-source/src/browser/session.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8b73c4cb2ab420b7cb0a2fe9b7092996cd960e3d"
+    },
+    {
+      "path": "packages/theia-source/src/common/positions.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6cdb538ee04a9668ebb7cada703cedfef7757bb0"
+    },
+    {
+      "path": "packages/theia-source/src/common/proof-variants.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "47fae49621e45343f906137fcc58fd3b87b30c6f"
+    },
+    {
+      "path": "packages/theia-source/src/node/backend-module.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "241a261f242b696d08ec1c043be97572e0f3d7ab"
+    },
+    {
+      "path": "packages/theia-source/test/bulk-admission.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "68e37d7d683da212d505955b176e9ce50ac9b927"
+    },
+    {
+      "path": "packages/theia-source/test/connection-status.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "002387ca3e1d7b0790c507d20745aee9d9e51603"
+    },
+    {
+      "path": "packages/theia-source/test/draft-recovery.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "4be8a69619e4e03685874e065babe58890fb4df5"
+    },
+    {
+      "path": "packages/theia-source/test/formatter-rejection.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "fcf73d2f7a8e892ad5b7bfd37621af4e85298779"
+    },
+    {
+      "path": "packages/theia-source/test/history.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8fd35a31acbb8b8e62bed352217d7802c9c8bd75"
+    },
+    {
+      "path": "packages/theia-source/test/lifecycle-pending.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "da026ec3c55406287619b912e936d6681d541a9f"
+    },
+    {
+      "path": "packages/theia-source/test/model-reservations.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "0f89015da51d48f269fda58cfce45282661af1d3"
+    },
+    {
+      "path": "packages/theia-source/test/native-disposal.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "2cc17f623b29e10198ca15276c84b38c55e02331"
+    },
+    {
+      "path": "packages/theia-source/test/plugin-metadata.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "dcfb357cd8f0b85e6e26676c33de80377c0e0ae0"
+    },
+    {
+      "path": "packages/theia-source/test/plugin-publication.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e026435e40537bdbb562d2a81670c727a3308008"
+    },
+    {
+      "path": "packages/theia-source/test/positions.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1acf6e926337aac92bffa98e2c56d62aa6869576"
+    },
+    {
+      "path": "packages/theia-source/test/proof-observer.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "4246688deb6357ad635167cace71d2c660620f7d"
+    },
+    {
+      "path": "packages/theia-source/test/reference-lifecycle.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6b6b84afe145447eb11cd35b53f934402f790501"
+    },
+    {
+      "path": "packages/theia-source/test/replicas.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6adc2e88a0ee5627fa067ec60102cf8aa134425d"
+    },
+    {
+      "path": "packages/theia-source/test/semantic-updates.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "4ed40dfb108f86bb93922bf130245948df7a1481"
+    },
+    {
+      "path": "packages/theia-source/test/widget-acquisition.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "cf1ef103a8da6c1133ca068e0e149b5d8f174a91"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "c2ee1585ffa158ec869573151caedc39e49a08ed"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "dfa947641e9c4efe6338675ad23347b7b6501c95"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-045-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "086f416b46abca5723326989660ab037f3b2c3d4"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-045-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "279dfd20777859bdde1a498808260ef695bbc7fd"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-045-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "75d4c4c900237e3c12a19098cd14f87373eda2da"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-045-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a9992a1b99ea96a9e09d67d2f0fe80704e1b3857"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-046-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e86b63b79c25a2c6071efe8a0dbea74f609e01b9"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-046-component-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e3881f098dd9ae07d178f6c66073a20627612e68"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-046-component-before.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1b0a9c7d7b8924d8b9663dea628df5faabc3dbc1"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-046-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "144e61a2d612aa55d0238aa0380e0f430b25f33b"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "05d534bc337f0425e509ca1afbcb9ec0f11c805e"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e933e3a3938fdd66d2784ffe03ba71c681e7678a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ada0e5c6f39651863e71e28b58ace93828e6043c"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-component-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "865bb1fa285d4984b7c1274d8eeac6e1187383ac"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-component-before.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "fa3042a8f4e01b815ce838c9225c1c626f63440a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "cc58dbd09b3fcf8752117350bafb91056fae6a6e"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-admission-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "bf8e5149149acf36934433fef7ceb82db7cb6ce8"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-admission-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "fe03d07252b8b94fd9fbd0a04f32d973a2fad942"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "105047edb4a47cefb9c6bd6dd60bb70089afb512"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-captured-wire.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "58aa4adc1c8df5ab514bbcb9991ae5302f2dfb0f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-component-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a290d76c0edbb178d53e804e0c0b55fed501db10"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-component-before.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "67067769b3534e34e052ce231ae60847b536f55d"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-native-base-after.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "b3d58a43bd8bdeefc88ace69d9f96604e1202e32"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-noop-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "9f9c24fc0419a4445a99ed36ebc9dcc9874344f9"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "3b1a4aa0f0274e980b71b479b1bfc782eaea059e"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "0d961b3b925047fc1ee78389a2d97f31ce26fc8d"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-component-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "3950540370444d9817b9bde0b35833b1ad97dc0b"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-component-before.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "90f0d88e466a10fcb849faea0ac40401cdcdbd15"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-native-artifact-map.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1b3d2003ce777c13c020cb78c97b5caf53109441"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "d488c8dc1787ad74df7147ddb7f75d4e1945f81c"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-reviewer-probe-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "d355b8a27ae77600ad4107c2a342672c5104ddf1"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-reviewer-probe-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "c45dadb87fa0d9f395e246b059bcabbb727eb5ba"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ffc9d279073d568019cbcc478a5c413ece508cc0"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-before-source-hashes.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e23b3918f4a3400cbfecfeb74e04cbdeb8dfae90"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-component-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ddf9bbe279804b5cb94643f2ccebe6b7b8fd8857"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-component-before.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "d1a668e3933e1281b2a9a84d65e8e40c35a77ff8"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-native-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "35ab23e9d2ceec4ebf8208c0270f9b09dd9a9484"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-packed-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "2a9a7b29463daef3f82753da920100f177ccd28f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ddcf6bb75305b2fa0c9b3f1ef62dbaf664d5b70c"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-component-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "66548bc20c82926150793a7ceae1ff8ac2138f4d"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-component-before.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "05204939355b84adf564bb3cc6206f5d6a066f57"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-delete-probe-after.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "093b8166651f2e911a524d32bb94ad40b4b6f578"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-packed-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "2d5f96c0f78212b44e723447bd6ea26df1ffc567"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-reviewer-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "4e7b7e89f4a07eba9ab1daad84e674f14e1aacb9"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-reviewer-probe-after.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1679db446a5fc55c73b5a7268ac989dd60aa8ff6"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/checkpoint-tests.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "d1f4b1f984d376b33406dd6287fdb695b70e8176"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/checkpoint.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "9af2d2d8491f8df354986de9e1feab5624fec057"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/compound-eol-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "74e871c28142362311789d5ecdd87def89a76084"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/eol-lineage-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6de3438e4d0f0aa3b6092a24b4ee11bb57dd6112"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/history-typing-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1b8ea63c06f249105e7aeb94ef13c429bc13efad"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/lifecycle-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "9d7262c75e5bf7d3f7f4e3433c9b42fa1ede2ded"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/lifecycle-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8c5b8a31bbd30ac8446d5385ed36b086ea4d8977"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/position-regression-after.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "bf8ac8a5c4a684a5f5c4a1130d7c82cf3bf3bdd2"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/position-regression-after.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8102339f098af33fc621d1f96113cc8a417b5583"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/position-regression-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "cb5bcc0acc92a186cab5219fe8ec2be435917c8f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/position-regression-before.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "13fb56f340fd3496d1dd6bebabee2f8add9e5fbc"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/proof-observer-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "226879cfb51c0409994017471b7db4e8cdf15ef4"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/proof-observer-ordinary.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "b8f1e549d71c40579fadac06654744404794f81f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/proof-observer-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1480948bd9a012c207a6d3ebb94f29f3610f00f7"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/repeated-quarantine-after-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "3a7dbf785409fc4f0e0b4758d7e5a361987104e2"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/repeated-quarantine-before.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e933039a5bce60e7cfe6982b77ed335bc8336fd9"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/repeated-quarantine-before.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "95e15289eab6ea1f0d2a767148e5c09c98676710"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/retention-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "de2e234e3bcb49bb75283fdbd08e513c0ff8327c"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/retention-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "58c149d230265f710a9355b547639e50e277f9a5"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/review-repairs-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "7da07d94ddb0ecf4251f71b8047010314d1df8ce"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/review-repairs.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6dcbe704175a67a3547c7327db0b46fc0108f2de"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/variants-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "4b01b5c2db1b546c58d825705fd5461a9f41381d"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/variants-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "eaa1fd55c75b529fd532532e8179d6b7002f6130"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/widget-author.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a1088f8771de25e3d45b974049fd7fd1c751af08"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/widget-ordinary-attempt1.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "f32cabb4ddf3235b160ad2dc46ef93ca4a698ecb"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/widget-ordinary-attempt2.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "0f3b2a57e947c94948526ca29cbe02c56f34649f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/widget-packed.tap",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1192ed70d3678c55d64a5911551b48215d441432"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/proof-extension/extension.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "53bc8e3ceb6f5f7ed4d8a84fd8b2b9bbfea21e84"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/proof-extension/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "d0ca70776183ab96167be0ee53839f6d022cb8e3"
+    }
+  ],
+  "baselineExactMatchesOutsideAdapterAndDelivery": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "b48a850e7900ecde73ff615e1ac807cd0dd2040d"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a3b35e12ab0f9858bf0252d888e52d9f09db742d"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "657fc08b88cec0dd51c1ac52fe99f1159526987c"
+    },
+    {
+      "path": ".npmrc",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "9cb4d142fd8709a1dedd7ae26bcf2401293e081f"
+    },
+    {
+      "path": ".nvmrc",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ce62013c39aed63f656bb7ae41bdd45d81163ffe"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "541789b20b692462dc9af895e08dec6cae328b7a"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "bdcb06b91ba953bb90a1a2536d78fe24647aff2a"
+    },
+    {
+      "path": "apps/delivery/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "0cfbd01b7b7c520389519398e2f95e31134df6b3"
+    },
+    {
+      "path": "apps/delivery/app.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "dad37ec1bf433a0eeb69615d33d2e126ee066a30"
+    },
+    {
+      "path": "apps/delivery/browser-check.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "7fdc0d2fb2b1f230585726d48158d4075794908a"
+    },
+    {
+      "path": "apps/delivery/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "3d5361d8dcaa0d3d13bb6f0ebe0f119c8663fed2"
+    },
+    {
+      "path": "apps/delivery/server.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8940742886927d3070c50a6e846448203f9159a5"
+    },
+    {
+      "path": "apps/delivery/styles.css",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ed3371b38047911495fe43449d6d7e8a5f2bd6e8"
+    },
+    {
+      "path": "apps/theia/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "935e29c2835441ac2ebe9cd1490a91d02208eeb9"
+    },
+    {
+      "path": "apps/theia/.npmrc",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "747961169adfef6a8ecd86f148d79763d0897d5f"
+    },
+    {
+      "path": "apps/theia/Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "dc0aabea364b13929c011f045306149ae4ad5c5a"
+    },
+    {
+      "path": "apps/theia/Dockerfile.dockerignore",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a9994a6780fab06ae05ccf1269f13ac05791a1d4"
+    },
+    {
+      "path": "apps/theia/esbuild.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "00d015f1a97a20ac76c6797aeaeeee67ee2ee684"
+    },
+    {
+      "path": "apps/theia/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "205ca2f339890a1a7b7942e75daaf8c1aafbba00"
+    },
+    {
+      "path": "apps/theia/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "fdd8dff66280f9619bdf51cc5c3eb93f32c4890e"
+    },
+    {
+      "path": "apps/theia/source-entrypoint.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6ac3f79375777179752c8e7e82e1f62f16e91f84"
+    },
+    {
+      "path": "docs/architecture-contracts.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "b3e4716df2b10f2d3c8907a8f0f699e699bfda46"
+    },
+    {
+      "path": "docs/build-specification.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "61b227bdce1cf9c4da73e8bfe57fef1d5aef7083"
+    },
+    {
+      "path": "docs/delivery-operating-system.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "262dd2e600a4776c74d08157e5b3e4212a12e9e3"
+    },
+    {
+      "path": "docs/evaluation-protocol.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ed24da172dff2956c0dc7fe8ad116af15992d805"
+    },
+    {
+      "path": "docs/evidence/foundation-candidates-initial-2026-11-27.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "0b9952ae91ba7a3eb3f06ede67e3466a8db6be12"
+    },
+    {
+      "path": "docs/evidence/foundation-packages-2026-11-27.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "70c136fce3dbcc55b65e66d37293fc0d344b87a3"
+    },
+    {
+      "path": "docs/foundation-audit.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e89ef21bdad6ffe038f34f9729ce5d6366da5948"
+    },
+    {
+      "path": "docs/product-research.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1a1b3bb08e92674a6cfd2f7a89d2264ea68e6904"
+    },
+    {
+      "path": "docs/proofs/ARCH-01.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "c81fb5ac852c426c41783d210829ba7f8bd8a67e"
+    },
+    {
+      "path": "docs/proofs/ARCH-02-dependencies.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ef89a4e4c14754177706f6260034324b97a08098"
+    },
+    {
+      "path": "docs/proofs/ARCH-02-implementation-packet.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "fb7ba2c253fe49383c5671ed4b30e8e31de864a1"
+    },
+    {
+      "path": "docs/proofs/ARCH-02-runtime-packet.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a5fe26ac4e720bb053ccf704430f3d31560e6a11"
+    },
+    {
+      "path": "docs/proofs/ARCH-02-source-review.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "5eb3d1cae0f9eca824c4790ef4a762b04fcc887e"
+    },
+    {
+      "path": "docs/proofs/ARCH-03-fault-seams.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "3bee1764f7e5954644650e1cde009c071cfc088a"
+    },
+    {
+      "path": "docs/source-protocol-v2.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ebf745e1a1f1f006f11ba9ec789c7023e225b859"
+    },
+    {
+      "path": "evals/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "870404b4d95b699fe1426325c76eee2a951871d8"
+    },
+    {
+      "path": "evals/acceptance.schema.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "582431efb3af1dee642be244bd88864191538257"
+    },
+    {
+      "path": "evals/acceptance.v1.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "00823f4f9ed278aff88c5e5a60861765bb9e0ea7"
+    },
+    {
+      "path": "evals/catalog.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "d1a49c464538b9cf92e799fb42f177ae7203590b"
+    },
+    {
+      "path": "evals/validate-catalog.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "b85e0b4a26a65f88541b740c9cdccc573358e8a1"
+    },
+    {
+      "path": "fixtures/csv-export/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "07cd13a8efcee8c1f9bfd8ac1a6c9a8baf97f667"
+    },
+    {
+      "path": "fixtures/csv-export/instruction.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "12070b6bc3d2a9adf6e5474e0b751f7237a816bc"
+    },
+    {
+      "path": "fixtures/csv-export/reference/solution.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "7e3838d9c4f93e2632b349daaf3106d17db7b7e5"
+    },
+    {
+      "path": "fixtures/csv-export/task.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "da3996e297ec3f7fde0c05ffa96ee44906783410"
+    },
+    {
+      "path": "fixtures/csv-export/tests/oracle.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "268dee59ccfb99af145153070052187c27f211dc"
+    },
+    {
+      "path": "fixtures/csv-export/verifier/csv-parser.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6c10f2ecbc837810ccab1123ac6fdfc4e770fdf0"
+    },
+    {
+      "path": "fixtures/csv-export/verifier/oracle.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "b06e1822eacb8631ceb72be3d6f977b0bf2c86b1"
+    },
+    {
+      "path": "fixtures/csv-export/verifier/verify.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "71f70c4e29b2418ded15ac31884a54d35e46f0e7"
+    },
+    {
+      "path": "fixtures/csv-export/workspace/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "02295725d3c369ee4c8e96889f018707bb5b2c63"
+    },
+    {
+      "path": "fixtures/csv-export/workspace/src/app.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "cd4d98272ddf066f5f295fe0b45fd34c17a51221"
+    },
+    {
+      "path": "fixtures/csv-export/workspace/src/records.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6217f8b30174b9fa75752dd5685e41acaa42576c"
+    },
+    {
+      "path": "fixtures/csv-export/workspace/test/baseline.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "50ef89af3dbe5d7f1d3f0f3334d6d9448e382180"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1917483b664dae873787fa42da701f9b72b3fc5a"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "76a988cfd86e87c2cfb036a76ea1adf505cbe0e7"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6c56a9403db9b8f0549c813de062d005fb84f951"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "f51072d0eea0e836cf153160f0865fb1e14e93c1"
+    },
+    {
+      "path": "packages/contracts/src/source-v2.ts",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "12d69be8d9b72882b18579f5391209554771e9ab"
+    },
+    {
+      "path": "packages/contracts/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a6c86b314c86199cde2578a7139decd5c63150a5"
+    },
+    {
+      "path": "packages/contracts/type-tests/identities.ts",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "67322aa0b17d85d5ee034957cd6bbb238ab0b90c"
+    },
+    {
+      "path": "packages/contracts/type-tests/source-v2.ts",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a7dd9ed11f683e1705ddf18c4d9b4be299e05c9c"
+    },
+    {
+      "path": "packages/contracts/type-tests/transactions.ts",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "0a082b94ff63ad4c371347923a39a24f32a43941"
+    },
+    {
+      "path": "packages/source-runtime/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "cde7dab6663ca875cf12bc60636f92ca63900462"
+    },
+    {
+      "path": "packages/source-runtime/index.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "f34e1a4876b15c9a3e133e70c3444278ebe08e32"
+    },
+    {
+      "path": "packages/source-runtime/index.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "6224ddb5ff0dde96bf1bea2ff9b21c9b2e614a50"
+    },
+    {
+      "path": "packages/source-runtime/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "398c5ee542f5c1608953f621f636f31a60a1b51f"
+    },
+    {
+      "path": "packages/source-runtime/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "94c6a1c573a3ccd54a46209bb80d8e0ec0e773e5"
+    },
+    {
+      "path": "packages/source-runtime/test/runtime.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "0ba44dc44e05cd67c0246b8ec8e8855bae1ef700"
+    },
+    {
+      "path": "proofs/source-collaboration/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "465905636c7056f436f6d6aaed87e7f6b11174bd"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "92972f693af85e89b29e9270ad8853cd8bb1bb82"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "ef4d9ec8c8cc26db208b99c8913079b08ab2faee"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/gateway.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "2f4b159c5dd344e42c682cd7c28dd4cde83a520e"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/gateway.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e465aab53ab67eff7758b576cac9cca6ee16e4a1"
+    },
+    {
+      "path": "proofs/workspace-routing/.dockerignore",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1928fa9d77487bd5fd03f2616ebffab318ca78e4"
+    },
+    {
+      "path": "proofs/workspace-routing/.gitattributes",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "71ce292c383df8aad240e79159a31713da0a8267"
+    },
+    {
+      "path": "proofs/workspace-routing/Gateway.Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "56d7fa8b027c1e63216af66ca811b1f4513c278c"
+    },
+    {
+      "path": "proofs/workspace-routing/browser.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "33384495604ba6f1979cc62615cc2a295611cbdb"
+    },
+    {
+      "path": "proofs/workspace-routing/entrypoint.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8a350b2033a84488707c6863606d794c6c9e7261"
+    },
+    {
+      "path": "proofs/workspace-routing/extension-inventory.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "107e90ca06c160633905024c35ec13bc90ca87e1"
+    },
+    {
+      "path": "proofs/workspace-routing/fetch-extensions.py",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "2da1456e12353546ab61408a9d73683bad5d5f11"
+    },
+    {
+      "path": "proofs/workspace-routing/fixture/.theia/settings.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "afbbfec876cde66dff5996dba1391062f4c1c3f9"
+    },
+    {
+      "path": "proofs/workspace-routing/fixture/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1cb02495b596db52fbcc69a09ac0fe3955536560"
+    },
+    {
+      "path": "proofs/workspace-routing/fixture/app.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "f39282abe44d0feab1b21a5f53cea820846a3803"
+    },
+    {
+      "path": "proofs/workspace-routing/fixture/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "4eb8ed85d3e392e1a5a203a4321a0e61fb71eb74"
+    },
+    {
+      "path": "proofs/workspace-routing/gateway.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "48209aaf342f9470df47ab37e20617e7af6d75e1"
+    },
+    {
+      "path": "proofs/workspace-routing/logged-process.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "efb1102aff03b80aae66b60bbe88934692df9dad"
+    },
+    {
+      "path": "proofs/workspace-routing/notices/typescript-LICENSE.txt",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8746124b277914d0f0fd9cf4aef2ed3b587143d9"
+    },
+    {
+      "path": "proofs/workspace-routing/notices/typescript-ThirdPartyNoticeText.txt",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "a857fb3ce77c3b43c145f94aa8d910c7791394a5"
+    },
+    {
+      "path": "proofs/workspace-routing/proof-extension/extension.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "2b1cb3a66b1d02e66f5bca759beccff45cab1dda"
+    },
+    {
+      "path": "proofs/workspace-routing/proof-extension/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "32a487fd6f4d65e7af6d7472a8ea834936560354"
+    },
+    {
+      "path": "scripts/audit/foundation-packages.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "bba7cf128eea0acbc81be84f40613a381bb5cfcd"
+    },
+    {
+      "path": "scripts/board.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1e2d8ba9899d0e24518f1c74c1876043c3d8f798"
+    },
+    {
+      "path": "scripts/build.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "aedaee730c4b0f7044038f7d9babff4c1064d5c3"
+    },
+    {
+      "path": "scripts/lib/delivery-policy.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "f5c836ac38f8d63c0b3c024117ae1b8be8089c5a"
+    },
+    {
+      "path": "scripts/lib/evidence-output.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "7de6c29c06b1dcd55448bb6f02ecb9baa9c8de89"
+    },
+    {
+      "path": "scripts/proofs/build-theia.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "3186e10bf8ef69d4c80ae5e8adf3479f666aa564"
+    },
+    {
+      "path": "scripts/proofs/check-routing.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "f459bb0354e09fa6bc05a745e0d85d46a22159ad"
+    },
+    {
+      "path": "scripts/proofs/logged-process.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "124889688bd3641d51bbe812e9e901ed28d0a604"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-build.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "9bd2727b52895bded2c53e774377418b0f7ced6a"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-fixtures.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8ad6851147c97cec4582fde0a5235f7b2c4d48d3"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-ownership.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "8dca9444eb35e2ae80c3b27fdb7a1c9b13be41d0"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "d00c22631d33cc6b8d0fdb40ab52e46ef9417c5d"
+    },
+    {
+      "path": "scripts/proofs/workspace-routing.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "49d20c0defb1c346cadffbdf88afba6bc9a776e9"
+    },
+    {
+      "path": "scripts/record-check.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "91e4a6396dffb50a81632bc0e8f7346c9c2a3ad8"
+    },
+    {
+      "path": "scripts/serve-delivery.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "19641929a167d358e2a224715d1673c6c7de298b"
+    },
+    {
+      "path": "services/source/.npmrc",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "c7d351733b3be766847fabaa08cad86a2e746c5c"
+    },
+    {
+      "path": "services/source/Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "dd7451325c0e32abd49b09cadec2cb84555b4443"
+    },
+    {
+      "path": "services/source/Dockerfile.dockerignore",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "b608d37ca635eb50a9cc7182758296eaed5b77f0"
+    },
+    {
+      "path": "services/source/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "4e85241f2869f1933e19a9a0b17ed3e173613914"
+    },
+    {
+      "path": "services/source/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "032dea54d9d4e3a3f6a120a72395a93273d8eecd"
+    },
+    {
+      "path": "services/source/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "951c0efb16f9ca74a45722004376115323ac2976"
+    },
+    {
+      "path": "services/source/src/authority.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "936b4e52c84e4fd5d663316001a77f79294c652e"
+    },
+    {
+      "path": "services/source/src/candidate.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "57187e6e821b8ac71b1c1224fc51845ee1d5b67c"
+    },
+    {
+      "path": "services/source/src/cas.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "64313e067c600c6dbb50342f03a5ee7b76e60544"
+    },
+    {
+      "path": "services/source/src/errors.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "7f981db4a9919872abebdf6f7254cbe1b20a6b98"
+    },
+    {
+      "path": "services/source/src/main.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "b4bb388ed41252c3ee7b685fa80490ba8d7cf21c"
+    },
+    {
+      "path": "services/source/src/projector.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "632d8f9df3b4df49d8df8ca79f55385c7553e9e4"
+    },
+    {
+      "path": "services/source/src/schema.sql",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "11a8616fc05f4b8ab6d885b97f47ab618c7ef899"
+    },
+    {
+      "path": "services/source/src/server.js",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "fcd9bdaece615edaea01fb5fe272302bcf9fad26"
+    },
+    {
+      "path": "services/source/test/candidate.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "54f46c2e9256976c59b5b67994ae4e7e5490c5e0"
+    },
+    {
+      "path": "services/source/test/consumer-types.mts",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "481887de74bba6429b815d41f3e4cbd31c7c5fb7"
+    },
+    {
+      "path": "services/source/test/integration.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "d5fd25af5cc870733483385883f73fea687ffab3"
+    },
+    {
+      "path": "services/source/test/packaging.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "cd28e8fcf7ae259574eb307698c77a0f2a745e0f"
+    },
+    {
+      "path": "services/source/test/page-budget.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "3cb483976378ffdee93dc11b8d920416a6cfa96f"
+    },
+    {
+      "path": "services/source/test/run-owned-proof.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "68c0b08c902e0f59be7adcc47c99aa993ac636a1"
+    },
+    {
+      "path": "tests/contracts/boundaries.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "1497516b2be27ce48589d683c38a72a72e1d307f"
+    },
+    {
+      "path": "tests/delivery-policy.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "5eee1a57b76a80d3200b11d2a72c0aa951440043"
+    },
+    {
+      "path": "tests/evidence-output.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "e0d783a327267e83a0580ec9d128ed97c684fac4"
+    },
+    {
+      "path": "tests/governance-regressions.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "gitObject": "76327f892842715b938f34bc3a14b4d4f56ec03d"
+    }
+  ],
+  "retainedIndependentArtifactVerification": [
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/after-dependency-verification.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-dependency-verification.json",
+      "expectedSha256": "41c209888225560bf139e8ba788a62cdd834162246b42def9ca458834f1f00a7",
+      "actualSha256": "41c209888225560bf139e8ba788a62cdd834162246b42def9ca458834f1f00a7",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/after-existing-publication-command.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-existing-publication-command.json",
+      "expectedSha256": "cc1d8fd53ed97acd35dc23a22d4172543677bb4873ec292cbeaf45c53dcce1c3",
+      "actualSha256": "cc1d8fd53ed97acd35dc23a22d4172543677bb4873ec292cbeaf45c53dcce1c3",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/after-existing-publication.log",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-existing-publication.log",
+      "expectedSha256": "05ed86221779c458819ebd4929961879457b82478ef8d8dd4b93aaac62544803",
+      "actualSha256": "05ed86221779c458819ebd4929961879457b82478ef8d8dd4b93aaac62544803",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/after-native-disposal-command.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-native-disposal-command.json",
+      "expectedSha256": "bc451e7a968e0e94ae35275532f0855649fed667a1fcc5c32dda79d80a61d526",
+      "actualSha256": "bc451e7a968e0e94ae35275532f0855649fed667a1fcc5c32dda79d80a61d526",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/after-native-disposal.log",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-native-disposal.log",
+      "expectedSha256": "53647be26e605c307ae8c00a459b3a77b65e5deeb2ec2064bdf416298d430656",
+      "actualSha256": "53647be26e605c307ae8c00a459b3a77b65e5deeb2ec2064bdf416298d430656",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/after-plugin-metadata-command.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-plugin-metadata-command.json",
+      "expectedSha256": "33c2053b1de170fd5ee5d3b981e7879d5c2cd9926e0bd1d8dc2a668babf9b672",
+      "actualSha256": "33c2053b1de170fd5ee5d3b981e7879d5c2cd9926e0bd1d8dc2a668babf9b672",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/after-plugin-metadata.log",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/after-plugin-metadata.log",
+      "expectedSha256": "877fb0a8bda68f264ade7a542624e94b3fa3f21c8abf4256e090c96a2d4dadfe",
+      "actualSha256": "877fb0a8bda68f264ade7a542624e94b3fa3f21c8abf4256e090c96a2d4dadfe",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/before-native-disposal-command.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/before-native-disposal-command.json",
+      "expectedSha256": "17b61bdeb8719d188b9d5b023ee7abc21cf25390e56239da6d1d7c81203b50d1",
+      "actualSha256": "17b61bdeb8719d188b9d5b023ee7abc21cf25390e56239da6d1d7c81203b50d1",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/before-native-disposal.log",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/before-native-disposal.log",
+      "expectedSha256": "f3b2c4bb6e01659d03069bade463b24969075b2c025c2989a5fca27775599556",
+      "actualSha256": "f3b2c4bb6e01659d03069bade463b24969075b2c025c2989a5fca27775599556",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/before-plugin-metadata-command.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/before-plugin-metadata-command.json",
+      "expectedSha256": "bfacf53dc46fae5572c5d1cc7e4cc372fbe6b1168567ceeaaec48fda211e830c",
+      "actualSha256": "bfacf53dc46fae5572c5d1cc7e4cc372fbe6b1168567ceeaaec48fda211e830c",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/before-plugin-metadata.log",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/before-plugin-metadata.log",
+      "expectedSha256": "4aab57503c3a9317f0c00c91ca0c95fb96df60611241efdf00f43755cf10a36f",
+      "actualSha256": "4aab57503c3a9317f0c00c91ca0c95fb96df60611241efdf00f43755cf10a36f",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/review.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/review.json",
+      "expectedSha256": "e3c49c04aa8e26a762eaf83c4f898cdf05ef7c5ffbc2d9a6aac094e2932ef130",
+      "actualSha256": "e3c49c04aa8e26a762eaf83c4f898cdf05ef7c5ffbc2d9a6aac094e2932ef130",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-independent-8fc5426/setup-manifest.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/setup-manifest.json",
+      "expectedSha256": "eaa93bf25d9f1ef9a8a9ef4feecce9c6ade1321fc98ea35aab97207005617361",
+      "actualSha256": "eaa93bf25d9f1ef9a8a9ef4feecce9c6ade1321fc98ea35aab97207005617361",
+      "matches": true
+    },
+    {
+      "review": "BUG-050",
+      "originalPath": "/tmp/canvas-arch02-bug050-source-review/review.json",
+      "archivePath": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-source-review/review.json",
+      "expectedSha256": "f2e49720b0e2adb7ce3b067e34f988537bab0c640b7e764d7c81b647a8526476",
+      "actualSha256": "f2e49720b0e2adb7ce3b067e34f988537bab0c640b7e764d7c81b647a8526476",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.mjs",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.mjs",
+      "expectedSha256": "a8339d1b63f013e39ed04c6fade38dab469a0a2d49e2a806a6db5547eaecb037",
+      "actualSha256": "a8339d1b63f013e39ed04c6fade38dab469a0a2d49e2a806a6db5547eaecb037",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug049-review/lifecycle-delete-probe.mjs",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug049-review/lifecycle-delete-probe.mjs",
+      "expectedSha256": "cefe866ccafdb50c0123300ed17f77b5bb5841feecf938bdf23ef976c585561f",
+      "actualSha256": "cefe866ccafdb50c0123300ed17f77b5bb5841feecf938bdf23ef976c585561f",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/after-dependency-verification.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/after-dependency-verification.json",
+      "expectedSha256": "d73c2f481d722765a4a867790b5358f6771e88731362569c8ff7d99b569f6587",
+      "actualSha256": "d73c2f481d722765a4a867790b5358f6771e88731362569c8ff7d99b569f6587",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-after.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-after.json",
+      "expectedSha256": "6a127a14291b9e481603251bab434dd6850ee3976d533e5ce991e13f1302a9c6",
+      "actualSha256": "6a127a14291b9e481603251bab434dd6850ee3976d533e5ce991e13f1302a9c6",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-before-8fc5426.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-before-8fc5426.json",
+      "expectedSha256": "fc89982fd08573a2f3cf4cbd75e6223b3893e118cd6ff826eadf1e8ba9391ca3",
+      "actualSha256": "fc89982fd08573a2f3cf4cbd75e6223b3893e118cd6ff826eadf1e8ba9391ca3",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/deletion-after.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/deletion-after.json",
+      "expectedSha256": "a10a91a78f265be5de55ed926da87e70195bd654419ac280d25fd5ad5a2e9ceb",
+      "actualSha256": "a10a91a78f265be5de55ed926da87e70195bd654419ac280d25fd5ad5a2e9ceb",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/draft-recovery-command.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/draft-recovery-command.json",
+      "expectedSha256": "bec60b780c5d32c94e45b77798b36d6fcfa00c1292c8e9d000c5861f161e7ac8",
+      "actualSha256": "bec60b780c5d32c94e45b77798b36d6fcfa00c1292c8e9d000c5861f161e7ac8",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/draft-recovery.log",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/draft-recovery.log",
+      "expectedSha256": "1aae40bad5c4becfdb3a9928c79655efe836e2e3b22efcc09bfe4102ada41213",
+      "actualSha256": "1aae40bad5c4becfdb3a9928c79655efe836e2e3b22efcc09bfe4102ada41213",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/history-command.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/history-command.json",
+      "expectedSha256": "527744974115c55f8c3d26b1034a47ee495f260860895cf01851741ce9dffdfe",
+      "actualSha256": "527744974115c55f8c3d26b1034a47ee495f260860895cf01851741ce9dffdfe",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/history.log",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/history.log",
+      "expectedSha256": "cec9c31232bc013aa85f0989eebb26a9e06cd93efa6dacc0c310fc8d27feaa17",
+      "actualSha256": "cec9c31232bc013aa85f0989eebb26a9e06cd93efa6dacc0c310fc8d27feaa17",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/lifecycle-pending-command.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/lifecycle-pending-command.json",
+      "expectedSha256": "3ede6bcf49b80272684cb8c8fa8c637c27a7a26e0c157ab28b38b89ef5e4bf42",
+      "actualSha256": "3ede6bcf49b80272684cb8c8fa8c637c27a7a26e0c157ab28b38b89ef5e4bf42",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/lifecycle-pending.log",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/lifecycle-pending.log",
+      "expectedSha256": "ca8a74a900a85b00936eef3881e4d87490bc6127b42b4b0b9e08716c03daa79d",
+      "actualSha256": "ca8a74a900a85b00936eef3881e4d87490bc6127b42b4b0b9e08716c03daa79d",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/review.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/review.json",
+      "expectedSha256": "8ebb96df45fb7f492a3ef5f29a9978af640fbe79a45b543c56fa5a774e848720",
+      "actualSha256": "8ebb96df45fb7f492a3ef5f29a9978af640fbe79a45b543c56fa5a774e848720",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/setup-manifest.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/setup-manifest.json",
+      "expectedSha256": "17ce23a9f4de689082cd48f5c2b549261a111b904a56274f7fff1feef3de0564",
+      "actualSha256": "17ce23a9f4de689082cd48f5c2b549261a111b904a56274f7fff1feef3de0564",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-before-8fc5426-command.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-before-8fc5426-command.json",
+      "expectedSha256": "ec5fb2f2655146dc91344bc733b61b948a48f3b790b9df2b961cfe50f656b701",
+      "actualSha256": "ec5fb2f2655146dc91344bc733b61b948a48f3b790b9df2b961cfe50f656b701",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-before-8fc5426.log",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-before-8fc5426.log",
+      "expectedSha256": "264f1f82fd6abe8e7d45a7b34cb4dbae1d4e504d288047fb5819d527757ba49e",
+      "actualSha256": "264f1f82fd6abe8e7d45a7b34cb4dbae1d4e504d288047fb5819d527757ba49e",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-command.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-command.json",
+      "expectedSha256": "c0155a10bda387ef0c119cdbfb512fd9c31d14a04e338f5694a3809f6f7e67cc",
+      "actualSha256": "c0155a10bda387ef0c119cdbfb512fd9c31d14a04e338f5694a3809f6f7e67cc",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding.log",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding.log",
+      "expectedSha256": "7a6c2280427f59b6719aaec111b5e1976ba30eed1c13481ecd6c87cce0f355df",
+      "actualSha256": "7a6c2280427f59b6719aaec111b5e1976ba30eed1c13481ecd6c87cce0f355df",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-deletion-command.json",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-deletion-command.json",
+      "expectedSha256": "1befd005ec98794c7cb199f12d81a8944136c65bc488288df4d68a0e5d342da5",
+      "actualSha256": "1befd005ec98794c7cb199f12d81a8944136c65bc488288df4d68a0e5d342da5",
+      "matches": true
+    },
+    {
+      "review": "BUG-051",
+      "originalPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-deletion.log",
+      "archivePath": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-deletion.log",
+      "expectedSha256": "d7e5ea45fb408a520fa059166847fa536682948158e4cc746b5b252b89fb6bee",
+      "actualSha256": "d7e5ea45fb408a520fa059166847fa536682948158e4cc746b5b252b89fb6bee",
+      "matches": true
+    }
+  ],
+  "boardSummary": {
+    "topLevelKeys": [
+      "schemaVersion",
+      "revision",
+      "metadata",
+      "columns",
+      "agents",
+      "sprints",
+      "cards",
+      "gates",
+      "risks",
+      "bugs",
+      "evidence",
+      "history"
+    ],
+    "revision": 75,
+    "boardVersion": null,
+    "cards": [
+      {
+        "id": "CID-005",
+        "sprint": "S0",
+        "title": "Version collaborative source format and transport contracts",
+        "owner": "F",
+        "dependsOn": [
+          "CID-004"
+        ],
+        "status": "done",
+        "reviewer": "V",
+        "verifier": "Q",
+        "gateStatus": "passed",
+        "evidence": [
+          "EV-CID005-review-8974faf",
+          "EV-CID005-verification-8974faf",
+          "EV-CID005-integration-8974faf",
+          "EV-CID005-integration-d897803-failed",
+          "EV-CID005-review-230ef49-request-changes",
+          "EV-CID005-stale-main-diagnostic"
+        ],
+        "type": "foundation",
+        "description": "Preserve frozen v1 and add a reviewed source-v2 boundary for EOL/BOM, semantic edit preconditions, bootstrap/replay and projection status before collaborative adapters.",
+        "priority": "P0",
+        "acceptanceCriteria": [
+          "Separate source-v2 types preserve v1 and distinguish untrusted submissions from trusted fenced transactions.",
+          "Explicit guarded EOL conversion, BOM preservation and semantic file-version preconditions express required collaborative writer behavior.",
+          "Snapshot, ordered commit replay, projection acknowledgment and source-specific errors have defined scope and durability semantics.",
+          "Independent positive/negative type cases and protocol review pass; no runtime collaboration or durability passage is inferred."
+        ],
+        "requiredChecks": [
+          "acceptance:CID-005"
+        ],
+        "liveRequirements": [],
+        "scope": [
+          "packages/contracts/src/source-v2.ts",
+          "packages/contracts/type-tests/source-v2.ts",
+          "tests/contracts/source-v2.test.mjs",
+          "docs/source-protocol-v2.md",
+          "tests/delivery-policy.test.mjs",
+          "docs/proofs/ARCH-02-implementation-packet.md"
+        ],
+        "blocked": null,
+        "review": {
+          "actor": "V",
+          "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+          "decision": "approved",
+          "evidenceId": "EV-CID005-review-8974faf"
+        },
+        "verification": {
+          "actor": "Q",
+          "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+          "result": "passed",
+          "evidenceId": "EV-CID005-verification-8974faf"
+        },
+        "integratedCommit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+        "nextAction": "Accepted type/protocol prerequisite; real source and editor compatibility remain ARCH-02/03 proofs."
+      },
+      {
+        "id": "ARCH-02",
+        "sprint": "S0",
+        "title": "Collaborative writer compatibility proof",
+        "owner": "I",
+        "dependsOn": [
+          "ARCH-01",
+          "CID-005"
+        ],
+        "status": "building",
+        "reviewer": "V",
+        "verifier": "Q",
+        "gateStatus": "not_run",
+        "evidence": [
+          "EV-ARCH02-gateway-component-dossier-e482232",
+          "EV-ARCH02-source-builder-39a22f5",
+          "EV-ARCH02-adapter-component-dossier-b90cade",
+          "EV-ARCH02-adapter-component-dossier-6ab2597",
+          "EV-arch02-build-7a79360",
+          "EV-arch02-build-d7dd0cc",
+          "EV-arch02-build-0ecec03",
+          "EV-ARCH02-foundation-check-7a79360",
+          "EV-BUG-045-initial-2399371",
+          "EV-BUG-046-initial-8a742ec",
+          "EV-arch02-build-8a742ec",
+          "EV-ARCH02-foundation-check-8a742ec",
+          "EV-BUG-047-initial-8a742ec",
+          "EV-ARCH02-native-core-8a742ec",
+          "EV-BUG-045-verification-9bfbd15",
+          "EV-ARCH02-adapter-component-repairs-f82f5d3",
+          "EV-BUG-041-verification-8a742ec",
+          "EV-BUG-035-name-id-initial-8a742ec",
+          "EV-ARCH02-orchestration-component-746f432",
+          "EV-ARCH02-orchestration-author-746f432",
+          "EV-BUG-048-native-initial-a3813c5",
+          "EV-arch02-build-a3813c5",
+          "EV-ARCH02-foundation-check-a3813c5",
+          "EV-ARCH02-native-core-a3813c5",
+          "EV-BUG-048-component-initial-a3813c5",
+          "EV-ARCH02-source-composition-a3813c5",
+          "EV-ARCH02-startup-environment-0ecec03",
+          "EV-ARCH02-bug048-observer-review-8cbc44f",
+          "EV-BUG-049-native-initial-366910d",
+          "EV-BUG-050-native-observation-366910d",
+          "EV-ARCH02-native-core-366910d",
+          "EV-BUG-050-native-diagnostic-366910d",
+          "EV-BUG-049-independent-component-7c89215",
+          "EV-BUG-051-component-before-7c89215",
+          "EV-ARCH02-build-366910d",
+          "EV-ARCH02-composition-366910d",
+          "EV-BUG-050-independent-component-8fc5426",
+          "EV-BUG-051-independent-component-6d5f7f7"
+        ],
+        "type": "proof",
+        "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
+        "priority": "P0",
+        "acceptanceCriteria": [
+          "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
+          "Enumerate file writers; unsupported direct writes fail visibly without whole-file overwrite workarounds.",
+          "Native frontend and plugin document callbacks observe complete multi-file commits; older save completion preserves newer dirty edits.",
+          "Real PostgreSQL, read-only Hocuspocus, read-only canonical mounts and independent negative controls prove the bounded writer envelope; type-only evidence cannot qualify it."
+        ],
+        "requiredChecks": [
+          "acceptance:ARCH-02"
+        ],
+        "liveRequirements": [],
+        "scope": [
+          "services/source/",
+          "packages/source-runtime/",
+          "packages/theia-source/",
+          "apps/theia/",
+          "proofs/source-collaboration/",
+          "scripts/proofs/source-collaboration*",
+          "docs/proofs/ARCH-02*",
+          "package.json",
+          "packages/contracts/package.json"
+        ],
+        "blocked": null,
+        "review": null,
+        "verification": null,
+        "integratedCommit": null,
+        "nextAction": "RepairBUG-049 stale pending-work decision during committed deletion and classify/fixBUG-050 native rename errors. Preserve actual A02-00..05 passes; later lifecycle/undo/reconnect/auth/storage/mutants remain pending.",
+        "contributors": [
+          "F",
+          "I"
+        ]
+      }
+    ],
+    "bugs": [
+      {
+        "id": "BUG-049",
+        "title": "Deletion uses a stale pending-work decision during lifecycle installation",
+        "owner": "I",
+        "severity": "S1",
+        "status": "fixed_pending_verification",
+        "affectedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "sourceUncommitted": false,
+        "environment": "Actual source lifecycle batch, precise wire/receipt/draft/native state retained.",
+        "reproductionSteps": [
+          "Run the supported structural WorkspaceEdit opc6299d7e-e697-49f2-9b26-e87cba9a011e. Observe durable source head21 and the originating browser after receipt."
+        ],
+        "expected": "Retire the just-committed operation before deciding whether a deletion still conflicts with outstanding local work; install committed lifecycle and remove the deleted model while retaining genuine peer/later pending drafts.",
+        "observed": "Lifecycle preparation captures pending deletion before its own commit retires that record. The later install reuses the stale retainDraft decision, so Alice quarantines despite exported operations:[] and rejected:null. Bob has no retained draft and removes the deleted model. Source commit is durable; client queue-clear acceptance times out. Independent unchanged controls also reproduce the inverse timing case: affected local work arriving after preparation is missed. Candidate reads pending state at synchronous installation after retiring the exact committed operation; both directions pass components.",
+        "failureArtifacts": [
+          "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-BUG049-artifact-map.json",
+          "delivery/evidence/arch02-native-366910d-initial/source-append-request-19.json",
+          "delivery/evidence/arch02-native-366910d-initial/source-append-response-alice-19.json",
+          "delivery/evidence/arch02-native-366910d-initial/failure-alice-draft.json",
+          "delivery/evidence/arch02-native-366910d-initial/failure-alice-native.json",
+          "delivery/evidence/arch02-native-366910d-initial/failure-bob-native.json",
+          "delivery/evidence/arch02-native-366910d-initial/failure-database.json",
+          "delivery/evidence/arch02-native-366910d-initial/single-rename-history-consistency.json",
+          "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-366910d-normal-execution.json",
+          "delivery/evidence/arch02-native-366910d-initial/report.json",
+          "delivery/evidence/arch02-native-366910d-initial/failure-alice.png",
+          "delivery/evidence/arch02-native-366910d-initial/runner.mjs"
+        ],
+        "evidence": [
+          "EV-BUG-049-native-initial-366910d",
+          "EV-ARCH02-native-core-366910d",
+          "EV-BUG-049-independent-component-7c89215"
+        ],
+        "blocks": [
+          "ARCH-02"
+        ],
+        "regressionScenario": "regression:BUG-049",
+        "fixCommit": null,
+        "verification": null,
+        "candidateFixCommit": "7c89215953d5d7da3f8beecf8d19faf4cfa3e39e"
+      },
+      {
+        "id": "BUG-050",
+        "title": "Native rename emits disposed-model and unknown-document errors",
+        "owner": "I",
+        "severity": "S2",
+        "status": "fixed_pending_verification",
+        "affectedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "sourceUncommitted": false,
+        "environment": "Actual native rename in the supported lifecycle scenario; uncaught browser error messages retained, original full stacks were not captured.",
+        "reproductionSteps": [
+          "Perform the standalone source rename prelude, followed by native undo and the supported structural batch; inspect captured browser errors and native rename state."
+        ],
+        "expected": "Rename and document retirement should complete without uncaught disposed-model or unknown-document lookup errors; expected cancellation must be handled at the responsible boundary.",
+        "observed": "Both browsers emit Model is disposed and unknown document messages for the standalone renamed URI, and later for the bulk-renamed URI. Standalone identity/history checks proceeded, but errors were not causally classified. These are tracked separately from false deletion quarantine; no shared cause assumed. Separate authorized native rename captures full stacks for deferred MarkerDecorations cleanup after TextModel disposal and direct encoding delivery before plugin document addition. Source head23 to24; original head21 evidence preserved.",
+        "failureArtifacts": [
+          "delivery/evidence/arch02-native-366910d-initial/report.json",
+          "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-BUG049-artifact-map.json"
+        ],
+        "evidence": [
+          "EV-BUG-050-native-observation-366910d",
+          "EV-BUG-050-native-diagnostic-366910d",
+          "EV-BUG-050-independent-component-8fc5426"
+        ],
+        "blocks": [
+          "ARCH-02"
+        ],
+        "regressionScenario": "regression:BUG-050",
+        "fixCommit": null,
+        "verification": null,
+        "candidateFixCommit": "8fc542685bfb9d85fdb41bf5b1f3f76cc025a724"
+      },
+      {
+        "id": "BUG-051",
+        "title": "Pending deleted-file recovery loses rendered text when no editor binding remains",
+        "owner": "I",
+        "severity": "S1",
+        "status": "fixed_pending_verification",
+        "affectedCommit": "7c89215953d5d7da3f8beecf8d19faf4cfa3e39e",
+        "sourceUncommitted": false,
+        "environment": "Actual session/lifecycle/Yjs code with captured commit; controlled binding removal and source rejection. Native reachability unproved.",
+        "reproductionSteps": [
+          "Create local pending text for a file, remove its controlled native binding, apply captured peer deletion, export draft and invoke actual quarantine with stale_source."
+        ],
+        "expected": "Retain readable pending text and exact pending operation identity independently of current manifest membership or live editor bindings.",
+        "observed": "Pending update and optimistic Y.Text survive deletion, but rendered export omits the deleted FileId. Quarantine retains operation bytes then resets document without saving the omitted rendered text. Live-binding control passes.",
+        "failureArtifacts": [
+          "delivery/evidence/arch02-lifecycle-review-7c89215/archive-index.json",
+          "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/BUG-051-assignment.json",
+          "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug049-review/independent-7c89215/review.json",
+          "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug050-source-review/review.json"
+        ],
+        "evidence": [
+          "EV-BUG-051-component-before-7c89215",
+          "EV-BUG-051-independent-component-6d5f7f7"
+        ],
+        "blocks": [
+          "ARCH-02"
+        ],
+        "regressionScenario": "regression:BUG-051",
+        "fixCommit": null,
+        "verification": null,
+        "candidateFixCommit": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a"
+      }
+    ],
+    "history": [
+      {
+        "at": "2026-11-27T19:20:28.147Z",
+        "actor": "L",
+        "id": "CID-005",
+        "from": "backlog",
+        "to": "ready",
+        "reason": "Pinned source inspection identified explicit EOL/BOM, semantic precondition and replay contracts required before ARCH-02; CID-004 is accepted."
+      },
+      {
+        "at": "2026-11-27T19:20:28.246Z",
+        "actor": "L",
+        "id": "CID-005",
+        "from": "ready",
+        "to": "building",
+        "reason": "Bounded source-v2 amendment assigned to F in isolated feat/source-contract-v2; frozen v1 stays unchanged."
+      },
+      {
+        "at": "2026-11-27T19:42:11.253Z",
+        "actor": "L",
+        "id": "CID-005",
+        "from": "building",
+        "to": "review",
+        "reason": "Bounded source-v2 candidate d897803 committed; independent review and compiler verification requested"
+      },
+      {
+        "at": "2026-11-27T19:53:50.808Z",
+        "actor": "L",
+        "id": "CID-005",
+        "from": "review",
+        "to": "verification",
+        "reason": "Independent V approved exact source-v2 contract and guarded history specification"
+      },
+      {
+        "at": "2026-11-27T19:53:50.812Z",
+        "actor": "L",
+        "id": "CID-005",
+        "from": "verification",
+        "to": "ready_to_merge",
+        "reason": "Independent Q compiler, compatibility and protocol checks passed on8974faf"
+      },
+      {
+        "at": "2026-11-27T19:53:50.815Z",
+        "actor": "L",
+        "id": "CID-005",
+        "from": "ready_to_merge",
+        "to": "done",
+        "reason": "Exact reviewed/verified candidate fast-forward integrated and root full check passed"
+      },
+      {
+        "at": "2026-11-27T19:57:23.904Z",
+        "actor": "L",
+        "id": "ARCH-02",
+        "from": "backlog",
+        "to": "ready",
+        "reason": "Both independently accepted prerequisites available; shared layout/transport packet recorded"
+      },
+      {
+        "at": "2026-11-27T19:57:23.912Z",
+        "actor": "L",
+        "id": "ARCH-02",
+        "from": "ready",
+        "to": "building",
+        "reason": "Assign F real source service and I pinned Theia adapters; independent acceptance remains pending"
+      }
+    ]
+  },
+  "failures": []
+}

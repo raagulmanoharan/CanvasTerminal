@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 25,
+  "revision": 26,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T18:29:37.878921Z",
+    "updatedAt": "2026-11-27T18:31:13.336295Z",
     "releaseState": "not_ready",
     "summary": "Four foundation increments accepted. Real Theia routing proof is running; packaging and native handshake defects are under repair. Live provider acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -2786,14 +2786,16 @@
       "affectedCommit": "da6738cce5f789a22168a48c23fcdc28f1cccd1f",
       "sourceUncommitted": true,
       "affectedSourceSha256": "4cf4610c8f4f117cc2c7ab8828eeb3ee7ec8d01c4133c323b7723fc0fb591181",
-      "environment": "Independent V source inspection and isolated JavaScript expression; no running gateway or Docker failure injection",
+      "environment": "Independent V source inspection and isolated JavaScript expression; no running gateway or Docker failure injection; subsequent isolated real Docker gateway reproduction",
       "reproductionSteps": [
         "After an authorized fixture route/health positive control, POST literal JSON null to /__proof/session with the valid workspace Host; expect400 and a subsequent health request to succeed. Perform only against an owned isolated gateway. Also reject non-object shapes before property access."
       ],
       "expected": "Malformed input returns a bounded4xx and the gateway remains available.",
-      "observed": "In-memory JavaScript reproduction of JSON.parse(\"null\").principal throws TypeError. Source inspection finds no outer handler catch around the async createServer callback. A running gateway was not sent this request and its termination was not observed.",
+      "observed": "In-memory JavaScript reproduction of JSON.parse(\"null\").principal throws TypeError. Source inspection finds no outer handler catch around the async createServer callback. A running gateway was not sent this request and its termination was not observed. Subsequent isolated real-gateway reproduction returned ECONNRESET; the retained runtime log contains the uncaught TypeError.",
       "failureArtifacts": [
-        "delivery/evidence/canvas-arch01-early-review.json"
+        "delivery/evidence/canvas-arch01-early-review.json",
+        "delivery/evidence/canvas-arch01-malformed-login-before.json",
+        "delivery/evidence/canvas-arch01-malformed-login-before.txt"
       ],
       "evidence": [],
       "blocks": [

@@ -1,0 +1,10 @@
+{"service":"ARCH-01 private gateway","port":4311,"mode":"explicit"}
+file:///opt/canvas/gateway.mjs:82
+    if (input.principal !== target.principal || !equal(input.password, credential(target.principal))) return reject(response, 403, 'invalid_credentials_or_scope');
+              ^
+
+TypeError: Cannot read properties of null (reading 'principal')
+    at Server.<anonymous> (file:///opt/canvas/gateway.mjs:82:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.1

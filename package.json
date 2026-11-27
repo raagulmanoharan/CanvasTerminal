@@ -10,13 +10,15 @@
     "dev": "node scripts/serve-delivery.mjs",
     "board:validate": "node scripts/board.mjs validate",
     "board:status": "node scripts/board.mjs status",
-    "test": "node --test --test-isolation=none tests/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs",
+    "test": "node --test --test-isolation=none tests/*.test.mjs tests/contracts/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs",
     "test:browser": "node apps/delivery/browser-check.mjs",
     "eval:catalog": "node evals/validate-catalog.mjs",
     "build": "node scripts/build.mjs",
-    "check": "npm run board:validate && npm run eval:catalog && npm test && npm run build"
+    "check": "npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build",
+    "typecheck:contracts": "tsc -p packages/contracts/tsconfig.json"
   },
   "devDependencies": {
-    "playwright": "1.62.1"
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
   }
 }

@@ -2,6 +2,7 @@
 const vscode = require('vscode');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 
 function uri(relative) {
   if (typeof relative !== 'string' || !relative || relative.startsWith('/') || relative.includes('\\') || relative.split('/').some(part => !part || part === '.' || part === '..')) throw Error('Expected a canonical relative fixture path');
@@ -24,7 +25,7 @@ function activate(context) {
   const register = (id, handler) => context.subscriptions.push(vscode.commands.registerCommand(`canvasSourceProof.${id}`, handler));
   register('snapshot', paths => snapshot(paths));
   register('observe', async ({ paths, nonce }) => {
-    if (!Array.isArray(paths) || paths.length > 32 || !/^[A-Za-z0-9_-]{1,80}$/.test(nonce)) throw Error('Invalid observation request');
+    if (!Array.isArray(paths) || paths.length > 32 || typeof nonce !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(nonce)) throw Error('Invalid observation request');
     paths.forEach(uri);
     observers.get(nonce)?.subscriptions.forEach(value => value.dispose());
     const observer = { paths, nonce, events: [], subscriptions: [] };
@@ -80,6 +81,36 @@ function activate(context) {
       else throw Error('Unsupported probe writer');
       return { writer: kind, path: relative, succeeded: true };
     } catch (error) { return { writer: kind, path: relative, succeeded: false, code: error.code, message: error.message }; }
+  });
+  register('task', async ({ nonce, script }) => {
+    if (typeof nonce !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(nonce) || typeof script !== 'string' || script.length > 16384) throw Error('Invalid native task proof request');
+    const report = { nonce, scriptSha256: createHash('sha256').update(script).digest('hex'), events: [] };
+    const task = new vscode.Task({ type: 'canvas-source-proof', nonce }, vscode.TaskScope.Workspace, `Source proof ${nonce}`, 'canvas-source-proof', new vscode.ShellExecution(process.execPath, ['-e', script]));
+    task.presentationOptions = { reveal: vscode.TaskRevealKind.Always, panel: vscode.TaskPanelKind.Dedicated, clear: true };
+    let resolveEnd, rejectEnd, timer, execution;
+    const ended = new Promise((resolve, reject) => { resolveEnd = resolve; rejectEnd = reject; });
+    ended.catch(() => {});
+    const subscriptions = [
+      vscode.tasks.onDidStartTaskProcess(event => {
+        if (event.execution.task.definition.nonce !== nonce) return;
+        report.events.push({ kind: 'start-process', at: Date.now(), taskName: event.execution.task.name, processId: event.processId });
+      }),
+      vscode.tasks.onDidEndTaskProcess(event => {
+        if (event.execution.task.definition.nonce !== nonce) return;
+        report.events.push({ kind: 'end-process', at: Date.now(), taskName: event.execution.task.name, exitCode: event.exitCode });
+        resolveEnd(event.exitCode);
+      }),
+    ];
+    try {
+      timer = setTimeout(() => rejectEnd(Error('Native task process did not finish within 30 seconds')), 30000);
+      execution = await vscode.tasks.executeTask(task);
+      report.exitCode = await ended;
+      if (!report.events.some(event => event.kind === 'start-process' && Number.isSafeInteger(event.processId))) throw Error('Native task did not report a process identity');
+    } catch (error) { report.error = error.message; execution?.terminate(); }
+    finally { clearTimeout(timer); subscriptions.forEach(value => value.dispose()); }
+    const directory = path.join(process.env.HOME, 'canvas-source-proof'); await fs.mkdir(directory, { recursive: true, mode: 0o700 });
+    const filename = path.join(directory, `${nonce}-task.json`); await fs.writeFile(filename, JSON.stringify(report, null, 2), { mode: 0o600 });
+    return { ...report, reportPath: filename };
   });
   register('frontend', ({ command, args = [] }) => {
     if (typeof command !== 'string' || !command.startsWith('canvas.source.') || !Array.isArray(args)) throw Error('Expected a source proof observation command');

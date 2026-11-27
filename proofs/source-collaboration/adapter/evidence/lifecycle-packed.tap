@@ -1,0 +1,36 @@
+✔ local forward EOL continuation cannot overwrite a later foreign replay break (3.59339ms)
+✔ local inverse continuation cannot advance a guard across a later foreign replay (0.369989ms)
+✔ successive local EOL undo and redo still follow their guarded lineage (0.322017ms)
+✔ per-file local text history excludes remote edits and retains semantic barriers (0.947272ms)
+✔ typing during an EOL inverse removes the operated entry and retains newer text history (1.170959ms)
+✔ typing during a redo stays above the completed EOL intent (0.440586ms)
+✔ a changed history top while flush awaits is rejected before applying an inverse (0.352232ms)
+✔ pending old load settles; new opens receive the counted adopted model after release (0.7747ms)
+✔ queued rename reservations keep later opens fenced until the last release (0.21193ms)
+✔ failed pending factory settles without leaving a reservation or adopted-key overwrite (0.310439ms)
+✔ real patched plugin mirrors are both installed before first callback (1.742343ms)
+✔ same oracle detects stock per-file RPC mixed revision (0.286703ms)
+✔ invalid second model rejects before installing the first (0.258551ms)
+✔ invalid lifecycle state cannot leave an earlier document change installed (0.201334ms)
+✔ older save barrier preserves newer plugin dirty state; stock path is a negative control (0.267845ms)
+✔ private per-file variant actually publishes mixed real plugin mirrors (0.956676ms)
+✔ private saved-clean variant invokes the actual stock dirty-clearing RPC (0.322197ms)
+✔ CRLF view positions map to logical UTF-16 indexes with astral Unicode (0.239161ms)
+✔ reverse edits refer to one pre-event state and reject overlap/lone CR (0.127303ms)
+✔ replica display delta never splits surrogate pairs (0.097227ms)
+✔ canonical root is a path boundary, not a prefix (0.080181ms)
+✔ source-scoped disposed reference cannot remove a later model at reused URI (0.148284ms)
+✔ same reused-key oracle detects stock reference disposal behavior (0.114814ms)
+✔ ordered commit validates its exact committed replica, not optimistic or ahead raw sync (8.862633ms)
+✔ save watermark includes already-received operations and excludes later pending text (1.157138ms)
+✔ empty replay page must match the full installed revision identity (0.889053ms)
+✔ known snapshot head and buffered duplicate commit reject conflicting identities (1.077408ms)
+✔ advertised future heads constrain later pages, epochs and operation receipts (1.358372ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.453837

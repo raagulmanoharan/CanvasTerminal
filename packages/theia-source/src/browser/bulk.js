@@ -52,7 +52,7 @@ export class SourceBulkAdapter {
           }
           affected.add(file.id);
         } else if (ResourceFileEdit.is(edit)) {
-          if (edit.options?.copy || edit.options?.folder) throw unsupported('Source copy/folder operations are unsupported');
+          if (Object.entries(edit.options ?? {}).some(([key, value]) => key !== 'contents' && value !== undefined && value !== false)) throw unsupported('Only plain source file operations without overwrite/copy/recursive/ignore flags are supported');
           const oldPath = edit.oldResource && canonicalPath(edit.oldResource);
           const newPath = edit.newResource && canonicalPath(edit.newResource);
           if (oldPath && newPath) {
@@ -90,6 +90,8 @@ export class SourceBulkAdapter {
           if (fresh) fresh.text = text; else edited.add(id);
         }
       }, 'staged-semantic');
+      const existingEol = [...paths.values()].filter(file => file.original && file.finalEol);
+      if (existingEol.length && (existingEol.length !== 1 || affected.size !== 1 || creates.size || operations.length || edited.size)) throw unsupported('Combined text/structural and EOL edits require separate explicit intents');
       for (const file of paths.values()) {
         if (creates.has(file.id)) {
           const format = { eol: file.finalEol ?? file.eol, utf8Bom: file.utf8Bom };

@@ -18,6 +18,8 @@ Before/after evidence for the native `Position` validation regression lives in `
 
 Unsupported writers fail visibly. The stock disk provider is wrapped for canonical writes, descriptor writes, rename/copy/delete/mkdir, and upload overwrite. The read-only OS mount is a separate required boundary against plugin Node/shell/Git writes. Its effectiveness must be observed in the real runtime.
 
+Rename keeps FileId/Y.Text/history and replaces the URI-bound native model. The pinned registry hook reserves old/new URIs, waits for existing factories, fences later opens, and adopts the replacement with a counted reference. Clean deletion removes its native model; deletion with pending local work preserves an explicitly unsaved, read-only draft. Ordered source publication waits for document-mirror and native file-operation notifications; asynchronous view reopening is separate and retains a model reference on failure. Real pending-open, repeated-rename/delete, callback-time lifecycle and failed-reopen scenarios remain required browser checks. The new library tests exercise the exact installed registry hooks with real reference counting and minimal disposable values; they do not qualify native view behavior.
+
 ## Native proof command interface
 
 The ordinary generated Theia frontend already exports `window.theia.container`. The adapter binds `Symbol.for('canvas.source.command-service.v1')` as an alias of its real `CommandRegistry`. A verifier can invoke `window.theia.container.get(Symbol.for('canvas.source.command-service.v1')).executeCommand(id, ...args)`. This calls the native command service; it is not a synthetic editor or alternate model API. Use native UI for actual typing, format, Ctrl+S, EOL and undo tests.
@@ -32,9 +34,12 @@ The installed VS Code proof extension activates only in collaborative mode. Its 
 | `apply` | `{operations}` | Calls real `vscode.workspace.applyEdit`; returns its result and document snapshot |
 | `save` / `format` | Relative path | Calls the real document save/native formatter; supplements rather than replaces UI tests |
 | `writeProbe` | `{path,kind,text}`, kind `vscode-fs` or `node-fs` | Attempts the actual writer and reports its result; independent checks must verify source/projected bytes |
+| `task` | `{nonce,script}` with a verifier-owned harmless Node script | Runs actual `vscode.tasks.executeTask(ShellExecution)`; records native start PID/end exit code and `/home/node/canvas-source-proof/<nonce>-task.json` |
 | `frontend` | `{command,args}` | Invokes a `canvas.source.*` command through the real VS Code command bridge |
 
 WorkspaceEdit operations use `kind:'text'` with zero-based `startLine,startCharacter,endLine,endCharacter,text`; `create`/`delete` with `path`; `rename` with `path,newPath`; or `eol` with the VS Code EndOfLine enum. Unsupported options must not be represented as successful changes.
+
+Compound WorkspaceEdits combining an existing file's EOL change with text/structural operations are explicitly unsupported in this bounded envelope. They fail before blob admission or source append; no edit is split into a successful prefix. Independent verification must invoke the actual WorkspaceEdit and show unchanged authoritative revision, SQL manifest and projected bytes. Standalone EOL conversion remains supported through the guarded history dispatcher.
 
 For deterministic races, set the private container environment `CANVAS_SOURCE_PROOF_INSTRUMENTATION=1`. `canvas.source.proof.arm({kind,mode,fileId?})` returns a gate ID; `kind` is `save-barrier`, `formatter-response` or `eol-receipt`, and `mode` is `pause` or `fail` (EOL accepts pause only). `canvas.source.proof.inspect` records reached gates with exact operation IDs, EOL receipts or actual curated formatter result identity. `canvas.source.proof.release(id)` resumes a reached pause. A save pause occurs after capturing its genuine operation watermark, before awaiting/announcing completion; it cannot fabricate a receipt or dirty state. A formatter pause/failure occurs after the real provider returned and before stale-result validation/application. An EOL pause occurs after its genuine durable receipt and reconciliation, before the local history continuation; peer source commits can still arrive during the pause. Unarmed gates leave the ordinary path unchanged.
 

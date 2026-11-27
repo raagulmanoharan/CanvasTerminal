@@ -4,9 +4,10 @@ export const PUBLICATION = Symbol.for('canvas.source.publication.v1');
 
 /** One synchronous frontend install, followed by one ordered RPC per plugin host. */
 export class SourcePublication {
-  constructor() { this.hosts = new Map(); this.depth = 0; this.batchId = undefined; this.session = undefined; this.trace = []; this.notifications = []; this.stateUpdates = new Map(); this.after = []; }
+  constructor() { this.hosts = new Map(); this.depth = 0; this.batchId = undefined; this.session = undefined; this.trace = []; this.notifications = []; this.stateUpdates = new Map(); this.after = []; this.detached = []; this.postTail = Promise.resolve(); }
   deferNotification(callback) { if (this.depth) this.notifications.push(callback); else callback(); }
   afterSettled(callback) { if (this.depth) this.after.push(callback); else this.settled().then(callback).catch(error => this.session?.fault(error, 'post-publication')); }
+  afterDetached(callback) { if (this.depth) this.detached.push(callback); else this.completed().then(callback).catch(error => this.session?.fault(error, 'detached-view')); }
   forHost(rpc) {
     let host = this.hosts.get(rpc);
     if (!host) { host = new PublicationHost(this); this.hosts.set(rpc, host); }
@@ -37,7 +38,10 @@ export class SourcePublication {
         this.depth = 0;
         for (const host of this.hosts.values()) host.flush(id);
         const after = this.after.splice(0);
-        this.settled().then(async () => { for (const callback of after) await callback(); }).catch(error => this.session?.fault(error, 'post-publication'));
+        const detached = this.detached.splice(0);
+        this.postTail = this.settled().then(async () => { for (const callback of after) await callback(); }).catch(error => { this.session?.fault(error, 'post-publication'); throw error; });
+        this.postTail.catch(() => {});
+        this.postTail.then(() => { for (const callback of detached) Promise.resolve().then(callback).catch(error => this.session?.fault(error, 'detached-view')); }).catch(() => {});
         this.trace.push({ id, models: models.length, at: Date.now() });
         if (this.trace.length > 256) this.trace.shift();
         this.batchId = undefined;
@@ -45,6 +49,7 @@ export class SourcePublication {
     }
   }
   async settled() { await Promise.all([...this.hosts.values()].map(host => host.tail)); }
+  async completed() { await this.postTail; }
 }
 
 class PublicationHost {

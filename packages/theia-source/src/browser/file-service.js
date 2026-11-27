@@ -64,14 +64,25 @@ export class SourceFileService extends FileService {
   write(uri, ...args) { if (this.canonical(uri)) throw unsupported(); return super.write(uri, ...args); }
   writeFile(uri, ...args) { if (this.canonical(uri)) throw unsupported(); return super.writeFile(uri, ...args); }
   publish(before, after) {
-    const changes = [];
+    const changes = [], operations = [];
     for (const [id, file] of before) {
       const next = after.get(id);
       if (!next || next.path !== file.path) changes.push({ resource: URI.fromFilePath(`/workspace/repo/${file.path}`), type: 2 });
       else if (next.version !== file.version) changes.push({ resource: URI.fromFilePath(`/workspace/repo/${file.path}`), type: 0 });
+      // Pinned native FileOperation const enum: CREATE=0, DELETE=1, MOVE=2.
+      if (!next) operations.push({ operation: 1, target: URI.fromFilePath(`/workspace/repo/${file.path}`) });
+      else if (next.path !== file.path) operations.push({ operation: 2, source: URI.fromFilePath(`/workspace/repo/${file.path}`), target: URI.fromFilePath(`/workspace/repo/${next.path}`) });
     }
-    for (const [id, file] of after) if (!before.has(id) || before.get(id).path !== file.path) changes.push({ resource: URI.fromFilePath(`/workspace/repo/${file.path}`), type: 1 });
-    if (changes.length) this.sourceSession.publication.afterSettled(() => this.onDidFilesChangeEmitter.fire(new FileChangesEvent(changes)));
+    for (const [id, file] of after) {
+      if (!before.has(id) || before.get(id).path !== file.path) changes.push({ resource: URI.fromFilePath(`/workspace/repo/${file.path}`), type: 1 });
+      if (!before.has(id)) operations.push({ operation: 0, target: URI.fromFilePath(`/workspace/repo/${file.path}`) });
+    }
+    if (changes.length) this.sourceSession.publication.afterSettled(async () => {
+      this.onDidFilesChangeEmitter.fire(new FileChangesEvent(changes));
+      // Use the existing native emitter consumed by MainFileSystemEventService.
+      // No arbitrary pre-save/file-operation participant can mutate canonical source.
+      for (const operation of operations) await this.onDidRunUserOperationEmitter.fire({ correlationId: this.correlationIds++, ...operation });
+    });
   }
 }
 

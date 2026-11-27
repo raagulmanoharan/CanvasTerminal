@@ -14,27 +14,50 @@ export class SourceLifecycle {
   }
   async prepare(before, after) {
     if (this.session.draft) return;
-    const plans = [];
-    for (const [id, next] of after) {
-      const previous = before.get(id);
-      if (previous?.path === next.path) continue;
-      const bindings = [...(this.session.bindings.get(id) ?? [])].filter(binding => !binding.disposed);
-      if (!bindings.length) continue;
-      const uri = URI.fromFilePath(`/workspace/repo/${next.path}`);
-      plans.push({ id, previous, next, bindings, uri });
-    }
-    const uris = plans.flatMap(plan => [plan.uri.toString(), ...plan.bindings.map(binding => binding.model.uri)]);
-    await this.models.canvasWaitForModels(uris);
-    for (const plan of plans) {
-      const collision = this.models.get(plan.uri.toString());
-      if (collision && !plan.bindings.some(binding => binding.model === collision)) {
-        if (collision.dirty) throw new SourceProtocolError('A retained draft occupies the renamed path', 'stale_source');
-        plan.collision = collision;
+    const changed = [...before].filter(([id, previous]) => after.get(id)?.path !== previous.path).map(([id, previous]) => ({ id, previous, next: after.get(id) }));
+    if (!changed.length) return;
+    const uris = changed.flatMap(plan => [plan.previous, plan.next].filter(Boolean).map(file => URI.fromFilePath(`/workspace/repo/${file.path}`).toString()));
+    const reservation = this.models.canvasReserveModels(uris);
+    try {
+      // Existing factories finish against the old committed state. New opens wait.
+      await reservation.ready();
+      const plans = [];
+      for (const plan of changed) {
+        plan.bindings = [...(this.session.bindings.get(plan.id) ?? [])].filter(binding => !binding.disposed);
+        if (!plan.bindings.length) continue;
+        if (plan.next) {
+          plan.uri = URI.fromFilePath(`/workspace/repo/${plan.next.path}`);
+          const collision = this.models.get(plan.uri.toString());
+          if (collision && !plan.bindings.some(binding => binding.model === collision)) {
+            if (collision.dirty) throw new SourceProtocolError('A retained draft occupies the renamed path', 'stale_source');
+            plan.collision = collision;
+          }
+        } else plan.retainDraft = this.session.pending.some(record => record.fileIds.includes(plan.id));
+        plans.push(plan);
       }
+      return selections => {
+        // Release before queued editor reopen callbacks, after plugin mirrors settle.
+        this.session.publication.afterSettled(() => reservation.release());
+        try {
+          for (const plan of plans) {
+            if (plan.next) this.install(plan, selections);
+            else if (plan.retainDraft) this.session.publication.afterSettled(() => this.session.quarantine(new SourceProtocolError('The peer deleted a file with local pending work; draft retained', 'stale_source')));
+            else this.remove(plan);
+          }
+        } catch (error) { reservation.release(); throw error; }
+      };
+    } catch (error) { reservation.release(); throw error; }
+  }
+  remove(plan) {
+    this.generations.set(plan.id, (this.generations.get(plan.id) ?? 0) + 1);
+    const models = new Set(plan.bindings.map(binding => binding.model));
+    for (const widget of this.editors.all) if (models.has(widget.editor.document)) widget.dispose();
+    for (const model of models) model.dispose();
+    const pin = this.pins.get(plan.id);
+    if (pin) {
+      this.pins.delete(plan.id); pin.reference.dispose();
     }
-    return selections => {
-      for (const plan of plans) this.install(plan, selections);
-    };
+    this.session.notify('model-deleted', { fileId: plan.id, path: plan.previous.path });
   }
   install(plan, selections) {
     const generation = (this.generations.get(plan.id) ?? 0) + 1; this.generations.set(plan.id, generation);
@@ -54,7 +77,7 @@ export class SourceLifecycle {
     const reference = this.models.canvasAdoptPrepared(plan.uri.toString(), replacement, callback => this.session.publication.deferNotification(callback));
     const pin = { reference, generation, path: plan.next.path }; this.pins.set(plan.id, pin);
     this.session.notify('model-renamed', { fileId: plan.id, path: plan.next.path, generation });
-    this.session.publication.afterSettled(async () => {
+    this.session.publication.afterDetached(async () => {
       if (this.generations.get(plan.id) !== generation || this.session.files.get(plan.id)?.path !== plan.next.path) return;
       try {
         for (const view of views) {
@@ -74,6 +97,7 @@ export class SourceLifecycle {
         if (this.pins.get(plan.id) === pin && views.length) { this.pins.delete(plan.id); reference.dispose(); }
       } catch (error) {
         // Keep a counted reference and the FileId history if reopening the view fails.
+        if (this.generations.get(plan.id) !== generation || this.session.files.get(plan.id)?.path !== plan.next.path) return;
         this.messages.error(`Source rename committed; reopening the view failed: ${error.message}`);
         this.session.notify('rename-view-failed', { fileId: plan.id, generation });
       }

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 75,
+  "revision": 76,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T23:29:57.511185+00:00",
+    "updatedAt": "2026-11-27T23:34:32.949585+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted. Deletion, rename and closed-binding draft recovery repairs have passed independent component review; integrated native qualification remains pending. Live acceptance stays deferred.",
     "verifiedProductBuilds": 0,
@@ -560,7 +560,9 @@
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
-      "evidence": [],
+      "evidence": [
+        "EV-ARCH03-packet-v2-review"
+      ],
       "type": "proof",
       "description": "Crash before/after persistence, acknowledgment, projection and checkpoint publication; all acknowledged revisions survive.",
       "priority": "P0",
@@ -15027,6 +15029,67 @@
           "sha256": "8ebb96df45fb7f492a3ef5f29a9978af640fbe79a45b543c56fa5a774e848720"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH03-packet-v2-review",
+      "cardId": "ARCH-03",
+      "actor": "V",
+      "kind": "review",
+      "commit": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "implementation_packet_review"
+      ],
+      "command": "Read-only independent contract, packet, source Git-object and handoff digest inspection",
+      "environment": "Planning-only revision2 approval;20 baseline source hashes verified,17 match source-only branch and3 are expected integration harness files. No implementation/runtime acceptance. Recheck against accepted ARCH-02 before assignment.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/archive-index.json",
+          "sha256": "42fd4a9acb4d8b8784513b2cb1e5e2db0b5d681c856a87c3f3e25e50a86a5744"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-archive-classification.json",
+          "sha256": "d4b95b3ac7639609397c22449be4778ed5d99b855d262e906e9402367fff405a"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-packet-a3813c5/ARCH-03-implementation-packet.md",
+          "sha256": "757cf8b29f120e514cae6b022235451d20c00ca105b43ec176492a108fa1289d"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-packet-a3813c5/ARCH-03-implementation-packet.v1.md",
+          "sha256": "2ec722219f24a7c8a70d6f7fe4b7f63d304a5eb4133c0ddde704f0a5acde79ce"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-packet-a3813c5/CHANGELOG.md",
+          "sha256": "44d3ef1eda7939fa67c3fbef89ca050b5c06cc468386c6a91bbf7675627340e9"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-packet-a3813c5/handoff.json",
+          "sha256": "4f70be82f851efa2a4463df21557fe08fb856ee83fde03d67048245f7dbbb35f"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-packet-a3813c5/handoff.v1.json",
+          "sha256": "217868c9f6ad99fbc2c408a9ce2aaccce2251fa73b727ff771b4b45034f2ce01"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-packet-a3813c5/sources.json",
+          "sha256": "5d1d8c14682d4bd9f2547961bb213f72fddbeb3bad3c1df8a6bfa9e2218fc1cd"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-packet-a3813c5/sources.tsv",
+          "sha256": "b1cb2eff4bb4de7f1053e20e1da83b8e102b74f0c37a4451d3855787c4883c57"
+        },
+        {
+          "path": "delivery/evidence/arch03-packet-review-v2/tmp/canvas-arch03-planning-review-v2.json",
+          "sha256": "0728a56656ecad12646ba70887bc973d2b1d7784d62798bae1120c64d2d70c35"
+        }
+      ]
     }
   ],
   "history": [
@@ -15506,6 +15569,13 @@
       "action": "recovery_component_repair_review_recorded",
       "cardId": "ARCH-02",
       "reason": "Record independently verified pending-rendered recovery and private store compatibility. Original failures and raw probe label caveat retained. No native/gate advancement."
+    },
+    {
+      "at": "2026-11-27T23:34:32.949585+00:00",
+      "actor": "L",
+      "action": "planning_packet_review_recorded",
+      "cardId": "ARCH-03",
+      "reason": "Preserve independently approved revision2 crash/checkpoint packet after four planning corrections. Card remains backlog behind unaccepted ARCH-02; no implementation authorized."
     }
   ]
 }

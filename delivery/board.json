@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 80,
+  "revision": 81,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T23:53:43.687740+00:00",
+    "updatedAt": "2026-11-27T23:56:17.530309+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted. Native Undo repair passes independent component regressions; proof-runner import defect is closed. Full integrated source acceptance and live provider acceptance remain pending.",
     "verifiedProductBuilds": 0,
@@ -406,6 +406,49 @@
       "nextAction": "Accepted type/protocol prerequisite; real source and editor compatibility remain ARCH-02/03 proofs."
     },
     {
+      "id": "CID-006",
+      "sprint": "S0",
+      "title": "Version patch format and acceptance contracts",
+      "owner": "F",
+      "contributors": [
+        "L"
+      ],
+      "dependsOn": [
+        "CID-005"
+      ],
+      "status": "building",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [
+        "EV-CID006-packet-v2-review"
+      ],
+      "type": "foundation",
+      "description": "Add the independently reviewed patch-v2 type/spec boundary for create formats, explicit EOL intent, trusted review separation and storage-capable results while preserving frozen contracts.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "Exact reviewed patch-v2 declarations preserve frozen v1/source-v2 and reuse existing source format/error types.",
+        "Type-positive and negative cases prove create discrimination, trusted-field separation, identity brands and unchanged v1 imports.",
+        "Packed type-only export resolves with actual TypeScript; no runtime entry or service implementation is fabricated.",
+        "Independent exact-commit specification and compiler verification pass; ARCH03/04 runtime prerequisites remain intact."
+      ],
+      "requiredChecks": [
+        "acceptance:CID-006"
+      ],
+      "liveRequirements": [],
+      "scope": [
+        "packages/contracts/src/patch-v2.ts",
+        "packages/contracts/type-tests/patch-v2.ts",
+        "packages/contracts/package.json",
+        "docs/patch-protocol-v2.md"
+      ],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "F implements reviewed revision2 in isolated patch-contract worktree; root owns exact type-only export. V/Q review and verify compiler/spec boundaries before accepting. No runtime services or source-v2 changes."
+    },
+    {
       "id": "ARCH-01",
       "sprint": "S0",
       "title": "Theia workspace routing proof",
@@ -599,7 +642,8 @@
       "title": "Patch acceptance concurrency proof",
       "owner": "F",
       "dependsOn": [
-        "ARCH-03"
+        "ARCH-03",
+        "CID-006"
       ],
       "status": "backlog",
       "reviewer": "V",
@@ -2073,7 +2117,8 @@
         "ARCH-06",
         "ARCH-07",
         "ARCH-08",
-        "CID-005"
+        "CID-005",
+        "CID-006"
       ],
       "status": "blocked",
       "title": "Architecture viable",
@@ -15473,6 +15518,63 @@
           "sha256": "af39125eca9c20dff1dadfe68803b91e1ddbf18ee3dbec5636fdf8b0db38aef1"
         }
       ]
+    },
+    {
+      "id": "EV-CID006-packet-v2-review",
+      "cardId": "CID-006",
+      "actor": "V",
+      "kind": "review",
+      "commit": "6afa8d5dd2cb09e0c93a2c84df918a7f152d1672",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "implementation_packet_review"
+      ],
+      "command": "Independent read-only exact proposal/type declaration, frozen contract, source inventory and hash review",
+      "environment": "All15 inventory objects and handoff bytes match. Type/spec-only assignment approved; implementation/compiler/runtime acceptance not performed. Frozen v1/source-v2 remain unchanged.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/archive-index.json",
+          "sha256": "8ea79842eca83c1789971b2d6c7c94a29107b09707be6745fcf251d435cee128"
+        },
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/CHANGELOG.md",
+          "sha256": "c934d3ab003411c82c6fee6685d5787def3d7f9a56403711008ae0266abe5c54"
+        },
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/CID-006-patch-v2-proposal.md",
+          "sha256": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5"
+        },
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/CID-006-patch-v2-proposal.v1.md",
+          "sha256": "d2046ae298654c6eb54f73a2229d5a716d248e71621cfb336d764c7f5d7d7595"
+        },
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/handoff.json",
+          "sha256": "ddd532639965bf48d4bd50299fed3935749084bcfdd89849cb073d8e620e5442"
+        },
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/handoff.v1.json",
+          "sha256": "61caeed64905256a3cdcc36d1d8f031e70cf76da25a388d66e2ea3ce3d5f17be"
+        },
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/sources.json",
+          "sha256": "0f12e985c154aebc39577c92f666cc592ecad072d67980971320d8b1d051e297"
+        },
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/sources.tsv",
+          "sha256": "fdf26bc417127d6cff281736b760c28a211375552aa5d6d9ba15ea73a0092229"
+        },
+        {
+          "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-cid006-planning-review-v2.json",
+          "sha256": "38fec3212f123500c77940c14629b7fd046c9b82b9ffd4bf29e80635aee0b0d6"
+        }
+      ]
     }
   ],
   "history": [
@@ -15987,6 +16089,13 @@
       "action": "native_view_and_runner_reviews_recorded",
       "cardId": "ARCH-02",
       "reason": "Record independently reviewed BUG-052 native view ordering repair awaiting integrated afterpass. Log/close separate BUG-053 default module-loader defect with real before/after invocation evidence. No gate advances."
+    },
+    {
+      "at": "2026-11-27T23:56:17.530309+00:00",
+      "actor": "L",
+      "action": "bounded_contract_assignment",
+      "cardId": "CID-006",
+      "reason": "Independent revision2 proposal approved; assign type/spec-only amendment behind acceptedCID005. Add prerequisite to ARCH04/G0; no runtime implementation or gate advancement."
     }
   ]
 }

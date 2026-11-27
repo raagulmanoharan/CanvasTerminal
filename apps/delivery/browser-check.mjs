@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createDeliveryServer } from '../../scripts/serve-delivery.mjs';
 
 const require = createRequire(import.meta.url);
@@ -14,7 +15,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 let activeServer;
 
 (async () => {
-  const outputDirectory = await mkdtemp(join(tmpdir(), 'canvas-delivery-browser-'));
+  const outputDirectory = await mkdtemp(join(process.env.DELIVERY_EVIDENCE_PARENT || tmpdir(), 'canvas-delivery-browser-'));
   const boardPath = process.env.DELIVERY_BOARD_FILE || resolve(root, 'delivery/board.json');
   const snapshotPath = join(outputDirectory, 'canonical-board-snapshot.json');
   await writeFile(snapshotPath, await readFile(boardPath));
@@ -28,7 +29,7 @@ let activeServer;
   const source = await (await fetch(base + '/api/board')).text();
   const data = JSON.parse(source);
   const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot; explicit mock cases for outages, empty/populated bug registers, and untrusted text. No IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
-  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || '/usr/bin/chromium', headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   page.on('pageerror', error => report.pageErrors.push(error.message));
@@ -57,6 +58,21 @@ let activeServer;
     assert.equal(await page.locator('.delivery-card').count(), data.cards.filter(card => card.blocked).length);
     await page.click('#reset-filters');
     check('Sprint, owner, type, blocked and reset filters');
+
+    const wipFixture = structuredClone(data);
+    wipFixture.cards.forEach(card => { card.status = 'backlog'; });
+    for (const card of wipFixture.cards.slice(0, 5)) { card.status = 'building'; card.blocked = null; }
+    wipFixture.cards[4].blocked = { reason:'Explicit browser fixture', owner:'F', nextAction:'Fixture only', since:'2026-11-27' };
+    wipFixture.columns.find(column => column.id === 'building').wipLimit = 4;
+    await page.route('**/api/board', route => route.fulfill({ status:200, contentType:'application/json', body:JSON.stringify(wipFixture) }));
+    await page.click('#refresh');
+    const buildingColumn = page.locator('[aria-labelledby="column-building"]');
+    await page.waitForFunction(() => document.querySelector('[aria-labelledby="column-building"] .column-count')?.textContent === '5');
+    assert.equal(await buildingColumn.locator('.wip').textContent(), 'WIP 4/4');
+    assert.equal(await buildingColumn.locator('.over-limit').count(), 0);
+    await page.unroute('**/api/board'); await page.click('#refresh');
+    await page.waitForFunction(count => document.querySelectorAll('.delivery-card').length === count, data.cards.length);
+    check('WIP excludes blocked cards while preserving total stage count');
 
     await page.keyboard.press('/');
     assert.equal(await page.locator('#search').evaluate(element => element === document.activeElement), true);
@@ -102,6 +118,13 @@ let activeServer;
     await page.click('[data-view="register"]');
     if (!data.bugs.length) await page.getByText('No observed bugs logged', { exact: true }).waitFor({ state: 'visible' });
     assert.equal(await page.locator('#risk-list .register-card').count(), data.risks.length);
+    if (data.bugs.length) {
+      await page.locator('#bug-list .register-card').first().click();
+      const bugText = await page.locator('#detail-content').innerText();
+      for (const step of data.bugs[0].reproductionSteps || []) assert.ok(bugText.includes(step));
+      for (const artifact of data.bugs[0].failureArtifacts || []) assert.ok(bugText.includes(artifact));
+      await page.keyboard.press('Escape');
+    }
     if (data.risks.length) {
       await page.locator('#risk-list .register-card').first().click();
       await page.getByRole('heading', { name: 'Required proof', exact: true }).waitFor({ state: 'visible' });

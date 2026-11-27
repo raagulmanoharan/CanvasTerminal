@@ -45,7 +45,7 @@ node --check scripts/serve-delivery.mjs
 node --test apps/delivery/server.test.mjs
 ```
 
-The browser regression runner uses Playwright from the verification environment and system Chromium. Playwright is test tooling, not a dashboard runtime dependency:
+The browser regression runner uses pinned Playwright and system Chromium when available, otherwise a Playwright-installed browser. Playwright is test tooling, not a dashboard runtime dependency:
 
 ```sh
 node apps/delivery/browser-check.mjs

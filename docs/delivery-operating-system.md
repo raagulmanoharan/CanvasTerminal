@@ -4,7 +4,7 @@ The canonical board is `delivery/board.json`. The delivery dashboard is a read-o
 
 ## Run locally
 
-Use Node 24 (the tested version is in `.nvmrc`). `npm ci --ignore-scripts` installs the dependency-free delivery package. `npm run check` validates policy, runs behavior tests, and builds the dashboard. `npm run dev` starts the read-only server on port 4310. The board API reads the source JSON on each request.
+Use Node 24 (the tested version is in `.nvmrc`). `npm ci --ignore-scripts` installs pinned verification tooling; the delivery server itself uses Node built-ins. `npm run check` validates policy, runs behavior tests, and builds the dashboard. `npm run dev` starts the read-only server on port 4310. The board API reads the source JSON on each request.
 
 ## Progression
 

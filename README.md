@@ -8,4 +8,25 @@ The first milestone is an evidence-backed architecture foundation. Production fe
 
 The implementation plan contains 51 delivery cards, 10 sprint gates, and 8 architectural risks. `delivery/board.json` is authoritative. No prior project's implementation or test evidence is inherited.
 
-See `AGENTS.md` for the agent working agreement. Setup, commands, and verified capabilities will be added with each tested increment.
+## Run the delivery board
+
+Use Node 24.22.1, then:
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run dev
+```
+
+Open http://localhost:4310. The dashboard is loopback-only by default and is a read-only engineering tracker. It is not yet the multiplayer IDE.
+
+`npm run test:browser` runs real Chromium checks. Install a browser with `npx playwright install chromium` when system Chromium is unavailable. CI also runs these browser checks; no hosted CI run is claimed until the repository is connected to a remote.
+
+## Implementation records
+
+- [Delivery policy](docs/delivery-operating-system.md): agent ownership, gates, evidence and bug closure.
+- [Foundation audit](docs/foundation-audit.md): pinned Theia, collaboration, sandbox and harness dependencies and compatibility gaps.
+- [Evaluation protocol](docs/evaluation-protocol.md): 38 product scenarios and independent fixture verification.
+- [Canonical kanban](delivery/board.json): current status and exact evidence, including blocked live acceptance.
+
+The user has deferred live E2B/Claude/Codex acceptance. Local tests do not qualify those boundaries. No product release is ready. See `AGENTS.md` for the agent working agreement.

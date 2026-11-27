@@ -84,7 +84,7 @@ export function validateBoard(board) {
         if (!qualifying.some(e => list(e.checks).includes(check) && e.boundary === 'live' && list(e.liveBoundaries).includes(boundary))) errors.push(`${item.id}: live boundary ${boundary} is unverified for ${check}.`);
       }
     }
-    for (const failure of records.filter(e => e.result === 'failed' && list(e.checks).some(check => list(item.requiredChecks).includes(check)))) {
+    for (const failure of board.evidence.filter(e => e.cardId === item.id && e.result === 'failed' && list(e.checks).some(check => list(item.requiredChecks).includes(check)))) {
       const resolution = failure.resolution, proof = evidence.get(resolution?.evidenceId);
       const failedChecks = list(failure.checks).filter(check => list(item.requiredChecks).includes(check));
       if (!resolution || !['fixed','environment','expected_failure'].includes(resolution.classification) || !text(resolution.reason) || !agents.has(resolution.actor) || resolution.actor === item.owner || !usable(proof) || proof.kind !== 'verification' || proof.actor !== resolution.actor || proof.cardId !== item.id || proof.commit !== commit || !records.includes(proof) || !failedChecks.every(check => list(proof.checks).includes(check))) errors.push(`${item.id}: unresolved failed evidence ${failure.id}; independent classification and matching verification are required.`);

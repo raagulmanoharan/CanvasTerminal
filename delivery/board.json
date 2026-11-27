@@ -2132,15 +2132,16 @@
       "expected": "Keyboard focus remains within the open modal until it is closed.",
       "observed": "The containment assertion failed during repeated Tab navigation.",
       "reproductionRate": "Observed in the first author browser acceptance run; preserved report pending independent verification.",
-      "evidence": [
-        "delivery/evidence/BUG-001-initial.json"
-      ],
+      "evidence": [],
       "blocks": [
         "CID-001"
       ],
       "regressionScenario": "delivery-dialog-focus-containment",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "failureArtifacts": [
+        "delivery/evidence/BUG-001-initial.json"
+      ]
     },
     {
       "id": "BUG-002",
@@ -2160,16 +2161,17 @@
       "expected": "Reject contradictory or incomplete passing evidence.",
       "observed": "A passed result with exitCode 17, or truncated output, is accepted by the policy.",
       "reproductionRate": "Reproduced by independent QA; regression packet pending.",
-      "evidence": [
-        "delivery/evidence/canvas-governance-initial.json",
-        "delivery/evidence/canvas-governance-initial.txt"
-      ],
+      "evidence": [],
       "blocks": [
         "CID-001"
       ],
       "regressionScenario": "regression:BUG-002",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
     },
     {
       "id": "BUG-003",
@@ -2189,16 +2191,17 @@
       "expected": "Retain failure history and require independent classification/resolution.",
       "observed": "A same-card failed acceptance followed by a passing retry can complete without a resolution record.",
       "reproductionRate": "Reproduced by independent QA; regression packet pending.",
-      "evidence": [
-        "delivery/evidence/canvas-governance-initial.json",
-        "delivery/evidence/canvas-governance-initial.txt"
-      ],
+      "evidence": [],
       "blocks": [
         "CID-001"
       ],
       "regressionScenario": "regression:BUG-003",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
     },
     {
       "id": "BUG-004",
@@ -2218,16 +2221,17 @@
       "expected": "Bind required live boundaries to the specific acceptance check.",
       "observed": "Mock acceptance plus an unrelated live provider heartbeat satisfies global live requirements.",
       "reproductionRate": "Reproduced by independent QA; regression packet pending.",
-      "evidence": [
-        "delivery/evidence/canvas-governance-initial.json",
-        "delivery/evidence/canvas-governance-initial.txt"
-      ],
+      "evidence": [],
       "blocks": [
         "CID-001"
       ],
       "regressionScenario": "regression:BUG-004",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
     },
     {
       "id": "BUG-005",
@@ -2247,16 +2251,17 @@
       "expected": "Require review, verification and integrated acceptance of the same candidate.",
       "observed": "Review and verification on commit A plus integration evidence on arbitrary commit B is accepted.",
       "reproductionRate": "Reproduced by independent QA; regression packet pending.",
-      "evidence": [
-        "delivery/evidence/canvas-governance-initial.json",
-        "delivery/evidence/canvas-governance-initial.txt"
-      ],
+      "evidence": [],
       "blocks": [
         "CID-001"
       ],
       "regressionScenario": "regression:BUG-005",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
     },
     {
       "id": "BUG-006",
@@ -2276,16 +2281,17 @@
       "expected": "Require a known independent verifier and evidence matching the fix revision.",
       "observed": "A closed critical bug with an unknown verification actor and no matching evidence passes validation.",
       "reproductionRate": "Reproduced by independent QA; regression packet pending.",
-      "evidence": [
-        "delivery/evidence/canvas-governance-initial.json",
-        "delivery/evidence/canvas-governance-initial.txt"
-      ],
+      "evidence": [],
       "blocks": [
         "CID-001"
       ],
       "regressionScenario": "regression:BUG-006",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "failureArtifacts": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ]
     },
     {
       "id": "BUG-007",
@@ -2296,9 +2302,6 @@
       "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
       "sourceUncommitted": false,
       "environment": "Node 24.22.1; isolated local regression fixture",
-      "reproduction": [
-        "G0 with no requiredChecks and no evidence passes validation."
-      ],
       "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
       "observed": "G0 with no requiredChecks and no evidence passes validation.",
       "evidence": [],
@@ -2307,7 +2310,10 @@
       ],
       "regressionScenario": "regression:BUG-007",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "reproductionSteps": [
+        "G0 with no requiredChecks and no evidence passes validation."
+      ]
     },
     {
       "id": "BUG-008",
@@ -2318,20 +2324,21 @@
       "affectedCommit": "593053260a84bd740e7112b62d42fffa222cf984",
       "sourceUncommitted": false,
       "environment": "Node 24.22.1; isolated local regression fixture",
-      "reproduction": [
-        "A correctly quoted CSV header is rejected by FIX-CSV-07."
-      ],
       "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
       "observed": "A correctly quoted CSV header is rejected by FIX-CSV-07.",
-      "evidence": [
-        "delivery/evidence/BUG-008-before.txt"
-      ],
+      "evidence": [],
       "blocks": [
         "CID-003"
       ],
       "regressionScenario": "regression:BUG-008",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "reproductionSteps": [
+        "A correctly quoted CSV header is rejected by FIX-CSV-07."
+      ],
+      "failureArtifacts": [
+        "delivery/evidence/BUG-008-before.txt"
+      ]
     },
     {
       "id": "BUG-009",
@@ -2342,9 +2349,6 @@
       "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
       "sourceUncommitted": false,
       "environment": "Node 24.22.1; isolated local regression fixture",
-      "reproduction": [
-        "An existing delivery/evidence symlink allows logs outside repository root."
-      ],
       "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
       "observed": "An existing delivery/evidence symlink allows logs outside repository root.",
       "evidence": [],
@@ -2353,7 +2357,10 @@
       ],
       "regressionScenario": "regression:BUG-009",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "reproductionSteps": [
+        "An existing delivery/evidence symlink allows logs outside repository root."
+      ]
     },
     {
       "id": "BUG-010",
@@ -2364,9 +2371,6 @@
       "affectedCommit": "49110db24d958841ef9f5d40b8e898dab414d115",
       "sourceUncommitted": false,
       "environment": "Node 24.22.1 independent oracle review",
-      "reproduction": [
-        "Valid header split across chunks fails FIX-CSV-07 despite no record consumption."
-      ],
       "expected": "Accept every task-compliant candidate and reject the demonstrated permission regression.",
       "observed": "Valid header split across chunks fails FIX-CSV-07 despite no record consumption.",
       "evidence": [],
@@ -2375,7 +2379,13 @@
       ],
       "regressionScenario": "regression:BUG-010",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "reproductionSteps": [
+        "Valid header split across chunks fails FIX-CSV-07 despite no record consumption."
+      ],
+      "failureArtifacts": [
+        "delivery/evidence/CID003-review-before.txt"
+      ]
     },
     {
       "id": "BUG-011",
@@ -2386,9 +2396,6 @@
       "affectedCommit": "49110db24d958841ef9f5d40b8e898dab414d115",
       "sourceUncommitted": false,
       "environment": "Node 24.22.1 independent oracle review",
-      "reproduction": [
-        "A mutant requiring records:read for CSV export passes despite an export-only user being authorized."
-      ],
       "expected": "Accept every task-compliant candidate and reject the demonstrated permission regression.",
       "observed": "A mutant requiring records:read for CSV export passes despite an export-only user being authorized.",
       "evidence": [],
@@ -2396,6 +2403,57 @@
         "CID-003"
       ],
       "regressionScenario": "regression:BUG-011",
+      "fixCommit": null,
+      "verification": null,
+      "reproductionSteps": [
+        "A mutant requiring records:read for CSV export passes despite an export-only user being authorized."
+      ],
+      "failureArtifacts": [
+        "delivery/evidence/CID003-review-before.txt"
+      ]
+    },
+    {
+      "id": "BUG-012",
+      "title": "Dashboard WIP includes blocked cards excluded by policy",
+      "severity": "S2",
+      "owner": "F",
+      "status": "fixing",
+      "affectedCommit": "24d72221014d0ac4b076fe0ea18f6bc0bac2787f",
+      "sourceUncommitted": false,
+      "environment": "Dashboard source and policy review",
+      "expected": "Show four active WIP; total card count can remain five.",
+      "observed": "WIP incorrectly shows 5/4 over-limit.",
+      "evidence": [],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-012",
+      "fixCommit": null,
+      "verification": null,
+      "reproductionSteps": [
+        "Compare five Building cards, one blocked, against a WIP limit of four."
+      ]
+    },
+    {
+      "id": "BUG-013",
+      "title": "Initial bug records use fields inconsistent with dashboard",
+      "severity": "S2",
+      "owner": "F",
+      "status": "fixing",
+      "affectedCommit": "cf44a1abe12d5714b5cc11824cd0ea1ef227e825",
+      "sourceUncommitted": true,
+      "environment": "Integrated board and dashboard review",
+      "reproductionSteps": [
+        "Open initial bug details and inspect reproduction and original artifact fields."
+      ],
+      "expected": "Show reproduction steps and retain failure file paths separately from attestation IDs.",
+      "observed": "Steps missing and original failure file paths displayed as missing evidence IDs.",
+      "failureArtifacts": [],
+      "evidence": [],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-013",
       "fixCommit": null,
       "verification": null
     }

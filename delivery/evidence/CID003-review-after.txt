@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: versioned catalog covers all 8 architecture and 30 platform definitions without execution claims
+ok 1 - versioned catalog covers all 8 architecture and 30 platform definitions without execution claims
+  ---
+  duration_ms: 1.717998
+  type: 'test'
+  ...
+# Subtest: missing and duplicate scenarios are rejected
+ok 2 - missing and duplicate scenarios are rejected
+  ---
+  duration_ms: 1.275919
+  type: 'test'
+  ...
+# Subtest: definitions cannot masquerade as passed execution evidence
+ok 3 - definitions cannot masquerade as passed execution evidence
+  ---
+  duration_ms: 1.471865
+  type: 'test'
+  ...
+# Subtest: negative controls and independent evidence requirements cannot be removed
+ok 4 - negative controls and independent evidence requirements cannot be removed
+  ---
+  duration_ms: 1.254086
+  type: 'test'
+  ...
+# Subtest: live runtime and provider requirements cannot silently disappear
+ok 5 - live runtime and provider requirements cannot silently disappear
+  ---
+  duration_ms: 0.788322
+  type: 'test'
+  ...
+# Subtest: malformed catalog data is rejected without throwing
+ok 6 - malformed catalog data is rejected without throwing
+  ---
+  duration_ms: 1.324903
+  type: 'test'
+  ...
+# Subtest: known-good reference passes the independent fixture oracle
+ok 7 - known-good reference passes the independent fixture oracle
+  ---
+  duration_ms: 53.783328
+  type: 'test'
+  ...
+# Subtest: task baseline preserves JSON but is correctly rejected for absent CSV behavior
+ok 8 - task baseline preserves JSON but is correctly rejected for absent CSV behavior
+  ---
+  duration_ms: 1.232494
+  type: 'test'
+  ...
+# Subtest: oracle rejects a candidate that bypasses export authorization
+ok 9 - oracle rejects a candidate that bypasses export authorization
+  ---
+  duration_ms: 0.90651
+  type: 'test'
+  ...
+# Subtest: oracle rejects a candidate that ignores filters
+ok 10 - oracle rejects a candidate that ignores filters
+  ---
+  duration_ms: 54.719229
+  type: 'test'
+  ...
+# Subtest: oracle rejects malformed escaping
+ok 11 - oracle rejects malformed escaping
+  ---
+  duration_ms: 93.974646
+  type: 'test'
+  ...
+# Subtest: oracle rejects eager buffering even when returned CSV bytes are otherwise correct
+ok 12 - oracle rejects eager buffering even when returned CSV bytes are otherwise correct
+  ---
+  duration_ms: 33.078517
+  type: 'test'
+  ...
+# Subtest: valid quoted header fields remain acceptable under the task contract
+ok 13 - valid quoted header fields remain acceptable under the task contract
+  ---
+  duration_ms: 54.047463
+  type: 'test'
+  ...
+# Subtest: valid streaming can split the header across chunks before reading records
+ok 14 - valid streaming can split the header across chunks before reading records
+  ---
+  duration_ms: 52.571923
+  type: 'test'
+  ...
+# Subtest: oracle rejects imposing read permission on a user authorized to export
+ok 15 - oracle rejects imposing read permission on a user authorized to export
+  ---
+  duration_ms: 42.861278
+  type: 'test'
+  ...
+# Subtest: oracle rejects consuming records between partial header chunks
+ok 16 - oracle rejects consuming records between partial header chunks
+  ---
+  duration_ms: 72.855733
+  type: 'test'
+  ...
+# Subtest: independent parser accepts quoted newlines and rejects ambiguous malformed CSV
+ok 17 - independent parser accepts quoted newlines and rejects ambiguous malformed CSV
+  ---
+  duration_ms: 0.544864
+  type: 'test'
+  ...
+# Subtest: health is available without authentication
+ok 18 - health is available without authentication
+  ---
+  duration_ms: 0.104969
+  type: 'test'
+  ...
+# Subtest: listing requires authentication and read permission
+ok 19 - listing requires authentication and read permission
+  ---
+  duration_ms: 0.051598
+  type: 'test'
+  ...
+# Subtest: listing retains filtering, ordering, and pagination
+ok 20 - listing retains filtering, ordering, and pagination
+  ---
+  duration_ms: 0.086401
+  type: 'test'
+  ...
+# Subtest: query validation and unknown routes return explicit errors
+ok 21 - query validation and unknown routes return explicit errors
+  ---
+  duration_ms: 0.060091
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 488.743626

@@ -159,7 +159,7 @@ function renderBoard() {
   $("filter-summary").textContent = `${cards.length} of ${state.board.cards.length} cards shown`;
   $("kanban").replaceChildren(...columns.map((column) => {
     const columnCards = cards.filter((card) => card.status === column.id);
-    const allCount = state.board.cards.filter((card) => card.status === column.id).length;
+    const activeCount = state.board.cards.filter((card) => card.status === column.id && !card.blocked).length;
     const section = node("section", "kanban-column");
     section.setAttribute("aria-labelledby", `column-${column.id}`);
     const heading = node("div", "column-heading");
@@ -169,8 +169,8 @@ function renderBoard() {
     stage.setAttribute("aria-hidden", "true");
     heading.append(stage, title, node("span", "column-count", columnCards.length));
     if (Number.isFinite(column.wipLimit) && column.wipLimit > 0) {
-      const wip = node("span", `wip${allCount > column.wipLimit ? " over-limit" : ""}`, `WIP ${allCount}/${column.wipLimit}`);
-      wip.title = "Work-in-progress limit uses all cards, including filtered-out cards.";
+      const wip = node("span", `wip${activeCount > column.wipLimit ? " over-limit" : ""}`, `WIP ${activeCount}/${column.wipLimit}`);
+      wip.title = "Work-in-progress limit includes filtered-out work and excludes blocked cards, matching the delivery policy.";
       heading.append(wip);
     }
     const body = node("div", "column-body");
@@ -362,6 +362,7 @@ function renderRiskDetails(risk, parent) {
 function renderBugDetails(bug, parent) {
   addFacts(parent, [["Severity", bug.severity], ["Owner", agentName(bug.owner)], ["Affected commit", bug.affectedCommit], ["Environment", bug.environment], ["Reproduction rate", bug.reproductionRate], ["Fix commit", bug.fixCommit]]);
   addSection(parent, "Reproduction steps", bug.reproductionSteps, { ordered: true });
+  addSection(parent, "Original failure artifacts", bug.failureArtifacts);
   addSection(parent, "Expected behavior", bug.expected);
   addSection(parent, "Observed behavior", bug.observed);
   addDependencies(parent, "Blocks", bug.blocks);

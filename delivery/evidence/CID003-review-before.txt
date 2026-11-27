@@ -1,0 +1,107 @@
+TAP version 13
+# Subtest: known-good reference passes the independent fixture oracle
+ok 1 - known-good reference passes the independent fixture oracle
+  ---
+  duration_ms: 70.757504
+  type: 'test'
+  ...
+# Subtest: task baseline preserves JSON but is correctly rejected for absent CSV behavior
+ok 2 - task baseline preserves JSON but is correctly rejected for absent CSV behavior
+  ---
+  duration_ms: 1.044861
+  type: 'test'
+  ...
+# Subtest: oracle rejects a candidate that bypasses export authorization
+ok 3 - oracle rejects a candidate that bypasses export authorization
+  ---
+  duration_ms: 0.855494
+  type: 'test'
+  ...
+# Subtest: oracle rejects a candidate that ignores filters
+ok 4 - oracle rejects a candidate that ignores filters
+  ---
+  duration_ms: 50.62172
+  type: 'test'
+  ...
+# Subtest: oracle rejects malformed escaping
+ok 5 - oracle rejects malformed escaping
+  ---
+  duration_ms: 79.406164
+  type: 'test'
+  ...
+# Subtest: oracle rejects eager buffering even when returned CSV bytes are otherwise correct
+ok 6 - oracle rejects eager buffering even when returned CSV bytes are otherwise correct
+  ---
+  duration_ms: 21.374817
+  type: 'test'
+  ...
+# Subtest: valid quoted header fields remain acceptable under the task contract
+ok 7 - valid quoted header fields remain acceptable under the task contract
+  ---
+  duration_ms: 85.596136
+  type: 'test'
+  ...
+# Subtest: valid streaming can split the header across chunks before reading records
+not ok 8 - valid streaming can split the header across chunks before reading records
+  ---
+  duration_ms: 67.908155
+  type: 'test'
+  location: '/workspace/canvas-ide-qa/fixtures/csv-export/tests/oracle.test.mjs:75:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'FIX-CSV-07'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'FIX-CSV-07'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/canvas-ide-qa/fixtures/csv-export/tests/oracle.test.mjs:93:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: oracle rejects imposing read permission on a user authorized to export
+not ok 9 - oracle rejects imposing read permission on a user authorized to export
+  ---
+  duration_ms: 51.505227
+  type: 'test'
+  location: '/workspace/canvas-ide-qa/fixtures/csv-export/tests/oracle.test.mjs:96:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(failed(await evaluateHandler(candidate)).includes('FIX-CSV-02'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/canvas-ide-qa/fixtures/csv-export/tests/oracle.test.mjs:103:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: independent parser accepts quoted newlines and rejects ambiguous malformed CSV
+ok 10 - independent parser accepts quoted newlines and rejects ambiguous malformed CSV
+  ---
+  duration_ms: 0.395928
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 8
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 447.695586

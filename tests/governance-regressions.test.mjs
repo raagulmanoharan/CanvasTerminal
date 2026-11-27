@@ -42,6 +42,11 @@ test('BUG-003: an unclassified same-revision failure cannot be retried away', ()
   board.evidence.push(failure); board.cards[0].evidence.push(failure.id);
   rejection(board, /unresolved|failed|retry|classif/i);
 });
+test('BUG-003: omitting a known failed record from attachments cannot hide it', () => {
+  const board = completed();
+  board.evidence.push({...board.evidence[2],id:'FAIL',result:'failed',exitCode:1});
+  rejection(board, /unresolved failed/);
+});
 test('BUG-004: mock acceptance plus an unrelated live heartbeat does not satisfy live acceptance', () => {
   const board = completed(); board.cards[0].liveRequirements = ['e2b'];
   board.evidence.forEach(e => e.boundary = 'mock');

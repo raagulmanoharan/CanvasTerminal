@@ -2,7 +2,7 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { SOURCE_COOKIE, decodeResult, decodeSessionInfo } from '../../../packages/source-runtime/index.js';
+import { SOURCE_COOKIE, decodeResult, decodeSessionInfo, decodeScope, sameScope } from '../../../packages/source-runtime/index.js';
 
 // A private architecture-proof proxy. Authentication belongs to the real source
 // service; Theia never receives that service's session credential.
@@ -30,11 +30,11 @@ function rejectSocket(socket, status = 403) {
 function validateConfig(config) {
   const origin = new URL(config.origin);
   if (origin.protocol !== 'http:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash || !(['localhost', '127.0.0.1'].includes(origin.hostname) || origin.hostname.endsWith('.localhost'))) throw new Error('Gateway requires an explicit local proof origin');
-  if (origin.origin !== config.origin || !config.runId || !config.workspaceId) throw new Error('Invalid gateway proof identity');
+  if (origin.origin !== config.origin || !config.runId) throw new Error('Invalid gateway proof identity');
   for (const target of [config.source, config.theia]) {
     if (!target || typeof target.hostname !== 'string' || !/^[A-Za-z0-9.-]+$/.test(target.hostname) || !Number.isInteger(target.port) || target.port < 1 || target.port > 65535) throw new Error('Invalid configured upstream');
   }
-  return { ...config, authority: origin.host };
+  return { ...config, scope: decodeScope(config.scope), authority: origin.host };
 }
 function requestHeaders(request, config, destination, upgrade = false) {
   const headers = { host: config.authority };
@@ -86,7 +86,7 @@ export function createGateway(input) {
         response.on('end', () => {
           try {
             const data = decodeResult(JSON.parse(body), decodeSessionInfo);
-            if (response.statusCode !== 200 || !data.ok || data.value.scope.workspaceId !== config.workspaceId) return finish(null);
+            if (response.statusCode !== 200 || !data.ok || !sameScope(data.value.scope, config.scope)) return finish(null);
             finish(data.value);
           } catch { finish(null); }
         });

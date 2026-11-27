@@ -14,7 +14,7 @@ function own(server) {
   return async () => { for (const socket of sockets) socket.destroy(); if (server.listening) await new Promise(resolve => server.close(resolve)); };
 }
 async function fixture(t) {
-  const state = { authorized: true, role: 'owner', sourceRequests: [], nativeRequests: [], upgrades: [], delayIntrospection: null };
+  const state = { authorized: true, role: 'owner', scope, sourceRequests: [], nativeRequests: [], upgrades: [], delayIntrospection: null };
   const source = http.createServer(async (request, response) => {
     state.sourceRequests.push({ path: request.url, headers: request.headers });
     if (request.url === '/__source-proof/session' && request.method === 'GET') {
@@ -22,7 +22,7 @@ async function fixture(t) {
       const delay = state.delayIntrospection; state.delayIntrospection = null;
       if (delay) await delay();
       response.writeHead(wasAuthorized ? 200 : 403, { 'Content-Type': 'application/json' });
-      return response.end(JSON.stringify(wasAuthorized ? { ok: true, value: { userId: 'alice', scope, role: state.role, membershipVersion: 1 } } : { ok: false, error: { code: 'revoked', retryable: false, message: 'revoked' } }));
+      return response.end(JSON.stringify(wasAuthorized ? { ok: true, value: { userId: 'alice', scope: state.scope, role: state.role, membershipVersion: 1 } } : { ok: false, error: { code: 'revoked', retryable: false, message: 'revoked' } }));
     }
     response.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': ['canvas_source_proof=new; Path=/; HttpOnly; SameSite=Strict', 'theia-connection-token=leak; Path=/', 'canvas_source_proof=domain; Domain=.localhost; Path=/'] });
     response.end(JSON.stringify({ path: request.url }));
@@ -43,7 +43,7 @@ async function fixture(t) {
   // Reserve a local port, then transfer it to the proof gateway with an exact origin.
   const reservation = http.createServer(); const port = await listen(reservation); await new Promise(resolve => reservation.close(resolve));
   const origin = `http://shared.ide.localhost:${port}`;
-  const gateway = createGateway({ runId: 'gateway-boundary-test', workspaceId: 'shared', origin, source: { hostname: '127.0.0.1', port: sourcePort }, theia: { hostname: '127.0.0.1', port: nativePort } });
+  const gateway = createGateway({ runId: 'gateway-boundary-test', scope, origin, source: { hostname: '127.0.0.1', port: sourcePort }, theia: { hostname: '127.0.0.1', port: nativePort } });
   gateway.server.listen(port, '127.0.0.1'); await once(gateway.server, 'listening');
   t.after(async () => { await gateway.close(); await stopSource(); await stopNative(); });
   const headers = { host: `shared.ide.localhost:${port}`, origin, cookie: 'canvas_source_proof=valid; theia-connection-token=native; unrelated=private', authorization: 'Bearer must-not-forward', 'x-forwarded-user': 'owner', 'x-canvas-internal': 'forged' };
@@ -155,4 +155,14 @@ test('downgrade closes native execution access while preserving authorized sourc
   assert.equal((await f.request('/')).status, 403);
   assert.equal((await f.request('/api/v1/workspaces/shared/source/snapshot')).status, 200);
   source.socket.destroy();
+});
+
+test('native access matches the full configured tenant and room scope', async t => {
+  const f = await fixture(t);
+  f.state.scope = { ...scope, tenantId: 'other-tenant' };
+  assert.equal((await f.request('/')).status, 401);
+  f.state.scope = { ...scope, roomId: 'other-room' };
+  assert.equal((await f.upgrade()).status, 401);
+  assert.equal(f.state.nativeRequests.length, 0);
+  assert.equal(f.state.upgrades.length, 0);
 });

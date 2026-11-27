@@ -1,6 +1,6 @@
 # ARCH-02 private gateway
 
-This proof proxy fronts one explicitly configured Theia workspace and the real source service. It is not a production authentication provider. `GATEWAY_CONFIG_FILE` names a private JSON file with `{runId,workspaceId,origin,port,source:{hostname,port},theia:{hostname,port}}`. The external origin must be an exact loopback/localhost HTTP origin; upstream destinations come only from this configuration.
+This proof proxy fronts one explicitly configured Theia workspace and the real source service. It is not a production authentication provider. `GATEWAY_CONFIG_FILE` names a private JSON file with `{runId,scope:{tenantId,roomId,workspaceId},origin,port,source:{hostname,port},theia:{hostname,port}}`. Introspection must match the complete configured scope. The external origin must be an exact loopback/localhost HTTP origin; upstream destinations come only from this configuration.
 
 The source service issues `canvas_source_proof`. Only source HTTP/WS and session introspection receive it. Theia receives only `theia-connection-token`; Authorization, arbitrary cookies and internal/forwarded identity headers are stripped. Responses can set only the destination's own host-only cookie. Source JSON decoding reuses `@canvas/source-runtime`.
 
@@ -8,4 +8,4 @@ Every native request and both WebSocket upgrade paths authenticate through the s
 
 `GET /__source-proof/login` serves the fixture sign-in form; the key is never embedded in the page. `GET /__source-proof/health` returns the nonsecret run identity. All source routes proxy unchanged; an unknown proof route is rejected. Closing a view/socket never sends a source mutation or process termination request.
 
-Run `node --test proofs/source-collaboration/gateway/gateway.test.mjs` after installing the shared package's pinned dependencies. These eight boundary tests use real local HTTP/TCP sockets and small upstream fixtures. They test the proxy only; they do **not** qualify real source membership, Theia, Hocuspocus, PostgreSQL, collaboration, runtime isolation or ARCH-02. The integrated independent browser proof remains required.
+Run `node --test proofs/source-collaboration/gateway/gateway.test.mjs` after installing the shared package's pinned dependencies. These nine boundary tests use real local HTTP/TCP sockets and small upstream fixtures. They test the proxy only; they do **not** qualify real source membership, Theia, Hocuspocus, PostgreSQL, collaboration, runtime isolation or ARCH-02. The integrated independent browser proof remains required.

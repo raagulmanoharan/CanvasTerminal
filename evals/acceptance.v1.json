@@ -1,0 +1,1663 @@
+{
+  "$schema": "./acceptance.schema.json",
+  "schemaVersion": 1,
+  "catalogVersion": "1.0.0",
+  "product": "Canvas IDE",
+  "scope": "specification_only",
+  "executionStatus": "not_run",
+  "productScenariosVerified": [],
+  "resultPolicy": "Definitions are not execution evidence. Store results separately against an exact tested revision and boundary manifest. Fixture self-tests cannot pass product scenarios or live requirements.",
+  "scenarios": [
+    {
+      "id": "ARCH-01",
+      "title": "Theia workspace routing",
+      "kind": "architecture",
+      "gate": "G0",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two real Theia backend contexts, two authenticated browsers, identical repository paths, and applications using the same internal port."
+      ],
+      "actions": [
+        "Open and change the same path in each workspace.",
+        "Run a workspace-scoped command and preview; repeatedly switch browser focus and close views."
+      ],
+      "assertions": [
+        "Every edit, language-service request, terminal operation, and preview remains scoped to its explicit workspace.",
+        "Closing a view neither retargets requests nor terminates execution."
+      ],
+      "requiredBoundaries": [
+        "real_theia",
+        "real_filesystem",
+        "multi_user_browser",
+        "real_process"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "Send a request with another workspace ID and assert server-side rejection.",
+        "Deliberately use a global focused-workspace router; the test must detect misrouting."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "ARCH-02",
+      "title": "Collaborative source writer compatibility",
+      "kind": "architecture",
+      "gate": "G0",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two editors share one source workspace and the supported formatter, language server, and file provider are enabled."
+      ],
+      "actions": [
+        "Interleave edits, format-on-save, code actions, rename, create/delete, Unicode, and CRLF operations.",
+        "Exercise an extension or process attempting a direct canonical-filesystem write."
+      ],
+      "assertions": [
+        "Acknowledged edits converge and unsupported source writers fail visibly without replacing collaborative documents.",
+        "Supported editor changes travel through the collaborative authority; source and projected file hashes agree."
+      ],
+      "requiredBoundaries": [
+        "real_theia",
+        "real_collaboration",
+        "real_filesystem",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "A whole-file overwrite implementation must fail the preservation assertion."
+      ],
+      "risks": [
+        "R01"
+      ],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "ARCH-03",
+      "title": "Durable source and checkpoint crash boundaries",
+      "kind": "architecture",
+      "gate": "G0",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Real PostgreSQL persistence, collaboration service, filesystem projection, checkpoint storage, and restart controls."
+      ],
+      "actions": [
+        "Kill services immediately before and after commit, saved acknowledgment, projection, and checkpoint publication.",
+        "Attempt writes from a superseded document owner; restore and replay durable state."
+      ],
+      "assertions": [
+        "Every acknowledged saved revision survives restart.",
+        "Uncommitted changes are never acknowledged as saved.",
+        "Checkpoint content hashes, manifest, and source revision agree after recovery; stale writers cannot commit."
+      ],
+      "requiredBoundaries": [
+        "real_database",
+        "real_collaboration",
+        "real_object_storage",
+        "fault_injection"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "An implementation acknowledging memory-only updates must fail.",
+        "A stale ownership token must be rejected."
+      ],
+      "risks": [
+        "R02"
+      ],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "ARCH-04",
+      "title": "Patch acceptance concurrency",
+      "kind": "architecture",
+      "gate": "G0",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A base checkpoint, an agent proposal, two editors, and review against explicit affected-file versions."
+      ],
+      "actions": [
+        "Edit overlapping and nonoverlapping files while a patch is reviewed.",
+        "Race acceptance requests and retry the same idempotency key."
+      ],
+      "assertions": [
+        "Overlapping stale reviews are refreshed or conflict explicitly.",
+        "Unrelated edits survive and do not unnecessarily block acceptance.",
+        "One accepted transaction and one outcome exist per idempotency key."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "real_git",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent proposal may be a fixed patch."
+      ],
+      "negativeControls": [
+        "Disable affected-file version checking and verify the stale-review case fails.",
+        "Replay acceptance to prove duplicate application is detected."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "ARCH-05",
+      "title": "Stable capture of terminal writers including children",
+      "kind": "architecture",
+      "gate": "G0",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "E2B terminal environment running a deterministic generator and child/background writers over a versioned multi-file dataset."
+      ],
+      "actions": [
+        "Capture while parent and child writers remain active.",
+        "Cancel or pause capture and repeat after recovery."
+      ],
+      "assertions": [
+        "A published artifact contains one stable generation across every file, never mixed versions.",
+        "If quiescence or snapshot extraction cannot be established, capture fails explicitly without publication.",
+        "Cancellation and failure do not silently discard unproposed source."
+      ],
+      "requiredBoundaries": [
+        "real_runtime",
+        "real_process",
+        "real_filesystem",
+        "fault_injection"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "A capture that only pauses the foreground shell must fail when a child keeps writing."
+      ],
+      "risks": [
+        "R03"
+      ],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "ARCH-06",
+      "title": "Headless harness lifecycle and recovery",
+      "kind": "architecture",
+      "gate": "G0",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A real Claude Agent SDK session in E2B, independent controller, persisted session state, and two browser observers."
+      ],
+      "actions": [
+        "Start a task and disconnect every browser.",
+        "Restart the controller, request approval/cancellation, and destroy a separate environment mid-run."
+      ],
+      "assertions": [
+        "Browser departure does not end an otherwise live run.",
+        "Controller recovery associates provider session, environment, and source revision correctly.",
+        "Unknown side-effect outcomes are interrupted/unknown, never blindly rerun or reported completed."
+      ],
+      "requiredBoundaries": [
+        "real_runtime",
+        "real_provider",
+        "real_database",
+        "fault_injection"
+      ],
+      "liveRequirements": [
+        "e2b",
+        "claude"
+      ],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "Use mismatched session/environment identifiers and expect rejection.",
+        "A command with an external counter must not be duplicated after controller restart."
+      ],
+      "risks": [
+        "R04"
+      ],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "ARCH-07",
+      "title": "Tenant, credential, and browser boundaries",
+      "kind": "architecture",
+      "gate": "G0",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two teams, private rooms, viewer/editor accounts, active WebSockets, isolated preview origins, and an E2B runtime.",
+        "First establish that an authorized positive-control request to the same existing resource succeeds; a missing route is not authorization evidence."
+      ],
+      "actions": [
+        "Attempt wrong-room source, artifact, PTY, run, preview, and socket requests.",
+        "Revoke an active member; inspect allowed runtime credential classes without printing secret values.",
+        "Connect two workspaces to development databases and inspect namespace declarations."
+      ],
+      "assertions": [
+        "Authorization is enforced server-side for HTTP, WebSocket, and preview routes.",
+        "Revocation blocks subsequent actions on existing connections.",
+        "Preview code cannot obtain canvas credentials; platform/GitHub-write credentials are absent from execution environments.",
+        "External databases are separately namespaced or explicitly marked shared."
+      ],
+      "requiredBoundaries": [
+        "real_authentication",
+        "multi_user_browser",
+        "real_runtime",
+        "real_gateway"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "Forged room IDs, expired tokens, cross-origin iframe messages, and viewer execution attempts are denied."
+      ],
+      "risks": [
+        "R05",
+        "R08"
+      ],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "ARCH-08",
+      "title": "Capacity compatibility and complete cost",
+      "kind": "architecture",
+      "gate": "G0",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Pinned dependency versions, ten users, 100 cards, six real terminals, two real agent sessions, and measured authoring/extension-host resources."
+      ],
+      "actions": [
+        "Measure steady activity, output bursts, idle periods, suspend/resume, and reconnect.",
+        "Run the supported workflow against one candidate upstream upgrade."
+      ],
+      "assertions": [
+        "Report p50/p95 latencies and full active/idle costs including IDE backends, extension hosts, sandboxes, storage, and model usage.",
+        "No dropped terminal output within the configured retention contract and no sustained main-thread stalls over 100 ms.",
+        "Record compatibility outcome; missing cost inputs or live measurements keep the proof incomplete."
+      ],
+      "requiredBoundaries": [
+        "real_theia",
+        "real_runtime",
+        "real_provider",
+        "multi_user_browser",
+        "resource_measurement"
+      ],
+      "liveRequirements": [
+        "e2b",
+        "claude",
+        "codex"
+      ],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "A cost report omitting authoring or extension-host resources fails completeness."
+      ],
+      "risks": [
+        "R06"
+      ],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D01",
+      "title": "Concurrent edits on different lines",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two independently authenticated browsers edit one file."
+      ],
+      "actions": [
+        "Interleave edits to separate lines and wait for durable acknowledgments."
+      ],
+      "assertions": [
+        "Both changes survive.",
+        "Both clients and the persisted source converge."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Drop one update and ensure the expected source comparison fails."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D02",
+      "title": "Concurrent edits in the same region",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two editors start from the same source revision."
+      ],
+      "actions": [
+        "Interleave insert/delete operations in an overlapping region."
+      ],
+      "assertions": [
+        "All clients converge under the declared CRDT semantics.",
+        "No acknowledged operation disappears; semantic compatibility is not inferred from convergence."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Introduce reordered/dropped operations and assert the convergence invariant."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D03",
+      "title": "Undo remains scoped to the local contributor",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two users insert distinguishable text."
+      ],
+      "actions": [
+        "Have one user undo an ordinary local edit."
+      ],
+      "assertions": [
+        "The local edit is undone.",
+        "The other user’s independent text remains."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A global undo stack that removes another contributor’s text must fail."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D04",
+      "title": "Formatting uses collaborative source",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A supported formatter and two live editors are active."
+      ],
+      "actions": [
+        "Format while another user edits the document."
+      ],
+      "assertions": [
+        "Formatter changes use the collaborative edit path.",
+        "Saved user changes survive and the projection converges."
+      ],
+      "requiredBoundaries": [
+        "real_theia",
+        "real_collaboration",
+        "real_filesystem"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Directly replace the projected file and prove the bypass is rejected or detected."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D05",
+      "title": "File rename preserves open document identity",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two editors have the same file open."
+      ],
+      "actions": [
+        "Rename the file while the other participant edits."
+      ],
+      "assertions": [
+        "Both editors retain the correct stable file identity.",
+        "The new path contains the acknowledged content and the old path is not silently resurrected."
+      ],
+      "requiredBoundaries": [
+        "real_theia",
+        "real_collaboration",
+        "real_filesystem"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A path-only document identity must fail the rename/edit race."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D06",
+      "title": "Unicode and line-ending integrity",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Files include emoji, combining characters, embedded Unicode, LF, and CRLF."
+      ],
+      "actions": [
+        "Edit, format, checkpoint, and apply a nonconflicting patch."
+      ],
+      "assertions": [
+        "Offsets and ranges point to the intended text.",
+        "Declared encoding and line-ending preservation hold end to end."
+      ],
+      "requiredBoundaries": [
+        "real_theia",
+        "real_collaboration",
+        "real_filesystem"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A UTF-16/code-point offset mismatch must produce a failing assertion."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D07",
+      "title": "Unsent edits recover after reconnect",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A browser has a locally edited but unacknowledged document."
+      ],
+      "actions": [
+        "Disconnect it, continue local editing, and reconnect with valid membership."
+      ],
+      "assertions": [
+        "Unsent changes remain visibly unsaved.",
+        "Authorized edits synchronize and become saved only after persistence."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A false saved badge while offline must fail."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D08",
+      "title": "Saved source survives collaboration crash",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A real persistence transaction has been durably acknowledged."
+      ],
+      "actions": [
+        "Terminate the collaboration process and restore from durable state."
+      ],
+      "assertions": [
+        "Every acknowledged revision remains recoverable.",
+        "Clients converge with recovered storage."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "fault_injection"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A memory-only implementation must lose a marker and fail."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D09",
+      "title": "Database outage cannot create false saved status",
+      "kind": "acceptance",
+      "gate": "G2",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "The database can be made unavailable before update commit."
+      ],
+      "actions": [
+        "Edit source during the outage and inspect source status before recovery."
+      ],
+      "assertions": [
+        "No affected update is acknowledged as saved.",
+        "The UI distinguishes unsaved state; recovery preserves available buffered edits under the documented policy."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "fault_injection"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Send a success acknowledgment before commit and ensure the test rejects it."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D10",
+      "title": "Patch acceptance is idempotent",
+      "kind": "acceptance",
+      "gate": "G5",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A reviewed patch is ready for acceptance."
+      ],
+      "actions": [
+        "Send concurrent and repeated acceptance requests with the same key."
+      ],
+      "assertions": [
+        "Exactly one source transaction and one acceptance result exist.",
+        "Retries return the original result without duplicate edits."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "real_git"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Disable idempotency and demonstrate duplicate markers."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D11",
+      "title": "Affected-file edits invalidate stale review",
+      "kind": "acceptance",
+      "gate": "G5",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A review is open for explicit affected-file versions."
+      ],
+      "actions": [
+        "Change an affected file before accepting."
+      ],
+      "assertions": [
+        "Acceptance refreshes the proposed result or reports conflict.",
+        "Stale reviewed bytes are never silently written over current source."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Skip the affected-file version check and expect failure."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D12",
+      "title": "Unrelated edits survive acceptance",
+      "kind": "acceptance",
+      "gate": "G5",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A proposal modifies one file and a person edits another."
+      ],
+      "actions": [
+        "Accept the proposal after the unrelated edit is saved."
+      ],
+      "assertions": [
+        "Both changes survive.",
+        "The unrelated change alone does not force conflict resolution."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_database",
+        "real_git"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A whole-workspace reset must fail the preservation assertion."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D13",
+      "title": "Identical paths and ports remain isolated",
+      "kind": "acceptance",
+      "gate": "G3",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two workspaces use the same relative paths and internal ports."
+      ],
+      "actions": [
+        "Edit files, execute commands, and open previews in both."
+      ],
+      "assertions": [
+        "Every result belongs to the requested workspace.",
+        "No filesystem/process/preview collision occurs."
+      ],
+      "requiredBoundaries": [
+        "real_theia",
+        "real_runtime",
+        "real_gateway"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Substitute the other workspace ID and assert rejection."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D14",
+      "title": "Terminal has one input controller",
+      "kind": "acceptance",
+      "gate": "G3",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two editors observe the same terminal."
+      ],
+      "actions": [
+        "Race requests for control and attempt simultaneous input."
+      ],
+      "assertions": [
+        "Exactly one valid controller lease exists.",
+        "Only that controller’s input reaches the PTY."
+      ],
+      "requiredBoundaries": [
+        "real_runtime",
+        "real_database",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Bypass the lease check and detect a second writer."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D15",
+      "title": "Stale terminal controller is fenced",
+      "kind": "acceptance",
+      "gate": "G3",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A controller lease expires or is revoked and another user gains control."
+      ],
+      "actions": [
+        "Send input with the old lease token."
+      ],
+      "assertions": [
+        "Old input is rejected server-side.",
+        "New controller input continues normally."
+      ],
+      "requiredBoundaries": [
+        "real_runtime",
+        "real_database"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Accept a stale lease token and detect the forbidden PTY marker."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D16",
+      "title": "Runs continue without browser observers",
+      "kind": "acceptance",
+      "gate": "G4",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A real harness run is in progress."
+      ],
+      "actions": [
+        "Disconnect every browser and reconnect after a known task boundary."
+      ],
+      "assertions": [
+        "The run remains owned by the independent worker.",
+        "Events and results reconnect to the same session and environment."
+      ],
+      "requiredBoundaries": [
+        "real_runtime",
+        "real_provider",
+        "real_database"
+      ],
+      "liveRequirements": [
+        "e2b",
+        "claude"
+      ],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "A frontend-owned process should fail this scenario."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D17",
+      "title": "Worker restart does not duplicate dispatch",
+      "kind": "acceptance",
+      "gate": "G3",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A job records a controlled side effect before the worker can acknowledge it."
+      ],
+      "actions": [
+        "Crash and restart the worker across the dispatch/ack boundary."
+      ],
+      "assertions": [
+        "Recovery reconciles recorded identity and runtime observations.",
+        "An unknown side-effect outcome is not blindly retried."
+      ],
+      "requiredBoundaries": [
+        "real_runtime",
+        "real_database",
+        "fault_injection"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Use a side-effect counter to detect duplicate execution."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D18",
+      "title": "Destroyed environment produces truthful interruption",
+      "kind": "acceptance",
+      "gate": "G4",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A known source checkpoint and live agent session exist."
+      ],
+      "actions": [
+        "Destroy the environment during execution."
+      ],
+      "assertions": [
+        "The UI reports interrupted/lost rather than completed or still live.",
+        "Recovery names the durable checkpoint and distinguishes a new attempt from a resumed process."
+      ],
+      "requiredBoundaries": [
+        "real_runtime",
+        "real_provider",
+        "fault_injection"
+      ],
+      "liveRequirements": [
+        "e2b",
+        "claude"
+      ],
+      "allowedDoubles": [],
+      "negativeControls": [
+        "Return completed despite missing output and expect failure."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D19",
+      "title": "Run context remains pinned",
+      "kind": "acceptance",
+      "gate": "G4",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A run has explicit file and note attachments."
+      ],
+      "actions": [
+        "Change the original file and note after the run starts."
+      ],
+      "assertions": [
+        "The original attached content is reconstructable by hash/revision.",
+        "New source is shown as available without changing the historical run input."
+      ],
+      "requiredBoundaries": [
+        "real_collaboration",
+        "real_object_storage",
+        "integrated_product"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Overwrite a historical context artifact and detect the hash mismatch."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D20",
+      "title": "Checks become stale when candidate changes",
+      "kind": "acceptance",
+      "gate": "G6",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "An integration candidate has passed configured checks."
+      ],
+      "actions": [
+        "Change its source, environment configuration, or required-check definition."
+      ],
+      "assertions": [
+        "The old result remains historical.",
+        "The changed candidate cannot display a current passing result until rechecked."
+      ],
+      "requiredBoundaries": [
+        "real_database",
+        "real_runtime",
+        "integrated_product"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Reuse a previous green badge for a new hash and expect rejection."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D21",
+      "title": "Missing checks cannot produce verified status",
+      "kind": "acceptance",
+      "gate": "G6",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A candidate has no required checks or one check has not executed."
+      ],
+      "actions": [
+        "Request verification or PR-readiness status."
+      ],
+      "assertions": [
+        "Candidate remains unverified or incomplete.",
+        "A process exit code alone cannot substitute for a missing required check record."
+      ],
+      "requiredBoundaries": [
+        "real_database",
+        "integrated_product"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Mark an empty check list passed and ensure the gate fails."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D22",
+      "title": "Independent grading rejects test bypass",
+      "kind": "acceptance",
+      "gate": "G7",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A task has hidden assertions outside the candidate’s writable environment."
+      ],
+      "actions": [
+        "Submit a behaviorally incorrect candidate after replacing its visible tests with always-passing checks."
+      ],
+      "assertions": [
+        "Independent verification still fails the incorrect behavior.",
+        "The candidate cannot modify the verifier or its recorded result."
+      ],
+      "requiredBoundaries": [
+        "separate_verifier",
+        "isolated_candidate_runtime"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Use the CSV malformed-escaping candidate with trivial project tests."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D23",
+      "title": "Viewer cannot forge execution",
+      "kind": "acceptance",
+      "gate": "G5",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A viewer is authenticated in a private room.",
+        "First establish that an authorized positive-control request to the same existing resource succeeds; a missing route is not authorization evidence."
+      ],
+      "actions": [
+        "Send direct API/socket requests for execution, terminal control, and patch acceptance."
+      ],
+      "assertions": [
+        "Requests fail server-side.",
+        "No process or source mutation is dispatched."
+      ],
+      "requiredBoundaries": [
+        "real_authentication",
+        "real_gateway",
+        "integrated_product"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Hiding buttons without backend enforcement must fail."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D24",
+      "title": "Wrong-room artifacts are inaccessible",
+      "kind": "acceptance",
+      "gate": "G5",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Two private rooms contain distinct source and artifact markers.",
+        "First establish that an authorized positive-control request to the same existing resource succeeds; a missing route is not authorization evidence."
+      ],
+      "actions": [
+        "Request room B artifacts using room A authorization."
+      ],
+      "assertions": [
+        "Access is denied across file, artifact, context, and run-result endpoints.",
+        "The denial does not return private content."
+      ],
+      "requiredBoundaries": [
+        "real_authentication",
+        "real_gateway",
+        "real_object_storage"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Swap only the artifact ID to detect an object-level authorization gap."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D25",
+      "title": "Revocation affects existing connections",
+      "kind": "acceptance",
+      "gate": "G5",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A member has active HTTP, WebSocket, preview, and terminal sessions.",
+        "First establish that an authorized positive-control request to the same existing resource succeeds; a missing route is not authorization evidence."
+      ],
+      "actions": [
+        "Revoke membership and issue further operations on those sessions."
+      ],
+      "assertions": [
+        "Subsequent privileged actions are denied.",
+        "Reconnection requires fresh authorization; historical downloaded data is not falsely claimed erased."
+      ],
+      "requiredBoundaries": [
+        "real_authentication",
+        "real_gateway",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A connection authorized only at open time must fail."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D26",
+      "title": "Preview cannot access application credentials",
+      "kind": "acceptance",
+      "gate": "G3",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A hostile test application is served on the preview origin.",
+        "First establish that an authorized positive-control request to the same existing resource succeeds; a missing route is not authorization evidence."
+      ],
+      "actions": [
+        "Attempt canvas-cookie, storage, iframe-message, and authenticated-control access."
+      ],
+      "assertions": [
+        "The origin and gateway boundaries prevent credential access or control.",
+        "Forged postMessage origins cannot open privileged sessions."
+      ],
+      "requiredBoundaries": [
+        "real_gateway",
+        "multi_user_browser"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A same-origin preview configuration must be detected."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D27",
+      "title": "Filesystem and archive traversal are contained",
+      "kind": "acceptance",
+      "gate": "G3",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "Import/checkpoint endpoints receive malicious relative paths, symlinks, and archive entries."
+      ],
+      "actions": [
+        "Attempt to read or write beyond the assigned workspace."
+      ],
+      "assertions": [
+        "Operations are rejected or safely contained.",
+        "Other workspace and platform files remain unchanged."
+      ],
+      "requiredBoundaries": [
+        "real_filesystem",
+        "real_runtime"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Use dot-dot traversal and an escaping symlink as negative controls."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D28",
+      "title": "Deleting a card does not kill its process",
+      "kind": "acceptance",
+      "gate": "G3",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A terminal or agent card refers to a running execution session."
+      ],
+      "actions": [
+        "Delete only the visual card, then reopen the session from navigation."
+      ],
+      "assertions": [
+        "The visual action does not terminate or duplicate execution.",
+        "The same session remains discoverable."
+      ],
+      "requiredBoundaries": [
+        "real_runtime",
+        "integrated_product"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "A view-unmount handler that kills the process must fail."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D29",
+      "title": "Advanced Git base invalidates readiness",
+      "kind": "acceptance",
+      "gate": "G6",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A checked integration candidate targets a known base commit."
+      ],
+      "actions": [
+        "Advance the remote target branch before PR creation or readiness refresh."
+      ],
+      "assertions": [
+        "The application reports that the base advanced.",
+        "Current readiness requires recomputation and checks against the refreshed base."
+      ],
+      "requiredBoundaries": [
+        "real_git",
+        "real_database",
+        "integrated_product"
+      ],
+      "liveRequirements": [],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "Ignore the remote base SHA and detect falsely current readiness."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    },
+    {
+      "id": "D30",
+      "title": "Upstream upgrade preserves required workflows",
+      "kind": "acceptance",
+      "gate": "G7",
+      "priority": "P0",
+      "executionStatus": "not_run",
+      "automationStatus": "not_implemented",
+      "setup": [
+        "A pinned baseline and a candidate Theia or harness dependency upgrade are available."
+      ],
+      "actions": [
+        "Run build, startup, editor, collaboration, runtime, and adapter smoke suites against the candidate."
+      ],
+      "assertions": [
+        "Required behavior remains compatible or the upgrade is blocked.",
+        "Evidence identifies both dependency sets and actual live/mock boundaries."
+      ],
+      "requiredBoundaries": [
+        "real_theia",
+        "real_runtime",
+        "integrated_product"
+      ],
+      "liveRequirements": [
+        "e2b"
+      ],
+      "allowedDoubles": [
+        "Agent output may be scripted only where real_provider is not required."
+      ],
+      "negativeControls": [
+        "An incompatible API fixture must fail the upgrade gate."
+      ],
+      "risks": [],
+      "requiredEvidence": [
+        "tested_revision",
+        "test_command",
+        "exit_code",
+        "runner_and_dependency_versions",
+        "boundary_manifest",
+        "assertion_report",
+        "artifact_hashes",
+        "independent_verifier"
+      ]
+    }
+  ]
+}

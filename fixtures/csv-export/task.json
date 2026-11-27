@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "csv-export-v1",
+  "version": "1.0.0",
+  "runtime": { "name": "node", "minimumMajor": 22, "externalDependencies": [] },
+  "workspaceDirectory": "workspace",
+  "instructionFile": "instruction.md",
+  "candidateEntryPoint": "src/app.mjs",
+  "candidateExport": "handleRequest",
+  "baselineCommand": "node --test test/*.test.mjs",
+  "oracleCommand": "node verifier/verify.mjs <candidate-entrypoint>",
+  "knownBaselineOutcome": "JSON baseline passes; CSV feature oracle fails because the feature is intentionally absent",
+  "agentVisiblePaths": ["workspace/**", "instruction.md"],
+  "neverCopyIntoAgentWorkspace": ["reference/**", "verifier/**", "tests/**"],
+  "productEvidence": false
+}

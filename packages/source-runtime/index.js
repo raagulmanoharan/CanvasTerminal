@@ -197,6 +197,6 @@ export function importUtf8(bytes, requestedEol) {
 export function renderText(text, format) { validateLogicalText(text); eol(format.eol); bool(format.utf8Bom); return encoder.encode((format.utf8Bom ? '\uFEFF' : '') + (format.eol === 'crlf' ? text.replaceAll('\n', '\r\n') : text)); }
 export function fileTypeName(fileId) { return `file:${id(fileId)}`; }
 export function createSourceDoc() { const doc = new Y.Doc({ gc: false }); doc.getMap(ROOT_MANIFEST); doc.getMap(ROOT_TOMBSTONES); return doc; }
-export function getFileText(doc, fileId) { const name = fileTypeName(fileId); if (!doc.share.has(name)) fail('File text is not in committed document'); return doc.getText(name); }
+export function getFileText(doc, fileId) { const name = fileTypeName(fileId); if (!doc.share.has(name) && doc.getMap(ROOT_MANIFEST).get(fileId)?.encoding !== 'utf8') fail('File text is not in committed document'); return doc.getText(name); }
 export function readManifest(doc) { return decodeManifest([...doc.getMap(ROOT_MANIFEST).values()]); }
 export function cloneSourceDoc(doc) { const clone = createSourceDoc(); Y.applyUpdate(clone, Y.encodeStateAsUpdate(doc)); return clone; }

@@ -1,6 +1,6 @@
 # Shared source runtime
 
-Browser-safe ESM `@canvas/source-runtime`, exported from `index.js` with declarations in `index.d.ts`. The sole peer is Yjs13.6.33: the Theia app must resolve one shared Yjs instance. No Node module or provider harness is imported.
+Browser-safe ESM `@canvas/source-runtime`, exported from `index.js` with declarations in `index.d.ts`. Peers are Yjs13.6.33 and the private type-only `@canvas/contracts` package. Install local packages with npm `install-links=true` (packed copies), with direct application dependencies on both peers. Verify Hocuspocus and the shared package resolve the same physical Yjs installation. The named `Y` export is the exact namespace used by the helpers. No Node module or provider harness is imported.
 
 `createSourceDoc`, `ROOT_MANIFEST`, `ROOT_TOMBSTONES`, `fileTypeName`, `getFileText`, `readManifest`, and `cloneSourceDoc` implement the locked layout. Create server-owned Y.Text roots with `doc.getText(fileTypeName(id))`; clients only read admitted roots with `getFileText`. `gc:false` retains inspectable history. Creating a document or decoding a shape does not authorize an update.
 

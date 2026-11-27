@@ -1,7 +1,7 @@
 import type * as Y from 'yjs';
 export * as Y from 'yjs';
-import type { AuthorizedContext, FileId, ManifestFile, SavedAcknowledgment, Scope, Sha256, SourceRevision } from '../contracts/src/index.js';
-import type { ManifestFileV2, ProjectionStatusV2, SourceCommitPageV2, SourceCommitV2, SourceErrorV2, SourceErrorCodeV2, SourceResultV2, SourceSnapshotV2, SourceSubmissionV2, SourceUpdateBase64V2, SourceWireCommitPageV2, SourceWireCommitV2, SourceWireSnapshotV2, SourceWireSubmissionV2, TextEolV2 } from '../contracts/src/source-v2.js';
+import type { AuthorizedContext, FileId, ManifestFile, SavedAcknowledgment, Scope, Sha256, SourceRevision } from '@canvas/contracts/index.js';
+import type { ManifestFileV2, ProjectionStatusV2, SourceCommitPageV2, SourceCommitV2, SourceErrorV2, SourceErrorCodeV2, SourceResultV2, SourceSnapshotV2, SourceSubmissionV2, SourceUpdateBase64V2, SourceWireCommitPageV2, SourceWireCommitV2, SourceWireSnapshotV2, SourceWireSubmissionV2, TextEolV2 } from '@canvas/contracts/source-v2.js';
 export const ROOT_MANIFEST: 'manifest';
 export const ROOT_TOMBSTONES: 'tombstones';
 export const SOURCE_COOKIE: 'canvas_source_proof';

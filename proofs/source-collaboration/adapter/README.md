@@ -28,6 +28,8 @@ Rename keeps FileId/Y.Text/history and replaces the URI-bound native model. The 
 
 The ordinary generated Theia frontend already exports `window.theia.container`. The adapter binds `Symbol.for('canvas.source.command-service.v1')` as an alias of its real `CommandRegistry`. A verifier can invoke `window.theia.container.get(Symbol.for('canvas.source.command-service.v1')).executeCommand(id, ...args)`. This calls the native command service; it is not a synthetic editor or alternate model API. Use native UI for actual typing, format, Ctrl+S, EOL and undo tests.
 
+With the server-selected `CANVAS_SOURCE_PROOF_INSTRUMENTATION=1` in collaborative mode, the same native container resolves `Symbol.for('canvas.source.session-observer.v1')` to a narrow observer. `getText(FileId)` returns the actual current existing Y.Text; open the UTF-8 file first. `getHistory(FileId)` returns the existing FileHistory or `undefined`, without creating one. Retain those objects in the verifier's page context and use `Object.is` across real rename, including the text's actual `.doc` reference. Both resolution and every accessor call reject ordinary/unarmed mode; missing/deleted/opaque files reject, and no accessor creates a text root, history or replica. This private surface exposes client objects for observation only; it adds no public source contract or authority.
+
 The installed VS Code proof extension activates only in collaborative mode. Its command IDs are prefixed `canvasSourceProof.`:
 
 | Command | Argument | Observed result |

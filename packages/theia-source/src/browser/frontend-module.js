@@ -25,6 +25,7 @@ import { SourceEditorModel, SourceBinding, sourceResource } from './model.js';
 import { SourceBulkAdapter } from './bulk.js';
 import { SourceFileService, SourceFilesystemContribution } from './file-service.js';
 import { SourceLifecycle } from './lifecycle.js';
+import { sourceProofObserver } from './proof-observer.js';
 import { IModelService } from '@theia/monaco-editor-core/esm/vs/editor/common/services/model.js';
 import { StandaloneServices } from '@theia/monaco-editor-core/esm/vs/editor/standalone/browser/standaloneServices.js';
 import { canonicalPath } from '../common/positions.js';
@@ -154,6 +155,7 @@ export default new ContainerModule((bind, _unbind, _isBound, rebind) => {
   bind(SourcePublication).toConstantValue(new SourcePublication());
   bind(PUBLICATION).toService(SourcePublication);
   bind(SourceWorkspaceSession).toDynamicValue(({ container }) => { const session = new SourceWorkspaceSession(container.get(SourcePublication)); new SourceBulkAdapter(session); return session; }).inSingletonScope();
+  bind(Symbol.for('canvas.source.session-observer.v1')).toDynamicValue(({ container }) => sourceProofObserver(container.get(SourceWorkspaceSession)));
   bind(MonacoEditorModelFactory).toDynamicValue(({ container }) => ({
     scheme: 'file',
     createModel: async resource => {

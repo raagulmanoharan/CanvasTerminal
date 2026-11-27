@@ -1,6 +1,6 @@
 # CID-004: architecture contracts v1
 
-Status: contract candidate, not a runtime implementation or passed architecture proof. The interfaces live in `packages/contracts/src/index.ts`. The audit, delivery policy, and controlled CSV oracle were independently accepted before this packet started. Live E2B/Claude/Codex proofs remain blocked by the user's choice.
+Status: contracts independently accepted at `d3d14bb10833f121382f5295e25aacc94b002d3a`, not a runtime implementation or passed architecture proof. The interfaces live in `packages/contracts/src/index.ts`. The audit, delivery policy, and controlled CSV oracle were independently accepted before this packet started. Live E2B/Claude/Codex proofs remain blocked by the user's choice.
 
 ## Product boundary and reuse
 

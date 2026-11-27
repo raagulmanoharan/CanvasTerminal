@@ -25,6 +25,7 @@ Open http://localhost:4310. The dashboard is loopback-only by default and is a r
 ## Implementation records
 
 - [Product research and journeys](docs/product-research.md): current competitors, whitespace hypotheses, reuse choices and measurable pilot outcomes.
+- [Detailed build specification](docs/build-specification.md): complete journeys, feature/sprint handoffs, service ownership, failure states and team quality gates.
 - [Architecture contracts](docs/architecture-contracts.md): source, execution, context, review and lifecycle boundaries.
 - [Delivery policy](docs/delivery-operating-system.md): agent ownership, gates, evidence and bug closure.
 - [Foundation audit](docs/foundation-audit.md): pinned Theia, collaboration, sandbox and harness dependencies and compatibility gaps.

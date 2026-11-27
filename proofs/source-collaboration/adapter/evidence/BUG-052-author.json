@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-052",
+  "author": "I",
+  "beforeCommit": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a",
+  "candidateSourceUncommitted": true,
+  "boundary": "Real Chromium StandaloneEditor/TextModel/ViewModel and exact native property classes/adapter install, controlled session and Theia wrapper; no full IDE/source-service/actual native Undo command afterpass.",
+  "nativeBefore": {
+    "testedCommit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+    "operationId": "op-81cbf068-245a-4244-8d80-08c682da33ae",
+    "sequence": 17,
+    "at": 1795822479194,
+    "note": "Error follows standalone-rename native undo reducing3 logical lines to2, before the later structural batch. Earlier batch-trigger attribution was corrected."
+  },
+  "repair": "Restore relative selections through SourcePublication.deferNotification after native projection content release; guard disposed/rebound controls without catch or clamping.",
+  "checks": {
+    "browserBefore": {
+      "passed": 1,
+      "failed": 5,
+      "exitCode": 1
+    },
+    "browserAfter": {
+      "passed": 6,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "packed": {
+      "passed": 85,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build --prefix apps/theia",
+      "exitCode": 0
+    }
+  },
+  "harnessFailure": "First exploratory fixture omitted session.isVariant and did not reach publication. Its output is retained separately, not counted as a product failure.",
+  "hashes": {
+    "model": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d",
+    "runner": "b472325b520d2dbb70c8b55bacfb56603297a1a75e928d97bdb585933355f0f9",
+    "patchManifest": "5e0252f190fe0ea395118a0359311083872e146fc64ef158900552545a6b77d8",
+    "buildLog": "15b7f5442b6b4c7c3da91984a76ad9444d8475155554a42e1ca688b86025bde9"
+  },
+  "artifacts": {
+    "BUG-052-browser-before.json": "16b825fbe408df0483a7cfb2463f21d805304f0f82f5e7223708130beeca4d5f",
+    "BUG-052-browser-after.json": "7270c63d34438ca9e305e20a988d8a76d19bea906f792c50bcf842cbc198430f",
+    "BUG-052-harness-setup-failure.json": "4a0d7b82bc807435d83fbd62b827c0996b40478a675a0c4bd1a47bfb2bde5f24",
+    "BUG-052-packed-after.tap": "fd281a3f3d978b137acc3c8e4e7ae3cf05fd3556de9cd36c844282dc0cdafecf",
+    "BUG-052-native-artifact-map.json": "9a37442c5784585bc1e6b93c43b5fe34d87b29bb8e05803f2ff542abcbe62ec4",
+    "BUG-052-model-before.js": "ee714b2cc9f8f26e353c1580687c2377a2057bca88bba7fc6ffe79c10d7bdffe"
+  }
+}

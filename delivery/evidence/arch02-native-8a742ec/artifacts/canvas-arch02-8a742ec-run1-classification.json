@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "runId": "arch02-ca93367e1d",
+  "result": "failed",
+  "exitCode": 1,
+  "classification": "verifier_picker_selection_race",
+  "failedGroup": "A02-03",
+  "originalFailure": {
+    "name": "TimeoutError",
+    "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.monaco-editor[data-uri=\"file:///workspace/repo/src/identity.ts\"]') to be visible\u001b[22m\n",
+    "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.monaco-editor[data-uri=\"file:///workspace/repo/src/identity.ts\"]') to be visible\u001b[22m\n\n    at open (/tmp/canvas-arch02-independent-8a742ec-run1.mjs:184:46)\n    at async insert (/tmp/canvas-arch02-independent-8a742ec-run1.mjs:191:63)\n    at async file:///tmp/canvas-arch02-independent-8a742ec-run1.mjs:407:57\n    at async check (/tmp/canvas-arch02-independent-8a742ec-run1.mjs:97:29)\n    at async file:///tmp/canvas-arch02-independent-8a742ec-run1.mjs:406:3"
+  },
+  "saveKeybindingExercised": false,
+  "diagnostics": [
+    {
+      "attempt": 1,
+      "result": "failed",
+      "observation": "Original Enter route leaves crlf active; editor tabs are not role=tab"
+    },
+    {
+      "attempt": 2,
+      "result": "failed",
+      "observation": "Original Enter route leaves crlf active; unscoped filename also matches another UI node"
+    },
+    {
+      "attempt": 3,
+      "result": "failed",
+      "observation": "Original Enter route settles normally; visible unscoped filename also matches breadcrumb"
+    },
+    {
+      "attempt": 4,
+      "result": "diagnostic_completed",
+      "observation": "Observed native tab class and exact Quick Open filename clicks activate correct URI; source revision remains 7"
+    }
+  ],
+  "correction": "Only verifier opening selection changes: click the exact native Quick Open filename result, preserving native URI and active-focus guards. Product source/images unchanged.",
+  "architectureProofsVerified": [],
+  "evidence": [
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/report.json",
+      "sha256": "5f6b3f5953238d8df1c92881187b9e8748262374177d82dc300942bdf7c3ac92"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/failure-database.json",
+      "sha256": "4e3e217621750985320fe5ee2d7d982f0cba9d81c3298fc50a73794945c634ed"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/failure-alice-native.json",
+      "sha256": "5e5d8e840530b9a8427d22bd8ab4669d266e63afbb6af84faea5f2f71bc37f0b"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/failure-alice.png",
+      "sha256": "e46d41a40eb61529971fb2b1511e0c97ae6f7606f1a35d52856d1ef126e29f9a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1.log",
+      "sha256": "5d2e8d4541728fde52fb13dc94ba0da3439e93e5b06696ae42fab57cf1d7285e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic.json",
+      "sha256": "9c30ac2cb2aad5efd592cc29260205f2d1c5d534c677a70951a1336a52be7125"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic2.json",
+      "sha256": "382319a8431aeead5d1c3bc8b02b44e4d36c13b6f3107cd6b64359cdf41b6057"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic3.json",
+      "sha256": "f808bf37a7a51abd00af04f92393d2f8951bd2d9a2141ba2820c709c794ea86b"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic4.json",
+      "sha256": "77900efb9f20573cce4c3a057f559768f59eb5fdd31ee1c4c25db732828c4946"
+    },
+    {
+      "path": "/tmp/canvas-arch02-open-diagnostic4.mjs",
+      "sha256": "2e3e3ac97358088da9414465bc9a0c765441d77dd76d4c4804c691bcbf39cd08"
+    }
+  ]
+}

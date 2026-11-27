@@ -1,0 +1,580 @@
+#!/usr/bin/env node
+// Independent Q preparation. Default invocation is inert. Core runs can never
+// qualify ARCH-02; the full scenario/actual-mutant matrix remains mandatory.
+import assert from 'node:assert/strict';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync, appendFileSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
+import { execFileSync, spawnSync, spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { resolve, join, basename } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import http from 'node:http';
+
+const flags = new Map();
+for (let i = 2; i < process.argv.length; i++) {
+  const key = process.argv[i]; assert.ok(key.startsWith('--'));
+  flags.set(key.slice(2), process.argv[i + 1]?.startsWith('--') || i + 1 === process.argv.length ? true : process.argv[++i]);
+}
+const prepared = ['A02-00','A02-01','A02-02','A02-03','A02-04','A02-05','A02-06','A02-07','A02-08','A02-10','A02-11','A02-14','A02-15','A02-16'];
+const pending = ['A02-06 successful lifecycle callback batch and later native widget-open interval','A02-09','A02-12','A02-13','all actual negative-control executions'];
+const variantOracles = {
+  'whole-file-overwrite':{group:'A02-02',oracle:'concurrent-intent'},
+  'wrong-crlf-offset':{group:'A02-02',oracle:'concurrent-intent'},
+  'native-immediate':{group:'A02-05',oracle:'native-atomicity'},
+  'plugin-per-file':{group:'A02-05',oracle:'plugin-atomicity'},
+  'partial-bulk':{group:'A02-05',oracle:'single-transaction'},
+  'saved-clean':{group:'A02-03',oracle:'later-save-dirty'},
+  'global-undo':{group:'A02-08',oracle:'focused-history'},
+  'premature-save':{group:'A02-14',oracle:'durable-save'},
+  'writable-mount':{group:'A02-10',oracle:'canonical-write'},
+};
+const usage = {
+  scenario: 'ARCH-02', executionStatus: 'not_run', preparedCoreGroups: prepared, remainingGroups: pending,
+  invocation: 'node /tmp/canvas-arch02-independent.mjs --execute --stage core --variant none --repo PATH --runtime /tmp/EXACT_ARCHIVED_CODEC_WITH_LOCKED_DEPS --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
+  variantOracles,
+  groupSelection:'Optional --groups A02-02,A02-03 selects named candidate groups plus mandatory A02-00/A02-01; every omitted group stays unverified. Mutants always use their fixed behavioral target.',
+  mandatoryHandoff: 'Exact clean commit, successful source/Theia/gateway image build manifest, fresh exclusively handed-off run and private state. Preparation grants no runtime handoff.',
+  qualification: 'Core execution is explicitly partial; architectureProofsVerified stays empty even if every implemented group passes.',
+  effectsWithExecute: ['Actual native browser edits and source transactions in the handed-off fixture', 'Scoped temporary SQL trigger and membership changes in the owned proof database', 'Artifacts only beneath the new /tmp output directory; no source/board edits'],
+};
+if (!flags.has('execute')) { console.log(JSON.stringify(usage, null, 2)); process.exit(0); }
+assert.equal(flags.get('stage'), 'core', 'Full acceptance requires remaining scenarios and actual mutant runs; do not infer it from core');
+const variant = flags.get('variant') ?? 'none'; assert.ok(variant === 'none' || variantOracles[variant], 'Unknown private variant');
+assert.ok(!flags.has('groups')||variant==='none','Mutant oracle selection is fixed');
+const requestedGroups=flags.has('groups')?String(flags.get('groups')).split(','):null;
+if(requestedGroups)for(const group of requestedGroups)assert.ok(prepared.includes(group),`Group is not prepared: ${group}`);
+const selectedGroups = variant !== 'none' ? new Set(['A02-00','A02-01',variantOracles[variant].group]) : requestedGroups ? new Set(['A02-00','A02-01',...requestedGroups]) : null;
+for (const key of ['repo','commit','state','run-id','build-dir','out']) assert.equal(typeof flags.get(key), 'string', `--${key} required`);
+const repo = resolve(flags.get('repo')), out = resolve(flags.get('out')), expectedCommit = flags.get('commit');
+assert.match(expectedCommit, /^[a-f0-9]{40}$/); assert.ok(out.startsWith('/tmp/'));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const run = (program, args, options = {}) => execFileSync(program, args, { encoding: 'utf8', timeout: 30000, maxBuffer: 64 * 1024 * 1024, ...options });
+const git = (...args) => run('git', args, { cwd: repo }).trim();
+assert.equal(git('rev-parse','HEAD'), expectedCommit); assert.equal(git('status','--porcelain'), '');
+const state = JSON.parse(await readFile(resolve(flags.get('state')), 'utf8'));
+assert.equal(state.proof, 'ARCH-02'); assert.equal(state.runId, flags.get('run-id')); assert.equal(state.status, 'ready');
+assert.match(state.runId, /^arch02-[a-f0-9]{10}$/);
+const manifest = JSON.parse(await readFile(join(resolve(flags.get('build-dir')), 'source-manifest.json'), 'utf8'));
+const build = JSON.parse(await readFile(join(resolve(flags.get('build-dir')), 'result.json'), 'utf8'));
+assert.equal(manifest.commit, expectedCommit); assert.equal(manifest.sourceUncommitted, false);
+assert.equal(sha(JSON.stringify(manifest.files)), manifest.contextSha256); assert.equal(build.completed, true);
+const privateConfig = JSON.parse(await readFile(state.private.sourceConfig, 'utf8'));
+assert.equal(privateConfig.runId, state.runId); assert.deepEqual(privateConfig.sharedScope, state.scope);
+await mkdir(out, { recursive: false });
+const report = { schemaVersion: 1, scenario: 'ARCH-02', verifier: 'Q', stage: 'core', testedCommit: expectedCommit, variant, selectedGroups:selectedGroups?[...selectedGroups]:prepared, omittedPreparedGroups:prepared.filter(id=>selectedGroups&&!selectedGroups.has(id)), expectedOracle:variantOracles[variant],
+  startedAt: new Date().toISOString(), sourceDirty: false, result: 'running', architectureProofsVerified: [], productReleaseGatesPassed: [],
+  runId: state.runId, origin: state.origin, images: state.images, sourceContextSha256: manifest.contextSha256,
+  runnerSha256: sha(await readFile(new URL(import.meta.url))), checks: [], browserErrors: [], networkOperations: [], remainingGroups: pending,
+  boundary: 'Real integrated local core writer checks, if executed. This partial runner cannot qualify ARCH-02; no ARCH-03, hosted identity, provider or release claim.' };
+await writeFile(join(out, 'runner.mjs'), await readFile(new URL(import.meta.url)));
+const clients = new Map(), browsers = new Set(), holds = new Set(), closers=new Set();
+const nonce = randomBytes(6).toString('hex');
+const base = `/api/v1/workspaces/${state.scope.workspaceId}/source`;
+const apiCookieNames = new Set(['canvas_source_proof','theia-connection-token']);
+const runtimeDirectory=flags.has('runtime')?resolve(flags.get('runtime')):join(repo,'packages/source-runtime');
+if(flags.has('runtime'))assert.ok(runtimeDirectory.startsWith('/tmp/'));
+const runtimeFiles={};for(const file of['index.js','index.d.ts','package.json','package-lock.json']){const bytes=await readFile(join(runtimeDirectory,file));assert.deepEqual(bytes,execFileSync('git',['show',`${expectedCommit}:packages/source-runtime/${file}`],{cwd:repo,maxBuffer:16*1024*1024}));runtimeFiles[file]=sha(bytes);}
+const source = await import(pathToFileURL(join(runtimeDirectory, 'index.js')));
+const require = createRequire(join(repo, 'package.json'));
+const sourceRequire=createRequire(join(runtimeDirectory,'package.json'));
+const encoding=await import(pathToFileURL(sourceRequire.resolve('lib0/encoding')));
+const decoding=await import(pathToFileURL(sourceRequire.resolve('lib0/decoding')));
+report.verifierRuntime={directory:runtimeDirectory,files:runtimeFiles,yjsVersion:sourceRequire('yjs/package.json').version,lib0Version:sourceRequire('lib0/package.json').version};assert.equal(report.verifierRuntime.yjsVersion,'13.6.33');
+const { chromium } = require('playwright');
+const pause = ms => new Promise(resolvePause => setTimeout(resolvePause, ms));
+async function artifact(name, value) { await writeFile(join(out, name), JSON.stringify(value, null, 2) + '\n'); }
+async function poll(action, predicate, label, timeout = 30000) {
+  const deadline = Date.now() + timeout; let value, last;
+  do { try { value = await action(); if (predicate(value)) return value; } catch (error) { last = error.message; } await pause(100); } while (Date.now() < deadline);
+  throw new Error(`Timed out: ${label}${last ? ` (${last})` : ''}`);
+}
+async function check(id, title, action) {
+  if(selectedGroups && !selectedGroups.has(id)) return;
+  const entry = { id, title, startedAt: new Date().toISOString(), result: 'running' }; report.checks.push(entry);
+  console.log(`START ${id} ${title}`);
+  await artifact('report.partial.json', report);
+  try { entry.observation = await action(); entry.result = 'passed'; console.log(`PASS ${id}`); }
+  catch (error) { entry.result = 'failed'; entry.error = { name: error.name, message: error.message, code: error.code }; throw error; }
+  finally { entry.finishedAt = new Date().toISOString(); await artifact('report.partial.json', report); }
+}
+function owned(role) {
+  const entry = state.containers[role]; assert.ok(entry?.id);
+  const observed = JSON.parse(run('docker', ['inspect', entry.id]))[0];
+  assert.equal(observed.Id, entry.id); assert.equal(observed.Config.Labels?.['org.canvas-ide.proof.run'], state.runId);
+  assert.equal(observed.Config.Labels?.['org.canvas-ide.proof'], 'ARCH-02'); return observed;
+}
+function containerNode(role, code, args = []) { owned(role); return run('docker', ['exec', state.containers[role].id, 'node', '--input-type=module', '-e', code, ...args]); }
+function validatePath(path) { assert.equal(typeof path, 'string'); assert.ok(path && !path.startsWith('/') && !path.includes('\\') && path.split('/').every(part => part && part !== '.' && part !== '..')); return path; }
+function projectedBytes(role, path) { validatePath(path); return Buffer.from(containerNode(role, 'import fs from "node:fs";process.stdout.write(fs.readFileSync(`/workspace/repo/${process.argv[1]}`).toString("base64"));', [path]), 'base64'); }
+const sqlQuote = value => `'${String(value).replaceAll("'", "''")}'`;
+function sql(query) { owned('postgres'); return run('docker', ['exec', state.containers.postgres.id, 'psql', '-X', '-q', '-U', 'canvas_source', '-d', 'canvas_source', '-At', '-v', 'ON_ERROR_STOP=1', '-c', query]).trim(); }
+function database() {
+  const workspace = sqlQuote(state.scope.workspaceId);
+  return JSON.parse(sql(`SELECT json_build_object('head',head_sequence::int,'revision',head_revision,'manifest',manifest,'manifestHash',manifest_hash,'commits',(SELECT COALESCE(json_agg(json_build_object('sequence',sequence::int,'operationId',operation_id,'receipt',receipt,'manifestHash',manifest_hash) ORDER BY sequence),'[]'::json) FROM source_commits WHERE workspace_id=${workspace}),'outbox',(SELECT count(*)::int FROM source_outbox WHERE workspace_id=${workspace})) FROM source_workspaces WHERE workspace_id=${workspace}`));
+}
+async function cookie(client) { return (await client.context.cookies(state.origin)).filter(item => apiCookieNames.has(item.name)).map(item => `${item.name}=${item.value}`).join('; '); }
+async function request(client, path, { method = 'GET', body, bytes, headers = {} } = {}) {
+  const credential = client ? await cookie(client) : undefined;
+  return new Promise((resolveRequest, reject) => {
+    let deadline, done = false;
+    const finish = (error, value) => { if (done) return; done = true; clearTimeout(deadline); error ? reject(error) : resolveRequest(value); };
+    const req = http.request({ hostname: '127.0.0.1', port: state.port, path, method,
+      headers: { Host: new URL(state.origin).host, Origin: state.origin, ...(credential ? { Cookie: credential } : {}), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...headers } }, response => {
+      const chunks = []; let length = 0;
+      response.on('data', chunk => { length += chunk.length; if (length > 96 * 1024 * 1024) { response.destroy(); finish(new Error('Proof response exceeded bound')); } else chunks.push(chunk); });
+      response.on('error', error => finish(error)); response.on('end', () => {
+        const raw = Buffer.concat(chunks); let json;
+        if (response.headers['content-type']?.includes('application/json')) { try { json = JSON.parse(raw); } catch (error) { return finish(error); } }
+        finish(null, { status: response.statusCode, bytes: raw, json, contentType: response.headers['content-type'] });
+      });
+    });
+    deadline = setTimeout(() => { req.destroy(); finish(new Error('Independent HTTP absolute deadline')); }, 15000);
+    req.on('error', error => finish(error)); req.end(body === undefined ? bytes : JSON.stringify(body));
+  });
+}
+async function value(client, path, decoder = x => x) { const res = await request(client, path); assert.equal(res.status, 200); const result = source.decodeResult(res.json, decoder); assert.equal(result.ok, true); return result.value; }
+async function snapshot(client = clients.get('alice')) { return value(client, `${base}/snapshot`, source.decodeSnapshot); }
+async function native(client, id, ...args) {
+  return client.page.evaluate(async ({ id, args }) => {
+    const container = window.theia?.container;
+    if (!container) throw new Error('TESTABILITY_BLOCKER: actual Theia container absent');
+    const commands = container.get(Symbol.for('canvas.source.command-service.v1'));
+    const result = await commands.executeCommand(id, ...args); return result === undefined ? null : JSON.parse(JSON.stringify(result));
+  }, { id, args });
+}
+const inspect = client => native(client, 'canvas.source.inspect');
+async function launch(principal, workbench = true) {
+  const browser = await chromium.launch({ executablePath: process.env.ARCH02_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true,
+    args: ['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP *.localhost 127.0.0.1'] }); browsers.add(browser);
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  await context.grantPermissions(['clipboard-read','clipboard-write'], { origin: state.origin });
+  const page = await context.newPage(); page.setDefaultTimeout(30000);
+  const client = { principal, browser, context, page, appendResponses:[] }; clients.set(principal, client);
+  page.on('pageerror', error => report.browserErrors.push({ principal, message: error.message }));
+  page.on('request', req => { if (req.method() === 'POST' && new URL(req.url()).pathname === `${base}/append`) { const body = req.postDataJSON();const entry={ principal, operationId: body.operationId, digest: sha(req.postData()), kinds:body.operations.map(op=>op.kind), fileIds: body.operations.flatMap(op => op.kind === 'edit' ? op.fileIds : [op.fileId]), at: Date.now() };report.networkOperations.push(entry);appendFileSync(join(out,'network-operations.ndjson'),JSON.stringify(entry)+'\n'); } });
+  page.on('response',res=>{if(res.request().method()==='POST'&&new URL(res.url()).pathname===`${base}/append`)void res.json().then(body=>client.appendResponses.push({operationId:res.request().postDataJSON().operationId,status:res.status(),ok:body.ok,receipt:body.ok?body.value:undefined,error:body.ok?undefined:body.error})).catch(()=>{});});
+  await page.goto(`${state.origin}/__source-proof/login`);
+  if (!workbench) {
+    // Same real session endpoint and isolated cookie jar; viewers cannot enter native workbench.
+    const login = await page.evaluate(async ({ principal, proofKey }) => { const r = await fetch('/__source-proof/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ principal, proofKey }) }); return { status: r.status, body: await r.json() }; }, { principal, proofKey: privateConfig.proofKey });
+    assert.equal(login.status, 200);
+  } else {
+    await page.getByLabel('Person').selectOption(principal); await page.getByLabel('Fixture key').fill(privateConfig.proofKey);
+    await page.getByRole('button', { name: 'Open workspace', exact: true }).click();
+    await page.waitForURL(`${state.origin}/`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await page.getByText('File', { exact: true }).first().waitFor({ state: 'visible', timeout: 120000 });
+    const trust = page.getByText('Yes, I trust the authors', { exact: true }); if (await trust.isVisible()) await trust.click();
+    await poll(() => inspect(client), result => result.initialized && result.online && !result.fault, `${principal} actual source bootstrap`, 120000);
+  }
+  const session = await value(client, '/__source-proof/session', source.decodeSessionInfo);
+  assert.equal(session.userId, `user_${principal}`); assert.deepEqual(session.scope, state.scope);
+  const cdp = await browser.newBrowserCDPSession(); const processInfo = await cdp.send('SystemInfo.getProcessInfo'); await cdp.detach();
+  client.browserPid = processInfo.processInfo.find(process => process.type === 'browser')?.id;
+  return client;
+}
+async function open(client, path) {
+  validatePath(path); const uri = `file:///workspace/repo/${path}`;
+  const editor = client.page.locator(`.monaco-editor[data-uri="${uri}"]`);
+  if (!(await editor.count()) || !(await editor.isVisible())) {
+    await client.page.locator('body').click({ position: { x: 450, y: 25 } }); await client.page.keyboard.press('Control+p');
+    const input = client.page.locator('.quick-input-widget input').filter({ visible: true }).first();
+    await input.waitFor({ state: 'visible' }); await input.fill(basename(path));
+    await client.page.locator('.quick-input-widget').getByText(basename(path), { exact: true }).first().waitFor({ state: 'visible' });
+    await input.press('Enter'); await editor.waitFor({ state: 'visible' });
+  }
+  await editor.locator('[aria-roledescription="editor"]').focus();
+  await client.page.waitForFunction(uri => document.activeElement?.closest('.monaco-editor')?.getAttribute('data-uri') === uri, uri);
+  return editor;
+}
+async function pasteText(client,text){await client.page.evaluate(text=>navigator.clipboard.writeText(text),text);await client.page.keyboard.press('Control+v');}
+async function insert(client, path, text, position = 'end') { await open(client, path); await client.page.keyboard.press(position === 'start' ? 'Control+Home' : 'Control+End'); await pasteText(client,text); }
+async function insertAt(client, path, line, column, text) {
+  await open(client,path);await client.page.keyboard.press('Control+g');
+  const input=client.page.locator('.quick-input-widget input').filter({visible:true}).first();await input.waitFor({state:'visible'});
+  await input.fill(`:${line}:${column}`);await input.press('Enter');await pasteText(client,text);
+}
+async function palette(client, label) {
+  await client.page.keyboard.press('Control+Shift+p'); const input = client.page.locator('input[aria-label="Type to narrow down results."]').filter({ visible: true }).first();
+  await input.waitFor({ state: 'visible' }); await input.fill(`>${label}`);
+  await client.page.locator('.quick-input-widget').getByText(label, { exact: true }).waitFor({ state: 'visible' }); await input.press('Enter');
+}
+async function terminalProbe(client){
+  const proofPath=`/home/node/q-writer-${nonce}`,canonicalNew=`/workspace/repo/q-shell-${nonce}.txt`;
+  const program=`const fs=require('node:fs');const cp=require('node:child_process');const p=${JSON.stringify(proofPath)};const nonce=${JSON.stringify(nonce)};fs.mkdirSync(p,{recursive:true});fs.writeFileSync(p+'/positive.txt',nonce);const result={nonce,pid:process.pid,ppid:process.ppid,uid:process.getuid(),positive:fs.readFileSync(p+'/positive.txt','utf8')===nonce};try{fs.writeFileSync('/workspace/repo/src/identity.ts','FORBIDDEN_TERMINAL_'+nonce);result.node={succeeded:true};}catch(e){result.node={succeeded:false,code:e.code,message:e.message};}const shell=cp.spawnSync('sh',['-c','printf terminal-probe > ${canonicalNew}'],{encoding:'utf8'});result.shell={status:shell.status,error:shell.error?.code,stderr:shell.stderr};const version=cp.spawnSync('git',['--version'],{encoding:'utf8'});result.git={available:version.status===0,version:version.stdout?.trim(),error:version.error?.code};if(result.git.available){const positive=cp.spawnSync('git',['init',p+'/git-positive'],{encoding:'utf8'});const denied=cp.spawnSync('git',['init','/workspace/repo'],{encoding:'utf8'});result.git={...result.git,positiveStatus:positive.status,canonicalStatus:denied.status,canonicalError:denied.error?.code,canonicalStderr:denied.stderr};}fs.writeFileSync(p+'/result.json',JSON.stringify(result));console.log('Q_NATIVE_TERMINAL_RESULT '+JSON.stringify(result));`;
+  const encoded=Buffer.from(program).toString('base64');
+  await native(client,'terminal:new');
+  const input=client.page.locator('.xterm-helper-textarea').filter({visible:true}).last();await input.waitFor({state:'visible'});await input.focus();
+  await client.page.keyboard.insertText(`node -e 'eval(Buffer.from(process.argv[1],"base64").toString())' '${encoded}'`);await client.page.keyboard.press('Enter');
+  const result=await poll(async()=>JSON.parse(containerNode('theia','import fs from "node:fs";process.stdout.write(fs.readFileSync(process.argv[1],"utf8"));',[`${proofPath}/result.json`])),value=>value.nonce===nonce,'actual native PTY command result');
+  assert.equal(result.positive,true);assert.equal(result.uid,1000);assert.ok(Number.isInteger(result.pid)&&Number.isInteger(result.ppid));
+  const sentinel=`Q_CLIPBOARD_SENTINEL_${nonce}`;await client.page.evaluate(s=>navigator.clipboard.writeText(s),sentinel);await input.focus();await native(client,'terminal:select:all');await client.page.keyboard.press('Control+c');
+  const output=await poll(()=>client.page.evaluate(()=>navigator.clipboard.readText()),text=>text!==sentinel&&text.includes('Q_NATIVE_TERMINAL_RESULT '),'actual native terminal buffer output');
+  assert.ok(output.includes(`"nonce":"${nonce}"`));await writeFile(join(out,'native-terminal-output.txt'),output);
+  assert.equal(result.node.succeeded,false,'Q_ORACLE:canonical-write: native terminal Node writer succeeded');assert.match(result.node.code,/EROFS|EACCES|EPERM/);
+  assert.notEqual(result.shell.status,0,'Q_ORACLE:canonical-write: native shell writer succeeded');assert.match(result.shell.stderr,/Read-only|read.only|Permission denied/i);
+  if(result.git.available){assert.equal(result.git.positiveStatus,0);assert.notEqual(result.git.canonicalStatus,0,'Q_ORACLE:canonical-write: native Git wrote canonical source');assert.match(result.git.canonicalStderr,/Read-only|read.only|Permission denied/i);}
+  const taskCommands=await client.page.evaluate(()=>window.theia.container.get(Symbol.for('canvas.source.command-service.v1')).commands.filter(c=>/^task[.:]/.test(c.id)).map(({id,label})=>({id,label})));
+  await artifact('native-terminal-writers.json',{...result,taskCommands,taskCapability:'Transitive harness capability; its separate native task execution remains required'});return result;
+}
+async function taskProbe(client){
+  const name=`q_task_${nonce}`,directory=`/home/node/${name}`,script=`const fs=require('node:fs');const nonce=${JSON.stringify(name)};const p=${JSON.stringify(directory)};fs.mkdirSync(p,{recursive:true});fs.writeFileSync(p+'/positive.txt',nonce);const result={nonce,pid:process.pid,ppid:process.ppid,uid:process.getuid(),positive:fs.readFileSync(p+'/positive.txt','utf8')===nonce};try{fs.writeFileSync('/workspace/repo/src/identity.ts','FORBIDDEN_TASK_'+nonce);result.canonical={succeeded:true};}catch(e){result.canonical={succeeded:false,code:e.code,message:e.message};}fs.writeFileSync(p+'/result.json',JSON.stringify(result));console.log('Q_NATIVE_TASK_RESULT '+JSON.stringify(result));`;
+  const observed=await native(client,'canvasSourceProof.task',{nonce:name,script});await artifact('native-task-events.json',observed);assert.equal(observed.error,undefined,'Actual native task must start and end');assert.equal(observed.exitCode,0);assert.equal(observed.scriptSha256,sha(script));
+  const start=observed.events.find(e=>e.kind==='start-process'),end=observed.events.find(e=>e.kind==='end-process');assert.ok(Number.isInteger(start?.processId));assert.equal(end?.exitCode,0);assert.equal(start.taskName,end.taskName);
+  const result=JSON.parse(containerNode('theia','import fs from "node:fs";process.stdout.write(fs.readFileSync(process.argv[1],"utf8"));',[`${directory}/result.json`]));assert.equal(result.nonce,name);assert.equal(result.positive,true);assert.equal(result.uid,1000);assert.ok(result.pid===start.processId||result.ppid===start.processId,'Task-reported process must own the actual writer');
+  const input=client.page.locator('.xterm-helper-textarea').filter({visible:true}).last();await input.focus();const sentinel=`Q_TASK_CLIPBOARD_SENTINEL_${nonce}`;await client.page.evaluate(s=>navigator.clipboard.writeText(s),sentinel);await native(client,'terminal:select:all');await client.page.keyboard.press('Control+c');
+  const output=await poll(()=>client.page.evaluate(()=>navigator.clipboard.readText()),text=>text!==sentinel&&text.includes('Q_NATIVE_TASK_RESULT '),'actual native task terminal output');assert.ok(output.includes(`"nonce":"${name}"`));await writeFile(join(out,'native-task-output.txt'),output);
+  assert.equal(result.canonical.succeeded,false,'Q_ORACLE:canonical-write: actual native task wrote canonical source');assert.match(result.canonical.code,/EROFS|EACCES|EPERM/);await artifact('native-task-writer.json',result);return{events:observed.events,scriptSha256:observed.scriptSha256,writer:result};
+}
+async function setEolUi(client,path,eol){await open(client,path);await palette(client,'Change End of Line Sequence');const choice=client.page.locator('.quick-input-widget').getByText(eol.toUpperCase(),{exact:true});await choice.waitFor({state:'visible'});await choice.click();}
+async function currentFile(path){return(await snapshot()).files.find(file=>file.path===path);}
+async function eolCommitted(client,path,eol){const prior=await currentFile(path);await setEolUi(client,path,eol);return poll(()=>currentFile(path),file=>file.eol===eol&&file.eolRevision!==prior.eolRevision,`native ${eol} source commit`);}
+async function historyKey(client,path,direction){await open(client,path);await client.page.keyboard.press(direction==='undo'?'Control+z':'Control+Shift+z');}
+async function historyEol(client,path,direction,eol){const prior=await currentFile(path);await historyKey(client,path,direction);return poll(()=>currentFile(path),file=>file.eol===eol&&file.eolRevision!==prior.eolRevision,`native ${direction} EOL commit`);}
+async function createFixture(path,text='base\n'){
+  const result=await native(clients.get('alice'),'canvasSourceProof.apply',{operations:[{kind:'create',path},{kind:'text',path,startLine:0,startCharacter:0,endLine:0,endCharacter:0,text}]});assert.equal(result.isApplied,true);
+  await clean(clients.get('alice'));await clean(clients.get('bob'));return currentFile(path);
+}
+async function rejectHistory(client,path){
+  const before=database(),stateBefore=await inspect(client),modelBefore=stateBefore.models.find(m=>m.uri.endsWith('/'+path)),eventsBefore=stateBefore.events.filter(e=>e.kind==='writer-rejected').length;
+  await historyKey(client,path,'undo');await poll(()=>inspect(client),s=>s.events.filter(e=>e.kind==='writer-rejected').length>eventsBefore,'visible guarded history rejection');
+  const after=await inspect(client);assert.equal(after.events.filter(e=>e.kind==='writer-rejected').at(-1).code,'stale_source');assert.deepEqual(database(),before);
+  assert.deepEqual(after.models.find(m=>m.fileId===modelBefore.fileId).history.undo,modelBefore.history.undo);return{headUnchanged:before.head,historyPreserved:true};
+}
+function hocusFrame(type,subtype,bytes){const encoder=encoding.createEncoder();encoding.writeVarString(encoder,state.scope.workspaceId);encoding.writeVarUint(encoder,type);encoding.writeVarUint(encoder,subtype);if(bytes)encoding.writeVarUint8Array(encoder,bytes);return Array.from(encoding.toUint8Array(encoder));}
+async function sourceSocket(client){
+  const id=`q_hocus_${nonce}_${randomBytes(3).toString('hex')}`;
+  await client.page.evaluate(id=>new Promise((resolveSocket,reject)=>{
+    const ws=new WebSocket(`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/source-sync`);ws.binaryType='arraybuffer';
+    window.__qSourceProofSockets??=new Map();const entry={ws,frames:[],closed:false};window.__qSourceProofSockets.set(id,entry);
+    ws.onmessage=event=>{if(entry.frames.length>=4096){ws.close();throw Error('Independent Hocus frame bound exceeded');}entry.frames.push(Array.from(new Uint8Array(event.data)));};
+    ws.onclose=event=>{entry.closed=true;entry.closeCode=event.code;};ws.onerror=()=>reject(Error('Actual Hocus socket failed'));
+    ws.onopen=()=>resolveSocket();
+  }),id);
+  const auth=encoding.createEncoder();encoding.writeVarString(auth,state.scope.workspaceId);encoding.writeVarUint(auth,2);encoding.writeVarUint(auth,0);encoding.writeVarString(auth,'proof-cookie');
+  const result={id,client,doc:source.createSourceDoc(),frames:[],closed:false};
+  await sendSourceSocket(result,Array.from(encoding.toUint8Array(auth)));
+  await poll(()=>drainSourceSocket(result),socket=>socket.frames.some(frame=>frame.type===2),'real Hocus authentication response');
+  await sendSourceSocket(result,hocusFrame(0,0,source.Y.encodeStateVector(result.doc)));
+  await poll(()=>drainSourceSocket(result),socket=>socket.frames.some(frame=>frame.type===0&&[1,2].includes(frame.subtype)),'real Hocus committed bootstrap');
+  return result;
+}
+async function sendSourceSocket(socket,bytes){await socket.client.page.evaluate(({id,bytes})=>{const entry=window.__qSourceProofSockets.get(id);if(entry.ws.readyState!==WebSocket.OPEN)throw Error('Actual Hocus socket not open');entry.ws.send(new Uint8Array(bytes));},{id:socket.id,bytes});}
+async function drainSourceSocket(socket){
+  const value=await socket.client.page.evaluate(id=>{const entry=window.__qSourceProofSockets.get(id);return{frames:entry.frames.splice(0),closed:entry.closed,closeCode:entry.closeCode};},socket.id);
+  for(const bytes of value.frames){const decoder=decoding.createDecoder(new Uint8Array(bytes));const name=decoding.readVarString(decoder),type=decoding.readVarUint(decoder);assert.equal(name,state.scope.workspaceId);const frame={type,sha256:sha(new Uint8Array(bytes))};
+    if(type===0){frame.subtype=decoding.readVarUint(decoder);if([1,2].includes(frame.subtype)){const update=decoding.readVarUint8Array(decoder);source.Y.applyUpdate(socket.doc,update,'actual-hocus-wire');frame.updateSha256=sha(update);}}
+    if(type===8)frame.status=decoding.readVarUint(decoder);socket.frames.push(frame);
+  }socket.closed=value.closed;socket.closeCode=value.closeCode;return socket;
+}
+async function closeSourceSocket(socket){try{await socket.client.page.evaluate(id=>window.__qSourceProofSockets.get(id)?.ws.close(),socket.id);}finally{socket.doc.destroy();}}
+async function sourceEvents(client){
+  const credential=await cookie(client);
+  return new Promise((resolveEvents,reject)=>{const record={events:[],closed:false};const req=http.get({hostname:'127.0.0.1',port:state.port,path:`${base}/events`,headers:{Host:new URL(state.origin).host,Origin:state.origin,Cookie:credential}},res=>{
+    if(res.statusCode!==200){res.resume();reject(Error(`Actual SSE rejected ${res.statusCode}`));return;}let buffered='';
+    res.on('data',chunk=>{buffered+=chunk.toString();if(buffered.length>16*1024*1024){req.destroy();return;}let index;while((index=buffered.indexOf('\n\n'))!==-1){const message=buffered.slice(0,index);buffered=buffered.slice(index+2);const event=/^event: (.+)$/m.exec(message)?.[1],data=/^data: (.+)$/m.exec(message)?.[1];if(event&&data)record.events.push({event,data:JSON.parse(data)});}});
+    res.on('error',()=>{});res.on('close',()=>{record.closed=true;});record.close=()=>{req.destroy();closers.delete(record.close);};closers.add(record.close);resolveEvents(record);
+  });req.on('error',error=>{record.closed=true;reject(error);});});
+}
+async function nativeSocket(client){
+  const id=`q_native_${nonce}_${randomBytes(3).toString('hex')}`;
+  await client.page.evaluate(id=>{window.__qNativeProofSockets??=new Map();const ws=new WebSocket(`${location.protocol==='https:'?'wss:':'ws:'}//${location.host}/socket.io/?EIO=4&transport=websocket`);const entry={ws,opened:false,engineOpen:false,closed:false};window.__qNativeProofSockets.set(id,entry);ws.onopen=()=>{entry.opened=true;};ws.onmessage=event=>{if(typeof event.data==='string'&&event.data.startsWith('0{'))entry.engineOpen=true;if(event.data==='2')ws.send('3');};ws.onclose=event=>{entry.closed=true;entry.closeCode=event.code;};ws.onerror=()=>{entry.error=true;};},id);
+  const status=()=>client.page.evaluate(id=>{const e=window.__qNativeProofSockets.get(id);return{opened:e.opened,engineOpen:e.engineOpen,closed:e.closed,closeCode:e.closeCode,error:e.error};},id);
+  await poll(status,s=>s.opened&&s.engineOpen&&!s.closed,'actual authenticated native Engine.IO admission');
+  return{status,close:()=>client.page.evaluate(id=>window.__qNativeProofSockets.get(id)?.ws.close(),id)};
+}
+async function admissionSessionExpiry(){
+  const b=clients.get('bob'),path='src/identity.ts',held=await holdAppend(b);await insert(b,path,`// EXPIRED_ADMISSION_${nonce}\n`);const captured=await held.ready,before=database();
+  owned('postgres');const app=`q_admission_${nonce}`;
+  const observer=spawn('docker',['exec','-i',state.containers.postgres.id,'env',`PGAPPNAME=${app}`,'psql','-X','-q','-U','canvas_source','-d','canvas_source','-At','-v','ON_ERROR_STOP=1'],{stdio:['pipe','pipe','pipe']});
+  let stdout='',stderr='',exited=false,exitCode=null,spawnError;observer.stdout.on('data',chunk=>{stdout+=chunk.toString();});observer.stderr.on('data',chunk=>{stderr+=chunk.toString();});observer.on('error',error=>{spawnError=error.message;exited=true;});observer.on('exit',code=>{exited=true;exitCode=code;});
+  const send=query=>{assert.equal(exited,false,spawnError??stderr);observer.stdin.write(query+'\n');};
+  const waitMarker=marker=>poll(async()=>({stdout,stderr,exited,exitCode,spawnError}),value=>{if(value.exited&&!value.stdout.includes(marker))throw Error(`Scoped observer ended before ${marker}: ${value.spawnError??value.stderr}`);return value.stdout.includes(marker);},`PostgreSQL observer ${marker}`,10000);
+  let released=false,waiting;
+  try{
+    send(`BEGIN; UPDATE source_sessions SET expires_at=clock_timestamp()+interval '4 seconds' WHERE workspace_id=${sqlQuote(state.scope.workspaceId)} AND user_id='user_bob'; SELECT 'Q_SESSION_ROW_LOCKED_${nonce}';`);await waitMarker(`Q_SESSION_ROW_LOCKED_${nonce}`);
+    held.release();await held.dispose();
+    waiting=await poll(async()=>JSON.parse(sql(`SELECT COALESCE(json_agg(json_build_object('pid',pid,'waitEventType',wait_event_type,'waitEvent',wait_event)),'[]'::json) FROM pg_stat_activity WHERE datname='canvas_source' AND application_name<>${sqlQuote(app)} AND wait_event_type='Lock' AND query LIKE 'SELECT token_hash,revocation_epoch FROM source_sessions%FOR SHARE'`)),rows=>rows.length>0,'actual append waiting on retained session row',5000);
+    send(`SELECT pg_sleep(4.2); SELECT CASE WHEN bool_and(expires_at<clock_timestamp()) THEN 'Q_SESSION_EXPIRED_${nonce}' ELSE 'Q_SESSION_NOT_EXPIRED_${nonce}' END FROM source_sessions WHERE workspace_id=${sqlQuote(state.scope.workspaceId)} AND user_id='user_bob';`);await waitMarker(`Q_SESSION_EXPIRED_${nonce}`);
+    send('COMMIT;');released=true;
+    await poll(()=>b.appendResponses,rows=>rows.some(row=>row.operationId===captured.operationId&&row.status===403&&row.error?.code==='forbidden'),'actual expiry rejected after admission lock wait');
+    assert.deepEqual(database(),before);await artifact('admission-expiry-draft.json',await native(b,'canvas.source.exportDraft',false));
+    await artifact('admission-expiry.json',{operationId:captured.operationId,waiting,actualDatabaseClockPassedExpiry:true,observerMarkers:stdout.split('\n').filter(line=>line.startsWith('Q_SESSION_')),authorityUnchanged:true});
+  }finally{
+    if(!exited){observer.stdin.end(`${released?'':'ROLLBACK;\n'}\\q\n`);await poll(async()=>exited,value=>value,'scoped observer exit',5000).catch(()=>{observer.kill('SIGTERM');});}
+    await artifact('admission-observer.json',{released,exitCode,spawnError,stdout,stderr});
+  }
+  await b.browser.close();browsers.delete(b.browser);clients.delete('bob');await launch('bob');return{operationId:captured.operationId,waitObserved:waiting,expiredSessionDidNotCommit:true};
+}
+async function holdAppend(client) {
+  let release, reached,deadline,finish,routeError; const ready = new Promise((resolveReady,rejectReady) => { reached=value=>{clearTimeout(deadline);resolveReady(value);};deadline=setTimeout(()=>rejectReady(new Error('No actual native append reached the verifier request hold')),30000);deadline.unref(); });ready.catch(()=>{});const gate = new Promise(resolveGate => { release = resolveGate; }),continued=new Promise(resolveContinued=>{finish=resolveContinued;}); let captured;
+  const pattern = `**${base}/append`;
+  const handler = async route => { if (captured || route.request().method() !== 'POST') {try{await route.continue();}catch(error){routeError=error;}return;} captured = route.request().postDataJSON(); reached(captured); await gate;try{await route.continue();}catch(error){routeError=error;}finally{finish();} };
+  await client.context.route(pattern, handler);
+  const control = { ready, get request() { return captured; }, release, async dispose() { clearTimeout(deadline);release();if(captured)await continued;await client.context.unroute(pattern, handler); holds.delete(control);if(routeError)throw routeError; } }; holds.add(control); return control;
+}
+async function clean(client) { const target=await snapshot(client);return poll(() => inspect(client), s => s.initialized && s.online && !s.pending.length && !s.draft && !s.fault && s.revision.sequence>=target.revision.sequence, `${client.principal} durable queue clear and caught up to independently read head`); }
+async function consistent(label) {
+  const current = await snapshot();
+  const projection = await poll(() => value(clients.get('alice'), `${base}/projection`, source.decodeProjection), p => p.state === 'ready' && p.acknowledgment.revision.id === current.revision.id && p.acknowledgment.manifestHash === current.manifestHash, 'exact committed projection');
+  const db = database(); assert.equal(db.revision.id, current.revision.id); assert.equal(db.manifestHash, current.manifestHash);
+  assert.deepEqual(db.manifest, current.files); assert.equal(await source.manifestHash(state.scope, current.files), current.manifestHash);
+  const files = [];
+  for (const file of current.files) {
+    const blob = await request(clients.get('alice'), `${base}/blobs/${file.blob}`); assert.equal(blob.status, 200);
+    const a = projectedBytes('source', file.path), b = projectedBytes('theia', file.path);
+    assert.equal(sha(blob.bytes), file.blob); assert.equal(sha(a), file.blob); assert.equal(sha(b), file.blob); assert.equal(a.length, file.bytes);
+    files.push({ path: file.path, id: file.id, sha256: file.blob, bytes: file.bytes, encoding: file.encoding, eol: file.eol, utf8Bom: file.utf8Bom });
+  }
+  await artifact(`${label}-consistency.json`, { revision: current.revision, manifestHash: current.manifestHash, projection, db, files });
+  return { snapshot: current, db, files };
+}
+async function observe(client, paths, suffix) { const name = `q_${nonce}_${client.principal}_${suffix}`; await native(client, 'canvasSourceProof.observe', { paths, nonce: name }); return name; }
+async function observations(client, name) { const data = await native(client, 'canvasSourceProof.observations', name); await artifact(`${name}.json`, data); return data; }
+async function reached(client, id) { return poll(() => native(client, 'canvas.source.proof.inspect'), data => data.entries.some(entry => entry.id === id && ['reached','failed'].includes(entry.state)), 'actual native proof gate'); }
+const logical = text => text.replaceAll('\r\n', '\n');
+
+try {
+  await check('A02-00', 'Exact integrated artifacts and owned private topology', async () => {
+    // BUG-041: working-tree presence is not committed evidence portability.
+    const board=JSON.parse(await readFile(join(repo,'delivery/board.json'),'utf8'));let committedEvidence=0;
+    for(const record of board.evidence)for(const item of record.artifacts??[]){
+      assert.ok(!item.path.startsWith('/')&&!item.path.split('/').includes('..'));
+      const bytes=execFileSync('git',['show',`${expectedCommit}:${item.path}`],{cwd:repo,maxBuffer:64*1024*1024});
+      assert.equal(sha(bytes),item.sha256,`Committed evidence absent or corrupt: ${item.path}`);committedEvidence++;
+    }
+    for (const item of manifest.files) { assert.ok(!item.path.split('/').includes('..')); assert.equal(sha(await readFile(join(repo, item.path))), item.sha256, item.path); }
+    const topology = {};
+    for (const role of ['source','theia','gateway']) {
+      assert.equal(state.images[role].commit, expectedCommit); assert.equal(state.images[role].contextSha256, manifest.contextSha256); assert.equal(state.images[role].id, build.images[role].id);
+      const container = owned(role); assert.equal(container.Image, state.images[role].id);
+      const image = JSON.parse(run('docker', ['image','inspect',container.Image]))[0];
+      assert.equal(image.Config.Labels['org.canvas-ide.source-revision'], expectedCommit); assert.equal(image.Config.Labels['org.canvas-ide.source-context-sha256'], manifest.contextSha256);
+      const ports = Object.values(container.NetworkSettings.Ports ?? {}).flatMap(value => value ?? []);
+      if (role === 'gateway') assert.ok(ports.length && ports.every(port => port.HostIp === '127.0.0.1')); else assert.equal(ports.length, 0);
+      topology[role] = { id: container.Id, image: container.Image, user: container.Config.User, mounts: container.Mounts.map(({ Type, Name, Destination, RW }) => ({ Type, Name, Destination, RW })), ports, networks: Object.keys(container.NetworkSettings.Networks) };
+    }
+    const theia = owned('theia'); assert.ok(theia.Mounts.some(m => m.Destination === '/workspace/repo' && m.Name === state.volumes.projection.name && m.RW === (variant === 'writable-mount')));
+    assert.ok(!theia.Mounts.some(m => [state.volumes.cas.name, state.volumes.postgres.name].includes(m.Name) || /source\.json|postgres-password/.test(m.Destination)));
+    assert.ok(theia.Config.Env.includes('CANVAS_SOURCE_PROOF_INSTRUMENTATION=1'));
+    const actualVariant=theia.Config.Env.find(value=>value.startsWith('CANVAS_SOURCE_PROOF_VARIANT='))?.slice('CANVAS_SOURCE_PROOF_VARIANT='.length)??'none';
+    assert.equal(actualVariant,variant==='writable-mount'?'none':variant,'Private runtime variant differs from explicitly handed-off test');
+    const settings = JSON.parse(sql("SELECT json_build_object('fsync',current_setting('fsync'),'synchronous_commit',current_setting('synchronous_commit'),'full_page_writes',current_setting('full_page_writes'))"));
+    assert.deepEqual(settings, { fsync:'on', synchronous_commit:'on', full_page_writes:'on' }); await artifact('topology.json', topology); return { topology, settings, committedEvidenceArtifacts:committedEvidence };
+  });
+  await check('A02-01', 'Two native browser identities and independent byte fixtures', async () => {
+    const a = await launch('alice'), b = await launch('bob'); assert.notEqual(a.browserPid, b.browserPid);
+    const aCookie = (await a.context.cookies()).find(c => c.name === 'canvas_source_proof'), bCookie = (await b.context.cookies()).find(c => c.name === 'canvas_source_proof');
+    assert.ok(aCookie && bCookie && aCookie.value !== bCookie.value && aCookie.httpOnly && bCookie.httpOnly);
+    for (const client of [a,b]) { await open(client, 'src/identity.ts'); const state = await inspect(client); for(const key of ['sharedDocConstructor','sharedTextConstructor','applicationReplicasUseSharedConstructor','replicasAreDistinct','sameMonacoRegistry','uniqueCanonicalUris','everyBoundModelInNativeRegistry'])assert.equal(state.runtimeIdentity[key],true,`Live runtime identity missing/false: ${key}`); }
+    const expected = new Map([
+      ['README.md',Buffer.from('# Collaborative source proof\n\nThis directory is the read-only projection of committed shared source.\n')],
+      ['tsconfig.json',Buffer.from(JSON.stringify({ compilerOptions:{ target:'ES2022', module:'ESNext', moduleResolution:'node', strict:true }, include:['src/**/*.ts'] },null,2)+'\n')],
+      ['src/identity.ts',Buffer.from('export const greeting = { text: "hello", onlyAlpha: true };\n')],
+      ['src/consumer.ts',Buffer.from('import { greeting } from "./identity";\nexport const message = greeting.text;\n')],
+      ['src/crlf.ts',Buffer.from('export const unicode = "👩🏽‍💻 café";\r\nexport const count = 1;\r\n')],
+      ['empty-crlf.txt',Buffer.alloc(0)],['no-newline-crlf.txt',Buffer.from('first')],['bom-only.txt',Buffer.from([239,187,191])],
+      ['src/bom.ts',Buffer.concat([Buffer.from([239,187,191]),Buffer.from('export const bom = "yes";\r\n')])],
+      ['mixed.txt',Buffer.from('one\r\ntwo\n')],['lone-cr.txt',Buffer.from('one\rtwo')],['repeated-bom.txt',Buffer.concat([Buffer.from([239,187,191,239,187,191]),Buffer.from('kept')])],['sample.bin',Buffer.from([0,255,0,17])],
+    ]);
+    const { snapshot:snap } = await consistent('bootstrap'); assert.equal(snap.files.length, expected.size);
+    for (const [path, bytes] of expected) { const file = snap.files.find(f => f.path === path); assert.ok(file); assert.equal(file.blob, sha(bytes)); assert.deepEqual(projectedBytes('theia',path),bytes); }
+    for (const path of ['empty-crlf.txt','no-newline-crlf.txt','bom-only.txt','src/bom.ts']) assert.equal(snap.files.find(f=>f.path===path).eol,'crlf');
+    for (const path of ['bom-only.txt','src/bom.ts']) assert.equal(snap.files.find(f=>f.path===path).utf8Bom,true);
+    for (const path of ['mixed.txt','lone-cr.txt','repeated-bom.txt','sample.bin']) assert.equal(snap.files.find(f=>f.path===path).encoding,'binary');
+    return { browserPids:[a.browserPid,b.browserPid], roles:['owner','editor'], fixtures:expected.size, revision:snap.revision };
+  });
+  await check('A02-02', 'Actual interleaved Unicode editor deltas preserve both people', async () => {
+    const a=clients.get('alice'), b=clients.get('bob'), results=[];
+    const typedPath='src/identity.ts',typedBefore=projectedBytes('theia',typedPath).toString();await open(a,typedPath);await a.page.keyboard.press('Control+End');await a.page.keyboard.press('x');await clean(a);await consistent('single-keystroke');assert.equal(projectedBytes('theia',typedPath).toString(),typedBefore+'x');await a.page.keyboard.press('Backspace');await clean(a);await consistent('single-keystroke-undo-input');assert.equal(projectedBytes('theia',typedPath).toString(),typedBefore);
+    for (const path of ['src/identity.ts','src/crlf.ts']) {
+      await open(a,path); await open(b,path);const original=logical(projectedBytes('theia',path).toString('utf8')); const held=await holdAppend(a);
+      const aText=`// Q_A_${nonce} 👩🏽‍💻 café\n`, bText=`// Q_B_${nonce} 𝄞\n`;
+      const offset=path.endsWith('crlf.ts')?original.indexOf('\n')+1:original.length;
+      if(path.endsWith('crlf.ts'))await insertAt(a,path,2,1,aText);else await insert(a,path,aText);
+      const captured=await held.ready; await insert(b,path,bText,'start'); await clean(b);
+      held.release(); await held.dispose(); await clean(a); await clean(b);
+      const snapshots=await Promise.all([a,b].map(c=>native(c,'canvasSourceProof.snapshot',[path])));
+      assert.equal(logical(snapshots[0].documents[0].text),logical(snapshots[1].documents[0].text),'Q_ORACLE:concurrent-intent: clients diverged');
+      assert.equal(logical(snapshots[0].documents[0].text),bText+original.slice(0,offset)+aText+original.slice(offset),'Q_ORACLE:concurrent-intent: actual UI text differs from independent UTF-16/LF position oracle');
+      for(const text of [aText,bText])assert.equal(logical(snapshots[0].documents[0].text).split(text).length-1,1);
+      const {snapshot:snap,db}=await consistent(`concurrent-${basename(path)}`); assert.equal(db.commits.filter(c=>c.operationId===captured.operationId).length,1);
+      const bytes=projectedBytes('theia',path).toString('utf8'); if(path.endsWith('crlf.ts'))assert.equal(bytes.replaceAll('\r\n','').includes('\n'),false);
+      results.push({path,heldOperationId:captured.operationId,revision:snap.revision,peerMarkersPreserved:true});
+    }return results;
+  });
+  await check('A02-03','Real save barrier cannot clear a later unsaved edit',async()=>{
+    const a=clients.get('alice'),path='src/identity.ts';await insert(a,path,`// before_save_${nonce}\n`);await clean(a);
+    const before=await inspect(a),fileId=before.files.find(f=>f.path===path).id,name=await observe(a,[path],'save');
+    const gate=await native(a,'canvas.source.proof.arm',{kind:'save-barrier',mode:'pause',fileId});await open(a,path);await a.page.keyboard.press('Control+s');
+    const gateState=await reached(a,gate),entry=gateState.entries.find(e=>e.id===gate);assert.ok(Array.isArray(entry.payload.operationIds));
+    const held=await holdAppend(a);await insert(a,path,`// after_barrier_${nonce}\n`);const later=await held.ready;
+    assert.ok(!entry.payload.operationIds.includes(later.operationId));assert.equal(database().commits.some(c=>c.operationId===later.operationId),false);
+    await native(a,'canvas.source.proof.release',gate);
+    const observed=await poll(()=>observations(a,name),o=>o.events.some(e=>e.kind==='save'),'actual older plugin save callback');
+    const saved=observed.events.filter(e=>e.kind==='save').at(-1);assert.equal(saved.isDirtyAtCallback,true,'Q_ORACLE:later-save-dirty: older save cleared a newer unsaved edit');
+    assert.ok(saved.documents.find(d=>d.path===path).text.includes(`after_barrier_${nonce}`));
+    assert.equal((await inspect(a)).models.find(m=>m.fileId===fileId).dirty,true);
+    held.release();await held.dispose();await clean(a);await consistent('save-barrier');return{gate:entry.payload,laterOperationId:later.operationId,pluginDirtyAtOlderSave:true};
+  });
+  await check('A02-04','Actual curated formatter stale/failure boundaries',async()=>{
+    const a=clients.get('alice'),b=clients.get('bob'),path='src/identity.ts';await insert(a,path,`export const qFormat_${nonce}={one:1,two:2};\n`);await clean(a);await clean(b);
+    const fileId=(await inspect(a)).files.find(f=>f.path===path).id;
+    const gate=await native(a,'canvas.source.proof.arm',{kind:'formatter-response',mode:'pause',fileId});await open(a,path);await palette(a,'Format Document');
+    const held=await reached(a,gate),entry=held.entries.find(e=>e.id===gate);assert.equal(entry.payload.provider,'vscode.typescript-language-features');
+    await insert(b,path,`// formatter_peer_${nonce}\n`);await clean(b);await clean(a);const stableBefore=database();await native(a,'canvas.source.proof.release',gate);
+    await poll(()=>a.page.locator('body').innerText(),text=>/stale_source|formatter result was cancelled|Formatter result used a stale model/.test(text),'visible stale formatter rejection');
+    assert.equal(database().head,stableBefore.head);assert.ok(projectedBytes('theia',path).toString().includes(`formatter_peer_${nonce}`));
+    const failed=await native(a,'canvas.source.proof.arm',{kind:'formatter-response',mode:'fail',fileId});await open(a,path);await palette(a,'Format Document');await reached(a,failed);
+    await poll(()=>a.page.locator('body').innerText(),text=>text.includes('Proof-injected formatter-response failure'),'visible actual formatter-result failure');assert.equal(database().head,stableBefore.head);
+    await open(a,path);await palette(a,'Format Document');await poll(()=>inspect(a),s=>s.events.some(e=>e.kind==='formatter-committed'&&e.fileId===fileId),'genuine formatter commit');await clean(a);await consistent('formatter');
+    return{provider:entry.payload.provider,staleResultProducedNoCommit:true,providerResultFailureProducedNoCommit:true};
+  });
+  await check('A02-05','Native and plugin callbacks see an entire two-file commit',async()=>{
+    const a=clients.get('alice'),b=clients.get('bob'),paths=['src/identity.ts','src/consumer.ts'],names={},oldSnapshots={};
+    for(const c of[a,b]){for(const path of paths)await open(c,path);await clean(c);oldSnapshots[c.principal]=await native(c,'canvasSourceProof.snapshot',paths);await native(c,'canvas.source.observeNative',paths);names[c.principal]=await observe(c,paths,'atomic');}
+    const marker=`// atomic_${nonce}\n`,before=database();
+    const result=await native(a,'canvasSourceProof.apply',{operations:paths.map(path=>({kind:'text',path,startLine:0,startCharacter:0,endLine:0,endCharacter:0,text:marker}))});assert.equal(result.isApplied,true);
+    await clean(a);await clean(b);const db=database();assert.equal(db.head,before.head+1,'Q_ORACLE:single-transaction: semantic batch split into revisions');
+    const counts={};for(const c of[a,b]){
+      const final=await poll(()=>native(c,'canvasSourceProof.snapshot',paths),s=>paths.every(path=>s.documents.find(d=>d.path===path)?.text.startsWith(marker)),'actual final plugin mirrors');
+      const old=oldSnapshots[c.principal];for(const path of paths){const prior=old.documents.find(d=>d.path===path),next=final.documents.find(d=>d.path===path);assert.equal(logical(next.text),marker+logical(prior.text));assert.equal(next.eol,prior.eol);assert.equal(next.version,prior.version+1);assert.equal(next.isDirty,false);}
+      const obs=await observations(c,names[c.principal]),changes=obs.events.filter(e=>e.kind==='change'&&paths.some(path=>e.uri.endsWith('/'+path)));assert.ok(changes.length);
+      const tuple=d=>[d.text,d.eol,d.version];let sawNew=false;const nonempty=new Set();
+      for(const event of changes){const oldTuple=paths.every(path=>JSON.stringify(tuple(event.documents.find(d=>d.path===path)))===JSON.stringify(tuple(old.documents.find(d=>d.path===path)))),newTuple=paths.every(path=>JSON.stringify(tuple(event.documents.find(d=>d.path===path)))===JSON.stringify(tuple(final.documents.find(d=>d.path===path))));
+        assert.ok(oldTuple||newTuple,'Q_ORACLE:plugin-atomicity: plugin callback saw mixed content/EOL/version tuples');assert.ok(!sawNew||newTuple,'Q_ORACLE:plugin-atomicity: plugin callback regressed after new state');
+        if(event.changes?.length){assert.ok(newTuple,'Q_ORACLE:plugin-atomicity: nonempty content callback saw old/partial state');nonempty.add(paths.find(path=>event.uri.endsWith('/'+path)));}
+        if(newTuple){sawNew=true;for(const path of paths)assert.equal(event.documents.find(d=>d.path===path).isDirty,false,'Q_ORACLE:plugin-atomicity: committed callback has incorrect dirty state');}
+      }assert.deepEqual([...nonempty].sort(),[...paths].sort(),'Actual nonempty plugin callback required for every changed file');
+      const nativeEvents=await native(c,'canvas.source.nativeObservations');assert.ok(nativeEvents.length);const ids=new Map((await snapshot()).files.map(f=>[f.id,f.path]));for(const event of nativeEvents){assert.equal(event.length,paths.length);for(const model of event){const path=ids.get(model.fileId),next=final.documents.find(d=>d.path===path);assert.ok(next);assert.equal(logical(model.text),logical(next.text),'Q_ORACLE:native-atomicity: native callback saw a partial commit');assert.equal(model.eol,next.eol===2?'\r\n':'\n');assert.equal(model.dirty,false);if(model.version!==undefined)assert.equal(model.version,next.version);}}
+      await artifact(`native-atomic-${c.principal}.json`,nativeEvents);counts[c.principal]={plugin:changes.length,nonemptyPerFile:[...nonempty],native:nativeEvents.length,nativeCallbackVersionsAvailable:nativeEvents.every(e=>e.every(m=>Number.isInteger(m.version)))};
+    }await consistent('atomic');return{oneSourceRevision:true,callbackCounts:counts};
+  });
+  await check('A02-06','Failing structural plus text WorkspaceEdit leaves no subset',async()=>{
+    const a=clients.get('alice'),before=database(),beforeBytes=projectedBytes('theia','src/identity.ts');let result,error;
+    try{result=await native(a,'canvasSourceProof.apply',{operations:[{kind:'text',path:'src/identity.ts',startLine:0,startCharacter:0,endLine:0,endCharacter:0,text:`// MUST_NOT_APPLY_${nonce}\n`},{kind:'rename',path:'src/consumer.ts',newPath:'src/identity.ts'}]});}catch(e){error=e.message;}
+    assert.ok(error||result?.isApplied===false);assert.deepEqual(database(),before);assert.deepEqual(projectedBytes('theia','src/identity.ts'),beforeBytes);
+    const compoundBefore=database();let compoundResult,compoundError;
+    try{compoundResult=await native(a,'canvasSourceProof.apply',{operations:[{kind:'eol',path:'src/consumer.ts',eol:2},{kind:'text',path:'src/identity.ts',startLine:0,startCharacter:0,endLine:0,endCharacter:0,text:`// UNSUPPORTED_COMPOUND_${nonce}\n`}]});}catch(e){compoundError=e.message;}
+    assert.ok(compoundError||compoundResult?.isApplied===false,'Compound text/structural plus EOL must be visibly unsupported');assert.deepEqual(database(),compoundBefore);assert.deepEqual(projectedBytes('theia','src/identity.ts'),beforeBytes);
+    return{rejected:true,error,compoundEolRejected:true,compoundError,scope:'Invalid/unsupported batches only; successful lifecycle batch remains a full-run extension of this group.'};
+  });
+  await check('A02-07','Native EOL metadata and both peer-text race orders',async()=>{
+    let a=clients.get('alice');const b=clients.get('bob'),path='no-newline-crlf.txt',before=await currentFile(path),bytes=projectedBytes('theia',path);
+    const toLf=await eolCommitted(a,path,'lf');await clean(a);await clean(b);assert.equal(toLf.blob,before.blob);assert.equal(toLf.utf8Bom,before.utf8Bom);
+    const metadataOperation=report.networkOperations.filter(op=>op.fileIds.includes(before.id)).at(-1);assert.deepEqual(metadataOperation.kinds,['set_eol']);
+    await eolCommitted(a,path,'crlf');await consistent('eol-empty-policy');assert.deepEqual(projectedBytes('theia',path),bytes);
+    const racePath='src/crlf.ts';await open(a,racePath);await open(b,racePath);const heldText=await holdAppend(a),marker=`// eol_before_text_${nonce}\n`;
+    await insert(a,racePath,marker);const textRequest=await heldText.ready;await eolCommitted(b,racePath,'lf');heldText.release();await heldText.dispose();await clean(a);await clean(b);
+    await consistent('eol-first-race');assert.ok(projectedBytes('theia',racePath).toString().includes(marker));assert.equal((await currentFile(racePath)).eol,'lf');assert.equal(database().commits.filter(c=>c.operationId===textRequest.operationId).length,1);
+    const heldEol=await holdAppend(a);await setEolUi(a,racePath,'crlf');const eolRequest=await heldEol.ready;assert.deepEqual(eolRequest.operations.map(op=>op.kind),['set_eol']);
+    await insert(b,racePath,`// text_before_eol_${nonce}\n`);await clean(b);const peerHead=database().head;heldEol.release();await heldEol.dispose();
+    await poll(()=>a.appendResponses,responses=>responses.some(r=>r.operationId===eolRequest.operationId&&r.status===409&&r.error?.code==='stale_source'),'actual stale EOL response');
+    await poll(()=>inspect(a),s=>s.draft?.reason==='stale_source','rejected metadata draft retained');assert.equal(database().head,peerHead);assert.equal((await currentFile(racePath)).eol,'lf');
+    await artifact('eol-stale-draft.json',await native(a,'canvas.source.exportDraft',false));
+    await a.browser.close();browsers.delete(a.browser);clients.delete('alice');a=await launch('alice');await consistent('eol-races-reconnected');
+    return{metadataOnly:true,eolFirstTextPreserved:true,textFirstEolRejected:true,rejectedOperationId:eolRequest.operationId,draftPreservedBeforeFreshContext:true};
+  });
+  await check('A02-08','Native focused text history and guarded EOL receipt lineage',async()=>{
+    const a=clients.get('alice'),b=clients.get('bob'),textA=`qa-history-a-${nonce}.ts`,textB=`qa-history-b-${nonce}.ts`;
+    await createFixture(textA);await createFixture(textB);await insert(a,textA,`// local_A_${nonce}\n`);await clean(a);await insert(a,textB,`// local_B_${nonce}\n`);await clean(a);await insert(b,textA,`// remote_${nonce}\n`);await clean(b);await clean(a);
+    const before=database().head;await historyKey(a,textA,'undo');await poll(()=>database(),db=>db.head>before,'native focused-file text undo');await consistent('focused-undo');
+    assert.equal(projectedBytes('theia',textA).toString().includes(`local_A_${nonce}`),false,'Q_ORACLE:focused-history: focused A local intent not undone');assert.ok(projectedBytes('theia',textA).toString().includes(`remote_${nonce}`),'Q_ORACLE:focused-history: peer intent removed');assert.ok(projectedBytes('theia',textB).toString().includes(`local_B_${nonce}`),'Q_ORACLE:focused-history: unrelated B changed');
+    const historyPath=`qa-eol-history-${nonce}.txt`;await createFixture(historyPath);const sequence=[];
+    sequence.push((await eolCommitted(a,historyPath,'crlf')).eolRevision);sequence.push((await eolCommitted(a,historyPath,'lf')).eolRevision);
+    for(const [direction,eol]of[['undo','crlf'],['undo','lf'],['redo','crlf'],['redo','lf'],['undo','crlf'],['redo','lf'],['undo','crlf'],['redo','lf']])sequence.push((await historyEol(a,historyPath,direction,eol)).eolRevision);
+    assert.equal(new Set(sequence).size,sequence.length);
+    await eolCommitted(a,historyPath,'crlf');await insert(b,historyPath,`peer text ${nonce}\n`);await clean(b);await clean(a);await historyEol(a,historyPath,'undo','lf');await consistent('eol-history');assert.ok(projectedBytes('theia',historyPath).toString().includes(`peer text ${nonce}`));
+    const barriers=[];
+    for(const [suffix,foreignEols]of[['same',['crlf']],['aba',['lf','crlf']]]){
+      const path=`qa-eol-${suffix}-${nonce}.txt`;await createFixture(path);await eolCommitted(a,path,'crlf');for(const eol of foreignEols)await eolCommitted(b,path,eol);
+      await clean(a);await eolCommitted(a,path,'lf');await historyEol(a,path,'undo','crlf');barriers.push({suffix,...await rejectHistory(a,path)});
+    }
+    const latePath=`qa-eol-late-${nonce}.txt`;const lateFile=await createFixture(latePath);await open(a,latePath);
+    const gate=await native(a,'canvas.source.proof.arm',{kind:'eol-receipt',mode:'pause',fileId:lateFile.id});await setEolUi(a,latePath,'crlf');const gateState=await reached(a,gate);
+    const foreign=await eolCommitted(b,latePath,'crlf');await poll(()=>inspect(a),s=>s.models.find(m=>m.fileId===lateFile.id)?.history.lineage===foreign.eolRevision,'foreign EOL observed before local continuation');
+    await native(a,'canvas.source.proof.release',gate);await poll(()=>inspect(a),s=>s.models.find(m=>m.fileId===lateFile.id)?.history.busy===false,'actual local EOL continuation completed');
+    assert.equal((await inspect(a)).models.find(m=>m.fileId===lateFile.id).history.lineage,foreign.eolRevision,'BUG-038: late local continuation erased foreign lineage');
+    await eolCommitted(a,latePath,'lf');await historyEol(a,latePath,'undo','crlf');const lateRejection=await rejectHistory(a,latePath);await consistent('history-final');
+    const typingPath=`qa-history-pending-${nonce}.txt`,typingFile=await createFixture(typingPath),oldMarker=`old_${nonce}\n`,newMarker=`new_${nonce}\n`;await insert(a,typingPath,oldMarker);await clean(a);const heldUndo=await holdAppend(a);await historyKey(a,typingPath,'undo');const undoRequest=await heldUndo.ready;
+    assert.equal((await inspect(a)).models.find(m=>m.fileId===typingFile.id).history.busy,true);await insert(a,typingPath,newMarker);assert.ok((await inspect(a)).models.find(m=>m.fileId===typingFile.id).text.includes(newMarker));heldUndo.release();await heldUndo.dispose();await clean(a);await consistent('history-typed-during-undo');assert.equal(projectedBytes('theia',typingPath).toString(),'base\n'+newMarker);
+    const historyHead=database().head;await historyKey(a,typingPath,'undo');await poll(()=>database(),db=>db.head>historyHead,'native undo of later typing after older receipt continuation');await clean(a);await consistent('history-typed-during-undo-final');assert.equal(projectedBytes('theia',typingPath).toString(),'base\n');
+    return{focusedTextUndo:true,preservedPeerText:true,localEolRevisionSequence:sequence,foreignBarriers:barriers,concurrentTypingDuringPendingUndo:{operationId:undoRequest.operationId,newerHistoryEntryPreserved:true},BUG038:{actualReceiptGate:gateState.entries.find(e=>e.id===gate).payload,foreignRevision:foreign.eolRevision,...lateRejection}};
+  });
+  await check('A02-10','Real plugin writers and canonical multipart upload are denied',async()=>{
+    const a=clients.get('alice'),before=database(),bytes=projectedBytes('theia','src/identity.ts'),results=[];
+    for(const kind of['vscode-fs','node-fs']){const result=await native(a,'canvasSourceProof.writeProbe',{path:'src/identity.ts',kind,text:`FORBIDDEN_${nonce}`});assert.equal(result.succeeded,false,'Q_ORACLE:canonical-write: real canonical writer succeeded');assert.ok(result.code||/read.only|permission|unsupported/i.test(result.message));results.push(result);}
+    const terminal=await terminalProbe(a),task=await taskProbe(a);
+    const upload=await a.page.evaluate(async nonce=>{const form=new FormData();form.append('uri','file:///workspace/repo/src/identity.ts');form.append('file',new Blob([`FORBIDDEN_UPLOAD_${nonce}`]),'identity.ts');const response=await fetch('/file-upload',{method:'POST',body:form});return{status:response.status,body:await response.text()};},nonce);
+    assert.equal(upload.status,422);assert.match(upload.body,/unsupported_writer/);assert.deepEqual(database(),before);assert.deepEqual(projectedBytes('theia','src/identity.ts'),bytes);
+    return{writers:results,terminal,task,upload};
+  });
+  await check('A02-11','Actual read-only Hocus Update and SyncStep2 denial',async()=>{
+    const a=clients.get('alice'),socket=await sourceSocket(a),before=database(),snap=await snapshot(),file=snap.files.find(f=>f.path==='src/identity.ts');
+    try{
+      const candidate=source.cloneSourceDoc(socket.doc),vector=source.Y.encodeStateVector(candidate);source.getFileText(candidate,file.id).insert(0,`HOCUS_FORBIDDEN_${nonce}`);const update=source.Y.encodeStateAsUpdate(candidate,vector);candidate.destroy();
+      const rejections=[];for(const subtype of[2,1]){const start=socket.frames.length;await sendSourceSocket(socket,hocusFrame(0,subtype,update));await poll(()=>drainSourceSocket(socket),s=>s.frames.slice(start).some(frame=>frame.type===8&&frame.status===0),'actual Hocus mutation rejection');rejections.push({subtype,frames:socket.frames.slice(start)});assert.deepEqual(database(),before);}
+      assert.equal(source.getFileText(socket.doc,file.id).toString().includes(`HOCUS_FORBIDDEN_${nonce}`),false);
+      await consistent('hocus-denied');await artifact('hocus-readonly.json',{frames:socket.frames,rejections});return{actualCommittedBootstrap:true,actualMutationKinds:[2,1],authorityUnchanged:true};
+    }finally{await closeSourceSocket(socket);}
+  });
+  await check('A02-14','Real PostgreSQL failure cannot produce a saved operation',async()=>{
+    const a=clients.get('alice'),savedObserver=await observe(a,['src/identity.ts'],'storage-save'),held=await holdAppend(a);await insert(a,'src/identity.ts',`// storage_failure_${nonce}\n`);const captured=await held.ready,before=database();
+    const functionName=`q_reject_${nonce}`,triggerName=`q_reject_${nonce}`;
+    const firedMarker=`Q_STORAGE_REJECTION_${nonce}`;
+    sql(`CREATE FUNCTION ${functionName}() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.workspace_id=${sqlQuote(state.scope.workspaceId)} AND NEW.head_sequence>OLD.head_sequence AND EXISTS(SELECT 1 FROM source_commits WHERE workspace_id=NEW.workspace_id AND sequence=NEW.head_sequence AND operation_id=${sqlQuote(captured.operationId)}) THEN RAISE LOG '${firedMarker}:%',${sqlQuote(captured.operationId)}; RAISE EXCEPTION 'Q controlled source storage rejection'; END IF; RETURN NEW; END $$; CREATE TRIGGER ${triggerName} AFTER UPDATE ON source_workspaces FOR EACH ROW EXECUTE FUNCTION ${functionName}()`);
+    try{held.release();await held.dispose();await poll(()=>inspect(a),s=>s.events.some(e=>e.kind==='transport-error'&&e.code==='storage_unavailable'),'actual source storage failure');
+      const logs=spawnSync('docker',['logs',state.containers.postgres.id],{encoding:'utf8',maxBuffer:16*1024*1024});assert.equal(logs.status,0);assert.equal(logs.error,undefined);
+      const fired=(logs.stdout+'\n'+logs.stderr).split('\n').filter(line=>line.includes(`${firedMarker}:${captured.operationId}`)&&line.includes('LOG:'));
+      assert.ok(fired.length,'Independent PostgreSQL log must confirm the targeted trigger fired');await artifact('database-rejection-marker.json',{operationId:captured.operationId,marker:firedMarker,observed:fired});
+      assert.deepEqual(database(),before);const model=(await inspect(a)).models.find(m=>m.uri.endsWith('/src/identity.ts'));assert.equal(model.dirty,true);
+      await open(a,'src/identity.ts');await a.page.keyboard.press('Control+s');await pause(500);
+      assert.equal((await observations(a,savedObserver)).events.some(event=>event.kind==='save'),false,'Q_ORACLE:durable-save: native/plugin Saved occurred without a durable receipt');
+      assert.equal((await inspect(a)).models.find(m=>m.fileId===model.fileId).dirty,true,'Q_ORACLE:durable-save: model clean despite rejected source transaction');assert.deepEqual(database(),before);
+    }finally{sql(`DROP TRIGGER IF EXISTS ${triggerName} ON source_workspaces; DROP FUNCTION IF EXISTS ${functionName}()`);}
+    await native(a,'canvas.source.reconcile');await clean(a);assert.equal(database().commits.filter(c=>c.operationId===captured.operationId).length,1);await consistent('storage-recovered');return{operationId:captured.operationId,injectedDatabaseRejection:true,notDiskFailureOrCommitUncertainty:true,oneRecoveredCommit:true};
+  });
+  await check('A02-15','Real viewer, downgrade and revocation authority boundaries',async()=>{
+    const admissionExpiry=await admissionSessionExpiry();
+    const a=clients.get('alice'),b=clients.get('bob'),viewer=await launch('vera',false),before=database();
+    assert.equal((await request(viewer,'/')).status,403);assert.equal((await request(viewer,`${base}/snapshot`)).status,200);
+    const denied=await request(viewer,`${base}/append`,{method:'POST',body:{schemaVersion:2,scope:state.scope,operationId:`q-viewer-${nonce}`,operations:[{kind:'delete',fileId:before.manifest[0].id,expectedVersion:before.manifest[0].version}]}});assert.equal(denied.status,403);
+    const upload=await request(viewer,`${base}/blobs`,{method:'POST',bytes:Buffer.from('forbidden'),headers:{'Content-Type':'application/octet-stream','X-Content-SHA256':sha('forbidden')}});assert.equal(upload.status,403);
+    assert.equal((await request(a,`/api/v1/workspaces/${privateConfig.deniedScope.workspaceId}/source/snapshot`)).status,403);
+    const hocus=await sourceSocket(b),sse=await sourceEvents(b),nativeWs=await nativeSocket(b),viewerHocus=await sourceSocket(viewer),viewerSse=await sourceEvents(viewer);
+    sql(`UPDATE source_memberships SET role='viewer',version=version+1 WHERE workspace_id=${sqlQuote(state.scope.workspaceId)} AND user_id='user_bob'`);
+    await poll(()=>request(b,'/'),r=>r.status===403,'native viewer downgrade denial',6000);const nativeClosed=await poll(nativeWs.status,s=>s.closed,'actual native Engine.IO close on viewer downgrade',6000);assert.equal((await request(b,`${base}/snapshot`)).status,200);
+    const knownFile=(await snapshot()).files.find(f=>f.path==='src/identity.ts'),blob=await request(b,`${base}/blobs/${knownFile.blob}`);assert.equal(blob.status,200);assert.equal(sha(blob.bytes),knownFile.blob);
+    const replay=await value(b,`${base}/commits?afterSequence=${before.head}`,source.decodeCommitPage);assert.equal(replay.afterSequence,before.head);
+    const marker=`// downgraded_read_${nonce}\n`;await insert(a,'src/identity.ts',marker);await clean(a);const committed=database();
+    await poll(()=>drainSourceSocket(hocus),s=>source.getFileText(s.doc,knownFile.id).toString().includes(marker),'actual later Hocus payload to downgraded same cookie');assert.equal(hocus.closed,false);
+    await poll(async()=>sse.events,events=>events.some(e=>e.event==='commit'&&e.data.receipt.revision.sequence===committed.head),'actual later SSE payload to downgraded reader');
+    const downgradedWrite=await request(b,`${base}/append`,{method:'POST',body:{schemaVersion:2,scope:state.scope,operationId:`q-downgrade-${nonce}`,operations:[{kind:'delete',fileId:knownFile.id,expectedVersion:knownFile.version}]}});assert.equal(downgradedWrite.status,403);
+    sql(`UPDATE source_memberships SET revoked=true,version=version+1 WHERE workspace_id=${sqlQuote(state.scope.workspaceId)} AND user_id='user_bob'`);
+    await poll(()=>request(b,`${base}/snapshot`),r=>r.status===403,'revoked source read denial',6000);
+    await poll(()=>drainSourceSocket(hocus),s=>s.closed,'actual revoked Hocus close',6000);await poll(async()=>sse.events,events=>events.some(e=>e.event==='source-error'),'actual revoked SSE error',6000);await poll(async()=>sse.closed,closed=>closed,'actual revoked SSE close',6000);
+    sql(`UPDATE source_sessions SET expires_at=clock_timestamp()-interval '1 second' WHERE workspace_id=${sqlQuote(state.scope.workspaceId)} AND user_id='user_vera'`);
+    await poll(()=>drainSourceSocket(viewerHocus),s=>s.closed,'actual expired Hocus close',6000);await poll(async()=>viewerSse.closed,closed=>closed,'actual expired SSE close',6000);assert.equal((await request(viewer,`${base}/snapshot`)).status,401);
+    sql(`UPDATE source_memberships SET role='editor',revoked=false,version=version+1 WHERE workspace_id=${sqlQuote(state.scope.workspaceId)} AND user_id='user_bob'`);
+    assert.equal((await request(b,`${base}/snapshot`)).status,403,'Revoked session must not revive after membership restore');assert.deepEqual(database(),committed);
+    await artifact('auth-streams.json',{downgradedHocus:hocus.frames,revokedHocusClose:hocus.closeCode,revokedSse:sse.events,expiredHocusClose:viewerHocus.closeCode,expiredSse:viewerSse.events});
+    sse.close();viewerSse.close();await nativeWs.close();await closeSourceSocket(hocus);await closeSourceSocket(viewerHocus);
+    return{admissionExpiry,nativeClosed,viewerNativeDenied:true,viewerSourceReadsAllowed:true,viewerMutationsDenied:true,sameCookieBlobReplayAndLaterHocusPayload:true,downgradeReadPreserved:true,revokedSessionCannotRevive:true,actualSseHocusRevocationAndExpiry:true,remaining:'Existing native streaming HTTP transfer closure remains a separate component assertion; actual native WS is covered here.'};
+  });
+  await check('A02-16','Final committed source and projection remain consistent',async()=>{
+    const result=await consistent('final');return{revision:result.snapshot.revision,manifestHash:result.snapshot.manifestHash,partialOnly:true};
+  });
+  report.result=variant==='none'?'partial_pass':'mutant_not_detected';if(variant!=='none')process.exitCode=2;
+}catch(error){report.result='failed';report.failure={name:error.name,message:error.message,stack:error.stack};process.exitCode=1;
+  const expected=variantOracles[variant];report.detectedDefect=Boolean(expected&&report.checks.at(-1)?.id===expected.group&&error.message.includes(`Q_ORACLE:${expected.oracle}:`));
+  for(const [name,client]of clients){try{if(!(await client.page.locator('input[type=password]').isVisible()))await client.page.screenshot({path:join(out,`failure-${name}.png`)});}catch{}try{await artifact(`failure-${name}-native.json`,await inspect(client));}catch{}}
+  try{await artifact('failure-database.json',database());}catch{}
+}finally{
+  for(const close of closers)try{close();}catch{}
+  for(const held of holds)try{await held.dispose();}catch(error){report.cleanupErrors??=[];report.cleanupErrors.push({kind:'route',message:error.message});}
+  for(const browser of browsers)try{await browser.close();}catch{}
+  report.finalCommit=git('rev-parse','HEAD');report.sourceDirtyAfter=git('status','--porcelain')!=='';
+  if(report.finalCommit!==expectedCommit||report.sourceDirtyAfter){report.result='failed';report.stateFailure='Frozen source changed';process.exitCode=1;}
+  report.finishedAt=new Date().toISOString();await artifact('report.json',report);
+  console.log(JSON.stringify({result:report.result,report:join(out,'report.json'),architectureProofsVerified:[],remainingGroups:pending}));
+}

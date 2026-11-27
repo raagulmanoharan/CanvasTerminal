@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "runId": "arch02-ca93367e1d",
+  "result": "failed",
+  "rawExitCode": 1,
+  "classification": "confirmed_product_bug",
+  "bug": {
+    "id": "BUG-047",
+    "severity": "S2",
+    "summary": "Connection badge remains offline after actual automatic source recovery"
+  },
+  "boundary": "Controlled browser network outage/recovery; no source edits, source append or role changes",
+  "observed": {
+    "before": {
+      "at": 1795816875896,
+      "initialized": true,
+      "online": true,
+      "pending": [],
+      "revision": {
+        "id": "6a19e9b6-536f-46dd-bc86-ad7edd416627",
+        "scope": {
+          "tenantId": "t-arch02-ca93367e1d",
+          "roomId": "r-arch02-ca93367e1d",
+          "workspaceId": "w-arch02-ca93367e1d"
+        },
+        "sequence": 12,
+        "writerEpoch": 1
+      },
+      "draft": null,
+      "fault": null,
+      "badge": "Source connected · revision 12 · durably saved"
+    },
+    "offline": {
+      "at": 1795816876213,
+      "initialized": true,
+      "online": false,
+      "pending": [],
+      "revision": {
+        "id": "6a19e9b6-536f-46dd-bc86-ad7edd416627",
+        "scope": {
+          "tenantId": "t-arch02-ca93367e1d",
+          "roomId": "r-arch02-ca93367e1d",
+          "workspaceId": "w-arch02-ca93367e1d"
+        },
+        "sequence": 12,
+        "writerEpoch": 1
+      },
+      "draft": null,
+      "fault": null,
+      "badge": "Source offline · revision 12 · durably saved"
+    },
+    "recovered": {
+      "at": 1795816877030,
+      "initialized": true,
+      "online": true,
+      "pending": [],
+      "revision": {
+        "id": "6a19e9b6-536f-46dd-bc86-ad7edd416627",
+        "scope": {
+          "tenantId": "t-arch02-ca93367e1d",
+          "roomId": "r-arch02-ca93367e1d",
+          "workspaceId": "w-arch02-ca93367e1d"
+        },
+        "sequence": 12,
+        "writerEpoch": 1
+      },
+      "draft": null,
+      "fault": null,
+      "badge": "Source offline · revision 12 · durably saved"
+    },
+    "after": {
+      "at": 1795816883119,
+      "initialized": true,
+      "online": true,
+      "pending": [],
+      "revision": {
+        "id": "6a19e9b6-536f-46dd-bc86-ad7edd416627",
+        "scope": {
+          "tenantId": "t-arch02-ca93367e1d",
+          "roomId": "r-arch02-ca93367e1d",
+          "workspaceId": "w-arch02-ca93367e1d"
+        },
+        "sequence": 12,
+        "writerEpoch": 1
+      },
+      "draft": null,
+      "fault": null,
+      "badge": "Source offline · revision 12 · durably saved"
+    },
+    "actualRead": {
+      "status": 200,
+      "ok": true,
+      "revision": {
+        "id": "6a19e9b6-536f-46dd-bc86-ad7edd416627",
+        "scope": {
+          "roomId": "r-arch02-ca93367e1d",
+          "tenantId": "t-arch02-ca93367e1d",
+          "workspaceId": "w-arch02-ca93367e1d"
+        },
+        "sequence": 12,
+        "writerEpoch": 1
+      },
+      "manifestHash": "f4d25a971dbac613733f144bf4121d3499a91a26939bd00bb889bbe35a0a5ddd"
+    },
+    "samples": 30,
+    "appendRequests": 0
+  },
+  "sourceDirtyAfter": false,
+  "architectureProofsVerified": [],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-status-diagnostic.mjs",
+      "sha256": "737e10383dfe559ad0f362717a019e8a17d2aadd99398511920afa72cf2aca28",
+      "bytes": 4726
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-status-diagnostic.json",
+      "sha256": "cc6f435a556e7ba1cee68832a2763b66f5024e470af50f51c5b6927eec66de9f",
+      "bytes": 18207
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-status-diagnostic.log",
+      "sha256": "2341121845c567e23ae910af6d92e0a8a9a914e885eb2331066556d1f9ea1b89",
+      "bytes": 1614
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-status-diagnostic.png",
+      "sha256": "bfca26d00317e8342bef6472704d7851d2614e22bdfbe035307afc0677384e28",
+      "bytes": 19953
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "scope": "Partial independent core integration; not full architecture acceptance",
+  "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "runId": "arch02-ca93367e1d",
+  "sourceDirtyBefore": false,
+  "sourceDirtyAfter": false,
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:d0a28606dee3e7b130a5a32ce3b4dba5c40d350fbd48f094ab93aaac6d8b05ad",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:72f450c70f1acc4f37c2be5a641b08c024d791a56bb7cf43a109a299b2e593e0",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:64e0ed291e56ffd16d0a21288d379e94f32d27292fa90a00a754c7e55546c0d8",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    }
+  },
+  "sourceContextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993",
+  "runnerSha256": "767e44c4534d9667641c28944bc0d35132ca494eefabff1e8e82aad9f0ad8712",
+  "result": "failed",
+  "rawExitCode": 1,
+  "classification": "verifier_picker_selection_race",
+  "checks": [
+    {
+      "id": "A02-00",
+      "result": "passed"
+    },
+    {
+      "id": "A02-01",
+      "result": "passed"
+    },
+    {
+      "id": "A02-02",
+      "result": "passed"
+    },
+    {
+      "id": "A02-03",
+      "result": "failed",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.monaco-editor[data-uri=\"file:///workspace/repo/src/identity.ts\"]') to be visible\u001b[22m\n"
+      }
+    }
+  ],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "safeArtifactPolicy": "Only verifier code, public fixture data, scoped redacted logs, screenshots and reports. No private state file, credential config, cookie jar or raw environment dump.",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/bootstrap-consistency.json",
+      "sha256": "59a5c8a21d49381e858b1f1642d7ce9f168e2bb30107f2df8d1cc43e6f20139b",
+      "bytes": 9914
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/concurrent-crlf.ts-consistency.json",
+      "sha256": "46264a1d7030d79208f899a9352d2a14ed39dc9ca3aa93c542cc9fc04c2e850f",
+      "bytes": 13932
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/concurrent-identity.ts-consistency.json",
+      "sha256": "03c5662449f52d2720b0d4415697cabc440f9d50ff68cb7007ce9d23157a436f",
+      "bytes": 12592
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/failure-alice-native.json",
+      "sha256": "5e5d8e840530b9a8427d22bd8ab4669d266e63afbb6af84faea5f2f71bc37f0b",
+      "bytes": 8904
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/failure-alice.png",
+      "sha256": "e46d41a40eb61529971fb2b1511e0c97ae6f7606f1a35d52856d1ef126e29f9a",
+      "bytes": 40748
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/failure-bob-native.json",
+      "sha256": "c9a25310c26a5d1deceb5f549a9272002bb99b23d268688469cb45ca30aa855c",
+      "bytes": 8339
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/failure-bob.png",
+      "sha256": "c8225d93bf971f6ea6fa9b292dcadbc216ce512a2093f85769c027bd9e5e070a",
+      "bytes": 41111
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/failure-database.json",
+      "sha256": "4e3e217621750985320fe5ee2d7d982f0cba9d81c3298fc50a73794945c634ed",
+      "bytes": 8890
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/network-operations.ndjson",
+      "sha256": "65228f7f5e9bbc8db0b5871f4d2efca3f868df07eb91f00197a7d109ad5bc509",
+      "bytes": 1280
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preservation.json",
+      "sha256": "6a76a063a6c64029acec8cf1bbcbd6ff8f380f17ce68730fd5da7949b48948cc",
+      "bytes": 1525
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-database.json",
+      "sha256": "39c06465f4431601d0315073a9d766adb84990aac0bd7ea041e20a354eab504c",
+      "bytes": 8260
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-gateway.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-gateway.stdout.log",
+      "sha256": "f9ff35a5825b14a1d491dc9363978e29195e9fc985a67a4040e2ff43ca9028b5",
+      "bytes": 78
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-postgres.stderr.log",
+      "sha256": "16dab272f182cd42d9b0c6413e05f27b1d1ae133d0473324d80e6eb0d0fd38bf",
+      "bytes": 1210
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-postgres.stdout.log",
+      "sha256": "f12b1bb68a7d53641fe68f2885f1ebc3a56b31539aff69693f731c92a6bd90b7",
+      "bytes": 2404
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-source-files.json",
+      "sha256": "691b9bdc09bb27e9f0e725a7e08df14e4d3d5e29907a42c611b7424780d40622",
+      "bytes": 509
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-source.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-source.stdout.log",
+      "sha256": "faa9375457d2a7c1e3ad0a17d47ff7e17827197937f744c9ad6193d7f6d0c29c",
+      "bytes": 69
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-theia-files.json",
+      "sha256": "691b9bdc09bb27e9f0e725a7e08df14e4d3d5e29907a42c611b7424780d40622",
+      "bytes": 509
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-theia.stderr.log",
+      "sha256": "f343f398eae2190690ca74178625a2a0c282c93f142a9cf1cecc91a1e0b9c661",
+      "bytes": 5393
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/preserved-theia.stdout.log",
+      "sha256": "432d4982a264f68dada24436cd176ec7ade20adbfd3cac125c702afaa14b165b",
+      "bytes": 40734
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/report.json",
+      "sha256": "5f6b3f5953238d8df1c92881187b9e8748262374177d82dc300942bdf7c3ac92",
+      "bytes": 10812
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/report.partial.json",
+      "sha256": "2d45f1cc3db9226bf8ec845788b510b878e2ed42068809c4cdd074a52824529d",
+      "bytes": 9826
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/runner.mjs",
+      "sha256": "767e44c4534d9667641c28944bc0d35132ca494eefabff1e8e82aad9f0ad8712",
+      "bytes": 76717
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/single-keystroke-consistency.json",
+      "sha256": "70153156a90f5e8275b2706d7c6f282e8a26a0b1a2653b5ab45fc0fa2f01e258",
+      "bytes": 10583
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/single-keystroke-undo-input-consistency.json",
+      "sha256": "5253a549748b50948377528d823d33f6891f62b53572a8e1b301f61b84cdccaf",
+      "bytes": 11252
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/topology.json",
+      "sha256": "842e10342a9e3839f9c1ace0b1f0cc12eed9e5c4588e94c31f62ae3a2e52314f",
+      "bytes": 1705
+    },
+    {
+      "path": "/tmp/canvas-arch02-independent-8a742ec-run1.mjs",
+      "sha256": "767e44c4534d9667641c28944bc0d35132ca494eefabff1e8e82aad9f0ad8712",
+      "bytes": 76717
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1.log",
+      "sha256": "5d2e8d4541728fde52fb13dc94ba0da3439e93e5b06696ae42fab57cf1d7285e",
+      "bytes": 594
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1-classification.json",
+      "sha256": "0d05e444e327c133645401fd4ca477a8e06f6ededdb5f6ed1927bfa28b896ea3",
+      "bytes": 3686
+    },
+    {
+      "path": "/tmp/canvas-arch02-open-diagnostic.mjs",
+      "sha256": "ea2073904fe636eb9576a5050cd9e2fa47ada8687f8687fbae34e4131c593936",
+      "bytes": 4406
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic.json",
+      "sha256": "9c30ac2cb2aad5efd592cc29260205f2d1c5d534c677a70951a1336a52be7125",
+      "bytes": 8872
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic.log",
+      "sha256": "544385e46b26b9652720ee0d5f140aedd3df3e65207ffa3cd9469a11886a205c",
+      "bytes": 1657
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic-before-tab.png",
+      "sha256": "21ac0d2d97c91e4cff1ae92f447d78d6091697ff253c3b04928e4f4f2bbea795",
+      "bytes": 40693
+    },
+    {
+      "path": "/tmp/canvas-arch02-open-diagnostic2.mjs",
+      "sha256": "e4d9b066a438be17b8da085a3fdbf21cc2fdc7733633e7cc6cd7f1debdd9066b",
+      "bytes": 4397
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic2.json",
+      "sha256": "382319a8431aeead5d1c3bc8b02b44e4d36c13b6f3107cd6b64359cdf41b6057",
+      "bytes": 8872
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic2.log",
+      "sha256": "ef6c83b642b11ca3eafbbc9c3fa1a56e34cdb9829a4bcf7d7aa59a6c6b22ebe5",
+      "bytes": 1657
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic2-before-tab.png",
+      "sha256": "c21e09119cc6ba800a19fb373464f510bfccb82699c11cf09dd0015b1b10be56",
+      "bytes": 40695
+    },
+    {
+      "path": "/tmp/canvas-arch02-open-diagnostic3.mjs",
+      "sha256": "4222711b3bea32f438dd265cc70a3404c38c6c2915100932b7d847fe7f4b67b7",
+      "bytes": 4694
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic3.json",
+      "sha256": "f808bf37a7a51abd00af04f92393d2f8951bd2d9a2141ba2820c709c794ea86b",
+      "bytes": 9826
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic3.log",
+      "sha256": "0dbf6afaaebba5958adb6befbbfefeea352c8ae2dfadc2ec285011a89d74425d",
+      "bytes": 1665
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic3-before-tab.png",
+      "sha256": "2259b7ced5503324086d83525182dcfd9563ec41b79fb21486a7becd35e990c0",
+      "bytes": 40597
+    },
+    {
+      "path": "/tmp/canvas-arch02-open-diagnostic4.mjs",
+      "sha256": "2e3e3ac97358088da9414465bc9a0c765441d77dd76d4c4804c691bcbf39cd08",
+      "bytes": 4699
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic4.json",
+      "sha256": "77900efb9f20573cce4c3a057f559768f59eb5fdd31ee1c4c25db732828c4946",
+      "bytes": 19488
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic4.log",
+      "sha256": "71cd82aec3939196988c4cd9f1c01dfbc8b97c4c70cb3dc54a0815fc14f7703b",
+      "bytes": 3538
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic4-before-tab.png",
+      "sha256": "21ac0d2d97c91e4cff1ae92f447d78d6091697ff253c3b04928e4f4f2bbea795",
+      "bytes": 40693
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic4-after.png",
+      "sha256": "2259b7ced5503324086d83525182dcfd9563ec41b79fb21486a7becd35e990c0",
+      "bytes": 40597
+    }
+  ]
+}

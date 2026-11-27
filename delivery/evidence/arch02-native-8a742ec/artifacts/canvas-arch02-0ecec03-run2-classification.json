@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03",
+    "A02-04",
+    "A02-05",
+    "A02-06"
+  ],
+  "omittedPreparedGroups": [
+    "A02-07",
+    "A02-08",
+    "A02-10",
+    "A02-11",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "startedAt": "2026-11-27T21:31:41.985Z",
+  "sourceDirty": false,
+  "result": "failed",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-84166c3ad5",
+  "origin": "http://arch02-84166c3ad5.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c8958292dc8670955bb6094b0a3e2c53b7d261021af506d9f5d5c71366e99a82",
+      "commit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+      "contextSha256": "3a835989a0be33061dbb6cd7e46be954d1f2e13571fc38dc2d05b67cf07a6058"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:50ef3d14066724c301fa7145a45ed89bb9a886221ad2b44bcc82431ba89e74cc",
+      "commit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+      "contextSha256": "3a835989a0be33061dbb6cd7e46be954d1f2e13571fc38dc2d05b67cf07a6058"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:5e1c688ce301d6097f5f29e9c7c337cc21c07e89340fe8b33fc1c40a628b98a3",
+      "commit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+      "contextSha256": "3a835989a0be33061dbb6cd7e46be954d1f2e13571fc38dc2d05b67cf07a6058"
+    }
+  },
+  "sourceContextSha256": "3a835989a0be33061dbb6cd7e46be954d1f2e13571fc38dc2d05b67cf07a6058",
+  "runnerSha256": "a1212478bd766170e03c6cde05cc533782c11c738e4f761fe72c08d4e494ba0d",
+  "checks": [
+    {
+      "id": "A02-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-27T21:31:42.351Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "01175fde4ca6328bbeff7c3b05631f1e44c4d36188fc1cea4a00ae9cf66a2c4d",
+            "image": "sha256:c8958292dc8670955bb6094b0a3e2c53b7d261021af506d9f5d5c71366e99a82",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-84166c3ad5-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-84166c3ad5-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-84166c3ad5-internal"
+            ]
+          },
+          "theia": {
+            "id": "7570a43c5841a9e6adfd07ca147417d994ceda92bf0558a0c87fc8d9c788de16",
+            "image": "sha256:50ef3d14066724c301fa7145a45ed89bb9a886221ad2b44bcc82431ba89e74cc",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-84166c3ad5-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-84166c3ad5-internal"
+            ]
+          },
+          "gateway": {
+            "id": "31097c1ad8e33b49e10adb67f8f871c24e29279f793cd7b7d218f35f1fc1902c",
+            "image": "sha256:5e1c688ce301d6097f5f29e9c7c337cc21c07e89340fe8b33fc1c40a628b98a3",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-84166c3ad5-edge",
+              "arch02-84166c3ad5-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "committedEvidenceArtifacts": 1511
+      },
+      "finishedAt": "2026-11-27T21:31:46.287Z"
+    },
+    {
+      "id": "A02-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-27T21:31:46.288Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          72288,
+          72456
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "fixtures": 13,
+        "revision": {
+          "id": "ea304681-408f-4e21-90d9-cb160e70175a",
+          "scope": {
+            "tenantId": "t-arch02-84166c3ad5",
+            "roomId": "r-arch02-84166c3ad5",
+            "workspaceId": "w-arch02-84166c3ad5"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        }
+      },
+      "finishedAt": "2026-11-27T21:31:58.673Z"
+    },
+    {
+      "id": "A02-02",
+      "result": "failed",
+      "failureBoundary": "Verifier route lifecycle; concurrency oracle never completed"
+    }
+  ],
+  "browserErrors": [],
+  "networkOperations": [],
+  "remainingGroups": [
+    "A02-06 successful lifecycle callback batch",
+    "A02-08 concurrent typing during pending text undo receipt",
+    "A02-09",
+    "A02-10 separate native task execution",
+    "A02-12",
+    "A02-13",
+    "all actual negative-control executions"
+  ],
+  "boundary": "Real integrated local core writer checks, if executed. This partial runner cannot qualify ARCH-02; no ARCH-03, hosted identity, provider or release claim.",
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  },
+  "exitCode": 1,
+  "classification": "verifier_route_release_race",
+  "failure": {
+    "message": "route.continue: Route is already handled!",
+    "group": "A02-02",
+    "rootCause": "Removing the Playwright context route before the held route.continue completes auto-handles the paused request. The later explicit continue rejects."
+  },
+  "corroboration": {
+    "unsafe": "/tmp/canvas-arch02-route-repro-unsafe.json",
+    "unsafeExit": 1,
+    "corrected": "/tmp/canvas-arch02-route-repro-wait-for-continue.json",
+    "correctedExit": 0,
+    "productResourcesUsedByRepro": false
+  },
+  "additionalObservation": "Commit trace shows one source operation per native Bob character and TypeScript comment continuation; Alice first character reached authority at interruption. Head 24 is not evidence of a write loop. Exact multiline intended text will use real clipboard paste, with an independent single-key x/Backspace test retained.",
+  "browserOutcome": "Both exact Q browser PIDs were already zombies, state Z, parent 1. Guarded attempted cleanup refused; no process was signalled.",
+  "correction": "Await actual held route continuation before unroute, capture route errors through awaited disposal, persist in-flight metadata, and preserve native paste/typing as separate actions. Product source unchanged.",
+  "nextRunRequiresFreshFixture": true,
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/bootstrap-consistency.json",
+      "sha256": "5930c0cba434f825b19a193202a6c0577c177799ec49409ad783f96cd7e9f448"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/browser-process-state.json",
+      "sha256": "3189436589f97a4a3e21514373f22f5feeac07b58dc3c4dfb57a7bf9934e1b4d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/commit-trace.json",
+      "sha256": "de4d98d4ff8d48ff3a96ddc4e5cd7607bb04e68de095cf4fc03ba5436b0ba00d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preservation.json",
+      "sha256": "cb9b708c2a70ade523db38f97478abc1a46206e6bd17027f2e4b9b039a10434f"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-database.json",
+      "sha256": "07a45d142c526fbf1d561b2c184b2277f8f2b0ffe774e650dec9608c69d6db13"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-gateway.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-gateway.stdout.log",
+      "sha256": "e4d9198913f217a2f2c3b3542972da0b583e8744971cd1acaf0a0c85dbe64591"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-postgres.stderr.log",
+      "sha256": "e52f78c5c576b07472d3ce919d2504af5332a10421140b2bc24b4946bc37ba9a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-postgres.stdout.log",
+      "sha256": "f09ac021a690bd6b97612b9527190853c7978e12ec8252046425358fac3a9fcd"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-source-files.json",
+      "sha256": "f6ce275c8d978da423efffbdd842ac976028151f35438cdd94802e44682cc945"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-source.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-source.stdout.log",
+      "sha256": "1daea92a15b21c00a1baa37ff8cb231c72c5edd7e54fefed3a72b6f8aad32001"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-theia-files.json",
+      "sha256": "f6ce275c8d978da423efffbdd842ac976028151f35438cdd94802e44682cc945"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-theia.stderr.log",
+      "sha256": "e60294c3f0963abc0f742379da87668d9c3c750176893960c4c2b5ac5257cfb9"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/preserved-theia.stdout.log",
+      "sha256": "ea158c38b535b2634889b169014a8bbda1202d0cc331af7724006f51ce2fa586"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/report.partial.json",
+      "sha256": "bb914cab2577fadb41fccf3bd89878db42acff10f80441bd116e44e31345e47b"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/runner.mjs",
+      "sha256": "a1212478bd766170e03c6cde05cc533782c11c738e4f761fe72c08d4e494ba0d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2/topology.json",
+      "sha256": "8b6e04d16dbafb7fac4a06964e37cc1d12b245390b1a19ef1247fbb12666b7ed"
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2.log",
+      "sha256": "dc6b32ccafda5b11af7ba1543defb5efbfa963523d8cf02b50b0dc2d923af6bd"
+    },
+    {
+      "path": "/tmp/canvas-arch02-independent-0ecec03-run2.mjs",
+      "sha256": "a1212478bd766170e03c6cde05cc533782c11c738e4f761fe72c08d4e494ba0d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-route-repro.mjs",
+      "sha256": "871c70399258b93d01e90ad7a615efd61a2c35337e15c5fc43111c3ce23e4f8b"
+    },
+    {
+      "path": "/tmp/canvas-arch02-route-repro-unsafe.json",
+      "sha256": "e30c1ad8a51693c8c3134da915c40adb71880cd3f7a5e2a6f3c45673802c3fa5"
+    },
+    {
+      "path": "/tmp/canvas-arch02-route-repro-unsafe.log",
+      "sha256": "2e0d400a52aa16e70691d3c908125b36c3c510d8c26639552ebdc8d386724fc7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-route-repro-wait-for-continue.json",
+      "sha256": "f6586b78e5e8ed517e28c825ce4328b33cbb0b9b21af01466f34c8da8fb25e8b"
+    },
+    {
+      "path": "/tmp/canvas-arch02-route-repro-wait-for-continue.log",
+      "sha256": "af7a980e49dc00515c44819b70d1456127325f23e7c0515eaa9ee0fd3df68212"
+    }
+  ]
+}

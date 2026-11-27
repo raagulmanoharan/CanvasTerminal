@@ -62,3 +62,9 @@ projection, plugin/native-event and byte observations on the same committed
 candidate. Gateway fixture tests, service author tests, and TypeScript builds
 cannot independently pass ARCH-02. The accepted implementation/runtime packets
 describe the exact writer envelope and unsupported operations.
+
+`npm run check` retains the foundation/delivery checks. After installing locked
+dependencies in the shared runtime, service, and actual Theia app, run
+`npm run check:source-components` for the authored component suites in separate
+processes. Those tests are additional regression checks; they do not replace
+independent real-stack acceptance or the later recovery and provider gates.

@@ -51,21 +51,26 @@ export class SourceEditorModel extends MonacoEditorModel {
   }
   async save(options) {
     if (!this.binding) throw new Error('Source model is not bound');
-    if (this.session.isVariant('premature-save')) {
-      // Deliberately wrong: native saved notification before durable receipt.
-      this.binding.lastSaveBarrier = this.session.pending.filter(record => record.fileIds.includes(this.fileId)).map(record => record.request.operationId);
-      this.setDirty(false); this.fireDidSaveModel(); await this.session.publication.settled(); return;
+    try {
+      if (this.session.isVariant('premature-save')) {
+        // Deliberately wrong: native saved notification before durable receipt.
+        this.binding.lastSaveBarrier = this.session.pending.filter(record => record.fileIds.includes(this.fileId)).map(record => record.request.operationId);
+        this.setDirty(false); this.fireDidSaveModel(); await this.session.publication.settled(); return;
+      }
+      // Each save has its own barrier. New typing does not cancel an older durable receipt.
+      await this.session.flush();
+      const token = this.cancelSave();
+      await this.fireWillSaveModel(token, options);
+      if (token.isCancellationRequested) throw new SourceProtocolError('Source save participant cancelled', 'stale_source');
+      const ids = await this.session.barrier(this.fileId);
+      this.binding.lastSaveBarrier = ids;
+      this.binding.refreshDirty();
+      this.fireDidSaveModel();
+      await this.session.publication.settled();
+    } catch (error) {
+      this.binding.report(error);
+      throw error;
     }
-    // Each save has its own barrier. New typing does not cancel an older durable receipt.
-    await this.session.flush();
-    const token = this.cancelSave();
-    await this.fireWillSaveModel(token, options);
-    if (token.isCancellationRequested) throw new SourceProtocolError('Source save participant cancelled', 'stale_source');
-    const ids = await this.session.barrier(this.fileId);
-    this.binding.lastSaveBarrier = ids;
-    this.binding.refreshDirty();
-    this.fireDidSaveModel();
-    await this.session.publication.settled();
   }
   async doSync() { await this.session.reconcile(); }
   doSave(_token, _overwriteEncoding, options) { return this.save(options); }

@@ -219,6 +219,7 @@ export class SourceWorkspaceSession {
     });
     this.known.set(revision.sequence, await this.signature(commit));
     this.heads.set(revision.sequence, { revision, manifestHash: commit.manifestHash });
+    await this.publication.completed();
     await this.persist();
     this.notify('commit', { sequence: revision.sequence, operationId: commit.receipt.operationId });
   }

@@ -392,11 +392,15 @@
       "version": "1.77.0",
       "path": "src/browser/monaco-text-model-service.ts",
       "beforeSha256": "fc15e9439a57f6f71c994a5cf09dff4ea3b5775345291e853d1661b8e691a957",
-      "afterSha256": "4fc160cc8cd512168ec92aee16033ad1709c338a517eeacd449e57dde8697eec",
+      "afterSha256": "b9071c522342fb9d32139532bf6dc5a69212f19746870f2772e4b6dfb76f7d83",
       "replacements": [
         {
           "before": "    get models(): MonacoEditorModel[] {",
-          "after": "    async canvasWaitForModels(uris: readonly string[]) {\n        const collection = (this._models as any);\n        while (uris.some(uri => collection.pendingValues.has(JSON.stringify(uri)))) {\n            await Promise.allSettled(uris.map(uri => collection.pendingValues.get(JSON.stringify(uri))).filter(Boolean));\n        }\n    }\n    canvasAdoptPrepared(uri: string, model: MonacoEditorModel, notify: (callback: () => void) => void) {\n        const collection = (this._models as any);\n        const key = JSON.stringify(uri);\n        if (collection.pendingValues.has(key) || collection._values.has(key) || collection.references.has(key)) throw new Error('Cannot adopt over an existing/pending source model');\n        collection._keys.set(key, uri); collection._values.set(key, model);\n        const reference = collection.doAcquire(key, model);\n        this._visibleModels.add(model);\n        const remove = model.onWillDispose(() => { this._visibleModels.delete(model); remove.dispose(); });\n        notify(() => { if (!model.isDisposed()) this.onDidCreateEmitter.fire(model); });\n        return reference;\n    }\n    get models(): MonacoEditorModel[] {"
+          "after": "    private readonly canvasReservations = new Map<string, Promise<void>>();\n    canvasReserveModels(uris: readonly string[]) {\n        const keys = [...new Set(uris)];\n        const predecessors = keys.map(key => this.canvasReservations.get(key)).filter(Boolean);\n        let resolve: () => void;\n        const gate = new Promise<void>(done => { resolve = done; });\n        for (const key of keys) this.canvasReservations.set(key, gate);\n        let released = false;\n        return { ready: async () => { await Promise.all(predecessors); await this.canvasWaitForModels(keys); }, release: () => {\n            if (released) return; released = true;\n            for (const key of keys) if (this.canvasReservations.get(key) === gate) this.canvasReservations.delete(key);\n            resolve!();\n        } };\n    }\n    async canvasWaitForModels(uris: readonly string[]) {\n        const collection = (this._models as any);\n        while (uris.some(uri => collection.pendingValues.has(JSON.stringify(uri)))) {\n            await Promise.allSettled(uris.map(uri => collection.pendingValues.get(JSON.stringify(uri))).filter(Boolean));\n        }\n    }\n    canvasAdoptPrepared(uri: string, model: MonacoEditorModel, notify: (callback: () => void) => void) {\n        const collection = (this._models as any);\n        const key = JSON.stringify(uri);\n        if (collection.pendingValues.has(key) || collection._values.has(key) || collection.references.has(key)) throw new Error('Cannot adopt over an existing/pending source model');\n        collection._keys.set(key, uri); collection._values.set(key, model);\n        const reference = collection.doAcquire(key, model);\n        this._visibleModels.add(model);\n        const remove = model.onWillDispose(() => { this._visibleModels.delete(model); remove.dispose(); });\n        notify(() => { if (!model.isDisposed()) this.onDidCreateEmitter.fire(model); });\n        return reference;\n    }\n    get models(): MonacoEditorModel[] {"
+        },
+        {
+          "before": "return this._models.acquire(raw.toString());",
+          "after": "const reserved = this.canvasReservations.get(raw.toString());\n        if (reserved) return reserved.then(() => this.createModelReference(raw));\n        return this._models.acquire(raw.toString());"
         }
       ]
     },
@@ -405,11 +409,15 @@
       "version": "1.77.0",
       "path": "lib/browser/monaco-text-model-service.js",
       "beforeSha256": "edd7f1d6145391fe49bc37108106620037b28284e638af9fb668b231f4230805",
-      "afterSha256": "19709d754e9b4402fc6f2591f24a1552839ad9083297a00f93264f65cadbda17",
+      "afterSha256": "ed357213f0c54b0132e14ab314e752f5af57e78098c8095c0763eddf89102640",
       "replacements": [
         {
           "before": "    get models() {",
-          "after": "    async canvasWaitForModels(uris) {\n        const collection = this._models;\n        while (uris.some(uri => collection.pendingValues.has(JSON.stringify(uri)))) {\n            await Promise.allSettled(uris.map(uri => collection.pendingValues.get(JSON.stringify(uri))).filter(Boolean));\n        }\n    }\n    canvasAdoptPrepared(uri, model, notify) {\n        const collection = this._models;\n        const key = JSON.stringify(uri);\n        if (collection.pendingValues.has(key) || collection._values.has(key) || collection.references.has(key)) throw new Error('Cannot adopt over an existing/pending source model');\n        collection._keys.set(key, uri); collection._values.set(key, model);\n        const reference = collection.doAcquire(key, model);\n        this._visibleModels.add(model);\n        const remove = model.onWillDispose(() => { this._visibleModels.delete(model); remove.dispose(); });\n        notify(() => { if (!model.isDisposed()) this.onDidCreateEmitter.fire(model); });\n        return reference;\n    }\n    get models() {"
+          "after": "    canvasReservations = new Map();\n    canvasReserveModels(uris) {\n        const keys = [...new Set(uris)];\n        const predecessors = keys.map(key => this.canvasReservations.get(key)).filter(Boolean);\n        let resolve;\n        const gate = new Promise(done => { resolve = done; });\n        for (const key of keys) this.canvasReservations.set(key, gate);\n        let released = false;\n        return { ready: async () => { await Promise.all(predecessors); await this.canvasWaitForModels(keys); }, release: () => {\n            if (released) return; released = true;\n            for (const key of keys) if (this.canvasReservations.get(key) === gate) this.canvasReservations.delete(key);\n            resolve();\n        } };\n    }\n    async canvasWaitForModels(uris) {\n        const collection = this._models;\n        while (uris.some(uri => collection.pendingValues.has(JSON.stringify(uri)))) {\n            await Promise.allSettled(uris.map(uri => collection.pendingValues.get(JSON.stringify(uri))).filter(Boolean));\n        }\n    }\n    canvasAdoptPrepared(uri, model, notify) {\n        const collection = this._models;\n        const key = JSON.stringify(uri);\n        if (collection.pendingValues.has(key) || collection._values.has(key) || collection.references.has(key)) throw new Error('Cannot adopt over an existing/pending source model');\n        collection._keys.set(key, uri); collection._values.set(key, model);\n        const reference = collection.doAcquire(key, model);\n        this._visibleModels.add(model);\n        const remove = model.onWillDispose(() => { this._visibleModels.delete(model); remove.dispose(); });\n        notify(() => { if (!model.isDisposed()) this.onDidCreateEmitter.fire(model); });\n        return reference;\n    }\n    get models() {"
+        },
+        {
+          "before": "return this._models.acquire(raw.toString());",
+          "after": "const reserved = this.canvasReservations.get(raw.toString());\n        if (reserved) return reserved.then(() => this.createModelReference(raw));\n        return this._models.acquire(raw.toString());"
         }
       ]
     },
@@ -418,11 +426,11 @@
       "version": "1.77.0",
       "path": "lib/browser/monaco-text-model-service.d.ts",
       "beforeSha256": "f246c4554d803a43ad10334b059c12e5cd1818e0ca675dd232af4ffeb8585e71",
-      "afterSha256": "5c278e68b421850af33bbe8ff3f0d3f8d51ef4f6934a74b9650dbb4b0862d1ca",
+      "afterSha256": "054e8dfe0faf0be7e86523d592f34d9d9873b5b932b0ea1fff5fa9f457dc7b8f",
       "replacements": [
         {
           "before": "    get models(): MonacoEditorModel[];",
-          "after": "    canvasWaitForModels(uris: readonly string[]): Promise<void>;\n    canvasAdoptPrepared(uri: string, model: MonacoEditorModel, notify: (callback: () => void) => void): IReference<MonacoEditorModel>;\n    get models(): MonacoEditorModel[];"
+          "after": "    canvasReserveModels(uris: readonly string[]): { ready(): Promise<void>; release(): void };\n    canvasWaitForModels(uris: readonly string[]): Promise<void>;\n    canvasAdoptPrepared(uri: string, model: MonacoEditorModel, notify: (callback: () => void) => void): IReference<MonacoEditorModel>;\n    get models(): MonacoEditorModel[];"
         }
       ]
     },

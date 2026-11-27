@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 60,
+  "revision": 61,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:01:49.858828+00:00",
+    "updatedAt": "2026-11-27T22:03:07.917027+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted, including real Theia routing and the source-v2 contract. Collaborative source is building; real concurrent typing and save passed, formatter and model-reference defects require repair. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -486,7 +486,8 @@
         "EV-BUG-045-initial-2399371",
         "EV-BUG-046-initial-8a742ec",
         "EV-arch02-build-8a742ec",
-        "EV-ARCH02-foundation-check-8a742ec"
+        "EV-ARCH02-foundation-check-8a742ec",
+        "EV-BUG-047-initial-8a742ec"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -3778,6 +3779,33 @@
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-046",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-047",
+      "title": "Connection badge stays offline after source transport recovers",
+      "severity": "S2",
+      "owner": "I",
+      "status": "open",
+      "affectedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "sourceUncommitted": false,
+      "environment": "Actual Chromium browser network offline/online, real source service at unchanged revision12; no append or role mutations.",
+      "reproductionSteps": [
+        "Disconnect the browser network until the session and badge are offline, restore network and wait for automatic replay to recover, then compare source session state and visible badge."
+      ],
+      "expected": "The visible connection badge updates when the source session recovers, even when no new source revision or pending edit changes.",
+      "observed": "Session online=true and source snapshotHTTP200, but Source offline badge persists across30 observations over6s; no source append, draft, pending or fault.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-native-8a742ec-initial/status-diagnostic.json"
+      ],
+      "evidence": [
+        "EV-BUG-047-initial-8a742ec"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-047",
       "fixCommit": null,
       "verification": null
     }
@@ -12548,6 +12576,32 @@
           "sha256": "cd967b3880c732dcce4c9a8e866ea6b0588c93598354f5e79e0d2cbdb983a032"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-047-initial-8a742ec",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-047",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "checks": [
+        "regression:BUG-047"
+      ],
+      "command": "Controlled actual browser offline/online status diagnostic; zero append requests",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Independent real Chromium/source-service diagnostic. Read-only source checkpoint at revision12.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-8a742ec-initial/status-diagnostic.json",
+          "sha256": "cc6f435a556e7ba1cee68832a2763b66f5024e470af50f51c5b6927eec66de9f"
+        }
+      ]
     }
   ],
   "history": [
@@ -12922,6 +12976,13 @@
       "action": "check_recorded",
       "cardId": "ARCH-02",
       "reason": "Retain exact8a742ec three-image build and foundation checks independently of subsequent native writer failure; do not advance acceptance."
+    },
+    {
+      "at": "2026-11-27T22:03:07.917027+00:00",
+      "actor": "L",
+      "action": "bug_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Record controlled BUG-047 connection-status UI failure separately from source integrity; no gate advancement."
     }
   ]
 }

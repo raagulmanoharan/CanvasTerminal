@@ -65,6 +65,10 @@ class PublicationHost {
         ? this.emit({ kind: 'change', uri, change, dirty }) : target[name](uri, change, dirty);
       if (name === '$acceptDirtyStateChanged') return (uri, dirty) => this.owner.handles(uri) || this.owner.depth
         ? this.emit({ kind: 'dirty', uri, dirty }) : target[name](uri, dirty);
+      if (name === '$acceptEncodingChanged') return (uri, encoding) => this.owner.handles(uri) || this.owner.depth
+        ? this.emit({ kind: 'encoding', uri, encoding }) : target[name](uri, encoding);
+      if (name === '$acceptModelModeChanged') return (uri, oldModeId, newModeId) => this.owner.handles(uri) || this.owner.depth
+        ? this.emit({ kind: 'language', uri, oldModeId, newModeId }) : target[name](uri, oldModeId, newModeId);
       if (name === '$acceptModelSaved') return uri => {
         if (!this.owner.handles(uri)) return target[name](uri);
         const binding = this.owner.session.bindingForUri(uri);
@@ -98,6 +102,8 @@ class PublicationHost {
         for (const event of batch.events) {
           if (event.kind === 'change') await this.native.$acceptModelChanged(event.uri, event.change, event.dirty);
           else if (event.kind === 'dirty') await this.native.$acceptDirtyStateChanged(event.uri, event.dirty);
+          else if (event.kind === 'encoding') await this.native.$acceptEncodingChanged(event.uri, event.encoding);
+          else if (event.kind === 'language') await this.native.$acceptModelModeChanged(event.uri, event.oldModeId, event.newModeId);
           else if (event.kind === 'saved') await this.native.$acceptModelSaved(event.uri);
           else if (event.kind === 'lifecycle') await this.nativeEditors.$acceptEditorsAndDocumentsDelta(event.delta);
         }

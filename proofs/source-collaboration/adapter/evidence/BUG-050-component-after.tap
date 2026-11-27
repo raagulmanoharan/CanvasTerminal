@@ -1,0 +1,20 @@
+✔ deferred native removal reads the real old model and final registry before physical disposal (9.685417ms)
+✔ same-URI replacement clears old decorations before adding the real new model (4.188931ms)
+✔ reentrant and repeated disposal retires a scoped model exactly once (0.78723ms)
+✔ throwing removal observer and action still drain all native disposal tails synchronously (1.74726ms)
+✔ ordinary native disposal retains its immediate live-model notification contract (0.848813ms)
+✔ a failed physical tail cannot strand another model or the lifecycle scope (1.077638ms)
+✔ nested lifecycle start is rejected without adding a pause or leaking disposal work (0.644264ms)
+✔ native encoding delivery waits behind actual queued rename lifecycle (2.314568ms)
+✔ native language delivery waits behind actual queued rename lifecycle (0.809994ms)
+✔ metadata batch installs every final mirror before any actual plugin callback (0.605645ms)
+✔ invalid or unknown metadata rejects the whole batch before changing a real mirror (0.629902ms)
+✔ ordinary metadata delegates immediately to the existing native document API (0.256318ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 346.954196

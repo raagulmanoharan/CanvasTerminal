@@ -2,6 +2,7 @@ FROM node:24.22.1-bookworm@sha256:d862bb5d082c5ae0210ac07e8c0344cb8cf7bef6d78e9b
 LABEL org.canvas-ide.proof="ARCH-01"
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ pkg-config libsecret-1-dev libx11-dev libxkbfile-dev && rm -rf /var/lib/apt/lists/*
 ENV npm_config_cache=/tmp/canvas-npm-cache
+ENV npm_config_nodedir=/usr/local
 ENV NODE_OPTIONS=--max-old-space-size=8192
 ENV PUPPETEER_SKIP_DOWNLOAD=true
 WORKDIR /opt/canvas/apps/theia

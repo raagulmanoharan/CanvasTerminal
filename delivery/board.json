@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 66,
+  "revision": 67,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:16:17.399208+00:00",
+    "updatedAt": "2026-11-27T22:34:08.814437+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted, including real Theia routing and the source-v2 contract. Collaborative source is building; real concurrent typing and save passed, formatter and model-reference defects require repair. Live E2B/Claude/Codex acceptance remains deferred.",
+    "summary": "Six foundation/proof increments accepted. Real concurrent editing and save passed; formatter error reporting is repaired, while stable formatter update admission now blocks the collaboration proof. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -494,7 +494,8 @@
         "EV-BUG-041-verification-8a742ec",
         "EV-BUG-035-name-id-initial-8a742ec",
         "EV-ARCH02-orchestration-component-746f432",
-        "EV-ARCH02-orchestration-author-746f432"
+        "EV-ARCH02-orchestration-author-746f432",
+        "EV-BUG-048-native-initial-a3813c5"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -524,7 +525,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Build one frozen composition of reviewed native model/formatter/status repairs and orchestration identity repair; independently repeat native core cases, then remaining lifecycle, authorization, storage and negative controls. Live provider gates stay deferred.",
+      "nextAction": "Repair and independently verify BUG-048 stable native formatter encoding/admission failure. Preserve original evidence limitation and targeted reproduction separately. No dependent acceptance groups or product sprints advance.",
       "contributors": [
         "F",
         "I"
@@ -3842,6 +3843,37 @@
       "fixCommit": null,
       "verification": null,
       "candidateFixCommit": "f82f5d329508fb1d42343a4786cfc0ac85df2637"
+    },
+    {
+      "id": "BUG-048",
+      "title": "Stable native formatting produces a source update rejected by admission",
+      "owner": "I",
+      "severity": "S1",
+      "status": "open",
+      "affectedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "sourceUncommitted": false,
+      "environment": "Real native Format Document on source with committed edit history; independently observed integrated runtime failure.",
+      "reproductionSteps": [
+        "After retained source history at revision11, run native Format Document through the curated TypeScript provider. Seven whitespace edits produce op-65bbb61d-c44d-4daa-a69f-c90fc53d6325."
+      ],
+      "expected": "Supported stable native formatting commits one valid declared-file text update, preserves historical authority metadata, and converges with committed source and projection.",
+      "observed": "The authority rejects invalid_source_update (Only plain text structures are writable); no formatter commit, source remains revision11, and Alice enters retained-draft state. Encoder/admission cause under investigation. Original operation ID/body digest/native error/provider details are retained; original raw request body and complete exported draft were not captured before browser close.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-native-a3813c5-initial/report.json",
+        "delivery/evidence/arch02-native-a3813c5-initial/failure-alice-native.json",
+        "delivery/evidence/arch02-native-a3813c5-initial/failure-alice.png",
+        "delivery/evidence/arch02-native-a3813c5-initial/network-operations.ndjson",
+        "delivery/evidence/arch02-native-a3813c5-initial/runner.mjs"
+      ],
+      "evidence": [
+        "EV-BUG-048-native-initial-a3813c5"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-048",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -13611,6 +13643,48 @@
           "sha256": "bf8f23cc2f131d11a82aa28666206f40cf6d2d6e1423685f1f8bc5db01000c4b"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-048-native-initial-a3813c5",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-048",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "checks": [
+        "regression:BUG-048"
+      ],
+      "command": "Real stable native Format Document following visibly rejected stale and injected-response failures",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual Theia/TypeScript provider, Chromium, PostgreSQL/CAS/source service;7 real whitespace edits, source head11 unchanged and retained-draft state. Original wire body/draft export not captured; operation ID/body hash/provider edits/native error retained.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5-initial/report.json",
+          "sha256": "31071fe9682592e70084da5cb26c8ca5e5078eaa68209987817c95e2c465acfa"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5-initial/failure-alice-native.json",
+          "sha256": "1f96bc12d3c18f1e529d281f16dc83aa9b8d49f83385f97b093286391d7d2ae4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5-initial/failure-alice.png",
+          "sha256": "5ac171699df5f72b2bd897a38deacf172b32f33e1d04417debc1097ea06d2403"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5-initial/network-operations.ndjson",
+          "sha256": "20b3630c953d24beeaa22a35004466af70203dc8c99bcec58d951742610667ee"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5-initial/runner.mjs",
+          "sha256": "2d8c7994a46797eed1dc112a401d732bb07bd907f3383ecddc67f784129dcb1f"
+        }
+      ]
     }
   ],
   "history": [
@@ -14027,6 +14101,13 @@
       "action": "repair_review_recorded",
       "cardId": "ARCH-02",
       "reason": "Independent helper review approves root ownership repair; actual Docker cleanup proof remains pending. Preserve author environment failures and successful permitted checks before next frozen build."
+    },
+    {
+      "at": "2026-11-27T22:34:08.814437+00:00",
+      "actor": "L",
+      "action": "native_bug_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Record supported native formatter failureBUG-048 and exact original evidence limits; retain repaired error-display observations and stop dependent groups. No gate advancement."
     }
   ]
 }

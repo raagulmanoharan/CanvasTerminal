@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-04",
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "omittedPreparedGroups": [
+    "A02-02",
+    "A02-03"
+  ],
+  "startedAt": "2026-11-27T22:29:58.561Z",
+  "sourceDirty": false,
+  "result": "failed",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-80f25828d7",
+  "origin": "http://arch02-80f25828d7.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:7400846c07df6644250ef9a14a5d59b25e2f72a4096379eb1868099b7d762637",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:2b859617ecead94eee31298bce7aae2b725ba67b1cc2499e75f18d6cd4a72950",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:50dbcab80cfdbb9879a6be7d736e717ded749071e0b0a26e9d69aeeeb91ae3eb",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    }
+  },
+  "sourceContextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300",
+  "runnerSha256": "2d8c7994a46797eed1dc112a401d732bb07bd907f3383ecddc67f784129dcb1f",
+  "checks": [
+    {
+      "id": "A02-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-27T22:29:58.935Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "f4cfd07275531bf01459149f82b9227cbabd295a21aad835213effde012f8df5",
+            "image": "sha256:7400846c07df6644250ef9a14a5d59b25e2f72a4096379eb1868099b7d762637",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-80f25828d7-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-80f25828d7-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-80f25828d7-internal"
+            ]
+          },
+          "theia": {
+            "id": "f7f83f14622918c42b198a7e8bf2770a0f1f253e7627c4e29d339b368836ec8c",
+            "image": "sha256:2b859617ecead94eee31298bce7aae2b725ba67b1cc2499e75f18d6cd4a72950",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-80f25828d7-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-80f25828d7-internal"
+            ]
+          },
+          "gateway": {
+            "id": "f797f70303ab7a30273c12b1897fe720dab4a49f34fd39ca843b86e02696c735",
+            "image": "sha256:50dbcab80cfdbb9879a6be7d736e717ded749071e0b0a26e9d69aeeeb91ae3eb",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-80f25828d7-edge",
+              "arch02-80f25828d7-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "applicationRole": {
+          "role": {
+            "currentUser": "canvas_source",
+            "sessionUser": "canvas_source",
+            "rolsuper": false,
+            "rolcreatedb": false,
+            "rolcreaterole": false
+          },
+          "authority": [
+            {
+              "user": "canvas_source",
+              "applicationName": "canvas-source-arch02-80f25828d7"
+            }
+          ]
+        },
+        "committedEvidenceArtifacts": 1996
+      },
+      "finishedAt": "2026-11-27T22:30:03.840Z"
+    },
+    {
+      "id": "A02-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-27T22:30:03.840Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          118788,
+          118936
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "mode": "explicit-revision-checkpoint-rebootstrap",
+        "revision": {
+          "id": "e6f6e0df-950b-4392-ab90-0f4f2b3fc7b8",
+          "scope": {
+            "tenantId": "t-arch02-80f25828d7",
+            "roomId": "r-arch02-80f25828d7",
+            "workspaceId": "w-arch02-80f25828d7"
+          },
+          "sequence": 11,
+          "writerEpoch": 1
+        },
+        "manifestHash": "19eac139ed3ec87f39ca0f64ce70014ac189d54be1084de7b87bc8173b7ec2c0",
+        "originalFixtureVerification": "/tmp/canvas-arch02-a3813c5-run1/report.json"
+      },
+      "finishedAt": "2026-11-27T22:30:14.757Z"
+    },
+    {
+      "id": "A02-04",
+      "title": "Actual curated formatter stale/failure boundaries",
+      "startedAt": "2026-11-27T22:30:14.757Z",
+      "result": "failed",
+      "error": {
+        "name": "Error",
+        "message": "Timed out: genuine formatter commit"
+      },
+      "finishedAt": "2026-11-27T22:30:45.332Z"
+    }
+  ],
+  "browserErrors": [
+    {
+      "principal": "alice",
+      "message": "Proof-injected formatter-response failure after the genuine native operation"
+    },
+    {
+      "principal": "alice",
+      "message": "Only plain text structures are writable"
+    }
+  ],
+  "networkOperations": [
+    {
+      "principal": "alice",
+      "operationId": "op-65bbb61d-c44d-4daa-a69f-c90fc53d6325",
+      "digest": "cdfec13f2f6b91f18888b8005ba155977cc0fa70e4086713407501dd4391c16b",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795818615256
+    }
+  ],
+  "remainingGroups": [
+    "all actual negative-control executions",
+    "same-image scratch ownership/interruption regressions"
+  ],
+  "boundary": "Real integrated local core writer checks, if executed. This partial runner cannot qualify ARCH-02; no ARCH-03, hosted identity, provider or release claim.",
+  "continuation": {
+    "checkpointSha256": "c987276a1bbd7e6fc2eecf22a40be4fc45ab51a1e2cc2e22cee7f362fae12b5a",
+    "previousReport": "/tmp/canvas-arch02-a3813c5-run1/report.json",
+    "expectedRevision": {
+      "id": "e6f6e0df-950b-4392-ab90-0f4f2b3fc7b8",
+      "scope": {
+        "roomId": "r-arch02-80f25828d7",
+        "tenantId": "t-arch02-80f25828d7",
+        "workspaceId": "w-arch02-80f25828d7"
+      },
+      "sequence": 11,
+      "writerEpoch": 1
+    },
+    "evidence": [
+      {
+        "path": "/tmp/canvas-arch02-a3813c5-run1/report.json",
+        "sha256": "4d5c5a0b178cdfd1a5336d9b8b251785ee891027a40fdd6deac16e05c9812c6a"
+      },
+      {
+        "path": "/tmp/canvas-arch02-a3813c5-run1/failure-alice-native.json",
+        "sha256": "eaea045b2cef30d6c5c149a381f56a36ae82da236d81e4d339a10b7d54f6b064"
+      },
+      {
+        "path": "/tmp/canvas-arch02-a3813c5-run1/failure-bob-native.json",
+        "sha256": "d481d883f481e97e2f8e82e88fb87c616f750c7960f040eb02aeb7e82f393581"
+      },
+      {
+        "path": "/tmp/canvas-arch02-a3813c5-run1/failure-database.json",
+        "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+      },
+      {
+        "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/report.json",
+        "sha256": "b80d61632cc3c827c5a90d114c6aabd0ba235ccd2af447e229349e3d253838e7"
+      },
+      {
+        "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/checkpoint-database.json",
+        "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+      },
+      {
+        "path": "/tmp/canvas-arch02-a3813c5-run1-classification.json",
+        "sha256": "5720217adb553b71f981f52f3de9aa92c4b1f44c17c7fe1e53ab7d1e9b860013"
+      }
+    ],
+    "reason": "Parent authorized remaining A02-04 steps and later groups after read-only picker diagnostic proved MRU-label-only verifier error. Same exact source/images/DB."
+  },
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  },
+  "failure": {
+    "name": "Error",
+    "message": "Timed out: genuine formatter commit",
+    "stack": "Error: Timed out: genuine formatter commit\n    at poll (file:///tmp/canvas-arch02-independent-a3813c5-run2.mjs:100:9)\n    at async file:///tmp/canvas-arch02-independent-a3813c5-run2.mjs:498:59\n    at async check (file:///tmp/canvas-arch02-independent-a3813c5-run2.mjs:107:29)\n    at async file:///tmp/canvas-arch02-independent-a3813c5-run2.mjs:484:3"
+  },
+  "finalCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "sourceDirtyAfter": false,
+  "finishedAt": "2026-11-27T22:30:45.690Z"
+}

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 57,
+  "revision": 58,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T21:45:18.759633+00:00",
+    "updatedAt": "2026-11-27T21:49:24.037452+00:00",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -474,7 +474,16 @@
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
-      "evidence": [],
+      "evidence": [
+        "EV-ARCH02-gateway-component-dossier-e482232",
+        "EV-ARCH02-source-builder-39a22f5",
+        "EV-ARCH02-adapter-component-dossier-b90cade",
+        "EV-ARCH02-adapter-component-dossier-6ab2597",
+        "EV-arch02-build-7a79360",
+        "EV-arch02-build-d7dd0cc",
+        "EV-arch02-build-0ecec03",
+        "EV-ARCH02-foundation-check-7a79360"
+      ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
       "priority": "P0",
@@ -503,7 +512,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Build actual PostgreSQL/source authority and pinned Theia writer adapters in isolated worktrees; independently qualify the integrated runtime before ARCH-03.",
+      "nextAction": "Independently verify native save, formatting, bulk/lifecycle, failure and negative-control cases on the combined runtime. Real two-browser Unicode LF/CRLF concurrency passed at8a742ec; full ARCH-02 acceptance remains pending.",
       "contributors": [
         "F",
         "I"
@@ -12643,6 +12652,13 @@
       "action": "component_bugs_verified",
       "cardId": "ARCH-02",
       "reason": "Independently reproduced and verified BUG-043/044 at exact adapter class boundary; preserve pending native widget interval as an unproved acceptance risk."
+    },
+    {
+      "at": "2026-11-27T21:49:24.037452+00:00",
+      "actor": "L",
+      "action": "progress_updated",
+      "cardId": "ARCH-02",
+      "reason": "Link component/build evidence to active proof card; keep state building and all architecture/product gates unchanged while real native writer acceptance continues."
     }
   ]
 }

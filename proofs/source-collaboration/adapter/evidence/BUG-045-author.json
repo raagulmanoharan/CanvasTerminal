@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "bugId": "BUG-045",
+  "baseCommit": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
+  "sourceUncommitted": true,
+  "boundary": "Exact native create/init and adapter guard methods with real reference/disposable classes; minimal model/control fixtures. No browser lifecycle or Q fixture qualification.",
+  "tests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 39,
+    "failed": 0,
+    "sha256": "c15ec6f4797c0591a32ad4f7e71fe4d34e21f40c8f6d6ceafb6157ba99add816"
+  },
+  "independentProbeRerun": {
+    "command": "node /tmp/canvas-arch02-widget-review-2399371/widget-acquisition-probe.mjs apps/theia/node_modules/@theia/monaco/lib/browser/monaco-editor.js packages/theia-source/src/browser/model.js .local/BUG-045-author-after.json",
+    "exitCode": 0,
+    "assertionsUnchanged": true,
+    "note": "Probe has a fixed original sourceRevisionLabel. Actual after paths/hashes in its output identify the repaired uncommitted sources."
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "logSha256": "e052f4720fd7949efa9ff94da4ea57964c7371317abe32bbb79cb616b144eea1"
+  },
+  "manifestSha256": "7c9079e840e4b2b066b6a5a5a0f6349d4c2e9f7204bdb5134bed625f970d8bb0",
+  "independentReviewPending": true
+}

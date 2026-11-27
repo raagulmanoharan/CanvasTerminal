@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "sourceRevisionLabel": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
+  "nativeSourcePath": "apps/theia/node_modules/@theia/monaco/lib/browser/monaco-editor.js",
+  "nativeSourceSha256": "3546049495b667bcba66c7c0e4712d865025a7a4647c4a20ec597476a0f38528",
+  "bindingSourcePath": "packages/theia-source/src/browser/model.js",
+  "bindingSourceSha256": "159cae74dbca4058014e76cf7397597f9fffc58a4a2f609fd0cc1bf80fc959ed",
+  "boundary": "Exact installed MonacoEditor static create/init methods and exact SourceBinding guard methods; real pinned ReferenceCollection/DisposableCollection and SourceProofControls. Minimal model/control fixtures and deterministic second-acquisition delay; no browser or native DOM control, source service, Docker or Q resources.",
+  "outcomes": [
+    {
+      "kind": "stable",
+      "expectedReject": false,
+      "passed": true,
+      "returned": true,
+      "originalDisposed": false,
+      "returnedReferenceIsOriginal": true,
+      "returnedReferenceModelId": "old-file",
+      "editorDisposals": 0,
+      "controlDisposals": 0,
+      "reportedCodes": []
+    },
+    {
+      "kind": "paused-delete",
+      "expectedReject": true,
+      "passed": true,
+      "returned": false,
+      "error": {
+        "code": "stale_source",
+        "message": "The requested source file was renamed, deleted or replaced while opening; open its current path"
+      },
+      "originalDisposed": true,
+      "returnedReferenceIsOriginal": false,
+      "editorDisposals": 1,
+      "controlDisposals": 1,
+      "reportedCodes": [
+        "stale_source"
+      ]
+    },
+    {
+      "kind": "pending-disposed",
+      "expectedReject": true,
+      "passed": true,
+      "returned": false,
+      "error": {
+        "code": "stale_source",
+        "message": "The requested source file was renamed, deleted or replaced while opening; open its current path"
+      },
+      "originalDisposed": true,
+      "returnedReferenceIsOriginal": true,
+      "returnedReferenceModelId": "old-file",
+      "editorDisposals": 1,
+      "controlDisposals": 1,
+      "reportedCodes": [
+        "stale_source"
+      ]
+    },
+    {
+      "kind": "pending-replacement",
+      "expectedReject": true,
+      "passed": true,
+      "returned": false,
+      "error": {
+        "code": "stale_source",
+        "message": "The requested source file was renamed, deleted or replaced while opening; open its current path"
+      },
+      "originalDisposed": true,
+      "returnedReferenceIsOriginal": false,
+      "returnedReferenceModelId": "new-file",
+      "editorDisposals": 1,
+      "controlDisposals": 1,
+      "reportedCodes": [
+        "stale_source"
+      ]
+    }
+  ],
+  "passed": true
+}

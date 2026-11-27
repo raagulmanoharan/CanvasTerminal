@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "sourceRevisionLabel": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
+  "nativeSourcePath": "/tmp/canvas-arch02-widget-review-2399371/installed-monaco-editor.js",
+  "nativeSourceSha256": "66b88df4cadb91e0a814ae35a529f281072e3d6e8ecd2b29fc82d44c2dadf61b",
+  "bindingSourcePath": "/tmp/canvas-arch02-widget-review-2399371/exact/packages/theia-source/src/browser/model.js",
+  "bindingSourceSha256": "154f52f662ad96f9412929c7bda7fa7a932e30e6032c2a129cf9d03bdb3de60e",
+  "boundary": "Exact installed MonacoEditor static create/init methods and exact SourceBinding guard methods; real pinned ReferenceCollection/DisposableCollection and SourceProofControls. Minimal model/control fixtures and deterministic second-acquisition delay; no browser or native DOM control, source service, Docker or Q resources.",
+  "outcomes": [
+    {
+      "kind": "stable",
+      "expectedReject": false,
+      "passed": true,
+      "returned": true,
+      "originalDisposed": false,
+      "returnedReferenceIsOriginal": true,
+      "returnedReferenceModelId": "old-file",
+      "editorDisposals": 0,
+      "controlDisposals": 0,
+      "reportedCodes": []
+    },
+    {
+      "kind": "paused-delete",
+      "expectedReject": true,
+      "passed": true,
+      "returned": false,
+      "error": {
+        "code": "stale_source",
+        "message": "The requested source file was renamed, deleted or replaced while opening; open its current path"
+      },
+      "originalDisposed": true,
+      "returnedReferenceIsOriginal": false,
+      "editorDisposals": 1,
+      "controlDisposals": 1,
+      "reportedCodes": [
+        "stale_source"
+      ]
+    },
+    {
+      "kind": "pending-disposed",
+      "expectedReject": true,
+      "passed": false,
+      "returned": true,
+      "originalDisposed": true,
+      "returnedReferenceIsOriginal": true,
+      "returnedReferenceModelId": "old-file",
+      "editorDisposals": 0,
+      "controlDisposals": 0,
+      "reportedCodes": []
+    },
+    {
+      "kind": "pending-replacement",
+      "expectedReject": true,
+      "passed": false,
+      "returned": true,
+      "originalDisposed": true,
+      "returnedReferenceIsOriginal": false,
+      "returnedReferenceModelId": "new-file",
+      "editorDisposals": 0,
+      "controlDisposals": 0,
+      "reportedCodes": []
+    }
+  ],
+  "passed": false
+}

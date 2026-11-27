@@ -108,10 +108,11 @@ export class SourceBinding {
     this.assertCurrentWidgetModel(native);
     await this.session.proofControls.reached('widget-before-init', { fileId: this.fileId, requestedUri: this.model.uri, modelId: native.id, modelVersion: native.getVersionId(), sourceRevision: this.session.revision, generation: this.session.lifecycle?.generations.get(this.fileId) ?? 0, stage: 'MonacoEditor.init-before-second-model-reference' });
     this.assertCurrentWidgetModel(native);
+    return acquired => this.assertCurrentWidgetModel(native, acquired);
   }
-  assertCurrentWidgetModel(native) {
+  assertCurrentWidgetModel(native, acquired = this.model) {
     const file = this.session.files.get(this.fileId);
-    if (this.disposed || native.isDisposed() || !file || file.path !== canonicalPath(this.model.uri)) {
+    if (this.disposed || native.isDisposed() || acquired !== this.model || !file || file.path !== canonicalPath(this.model.uri)) {
       const error = new SourceProtocolError('The requested source file was renamed, deleted or replaced while opening; open its current path', 'stale_source');
       this.report(error); throw error;
     }

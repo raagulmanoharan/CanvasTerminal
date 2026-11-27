@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T22:51:56.228752+00:00",
+  "reviewedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+  "worktree": "/workspace/canvas-ide-integration",
+  "sourceUncommitted": false,
+  "worktreeCleanBeforeAndAfter": true,
+  "decision": "approve_source_composition_pending_independent_runtime_qualification",
+  "sourceReviewPassed": true,
+  "gateAcceptance": false,
+  "runtimeAcceptance": "pending_Q_exact_candidate_results",
+  "newMaterialFindings": [],
+  "scope": "Narrow exact source composition and evidence continuity. No component/broad tests, build, Docker, database, browser or Q fixture operations in this pass.",
+  "sourceContinuity": [
+    {
+      "component": "adapter_app_and_proof",
+      "reviewedReference": "8cbc44f087563007c814c61a3abdb4adce8e6618",
+      "emptyDiff": true,
+      "objects": [
+        {
+          "path": "packages/theia-source",
+          "referenceObject": "abc37dea1593bdf23db2c02d6e6133cb46422d99",
+          "candidateObject": "abc37dea1593bdf23db2c02d6e6133cb46422d99",
+          "identical": true
+        },
+        {
+          "path": "apps/theia",
+          "referenceObject": "44165e398ca6e9567dcebd7f2728ddc89db8cac5",
+          "candidateObject": "44165e398ca6e9567dcebd7f2728ddc89db8cac5",
+          "identical": true
+        },
+        {
+          "path": "proofs/source-collaboration/adapter",
+          "referenceObject": "4e924ba5d315e09c23c512dd51a5744911ee2554",
+          "candidateObject": "4e924ba5d315e09c23c512dd51a5744911ee2554",
+          "identical": true
+        }
+      ]
+    },
+    {
+      "component": "source_authority_and_runtime",
+      "reviewedReference": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+      "emptyDiff": true,
+      "objects": [
+        {
+          "path": "services/source",
+          "referenceObject": "c78081cbd4731172d298b09423fbeb50c9aa52f6",
+          "candidateObject": "c78081cbd4731172d298b09423fbeb50c9aa52f6",
+          "identical": true
+        },
+        {
+          "path": "packages/source-runtime",
+          "referenceObject": "0cc2968bf30a650d30dd9f1f2dcfde995327e0df",
+          "candidateObject": "0cc2968bf30a650d30dd9f1f2dcfde995327e0df",
+          "identical": true
+        }
+      ]
+    },
+    {
+      "component": "gateway",
+      "reviewedReference": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "emptyDiff": true,
+      "objects": [
+        {
+          "path": "proofs/source-collaboration/gateway",
+          "referenceObject": "6595ec4dfdc0d1b288c57f2223c1853bbb9968cd",
+          "candidateObject": "6595ec4dfdc0d1b288c57f2223c1853bbb9968cd",
+          "identical": true
+        }
+      ]
+    },
+    {
+      "component": "orchestration",
+      "reviewedReference": "746f432f94c939143baee6ec88bc47b362052831",
+      "emptyDiff": true,
+      "objects": [
+        {
+          "path": "scripts/proofs/source-collaboration.mjs",
+          "referenceObject": "d00c22631d33cc6b8d0fdb40ab52e46ef9417c5d",
+          "candidateObject": "d00c22631d33cc6b8d0fdb40ab52e46ef9417c5d",
+          "identical": true
+        },
+        {
+          "path": "scripts/proofs/source-collaboration-build.mjs",
+          "referenceObject": "9bd2727b52895bded2c53e774377418b0f7ced6a",
+          "candidateObject": "9bd2727b52895bded2c53e774377418b0f7ced6a",
+          "identical": true
+        },
+        {
+          "path": "scripts/proofs/source-collaboration-fixtures.mjs",
+          "referenceObject": "8ad6851147c97cec4582fde0a5235f7b2c4d48d3",
+          "candidateObject": "8ad6851147c97cec4582fde0a5235f7b2c4d48d3",
+          "identical": true
+        },
+        {
+          "path": "scripts/proofs/source-collaboration-ownership.test.mjs",
+          "referenceObject": "8dca9444eb35e2ae80c3b27fdb7a1c9b13be41d0",
+          "candidateObject": "8dca9444eb35e2ae80c3b27fdb7a1c9b13be41d0",
+          "identical": true
+        }
+      ]
+    },
+    {
+      "component": "contracts_and_packets",
+      "reviewedReference": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "emptyDiff": true,
+      "objects": [
+        {
+          "path": "packages/contracts",
+          "referenceObject": "8aaa4f02871cb0ab00cff3a42dabd5229ba60d7a",
+          "candidateObject": "8aaa4f02871cb0ab00cff3a42dabd5229ba60d7a",
+          "identical": true
+        },
+        {
+          "path": "docs/proofs/ARCH-02-runtime-packet.md",
+          "referenceObject": "a5fe26ac4e720bb053ccf704430f3d31560e6a11",
+          "candidateObject": "a5fe26ac4e720bb053ccf704430f3d31560e6a11",
+          "identical": true
+        },
+        {
+          "path": "docs/proofs/ARCH-02-implementation-packet.md",
+          "referenceObject": "fb7ba2c253fe49383c5671ed4b30e8e31de864a1",
+          "candidateObject": "fb7ba2c253fe49383c5671ed4b30e8e31de864a1",
+          "identical": true
+        },
+        {
+          "path": "docs/source-protocol-v2.md",
+          "referenceObject": "ebf745e1a1f1f006f11ba9ec789c7023e225b859",
+          "candidateObject": "ebf745e1a1f1f006f11ba9ec789c7023e225b859",
+          "identical": true
+        },
+        {
+          "path": "proofs/source-collaboration/README.md",
+          "referenceObject": "465905636c7056f436f6d6aaed87e7f6b11174bd",
+          "candidateObject": "465905636c7056f436f6d6aaed87e7f6b11174bd",
+          "identical": true
+        }
+      ]
+    },
+    {
+      "component": "main_delivery_board",
+      "reviewedReference": "62675a6",
+      "emptyDiff": true,
+      "objects": [
+        {
+          "path": "delivery/board.json",
+          "referenceObject": "2a1718358fc2f0d70eb57fb967d4fded5c6152df",
+          "candidateObject": "2a1718358fc2f0d70eb57fb967d4fded5c6152df",
+          "identical": true
+        }
+      ]
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "delivery/board.json",
+      "sha256": "a19ef134c7793e608f0fc8aa2185f492ea2bb53464eeb23f5cc20c1eac794559",
+      "bytes": 688244
+    },
+    {
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+      "bytes": 9045
+    },
+    {
+      "path": "packages/theia-source/src/browser/session.js",
+      "sha256": "f1fd7afa1437997ee1f8664425a6e826cb1ef01dc25e990abb8bd653e15cf691",
+      "bytes": 27583
+    },
+    {
+      "path": "packages/theia-source/src/browser/proof-observer.js",
+      "sha256": "fed72dfc58e561445b03349781f41785d57ac7a6642b7dd994c9160900ce59ab",
+      "bytes": 974
+    },
+    {
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "sha256": "4746945e90b64fb8e6db1edaa35ae70ffd973d3879d9eee2cf36ff1b1d179d55",
+      "bytes": 14965
+    },
+    {
+      "path": "packages/theia-source/patches/manifest.json",
+      "sha256": "6e4d83f70c3cfc19bfd15b1e19f9a2b43a3eeb62432d00f8317df8f67226b85c",
+      "bytes": 44151
+    },
+    {
+      "path": "scripts/proofs/source-collaboration.mjs",
+      "sha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a",
+      "bytes": 22686
+    }
+  ],
+  "reviewEvidence": [
+    {
+      "path": "/tmp/canvas-arch02-integration-review-a3813c5/review.json",
+      "sha256": "0b45c43877ceb32f11d294e682a48ac8ec0edd9f540109dfc15b9436a476e84a",
+      "bytes": 27434
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/review-initial-a3813c5.json",
+      "sha256": "98cf2b2f0b78198d5f59cffb7472eb10ea7debfc98ccbfa82b10cfa2e8ec15a0",
+      "bytes": 8438
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/review-repair-87e3562.json",
+      "sha256": "15e2a8bbab7d1d76f53e56196f0f7e7776b44b4fd4e1275592b3fa4451906bb7",
+      "bytes": 9874
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/review-observer-8cbc44f.json",
+      "sha256": "86c77b83e502b53b22c42983b5939d129d7b412262b9a2b60d11a277a054ed60",
+      "bytes": 4885
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/review-combined-8cbc44f.json",
+      "sha256": "edadec4ef395249097168d398715566694e06cf2b1ec5483eb45ed77b0735c8b",
+      "bytes": 1603
+    }
+  ],
+  "combinedSubreportHashesVerified": true,
+  "baselineDelta": {
+    "reference": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+    "changedPathsExcludingRetainedEvidence": [
+      "M\tdelivery/board.json",
+      "M\tpackages/theia-source/src/browser/bulk.js",
+      "M\tpackages/theia-source/src/browser/frontend-module.js",
+      "A\tpackages/theia-source/src/browser/proof-observer.js",
+      "M\tpackages/theia-source/src/browser/session.js",
+      "A\tpackages/theia-source/test/proof-observer.test.mjs",
+      "A\tpackages/theia-source/test/semantic-updates.test.mjs",
+      "M\tproofs/source-collaboration/adapter/.gitattributes",
+      "M\tproofs/source-collaboration/adapter/README.md"
+    ],
+    "assessment": "Only reviewed BUG-048 encoder/no-op repair, guarded existing-object observer, their tests/docs and main board/evidence integration. No new service/gateway/orchestration/contract/app/patch behavior."
+  },
+  "reviewConclusions": [
+    "All adapter source, app and adapter proof/evidence trees are byte-identical to independently reviewed 8cbc44f. The strict-admission encoder repair and private observer remain distinct bounded component approvals.",
+    "Authority/runtime, gateway and orchestration match their prior independently reviewed exact source objects. Contracts and accepted runtime/implementation packets are unchanged. No source admission guard or credential/scope/viewer rule was weakened.",
+    "The 30-file pinned patch manifest is unchanged. Applying patches, packing dependencies and binding newly built image provenance remain actual build/Q checks, not inferred by this source comparison.",
+    "Board 71 matches the merged main board. ARCH-02 is building, G0 blocked, BUG-035, BUG-046, BUG-047 and BUG-048 await verification. Bounded BUG-045 closure does not itself qualify native pending-widget behavior.",
+    "Old a381 failures and partial successes remain preserved; they are not counted as runtime passes on 366910d."
+  ],
+  "boardObserved": {
+    "revision": 71,
+    "cardCount": 52,
+    "cards": [
+      {
+        "id": "ARCH-02",
+        "title": "Collaborative writer compatibility proof",
+        "owner": "I",
+        "status": "building"
+      }
+    ],
+    "bugs": [
+      {
+        "id": "BUG-035",
+        "title": "Cleanup loses ownership inventory across state-persistence windows",
+        "severity": "S2",
+        "owner": "L",
+        "status": "fixed_pending_verification"
+      },
+      {
+        "id": "BUG-045",
+        "title": "Native editor creation accepts a stale second model reference",
+        "owner": "I",
+        "severity": "S1",
+        "status": "closed"
+      },
+      {
+        "id": "BUG-046",
+        "title": "Stale native formatter cancellation does not show an error",
+        "owner": "I",
+        "severity": "S2",
+        "status": "fixed_pending_verification"
+      },
+      {
+        "id": "BUG-047",
+        "title": "Connection badge stays offline after source transport recovers",
+        "severity": "S2",
+        "owner": "I",
+        "status": "fixed_pending_verification"
+      },
+      {
+        "id": "BUG-048",
+        "title": "Stable native formatting produces a source update rejected by admission",
+        "owner": "I",
+        "severity": "S1",
+        "status": "fixed_pending_verification"
+      }
+    ],
+    "gates": [
+      {
+        "id": "G0",
+        "status": "blocked",
+        "title": "Architecture viable"
+      }
+    ]
+  },
+  "requiredFinalProtocol": {
+    "baselineGroups": "All 17 groups, A02-00 through A02-16, on the exact integrated build with actual independent browsers and source/database/filesystem observations.",
+    "negativeControls": {
+      "count": 9,
+      "variants": [
+        "native-immediate",
+        "plugin-per-file",
+        "saved-clean",
+        "whole-file-overwrite",
+        "partial-bulk",
+        "wrong-crlf-offset",
+        "global-undo",
+        "premature-save",
+        "writable-mount"
+      ],
+      "passRule": "Each fresh owned variant must fail its named unchanged behavioral assertion, not merely fail setup or report the selected variant."
+    },
+    "scratchCases": {
+      "count": 2,
+      "scope": "Parent/Q planned real same-image ownership/interruption cases, including renamed/missing recorded identity, created-before-persisted recovery, mismatched ownership refusal and final exact-run absence."
+    },
+    "criticalRepairs": [
+      "Genuine stable TypeScript formatting and native save succeeds without historical metadata deletions; source guards remain effective.",
+      "Actual stale/failure formatter UI is visible; genuine recovered source status updates the badge.",
+      "Native pending-widget rename/delete/recycled-URI handling and cleanup; observer Object.is compares actual Y.Text, its doc and existing history across real lifecycle events."
+    ]
+  },
+  "remainingRuntimeBoundaries": [
+    {
+      "boundary": "Exact candidate/build provenance",
+      "required": "Q must bind acceptance to 366910d97fc32729c9cea0b5834a3032fa5a6743, immutable image IDs, exact staged context hashes, installed packed source/patch postimages, default variant none, and actual private topology/read-only mounts. Earlier8a results are partial evidence only."
+    },
+    {
+      "boundary": "Concurrent native writers and formatting",
+      "required": "Two independent authenticated browsers; genuine LF/CRLF Unicode interleaving, native UI save/format, delayed real formatter plus peer edit, visible stale/failure notification, subsequent successful format/save, peer-preserving source/projection byte hashes."
+    },
+    {
+      "boundary": "Atomic publication and save barriers",
+      "required": "Actual native and plugin callbacks read complete multi-file text/EOL/version/dirty/lifecycle state. Keep dirty-only notifications visible to the oracle: pre-admission all-old pending state may be valid; mixed/regressing publication is not. Require real nonempty content/lifecycle observations. Older delayed Save must not clear newer dirty work."
+    },
+    {
+      "boundary": "Structural edits and widget lifecycle",
+      "required": "Real create/rename/delete/collision/refactor and failing structural+text WorkspaceEdit; no authoritative prefix. Rejected compound existing-file EOL batch has zero blob-admission/source/projection side effects. Genuine pending widget rename/delete and recycled URI interval checks; no stale model/widget publication, leaked native control or incorrect reference cleanup, and normal open of current path afterward."
+    },
+    {
+      "boundary": "History and format preservation",
+      "required": "Focused-file local undo/redo with peer text; successive guarded EOL undo/redo, foreign same-value/ABA breaks and foreign commit interleaving; concurrent typing remains in history. Test both EOL/text commit orders, reconnect and exact LF/CRLF/BOM/empty/no-newline bytes; unsupported mixed/lone-CR input stays byte-exact and visibly opaque."
+    },
+    {
+      "boundary": "Offline, failed storage and visible status",
+      "required": "Actual network loss, ambiguous/lost response, replay with stable operation ID and one effect, retained rejected drafts/history, continued dirty until durable receipt, genuine non-superuser SQL storage fault with no Saved, and actual recovery badge afterpass. Includes already-open auth/role/expiry/revocation behavior."
+    },
+    {
+      "boundary": "Real unsupported writers and access",
+      "required": "Actual plugin writeFile, Node fs, upload, shell/Git/task paths fail visibly with unchanged authority/projection; actual Hocuspocus Update/SyncStep2 mutations reject. Real gateway scope/credential boundaries and native owner/editor versus source-viewer reads hold, including active sessions and delayed introspection."
+    },
+    {
+      "boundary": "Behavioral negative controls",
+      "required": "Fresh owned fixtures run native-immediate, plugin-per-file, saved-clean, whole-file-overwrite, partial-bulk, wrong-crlf-offset, global-undo, premature-save and writable-mount variants. Each must fail its unchanged named behavioral assertion; a setup error or variant label does not count."
+    },
+    {
+      "boundary": "Actual ownership/cleanup windows",
+      "required": "Renamed recorded container with replaced expected name and with absent expected name must refuse; created-before-state resources recovered; already-removed recorded resources do not skip remaining owned resources; mismatched run/proof/role/name/ID and listing failure fail closed. Independently verify final exact-run resource absence without touching unrelated resources."
+    }
+  ],
+  "runtimeBoundaryRevisionNote": "The inherited boundary checklist is explicitly rebound to 366910d and its newly built immutable image IDs/context hashes; earlier attempts remain retained evidence only.",
+  "excludedLaterGates": [
+    "ARCH-03 crash windows, checkpoint recovery and fencing/takeover",
+    "ARCH-04 patch-review/lock integration",
+    "ARCH-05\u201308 live provider/tenancy/execution acceptance; user has kept external provider acceptance blocked",
+    "CID-202 broader supported extension APIs, general VS Code compatibility, viewer source-card/native capability UI"
+  ],
+  "checksActuallyExecuted": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "366910d97fc32729c9cea0b5834a3032fa5a6743\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "8cbc44f087563007c814c61a3abdb4adce8e6618",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "--",
+        "packages/theia-source",
+        "apps/theia",
+        "proofs/source-collaboration/adapter"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "8cbc44f087563007c814c61a3abdb4adce8e6618:packages/theia-source"
+      ],
+      "exitCode": 0,
+      "stdout": "abc37dea1593bdf23db2c02d6e6133cb46422d99\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:packages/theia-source"
+      ],
+      "exitCode": 0,
+      "stdout": "abc37dea1593bdf23db2c02d6e6133cb46422d99\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "8cbc44f087563007c814c61a3abdb4adce8e6618:apps/theia"
+      ],
+      "exitCode": 0,
+      "stdout": "44165e398ca6e9567dcebd7f2728ddc89db8cac5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:apps/theia"
+      ],
+      "exitCode": 0,
+      "stdout": "44165e398ca6e9567dcebd7f2728ddc89db8cac5\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "8cbc44f087563007c814c61a3abdb4adce8e6618:proofs/source-collaboration/adapter"
+      ],
+      "exitCode": 0,
+      "stdout": "4e924ba5d315e09c23c512dd51a5744911ee2554\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:proofs/source-collaboration/adapter"
+      ],
+      "exitCode": 0,
+      "stdout": "4e924ba5d315e09c23c512dd51a5744911ee2554\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "39a22f5a543c89a1972574bd86530177a6b80a8f",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "--",
+        "services/source",
+        "packages/source-runtime"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "39a22f5a543c89a1972574bd86530177a6b80a8f:services/source"
+      ],
+      "exitCode": 0,
+      "stdout": "c78081cbd4731172d298b09423fbeb50c9aa52f6\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:services/source"
+      ],
+      "exitCode": 0,
+      "stdout": "c78081cbd4731172d298b09423fbeb50c9aa52f6\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "39a22f5a543c89a1972574bd86530177a6b80a8f:packages/source-runtime"
+      ],
+      "exitCode": 0,
+      "stdout": "0cc2968bf30a650d30dd9f1f2dcfde995327e0df\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:packages/source-runtime"
+      ],
+      "exitCode": 0,
+      "stdout": "0cc2968bf30a650d30dd9f1f2dcfde995327e0df\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "--",
+        "proofs/source-collaboration/gateway"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "e4822326cb7e1fcc32cba069bd99b96f918ad85d:proofs/source-collaboration/gateway"
+      ],
+      "exitCode": 0,
+      "stdout": "6595ec4dfdc0d1b288c57f2223c1853bbb9968cd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:proofs/source-collaboration/gateway"
+      ],
+      "exitCode": 0,
+      "stdout": "6595ec4dfdc0d1b288c57f2223c1853bbb9968cd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "746f432f94c939143baee6ec88bc47b362052831",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "--",
+        "scripts/proofs/source-collaboration.mjs",
+        "scripts/proofs/source-collaboration-build.mjs",
+        "scripts/proofs/source-collaboration-fixtures.mjs",
+        "scripts/proofs/source-collaboration-ownership.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "746f432f94c939143baee6ec88bc47b362052831:scripts/proofs/source-collaboration.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "d00c22631d33cc6b8d0fdb40ab52e46ef9417c5d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:scripts/proofs/source-collaboration.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "d00c22631d33cc6b8d0fdb40ab52e46ef9417c5d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "746f432f94c939143baee6ec88bc47b362052831:scripts/proofs/source-collaboration-build.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "9bd2727b52895bded2c53e774377418b0f7ced6a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:scripts/proofs/source-collaboration-build.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "9bd2727b52895bded2c53e774377418b0f7ced6a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "746f432f94c939143baee6ec88bc47b362052831:scripts/proofs/source-collaboration-fixtures.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "8ad6851147c97cec4582fde0a5235f7b2c4d48d3\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:scripts/proofs/source-collaboration-fixtures.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "8ad6851147c97cec4582fde0a5235f7b2c4d48d3\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "746f432f94c939143baee6ec88bc47b362052831:scripts/proofs/source-collaboration-ownership.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "8dca9444eb35e2ae80c3b27fdb7a1c9b13be41d0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:scripts/proofs/source-collaboration-ownership.test.mjs"
+      ],
+      "exitCode": 0,
+      "stdout": "8dca9444eb35e2ae80c3b27fdb7a1c9b13be41d0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "--",
+        "packages/contracts",
+        "docs/proofs/ARCH-02-runtime-packet.md",
+        "docs/proofs/ARCH-02-implementation-packet.md",
+        "docs/source-protocol-v2.md",
+        "proofs/source-collaboration/README.md"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d:packages/contracts"
+      ],
+      "exitCode": 0,
+      "stdout": "8aaa4f02871cb0ab00cff3a42dabd5229ba60d7a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:packages/contracts"
+      ],
+      "exitCode": 0,
+      "stdout": "8aaa4f02871cb0ab00cff3a42dabd5229ba60d7a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d:docs/proofs/ARCH-02-runtime-packet.md"
+      ],
+      "exitCode": 0,
+      "stdout": "a5fe26ac4e720bb053ccf704430f3d31560e6a11\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:docs/proofs/ARCH-02-runtime-packet.md"
+      ],
+      "exitCode": 0,
+      "stdout": "a5fe26ac4e720bb053ccf704430f3d31560e6a11\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d:docs/proofs/ARCH-02-implementation-packet.md"
+      ],
+      "exitCode": 0,
+      "stdout": "fb7ba2c253fe49383c5671ed4b30e8e31de864a1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:docs/proofs/ARCH-02-implementation-packet.md"
+      ],
+      "exitCode": 0,
+      "stdout": "fb7ba2c253fe49383c5671ed4b30e8e31de864a1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d:docs/source-protocol-v2.md"
+      ],
+      "exitCode": 0,
+      "stdout": "ebf745e1a1f1f006f11ba9ec789c7023e225b859\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:docs/source-protocol-v2.md"
+      ],
+      "exitCode": 0,
+      "stdout": "ebf745e1a1f1f006f11ba9ec789c7023e225b859\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d:proofs/source-collaboration/README.md"
+      ],
+      "exitCode": 0,
+      "stdout": "465905636c7056f436f6d6aaed87e7f6b11174bd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:proofs/source-collaboration/README.md"
+      ],
+      "exitCode": 0,
+      "stdout": "465905636c7056f436f6d6aaed87e7f6b11174bd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "62675a6",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "--",
+        "delivery/board.json"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "62675a6:delivery/board.json"
+      ],
+      "exitCode": 0,
+      "stdout": "2a1718358fc2f0d70eb57fb967d4fded5c6152df\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743:delivery/board.json"
+      ],
+      "exitCode": 0,
+      "stdout": "2a1718358fc2f0d70eb57fb967d4fded5c6152df\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-status",
+        "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+        "366910d97fc32729c9cea0b5834a3032fa5a6743",
+        "--",
+        ".",
+        ":!delivery/evidence",
+        ":!proofs/source-collaboration/adapter/evidence"
+      ],
+      "exitCode": 0,
+      "stdout": "M\tdelivery/board.json\nM\tpackages/theia-source/src/browser/bulk.js\nM\tpackages/theia-source/src/browser/frontend-module.js\nA\tpackages/theia-source/src/browser/proof-observer.js\nM\tpackages/theia-source/src/browser/session.js\nA\tpackages/theia-source/test/proof-observer.test.mjs\nA\tpackages/theia-source/test/semantic-updates.test.mjs\nM\tproofs/source-collaboration/adapter/.gitattributes\nM\tproofs/source-collaboration/adapter/README.md\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "limitations": [
+    "No runtime check, component test or broad suite was rerun in this continuity pass. Independent component reports carry their precise execution boundaries.",
+    "No Docker, source-service, database, Hocuspocus, browser, provider or Q fixtures operated. No source or delivery-board writes.",
+    "Actual Q results, failed-run reconciliation, mutant detection and ownership cleanup must be independently reviewed before any ARCH-02 gate acceptance."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "reason": "stale_source",
+  "rejected": null,
+  "rendered": {
+    "fixture-1": "# Collaborative source proof\n\nThis directory is the read-only projection of committed shared source.\n",
+    "fixture-8": "",
+    "fixture-6": "",
+    "fixture-7": "first",
+    "file-109f5919-a7e4-4ef3-ab95-395551c6463f": "created atomically\n",
+    "file-fb95a98e-baac-4c62-a6b6-577b3650d8a2": "batch_248817616cf3\nedit base\n",
+    "file-bd99a624-3703-4ad4-9d8c-85bfc88f0a03": "rename base\n",
+    "file-e106e118-a1b4-4d12-b3b9-1292cff9e065": "single base\n",
+    "fixture-9": "export const bom = \"yes\";\n",
+    "fixture-4": "// atomic_248817616cf3\nimport { greeting } from \"./identity\";\nexport const message = greeting.text;\n",
+    "fixture-5": "// Q_B_248817616cf3 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_248817616cf3 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+    "fixture-3": "// atomic_248817616cf3\n// Q_B_248817616cf3 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_248817616cf3 👩🏽‍💻 café\n// before_save_248817616cf3\n// after_barrier_248817616cf3\nexport const qFormat_248817616cf3 = { one: 1, two: 2 };\n// formatter_peer_248817616cf3\n",
+    "fixture-2": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"node\",\n    \"strict\": true\n  },\n  \"include\": [\n    \"src/**/*.ts\"\n  ]\n}\n",
+    "file-9ba1ed05-3671-4835-beea-27ba9a9f3878": "delete base\n"
+  },
+  "operations": [],
+  "history": {
+    "fixture-3": {
+      "undo": [
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "barrier",
+          "reason": "Multi-file semantic undo is unsupported"
+        }
+      ],
+      "redo": [],
+      "lineage": "801efe1f-b066-49cc-befa-030e9ee1cb2f",
+      "busy": false
+    },
+    "fixture-5": {
+      "undo": [
+        {
+          "kind": "text"
+        }
+      ],
+      "redo": [],
+      "lineage": "801efe1f-b066-49cc-befa-030e9ee1cb2f",
+      "busy": false
+    },
+    "fixture-4": {
+      "undo": [
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "barrier",
+          "reason": "Multi-file semantic undo is unsupported"
+        }
+      ],
+      "redo": [],
+      "lineage": "801efe1f-b066-49cc-befa-030e9ee1cb2f",
+      "busy": false
+    },
+    "file-e106e118-a1b4-4d12-b3b9-1292cff9e065": {
+      "undo": [],
+      "redo": [
+        {
+          "kind": "text"
+        }
+      ],
+      "lineage": "67239d4b-d5c3-4c92-ba92-870885753e9b",
+      "busy": false
+    },
+    "file-bd99a624-3703-4ad4-9d8c-85bfc88f0a03": {
+      "undo": [
+        {
+          "kind": "barrier",
+          "reason": "Multi-file semantic undo is unsupported"
+        }
+      ],
+      "redo": [],
+      "lineage": "a3da2329-5a0d-4677-91ca-a2cfa13e10fa",
+      "busy": false
+    },
+    "file-9ba1ed05-3671-4835-beea-27ba9a9f3878": {
+      "undo": [
+        {
+          "kind": "barrier",
+          "reason": "Multi-file semantic undo is unsupported"
+        }
+      ],
+      "redo": [],
+      "lineage": "fe8c67ea-19eb-45e9-8855-9ddc56f9cd20",
+      "busy": false
+    },
+    "file-fb95a98e-baac-4c62-a6b6-577b3650d8a2": {
+      "undo": [
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "barrier",
+          "reason": "Multi-file semantic undo is unsupported"
+        }
+      ],
+      "redo": [],
+      "lineage": "8617e9ca-9ee7-483e-b946-edf5e5792453",
+      "busy": false
+    },
+    "file-109f5919-a7e4-4ef3-ab95-395551c6463f": {
+      "undo": [
+        {
+          "kind": "barrier",
+          "reason": "Multi-file semantic undo is unsupported"
+        }
+      ],
+      "redo": [],
+      "lineage": "837a1fa5-fa85-4429-89f1-bcae19c907f7",
+      "busy": false
+    }
+  },
+  "at": 1795820212599
+}

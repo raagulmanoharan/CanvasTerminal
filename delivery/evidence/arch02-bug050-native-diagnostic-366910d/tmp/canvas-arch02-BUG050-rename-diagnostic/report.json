@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03",
+    "A02-04",
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "omittedPreparedGroups": [],
+  "startedAt": "2026-11-27T23:08:55.419Z",
+  "sourceDirty": false,
+  "result": "observed_native_rename_errors",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-f15e0c043e",
+  "origin": "http://arch02-f15e0c043e.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:96f43d53bc768397b7148f6f10c3d7da729376b6a92adbc0ff31510109819fce",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:6fafc069595f12dfd85899237cdbe05c57e303d03bbf0fb15ec92eccf2427023",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:c7fa3efff5b19d4df78d36c600f4ccce074a9bf2bbeae766b6f7a66007f9e7b9",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    }
+  },
+  "sourceContextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3",
+  "runnerSha256": "87400d07a7bd66a63233277d190976776c5abb802ec606e4bece12de35769f56",
+  "checks": [],
+  "browserErrors": [
+    {
+      "principal": "alice",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943696,
+      "message": "Model is disposed!\n\nError: Model is disposed!",
+      "stack": "Error: Model is disposed!\n\nError: Model is disposed!\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:90940:23"
+    },
+    {
+      "principal": "alice",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943698,
+      "message": "Model is disposed!\n\nError: Model is disposed!",
+      "stack": "Error: Model is disposed!\n\nError: Model is disposed!\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:90940:23"
+    },
+    {
+      "principal": "alice",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943750,
+      "message": "unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt",
+      "stack": "Error: unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt\n    at DocumentsExtImpl.$acceptEncodingChanged (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:262129:13)\n    at RPCProtocolImpl.handleRequest (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243383:27)\n    at _RpcProtocol.requestHandler (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243365:85)\n    at _RpcProtocol.handleRequest (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236531:33)\n    at _RpcProtocol.handleMessage (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236420:16)\n    at file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236406:64\n    at file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156631:66\n    at CallbackList.invoke (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156638:18)\n    at _Emitter.fire (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156769:30)\n    at BatchingChannel.handleMessages (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243504:31)"
+    },
+    {
+      "principal": "bob",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943814,
+      "message": "Model is disposed!\n\nError: Model is disposed!",
+      "stack": "Error: Model is disposed!\n\nError: Model is disposed!\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:90940:23"
+    },
+    {
+      "principal": "bob",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943815,
+      "message": "Model is disposed!\n\nError: Model is disposed!",
+      "stack": "Error: Model is disposed!\n\nError: Model is disposed!\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:90940:23"
+    },
+    {
+      "principal": "bob",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943871,
+      "message": "unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt",
+      "stack": "Error: unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt\n    at DocumentsExtImpl.$acceptEncodingChanged (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:262129:13)\n    at RPCProtocolImpl.handleRequest (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243383:27)\n    at _RpcProtocol.requestHandler (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243365:85)\n    at _RpcProtocol.handleRequest (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236531:33)\n    at _RpcProtocol.handleMessage (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236420:16)\n    at file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236406:64\n    at file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156631:66\n    at CallbackList.invoke (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156638:18)\n    at _Emitter.fire (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156769:30)\n    at BatchingChannel.handleMessages (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243504:31)"
+    }
+  ],
+  "networkOperations": [
+    {
+      "principal": "alice",
+      "operationId": "op-ea2c5b6e-60dd-416a-8aff-4512173fdc3f",
+      "digest": "c209a9a6b4ce83f2c3ca9e2bb80a8132ccf6991535172348dc1e867d1d84cf0d",
+      "artifactPath": "source-append-request-0.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-c5571f51-2ce7-4bdc-9756-bcbe3c7e6c6a"
+      ],
+      "at": 1795820942370
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-273cb565-598f-4f7f-b868-a9543740c775",
+      "digest": "72a7c21c07ca78cc227ad97c44ee28f6dd6f24bcba4ee8615e6f4d9c96a92244",
+      "artifactPath": "source-append-request-1.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-c5571f51-2ce7-4bdc-9756-bcbe3c7e6c6a"
+      ],
+      "at": 1795820942967
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-9adb645e-6f0e-400e-9921-588c0aa7b505",
+      "digest": "67a17ceafbe2918d439a6d9e0f4abfbc35265eb3f6d0530509ccf984055f81ff",
+      "artifactPath": "source-append-request-2.json",
+      "kinds": [
+        "rename"
+      ],
+      "fileIds": [
+        "file-c5571f51-2ce7-4bdc-9756-bcbe3c7e6c6a"
+      ],
+      "at": 1795820943655
+    }
+  ],
+  "remainingGroups": [
+    "all actual negative-control executions",
+    "same-image scratch ownership/interruption regressions"
+  ],
+  "boundary": "One separately authorized native rename diagnostic on new task-only files. It does not reset/retry original A02-06 or advance acceptance. No manual reopen or undo occurred after rename.",
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  },
+  "browserPids": [
+    142727,
+    142877
+  ],
+  "observers": {
+    "alice": "q_c702a2f6143f_alice_bug050",
+    "bob": "q_c702a2f6143f_bob_bug050"
+  },
+  "beforeRenameErrorCount": 0,
+  "command": {
+    "done": true,
+    "result": {
+      "isApplied": true,
+      "snapshot": {
+        "observedAt": 1795820943767,
+        "openUris": [
+          "file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt"
+        ],
+        "documents": [
+          {
+            "path": "qa-bug050-c702a2f6143f.txt",
+            "uri": "file:///workspace/repo/qa-bug050-c702a2f6143f.txt",
+            "absent": true
+          },
+          {
+            "path": "qa-bug050-renamed-c702a2f6143f.txt",
+            "uri": "file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt",
+            "text": "single base\nlocal history c702a2f6143f\n",
+            "eol": 1,
+            "version": 1,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "plaintext"
+          }
+        ]
+      }
+    }
+  },
+  "bug": "BUG-050",
+  "newFile": {
+    "fileId": "file-c5571f51-2ce7-4bdc-9756-bcbe3c7e6c6a",
+    "oldPath": "qa-bug050-c702a2f6143f.txt",
+    "newPath": "qa-bug050-renamed-c702a2f6143f.txt"
+  },
+  "observedErrors": [
+    {
+      "principal": "alice",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943696,
+      "message": "Model is disposed!\n\nError: Model is disposed!",
+      "stack": "Error: Model is disposed!\n\nError: Model is disposed!\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:90940:23"
+    },
+    {
+      "principal": "alice",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943698,
+      "message": "Model is disposed!\n\nError: Model is disposed!",
+      "stack": "Error: Model is disposed!\n\nError: Model is disposed!\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:90940:23"
+    },
+    {
+      "principal": "alice",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943750,
+      "message": "unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt",
+      "stack": "Error: unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt\n    at DocumentsExtImpl.$acceptEncodingChanged (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:262129:13)\n    at RPCProtocolImpl.handleRequest (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243383:27)\n    at _RpcProtocol.requestHandler (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243365:85)\n    at _RpcProtocol.handleRequest (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236531:33)\n    at _RpcProtocol.handleMessage (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236420:16)\n    at file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236406:64\n    at file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156631:66\n    at CallbackList.invoke (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156638:18)\n    at _Emitter.fire (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156769:30)\n    at BatchingChannel.handleMessages (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243504:31)"
+    },
+    {
+      "principal": "bob",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943814,
+      "message": "Model is disposed!\n\nError: Model is disposed!",
+      "stack": "Error: Model is disposed!\n\nError: Model is disposed!\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:90940:23"
+    },
+    {
+      "principal": "bob",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943815,
+      "message": "Model is disposed!\n\nError: Model is disposed!",
+      "stack": "Error: Model is disposed!\n\nError: Model is disposed!\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at TextModel2._assertNotDisposed (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:167580:19)\n    at TextModel2.deltaDecorations (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:168554:16)\n    at FunctionDisposable._fn (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149041:24)\n    at FunctionDisposable.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93078:16)\n    at dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:92854:16)\n    at DisposableStore.clear (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93121:13)\n    at DisposableStore.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93105:16)\n    at MarkerDecorations.dispose (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:93192:23)\n    at MarkerDecorationsService2._onModelRemoved (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:149008:31)\n    at PauseableEmitter._deliver (http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:94303:22)\n    at http://arch02-f15e0c043e.ide.localhost:4342/bundle.js:90940:23"
+    },
+    {
+      "principal": "bob",
+      "phase": "automatic-reopen-observation",
+      "at": 1795820943871,
+      "message": "unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt",
+      "stack": "Error: unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt\n    at DocumentsExtImpl.$acceptEncodingChanged (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:262129:13)\n    at RPCProtocolImpl.handleRequest (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243383:27)\n    at _RpcProtocol.requestHandler (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243365:85)\n    at _RpcProtocol.handleRequest (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236531:33)\n    at _RpcProtocol.handleMessage (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236420:16)\n    at file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:236406:64\n    at file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156631:66\n    at CallbackList.invoke (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156638:18)\n    at _Emitter.fire (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:156769:30)\n    at BatchingChannel.handleMessages (file:///opt/canvas/apps/theia/lib/backend/plugin-host.js:243504:31)"
+    }
+  ],
+  "sourceHistory": {
+    "initialHead": 21,
+    "beforeRenameHead": 23,
+    "afterRenameHead": 24
+  },
+  "finalCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+  "sourceDirtyAfter": false,
+  "finishedAt": "2026-11-27T23:09:04.782Z"
+}

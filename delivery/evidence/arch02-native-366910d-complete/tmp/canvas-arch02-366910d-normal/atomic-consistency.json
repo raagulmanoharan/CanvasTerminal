@@ -1,0 +1,573 @@
+{
+  "revision": {
+    "id": "97d33df6-d136-47ea-ba91-173fa8a1685d",
+    "scope": {
+      "tenantId": "t-arch02-f15e0c043e",
+      "roomId": "r-arch02-f15e0c043e",
+      "workspaceId": "w-arch02-f15e0c043e"
+    },
+    "sequence": 13,
+    "writerEpoch": 1
+  },
+  "manifestHash": "a364c395ec92448cdd56d104dcdb56b4b1bc9c28b74a1cdfe046a571753bbe0b",
+  "projection": {
+    "schemaVersion": 2,
+    "scope": {
+      "tenantId": "t-arch02-f15e0c043e",
+      "roomId": "r-arch02-f15e0c043e",
+      "workspaceId": "w-arch02-f15e0c043e"
+    },
+    "sourceRevision": {
+      "id": "97d33df6-d136-47ea-ba91-173fa8a1685d",
+      "scope": {
+        "tenantId": "t-arch02-f15e0c043e",
+        "roomId": "r-arch02-f15e0c043e",
+        "workspaceId": "w-arch02-f15e0c043e"
+      },
+      "sequence": 13,
+      "writerEpoch": 1
+    },
+    "state": "ready",
+    "acknowledgment": {
+      "schemaVersion": 2,
+      "scope": {
+        "tenantId": "t-arch02-f15e0c043e",
+        "roomId": "r-arch02-f15e0c043e",
+        "workspaceId": "w-arch02-f15e0c043e"
+      },
+      "revision": {
+        "id": "97d33df6-d136-47ea-ba91-173fa8a1685d",
+        "scope": {
+          "tenantId": "t-arch02-f15e0c043e",
+          "roomId": "r-arch02-f15e0c043e",
+          "workspaceId": "w-arch02-f15e0c043e"
+        },
+        "sequence": 13,
+        "writerEpoch": 1
+      },
+      "manifestHash": "a364c395ec92448cdd56d104dcdb56b4b1bc9c28b74a1cdfe046a571753bbe0b",
+      "state": "projected"
+    }
+  },
+  "db": {
+    "head": 13,
+    "revision": {
+      "id": "97d33df6-d136-47ea-ba91-173fa8a1685d",
+      "scope": {
+        "roomId": "r-arch02-f15e0c043e",
+        "tenantId": "t-arch02-f15e0c043e",
+        "workspaceId": "w-arch02-f15e0c043e"
+      },
+      "sequence": 13,
+      "writerEpoch": 1
+    },
+    "manifest": [
+      {
+        "id": "fixture-1",
+        "eol": "lf",
+        "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+        "path": "README.md",
+        "bytes": 101,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      },
+      {
+        "id": "fixture-8",
+        "eol": "crlf",
+        "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "path": "bom-only.txt",
+        "bytes": 3,
+        "utf8Bom": true,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      },
+      {
+        "id": "fixture-6",
+        "eol": "crlf",
+        "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "empty-crlf.txt",
+        "bytes": 0,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      },
+      {
+        "id": "fixture-11",
+        "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+        "path": "lone-cr.txt",
+        "bytes": 7,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-10",
+        "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+        "path": "mixed.txt",
+        "bytes": 9,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-7",
+        "eol": "crlf",
+        "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+        "path": "no-newline-crlf.txt",
+        "bytes": 5,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      },
+      {
+        "id": "fixture-12",
+        "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+        "path": "repeated-bom.txt",
+        "bytes": 10,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-13",
+        "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+        "path": "sample.bin",
+        "bytes": 4,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-9",
+        "eol": "crlf",
+        "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+        "path": "src/bom.ts",
+        "bytes": 30,
+        "utf8Bom": true,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      },
+      {
+        "id": "fixture-4",
+        "eol": "lf",
+        "blob": "9862d9ea41b3116d9915162e1f11288aaa69146805f09e616a6af1533411697d",
+        "path": "src/consumer.ts",
+        "bytes": 100,
+        "utf8Bom": false,
+        "version": 2,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      },
+      {
+        "id": "fixture-5",
+        "eol": "crlf",
+        "blob": "bbf60eadaad1dcfbde0a23c64c26ca1aeb29a692ea3e749b390286826b87ed1d",
+        "path": "src/crlf.ts",
+        "bytes": 143,
+        "utf8Bom": false,
+        "version": 3,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      },
+      {
+        "id": "fixture-3",
+        "eol": "lf",
+        "blob": "a8c51e7141b0f3b75da332606af8d3490eb201bd66f0550cfa271907a1c810f3",
+        "path": "src/identity.ts",
+        "bytes": 295,
+        "utf8Bom": false,
+        "version": 11,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      },
+      {
+        "id": "fixture-2",
+        "eol": "lf",
+        "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+        "path": "tsconfig.json",
+        "bytes": 168,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "801efe1f-b066-49cc-befa-030e9ee1cb2f"
+      }
+    ],
+    "manifestHash": "a364c395ec92448cdd56d104dcdb56b4b1bc9c28b74a1cdfe046a571753bbe0b",
+    "commits": [
+      {
+        "sequence": 1,
+        "operationId": "seed-arch02-f15e0c043e",
+        "receipt": {
+          "revision": {
+            "id": "801efe1f-b066-49cc-befa-030e9ee1cb2f",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 1,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "seed-arch02-f15e0c043e"
+        },
+        "manifestHash": "d9c673e91d55f18769516044e3fbd265e9da5df040f3716af53149cff7bb5d5b"
+      },
+      {
+        "sequence": 2,
+        "operationId": "op-3f75f7eb-f8fe-457e-abc9-5c36b2887bb4",
+        "receipt": {
+          "revision": {
+            "id": "da94c736-38ee-4c5d-b44e-fcf7258ab40b",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 2,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-3f75f7eb-f8fe-457e-abc9-5c36b2887bb4"
+        },
+        "manifestHash": "8a96a7f73c1ffb380bb8572d41a65803756a2c03dfcd7a8e444478e22ac42dbd"
+      },
+      {
+        "sequence": 3,
+        "operationId": "op-fc18b9b1-05c5-4906-9e50-d8a5bb5826b3",
+        "receipt": {
+          "revision": {
+            "id": "37264d9e-00f7-4ee7-a7b7-46e07e1fe43b",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 3,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-fc18b9b1-05c5-4906-9e50-d8a5bb5826b3"
+        },
+        "manifestHash": "5a53ae64b49ae7f6e374a2de1c1db66aa90453c1a27ac62d8647fa63c8854c2b"
+      },
+      {
+        "sequence": 4,
+        "operationId": "op-d69fdd4d-20d5-4aac-9a87-96b993250920",
+        "receipt": {
+          "revision": {
+            "id": "29fd0ca7-471d-4eff-8e8e-f56e6a71cb7d",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 4,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-d69fdd4d-20d5-4aac-9a87-96b993250920"
+        },
+        "manifestHash": "f2170919077f02d59b417184f010e8df5b43f2ee84a12c768d56f1b93928d0bb"
+      },
+      {
+        "sequence": 5,
+        "operationId": "op-e1f2da35-57c5-459a-83c0-7132e3fe5ff6",
+        "receipt": {
+          "revision": {
+            "id": "7fe697d8-cb29-4e2b-88b8-afca4935e84c",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-e1f2da35-57c5-459a-83c0-7132e3fe5ff6"
+        },
+        "manifestHash": "0ca53d89fa01e5ce8eb699e651bd88c346d8ab5b6751570d12e8edc76646bb3d"
+      },
+      {
+        "sequence": 6,
+        "operationId": "op-1ac29850-dccf-404e-953c-5a35f6db4cce",
+        "receipt": {
+          "revision": {
+            "id": "ddf9fedb-1a33-4a49-af98-ce84e8abddc1",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 6,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-1ac29850-dccf-404e-953c-5a35f6db4cce"
+        },
+        "manifestHash": "0d270571e2b36618b8cd4550829f6bbb363789cf4cac40ddf29570817b2385a5"
+      },
+      {
+        "sequence": 7,
+        "operationId": "op-1d0466d6-83c3-4c61-8318-8a457a5f227d",
+        "receipt": {
+          "revision": {
+            "id": "df7ecd45-9f1d-4ddd-b1c5-2a65253962e0",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 7,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-1d0466d6-83c3-4c61-8318-8a457a5f227d"
+        },
+        "manifestHash": "a27ccf5d8addc4bf85f966a503119b258e8bd539e2c594283c03bd999f224378"
+      },
+      {
+        "sequence": 8,
+        "operationId": "op-862dd4ef-51bf-4452-8fa6-e8e07000e4d8",
+        "receipt": {
+          "revision": {
+            "id": "110ae8b8-eef8-46ab-a2d5-fb86eba61e35",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-862dd4ef-51bf-4452-8fa6-e8e07000e4d8"
+        },
+        "manifestHash": "4f23c42f50fd87cbd7407e02c9a6f2e77eea8551d69993a8ef6b9ea6822d3360"
+      },
+      {
+        "sequence": 9,
+        "operationId": "op-31a222a6-ad8b-4737-8061-27f595942c92",
+        "receipt": {
+          "revision": {
+            "id": "cca02ac8-91ec-4890-9314-40bc4cead834",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 9,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-31a222a6-ad8b-4737-8061-27f595942c92"
+        },
+        "manifestHash": "0ef2784e7fc84225bc77ce28e479767c5033c0ccfce2f36cf6b44a79cad0a5dd"
+      },
+      {
+        "sequence": 10,
+        "operationId": "op-8feadb19-4cd3-4837-8aec-d669b283f459",
+        "receipt": {
+          "revision": {
+            "id": "5dafdf17-8d58-4a3d-94b7-e1bee1c9e130",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 10,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-8feadb19-4cd3-4837-8aec-d669b283f459"
+        },
+        "manifestHash": "0b7d7d51265844e43e2ecf4d47ecebaebf12c19495d0020524de62e19fbf9d38"
+      },
+      {
+        "sequence": 11,
+        "operationId": "op-faa6cdb6-17ff-423e-b2a2-1a7012e2f2fa",
+        "receipt": {
+          "revision": {
+            "id": "8cfe14d2-2e0c-473e-beeb-426636a3d137",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 11,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-faa6cdb6-17ff-423e-b2a2-1a7012e2f2fa"
+        },
+        "manifestHash": "b3c371194c081825c4cd9c19349b91b7412781d714b48293101a2f3189cf193f"
+      },
+      {
+        "sequence": 12,
+        "operationId": "op-9a28f112-f0f0-40ea-872c-b72487a38211",
+        "receipt": {
+          "revision": {
+            "id": "a1217e44-fda5-4b33-9870-bd7c12db794a",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 12,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-9a28f112-f0f0-40ea-872c-b72487a38211"
+        },
+        "manifestHash": "49e4deea2d3a686cbe7b40cd40675b56b9b7dd7083d5201138d97afd1d3ef0ad"
+      },
+      {
+        "sequence": 13,
+        "operationId": "op-7e330c3a-6ac5-4719-b0dc-430ab9c9706d",
+        "receipt": {
+          "revision": {
+            "id": "97d33df6-d136-47ea-ba91-173fa8a1685d",
+            "scope": {
+              "roomId": "r-arch02-f15e0c043e",
+              "tenantId": "t-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 13,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-7e330c3a-6ac5-4719-b0dc-430ab9c9706d"
+        },
+        "manifestHash": "a364c395ec92448cdd56d104dcdb56b4b1bc9c28b74a1cdfe046a571753bbe0b"
+      }
+    ],
+    "outbox": 13
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "id": "fixture-1",
+      "sha256": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+      "bytes": 101,
+      "encoding": "utf8",
+      "eol": "lf",
+      "utf8Bom": false
+    },
+    {
+      "path": "bom-only.txt",
+      "id": "fixture-8",
+      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "bytes": 3,
+      "encoding": "utf8",
+      "eol": "crlf",
+      "utf8Bom": true
+    },
+    {
+      "path": "empty-crlf.txt",
+      "id": "fixture-6",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "encoding": "utf8",
+      "eol": "crlf",
+      "utf8Bom": false
+    },
+    {
+      "path": "lone-cr.txt",
+      "id": "fixture-11",
+      "sha256": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+      "bytes": 7,
+      "encoding": "binary"
+    },
+    {
+      "path": "mixed.txt",
+      "id": "fixture-10",
+      "sha256": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+      "bytes": 9,
+      "encoding": "binary"
+    },
+    {
+      "path": "no-newline-crlf.txt",
+      "id": "fixture-7",
+      "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+      "bytes": 5,
+      "encoding": "utf8",
+      "eol": "crlf",
+      "utf8Bom": false
+    },
+    {
+      "path": "repeated-bom.txt",
+      "id": "fixture-12",
+      "sha256": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+      "bytes": 10,
+      "encoding": "binary"
+    },
+    {
+      "path": "sample.bin",
+      "id": "fixture-13",
+      "sha256": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+      "bytes": 4,
+      "encoding": "binary"
+    },
+    {
+      "path": "src/bom.ts",
+      "id": "fixture-9",
+      "sha256": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+      "bytes": 30,
+      "encoding": "utf8",
+      "eol": "crlf",
+      "utf8Bom": true
+    },
+    {
+      "path": "src/consumer.ts",
+      "id": "fixture-4",
+      "sha256": "9862d9ea41b3116d9915162e1f11288aaa69146805f09e616a6af1533411697d",
+      "bytes": 100,
+      "encoding": "utf8",
+      "eol": "lf",
+      "utf8Bom": false
+    },
+    {
+      "path": "src/crlf.ts",
+      "id": "fixture-5",
+      "sha256": "bbf60eadaad1dcfbde0a23c64c26ca1aeb29a692ea3e749b390286826b87ed1d",
+      "bytes": 143,
+      "encoding": "utf8",
+      "eol": "crlf",
+      "utf8Bom": false
+    },
+    {
+      "path": "src/identity.ts",
+      "id": "fixture-3",
+      "sha256": "a8c51e7141b0f3b75da332606af8d3490eb201bd66f0550cfa271907a1c810f3",
+      "bytes": 295,
+      "encoding": "utf8",
+      "eol": "lf",
+      "utf8Bom": false
+    },
+    {
+      "path": "tsconfig.json",
+      "id": "fixture-2",
+      "sha256": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+      "bytes": 168,
+      "encoding": "utf8",
+      "eol": "lf",
+      "utf8Bom": false
+    }
+  ]
+}

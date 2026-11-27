@@ -1,0 +1,49 @@
+{
+  "scope": "Exact FileHistory class evaluated with real pinned Yjs UndoManager and an isolated deterministic receipt/replay fixture; no server/browser",
+  "sourcePath": "/tmp/canvas-arch02-adapter-draft-review/observed-src/packages/theia-source/src/browser/history.js",
+  "sourceSha256": "a393176ee88e0132fc55305f3061076b06246ccf87f5ce95661a9405fbee0e22",
+  "expected": "Undo R1 stays blocked after foreign same-value R2 even after local R3 and undo R3",
+  "blocked": false,
+  "final": {
+    "eol": "lf",
+    "eolRevision": "R5",
+    "lineage": "R0"
+  },
+  "events": [
+    {
+      "kind": "own-commit",
+      "revision": "R1",
+      "eol": "crlf",
+      "guard": "R0"
+    },
+    {
+      "kind": "peer-commit",
+      "revision": "R2",
+      "eol": "crlf"
+    },
+    {
+      "kind": "after-own-R1-continuation",
+      "fileEolRevision": "R2",
+      "lineage": "R1"
+    },
+    {
+      "kind": "own-commit",
+      "revision": "R3",
+      "eol": "lf",
+      "guard": "R2"
+    },
+    {
+      "kind": "own-commit",
+      "revision": "R4",
+      "eol": "crlf",
+      "guard": "R3"
+    },
+    {
+      "kind": "own-commit",
+      "revision": "R5",
+      "eol": "lf",
+      "guard": "R4"
+    }
+  ],
+  "error": null
+}

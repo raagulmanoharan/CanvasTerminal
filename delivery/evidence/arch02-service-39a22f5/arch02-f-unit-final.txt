@@ -1,0 +1,20 @@
+
+> @canvas/source-authority@0.1.0 test
+> node --test --test-isolation=none test/*.test.mjs
+
+✔ whole-structure validation accepts concurrent plain text deltas (42.593469ms)
+✔ same-value metadata, hidden deleted roots, rich text and undeclared deletions fail (32.255061ms)
+✔ unresolved descendants and unsupported logical formats are rejected (25.07314ms)
+✔ empty admitted files reconstruct an editable text root (15.844079ms)
+✔ new-file text must be collapsed into the final create blob (10.616903ms)
+✔ CAS rejects corruption under a digest without replacing immutable content (12.164822ms)
+✔ packed consumer and Hocuspocus use one physical Yjs constructor (0.819889ms)
+✔ a retained commit reserves later head growth, including an exact-cap old envelope (6303.475099ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6587.470337

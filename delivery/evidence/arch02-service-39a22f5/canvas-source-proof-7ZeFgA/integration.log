@@ -1,0 +1,29 @@
+✔ real bootstrap, strict proof authentication, viewer and cross-scope denial (208.810044ms)
+✔ one real atomic create retains LF, CRLF, BOM, empty, no-newline and opaque bytes (232.823053ms)
+✔ concurrent text merges, ordered durable receipts, same-ID retries and hidden metadata rejection (97.615712ms)
+✔ semantic text and structural changes commit atomically or leave no subset (82.207657ms)
+✔ EOL metadata races preserve peer text; version and formatting-revision guards reject stale undo (94.212284ms)
+✔ durable SSE/replay and real Hocuspocus Update/SyncStep2 mutation denial (211.626145ms)
+✔ membership revocation serializes with source admission in both DB lock orders (51.237653ms)
+✔ revocation terminates already-open SSE/Hocus sessions and blocks further reads (119.959605ms)
+✔ role plus version downgrade preserves source readers while removing all writes (106.643684ms)
+✔ blob admission serializes with completed and waiting revocation (45.403271ms)
+✔ partial-body expiry and transaction-start time cannot authorize a later append (1041.887203ms)
+✔ deleting a session before blob admission leaves only an unreferenced CAS object (18.883498ms)
+✔ real PostgreSQL permission failure returns no saved receipt or authoritative subset (107.134021ms)
+✔ strict byte admission and encoded commit limits fail before committing source (2824.061805ms)
+✔ binary replacement, tombstones and new-file collapse preserve the atomic writer envelope (142.978246ms)
+✔ saved receipt remains pending until the real database commit boundary (54.243039ms)
+✔ ordered durable replay splits whole commits at 128 and repairs a detached subscriber (2719.382963ms)
+✔ expired sessions close existing readers and forged projector identities cannot acknowledge (61.658213ms)
+✔ graceful restart restores durable state, resets projection authority, and keeps original receipts (74.572862ms)
+✔ a real near-cap commit remains replayable after later head growth (7176.1561ms)
+{"event":"sql-observation","commits":148,"outbox":148,"head":148,"manifestHash":"e4b40e50605159ed1c22376c621802b7e431f5016e767464e91fe791ef6e967a"}
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15628.832589

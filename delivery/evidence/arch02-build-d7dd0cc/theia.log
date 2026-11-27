@@ -1,0 +1,46 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.theia.session
+#1 transferring dockerfile: 2.90kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.22.1-bookworm@sha256:d862bb5d082c5ae0210ac07e8c0344cb8cf7bef6d78e9b8c50c179da923108ea
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [stage-0  1/14] FROM docker.io/library/node:24.22.1-bookworm@sha256:d862bb5d082c5ae0210ac07e8c0344cb8cf7bef6d78e9b8c50c179da923108ea
+#4 DONE 0.0s
+
+#5 [stage-0  2/14] RUN --mount=type=secret,id=proxy_ca,required=true --mount=type=secret,id=combined_ca,required=true NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'apt-get update && apt-get install -y --no-install-recommends python3 make g++ pkg-config libsecret-1-dev libx11-dev libxkbfile-dev && rm -rf /var/lib/apt/lists/*'
+#5 CACHED
+
+#6 [stage-0  3/14] WORKDIR /opt/canvas/apps/theia
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 751.64kB 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-0  4/14] RUN --mount=type=secret,id=proxy_ca,required=true --mount=type=secret,id=combined_ca,required=true NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'ln -s apps/theia /opt/canvas/theia'
+#8 DONE 11.5s
+
+#9 [stage-0  5/14] COPY packages/contracts /opt/canvas/packages/contracts
+#9 DONE 7.2s
+
+#10 [stage-0  6/14] COPY packages/source-runtime /opt/canvas/packages/source-runtime
+#10 ERROR: failed to prepare zsxn27u5ie305x3hwcyv2vnvl as 7lcxegmzgjcubo1oux5s4dt5f: symlink libgssapi_krb5.so.2.2 /home/dockerd/.local/share/docker/vfs/dir/7lcxegmzgjcubo1oux5s4dt5f/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2: no space left on device
+------
+ > [stage-0  6/14] COPY packages/source-runtime /opt/canvas/packages/source-runtime:
+------
+Dockerfile.theia.session:11
+--------------------
+   9 |     RUN --mount=type=secret,id=proxy_ca,required=true --mount=type=secret,id=combined_ca,required=true NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'ln -s apps/theia /opt/canvas/theia'
+  10 |     COPY packages/contracts /opt/canvas/packages/contracts
+  11 | >>> COPY packages/source-runtime /opt/canvas/packages/source-runtime
+  12 |     COPY packages/theia-source /opt/canvas/packages/theia-source
+  13 |     COPY apps/theia/package.json apps/theia/package-lock.json ./
+--------------------
+ERROR: failed to build: failed to solve: ResourceExhausted: failed to prepare zsxn27u5ie305x3hwcyv2vnvl as 7lcxegmzgjcubo1oux5s4dt5f: symlink libgssapi_krb5.so.2.2 /home/dockerd/.local/share/docker/vfs/dir/7lcxegmzgjcubo1oux5s4dt5f/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2: no space left on device

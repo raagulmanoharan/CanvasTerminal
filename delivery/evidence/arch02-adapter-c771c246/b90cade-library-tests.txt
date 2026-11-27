@@ -1,0 +1,31 @@
+✔ local forward EOL continuation cannot overwrite a later foreign replay break (3.731204ms)
+✔ local inverse continuation cannot advance a guard across a later foreign replay (0.349749ms)
+✔ successive local EOL undo and redo still follow their guarded lineage (0.343339ms)
+✔ per-file local text history excludes remote edits and retains semantic barriers (1.01146ms)
+✔ typing during an EOL inverse removes the operated entry and retains newer text history (0.818027ms)
+✔ typing during a redo stays above the completed EOL intent (0.381256ms)
+✔ a changed history top while flush awaits is rejected before applying an inverse (0.330009ms)
+✔ real patched plugin mirrors are both installed before first callback (2.015148ms)
+✔ same oracle detects stock per-file RPC mixed revision (0.299914ms)
+✔ invalid second model rejects before installing the first (0.355167ms)
+✔ invalid lifecycle state cannot leave an earlier document change installed (0.283429ms)
+✔ older save barrier preserves newer plugin dirty state; stock path is a negative control (0.241725ms)
+✔ CRLF view positions map to logical UTF-16 indexes with astral Unicode (0.232231ms)
+✔ reverse edits refer to one pre-event state and reject overlap/lone CR (0.08581ms)
+✔ replica display delta never splits surrogate pairs (0.083857ms)
+✔ canonical root is a path boundary, not a prefix (0.12575ms)
+✔ source-scoped disposed reference cannot remove a later model at reused URI (0.363891ms)
+✔ same reused-key oracle detects stock reference disposal behavior (0.123868ms)
+✔ ordered commit validates its exact committed replica, not optimistic or ahead raw sync (8.00694ms)
+✔ save watermark includes already-received operations and excludes later pending text (1.03105ms)
+✔ empty replay page must match the full installed revision identity (0.949667ms)
+✔ known snapshot head and buffered duplicate commit reject conflicting identities (1.237962ms)
+✔ advertised future heads constrain later pages, epochs and operation receipts (0.680088ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.66216

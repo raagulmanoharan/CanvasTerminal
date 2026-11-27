@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 54,
+  "revision": 55,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T21:05:39.292758+00:00",
+    "updatedAt": "2026-11-27T21:28:32.364412+00:00",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -905,7 +905,8 @@
       "acceptanceCriteria": [
         "Supported diagnostics, search, formatting and refactors use the collaborative source boundary.",
         "Language services consume coherent projected revisions and expose lag.",
-        "Resolve BUG-021 completion coordinates/result conversion or explicitly reject the unsupported public command with an independently reviewed support matrix; native UI completion remains required."
+        "Resolve BUG-021 completion coordinates/result conversion or explicitly reject the unsupported public command with an independently reviewed support matrix; native UI completion remains required.",
+        "Qualify compound text/EOL semantic WorkspaceEdits with atomic authority and coherent local history, or explicitly retain their reviewed unsupported-writer behavior in the product support matrix; ARCH-02 rejects this combination without side effects."
       ],
       "requiredChecks": [
         "acceptance:CID-202",
@@ -3195,7 +3196,7 @@
       "title": "A role/version downgrade invalidates authorized source readers",
       "severity": "S1",
       "owner": "F",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
       "sourceUncommitted": true,
       "environment": "Independent V source inspection of preserved draft; runtime reproduction/repair verification pending",
@@ -3218,14 +3219,15 @@
       "regressionScenario": "regression:BUG-028",
       "fixCommit": null,
       "verification": null,
-      "draftFinding": "SOURCE-DRAFT-01"
+      "draftFinding": "SOURCE-DRAFT-01",
+      "candidateFixCommit": "39a22f5a543c89a1972574bd86530177a6b80a8f"
     },
     {
       "id": "BUG-029",
       "title": "Blob workspace admission can race membership revocation",
       "severity": "S1",
       "owner": "F",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
       "sourceUncommitted": true,
       "environment": "Independent V source inspection of preserved draft; runtime reproduction/repair verification pending",
@@ -3248,14 +3250,15 @@
       "regressionScenario": "regression:BUG-029",
       "fixCommit": null,
       "verification": null,
-      "draftFinding": "SOURCE-DRAFT-02"
+      "draftFinding": "SOURCE-DRAFT-02",
+      "candidateFixCommit": "39a22f5a543c89a1972574bd86530177a6b80a8f"
     },
     {
       "id": "BUG-030",
       "title": "Future replay-head growth can strand an admitted near-limit commit",
       "severity": "S1",
       "owner": "F",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
       "sourceUncommitted": true,
       "environment": "Independent V source inspection of preserved draft; runtime reproduction/repair verification pending",
@@ -3278,14 +3281,15 @@
       "regressionScenario": "regression:BUG-030",
       "fixCommit": null,
       "verification": null,
-      "draftFinding": "SOURCE-DRAFT-03"
+      "draftFinding": "SOURCE-DRAFT-03",
+      "candidateFixCommit": "39a22f5a543c89a1972574bd86530177a6b80a8f"
     },
     {
       "id": "BUG-031",
       "title": "A retained request context outlives its server session at mutation admission",
       "severity": "S1",
       "owner": "F",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
       "sourceUncommitted": true,
       "environment": "Independent V source inspection of preserved draft; runtime reproduction/repair verification pending",
@@ -3308,7 +3312,69 @@
       "regressionScenario": "regression:BUG-031",
       "fixCommit": null,
       "verification": null,
-      "draftFinding": "SOURCE-DRAFT-04"
+      "draftFinding": "SOURCE-DRAFT-04",
+      "candidateFixCommit": "39a22f5a543c89a1972574bd86530177a6b80a8f"
+    },
+    {
+      "id": "BUG-032",
+      "title": "Plugin batch validator passes plain positions to a nominal Position API",
+      "owner": "I",
+      "severity": "S1",
+      "status": "closed",
+      "affectedCommit": "756b060cce028de6b2b1ff67b09db108565c6e8d",
+      "sourceUncommitted": true,
+      "environment": "Exact boundary and original execution provenance are retained in the referenced report; no architecture acceptance inferred",
+      "reproductionSteps": [
+        "Apply a valid two-document batch through the real DocumentsExtImpl receiver."
+      ],
+      "expected": "Valid staged batches install every mirror before notification.",
+      "observed": "Three real-class tests failed with Invalid argument; valid batches could not be installed. The receiver now constructs the actual pinned Position class.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-adapter-position/position-regression-before.json",
+        "delivery/evidence/arch02-adapter-position/position-regression-before.tap"
+      ],
+      "evidence": [
+        "EV-BUG-032-verification-b90cade"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-032",
+      "fixCommit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "verification": {
+        "actor": "V",
+        "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+        "result": "passed",
+        "evidenceId": "EV-BUG-032-verification-b90cade"
+      },
+      "closureBoundary": "Independently verified adapter library boundary; real two-browser integration remains pending."
+    },
+    {
+      "id": "BUG-033",
+      "title": "Source candidate admits create plus unbased edit of the new file",
+      "owner": "F",
+      "severity": "S1",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
+      "sourceUncommitted": true,
+      "environment": "Exact boundary and original execution provenance are retained in the referenced report; no architecture acceptance inferred",
+      "reproductionSteps": [
+        "Submit create plus edit of that new FileId in one source candidate."
+      ],
+      "expected": "New-file content must collapse into its final create blob; edit deltas must target pre-transaction live files.",
+      "observed": "Actual Yjs candidate/CAS regression accepted the forbidden batch. The prior source is explicitly reconstructed by reversing only the guard patch; original failing execution is retained.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-service-39a22f5/arch02-f-newfile-regression-before.txt",
+        "delivery/evidence/arch02-service-39a22f5/arch02-f-bug033-before/manifest.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-033",
+      "fixCommit": null,
+      "verification": null,
+      "candidateFixCommit": "39a22f5a543c89a1972574bd86530177a6b80a8f"
     },
     {
       "id": "BUG-034",
@@ -3422,6 +3488,101 @@
       "draftFinding": "ORCHESTRATION-DRAFT-04"
     },
     {
+      "id": "BUG-038",
+      "title": "Own receipt continuation overwrites an already-applied foreign EOL lineage break",
+      "owner": "I",
+      "severity": "S1",
+      "status": "closed",
+      "affectedCommit": "c771c246cac3e40d3e8c9ca3314842ecc0d69843",
+      "sourceUncommitted": false,
+      "environment": "Exact boundary and original execution provenance are retained in the referenced report; no architecture acceptance inferred",
+      "reproductionSteps": [
+        "changeEol and perform EOL receipt continuations"
+      ],
+      "expected": "Foreign R2 remains a break and undo R1 is rejected even after later local undo/redo.",
+      "observed": "Own R1 CRLF then foreign same-value R2 CRLF replay before R1 continuation leaves lineage R1. Local R3 LF and undo R3 transfer a fresh guard to R1; undo R1 then commits R5 LF across peer intent.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-adapter-c771c246/review-initial-c771c246.json",
+        "delivery/evidence/arch02-adapter-c771c246/eol-lineage-before.json"
+      ],
+      "evidence": [
+        "EV-BUG-038-verification-b90cade"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-038",
+      "fixCommit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "verification": {
+        "actor": "V",
+        "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+        "result": "passed",
+        "evidenceId": "EV-BUG-038-verification-b90cade"
+      },
+      "closureBoundary": "Independently verified adapter library boundary; real two-browser integration remains pending."
+    },
+    {
+      "id": "BUG-039",
+      "title": "Cross-message source revision conflicts are accepted",
+      "owner": "I",
+      "severity": "S1",
+      "status": "closed",
+      "affectedCommit": "c771c246cac3e40d3e8c9ca3314842ecc0d69843",
+      "sourceUncommitted": false,
+      "environment": "Exact boundary and original execution provenance are retained in the referenced report; no architecture acceptance inferred",
+      "reproductionSteps": [
+        "bootstrap, reconcile, checkKnown, receipt/replay identity maps"
+      ],
+      "expected": "Record snapshot, announced page-head, receipt and buffered-feed identities; reject conflicting known sequence/revision/operation identities across messages.",
+      "observed": "Empty replay page with same sequence and different revision ID or writer epoch is accepted and sets online=true. Feed duplicate at the known snapshot sequence with conflicting revision ID or manifest hash is ignored because snapshot identity is not retained in known.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-adapter-c771c246/review-initial-c771c246.json",
+        "delivery/evidence/arch02-adapter-c771c246/replay-identity-before.json"
+      ],
+      "evidence": [
+        "EV-BUG-039-verification-b90cade"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-039",
+      "fixCommit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "verification": {
+        "actor": "V",
+        "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+        "result": "passed",
+        "evidenceId": "EV-BUG-039-verification-b90cade"
+      },
+      "closureBoundary": "Independently verified adapter library boundary; real two-browser integration remains pending."
+    },
+    {
+      "id": "BUG-040",
+      "title": "Source image files copied with owner-only modes are unreadable by UID1000",
+      "owner": "F",
+      "severity": "S1",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "d5ed475d2844416adcf15d24f0d2f5e309b28711",
+      "sourceUncommitted": false,
+      "environment": "Exact boundary and original execution provenance are retained in the referenced report; no architecture acceptance inferred",
+      "reproductionSteps": [
+        "Build source Dockerfile directly from the committed workspace modes and run the recorded UID1000 module import smoke."
+      ],
+      "expected": "Direct builds from the observed source modes start as UID1000 and share the correct Yjs runtime.",
+      "observed": "Actual source image smoke exited1 reading a root-owned mode600 package.json. Dockerfile now assigns /app ownership before switching user.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-service-39a22f5/arch02-f-image-smoke.txt",
+        "delivery/evidence/arch02-service-39a22f5/arch02-f-handoff-39a22f5.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-040",
+      "fixCommit": null,
+      "verification": null,
+      "candidateFixCommit": "39a22f5a543c89a1972574bd86530177a6b80a8f"
+    },
+    {
       "id": "BUG-041",
       "title": "Committed gateway evidence omits ignored raw log artifacts",
       "severity": "S2",
@@ -3445,6 +3606,40 @@
       "regressionScenario": "regression:BUG-041",
       "fixCommit": null,
       "verification": null
+    },
+    {
+      "id": "BUG-042",
+      "title": "An awaited history operation removes newer typing from the dispatcher",
+      "owner": "I",
+      "severity": "S1",
+      "status": "closed",
+      "affectedCommit": "c771c246cac3e40d3e8c9ca3314842ecc0d69843",
+      "sourceUncommitted": false,
+      "environment": "Exact boundary and original execution provenance are retained in the referenced report; no architecture acceptance inferred",
+      "reproductionSteps": [
+        "perform entry selection and post-await stack update"
+      ],
+      "expected": "Recheck selection before dispatch and remove only the exact operated entry after receipt; keep later typing reachable and never resurrect invalidated redo arrays.",
+      "observed": "Selecting EOL undo then typing while flush or receipt continuation is held pushes a text entry. from.pop() removes that new text entry rather than the operated EOL entry. The old EOL entry remains and the next undo throws stale_source; B-base remains unchanged.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-adapter-c771c246/review-initial-c771c246.json",
+        "delivery/evidence/arch02-adapter-c771c246/history-typing-before.json"
+      ],
+      "evidence": [
+        "EV-BUG-042-verification-b90cade"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-042",
+      "fixCommit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "verification": {
+        "actor": "V",
+        "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+        "result": "passed",
+        "evidenceId": "EV-BUG-042-verification-b90cade"
+      },
+      "closureBoundary": "Independently verified adapter library boundary; real two-browser integration remains pending."
     }
   ],
   "evidence": [
@@ -10732,6 +10927,751 @@
           "sha256": "7a088fd6682b9bd2d68ca6b59cd7b33ec0534abb27a1172bef2412772d2c5fda"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-032-verification-b90cade",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-032",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "checks": [
+        "regression:BUG-032"
+      ],
+      "command": "Independent exact-package after probes,23 actual-library tests and28 pinned patch postimages; original before cases and verifier setup classification retained",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual pinned Yjs and Theia library classes with deterministic replay/await fixtures; no real source service or browser qualification",
+      "sourceDirty": false,
+      "sourceMode": "Exact committed package archive b90cade; excludes later Docker and private-variant changes",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/review-repair-b90cade-with-position.json",
+          "sha256": "780ad947b196ed43b731435e704e1b4580dd6ff9cd079d38b14d3b672b73d3c2"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-038-verification-b90cade",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-038",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "checks": [
+        "regression:BUG-038"
+      ],
+      "command": "Independent exact-package after probes,23 actual-library tests and28 pinned patch postimages; original before cases and verifier setup classification retained",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual pinned Yjs and Theia library classes with deterministic replay/await fixtures; no real source service or browser qualification",
+      "sourceDirty": false,
+      "sourceMode": "Exact committed package archive b90cade; excludes later Docker and private-variant changes",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/review-repair-b90cade-with-position.json",
+          "sha256": "780ad947b196ed43b731435e704e1b4580dd6ff9cd079d38b14d3b672b73d3c2"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-039-verification-b90cade",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-039",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "checks": [
+        "regression:BUG-039"
+      ],
+      "command": "Independent exact-package after probes,23 actual-library tests and28 pinned patch postimages; original before cases and verifier setup classification retained",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual pinned Yjs and Theia library classes with deterministic replay/await fixtures; no real source service or browser qualification",
+      "sourceDirty": false,
+      "sourceMode": "Exact committed package archive b90cade; excludes later Docker and private-variant changes",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/review-repair-b90cade-with-position.json",
+          "sha256": "780ad947b196ed43b731435e704e1b4580dd6ff9cd079d38b14d3b672b73d3c2"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-042-verification-b90cade",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-042",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "checks": [
+        "regression:BUG-042"
+      ],
+      "command": "Independent exact-package after probes,23 actual-library tests and28 pinned patch postimages; original before cases and verifier setup classification retained",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual pinned Yjs and Theia library classes with deterministic replay/await fixtures; no real source service or browser qualification",
+      "sourceDirty": false,
+      "sourceMode": "Exact committed package archive b90cade; excludes later Docker and private-variant changes",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/review-repair-b90cade-with-position.json",
+          "sha256": "780ad947b196ed43b731435e704e1b4580dd6ff9cd079d38b14d3b672b73d3c2"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH02-adapter-component-dossier-b90cade",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "b90cade77aee2126c770f8e7808f95cb74960572",
+      "checks": [
+        "component:source-adapter"
+      ],
+      "command": "Independent initial source review, actual before/after probes and committed repair review; full reports preserve executed checks and limitations",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Component library/decoder checks; no container/browser/architecture acceptance",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/after-check-enospc-classification.json",
+          "sha256": "4a52565ada7a7465e83075144e67f7703ada694ca54b9ff797305489390d885c"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/all-before-commit-match.json",
+          "sha256": "f14dcdac8da97107d43edccab37be47867aeec763bc13968d5c909e0997047d9"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/b90cade-command-results.json",
+          "sha256": "a2f7467005187b7eb414af7047c632f6226003fed689fd159c631a3707557d1b"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/b90cade-library-tests.txt",
+          "sha256": "aff200cfafc609ba10afaf4ebac843e4c1f94c4dfc74eab2c70bed1de3562eb0"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/baseline-tests.txt",
+          "sha256": "cf58ab4fc7c867d31152d96cc2c15acd43979d18d534c295efc798e79cb51fd6"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/before-commit-match.json",
+          "sha256": "1c868cafbdd79abf494496a2760434494bb6af20cd9c0d4427a20d5c16c47906"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/bug032-evidence-integrity.json",
+          "sha256": "14acc28e1e43b00cee77f2d136d2f7dc6bb4828ae88b794a3a8e77c355b18f7e"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/eol-lineage-after-b90cade.json",
+          "sha256": "fab81f7b7b8591ca2565505354375419c86f700946e046e34e3d05e8802901fb"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/eol-lineage-before.json",
+          "sha256": "2964b5f7c32d72aece0fbe814eea3c8fd1f0fdc7d754b19c7cdfd2470001e1bf"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/eol-lineage-probe.mjs",
+          "sha256": "818b089da2927daf4ea34bfce8f66352dd9f5597f89b21cfa5bd41e7047d3557"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/extraction.json",
+          "sha256": "a7d212de1168d838636f34212665810513698f6958555c66adc979ef533079d6"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/.gitignore",
+          "sha256": "bfb16fc2dc3b7f24e20981aa586e31d66293c81eb7c2e5d0a9bbb252b13c6271"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/package.json",
+          "sha256": "b14ef7694c0965df51a52916204e0a2f469f28c0560c78a063fa4ea42e3e505b"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/patches/NOTICE.md",
+          "sha256": "979ac08a39e3b5141eb78049293cb825932aae7260e7b8644efe8a979d8e393a"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/patches/apply.mjs",
+          "sha256": "798945c9e0723b01cf87fcd1b9e00a9d0cf9375a46035c7a2f5c505421570b22"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/patches/generate.mjs",
+          "sha256": "9b840481f7f879a44de9973582317a392cec21c27e53b86537ad453a7a057d78"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/patches/manifest.json",
+          "sha256": "806c8211f72eb32a8893a8705a7b9f3c841db7d1ba19020bdd7a7909ec52051f"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/patches/publication-receiver.js",
+          "sha256": "b34e33e430c8cbc65a847ea0049a2e0352b450d458c702cddf41ef6e235394c0"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/bulk.js",
+          "sha256": "cbb3eeac23b09db7f57c2700ca81519bc1c60033dce87dd06ef39e14cad2ecd9"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/file-service.js",
+          "sha256": "06097182a805a66edf11757fdc7ae6b22b155847b90dc945e2902fc5cd038f6f"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/frontend-module.js",
+          "sha256": "76cf6f928c5f3ad7c4ca8797cc8cd4b8b323a89a9601ad91bf51f42e5433533d"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/history.js",
+          "sha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/lifecycle.js",
+          "sha256": "86ac205590ad5c740c8984ebfae83ea322ef1c1113d6a00c2e3eb3d9d6dfe5aa"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/model.js",
+          "sha256": "a5f697caf93e5106f4634a44869622402cfe78870c13043905f9f307529a6443"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/pending-store.js",
+          "sha256": "540dad125a789dfef52489c5a4cf6eaa30c655513043e0480c1992eaa4f530c5"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/proof-controls.js",
+          "sha256": "194aac8a86edda74df68f1a933630bfb7bb4b9b56477d03ff0bb86319398e957"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/publication.js",
+          "sha256": "520685b21564d13dc12d62f87611f2b91e4257eafc2da579251fbbaa6f5a2107"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/browser/session.js",
+          "sha256": "6fb50757cafc61b72c3a3dba21118245fe28cc667a11afaae2e27b5f804ac396"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/common/positions.js",
+          "sha256": "6ed332bf80fe7489a5867d29395f20d03f2a8b353d102cdafc8806465ac2c0c8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/src/node/backend-module.js",
+          "sha256": "7b05be70d37f6b2a06d1102b59edac97239ae2ca19cbb00901e7c13587c203e7"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/test/history.test.mjs",
+          "sha256": "3cce1cda2279a83ccf9f282488eccd6d77c6ef3211b4dd7d7e128877922ac281"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/test/plugin-publication.test.mjs",
+          "sha256": "fb2b09c5b6831b42002774a98615c8994bb6f2c190e78d222875b2fca0dd78fa"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/test/positions.test.mjs",
+          "sha256": "ce5af55b92033866c537dda05d93e074a6b475bd3cec97543dcaa1ecb54da299"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/test/reference-lifecycle.test.mjs",
+          "sha256": "4ea536714b44090c13f51fdcee9a55296a6be5fb816d245b442095d8338d6876"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/exact-b90cade/packages/theia-source/test/replicas.test.mjs",
+          "sha256": "72981a0c5a732b91197c7c4f67a2b26ba810fba2a4662aa243334c01b9a950be"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/history-typing-after-b90cade.json",
+          "sha256": "7e84986104b1e0c7f07a2b4fdfcd5717eaf437f5635c1cff6a5c194d3334c5ee"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/history-typing-before.json",
+          "sha256": "0409d900cd0acc70d4123dbca66985b289766fe971e759b5d7405fa291dd2520"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/history-typing-probe.mjs",
+          "sha256": "8405607f9b942332bbb1eb781d53ac7a3569f9db1f5ad4f44561d109c995a6de"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/apps/theia/Dockerfile",
+          "sha256": "ee9cda4225de6f65cfc486983473d3f881601403ec8eb3ab4265f172da863393"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/apps/theia/esbuild.mjs",
+          "sha256": "3489e5533202ac50a3d4a5f672faa8ebb95661a14fbbac077de19973d81e4b66"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/apps/theia/package.json",
+          "sha256": "84a4ffeb30843d9abe7a1d9c6a15f004d9c996ef317033561f9f1b7be95228e1"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/apps/theia/source-entrypoint.mjs",
+          "sha256": "bf92708793f637e4757558c47e890d919532ed0940ed96c3b995d1b85be8c696"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/package.json",
+          "sha256": "b14ef7694c0965df51a52916204e0a2f469f28c0560c78a063fa4ea42e3e505b"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/patches/NOTICE.md",
+          "sha256": "979ac08a39e3b5141eb78049293cb825932aae7260e7b8644efe8a979d8e393a"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/patches/apply.mjs",
+          "sha256": "798945c9e0723b01cf87fcd1b9e00a9d0cf9375a46035c7a2f5c505421570b22"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/patches/generate.mjs",
+          "sha256": "9b840481f7f879a44de9973582317a392cec21c27e53b86537ad453a7a057d78"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/patches/manifest.json",
+          "sha256": "806c8211f72eb32a8893a8705a7b9f3c841db7d1ba19020bdd7a7909ec52051f"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/patches/publication-receiver.js",
+          "sha256": "b34e33e430c8cbc65a847ea0049a2e0352b450d458c702cddf41ef6e235394c0"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/bulk.js",
+          "sha256": "cbb3eeac23b09db7f57c2700ca81519bc1c60033dce87dd06ef39e14cad2ecd9"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/file-service.js",
+          "sha256": "06097182a805a66edf11757fdc7ae6b22b155847b90dc945e2902fc5cd038f6f"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/frontend-module.js",
+          "sha256": "76cf6f928c5f3ad7c4ca8797cc8cd4b8b323a89a9601ad91bf51f42e5433533d"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/history.js",
+          "sha256": "a393176ee88e0132fc55305f3061076b06246ccf87f5ce95661a9405fbee0e22"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/lifecycle.js",
+          "sha256": "86ac205590ad5c740c8984ebfae83ea322ef1c1113d6a00c2e3eb3d9d6dfe5aa"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/model.js",
+          "sha256": "a5f697caf93e5106f4634a44869622402cfe78870c13043905f9f307529a6443"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/pending-store.js",
+          "sha256": "540dad125a789dfef52489c5a4cf6eaa30c655513043e0480c1992eaa4f530c5"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/proof-controls.js",
+          "sha256": "35732374a1256af723dd470ae9b1be84a53228c6f67142e80cab361d5f012627"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/publication.js",
+          "sha256": "520685b21564d13dc12d62f87611f2b91e4257eafc2da579251fbbaa6f5a2107"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/browser/session.js",
+          "sha256": "ce037daf37882ba6aeb6d59286013fc5564208ed065b1f31d5c30ca1c0491467"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/common/positions.js",
+          "sha256": "6ed332bf80fe7489a5867d29395f20d03f2a8b353d102cdafc8806465ac2c0c8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/src/node/backend-module.js",
+          "sha256": "7b05be70d37f6b2a06d1102b59edac97239ae2ca19cbb00901e7c13587c203e7"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/test/plugin-publication.test.mjs",
+          "sha256": "fb2b09c5b6831b42002774a98615c8994bb6f2c190e78d222875b2fca0dd78fa"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/test/positions.test.mjs",
+          "sha256": "ce5af55b92033866c537dda05d93e074a6b475bd3cec97543dcaa1ecb54da299"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/test/reference-lifecycle.test.mjs",
+          "sha256": "4ea536714b44090c13f51fdcee9a55296a6be5fb816d245b442095d8338d6876"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/observed-src/packages/theia-source/test/replicas.test.mjs",
+          "sha256": "084f0bea3157267b4f60e03bc34112055f704b67b59b15c0a3efdfa787298627"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/probe-harness-initial-import-failure.json",
+          "sha256": "7c90cfefd2848d8754822f2ce267ef19d746022bdb8692230cf5dc1471ba4fdb"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/replay-identity-after-b90cade.json",
+          "sha256": "6dffc535f88fdde11241b1f628411c2795b4ed21ed2570d603c3194e15aae04b"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/replay-identity-before-v2.json",
+          "sha256": "bb46b807d3bf31cdd615f1420715b82bd4d25b478d0575a087d9136ecb8fc107"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/replay-identity-before.json",
+          "sha256": "bb46b807d3bf31cdd615f1420715b82bd4d25b478d0575a087d9136ecb8fc107"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/replay-identity-probe-v2.mjs",
+          "sha256": "b7ff9e91a241f3ec77d03f7827b868e6734c905d2227903081da2deacecd3831"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/replay-identity-probe.mjs",
+          "sha256": "e2a69bb1203548c9f0e582ad4aefa60f0fa3c8b007149c9f4c13c95269b0ca66"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/review-initial-c771c246.json",
+          "sha256": "71776a5b5821bc6f73db2b9eb0ef127d8c159344010971b44e8576a84b7a56b5"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/review-repair-b90cade-with-position.json",
+          "sha256": "780ad947b196ed43b731435e704e1b4580dd6ff9cd079d38b14d3b672b73d3c2"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/review-repair-b90cade.json",
+          "sha256": "530abafbab39e11a31cd98ed47d7fca03e03a002f617ebbbb0a7cc48bcf465db"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-c771c246/source-manifest.json",
+          "sha256": "f07cecbf284a400b971a5853fe81effef83b8d5d432d19f699e96c288657ab42"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-position/position-regression-after.json",
+          "sha256": "ee8f120571f38fbe37c99a8e01ecbcb93ebab6b5475c0c720561b605ae7914c8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-position/position-regression-after.tap",
+          "sha256": "2a4e45786d05298ac5e0f9442446a3f2b45af3b2a60bf0bc2909ed4e8ed75d50"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-position/position-regression-before.json",
+          "sha256": "2bceb14a65fdc40c79c250b948283d4d587db9b28fd7df6ec22c68525aa30a8e"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-position/position-regression-before.tap",
+          "sha256": "c46c573939ec9e9a0170125271c14c5786df0b2d3c5ef286e58465612dad3fb4"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH02-source-builder-39a22f5",
+      "cardId": "ARCH-02",
+      "actor": "F",
+      "kind": "check",
+      "commit": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+      "checks": [
+        "component:source-authority"
+      ],
+      "command": "Builder real PostgreSQL20-case proof,8 unit tests, shared6 groups, types, root73 and source image smoke; exact commands in handoff",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual PG18.7/HTTP/SSE/Hocuspocus/CAS/projector; builder-produced evidence, not independent acceptance",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-bug033-before/candidate.js",
+          "sha256": "eb60ce4ef1068aca2f05f44989afed14844a6f8354a3abbd1e5ca1e8bcf61c5d"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-bug033-before/candidate.test.mjs",
+          "sha256": "f86acf46c3e0750b6a3b45a90433020444d5ecb8005ecbd94b60b628947c90f9"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-bug033-before/manifest.json",
+          "sha256": "6a9b04d030b7561319142f5672072cfbba4d4cafdf4df87608297da8ac8c4a66"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-candidate-first-detail.txt",
+          "sha256": "78aed8112cb1265d70af0d76ab574217b162b41e5e6834f95a459dc744037ecf"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-check-committed.txt",
+          "sha256": "86024bbf99f1583428902a45c0b491bc711ff78b64dfc6facd722eba3c04bd2e"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-check-network-enabled.txt",
+          "sha256": "00872b6cb0901b82bd55958a6849cb196cef1248e50e1e16c0833ca2d8234307"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-docker-committed.txt",
+          "sha256": "ca64fb5568eda73e385fe72bc5cd537f36b928102f70bde7f3bb58a85539eeb1"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-docker-ownership-fixed.txt",
+          "sha256": "b70771472c132aab4ccf3015b08472d4b23c5f466d1cd6482cf6b7f869413159"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-handoff-39a22f5.json",
+          "sha256": "5e688905eea0f88dace39c1f748f2857fcf0f38c16ddfc37b5a977c5f8998126"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-image-smoke-fixed.txt",
+          "sha256": "cb00e16699630f84160241b3cd69f33e937ee4426917e974222d99968b7fef94"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-image-smoke.txt",
+          "sha256": "43cdf082b615af2ab9db85dc0386ab31a5e51290527fa9ef228d6e2a7f1b7df0"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-newfile-regression-after.txt",
+          "sha256": "e687c8dc9e371c3b685449c900c115cf0156acfe9e7f7048754b05c9968e6359"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-newfile-regression-before.txt",
+          "sha256": "0899a1cb19cc874476bd6b5283432ef3866400e7279ad47273ff749eac36e90d"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-shared-groups-final.txt",
+          "sha256": "324e538e6f16dfc9ed90281b8ba27017f65131b0dcd3f8e10b1ec4cdf80a19ac"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-types-final.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-unit-corrected.txt",
+          "sha256": "79a8fe9c7fd668f7ab1979ad319e6e1cb74536d3e6355ee3406fb731e21a13d1"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-unit-final.txt",
+          "sha256": "0f6eb9cc12c1b608330681d94b8697023a6cf99d462954f2d1c1dd5ac365afcf"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/arch02-f-unit-first.txt",
+          "sha256": "baf5196f09824f73deee41d96582070283b90977cb09010914c06be69c9f0282"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/canvas-arch02-service-draft-review/review.json",
+          "sha256": "62ef34506afc391cf9b53ed0e65f102ebe9fdb5df56ec346cb83fc2bb88fffa3"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/canvas-source-proof-7ZeFgA/integration.log",
+          "sha256": "51dcec0d40cdd300131f789d079a59dc49fe9e2946f17a1a88e6465d99550d16"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/canvas-source-proof-7ZeFgA/owned.json",
+          "sha256": "0d877c1260b9df6af63d43c5011d8622af685002b2ea08af10e4ed95d1dc7bca"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/canvas-source-proof-7ZeFgA/postgres.log",
+          "sha256": "208002c65784ae9f28272702e49d96e052c17955c886455a66d3448b9d1a40c1"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/canvas-source-proof-7ZeFgA/runtime-observations.json",
+          "sha256": "720a2b028168e103430ecb555ee795e980a6455930b635fa9a541e2cd46793b4"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/canvas-source-proof-7ZeFgA/source-evidence.json",
+          "sha256": "1dc61f8348bfadbe0a145ca3484569409e717cc63f2392c331eb63fc35d42b6a"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/canvas-source-proof-7ZeFgA/sql-observations.json",
+          "sha256": "e0a335002ef69a1355f9fb1f76edb8057ca73a611ef049f7e6ef10d4bb415663"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/index.json",
+          "sha256": "08e495c4460cfb25761f3b96e8db4564e7928b9b476953e5f55c1c9b524ee70b"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/review-39a22f5.json",
+          "sha256": "e857712dc13046e1e05e80952d987d8327f32e9e25c5ffa7a682028353f0cff3"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/supporting-review/review.json",
+          "sha256": "dfbe8d6380f32fbd395d5ce5563469e3b34aa5abcdb73352323acdc89d4f6315"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/supporting-review/review.md",
+          "sha256": "7f4f7d6506dd37c67a1b9167f67045914cb184fcd58fa2d1c79cedac428f9754"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-39a22f5/supporting-review/source-manifest.json",
+          "sha256": "bc14cddabdddf1e4d3e5253e2c99ad351d7ea29636e775f6f2600c7beb4762ac"
+        }
+      ]
+    },
+    {
+      "id": "EV-arch02-build-7a79360",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "check",
+      "commit": "7a7936019783f2484cd7492ffa85b0510ccdd2fe",
+      "checks": [
+        "build:source-proof"
+      ],
+      "command": "node scripts/proofs/source-collaboration-build.mjs; retained source manifest, exact Dockerfiles/ignore policies, separate image logs and process results",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual Docker VFS on managed Linux, Node24.22.1; initial ENOSPC failures retained; third build completes all3 images. No runtime acceptance inferred.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-7a79360/Dockerfile.source.used",
+          "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-7a79360/Dockerfile.theia.used",
+          "sha256": "95814fd12a6f5e9478fbafb5ae2c283938aeb080d5c55ac0844a6b72eab774a5"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-7a79360/result.json",
+          "sha256": "63e3f620b35129ab992d8ed24f0b987aa9c751008f7c8c350896c2aff001e43d"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-7a79360/result.partial.json",
+          "sha256": "179a32d6d2c2a172e54e79cd60687efc71441f561ff21e8ff7bfb7967371a8b2"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-7a79360/source-manifest.json",
+          "sha256": "3bc91f8fe68fb1b816ca9d462d7ef5b2e16d3aff642ddab9042028d93e812f6d"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-7a79360/source.log",
+          "sha256": "77569b10f74278780c6367eb0d9177488591cdf16e23628b70af7a90096fd8a4"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-7a79360/theia.log",
+          "sha256": "fcd5c35e08feb9719fb2f611f3f8a6d512b1e5e11cf5ed5a44e57b8f84b5d72f"
+        }
+      ]
+    },
+    {
+      "id": "EV-arch02-build-d7dd0cc",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "check",
+      "commit": "d7dd0ccb2237aea7888e5258c1e3694a3f3a702c",
+      "checks": [
+        "build:source-proof"
+      ],
+      "command": "node scripts/proofs/source-collaboration-build.mjs; retained source manifest, exact Dockerfiles/ignore policies, separate image logs and process results",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual Docker VFS on managed Linux, Node24.22.1; initial ENOSPC failures retained; third build completes all3 images. No runtime acceptance inferred.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-d7dd0cc/Dockerfile.source.used",
+          "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-d7dd0cc/Dockerfile.theia.used",
+          "sha256": "7148feee1796452622cb0c2edb293f07dac4666ac8eb36bb3a1a63621df98ff6"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-d7dd0cc/result.json",
+          "sha256": "dc6a509909d5ed393580ae5938549e84ec6d1320f66383bbf5816fddaa9061da"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-d7dd0cc/result.partial.json",
+          "sha256": "2e5dc73de572d2b305a1bf58e55cdbf6a509af3381e2d643430fc0605e7b6070"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-d7dd0cc/source-manifest.json",
+          "sha256": "3aafdfdf96ab642f4ebf64762b49fa14dbcb859385b288c19f997335dde7ced0"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-d7dd0cc/source.log",
+          "sha256": "d46c7d40d2b5407cd48661440f160fb9ba256669bc05547164afd1d763c1702d"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-d7dd0cc/theia.log",
+          "sha256": "8ea7c5225b1954fc4b73a30dbb0fac5f394796915c289d60d67b762fc29ef522"
+        }
+      ]
+    },
+    {
+      "id": "EV-arch02-build-0ecec03",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "check",
+      "commit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+      "checks": [
+        "build:source-proof"
+      ],
+      "command": "node scripts/proofs/source-collaboration-build.mjs; retained source manifest, exact Dockerfiles/ignore policies, separate image logs and process results",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual Docker VFS on managed Linux, Node24.22.1; initial ENOSPC failures retained; third build completes all3 images. No runtime acceptance inferred.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/Dockerfile.gateway.used",
+          "sha256": "0c5d331a609a5d304d9138bef50c7d712961a8e127f9acee6a3516ad418f1264"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/Dockerfile.source.ignore.used",
+          "sha256": "8843559f22f679383f61934fadf09bb48220377fe9b78082788bb1d7da741f57"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/Dockerfile.source.used",
+          "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/Dockerfile.theia.ignore.used",
+          "sha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/Dockerfile.theia.used",
+          "sha256": "cb7b490e74739d47a12f8ad8bc50b068de489ae00cfe7431aec6ec146c2d9744"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/gateway.log",
+          "sha256": "48d3fda1746c4c7ce56f5bf28b2185067125e9be05996481f53aaeb3a6286b1d"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/result.json",
+          "sha256": "f3733d25c9218ec2992475ea3324e99c3817f667957a12a4c713dc66d8754bf5"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/result.partial.json",
+          "sha256": "3b2d3357bfee6ed68a069eaaffc3e2dedd1ce139a91c8d2aa54eaf6db889c145"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/source-manifest.json",
+          "sha256": "5bab8fbaaa0fc7adcf91b2cf049b78bd0c58e8e61a2a72bcf066c38628af84cd"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/source.log",
+          "sha256": "3c99742f25582ad90511adb0dda3dd5d2cc4accc8f46f5f874e3f8e36a91d394"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-0ecec03/theia.log",
+          "sha256": "1e3a15ec3d566f8f5c6b37bbb79d360b3b667ed97f0362967083fd40e19a6631"
+        }
+      ]
     }
   ],
   "history": [
@@ -11064,6 +12004,13 @@
       "action": "bug_fix_staged",
       "cardId": "ARCH-02",
       "reason": "BUG-041: explicitly track all digest-bound raw gateway logs; preserve clean-checkout failure for independent portability verification."
+    },
+    {
+      "at": "2026-11-27T21:28:32.364412+00:00",
+      "actor": "L",
+      "action": "component_evidence_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Record source service repairs, close independently checked adapter BUG-032/038/039/042 at library boundary, preserve actual build failures and success. No architecture gate or provider acceptance advances."
     }
   ]
 }

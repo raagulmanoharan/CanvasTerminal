@@ -1,0 +1,8 @@
+{
+  "phase": "after-check setup",
+  "operation": "mkdir exact-b90cade snapshot directory",
+  "result": "ENOSPC,0bytes free,51% inode use",
+  "classification": "Environment capacity during concurrent root Docker VFS builds; no product check had run",
+  "resolution": "Lead removed10 exact non-shared task-build cache IDs and reported12GB free; reviewer performed no resource cleanup",
+  "assertionsChanged": false
+}

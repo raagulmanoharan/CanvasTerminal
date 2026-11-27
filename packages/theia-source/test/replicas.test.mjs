@@ -90,3 +90,15 @@ test('advertised future heads constrain later pages, epochs and operation receip
   assert.throws(() => session.observeReceipt({ ...receipt, operationId: 'other-op' }), /operation identities/);
   assert.throws(() => session.observeReceipt({ ...receipt, revision: { ...future, id: 'rev-11', sequence: 11 } }), /receipt identity/);
 });
+test('repeated transport rejection preserves the original draft operations and history', async () => {
+  const { session, file } = await fixture();
+  const vector = Y.encodeStateVector(session.doc);
+  getFileText(session.doc, file.id).insert(0, 'unsaved-');
+  const record = session.record({ schemaVersion: 2, scope, operationId: 'op-unsaved', operations: [{ kind: 'edit', fileIds: [file.id], update: Y.encodeStateAsUpdate(session.doc, vector) }] });
+  session.pending.push(record);
+  session.quarantine(Object.assign(new Error('Membership revoked'), { code: 'revoked' }), record);
+  const original = structuredClone(session.exportDraft());
+  session.quarantine(Object.assign(new Error('Membership remains revoked'), { code: 'revoked' }));
+  assert.deepEqual(session.exportDraft(), original);
+  assert.equal(session.exportDraft().operations[0].operationId, 'op-unsaved');
+});

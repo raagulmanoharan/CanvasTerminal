@@ -1,0 +1,41 @@
+✔ compound EOL plus text rejects before upload or append (5.443876ms)
+✔ compound EOL plus same-file delete rejects before upload or append (0.643633ms)
+✔ compound EOL plus same-file delete and create rejects before upload or append (0.851506ms)
+✔ standalone EOL still delegates to guarded history (0.540547ms)
+✔ local forward EOL continuation cannot overwrite a later foreign replay break (0.778847ms)
+✔ local inverse continuation cannot advance a guard across a later foreign replay (0.300774ms)
+✔ successive local EOL undo and redo still follow their guarded lineage (0.3837ms)
+✔ per-file local text history excludes remote edits and retains semantic barriers (0.850636ms)
+✔ typing during an EOL inverse removes the operated entry and retains newer text history (0.480887ms)
+✔ typing during a redo stays above the completed EOL intent (0.404211ms)
+✔ a changed history top while flush awaits is rejected before applying an inverse (0.334606ms)
+✔ pending old load settles; new opens receive the counted adopted model after release (0.787399ms)
+✔ queued rename reservations keep later opens fenced until the last release (0.164689ms)
+✔ failed pending factory settles without leaving a reservation or adopted-key overwrite (0.154113ms)
+✔ real patched plugin mirrors are both installed before first callback (1.668021ms)
+✔ same oracle detects stock per-file RPC mixed revision (0.275927ms)
+✔ invalid second model rejects before installing the first (0.288366ms)
+✔ invalid lifecycle state cannot leave an earlier document change installed (0.231931ms)
+✔ older save barrier preserves newer plugin dirty state; stock path is a negative control (0.220042ms)
+✔ private per-file variant actually publishes mixed real plugin mirrors (0.923866ms)
+✔ private saved-clean variant invokes the actual stock dirty-clearing RPC (0.402148ms)
+✔ CRLF view positions map to logical UTF-16 indexes with astral Unicode (0.199241ms)
+✔ reverse edits refer to one pre-event state and reject overlap/lone CR (0.090456ms)
+✔ replica display delta never splits surrogate pairs (0.090217ms)
+✔ canonical root is a path boundary, not a prefix (0.060731ms)
+✔ source-scoped disposed reference cannot remove a later model at reused URI (0.138129ms)
+✔ same reused-key oracle detects stock reference disposal behavior (0.148905ms)
+✔ ordered commit validates its exact committed replica, not optimistic or ahead raw sync (7.734427ms)
+✔ save watermark includes already-received operations and excludes later pending text (0.830826ms)
+✔ empty replay page must match the full installed revision identity (0.788001ms)
+✔ known snapshot head and buffered duplicate commit reject conflicting identities (1.052551ms)
+✔ advertised future heads constrain later pages, epochs and operation receipts (0.68216ms)
+✔ repeated transport rejection preserves the original draft operations and history (1.238592ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.669719

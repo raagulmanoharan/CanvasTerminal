@@ -1,5 +1,5 @@
 import * as Y from 'yjs';
-import * as monaco from '@theia/monaco-editor-core';
+import { URI } from '@theia/monaco-editor-core/esm/vs/base/common/uri.js';
 import { cloneSourceDoc, getFileText, importUtf8, renderText, validateLogicalText, SourceProtocolError } from '@canvas/source-runtime';
 import { ResourceEdit, ResourceTextEdit, ResourceFileEdit } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js';
 import { canonicalPath, logicalChanges } from '../common/positions.js';
@@ -11,7 +11,7 @@ export class SourceBulkAdapter {
   containsCanonical(edits) { return this.session.enabled && edits.some(edit => this.resources(edit).some(uri => canonicalPath(uri) !== undefined)); }
   async textEdits(fileId, edits, expectedVersion) {
     const file = this.session.files.get(fileId);
-    const uri = monaco.Uri.file(`/workspace/repo/${file.path}`);
+    const uri = URI.file(`/workspace/repo/${file.path}`);
     return this.apply(edits.map(edit => new ResourceTextEdit(uri, edit)), {}, new Map([[fileId, expectedVersion]]));
   }
   async apply(input, options = {}, expectedVersions, partialStep = false) {
@@ -31,7 +31,7 @@ export class SourceBulkAdapter {
     const candidate = cloneSourceDoc(this.session.doc);
     const vector = Y.encodeStateVector(candidate);
     const operations = []; const affected = new Set(); const edited = new Set();
-    const textGroups = new Map(); const creates = new Map();
+    const textGroups = new Map(); const creates = new Map(); const existingEolIntents = new Set();
     try {
       for (const edit of edits) {
         if (ResourceTextEdit.is(edit)) {
@@ -45,6 +45,7 @@ export class SourceBulkAdapter {
           if (typeof edit.textEdit.eol === 'number') {
             if (edit.textEdit.eol !== 0 && edit.textEdit.eol !== 1) throw unsupported('Unknown source EOL value');
             file.finalEol = edit.textEdit.eol === 1 ? 'crlf' : 'lf';
+            if (file.original) existingEolIntents.add(file.id);
           }
           if (edit.textEdit.range && typeof edit.textEdit.text === 'string') {
             let group = textGroups.get(file.id); if (!group) textGroups.set(file.id, group = []);
@@ -90,8 +91,7 @@ export class SourceBulkAdapter {
           if (fresh) fresh.text = text; else edited.add(id);
         }
       }, 'staged-semantic');
-      const existingEol = [...paths.values()].filter(file => file.original && file.finalEol);
-      if (existingEol.length && (existingEol.length !== 1 || affected.size !== 1 || creates.size || operations.length || edited.size)) throw unsupported('Combined text/structural and EOL edits require separate explicit intents');
+      if (existingEolIntents.size && (existingEolIntents.size !== 1 || affected.size !== 1 || creates.size || operations.length || edited.size)) throw unsupported('Combined text/structural and EOL edits require separate explicit intents');
       for (const file of paths.values()) {
         if (creates.has(file.id)) {
           const format = { eol: file.finalEol ?? file.eol, utf8Bom: file.utf8Bom };

@@ -366,6 +366,11 @@ export class SourceWorkspaceSession {
     // Retry original requests only after a successful authenticated durable replay.
   }
   quarantine(error, rejected) {
+    if (this.draft) {
+      // Later transport/auth failures cannot replace the original recovery material.
+      this.notify('draft-rejection-repeated', { code: error.code ?? error.message });
+      return;
+    }
     const rendered = {};
     for (const [id, file] of this.files) if (file.encoding === 'utf8') rendered[id] = this.getText(id).toString();
     for (const [id, set] of this.bindings) for (const binding of set) rendered[id] = binding.model.textEditorModel.getValue();

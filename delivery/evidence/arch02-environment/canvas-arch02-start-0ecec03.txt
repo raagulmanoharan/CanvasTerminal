@@ -1,0 +1,39 @@
+{"phase":"container_started","runId":"arch02-77eb55a201","role":"postgres"}
+{"phase":"container_started","runId":"arch02-77eb55a201","role":"source"}
+{"phase":"container_started","runId":"arch02-77eb55a201","role":"gateway"}
+{"phase":"fixture_committed_and_projected","runId":"arch02-77eb55a201","revision":"d758f36f-6e8c-4767-a6ea-ffdde54ce9e6","files":13}
+Start failed. Retained owned state: /workspace/canvas-ide-integration/.local/arch02-0ecec03/state.json. Use status/logs/stop with this exact path.
+node:internal/errors:986
+  const err = new Error(message);
+              ^
+
+Error: Command failed: docker run -d --name arch02-77eb55a201-theia --label org.canvas-ide.proof.run=arch02-77eb55a201 --label org.canvas-ide.proof=ARCH-02 --label org.canvas-ide.proof.role=theia --network arch02-77eb55a201-internal --network-alias theia --memory 3g --cpus 1.5 --mount type=volume,source=arch02-77eb55a201-projection,target=/workspace/repo,readonly -e CANVAS_COLLABORATIVE_SOURCE=1 -e CANVAS_SOURCE_PROOF_INSTRUMENTATION=1 --entrypoint node sha256:50ef3d14066724c301fa7145a45ed89bb9a886221ad2b44bcc82431ba89e74cc /opt/canvas/theia/source-entrypoint.mjs
+docker: Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/9efa72be91af4b3e4c72ba526c061ad85b0189ba8c3fb08468f364622823cc41-init/usr/local/etc: no space left on device
+
+Run 'docker run --help' for more information
+
+    at genericNodeError (node:internal/errors:986:15)
+    at wrappedFn (node:internal/errors:540:14)
+    at checkExecSyncError (node:child_process:943:11)
+    at execFileSync (node:child_process:979:15)
+    at docker (file:///workspace/canvas-ide-integration/scripts/proofs/source-collaboration.mjs:16:29)
+    at container (file:///workspace/canvas-ide-integration/scripts/proofs/source-collaboration.mjs:96:14)
+    at file:///workspace/canvas-ide-integration/scripts/proofs/source-collaboration.mjs:173:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  status: 125,
+  signal: null,
+  output: [
+    null,
+    '',
+    'docker: Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/9efa72be91af4b3e4c72ba526c061ad85b0189ba8c3fb08468f364622823cc41-init/usr/local/etc: no space left on device\n' +
+      '\n' +
+      "Run 'docker run --help' for more information\n"
+  ],
+  pid: 67236,
+  stdout: '',
+  stderr: 'docker: Error response from daemon: mkdir /home/dockerd/.local/share/docker/vfs/dir/9efa72be91af4b3e4c72ba526c061ad85b0189ba8c3fb08468f364622823cc41-init/usr/local/etc: no space left on device\n' +
+    '\n' +
+    "Run 'docker run --help' for more information\n"
+}
+
+Node.js v24.22.1

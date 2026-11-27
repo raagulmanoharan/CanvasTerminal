@@ -1,0 +1,38 @@
+{
+  "removedImages": [
+    {
+      "role": "source",
+      "id": "sha256:c8958292dc8670955bb6094b0a3e2c53b7d261021af506d9f5d5c71366e99a82",
+      "result": "Deleted: sha256:c8958292dc8670955bb6094b0a3e2c53b7d261021af506d9f5d5c71366e99a82\n"
+    },
+    {
+      "role": "theia",
+      "id": "sha256:50ef3d14066724c301fa7145a45ed89bb9a886221ad2b44bcc82431ba89e74cc",
+      "result": "Deleted: sha256:50ef3d14066724c301fa7145a45ed89bb9a886221ad2b44bcc82431ba89e74cc\n"
+    },
+    {
+      "role": "gateway",
+      "id": "sha256:5e1c688ce301d6097f5f29e9c7c337cc21c07e89340fe8b33fc1c40a628b98a3",
+      "result": "Deleted: sha256:5e1c688ce301d6097f5f29e9c7c337cc21c07e89340fe8b33fc1c40a628b98a3\n"
+    }
+  ],
+  "removedExactCaches": [
+    {
+      "id": "msjqtd26vlf89wzblxufpfvod",
+      "description": "[stage-0 5/5] WORKDIR /opt/canvas/apps/theia",
+      "result": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\nmsjqtd26vlf89wzblxufpfvod               \ttrue \t\t0B        \t25 minutes ago\nTotal:\t0B\n"
+    },
+    {
+      "id": "zrbbb9sou4qnafckwqidf1adp",
+      "description": "mount / from exec /bin/sh -c NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'apt-get update  && apt-get install -y --no-install-recommends python3 make g++ pkg-config libsecret-1-dev libx11-dev libxkbfile-dev  && ln -s apps/theia /opt/canvas/theia  && ln -s proofs/workspace-routing /opt/canvas/proof  && cd /opt/canvas/apps/theia  && npm ci --strict-ssl=true --no-audit --no-fund  && npm run rebuild  && npm run build  && python3 /opt/canvas/proof/fetch-extensions.py /opt/canvas/plugins  && cp -R /opt/canvas/proof/proof-extension /opt/canvas/plugins/canvas-ide.workspace-routing-proof  && cp -R /opt/canvas/proofs/source-collaboration/adapter/proof-extension /opt/canvas/plugins/canvas-ide.source-collaboration-proof  && chmod -R a+rX /opt/canvas  && mkdir -p /workspace/repo  && chown -R node:node /workspace /home/node  && rm -rf /var/lib/apt/lists/* /tmp/canvas-npm-cache'",
+      "result": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\nzrbbb9sou4qnafckwqidf1adp               \ttrue \t\t782.7MB   \t25 minutes ago\nTotal:\t782.7MB\n"
+    },
+    {
+      "id": "c1bxv9osgbdclkhubqfk5rphq",
+      "description": "[stage-0 3/5] COPY . /opt/canvas",
+      "result": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\nc1bxv9osgbdclkhubqfk5rphq               \ttrue \t\t855.3kB   \t25 minutes ago\nTotal:\t855.3kB\n"
+    }
+  ],
+  "keptCurrentCandidate": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "keptAcceptedARCH01": true
+}

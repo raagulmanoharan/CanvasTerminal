@@ -1,0 +1,350 @@
+{
+  "basis": "Now-unreferenced owned proof paths and their non-shared parents; exact IDs only",
+  "records": [
+    {
+      "CreatedAt": "2026-11-27 21:03:02.143165748 +0000 UTC",
+      "Description": "[stage-0  9/10] COPY services/source/src /app/services/source/src",
+      "ID": "gldl1f10rlsylqe4w9ne6b2ws",
+      "LastUsedAt": "20 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "l35tg7psgubyia93hc1ish7lp"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "50.61kB",
+      "Type": "regular",
+      "UsageCount": 2
+    },
+    {
+      "CreatedAt": "2026-11-27 20:34:12.925138408 +0000 UTC",
+      "Description": "[stage-0  9/10] COPY services/source/src /app/services/source/src",
+      "ID": "5jggqf2paebf6q2wt43isz4xs",
+      "LastUsedAt": "51 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "l35tg7psgubyia93hc1ish7lp"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "46.77kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 20:34:12.035524412 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c if [ -f /run/secrets/npm_ca ]; then NODE_EXTRA_CA_CERTS=/run/secrets/npm_ca npm ci --ignore-scripts --no-audit --no-fund; else npm ci --ignore-scripts --no-audit --no-fund; fi",
+      "ID": "l35tg7psgubyia93hc1ish7lp",
+      "LastUsedAt": "22 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "jaaskynclojoaxvmnf16cl5ho"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "11.1MB",
+      "Type": "regular",
+      "UsageCount": 2
+    },
+    {
+      "CreatedAt": "2026-11-27 20:34:10.129518061 +0000 UTC",
+      "Description": "[stage-0  7/10] WORKDIR /app/services/source",
+      "ID": "jaaskynclojoaxvmnf16cl5ho",
+      "LastUsedAt": "51 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "6hspbejhoagaetmzk2e2rqvr9"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "0B",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 20:34:09.348290432 +0000 UTC",
+      "Description": "[stage-0  6/10] COPY services/source/package.json services/source/package-lock.json services/source/.npmrc /app/services/source/",
+      "ID": "6hspbejhoagaetmzk2e2rqvr9",
+      "LastUsedAt": "51 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "xh2ef4ci1neq3nz3vc76bjz7q"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "11.56kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 20:34:08.660872317 +0000 UTC",
+      "Description": "[stage-0  5/10] COPY packages/source-runtime/package.json packages/source-runtime/index.js packages/source-runtime/index.d.ts /app/packages/source-runtime/",
+      "ID": "xh2ef4ci1neq3nz3vc76bjz7q",
+      "LastUsedAt": "51 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "4un2iirym73gebwjmokxtess3"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "22.14kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 20:34:07.954389079 +0000 UTC",
+      "Description": "[stage-0  4/10] COPY packages/contracts/src /app/packages/contracts/src",
+      "ID": "4un2iirym73gebwjmokxtess3",
+      "LastUsedAt": "51 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "7tsdcrt4xisz3fiwk6aimi2g5"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "22.88kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 20:34:06.552950551 +0000 UTC",
+      "Description": "[stage-0  3/10] COPY packages/contracts/package.json /app/packages/contracts/package.json",
+      "ID": "7tsdcrt4xisz3fiwk6aimi2g5",
+      "LastUsedAt": "51 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "9q68c04q0lqhofzmt7v1vi69x"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "324B",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:34:32.297289521 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca python3 /opt/canvas/proof/fetch-extensions.py /opt/canvas/plugins && cp -R /opt/canvas/proof/proof-extension /opt/canvas/plugins/canvas-ide.workspace-routing-proof && chmod -R a+rX /opt/canvas && mkdir -p /workspace/repo && chown -R node:node /workspace /home/node",
+      "ID": "4fgjukydc9fzneezsd68zqamu",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "mehwpewu5maqijpar21f1n0n3"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "59MB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:34:14.3133959 +0000 UTC",
+      "Description": "[stage-0 7/8] COPY proofs/workspace-routing /opt/canvas/proof",
+      "ID": "mehwpewu5maqijpar21f1n0n3",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "pc6mfvcu7czbkofospm7fe0f4"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "74.89kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:31:43.969876812 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c chmod 0755 /opt /opt/canvas",
+      "ID": "vtu6e1a3f6dffa2u1ifn9fvll",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "l80vd9r8qjl8338l3298eg7iz"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "0B",
+      "Type": "regular",
+      "UsageCount": 2
+    },
+    {
+      "CreatedAt": "2026-11-27 18:31:43.020305305 +0000 UTC",
+      "Description": "[2/3] COPY --chmod=0444 gateway.mjs /opt/canvas/gateway.mjs",
+      "ID": "l80vd9r8qjl8338l3298eg7iz",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "u04eghqdt844x9muu0jynvru8"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "10.84kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:20:45.017291366 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c chmod 0755 /opt /opt/canvas",
+      "ID": "3mtpllyam7swl6uo8mlo5hu2x",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "nlh1s1pdqq1hi0wcojm2xtatp"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "0B",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:20:43.921259436 +0000 UTC",
+      "Description": "[2/3] COPY --chmod=0444 gateway.mjs /opt/canvas/gateway.mjs",
+      "ID": "nlh1s1pdqq1hi0wcojm2xtatp",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "u04eghqdt844x9muu0jynvru8"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "10.25kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:14:17.499381703 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c chmod 0755 /opt /opt/canvas",
+      "ID": "3qdfwbhey9r68jba9a0gt0391",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "9qqbpxf04azngocqw94p1cjdz"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "0B",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:14:16.399249789 +0000 UTC",
+      "Description": "[2/3] COPY --chmod=0444 gateway.mjs /opt/canvas/gateway.mjs",
+      "ID": "9qqbpxf04azngocqw94p1cjdz",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "u04eghqdt844x9muu0jynvru8"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "9.668kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:13:06.04620301 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c chmod 0755 /opt /opt/canvas",
+      "ID": "tpwfdazuyfgyxzyorvn4hvcay",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "vhwabsmu816jb41m8nzokqwpz"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "0B",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:09:09.558997292 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca python3 /opt/canvas/proof/fetch-extensions.py /opt/canvas/plugins && cp -R /opt/canvas/proof/proof-extension /opt/canvas/plugins/canvas-ide.workspace-routing-proof && chmod -R a+rX /opt/canvas && mkdir -p /workspace/repo && chown -R node:node /workspace /home/node",
+      "ID": "u8eva493b3zsg45jw187lfsr2",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "oggyl4uy1wkkgz9ry5518i4lf"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "58.99MB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 18:09:02.379812418 +0000 UTC",
+      "Description": "[2/2] COPY --chmod=0444 gateway.mjs /opt/canvas/gateway.mjs",
+      "ID": "vhwabsmu816jb41m8nzokqwpz",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "u04eghqdt844x9muu0jynvru8"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "9.386kB",
+      "Type": "regular",
+      "UsageCount": 2
+    },
+    {
+      "CreatedAt": "2026-11-27 18:08:45.473715847 +0000 UTC",
+      "Description": "[stage-0 7/8] COPY proofs/workspace-routing /opt/canvas/proof",
+      "ID": "oggyl4uy1wkkgz9ry5518i4lf",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "pc6mfvcu7czbkofospm7fe0f4"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "68.34kB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 17:57:42.255164248 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca npm run rebuild && npm run build",
+      "ID": "pc6mfvcu7czbkofospm7fe0f4",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "o9x8prvec2jkp8srpz4f17hr7"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "328.2MB",
+      "Type": "regular",
+      "UsageCount": 3
+    },
+    {
+      "CreatedAt": "2026-11-27 17:57:26.638134966 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca npm ci --strict-ssl=true --no-audit --no-fund",
+      "ID": "o9x8prvec2jkp8srpz4f17hr7",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "h8mfsfo2boeyqx0856wg3ums0"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "530.4MB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 17:52:08.920195447 +0000 UTC",
+      "Description": "[ 4/14] COPY apps/theia/package.json apps/theia/package-lock.json ./",
+      "ID": "h8mfsfo2boeyqx0856wg3ums0",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "o75652xxcp6a5t0kifix0lodw"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "455.4kB",
+      "Type": "regular",
+      "UsageCount": 3
+    }
+  ]
+}

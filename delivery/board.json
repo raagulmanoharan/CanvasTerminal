@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 69,
+  "revision": 70,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:39:46.565418+00:00",
+    "updatedAt": "2026-11-27T22:44:15.152415+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted. Real concurrent editing and save passed; formatter error reporting is repaired, while stable formatter update admission now blocks the collaboration proof. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -500,7 +500,8 @@
         "EV-ARCH02-foundation-check-a3813c5",
         "EV-ARCH02-native-core-a3813c5",
         "EV-BUG-048-component-initial-a3813c5",
-        "EV-ARCH02-source-composition-a3813c5"
+        "EV-ARCH02-source-composition-a3813c5",
+        "EV-ARCH02-startup-environment-0ecec03"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -14274,6 +14275,75 @@
           "sha256": "0b45c43877ceb32f11d294e682a48ac8ec0edd9f540109dfc15b9436a476e84a"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH02-startup-environment-0ecec03",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "execution",
+      "commit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+      "checks": [
+        "startup:ARCH-02-initial-0ecec03"
+      ],
+      "command": "Initial owned source-collaboration start; preserve VFS ENOSPC and later exact-owned cleanup selections/receipts separately",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual Docker VFS startup failure before native readiness. Subsequent independent ready fixtures are recorded separately; no retry erases the original.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-start-0ecec03.txt",
+          "sha256": "06bff0db875d9f1c9dc5c6356aa736e44cd34f22c82182d8b965426c8b6f5bdf"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-gateway-precleanup-0ecec03.json",
+          "sha256": "40db92bd37b74d52a6e7b4ec86592a2707ad3bd8ae40f25ab57faa4e162bd535"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-cache-cleanup.json",
+          "sha256": "0663cce299ff9e6f4d3cd7b047e34f2492a9025b840fac380633e564cec4147c"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-build-cache-owned-selection.json",
+          "sha256": "cf83db7b608ab8edbbad88da46d0c72ec76d46d7e227a37686361673ba56cd67"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-obsolete-images-selection.json",
+          "sha256": "fa7476635f0f8483da15873e070cbc3b0c8c35f86cd2d2c668f2953431f3a3d6"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-obsolete-cache-selection.json",
+          "sha256": "7be336b2b04fc6df66ed90874460b3b5534526fb8f987c46b2c728fe5b594a17"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-0ece-image-cleanup.json",
+          "sha256": "4ea96a9eb45a17a39d2e6577754e5036d60ce482315d1245224a7a343abeca10"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-8a-image-cleanup.json",
+          "sha256": "7db15994f9162ebc3792a129860585caf0f24ade0e977d88fc30c92c2f533526"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-8a-cache-cleanup.json",
+          "sha256": "4cf6d05a09c7607d172bc2e2130bf1966bad8727bf21cc16852453379e44cf64"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-stop-8a742ec.txt",
+          "sha256": "18e3c22a4f752ceea96ff8ae188b40465cf95ea5a131cfed07cde25ec22ea883"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/canvas-arch02-stop-a3813c5.txt",
+          "sha256": "be2efe316df71cd310623fecf2a0eca4cd842de83733dbe0f5b02b079f0ab919"
+        },
+        {
+          "path": "delivery/evidence/arch02-environment/environment-record.json",
+          "sha256": "b096f78de78268a9fd5cc1e0add8423f9e8baeddab39a03608ffeaf651f7fca0"
+        }
+      ]
     }
   ],
   "history": [
@@ -14711,6 +14781,13 @@
       "action": "native_diagnosis_recorded",
       "cardId": "ARCH-02",
       "reason": "Preserve exact native/core dossiers, original missing-body limitation, separate captured new operation, and independent encoder/no-op diagnosis. Strict source admission stays unchanged; no gate advancement."
+    },
+    {
+      "at": "2026-11-27T22:44:15.152415+00:00",
+      "actor": "L",
+      "action": "environment_evidence_preserved",
+      "cardId": "ARCH-02",
+      "reason": "Retain original VFS startup failure and scoped cleanup/disposition evidence; separate environment recovery from product acceptance."
     }
   ]
 }

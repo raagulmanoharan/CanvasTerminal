@@ -34,7 +34,8 @@ function labels(state, role) { return ['--label', `${labelKey}=${state.runId}`, 
 function owned(state, kind, item) {
   const actual = inspect(kind, item.id || item.name);
   const metadata = kind === 'container' ? actual.Config.Labels : actual.Labels;
-  if (metadata?.[labelKey] !== state.runId || metadata?.['org.canvas-ide.proof'] !== 'ARCH-02' || (item.id && actual.Id !== item.id)) throw new Error(`Resource ownership mismatch: ${item.name}`);
+  const actualName = kind === 'container' ? actual.Name?.replace(/^\//, '') : actual.Name;
+  if (actualName !== item.name || metadata?.[labelKey] !== state.runId || metadata?.['org.canvas-ide.proof'] !== 'ARCH-02' || (item.id && actual.Id !== item.id)) throw new Error(`Resource ownership mismatch: ${item.name}`);
   return actual;
 }
 function imageFor(role) {
@@ -57,6 +58,12 @@ async function reconcileOwnedResources(state) {
       const name = `${state.runId}-${role}`, previous = state[collection][role];
       if (previous && previous.name !== name) throw new Error('Unexpected owned resource name in state');
       if (!names.includes(name)) {
+        // A renamed recorded object is still present. Do not mistake its
+        // missing fixed name for an interrupted, already-completed removal.
+        if (previous?.id && kind !== 'volume') {
+          const ids = docker(kind, 'ls', ...(kind === 'container' ? ['--all'] : []), '--no-trunc', '--format', '{{.ID}}').split('\n').filter(Boolean);
+          if (ids.includes(previous.id)) throw new Error(`Recorded resource has an unexpected name: ${name}`);
+        }
         if (previous && !previous.removedAt) previous.removedAt = new Date().toISOString();
         continue;
       }

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 71,
+  "revision": 72,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:50:13.087288+00:00",
+    "updatedAt": "2026-11-27T23:03:56.757372+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted. Collaborative source has reviewed encoder and lifecycle repairs; complete native acceptance remains pending. Live E2B/Claude/Codex acceptance stays deferred.",
+    "summary": "Six foundation/proof increments accepted. Native formatting and atomic text publication passed; committed structural lifecycle now exposes false draft retention and rename errors. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -502,7 +502,9 @@
         "EV-BUG-048-component-initial-a3813c5",
         "EV-ARCH02-source-composition-a3813c5",
         "EV-ARCH02-startup-environment-0ecec03",
-        "EV-ARCH02-bug048-observer-review-8cbc44f"
+        "EV-ARCH02-bug048-observer-review-8cbc44f",
+        "EV-BUG-049-native-initial-366910d",
+        "EV-BUG-050-native-observation-366910d"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -532,7 +534,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Rebuild reviewed transaction-only encoder and guarded native text/history observer; run all17 native groups,9 actual mutants and2 scratch regressions on one exact candidate. Supported formatter afterpass remains pending.",
+      "nextAction": "RepairBUG-049 stale pending-work decision during committed deletion and classify/fixBUG-050 native rename errors. Preserve actual A02-00..05 passes; later lifecycle/undo/reconnect/auth/storage/mutants remain pending.",
       "contributors": [
         "F",
         "I"
@@ -3885,6 +3887,72 @@
       "fixCommit": null,
       "verification": null,
       "candidateFixCommit": "87e35620c4e94fcacdaa24e1847e3a69a198407b"
+    },
+    {
+      "id": "BUG-049",
+      "title": "Own committed delete falsely retains a draft and leaves its native model open",
+      "owner": "I",
+      "severity": "S1",
+      "status": "open",
+      "affectedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "sourceUncommitted": false,
+      "environment": "Actual source lifecycle batch, precise wire/receipt/draft/native state retained.",
+      "reproductionSteps": [
+        "Run the supported structural WorkspaceEdit opc6299d7e-e697-49f2-9b26-e87cba9a011e. Observe durable source head21 and the originating browser after receipt."
+      ],
+      "expected": "Retire the just-committed operation before deciding whether a deletion still conflicts with outstanding local work; install committed lifecycle and remove the deleted model while retaining genuine peer/later pending drafts.",
+      "observed": "Lifecycle preparation captures pending deletion before its own commit retires that record. The later install reuses the stale retainDraft decision, so Alice quarantines despite exported operations:[] and rejected:null. Bob has no retained draft and removes the deleted model. Source commit is durable; client queue-clear acceptance times out.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-BUG049-artifact-map.json",
+        "delivery/evidence/arch02-native-366910d-initial/source-append-request-19.json",
+        "delivery/evidence/arch02-native-366910d-initial/source-append-response-alice-19.json",
+        "delivery/evidence/arch02-native-366910d-initial/failure-alice-draft.json",
+        "delivery/evidence/arch02-native-366910d-initial/failure-alice-native.json",
+        "delivery/evidence/arch02-native-366910d-initial/failure-bob-native.json",
+        "delivery/evidence/arch02-native-366910d-initial/failure-database.json",
+        "delivery/evidence/arch02-native-366910d-initial/single-rename-history-consistency.json",
+        "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-366910d-normal-execution.json",
+        "delivery/evidence/arch02-native-366910d-initial/report.json",
+        "delivery/evidence/arch02-native-366910d-initial/failure-alice.png",
+        "delivery/evidence/arch02-native-366910d-initial/runner.mjs"
+      ],
+      "evidence": [
+        "EV-BUG-049-native-initial-366910d"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-049",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-050",
+      "title": "Native rename emits disposed-model and unknown-document errors",
+      "owner": "I",
+      "severity": "S2",
+      "status": "open",
+      "affectedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "sourceUncommitted": false,
+      "environment": "Actual native rename in the supported lifecycle scenario; uncaught browser error messages retained, original full stacks were not captured.",
+      "reproductionSteps": [
+        "Perform the standalone source rename prelude, followed by native undo and the supported structural batch; inspect captured browser errors and native rename state."
+      ],
+      "expected": "Rename and document retirement should complete without uncaught disposed-model or unknown-document lookup errors; expected cancellation must be handled at the responsible boundary.",
+      "observed": "Both browsers emit Model is disposed and unknown document messages for the standalone renamed URI, and later for the bulk-renamed URI. Standalone identity/history checks proceeded, but errors were not causally classified. These are tracked separately from false deletion quarantine; no shared cause assumed.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-native-366910d-initial/report.json",
+        "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-BUG049-artifact-map.json"
+      ],
+      "evidence": [
+        "EV-BUG-050-native-observation-366910d"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-050",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -14449,6 +14517,146 @@
           "sha256": "94973c890061a11f460ec5242825ed283ed2abefdc2f3e44aec2d749109224c3"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-BUG049-artifact-map.json",
+          "sha256": "266bd5caeec7659ca221654c7478d6621e7d1fe0b8c586ea888127baa74c671f"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/source-append-request-19.json",
+          "sha256": "8880a2d459263ed6f98a4a1f607829ba71b6d4ae97570bde5081c61dc8a88ef4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/source-append-response-alice-19.json",
+          "sha256": "0faa24e04a5d2f7de186bdc276e1a6c0abd689c46503fb13509e983355a87ce2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-alice-draft.json",
+          "sha256": "59cd50fb1704186128ff08334b69171d2edc735e1c8183367b09c77f07386406"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-alice-native.json",
+          "sha256": "f8823e934a14298bdf5b2194e3d27aad09f79b70dbc89c1126b39bf24d307967"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-bob-native.json",
+          "sha256": "452e12de9c4b292581cc98fb0f0fc3dd87c97c402e893ef7f3550a26ebb7427b"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-database.json",
+          "sha256": "ee0c6dcd274e35de7ba49338739350ce9e1d5d77c96620ba1f8ecb773294e943"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/single-rename-history-consistency.json",
+          "sha256": "101174f2119debe06196e3fc72474fe003589a91bf2eaa9260ad243a4b3f840f"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-366910d-normal-execution.json",
+          "sha256": "e46a64c10d81007a12f38fa09c44faa9f4eefd213f8cb8fa305571f2e8747f8b"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/report.json",
+          "sha256": "f6376bd121bf32263635f093aed05d5778129292c9663addb1a1bf687ae6fab4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-alice.png",
+          "sha256": "894a723634e6d28d65f66303e3fc871373cef823d5ab8f59fcd435005656070a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/runner.mjs",
+          "sha256": "435b2abd6d8d680ba1716adecf95e0034aeac4699faf1720a1c427332d67b0ff"
+        }
+      ],
+      "id": "EV-BUG-049-native-initial-366910d",
+      "bugId": "BUG-049",
+      "checks": [
+        "regression:BUG-049"
+      ],
+      "command": "Actual supported create/text/rename/delete WorkspaceEdit after standalone rename and native undo",
+      "environment": "Real two-browser Theia/source/PostgreSQL fixture; batch committed once at head21 but Alice retained draft with no pending operations and kept deleted model. Group06 callbacks were not exported before failure; no atomicity claim for that group."
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-BUG049-artifact-map.json",
+          "sha256": "266bd5caeec7659ca221654c7478d6621e7d1fe0b8c586ea888127baa74c671f"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/source-append-request-19.json",
+          "sha256": "8880a2d459263ed6f98a4a1f607829ba71b6d4ae97570bde5081c61dc8a88ef4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/source-append-response-alice-19.json",
+          "sha256": "0faa24e04a5d2f7de186bdc276e1a6c0abd689c46503fb13509e983355a87ce2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-alice-draft.json",
+          "sha256": "59cd50fb1704186128ff08334b69171d2edc735e1c8183367b09c77f07386406"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-alice-native.json",
+          "sha256": "f8823e934a14298bdf5b2194e3d27aad09f79b70dbc89c1126b39bf24d307967"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-bob-native.json",
+          "sha256": "452e12de9c4b292581cc98fb0f0fc3dd87c97c402e893ef7f3550a26ebb7427b"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-database.json",
+          "sha256": "ee0c6dcd274e35de7ba49338739350ce9e1d5d77c96620ba1f8ecb773294e943"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/single-rename-history-consistency.json",
+          "sha256": "101174f2119debe06196e3fc72474fe003589a91bf2eaa9260ad243a4b3f840f"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/canvas-arch02-366910d-normal-execution.json",
+          "sha256": "e46a64c10d81007a12f38fa09c44faa9f4eefd213f8cb8fa305571f2e8747f8b"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/report.json",
+          "sha256": "f6376bd121bf32263635f093aed05d5778129292c9663addb1a1bf687ae6fab4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/failure-alice.png",
+          "sha256": "894a723634e6d28d65f66303e3fc871373cef823d5ab8f59fcd435005656070a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-366910d-initial/runner.mjs",
+          "sha256": "435b2abd6d8d680ba1716adecf95e0034aeac4699faf1720a1c427332d67b0ff"
+        }
+      ],
+      "id": "EV-BUG-050-native-observation-366910d",
+      "bugId": "BUG-050",
+      "checks": [
+        "observation:BUG-050"
+      ],
+      "command": "Observe unhandled native errors during the supported standalone rename prelude and later structural lifecycle batch",
+      "environment": "Actual Chromium pageerrors: Model is disposed and unknown document for renamed native URI. Origin/impact and relation toBUG-049 are under investigation; no full callback/lifecycle pass."
     }
   ],
   "history": [
@@ -14900,6 +15108,13 @@
       "action": "repair_review_recorded",
       "cardId": "ARCH-02",
       "reason": "V approved transaction-only encoder/no-op repair and proof observer with unchanged forbidden-metadata controls. Native afterpass and complete architecture acceptance remain pending."
+    },
+    {
+      "at": "2026-11-27T23:03:56.757372+00:00",
+      "actor": "L",
+      "action": "native_bugs_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Record distinctBUG-049 committed-delete false quarantine andBUG-050 observed rename errors. Preserve exact captured requests/drafts and callback capture limits; stop dependent acceptance."
     }
   ]
 }

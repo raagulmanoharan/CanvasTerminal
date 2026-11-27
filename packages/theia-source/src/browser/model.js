@@ -3,7 +3,7 @@ import * as monaco from '@theia/monaco-editor-core';
 import { MonacoEditorModel } from '@theia/monaco/lib/browser/monaco-editor-model';
 import { Emitter } from '@theia/core/lib/common/event';
 import { SourceProtocolError, renderText, normalizeInsertedText } from '@canvas/source-runtime';
-import { lfOffset, lfPosition, logicalChanges, contiguousChange } from '../common/positions.js';
+import { lfOffset, lfPosition, logicalChanges, contiguousChange, canonicalPath } from '../common/positions.js';
 
 export function sourceResource(resource, session, file) {
   const readOnlyEmitter = new Emitter();
@@ -92,6 +92,7 @@ export class SourceBinding {
       history: direction => this.history.perform(direction).catch(error => this.report(error)),
       beginFormat: provider => this.beginFormat(provider),
       formatResponse: (token, edits) => this.formatResponse(token, edits),
+      beforeWidgetInit: () => this.beforeWidgetInit(),
       applyFormat: (edits, token) => this.applyFormat(edits, token),
     };
     const file = session.files.get(this.fileId);
@@ -102,6 +103,19 @@ export class SourceBinding {
     this.refreshDirty();
   }
   report(error) { this.messages?.error(error.message); this.session.notify('writer-rejected', { code: error.code ?? 'unsupported_writer', fileId: this.fileId }); }
+  async beforeWidgetInit() {
+    const native = this.model.textEditorModel;
+    this.assertCurrentWidgetModel(native);
+    await this.session.proofControls.reached('widget-before-init', { fileId: this.fileId, requestedUri: this.model.uri, modelId: native.id, modelVersion: native.getVersionId(), sourceRevision: this.session.revision, generation: this.session.lifecycle?.generations.get(this.fileId) ?? 0, stage: 'MonacoEditor.init-before-second-model-reference' });
+    this.assertCurrentWidgetModel(native);
+  }
+  assertCurrentWidgetModel(native) {
+    const file = this.session.files.get(this.fileId);
+    if (this.disposed || native.isDisposed() || !file || file.path !== canonicalPath(this.model.uri)) {
+      const error = new SourceProtocolError('The requested source file was renamed, deleted or replaced while opening; open its current path', 'stale_source');
+      this.report(error); throw error;
+    }
+  }
   localChange(event) {
     if (event.isEolChange) throw new SourceProtocolError('Use the explicit source EOL command', 'unsupported_writer');
     let edits = logicalChanges(this.logical, event.changes);

@@ -10,6 +10,7 @@ export class SourceLifecycle {
   constructor(session, models, editors, modelArgs, messages) {
     this.session = session; this.models = models; this.editors = editors; this.modelArgs = modelArgs; this.messages = messages;
     this.pins = new Map(); this.generations = new Map();
+    session.lifecycle = this;
     session.prepareLifecycle = (before, after) => this.prepare(before, after);
   }
   async prepare(before, after) {

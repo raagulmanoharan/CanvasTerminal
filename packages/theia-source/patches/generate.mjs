@@ -92,6 +92,14 @@ for (const [folder, typed] of [['src', true], ['lib', false]]) {
     r('return this._models.acquire(raw.toString());', 'const reserved = this.canvasReservations.get(raw.toString());\n        if (reserved) return reserved.then(() => this.createModelReference(raw));\n        return this._models.acquire(raw.toString());');
   });
 }
+for (const [folder, typed] of [['src', true], ['lib', false]]) {
+  await patch('@theia/monaco', '1.77.0', `${folder}/browser/monaco-editor.${typed ? 'ts' : 'js'}`, r => {
+    const sourceAdapter = typed ? '(document.textEditorModel as any).canvasSourceAdapter' : 'document.textEditorModel.canvasSourceAdapter';
+    r('await instance.init();\n        return instance;', `try {\n            await instance.init();\n            return instance;\n        } catch (error) {\n            if (${sourceAdapter}) instance.dispose();\n            throw error;\n        }`);
+    const instanceAdapter = typed ? '(this.document.textEditorModel as any).canvasSourceAdapter' : 'this.document.textEditorModel.canvasSourceAdapter';
+    r('this.toDispose.push(await this.monacoModelService.createModelReference(this.uri));', `if (${instanceAdapter}) await ${instanceAdapter}.beforeWidgetInit();\n        this.toDispose.push(await this.monacoModelService.createModelReference(this.uri));`);
+  });
+}
 await patch('@theia/monaco', '1.77.0', 'lib/browser/monaco-text-model-service.d.ts', r => r('    get models(): MonacoEditorModel[];', '    canvasReserveModels(uris: readonly string[]): { ready(): Promise<void>; release(): void };\n    canvasWaitForModels(uris: readonly string[]): Promise<void>;\n    canvasAdoptPrepared(uri: string, model: MonacoEditorModel, notify: (callback: () => void) => void): IReference<MonacoEditorModel>;\n    get models(): MonacoEditorModel[];'));
 for (const [folder, typed] of [['src', true], ['lib', false]]) {
   await patch('@theia/core', '1.77.0', `${folder}/common/reference.${typed ? 'ts' : 'js'}`, r => {

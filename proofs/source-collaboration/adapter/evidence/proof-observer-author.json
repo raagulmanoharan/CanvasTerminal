@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "87e35620c4e94fcacdaa24e1847e3a69a198407b",
+  "sourceUncommitted": true,
+  "purpose": "Private existing-object observation for independent rename identity checks",
+  "boundary": "Actual observer/session/Yjs component tests plus real ordinary-mode native DI denial and editor open/type/save. Armed collaborative rename identity remains independent Q verification.",
+  "sources": [
+    {
+      "path": "packages/theia-source/src/browser/proof-observer.js",
+      "sha256": "fed72dfc58e561445b03349781f41785d57ac7a6642b7dd994c9160900ce59ab"
+    },
+    {
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "sha256": "4746945e90b64fb8e6db1edaa35ae70ffd973d3879d9eee2cf36ff1b1d179d55"
+    }
+  ],
+  "nativeApi": {
+    "symbol": "canvas.source.session-observer.v1",
+    "methods": [
+      "getText(FileId)",
+      "getHistory(FileId)"
+    ],
+    "guard": "enabled collaborative session and server-selected proofInstrumentation===true; checked at resolution and every access",
+    "behavior": "Returns current existing objects without root/history creation; missing/deleted/opaque files deny. No source mutation or authority API."
+  },
+  "tests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 60,
+    "failed": 0,
+    "sha256": "0276dadb2acb36062c8aed5fd6761e645ab749556f265eab6de49e67c2b3c213"
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "logSha256": "0d1be3dc66b5667933dff2e436847aafaef22605f9deb86f0668f96bf9ceb8e2"
+  },
+  "ordinaryBrowser": {
+    "command": "node /tmp/canvas-source-observer-ordinary.mjs",
+    "passed": true,
+    "runnerSha256": "9d9ffda3ca21c1ae0148a45d2b019b9b50baa92ae2075c5f7ab9bdf4c9c6a638",
+    "reportSha256": "b36606b650a1ea906ac37156b8476ffccc0c9ea1308ecaf33a42e8f10332c379",
+    "screenshot": ".local/proof-observer-ordinary.png",
+    "screenshotSha256": "671bfee31fc81ae579eb03788bbacd57853ccb2576c7e82957ab6db91328f49b",
+    "host": "127.0.0.1",
+    "port": 4352,
+    "ownedBackendStopped": true
+  },
+  "independentReviewPending": true
+}

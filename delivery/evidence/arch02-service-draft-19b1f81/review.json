@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "phase": "early_source_review",
+  "recordedAt": "2026-11-27T20:48:16.977501+00:00",
+  "worktree": "/workspace/canvas-ide-source-authority",
+  "observedBaseCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
+  "sourceUncommitted": true,
+  "sourceObservedAt": "2026-11-27T20:37:36.482414+00:00",
+  "decision": "request_changes_draft_only",
+  "gateAcceptance": false,
+  "scope": [
+    "services/source/src authority, candidate validation, authentication, durable CAS, outbox, projector and HTTP/Hocus publication",
+    "Read accepted v2 and runtime packet; inspect service tests without executing their PostgreSQL or container setup"
+  ],
+  "sourceManifest": {
+    "path": "/tmp/canvas-arch02-service-draft-review/draft-manifest.json",
+    "sha256": "64886cbcb52327815155b492588dc023b69dd39b96580b7b5883ffdb204fa78e"
+  },
+  "sourceHashes": {
+    "services/source/src/authority.js": "28ca9dc909018139346155d86875a6a37e30bdeab6b547b6df01dc657bb22b68",
+    "services/source/src/candidate.js": "bac496b0a41352e8d8484de86d5a5fb7dced399fefd200ea4eadafdfe069a172",
+    "services/source/src/cas.js": "77d0c3c949602f3f831ef077a219039c6aa52fc981f2fc12ea14c00e7a397dcf",
+    "services/source/src/errors.js": "6e86e9b94bf0096a2f0f37c2a38e4ffde3f3555fba3acc378755822935fc6a3c",
+    "services/source/src/main.js": "1ddd37dae2399b7f1e950c33f8f49caf2056deb37d173447c6c49b06c02a633d",
+    "services/source/src/projector.js": "aaeac2f09ce3e97a2e3e8ce5f79cac554b1d70042d25267032328b49580d716e",
+    "services/source/src/schema.sql": "d06dd283253d206225ee74d7e4efca3caa6ce9a77e18dd1aaf6dbcf41d0e9a39",
+    "services/source/src/server.js": "def84e65f5bd61b15acf394abf1d16e9cb8261fe02c2055b92b649b2d3b164a4"
+  },
+  "findings": [
+    {
+      "localId": "SOURCE-DRAFT-01",
+      "severity": "S1",
+      "title": "A role/version downgrade invalidates authorized source readers",
+      "path": "services/source/src/authority.js",
+      "lines": [
+        70,
+        75
+      ],
+      "observedCode": "if(row.revoked||Number(row.version)!==Number(row.membership_version))reject(...)",
+      "basis": "Source inspection of retained draft; not runtime-reproduced by this reviewer",
+      "behavior": "Changing editor to viewer while advancing membership version makes the existing session unusable for every source read, SSE and Hocus. The accepted writer-proof policy requires native Theia access to close while authorized source reads continue.",
+      "reproductionStrategy": [
+        "Create an editor session and open source SSE/Hocus.",
+        "Commit a role=viewer, version=version+1 membership change.",
+        "With the same cookie, require source session/snapshot/blob/replay reads and subsequent committed feed delivery; require append/upload and native access to fail.",
+        "Separately revoke then restore membership and require the earlier revoked cookie to stay invalid."
+      ],
+      "builderAcknowledgment": "F agreed to current role/version session information plus a separate trigger-maintained revocation epoch bound at session issue; real downgrade/read-preservation regression is being added.",
+      "repairVerified": false
+    },
+    {
+      "localId": "SOURCE-DRAFT-02",
+      "severity": "S1",
+      "title": "Blob workspace admission can race membership revocation",
+      "path": "services/source/src/authority.js",
+      "lines": [
+        81,
+        84
+      ],
+      "observedCode": "await this.authorize(context,workspaceId,true); await this.pool.query(INSERT INTO source_blobs ...)",
+      "basis": "Source inspection of retained draft; not runtime-reproduced by this reviewer",
+      "behavior": "The final membership check and workspace blob-admission INSERT use separate unlocked queries. Revocation may commit between them and still be followed by successful workspace admission. Durable orphan CAS bytes are permitted; unauthorized workspace admission is not.",
+      "reproductionStrategy": [
+        "Pause upload between its final membership read and source_blobs INSERT.",
+        "Commit membership revocation, then release upload.",
+        "Require no workspace blob reference or success response when revocation precedes admission.",
+        "For the opposite order, hold workspace and membership locks through admission COMMIT and verify a revoker waits."
+      ],
+      "builderAcknowledgment": "F agreed to checked-out transaction, workspace lock and membership FOR SHARE through checked blob-admission COMMIT, with real lock-order tests.",
+      "repairVerified": false
+    },
+    {
+      "localId": "SOURCE-DRAFT-03",
+      "severity": "S1",
+      "title": "Future replay-head growth can strand an admitted near-limit commit",
+      "path": "services/source/src/candidate.js",
+      "lines": [
+        112,
+        113
+      ],
+      "relatedPath": "services/source/src/authority.js",
+      "relatedLines": [
+        133,
+        143
+      ],
+      "observedCode": "Admission budgets headRevision:revision, while commitsAfter uses the later row.head_revision.",
+      "basis": "Source inspection of retained draft; not runtime-reproduced by this reviewer",
+      "behavior": "The immutable commit can exactly fit its current one-item 8 MiB page, but a later head adds identifier/counter bytes. Replay then removes the only item and throws an oversized-commit error. Durable history becomes unpageable without splitting the transaction.",
+      "reproductionStrategy": [
+        "Construct an exact-limit encoded one-item page with narrow current head counters.",
+        "Advance head counters across a decimal-width boundary and require the same retained commit to remain replayable.",
+        "Reject a candidate that only fits before future-head overhead reserve.",
+        "Accept a near-limit candidate below the reserved bound and replay it under the widest supported head metadata."
+      ],
+      "builderAcknowledgment": "F agreed to reserve worst-case supported future-head identifier/counter widths and add exact-limit plus accepted near-limit coverage.",
+      "repairVerified": false
+    },
+    {
+      "localId": "SOURCE-DRAFT-04",
+      "severity": "S1",
+      "title": "A retained request context outlives its server session at mutation admission",
+      "path": "services/source/src/server.js",
+      "lines": [
+        83,
+        89
+      ],
+      "relatedPath": "services/source/src/authority.js",
+      "relatedLines": [
+        49,
+        56,
+        70,
+        75,
+        97,
+        110
+      ],
+      "observedCode": "http authenticates before readBody; later authorize checks membership only and has no session expiry/existence binding.",
+      "basis": "Source inspection of retained draft and subsequent uncommitted repair; not runtime-reproduced by this reviewer",
+      "behavior": "An append or upload authenticated before body completion or a workspace-lock wait can retain an authorization context after the source session expires or is removed. The later admission check still accepts the unchanged membership.",
+      "reproductionStrategy": [
+        "Begin an authenticated partial-body append/upload or pause it before the workspace lock.",
+        "Expire or remove its server-side session before admission, preserving membership.",
+        "Finish the body/release the lock and require no new receipt, source sequence, outbox or blob workspace admission.",
+        "A current fresh-session retry may proceed. Use current database wall-clock time after lock waits, not transaction-start now(), for expiry admission checks."
+      ],
+      "requestedRepair": "Privately bind constructed contexts to server-owned session identity and revalidate current session existence/expiry at mutation admission alongside membership.",
+      "builderAcknowledgment": "Sent to F and root; acknowledgment pending when this report was written.",
+      "repairVerified": false
+    }
+  ],
+  "preservedAssumptions": [
+    {
+      "topic": "Projector lifecycle",
+      "status": "accepted proof restriction, not a newly observed defect",
+      "detail": "initialize rotates database writer/projector identity but cannot revoke an old process filesystem handles. The supervisor must confirm the old task-owned process/container dead before starting a replacement. Concurrent takeover and crash-fenced projection remain ARCH-03."
+    },
+    {
+      "topic": "Projection observation",
+      "status": "accepted proof restriction",
+      "detail": "No atomic multi-file filesystem-read guarantee is claimed. Closed-file language and hash assertions must wait for exact head projection and account for a newer head."
+    }
+  ],
+  "positiveSourceObservations": [
+    "Append serializes with the workspace row, rechecks idempotency under lock, locks membership, validates a cloned candidate, and persists commit/receipt/outbox/head in one checked-out transaction before publication.",
+    "CAS fsyncs immutable digest publication and verifies bytes on read; no projection hard links are used.",
+    "Candidate validation inspects CRDT structures and deletion targets, forbids undeclared/metadata writes, preserves guarded EOL and opaque binary boundaries, and stages semantic/structural changes before commit.",
+    "Hocus is a read-only committed mirror; member HTTP has no projection-acknowledgment route."
+  ],
+  "commandsActuallyExecuted": [
+    "cat AGENTS.md",
+    "git status --short",
+    "git rev-parse HEAD",
+    "nl/sed/cat of retained draft source and current uncommitted service source/tests",
+    "rg of accepted source protocol/runtime packet and implementation symbols",
+    "SHA256 and snapshot copying into /tmp/canvas-arch02-service-draft-review (no repository writes)"
+  ],
+  "testsExecutedByReviewer": [],
+  "limitations": [
+    "No PostgreSQL, HTTP/Hocus integration, Docker or browser acceptance was executed by this reviewer during this draft review.",
+    "Builder-reported PostgreSQL passes are not independent verification and do not qualify ARCH-02.",
+    "The source remains uncommitted and is being repaired; source hashes identify observations, not a frozen accepted candidate.",
+    "Final source review and independent real-service checks must bind a committed integrated revision; no board changes, source edits or container operations performed."
+  ]
+}

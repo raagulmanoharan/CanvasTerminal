@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 51,
+  "revision": 52,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T20:21:52.859Z",
+    "updatedAt": "2026-11-27T20:51:11.075278+00:00",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -3092,7 +3092,7 @@
       "title": "Proof gateway admitted viewers to the native executable workbench",
       "severity": "S1",
       "owner": "L",
-      "status": "fixed_pending_verification",
+      "status": "closed",
       "affectedCommit": "b1fa38c5bae0199d317d124868cb39a02cec581d",
       "sourceUncommitted": true,
       "affectedSourceSha256": "54436f162811026789bd89e1380537ca4a8c653286bda95e6a1db1932e31a71f",
@@ -3101,18 +3101,214 @@
         "Return a valid viewer session from source introspection and request the native workbench route."
       ],
       "expected": "Viewers cannot use native Theia process/PTY capabilities; source reads remain permitted.",
-      "observed": "Initial gateway returned200 and forwarded the viewer request. Corrected gateway rejects native HTTP/WS and closes native streams on downgrade; component checks now pass, integrated verification pending.",
+      "observed": "Original gateway returned200 and forwarded viewer native request. Independent final checks deny native admission and close native streams on downgrade while preserving authorized source reads; no actual PTY execution was attempted.",
       "failureArtifacts": [
         "delivery/evidence/canvas-arch02-gateway-viewer-before.txt",
         "delivery/evidence/canvas-arch02-gateway-viewer-before-sha.txt"
+      ],
+      "evidence": [
+        "EV-BUG-025-verification-e482232"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-025",
+      "fixCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "verification": {
+        "actor": "Q",
+        "commit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+        "result": "passed",
+        "evidenceId": "EV-BUG-025-verification-e482232"
+      },
+      "closureBoundary": "Gateway component with fixture upstreams only; integrated source/Theia acceptance remains pending."
+    },
+    {
+      "id": "BUG-026",
+      "title": "Slow introspection bodies defeat gateway authorization deadlines",
+      "severity": "S1",
+      "owner": "L",
+      "affectedCommit": "d22329086e02cb271cb2e76200bf77cef0533f3c",
+      "sourceUncommitted": false,
+      "environment": "Node24.22.1; actual gateway and real loopback HTTP/TCP with fixture upstreams; no actual source/Theia/database/browser acceptance",
+      "reproductionSteps": [
+        "Open native and source WebSockets with valid sessions, then trickle an incomplete introspection body every200ms. Observe both after the poll plus absolute deadline allowance."
+      ],
+      "expected": "Authorization rechecks have a complete-response wall-clock deadline and do not suppress later polls.",
+      "observed": "Both sockets remained open after3601ms in the original independent probe. Repaired source uses an absolute2000ms timer with overlapping1s polls; unchanged independent probes observe closure by3600ms including scheduling margin, not a production SLA.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-verification-d223290.json",
+        "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-d223290.log"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-026",
+      "status": "closed",
+      "fixCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "evidence": [
+        "EV-BUG-026-verification-e482232"
+      ],
+      "verification": {
+        "actor": "Q",
+        "commit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+        "result": "passed",
+        "evidenceId": "EV-BUG-026-verification-e482232"
+      },
+      "closureBoundary": "Gateway component with fixture upstreams only; integrated source/Theia acceptance remains pending."
+    },
+    {
+      "id": "BUG-027",
+      "title": "Spaced Domain cookie attribute bypasses host-only response filter",
+      "severity": "S2",
+      "owner": "L",
+      "affectedCommit": "d22329086e02cb271cb2e76200bf77cef0533f3c",
+      "sourceUncommitted": false,
+      "environment": "Node24.22.1; actual gateway and real loopback HTTP/TCP with fixture upstreams; no actual source/Theia/database/browser acceptance",
+      "reproductionSteps": [
+        "Return an allowed destination cookie containing Domain =shared.ide.localhost from each upstream; inspect forwarded response headers."
+      ],
+      "expected": "Only exact destination host-only cookies cross either proxy path.",
+      "observed": "One Domain cookie from each destination crossed the original proxy. The fix rejects parsed Domain attributes including whitespace; positive host-only controls remain. No actual browser cross-site cookie exposure was attempted.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-verification-d223290.json",
+        "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-d223290.log"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-027",
+      "status": "closed",
+      "fixCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "evidence": [
+        "EV-BUG-027-verification-e482232"
+      ],
+      "verification": {
+        "actor": "Q",
+        "commit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+        "result": "passed",
+        "evidenceId": "EV-BUG-027-verification-e482232"
+      },
+      "closureBoundary": "Gateway component with fixture upstreams only; integrated source/Theia acceptance remains pending."
+    },
+    {
+      "id": "BUG-028",
+      "title": "A role/version downgrade invalidates authorized source readers",
+      "severity": "S1",
+      "owner": "F",
+      "status": "open",
+      "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
+      "sourceUncommitted": true,
+      "environment": "Independent V source inspection of preserved draft; runtime reproduction/repair verification pending",
+      "reproductionSteps": [
+        "Create an editor session and open source SSE/Hocus.",
+        "Commit a role=viewer, version=version+1 membership change.",
+        "With the same cookie, require source session/snapshot/blob/replay reads and subsequent committed feed delivery; require append/upload and native access to fail.",
+        "Separately revoke then restore membership and require the earlier revoked cookie to stay invalid."
+      ],
+      "expected": "F agreed to current role/version session information plus a separate trigger-maintained revocation epoch bound at session issue; real downgrade/read-preservation regression is being added.",
+      "observed": "Changing editor to viewer while advancing membership version makes the existing session unusable for every source read, SSE and Hocus. The accepted writer-proof policy requires native Theia access to close while authorized source reads continue.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-service-draft-19b1f81/review.json",
+        "delivery/evidence/arch02-service-draft-19b1f81/draft-manifest.json"
       ],
       "evidence": [],
       "blocks": [
         "ARCH-02"
       ],
-      "regressionScenario": "regression:BUG-025",
+      "regressionScenario": "regression:BUG-028",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "draftFinding": "SOURCE-DRAFT-01"
+    },
+    {
+      "id": "BUG-029",
+      "title": "Blob workspace admission can race membership revocation",
+      "severity": "S1",
+      "owner": "F",
+      "status": "open",
+      "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
+      "sourceUncommitted": true,
+      "environment": "Independent V source inspection of preserved draft; runtime reproduction/repair verification pending",
+      "reproductionSteps": [
+        "Pause upload between its final membership read and source_blobs INSERT.",
+        "Commit membership revocation, then release upload.",
+        "Require no workspace blob reference or success response when revocation precedes admission.",
+        "For the opposite order, hold workspace and membership locks through admission COMMIT and verify a revoker waits."
+      ],
+      "expected": "F agreed to checked-out transaction, workspace lock and membership FOR SHARE through checked blob-admission COMMIT, with real lock-order tests.",
+      "observed": "The final membership check and workspace blob-admission INSERT use separate unlocked queries. Revocation may commit between them and still be followed by successful workspace admission. Durable orphan CAS bytes are permitted; unauthorized workspace admission is not.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-service-draft-19b1f81/review.json",
+        "delivery/evidence/arch02-service-draft-19b1f81/draft-manifest.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-029",
+      "fixCommit": null,
+      "verification": null,
+      "draftFinding": "SOURCE-DRAFT-02"
+    },
+    {
+      "id": "BUG-030",
+      "title": "Future replay-head growth can strand an admitted near-limit commit",
+      "severity": "S1",
+      "owner": "F",
+      "status": "open",
+      "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
+      "sourceUncommitted": true,
+      "environment": "Independent V source inspection of preserved draft; runtime reproduction/repair verification pending",
+      "reproductionSteps": [
+        "Construct an exact-limit encoded one-item page with narrow current head counters.",
+        "Advance head counters across a decimal-width boundary and require the same retained commit to remain replayable.",
+        "Reject a candidate that only fits before future-head overhead reserve.",
+        "Accept a near-limit candidate below the reserved bound and replay it under the widest supported head metadata."
+      ],
+      "expected": "F agreed to reserve worst-case supported future-head identifier/counter widths and add exact-limit plus accepted near-limit coverage.",
+      "observed": "The immutable commit can exactly fit its current one-item 8 MiB page, but a later head adds identifier/counter bytes. Replay then removes the only item and throws an oversized-commit error. Durable history becomes unpageable without splitting the transaction.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-service-draft-19b1f81/review.json",
+        "delivery/evidence/arch02-service-draft-19b1f81/draft-manifest.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-030",
+      "fixCommit": null,
+      "verification": null,
+      "draftFinding": "SOURCE-DRAFT-03"
+    },
+    {
+      "id": "BUG-031",
+      "title": "A retained request context outlives its server session at mutation admission",
+      "severity": "S1",
+      "owner": "F",
+      "status": "open",
+      "affectedCommit": "19b1f815114495e09ee516379c595b36999ecf5d",
+      "sourceUncommitted": true,
+      "environment": "Independent V source inspection of preserved draft; runtime reproduction/repair verification pending",
+      "reproductionSteps": [
+        "Begin an authenticated partial-body append/upload or pause it before the workspace lock.",
+        "Expire or remove its server-side session before admission, preserving membership.",
+        "Finish the body/release the lock and require no new receipt, source sequence, outbox or blob workspace admission.",
+        "A current fresh-session retry may proceed. Use current database wall-clock time after lock waits, not transaction-start now(), for expiry admission checks."
+      ],
+      "expected": "Privately bind constructed contexts to server-owned session identity and revalidate current session existence/expiry at mutation admission alongside membership.",
+      "observed": "An append or upload authenticated before body completion or a workspace-lock wait can retain an authorization context after the source session expires or is removed. The later admission check still accepts the unchanged membership.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-service-draft-19b1f81/review.json",
+        "delivery/evidence/arch02-service-draft-19b1f81/draft-manifest.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-031",
+      "fixCommit": null,
+      "verification": null,
+      "draftFinding": "SOURCE-DRAFT-04"
     }
   ],
   "evidence": [
@@ -10023,6 +10219,285 @@
           "sha256": "6cfbed08346bf66d3dbcab32a1cbdcbe47e40184d11d4e78fa7abfe0c3774fe3"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; actual gateway and real loopback HTTP/TCP with fixture upstreams; no actual source/Theia/database/browser acceptance",
+      "sourceDirty": false,
+      "command": "Independent gateway author suite10/10 plus8 unchanged boundary probes; detailed commands and retained failures in verification report",
+      "sourceMode": "Exact clean gateway component revision; no acceptance:ARCH-02 claim",
+      "id": "EV-BUG-025-verification-e482232",
+      "bugId": "BUG-025",
+      "checks": [
+        "regression:BUG-025"
+      ],
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-verification-e482232.json",
+          "sha256": "b8272e89d4d0f9a3337b03714a6368eeba2678eb7db8e323a35bfebd754243cc"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232.log",
+          "sha256": "e6263a27a6740b30d9a11e8c199b84df07832da1c9f347e86fdb005075f8225f"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232-observations.json",
+          "sha256": "311523cbbb1016167f367d71c06b92d07ebc0eed9884f7260ce04c66c5d45472"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232.test.mjs",
+          "sha256": "bb7cb3ad3bc6edea1bce9688b80491b87e3f81fc20f6fd7cdac107d4e08a4d27"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; actual gateway and real loopback HTTP/TCP with fixture upstreams; no actual source/Theia/database/browser acceptance",
+      "sourceDirty": false,
+      "command": "Independent gateway author suite10/10 plus8 unchanged boundary probes; detailed commands and retained failures in verification report",
+      "sourceMode": "Exact clean gateway component revision; no acceptance:ARCH-02 claim",
+      "id": "EV-BUG-026-verification-e482232",
+      "bugId": "BUG-026",
+      "checks": [
+        "regression:BUG-026"
+      ],
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-verification-e482232.json",
+          "sha256": "b8272e89d4d0f9a3337b03714a6368eeba2678eb7db8e323a35bfebd754243cc"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232.log",
+          "sha256": "e6263a27a6740b30d9a11e8c199b84df07832da1c9f347e86fdb005075f8225f"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232-observations.json",
+          "sha256": "311523cbbb1016167f367d71c06b92d07ebc0eed9884f7260ce04c66c5d45472"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232.test.mjs",
+          "sha256": "bb7cb3ad3bc6edea1bce9688b80491b87e3f81fc20f6fd7cdac107d4e08a4d27"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; actual gateway and real loopback HTTP/TCP with fixture upstreams; no actual source/Theia/database/browser acceptance",
+      "sourceDirty": false,
+      "command": "Independent gateway author suite10/10 plus8 unchanged boundary probes; detailed commands and retained failures in verification report",
+      "sourceMode": "Exact clean gateway component revision; no acceptance:ARCH-02 claim",
+      "id": "EV-BUG-027-verification-e482232",
+      "bugId": "BUG-027",
+      "checks": [
+        "regression:BUG-027"
+      ],
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-verification-e482232.json",
+          "sha256": "b8272e89d4d0f9a3337b03714a6368eeba2678eb7db8e323a35bfebd754243cc"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232.log",
+          "sha256": "e6263a27a6740b30d9a11e8c199b84df07832da1c9f347e86fdb005075f8225f"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232-observations.json",
+          "sha256": "311523cbbb1016167f367d71c06b92d07ebc0eed9884f7260ce04c66c5d45472"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232.test.mjs",
+          "sha256": "bb7cb3ad3bc6edea1bce9688b80491b87e3f81fc20f6fd7cdac107d4e08a4d27"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH02-gateway-component-dossier-e482232",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "checks": [
+        "component:source-gateway"
+      ],
+      "command": "Independent bounded gateway source review; preserved initial rejection, repaired review, Q probes and classified verifier errors",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "environment": "Exact committed source review; executable fixture results separately attributed toQ",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-authored-d223290.log",
+          "sha256": "6def4a267d3968901242376c61f42b2f07428fe106a7991d1bc0c133c6d28a97"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-authored-e482232.log",
+          "sha256": "ec4cd268fd2b03d33542420095e3854f52dd890d19d8711d23fa37c8af2e2adb"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-d223290-codec.js",
+          "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-d223290-source.mjs",
+          "sha256": "2d3ae29f77cff8e8e076bc8979ad28a8d0949ccb8d63415301bac3ab3e056d97"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-d223290-run1.test.mjs",
+          "sha256": "ae5361e515d95c53c1ca764b1eed3b29c1c0d3158426f09eb6439410aa39c817"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-d223290-wait-corrected.test.mjs",
+          "sha256": "8c48d1a3aad0fa2dac3541f8df27bded0af05c9505d7df50748a19be25ae896b"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-d223290-wait-correction.log",
+          "sha256": "47df18652bb11877461a09fd3ba8b329ee8788c24bb8535d22a3cffadfb324a8"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-d223290-wait-observations.json",
+          "sha256": "455477d86efabf1b292bb15082732395e186ba0f9ca006cd0776aab56866cfcc"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-d223290.log",
+          "sha256": "e0c1948e984d76b72030cc94414880f085aa965e86d5e410926f83d9f878122b"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232-observations.json",
+          "sha256": "311523cbbb1016167f367d71c06b92d07ebc0eed9884f7260ce04c66c5d45472"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232.log",
+          "sha256": "e6263a27a6740b30d9a11e8c199b84df07832da1c9f347e86fdb005075f8225f"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-independent-e482232.test.mjs",
+          "sha256": "bb7cb3ad3bc6edea1bce9688b80491b87e3f81fc20f6fd7cdac107d4e08a4d27"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-review-d223290-deadline-before.json",
+          "sha256": "78db124d92c2a97b204175ab01a349ede2c5fed79aa6a7f4346bd8ba050f4bfe"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-review-d223290-deadline-probe.mjs",
+          "sha256": "f03e3d010ca614066422caeb895028d8ebdc48c1c74359323adef35826278c3a"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-review-d223290.json",
+          "sha256": "1ada9b8770df6a2a542821d428093a12684aa49acffdac25de925d962f0b2866"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-review-e482232.json",
+          "sha256": "4197f02b9222662724b0a563bb627da3534beb605e4855d10335625b9f3b711b"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-verification-d223290.json",
+          "sha256": "91b7373bc82346401172c8a39e9cd904b21e15acce3108fc18cf45629062243d"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-verification-e482232.json",
+          "sha256": "b8272e89d4d0f9a3337b03714a6368eeba2678eb7db8e323a35bfebd754243cc"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-viewer-before-sha.txt",
+          "sha256": "93f148a9c9307733256bdae82dddb13dc3f713f666e13a6bb98e7aba433c0d3b"
+        },
+        {
+          "path": "delivery/evidence/arch02-gateway-e482232/canvas-arch02-gateway-viewer-before.txt",
+          "sha256": "80205c3bf6e7f53b1b540a0d9c0e06939606f04125528e4e5f3b02814ed1c6ac"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH02-service-draft-review-19b1f81",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "19b1f815114495e09ee516379c595b36999ecf5d",
+      "checks": [
+        "draft:source-authority"
+      ],
+      "command": "Independent read-only review of retained authority/candidate/session/server source; no execution claimed",
+      "result": "failed",
+      "exitCode": null,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "environment": "Uncommitted service draft identified by preserved source hashes",
+      "sourceDirty": true,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/draft-manifest.json",
+          "sha256": "64886cbcb52327815155b492588dc023b69dd39b96580b7b5883ffdb204fa78e"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/observed-src/authority.js",
+          "sha256": "28ca9dc909018139346155d86875a6a37e30bdeab6b547b6df01dc657bb22b68"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/observed-src/candidate.js",
+          "sha256": "bac496b0a41352e8d8484de86d5a5fb7dced399fefd200ea4eadafdfe069a172"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/observed-src/cas.js",
+          "sha256": "77d0c3c949602f3f831ef077a219039c6aa52fc981f2fc12ea14c00e7a397dcf"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/observed-src/errors.js",
+          "sha256": "6e86e9b94bf0096a2f0f37c2a38e4ffde3f3555fba3acc378755822935fc6a3c"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/observed-src/main.js",
+          "sha256": "1ddd37dae2399b7f1e950c33f8f49caf2056deb37d173447c6c49b06c02a633d"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/observed-src/projector.js",
+          "sha256": "aaeac2f09ce3e97a2e3e8ce5f79cac554b1d70042d25267032328b49580d716e"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/observed-src/schema.sql",
+          "sha256": "d06dd283253d206225ee74d7e4efca3caa6ce9a77e18dd1aaf6dbcf41d0e9a39"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/observed-src/server.js",
+          "sha256": "def84e65f5bd61b15acf394abf1d16e9cb8261fe02c2055b92b649b2d3b164a4"
+        },
+        {
+          "path": "delivery/evidence/arch02-service-draft-19b1f81/review.json",
+          "sha256": "62ef34506afc391cf9b53ed0e65f102ebe9fdb5df56ec346cb83fc2bb88fffa3"
+        }
+      ]
     }
   ],
   "history": [
@@ -10334,6 +10809,13 @@
       "action": "bugs_recorded",
       "cardId": "ARCH-02",
       "reason": "BUG-024 independently fixed at shared codec boundary; BUG-025 gateway component fix awaits integrated verification. No architecture gate passed."
+    },
+    {
+      "at": "2026-11-27T20:51:11.075278+00:00",
+      "actor": "L",
+      "action": "bugs_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Independent component verification closes gateway BUG-025–027; V source review records BUG-028–031 for service repair. Architecture acceptance and live-provider gates remain unpassed."
     }
   ]
 }

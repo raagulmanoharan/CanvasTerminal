@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "component": "ARCH-02 private gateway",
+  "verifier": "Q",
+  "verifiedCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+  "repository": "/workspace/canvas-ide-source-orchestration",
+  "verifiedAt": "2026-11-27T20:31:18.675Z",
+  "decision": "passed_component_fixture_acceptance",
+  "sourceDirtyBefore": false,
+  "sourceDirtyAfter": false,
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "network": "Real loopback HTTP/TCP sockets with fixture upstreams; no external service used.",
+    "codec": "Actual committed packages/source-runtime/index.js, byte-identical to d223290; no substitute decoder."
+  },
+  "checks": [
+    {
+      "command": "node --test --test-isolation=none proofs/source-collaboration/gateway/gateway.test.mjs",
+      "cwd": "/workspace/canvas-ide-source-orchestration",
+      "exitCode": 0,
+      "tests": 10,
+      "passed": 10,
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-authored-e482232.log",
+        "sha256": "ec4cd268fd2b03d33542420095e3854f52dd890d19d8711d23fa37c8af2e2adb"
+      },
+      "execution": {
+        "sessionId": 3040,
+        "terminalExitCode": 0
+      }
+    },
+    {
+      "command": "CANVAS_GATEWAY_Q_OBSERVATIONS=/tmp/canvas-arch02-gateway-independent-e482232-observations.json node --test --test-isolation=none /tmp/canvas-arch02-gateway-independent.test.mjs",
+      "cwd": "/workspace/canvas-ide-source-orchestration",
+      "exitCode": 0,
+      "tests": 8,
+      "passed": 8,
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-independent-e482232.log",
+        "sha256": "e6263a27a6740b30d9a11e8c199b84df07832da1c9f347e86fdb005075f8225f"
+      },
+      "observations": {
+        "path": "/tmp/canvas-arch02-gateway-independent-e482232-observations.json",
+        "sha256": "311523cbbb1016167f367d71c06b92d07ebc0eed9884f7260ce04c66c5d45472"
+      },
+      "runner": {
+        "path": "/tmp/canvas-arch02-gateway-independent-e482232.test.mjs",
+        "sha256": "bb7cb3ad3bc6edea1bce9688b80491b87e3f81fc20f6fd7cdac107d4e08a4d27"
+      },
+      "execution": {
+        "sessionId": 94893,
+        "terminalExitCode": 0
+      }
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "proofs/source-collaboration/gateway/gateway.mjs",
+      "sha256": "e9ba3293fb568055228aceb33d9f6bda4c819a328105ff0c30c225316b2629e3"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/gateway.test.mjs",
+      "sha256": "f81504b88eba5e8e06735951f6ba1d6a688dd8cab684c90db04bb40947b108e0"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/README.md",
+      "sha256": "5c2e6cbc1bd6fa395d24974acd1d438c286613793300663aea3316fc93cedc1d"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/Dockerfile",
+      "sha256": "7217a1c0d18f223da53d4770e42a1193d56a5ed98ab97396d60d17762f35523e"
+    },
+    {
+      "path": "packages/source-runtime/index.js",
+      "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5"
+    },
+    {
+      "path": "packages/source-runtime/package-lock.json",
+      "sha256": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    }
+  ],
+  "observations": [
+    {
+      "id": "full-scope",
+      "passed": true,
+      "results": [
+        {
+          "coordinate": "tenantId",
+          "native": 401,
+          "nativeWs": 401,
+          "sourceWs": 401
+        },
+        {
+          "coordinate": "roomId",
+          "native": 401,
+          "nativeWs": 401,
+          "sourceWs": 401
+        },
+        {
+          "coordinate": "workspaceId",
+          "native": 401,
+          "nativeWs": 401,
+          "sourceWs": 401
+        }
+      ]
+    },
+    {
+      "id": "BUG-025-viewer",
+      "passed": true,
+      "nativeHits": 0,
+      "sourceReadAllowed": true,
+      "boundary": "Native proxy admission only, no PTY execution attempted."
+    },
+    {
+      "id": "BUG-025-downgrade",
+      "passed": true,
+      "nativeHttpClosed": true,
+      "nativeWsClosed": true,
+      "sourceWsRemainedOpen": true,
+      "elapsedMs": 2201
+    },
+    {
+      "id": "credential-separation",
+      "passed": true,
+      "nativeRequests": 2,
+      "sourceRequests": 5,
+      "noCredentialValuesRecorded": true
+    },
+    {
+      "id": "stale-http-downgrade",
+      "passed": true,
+      "nativeHits": 0,
+      "result": {
+        "errorCode": "ECONNRESET"
+      }
+    },
+    {
+      "id": "active-revoke",
+      "passed": true,
+      "allThreeClosed": true,
+      "elapsedMs": 998
+    },
+    {
+      "id": "absolute-introspection-deadline",
+      "passed": true,
+      "nativeWsClosed": true,
+      "sourceWsClosed": true,
+      "elapsedMs": 3600,
+      "introspectionCalls": 4,
+      "trickleIntervalMs": 200,
+      "claimedMaximumMs": 3000,
+      "marginMs": 600
+    },
+    {
+      "id": "host-only-cookie-domain-whitespace",
+      "passed": true,
+      "nativeCookieCount": 1,
+      "sourceCookieCount": 1,
+      "domainAttributesForwarded": 0,
+      "fixtureOnlyAttributes": []
+    }
+  ],
+  "repairsReviewed": [
+    "An explicit absolute two-second timer covers complete introspection including trickling bodies, destroys the request on expiry, settles once and clears its deadline.",
+    "The one-second revalidation loop continues while earlier checks are pending; actions operate only on still-active tracked entries, and stale successful responses never re-add a removed entry.",
+    "Set-Cookie attributes are split and their names trimmed/lowercased, so Domain with whitespace is rejected for either destination while allowed host-only cookies remain."
+  ],
+  "bugsVerified": [
+    {
+      "id": "BUG-025",
+      "owner": "L",
+      "verifier": "Q",
+      "qualifyingCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "result": "passed",
+      "check": "regression:BUG-025",
+      "evidenceCases": [
+        "BUG-025-viewer",
+        "BUG-025-downgrade",
+        "stale-http-downgrade"
+      ],
+      "boundary": "Native proxy admission/downgrade only; no actual viewer PTY execution was attempted."
+    },
+    {
+      "id": "BUG-026",
+      "owner": "L",
+      "verifier": "Q",
+      "qualifyingCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "result": "passed",
+      "check": "regression:BUG-026",
+      "evidenceCases": [
+        "absolute-introspection-deadline"
+      ],
+      "before": "Both native/source fixture WebSockets remained open after 3,601 ms with an incomplete body trickling every 200 ms.",
+      "after": "Both were closed by the unchanged independent 3,600 ms observation allowance; the builder timing case also passed. Explicit source deadline is 2,000 ms, polled every 1,000 ms.",
+      "timingLimit": "The independent probe observes closure by 3.6 seconds; it does not timestamp an exact 3.0-second closure or claim a production scheduling SLA."
+    },
+    {
+      "id": "BUG-027",
+      "owner": "L",
+      "verifier": "Q",
+      "qualifyingCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "result": "passed",
+      "check": "regression:BUG-027",
+      "evidenceCases": [
+        "host-only-cookie-domain-whitespace"
+      ],
+      "before": "One Domain =shared.ide.localhost cookie crossed from each upstream.",
+      "after": "Zero Domain cookies forwarded; each destination retains exactly one expected host-only cookie."
+    }
+  ],
+  "retainedFailures": [
+    {
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-verification-d223290.json",
+        "sha256": "91b7373bc82346401172c8a39e9cd904b21e15acce3108fc18cf45629062243d"
+      },
+      "disposition": "Prior d223290 component rejection remains retained and is superseded by exact repaired-commit component verification."
+    },
+    {
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290.log",
+        "sha256": "e0c1948e984d76b72030cc94414880f085aa965e86d5e410926f83d9f878122b"
+      },
+      "runner": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290-run1.test.mjs",
+        "sha256": "ae5361e515d95c53c1ca764b1eed3b29c1c0d3158426f09eb6439410aa39c817"
+      },
+      "disposition": "Raw first run retained: two confirmed component failures and two classified verifier close-wait errors."
+    },
+    {
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290-wait-correction.log",
+        "sha256": "47df18652bb11877461a09fd3ba8b329ee8788c24bb8535d22a3cffadfb324a8"
+      },
+      "runner": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290-wait-corrected.test.mjs",
+        "sha256": "8c48d1a3aad0fa2dac3541f8df27bded0af05c9505d7df50748a19be25ae896b"
+      },
+      "disposition": "Same original candidate passed the two corrected wait cases; no acceptance assertions removed."
+    },
+    {
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-viewer-before.txt",
+        "sha256": "80205c3bf6e7f53b1b540a0d9c0e06939606f04125528e4e5f3b02814ed1c6ac"
+      },
+      "sourceHash": {
+        "path": "/tmp/canvas-arch02-gateway-viewer-before-sha.txt",
+        "sha256": "93f148a9c9307733256bdae82dddb13dc3f713f666e13a6bb98e7aba433c0d3b"
+      },
+      "disposition": "Original BUG-025 viewer HTTP 200-versus-403 failure retained."
+    }
+  ],
+  "protocolContinuity": "Independent case assertions are unchanged from the preserved original probes. Only expected-reset close waits and per-run observation output paths were corrected in verifier files; no source/board files were edited by Q.",
+  "limits": [
+    "This qualifies only the tested gateway component with real local HTTP/TCP and fixture upstreams; it does not qualify ARCH-02.",
+    "Actual F source service, Theia, Hocuspocus, PostgreSQL, two authenticated browsers and collaborative writers remain integration acceptance work.",
+    "Source HTTP/SSE authorization and mutation denial are delegated to the real source authority and were not established by permissive fixture routes.",
+    "No actual PTY execution, production browser cookie-domain storage, deployment, provider, runtime isolation, durability or release gate is claimed.",
+    "The Docker image was source-reviewed but not built or run in this verification."
+  ]
+}

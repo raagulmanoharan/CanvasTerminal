@@ -1,0 +1,85 @@
+{
+  "boundary": "Real local HTTP/TCP proxy fixtures only; no actual Theia, source authority, provider, browser or ARCH-02 qualification.",
+  "gatewaySha256": "e9ba3293fb568055228aceb33d9f6bda4c819a328105ff0c30c225316b2629e3",
+  "observations": [
+    {
+      "id": "full-scope",
+      "passed": true,
+      "results": [
+        {
+          "coordinate": "tenantId",
+          "native": 401,
+          "nativeWs": 401,
+          "sourceWs": 401
+        },
+        {
+          "coordinate": "roomId",
+          "native": 401,
+          "nativeWs": 401,
+          "sourceWs": 401
+        },
+        {
+          "coordinate": "workspaceId",
+          "native": 401,
+          "nativeWs": 401,
+          "sourceWs": 401
+        }
+      ]
+    },
+    {
+      "id": "BUG-025-viewer",
+      "passed": true,
+      "nativeHits": 0,
+      "sourceReadAllowed": true,
+      "boundary": "Native proxy admission only, no PTY execution attempted."
+    },
+    {
+      "id": "BUG-025-downgrade",
+      "passed": true,
+      "nativeHttpClosed": true,
+      "nativeWsClosed": true,
+      "sourceWsRemainedOpen": true,
+      "elapsedMs": 2201
+    },
+    {
+      "id": "credential-separation",
+      "passed": true,
+      "nativeRequests": 2,
+      "sourceRequests": 5,
+      "noCredentialValuesRecorded": true
+    },
+    {
+      "id": "stale-http-downgrade",
+      "passed": true,
+      "nativeHits": 0,
+      "result": {
+        "errorCode": "ECONNRESET"
+      }
+    },
+    {
+      "id": "active-revoke",
+      "passed": true,
+      "allThreeClosed": true,
+      "elapsedMs": 998
+    },
+    {
+      "id": "absolute-introspection-deadline",
+      "passed": true,
+      "nativeWsClosed": true,
+      "sourceWsClosed": true,
+      "elapsedMs": 3600,
+      "introspectionCalls": 4,
+      "trickleIntervalMs": 200,
+      "claimedMaximumMs": 3000,
+      "marginMs": 600
+    },
+    {
+      "id": "host-only-cookie-domain-whitespace",
+      "passed": true,
+      "nativeCookieCount": 1,
+      "sourceCookieCount": 1,
+      "domainAttributesForwarded": 0,
+      "fixtureOnlyAttributes": []
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "reviewedAt": "2026-11-27T20:31:20.238466+00:00",
+  "reviewedCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+  "sourceDirty": false,
+  "scope": "Bounded gateway component source review after reported deadline/polling/cookie repairs.",
+  "decision": "approved_source_review",
+  "result": "passed",
+  "blockingFindings": [],
+  "architectureGatePassed": false,
+  "componentExecutableVerification": "Owned by independent Q; not rerun or represented as completed by this source-review artifact.",
+  "previousReview": {
+    "path": "/tmp/canvas-arch02-gateway-review-d223290.json",
+    "sha256": "1ada9b8770df6a2a542821d428093a12684aa49acffdac25de925d962f0b2866",
+    "reviewedCommit": "d22329086e02cb271cb2e76200bf77cef0533f3c",
+    "decision": "request_changes",
+    "retained": true
+  },
+  "repairsReviewed": [
+    {
+      "finding": "V-GW-01 absolute introspection deadline",
+      "result": "passed_source_review",
+      "path": "proofs/source-collaboration/gateway/gateway.mjs",
+      "lines": "76-99",
+      "evidence": "A wall-clock setTimeout begins at request creation and expires after2000ms regardless of socket/body activity. Expiry destroys the request and settles unauthorized. The single-settlement helper clears the timer on success, parse/status/scope rejection, response error, oversize body, timeout or request error. The former inactivity timeout remains a supplementary safeguard."
+    },
+    {
+      "finding": "V-GW-02 skipped revalidation sweeps",
+      "result": "passed_source_review",
+      "path": "proofs/source-collaboration/gateway/gateway.mjs",
+      "lines": "107-117,203",
+      "evidence": "Removed the global checking suppression. Each1s tick starts session-grouped bounded checks even if an earlier check is pending. active.has(item) prevents acting on detached entries, invalid results only remove/destroy, and successes never insert or revive an entry. Thus one slow session no longer defers the next scheduled sweep."
+    },
+    {
+      "finding": "Q-owned whitespace Domain cookie bypass",
+      "result": "passed_source_review",
+      "path": "proofs/source-collaboration/gateway/gateway.mjs",
+      "line": 54,
+      "evidence": "Cookie attributes are split at semicolons; each attribute name before its first equals is trimmed and case-folded. Any Domain attribute rejects the cookie, including Domain =, tabs, case variants, empty values and repeated attributes. The destination-specific exact cookie-name filter remains intact."
+    }
+  ],
+  "preservedBoundaries": [
+    "Request header allowlists and source/native cookie separation are unchanged; Authorization and forwarded/internal identity headers are omitted.",
+    "Full configured tenant/room/workspace identity remains required for native and socket session introspection.",
+    "Owner/editor-only native workbench admission and viewer read-only source access remain unchanged. Editor-to-viewer downgrade closes native entries while preserving authorized source entries. Full revocation/expiry/outage closes both.",
+    "Pending initial authentication remains tracked, with socket/response destroyed checks before upstream forwarding. Late success cannot re-add a destroyed pending connection.",
+    "Exact local origin/host validation, mutation/upgrade origin checks and configured-only upstream selection remain unchanged.",
+    "Dockerfile is unchanged: pinned Node image, unprivileged user, readable copied paths, no embedded proof keys.",
+    "Closing views, sockets or the gateway does not send a source mutation or native process termination request."
+  ],
+  "checksPerformed": [
+    {
+      "command": "git rev-parse HEAD; git status --short",
+      "exitCode": 0,
+      "result": "Exact frozen candidate confirmed clean."
+    },
+    {
+      "command": "git diff d22329086e02cb271cb2e76200bf77cef0533f3c e4822326cb7e1fcc32cba069bd99b96f918ad85d -- proofs/source-collaboration/gateway",
+      "exitCode": 0,
+      "result": "Read the complete three-file repair delta and surrounding authorization/lifecycle code."
+    },
+    {
+      "command": "node --check proofs/source-collaboration/gateway/gateway.mjs",
+      "exitCode": 0,
+      "result": "JavaScript syntax valid."
+    },
+    {
+      "command": "git diff --check d22329086e02cb271cb2e76200bf77cef0533f3c e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+      "exitCode": 0,
+      "result": "Diff whitespace check passed."
+    }
+  ],
+  "regressionCoverageReviewed": "Ten author fixture tests retain prior credential/scope/viewer/revocation/stale-response checks, add spaced Domain attributes for both destinations, and add a slow-body deadline test that also asserts a later poll begins while the earlier lookup is pending. Source inspection of tests is not their independent execution.",
+  "evidence": [
+    {
+      "path": "/workspace/canvas-ide-source-orchestration/proofs/source-collaboration/gateway/gateway.mjs",
+      "sha256": "e9ba3293fb568055228aceb33d9f6bda4c819a328105ff0c30c225316b2629e3"
+    },
+    {
+      "path": "/workspace/canvas-ide-source-orchestration/proofs/source-collaboration/gateway/gateway.test.mjs",
+      "sha256": "f81504b88eba5e8e06735951f6ba1d6a688dd8cab684c90db04bb40947b108e0"
+    },
+    {
+      "path": "/workspace/canvas-ide-source-orchestration/proofs/source-collaboration/gateway/Dockerfile",
+      "sha256": "7217a1c0d18f223da53d4770e42a1193d56a5ed98ab97396d60d17762f35523e"
+    },
+    {
+      "path": "/workspace/canvas-ide-source-orchestration/proofs/source-collaboration/gateway/README.md",
+      "sha256": "5c2e6cbc1bd6fa395d24974acd1d438c286613793300663aea3316fc93cedc1d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-gateway-review-d223290/deadline-before.json",
+      "sha256": "78db124d92c2a97b204175ab01a349ede2c5fed79aa6a7f4346bd8ba050f4bfe"
+    }
+  ],
+  "limitations": [
+    "This approves only the repaired gateway source component; Q owns executable component verification on this revision.",
+    "No real source service, Theia, Hocuspocus, PostgreSQL, container isolation, collaboration, provider or architecture-gate acceptance is inferred.",
+    "Viewer source-card UI/native viewer mode remains future product work; native PTY capability is blocked by native admission rather than hidden controls or a read-only mount.",
+    "SSE and Hocuspocus application membership enforcement remains the source service responsibility in addition to gateway socket invalidation.",
+    "No source, tracked tests, board or container resources were modified by this review."
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "component": "ARCH-02 gateway",
+  "verifier": "Q",
+  "commit": "d22329086e02cb271cb2e76200bf77cef0533f3c",
+  "repository": "/workspace/canvas-ide-source-orchestration",
+  "verifiedAt": "2026-11-27T20:28:27.650Z",
+  "decision": "request_changes",
+  "sourceDirtyBefore": false,
+  "sourceDirtyAfter": false,
+  "sourceStateObservation": "Exact revision and empty git status were observed before all checks and after the corrected two-case follow-up, before the lead was told the source hold could end.",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "dependencies": "Current committed shared @canvas/source-runtime codec; no replacement decoder used.",
+    "permissions": "Permitted additional network capability for real loopback HTTP/TCP fixtures."
+  },
+  "sourceArtifacts": [
+    {
+      "path": "/tmp/canvas-arch02-gateway-d223290-source.mjs",
+      "sha256": "2d3ae29f77cff8e8e076bc8979ad28a8d0949ccb8d63415301bac3ab3e056d97"
+    },
+    {
+      "path": "/tmp/canvas-arch02-gateway-d223290-codec.js",
+      "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node --test --test-isolation=none proofs/source-collaboration/gateway/gateway.test.mjs",
+      "exitCode": 0,
+      "tests": 9,
+      "passed": 9,
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-authored-d223290.log",
+        "sha256": "6def4a267d3968901242376c61f42b2f07428fe106a7991d1bc0c133c6d28a97"
+      }
+    },
+    {
+      "command": "node --test --test-isolation=none /tmp/canvas-arch02-gateway-independent.test.mjs",
+      "exitCode": 1,
+      "tests": 8,
+      "passed": 4,
+      "failed": 4,
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290.log",
+        "sha256": "e0c1948e984d76b72030cc94414880f085aa965e86d5e410926f83d9f878122b"
+      },
+      "runner": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290-run1.test.mjs",
+        "sha256": "ae5361e515d95c53c1ca764b1eed3b29c1c0d3158426f09eb6439410aa39c817"
+      },
+      "classification": "Two confirmed component defects plus two verifier close-wait errors; all outcomes retained."
+    },
+    {
+      "command": "node --test --test-isolation=none --test-name-pattern='editor downgrade|revocation closes' /tmp/canvas-arch02-gateway-independent.test.mjs",
+      "exitCode": 0,
+      "tests": 2,
+      "passed": 2,
+      "artifact": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290-wait-correction.log",
+        "sha256": "47df18652bb11877461a09fd3ba8b329ee8788c24bb8535d22a3cffadfb324a8"
+      },
+      "runner": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290-wait-corrected.test.mjs",
+        "sha256": "8c48d1a3aad0fa2dac3541f8df27bded0af05c9505d7df50748a19be25ae896b"
+      },
+      "observations": {
+        "path": "/tmp/canvas-arch02-gateway-independent-d223290-wait-observations.json",
+        "sha256": "455477d86efabf1b292bb15082732395e186ba0f9ca006cd0776aab56866cfcc"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "Q-GATEWAY-01",
+      "severity": "S1",
+      "title": "Introspection inactivity timeout does not enforce the promised absolute deadline",
+      "status": "confirmed",
+      "observed": {
+        "nativeWsClosed": false,
+        "sourceWsClosed": false,
+        "elapsedMs": 3601,
+        "trickleIntervalMs": 200,
+        "claimedMaximumMs": 3000,
+        "marginMs": 600,
+        "introspectionCalls": 3
+      },
+      "basis": "Real native/source fixture sockets were opened with positive 101 controls. A subsequent incomplete introspection body trickled whitespace; both remained open past the documented poll-plus-two-second bound.",
+      "cause": "http.request timeout bounds idle socket time. Body traffic continually resets it, while revalidate remains checking and skips later polls.",
+      "requiredFix": "Apply an absolute deadline covering the complete introspection response, destroy its request/response on expiry, settle once and release timers; do not rely solely on socket inactivity."
+    },
+    {
+      "id": "Q-GATEWAY-02",
+      "severity": "S2",
+      "title": "Whitespace around Domain attribute equals sign bypasses host-only response cookie filter",
+      "status": "confirmed",
+      "observed": {
+        "nativeDomainCookiesForwarded": 1,
+        "sourceDomainCookiesForwarded": 1,
+        "attribute": "Domain =shared.ide.localhost"
+      },
+      "basis": "Real HTTP fixture responses from both destinations supplied their allowed cookie name with a Domain attribute using legal whitespace. Both headers crossed the proxy although only host-only cookies are allowed.",
+      "cause": "The filter matches Domain= but does not parse and trim the attribute name before equals.",
+      "requiredFix": "Reject any parsed Domain attribute case-insensitively with surrounding optional whitespace; preserve valid destination host-only cookies and continue rejecting cross-destination cookie names."
+    }
+  ],
+  "verifiedBoundaries": [
+    "Native owner/editor positive controls succeed; viewers are denied native root/assets/service/stream routes and WebSocket upgrades before forwarding.",
+    "Viewer source HTTP and source WebSocket reads remain reachable in this fixture.",
+    "Tenant, room and workspace mismatch each reject native HTTP and both WebSocket upgrade paths.",
+    "Actual forwarded HTTP/WS requests and session introspection contain only the correct destination credential; Authorization and forged identity headers are absent.",
+    "After editor-to-viewer downgrade, native HTTP/WS close while source WS survives another poll; native admission remains denied.",
+    "Active revocation closes native HTTP, native WS and source WS.",
+    "A delayed old successful owner HTTP introspection cannot revive a socket invalidated by a newer viewer check; no native upstream hit occurs."
+  ],
+  "bug025": {
+    "result": "independently_verified_at_component_boundary",
+    "scope": "Proxy admission and active downgrade only; not an observed actual viewer PTY execution.",
+    "beforeFailure": {
+      "path": "/tmp/canvas-arch02-gateway-viewer-before.txt",
+      "sha256": "80205c3bf6e7f53b1b540a0d9c0e06939606f04125528e4e5f3b02814ed1c6ac"
+    },
+    "beforeSourceHash": {
+      "path": "/tmp/canvas-arch02-gateway-viewer-before-sha.txt",
+      "sha256": "93f148a9c9307733256bdae82dddb13dc3f713f666e13a6bb98e7aba433c0d3b"
+    }
+  },
+  "verifierFailureClassification": {
+    "affectedCases": [
+      "editor downgrade closes native HTTP and WS but leaves source WS alive across two polls",
+      "revocation closes both upgrade routes and native HTTP"
+    ],
+    "classification": "expected_connection_reset_mishandled_by_verifier_wait",
+    "explanation": "events.once(IncomingMessage, 'close') automatically rejects on the preceding expected 'error: aborted' event. The corrected helper awaits the actual close event directly; all closure, source-survival and subsequent-admission assertions remain unchanged.",
+    "productSourceChanged": false,
+    "followupResult": "Both cases passed on the same exact clean d223290 revision.",
+    "artifactPreservation": "Original runner and raw full-run log retained. The follow-up reused the initial observation filename; its contents were then preserved under a dedicated wait-observations path. Initial failure measurements above were transcribed from the captured original tool output and remain corroborated by the untouched original raw test log. Future runs use distinct observation paths."
+  },
+  "limits": [
+    "Tests use the real gateway and real local HTTP/TCP sockets with small fixture upstreams. They do not run the actual F source service, Theia, Hocuspocus, PostgreSQL or a browser.",
+    "Source HTTP authorization/SSE lifetime and source mutation denial belong to the actual service and remain pending integration checks.",
+    "No PTY execution, production cookie storage/domain acceptance, tenant isolation, provider or ARCH-02 qualification is claimed.",
+    "No source or board edits were made by Q; report requests component fixes before acceptance."
+  ]
+}

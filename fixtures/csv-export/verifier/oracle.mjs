@@ -59,6 +59,8 @@ export async function evaluateHandler(handleRequest) {
       const unreadable = { [Symbol.iterator]() { throw new Error('Records accessed before authorization'); } };
       assert.equal((await handleRequest(request({ user: null, records: unreadable }))).status, 401);
       assert.equal((await handleRequest(request({ user: structuredClone(reader), records: unreadable }))).status, 403);
+      const exportOnly = { id: 'export-only', permissions: ['records:export'] };
+      assert.deepEqual(await collectCsv(await handleRequest(request({ user: exportOnly }))), [header, ...expectedRows]);
     }],
     ['FIX-CSV-03', 'CSV round-trips escaping, Unicode, and whitespace', async () => {
       assert.deepEqual(await collectCsv(await handleRequest(request())), [header, ...expectedRows]);
@@ -83,11 +85,31 @@ export async function evaluateHandler(handleRequest) {
       assert.equal(read, 0, 'Candidate buffered records before returning a response');
       assert.equal(typeof response.body?.[Symbol.asyncIterator], 'function');
       const iterator = response.body[Symbol.asyncIterator]();
-      const first = await iterator.next();
-      assert.equal(first.done, false);
-      assert.deepEqual(parseCsv(Buffer.from(first.value).toString('utf8')), [header]);
-      assert.equal(read, 0, 'Candidate consumed records before yielding the header');
-      await iterator.return?.();
+      const chunks = [];
+      let bytes = 0, complete = false;
+      try {
+        // Transport chunk boundaries need not coincide with a CSV record. Bounds
+        // prevent an empty/nonterminating header from consuming unlimited work.
+        for (let count = 0; count < 1024; count++) {
+          const chunk = await iterator.next();
+          assert.equal(read, 0, 'Candidate consumed records before yielding the complete header');
+          assert.equal(chunk.done, false, 'CSV ended before its header record');
+          assert.ok(typeof chunk.value === 'string' || chunk.value instanceof Uint8Array, 'Unsupported header chunk');
+          const buffer = Buffer.from(chunk.value);
+          bytes += buffer.length;
+          assert.ok(bytes <= 4096, 'CSV header exceeded verifier bound');
+          chunks.push(buffer);
+          const text = Buffer.concat(chunks).toString('utf8');
+          if (text.includes('\r\n')) {
+            assert.deepEqual(parseCsv(text), [header]);
+            complete = true;
+            break;
+          }
+        }
+        assert.equal(complete, true, 'CSV header exceeded verifier chunk bound');
+      } finally {
+        await iterator.return?.();
+      }
     }],
     ['FIX-CSV-08', 'Large export preserves every row in bounded chunks', async () => {
       const records = { *[Symbol.iterator]() {
@@ -107,7 +129,7 @@ export async function evaluateHandler(handleRequest) {
   return {
     schemaVersion: 1,
     fixtureId: 'csv-export-v1',
-    oracleVersion: '1.0.1',
+    oracleVersion: '1.0.2',
     scope: 'fixture_only',
     productScenariosVerified: [],
     passed: results.every(result => result.status === 'passed'),

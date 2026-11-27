@@ -23,7 +23,7 @@ node fixtures/csv-export/verifier/verify.mjs fixtures/csv-export/workspace/src/a
 
 The reference verifier exits 0. The starter verifier is **expected to exit 1** because CSV has not been implemented; its JSON-preservation check still passes. A loader/configuration error exits 2 and is not an expected task failure.
 
-The self-test rejects authorization bypass, ignored filters, malformed quoting, and eager buffering. All self-test successes mean the fixture/oracle behaves as intended. They verify no ARCH or D product scenarios.
+The self-test rejects authorization bypass, unnecessarily requiring read permission for export, ignored filters, malformed quoting, eager buffering, and record consumption between header fragments. Valid quoted headers and headers split across transport chunks are accepted. All self-test successes mean the fixture/oracle behaves as intended. They verify no ARCH or D product scenarios.
 
 ## Evaluation isolation
 

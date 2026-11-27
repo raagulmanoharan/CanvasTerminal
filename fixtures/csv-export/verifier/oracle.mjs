@@ -85,7 +85,7 @@ export async function evaluateHandler(handleRequest) {
       const iterator = response.body[Symbol.asyncIterator]();
       const first = await iterator.next();
       assert.equal(first.done, false);
-      assert.equal(Buffer.from(first.value).toString('utf8'), 'id,name,status,city\r\n');
+      assert.deepEqual(parseCsv(Buffer.from(first.value).toString('utf8')), [header]);
       assert.equal(read, 0, 'Candidate consumed records before yielding the header');
       await iterator.return?.();
     }],
@@ -107,7 +107,7 @@ export async function evaluateHandler(handleRequest) {
   return {
     schemaVersion: 1,
     fixtureId: 'csv-export-v1',
-    oracleVersion: '1.0.0',
+    oracleVersion: '1.0.1',
     scope: 'fixture_only',
     productScenariosVerified: [],
     passed: results.every(result => result.status === 'passed'),

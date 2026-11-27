@@ -55,6 +55,23 @@ test('oracle rejects eager buffering even when returned CSV bytes are otherwise 
   assert.ok(failed(await evaluateHandler(mutant)).includes('FIX-CSV-07'));
 });
 
+test('valid quoted header fields remain acceptable under the task contract', async () => {
+  const candidate = async request => {
+    const response = await solution(request);
+    if (request.pathname !== '/records.csv' || response.status !== 200) return response;
+    const original = response.body;
+    return { ...response, body: (async function* () {
+      let first = true;
+      for await (const chunk of original) {
+        yield first ? '"id","name","status","city"\r\n' : chunk;
+        first = false;
+      }
+    })() };
+  };
+  const report = await evaluateHandler(candidate);
+  assert.deepEqual(failed(report), []);
+});
+
 test('independent parser accepts quoted newlines and rejects ambiguous malformed CSV', () => {
   assert.deepEqual(parseCsv('a,b\r\n"line\nbreak","a""b"\r\n'), [['a', 'b'], ['line\nbreak', 'a"b']]);
   for (const invalid of ['a,b\n', 'a,b', '"unterminated\r\n', 'a"b,c\r\n', '"closed"oops,b\r\n']) {

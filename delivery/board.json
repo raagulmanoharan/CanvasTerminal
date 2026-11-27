@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 23,
+  "revision": 24,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T17:43:30.564Z",
+    "updatedAt": "2026-11-27T18:22:25.095542Z",
     "releaseState": "not_ready",
-    "summary": "Four foundation increments accepted. Real Theia workspace routing proof is next; live E2B/Claude/Codex acceptance remains deferred by the user.",
+    "summary": "Four foundation increments accepted. Real Theia routing proof is running; packaging and native handshake defects are under repair. Live provider acceptance remains deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -2735,17 +2735,45 @@
         "Start proof container as non-root node user."
       ],
       "expected": "Node can read the packaged entrypoint and start actual Theia.",
-      "observed": "EACCES reading /opt/canvas/entrypoint.mjs because copied files/directories retained restrictive0600/0700 modes.",
+      "observed": "EACCES reading /opt/canvas/entrypoint.mjs because copied files/directories retained restrictive0600/0700 modes. The slim gateway variant also required executable directory permissions in /opt/canvas.",
       "failureArtifacts": [
         "delivery/evidence/canvas-arch01-BUG017-startup-confirmed.log",
         "delivery/evidence/canvas-arch01-BUG017-first-browser-timeout.txt",
-        "delivery/evidence/canvas-arch01-startup-failure.json"
+        "delivery/evidence/canvas-arch01-startup-failure.json",
+        "delivery/evidence/canvas-arch01-BUG017-gateway-startup-failure.txt"
       ],
       "evidence": [],
       "blocks": [
         "ARCH-01"
       ],
       "regressionScenario": "regression:BUG-017",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-018",
+      "title": "Gateway drops native Theia connection token and rejects its WebSocket handshake",
+      "severity": "S1",
+      "owner": "I",
+      "status": "fixing",
+      "affectedCommit": "da6738cce5f789a22168a48c23fcdc28f1cccd1f",
+      "affectedImage": "sha256:3ab969367a5c708a13cdfc786a16d9c6fc93c52c117937852a4b14171c876cab",
+      "sourceUncommitted": true,
+      "environment": "Real Theia1.77 browser proof; scoped gateway and stock Theia connection-token validator",
+      "reproductionSteps": [
+        "Authenticate the fixture user through the workspace gateway.",
+        "Load actual Theia and attempt its native Socket.IO connection."
+      ],
+      "expected": "Authorized Theia handshakes retain the native connection token while the gateway identity cookie stays private.",
+      "observed": "Login and HTML return200; the native cookie exists in the browser but gateway strips it, so Theia rejects Socket.IO with403.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-arch01-cookie-boundary-failure.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-01"
+      ],
+      "regressionScenario": "regression:BUG-018",
       "fixCommit": null,
       "verification": null
     }

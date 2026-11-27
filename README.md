@@ -28,6 +28,7 @@ Open http://localhost:4310. The dashboard is loopback-only by default and is a r
 - [Architecture contracts](docs/architecture-contracts.md): source, execution, context, review and lifecycle boundaries.
 - [Delivery policy](docs/delivery-operating-system.md): agent ownership, gates, evidence and bug closure.
 - [Foundation audit](docs/foundation-audit.md): pinned Theia, collaboration, sandbox and harness dependencies and compatibility gaps.
+- [Source integration review](docs/proofs/ARCH-02-source-review.md): inspected Theia and collaboration extension points, writer gaps and the next local proof.
 - [Evaluation protocol](docs/evaluation-protocol.md): 38 product scenarios and independent fixture verification.
 - [Canonical kanban](delivery/board.json): current status and exact evidence, including blocked live acceptance.
 

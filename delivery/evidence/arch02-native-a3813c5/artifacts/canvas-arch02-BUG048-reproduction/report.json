@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03",
+    "A02-04",
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "omittedPreparedGroups": [],
+  "startedAt": "2026-11-27T22:34:12.828Z",
+  "sourceDirty": false,
+  "result": "confirmed_defect_reproduction",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-80f25828d7",
+  "origin": "http://arch02-80f25828d7.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:7400846c07df6644250ef9a14a5d59b25e2f72a4096379eb1868099b7d762637",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:2b859617ecead94eee31298bce7aae2b725ba67b1cc2499e75f18d6cd4a72950",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:50dbcab80cfdbb9879a6be7d736e717ded749071e0b0a26e9d69aeeeb91ae3eb",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    }
+  },
+  "sourceContextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300",
+  "runnerSha256": "caa1f114ffab2d165d5c0128a8e3448a320da3e3fba27c5a84b8d561e9d35672",
+  "checks": [],
+  "browserErrors": [
+    {
+      "principal": "alice",
+      "message": "Only plain text structures are writable"
+    }
+  ],
+  "networkOperations": [
+    {
+      "principal": "alice",
+      "operationId": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+      "digest": "977efe0ac30f966be8df0ed4d72404e339e91403c20bb7143dd487ce9b9c2ae4",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795818858163
+    }
+  ],
+  "remainingGroups": [
+    "all actual negative-control executions",
+    "same-image scratch ownership/interruption regressions"
+  ],
+  "boundary": "New targeted actual native reproduction after an evidence-capture omission; not recovery of the original wire and not an acceptance pass.",
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  },
+  "regression": "BUG-048",
+  "originalOperationId": "op-65bbb61d-c44d-4daa-a69f-c90fc53d6325",
+  "newOperationId": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+  "exactRequestResponse": {
+    "requests": [
+      {
+        "operationId": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+        "sha256": "977efe0ac30f966be8df0ed4d72404e339e91403c20bb7143dd487ce9b9c2ae4"
+      }
+    ],
+    "responses": [
+      {
+        "operationId": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+        "status": 422,
+        "sha256": "efeedad2271e51eacc6bce91e5be961425c5f6d033bab0a2199d1f48620178dc"
+      }
+    ]
+  },
+  "sourceUnchanged": true,
+  "originalWireRecovered": false,
+  "sourceDirtyAfter": false,
+  "finalCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "finishedAt": "2026-11-27T22:34:18.509Z"
+}

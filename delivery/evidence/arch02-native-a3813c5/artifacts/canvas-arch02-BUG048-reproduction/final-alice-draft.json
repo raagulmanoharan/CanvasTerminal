@@ -1,0 +1,50 @@
+{
+  "reason": "invalid_source_update",
+  "rejected": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+  "rendered": {
+    "fixture-1": "# Collaborative source proof\n\nThis directory is the read-only projection of committed shared source.\n",
+    "fixture-8": "",
+    "fixture-6": "",
+    "fixture-7": "first",
+    "fixture-9": "export const bom = \"yes\";\n",
+    "fixture-4": "import { greeting } from \"./identity\";\nexport const message = greeting.text;\n",
+    "fixture-5": "// Q_B_58f7de16489e 𝄞\nexport const unicode = \"👩🏽‍💻 café\";\n// Q_A_58f7de16489e 👩🏽‍💻 café\nexport const count = 1;\n",
+    "fixture-3": "// Q_B_58f7de16489e 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_58f7de16489e 👩🏽‍💻 café\n// before_save_58f7de16489e\n// after_barrier_58f7de16489e\nexport const qFormat_58f7de16489e={one:1,two:2};\n// formatter_peer_58f7de16489e\n",
+    "fixture-2": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"node\",\n    \"strict\": true\n  },\n  \"include\": [\n    \"src/**/*.ts\"\n  ]\n}\n"
+  },
+  "operations": [
+    {
+      "schemaVersion": 2,
+      "scope": {
+        "tenantId": "t-arch02-80f25828d7",
+        "roomId": "r-arch02-80f25828d7",
+        "workspaceId": "w-arch02-80f25828d7"
+      },
+      "operationId": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+      "operations": [
+        {
+          "kind": "edit",
+          "fileIds": [
+            "fixture-3"
+          ],
+          "update": "AQfPm66xDgDElPjI8AWqAZT4yPAFqwEBIMSU+MjwBakBlPjI8AWqAQEgxJT4yPAFpQGU+MjwBaYBASDElPjI8AWjAZT4yPAFpAEBIMSU+MjwBZ8BlPjI8AWgAQEgxJT4yPAFngGU+MjwBZ8BASDElPjI8AWdAZT4yPAFngEBIArd+tjsDgEAAanBx9QOAQABy4ukuwwBAAGYpOuADAllAY4CAcsCAZkDAdkDAuADAvwDBYMEAYUEAZjw9twJAQABtuiMoAYBAAGU+MjwBQEAAcbY0+kCAQAB/tG9kgIBAAGUlpUgAQAB"
+        }
+      ],
+      "preconditions": [
+        {
+          "fileId": "fixture-3",
+          "expectedVersion": 9
+        }
+      ]
+    }
+  ],
+  "history": {
+    "fixture-3": {
+      "undo": [],
+      "redo": [],
+      "lineage": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "busy": false
+    }
+  },
+  "at": 1795818858036
+}

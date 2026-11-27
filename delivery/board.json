@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 68,
+  "revision": 69,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:36:35.356181+00:00",
+    "updatedAt": "2026-11-27T22:39:46.565418+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted. Real concurrent editing and save passed; formatter error reporting is repaired, while stable formatter update admission now blocks the collaboration proof. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -497,7 +497,10 @@
         "EV-ARCH02-orchestration-author-746f432",
         "EV-BUG-048-native-initial-a3813c5",
         "EV-arch02-build-a3813c5",
-        "EV-ARCH02-foundation-check-a3813c5"
+        "EV-ARCH02-foundation-check-a3813c5",
+        "EV-ARCH02-native-core-a3813c5",
+        "EV-BUG-048-component-initial-a3813c5",
+        "EV-ARCH02-source-composition-a3813c5"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -3859,7 +3862,7 @@
         "After retained source history at revision11, run native Format Document through the curated TypeScript provider. Seven whitespace edits produce op-65bbb61d-c44d-4daa-a69f-c90fc53d6325."
       ],
       "expected": "Supported stable native formatting commits one valid declared-file text update, preserves historical authority metadata, and converges with committed source and projection.",
-      "observed": "The authority rejects invalid_source_update (Only plain text structures are writable); no formatter commit, source remains revision11, and Alice enters retained-draft state. Encoder/admission cause under investigation. Original operation ID/body digest/native error/provider details are retained; original raw request body and complete exported draft were not captured before browser close.",
+      "observed": "The authority rejects invalid_source_update (Only plain text structures are writable); no formatter commit, source remains revision11, and Alice enters retained-draft state. Encoder/admission cause under investigation. Original operation ID/body digest/native error/provider details are retained; original raw request body and complete exported draft were not captured before browser close. Independent actual-class probe and separately captured native reproduction confirm that state-vector differential encoding carries historical DeleteSet entries, including already-deleted manifest ContentAny. A transaction-local update passes unchanged admission. The no-op capture fallback has the same cumulative-history defect.",
       "failureArtifacts": [
         "delivery/evidence/arch02-native-a3813c5-initial/report.json",
         "delivery/evidence/arch02-native-a3813c5-initial/failure-alice-native.json",
@@ -3868,7 +3871,9 @@
         "delivery/evidence/arch02-native-a3813c5-initial/runner.mjs"
       ],
       "evidence": [
-        "EV-BUG-048-native-initial-a3813c5"
+        "EV-BUG-048-native-initial-a3813c5",
+        "EV-ARCH02-native-core-a3813c5",
+        "EV-BUG-048-component-initial-a3813c5"
       ],
       "blocks": [
         "ARCH-02"
@@ -13773,6 +13778,502 @@
           "sha256": "56760ab08ce7610b13a626bbde7eebb18dd9b45967bc1811bc4d0660926fccc7"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-ARCH02-native-core-a3813c5",
+      "actor": "Q",
+      "kind": "verification",
+      "checks": [
+        "partial-native:ARCH-02"
+      ],
+      "command": "Independent real native core run, retained MRU-selector correction and one separate captured native formatter diagnostic",
+      "result": "failed",
+      "exitCode": 1,
+      "environment": "Real Chromium/Theia/TypeScript/PostgreSQL/CAS/projector. A02-00..03 passed;04 failed supported formattingBUG-048. Other groups and mutants not run. Original request-body limitation is explicit; separately captured new operation is not relabelled.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-core-verification-a3813c5.json",
+          "sha256": "7027977a8d8078ce9182e222bd5dcfae2c9e485cab0b7de17cb7e87adc8bf2d0"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1-dossier.json",
+          "sha256": "34c321fe1cf102f4d71af718f7bf5bbc19a990204567d90bcb4ef29a55da3e34"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-independent-a3813c5-run1.mjs",
+          "sha256": "5c0d40643a606a8f7946f3c5204f4ae19d6eb57babc7212155b70535421fda5e"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1.log",
+          "sha256": "753556d0e06409b49939a4008cbab8e2450595f4d8e1f90c66c5aa917341d602"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/application-database-role.json",
+          "sha256": "a6876f9a961164640d62f600e717e20cff3eb068dcb27c4e0c8f5e974100048e"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/bootstrap-consistency.json",
+          "sha256": "6431f4aa7633cad16691993ed78efa6a4a34ff5be2209d261aaf65fcc96450e8"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/concurrent-crlf.ts-consistency.json",
+          "sha256": "2d2d145a33eea8cd36c0da2308acca86213e7f4327f79c2e75a9ea3fb4f5d1e5"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/concurrent-identity.ts-consistency.json",
+          "sha256": "1b465992ccc96815936c03e6bdd0c7a6ea9078d8939a35e8abe7b2bda7e30650"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/collection.json",
+          "sha256": "09b97b40a299e248cdb72a2959655ff85f2b3b1fd5db211e999f0b397f186c56"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/gateway.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/gateway.stdout.log",
+          "sha256": "a3c1cccc53e67d284896a8e78f87ff60831a9e30bc3c9a65a46ac3ec9e471633"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/postgres.stderr.log",
+          "sha256": "6e0f1d2515699feef0c0882514e05beb47e20da8cd80304cbab8e90141ced207"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/postgres.stdout.log",
+          "sha256": "08fdb6696598f9734cc0397c3148d8703ca19241de3d23c9529af34f0817820a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/source.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/source.stdout.log",
+          "sha256": "d74ff5d889a85ef78da65f49473d03dbe69363de5c2528828eedb32ad674faf2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/theia.stderr.log",
+          "sha256": "767580a4a938f43d2dc6180f11d4019e9534c2cd282e25caa36bde72ab677293"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/container-logs/theia.stdout.log",
+          "sha256": "b9b7f503968d6c2ca4fe59339714003ec7d910e1f3f22f5ed5f531451f15adf7"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/failure-alice-native.json",
+          "sha256": "eaea045b2cef30d6c5c149a381f56a36ae82da236d81e4d339a10b7d54f6b064"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/failure-alice.png",
+          "sha256": "0ccb0bab35c84f68e617becab41d5d927d939514179e4b15190eb2d92c99a099"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/failure-bob-native.json",
+          "sha256": "d481d883f481e97e2f8e82e88fb87c616f750c7960f040eb02aeb7e82f393581"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/failure-bob.png",
+          "sha256": "cfd4c991af837fd90e55682a6aefcf811a0def0bfaaa4dcdefb6c2422aad1b6f"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/failure-database.json",
+          "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/network-operations.ndjson",
+          "sha256": "b4f35f888767ce070c2fca4970dd9920c721ce8f84a3513b52c1da51ad35a763"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/q_58f7de16489e_alice_save.json",
+          "sha256": "156b1628086b29e7405e8a82a9330fc9cf8a4291d4f75755cc3eafbb1dbfeddb"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/report.json",
+          "sha256": "4d5c5a0b178cdfd1a5336d9b8b251785ee891027a40fdd6deac16e05c9812c6a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/report.partial.json",
+          "sha256": "aeb48844ad461b96e6e312b6e547c196ff835b6dae3424e1dc9318cb9f17e9fe"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/runner.mjs",
+          "sha256": "5c0d40643a606a8f7946f3c5204f4ae19d6eb57babc7212155b70535421fda5e"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/save-barrier-consistency.json",
+          "sha256": "b3d69295fefc76e787f87b5c7702a04163ba4580c4f7a51788b1c98e0aaaf86c"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/single-keystroke-consistency.json",
+          "sha256": "654735b84bbd135a5454dead2f107c9cd142aa5b9c1d8750ff5d15c8529fc28e"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/single-keystroke-undo-input-consistency.json",
+          "sha256": "32bcd603195187a812f843ff898165df2a70aae918b1520b7118898d2a96da94"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1/topology.json",
+          "sha256": "9c789d894476b3f618987e00146585bd4a1df57bc44ef4556ba0b7e46c5648f8"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run1-classification.json",
+          "sha256": "5720217adb553b71f981f52f3de9aa92c4b1f44c17c7fe1e53ab7d1e9b860013"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic.mjs",
+          "sha256": "59af67f3404c99996577c5f67ac4eed01cb66f4b7a5a5b043e1fbc48d8481527"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic.log",
+          "sha256": "588675229b70751befa4d9e179390dc853e57eecaa977bda422afb6b5f519ccd"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic/actual-label-elements.json",
+          "sha256": "00dc0ff42541fe5f4f431fa0bd8e6e934b16e42cd6dad36813d0a35bb5a66fc2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic/checkpoint-database.json",
+          "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic/first-picker.json",
+          "sha256": "fbeab76859f88f5baef39876811e11318f8f3926bccd8ff895391b875be2bb5d"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic/format-picker.json",
+          "sha256": "a99e8096df6187c165247b9c20efe39273d0cc09e5a381b4d8c5930116827e99"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic/recent-picker.json",
+          "sha256": "6c24fad38b7719851666f49cfe934217e882a1323d59bc9d313120feb1448fbb"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic/recent-picker.png",
+          "sha256": "11b32afa8c28fa4ed79b652b19296536dc6fd85fae6878cacd65d9468c0efd11"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic/report.json",
+          "sha256": "b80d61632cc3c827c5a90d114c6aabd0ba235ccd2af447e229349e3d253838e7"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-picker-diagnostic/runner.mjs",
+          "sha256": "59af67f3404c99996577c5f67ac4eed01cb66f4b7a5a5b043e1fbc48d8481527"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-checkpoint11.json",
+          "sha256": "c987276a1bbd7e6fc2eecf22a40be4fc45ab51a1e2cc2e22cee7f362fae12b5a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2-dossier.json",
+          "sha256": "a6bf251d0a6379a9b962845349d3d80a88055daa6be874a0df742423bde3ef14"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-independent-a3813c5-run2.mjs",
+          "sha256": "2d8c7994a46797eed1dc112a401d732bb07bd907f3383ecddc67f784129dcb1f"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2.log",
+          "sha256": "8ff7b63ab24a39568f4b4b35866605668de58ca300e019307ffad90c76f52bbf"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/application-database-role.json",
+          "sha256": "a6876f9a961164640d62f600e717e20cff3eb068dcb27c4e0c8f5e974100048e"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/checkpoint-bootstrap-consistency.json",
+          "sha256": "8b1a8bfcaa7227ec4d9db86b12d4e1226764d645db0b1b85253ebff09eeeb2a7"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/collection.json",
+          "sha256": "09b97b40a299e248cdb72a2959655ff85f2b3b1fd5db211e999f0b397f186c56"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/gateway.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/gateway.stdout.log",
+          "sha256": "a3c1cccc53e67d284896a8e78f87ff60831a9e30bc3c9a65a46ac3ec9e471633"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/postgres.stderr.log",
+          "sha256": "f3faa10d1f5b32dae9004a13677f9db6f6dbd0f9dc5b00c04287798a64cc4ebf"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/postgres.stdout.log",
+          "sha256": "08fdb6696598f9734cc0397c3148d8703ca19241de3d23c9529af34f0817820a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/source.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/source.stdout.log",
+          "sha256": "d74ff5d889a85ef78da65f49473d03dbe69363de5c2528828eedb32ad674faf2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/theia.stderr.log",
+          "sha256": "cf1a7c8ae9dacd251bf040a03f7792c12c485e4443f56b51f9449a23478230dc"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/container-logs/theia.stdout.log",
+          "sha256": "310a7c8027d2af8e0f5eaa6dd8c8b673aca45009da1e0ffa17bce09c36f79fe3"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/failure-alice-native.json",
+          "sha256": "1f96bc12d3c18f1e529d281f16dc83aa9b8d49f83385f97b093286391d7d2ae4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/failure-alice.png",
+          "sha256": "5ac171699df5f72b2bd897a38deacf172b32f33e1d04417debc1097ea06d2403"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/failure-bob-native.json",
+          "sha256": "036bd3908a705ccbf675d5ed9c9c4542f99e32de0e3c82d66f9dcc836d7f128e"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/failure-bob.png",
+          "sha256": "07681afba77ab59efebdd74899f7cc9090fe26eaa350d6e4f1c2d8ec45de0810"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/failure-database.json",
+          "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/network-operations.ndjson",
+          "sha256": "20b3630c953d24beeaa22a35004466af70203dc8c99bcec58d951742610667ee"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/report.json",
+          "sha256": "31071fe9682592e70084da5cb26c8ca5e5078eaa68209987817c95e2c465acfa"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/report.partial.json",
+          "sha256": "1aaa5b96eee19ee2b36e8c181675b34c91a03fb82b3f0624682c2388860720af"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/runner.mjs",
+          "sha256": "2d8c7994a46797eed1dc112a401d732bb07bd907f3383ecddc67f784129dcb1f"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-run2/topology.json",
+          "sha256": "9c789d894476b3f618987e00146585bd4a1df57bc44ef4556ba0b7e46c5648f8"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-BUG048-reproduction-dossier.json",
+          "sha256": "f2c8a6bc26a16adb0a5f1bbb7111a4a0f648d1556765d8dcd3eac1b89355c9ed"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction.mjs",
+          "sha256": "caa1f114ffab2d165d5c0128a8e3448a320da3e3fba27c5a84b8d561e9d35672"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction.log",
+          "sha256": "20e148f0bf4eaa2c8c5fb7054e57b967ca19aa28f6a8c3c5ae993d7187eaa51a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/collection.json",
+          "sha256": "09b97b40a299e248cdb72a2959655ff85f2b3b1fd5db211e999f0b397f186c56"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/gateway.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/gateway.stdout.log",
+          "sha256": "a3c1cccc53e67d284896a8e78f87ff60831a9e30bc3c9a65a46ac3ec9e471633"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/postgres.stderr.log",
+          "sha256": "f3faa10d1f5b32dae9004a13677f9db6f6dbd0f9dc5b00c04287798a64cc4ebf"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/postgres.stdout.log",
+          "sha256": "08fdb6696598f9734cc0397c3148d8703ca19241de3d23c9529af34f0817820a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/source.stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/source.stdout.log",
+          "sha256": "d74ff5d889a85ef78da65f49473d03dbe69363de5c2528828eedb32ad674faf2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/theia.stderr.log",
+          "sha256": "0178652069bbf6fe2ba9b94f9d3cb4eba4dc61a646d6689ebde09ecb6ea78dd2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/container-logs/theia.stdout.log",
+          "sha256": "fee1ee43b0f1a8e583784dbab760a2305d9091afa4a9106066a5afcd3854a98e"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/database-after.json",
+          "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/exported-draft.json",
+          "sha256": "ce730e5b0d650ed45c2c363d31dd9b6ec64cf5b3029677de0387f6ac43f58614"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/final-alice-draft.json",
+          "sha256": "ce730e5b0d650ed45c2c363d31dd9b6ec64cf5b3029677de0387f6ac43f58614"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/native-format-outcome.png",
+          "sha256": "b28b2c88c26fd5d9efba66e5fa71e895ac88f705ecac229bdd5864eb6df1fdfc"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/native-state.json",
+          "sha256": "ee2b381ea9f261ff83afb8e9863ca2cda7e11323fa010e57c3788a23d3a5c16b"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/network-operations.ndjson",
+          "sha256": "df639a82d0117429ce442d99716acc1dbbec03e736d5cdccfbc6f2f42c2de22a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/report.json",
+          "sha256": "f461da56ca17e73155ca436eae2cc3992228926e0b8453c8e1e613570bd07ece"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/request-0.json",
+          "sha256": "977efe0ac30f966be8df0ed4d72404e339e91403c20bb7143dd487ce9b9c2ae4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/response-0.json",
+          "sha256": "efeedad2271e51eacc6bce91e5be961425c5f6d033bab0a2199d1f48620178dc"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-BUG048-reproduction/runner.mjs",
+          "sha256": "caa1f114ffab2d165d5c0128a8e3448a320da3e3fba27c5a84b8d561e9d35672"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-source-state-dossier.json",
+          "sha256": "20b3fcb4180a937f63b5d7ed29832dac60d7ab0ca221f093e676df218a3baade"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-preserve-source-a3813c5.mjs",
+          "sha256": "b77bf1403b893c04b8c5517a2a17c97575d191147478089ae9a9802b95a4e4e4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-preserve-source-a3813c5.log",
+          "sha256": "438c6aaad4d03d465d298d8e62b6da5f913e15f064b3b9642f086234f787ac65"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-source-state/commit-page-wire.json",
+          "sha256": "c73cff4961a86522ebd4cccb9085eca9d03a95fde98858902df36021d2990431"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-source-state/projection-wire.json",
+          "sha256": "6ac257d788bcb3776ae8ad19d89c8bb3490cdd5f359cef9152bcdd5777d2b0f7"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-source-state/report.json",
+          "sha256": "a98191490a1e6180b2a8f31a0e5fc61e868d9a8ab7dc2dbf87f44e1c91b8b8a7"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-a3813c5-source-state/snapshot-wire.json",
+          "sha256": "4694ef61e296420709df7c156f9c310e4e600bc172e7971bfeabe5176e2d9be5"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-BUG-048-component-initial-a3813c5",
+      "bugId": "BUG-048",
+      "actor": "V",
+      "kind": "verification",
+      "checks": [
+        "regression:BUG-048"
+      ],
+      "command": "Independent actual adapter plus unchanged source validator before probe and exact captured new native-wire assessment",
+      "result": "failed",
+      "exitCode": 1,
+      "environment": "Actual pinned adapter/Yjs/admission functions; no-history and transaction-local controls pass, cumulative-history edit fails, four malicious controls reject. No-op fallback separately reproduces same defect.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-review/review-initial-a3813c5.json",
+          "sha256": "98cf2b2f0b78198d5f59cffb7472eb10ea7debfc98ccbfa82b10cfa2e8ec15a0"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-review/encoder-probe.mjs",
+          "sha256": "631b430850307373983a0fdd27a2945a0fb44a1f1386e13cbbb2ad36f3b41e3d"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-review/encoder-before.json",
+          "sha256": "b68d733b5b235432bf2f4c25834a4fd8674491c500088b37de5d02c1e6888dc2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-review/before-source-manifest.json",
+          "sha256": "d5b419c4de92eb97c8736ffa3aefd07cf6b3cf8de40d35ecebc5baaa10675acc"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-review/captured-wire-probe.mjs",
+          "sha256": "f11aaf79e6cc1002c29db7edda53a9b84e1949c69ab14926d0cf883321e7bc45"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-review/captured-wire-before.json",
+          "sha256": "d64c48be9a25bc35efa4745a80db4d361ba7259f3e27ac05c157e6386d6dc95d"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-review/session-noop-probe.mjs",
+          "sha256": "e77ede15407cf95765578c046e9a99deed6754d0278cef8a90d524ec9e7e23ff"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-review/session-noop-before.json",
+          "sha256": "84bf10b78c7d8e03f6ede9ae525d2c2870f8850687d76c15573ef538fac483ac"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-f/report.json",
+          "sha256": "4e0b805864708683e52f6b15328eefe25e5da606a8f378e9351a16933fc3d851"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-f/assess.mjs",
+          "sha256": "dd90f93f4942630563e16f7ff3b92d1d17eb6cca7ef3f053597b376c453fad57"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-bug048-f/assessment.log",
+          "sha256": "d80a9c9252d74022e2c6bee2976856e5afa53a6ef92a6b94d48f1a9b63983df1"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-ARCH02-source-composition-a3813c5",
+      "actor": "V",
+      "kind": "review",
+      "checks": [
+        "source-composition:ARCH-02"
+      ],
+      "command": "Exact Git-object continuity and component report/hash review before native acceptance",
+      "result": "passed",
+      "exitCode": 0,
+      "environment": "Read-only source composition review; subsequent real native testing foundBUG-048. Not runtime or architecture approval.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-a3813c5/artifacts/canvas-arch02-integration-review-a3813c5/review.json",
+          "sha256": "0b45c43877ceb32f11d294e682a48ac8ec0edd9f540109dfc15b9436a476e84a"
+        }
+      ]
     }
   ],
   "history": [
@@ -14203,6 +14704,13 @@
       "action": "check_recorded",
       "cardId": "ARCH-02",
       "reason": "Retain exacta3813c5 three-image build and foundation pass independently of subsequent supported formatter failureBUG-048. No architecture gate advancement."
+    },
+    {
+      "at": "2026-11-27T22:39:46.565418+00:00",
+      "actor": "L",
+      "action": "native_diagnosis_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Preserve exact native/core dossiers, original missing-body limitation, separate captured new operation, and independent encoder/no-op diagnosis. Strict source admission stays unchanged; no gate advancement."
     }
   ]
 }

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "testedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "runId": "arch02-80f25828d7",
+  "sourceDirtyBefore": false,
+  "sourceDirtyAfter": false,
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:7400846c07df6644250ef9a14a5d59b25e2f72a4096379eb1868099b7d762637",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:2b859617ecead94eee31298bce7aae2b725ba67b1cc2499e75f18d6cd4a72950",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:50dbcab80cfdbb9879a6be7d736e717ded749071e0b0a26e9d69aeeeb91ae3eb",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    }
+  },
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "safeEvidencePolicy": "Only own public fixtures, native observations, exact source submission/response bodies, sanitized scoped logs, and runner/diagnostic files. No private config, state, browser cookie/storage-state export, or credential headers.",
+  "kind": "acceptance_continuation",
+  "result": "failed",
+  "actualExitCode": 1,
+  "classification": "confirmed_product_defect",
+  "bug": "BUG-048",
+  "severity": "S1",
+  "originalOperationId": "op-65bbb61d-c44d-4daa-a69f-c90fc53d6325",
+  "failure": "Real stable Format Document produced seven valid curated TypeScript whitespace edits; source rejected the append with invalid_source_update / Only plain text structures are writable and retained a draft.",
+  "sourceHeadUnchanged": 11,
+  "partialGroup": {
+    "id": "A02-04",
+    "passedSubcases": [
+      "Prior hash-bound stale-error display",
+      "Real injected formatter-response failure displayed visibly and changed no source"
+    ],
+    "failedSubcase": "Stable formatting through real source authority"
+  },
+  "unattemptedGroups": [
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "evidenceLimitation": "Exact original rejected request and rendered draft were not captured before ephemeral browser cleanup; only request digest/metadata and native draft status were retained. Later targeted reproduction captures a NEW operation and does not recover original bytes.",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-independent-a3813c5-run2.mjs",
+      "bytes": 109437,
+      "sha256": "2d8c7994a46797eed1dc112a401d732bb07bd907f3383ecddc67f784129dcb1f"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2.log",
+      "bytes": 451,
+      "sha256": "8ff7b63ab24a39568f4b4b35866605668de58ca300e019307ffad90c76f52bbf"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/application-database-role.json",
+      "bytes": 292,
+      "sha256": "a6876f9a961164640d62f600e717e20cff3eb068dcb27c4e0c8f5e974100048e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/checkpoint-bootstrap-consistency.json",
+      "bytes": 16618,
+      "sha256": "8b1a8bfcaa7227ec4d9db86b12d4e1226764d645db0b1b85253ebff09eeeb2a7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/collection.json",
+      "bytes": 941,
+      "sha256": "09b97b40a299e248cdb72a2959655ff85f2b3b1fd5db211e999f0b397f186c56"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/gateway.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/gateway.stdout.log",
+      "bytes": 109,
+      "sha256": "a3c1cccc53e67d284896a8e78f87ff60831a9e30bc3c9a65a46ac3ec9e471633"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/postgres.stderr.log",
+      "bytes": 1959,
+      "sha256": "f3faa10d1f5b32dae9004a13677f9db6f6dbd0f9dc5b00c04287798a64cc4ebf"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/postgres.stdout.log",
+      "bytes": 3892,
+      "sha256": "08fdb6696598f9734cc0397c3148d8703ca19241de3d23c9529af34f0817820a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/source.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/source.stdout.log",
+      "bytes": 100,
+      "sha256": "d74ff5d889a85ef78da65f49473d03dbe69363de5c2528828eedb32ad674faf2"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/theia.stderr.log",
+      "bytes": 5035,
+      "sha256": "cf1a7c8ae9dacd251bf040a03f7792c12c485e4443f56b51f9449a23478230dc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/container-logs/theia.stdout.log",
+      "bytes": 42893,
+      "sha256": "310a7c8027d2af8e0f5eaa6dd8c8b673aca45009da1e0ffa17bce09c36f79fe3"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/failure-alice-native.json",
+      "bytes": 14526,
+      "sha256": "1f96bc12d3c18f1e529d281f16dc83aa9b8d49f83385f97b093286391d7d2ae4"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/failure-alice.png",
+      "bytes": 58519,
+      "sha256": "5ac171699df5f72b2bd897a38deacf172b32f33e1d04417debc1097ea06d2403"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/failure-bob-native.json",
+      "bytes": 6211,
+      "sha256": "036bd3908a705ccbf675d5ed9c9c4542f99e32de0e3c82d66f9dcc836d7f128e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/failure-bob.png",
+      "bytes": 56728,
+      "sha256": "07681afba77ab59efebdd74899f7cc9090fe26eaa350d6e4f1c2d8ec45de0810"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/failure-database.json",
+      "bytes": 11421,
+      "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/network-operations.ndjson",
+      "bytes": 214,
+      "sha256": "20b3630c953d24beeaa22a35004466af70203dc8c99bcec58d951742610667ee"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/report.json",
+      "bytes": 10246,
+      "sha256": "31071fe9682592e70084da5cb26c8ca5e5078eaa68209987817c95e2c465acfa"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/report.partial.json",
+      "bytes": 9649,
+      "sha256": "1aaa5b96eee19ee2b36e8c181675b34c91a03fb82b3f0624682c2388860720af"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/runner.mjs",
+      "bytes": 109437,
+      "sha256": "2d8c7994a46797eed1dc112a401d732bb07bd907f3383ecddc67f784129dcb1f"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/topology.json",
+      "bytes": 1705,
+      "sha256": "9c789d894476b3f618987e00146585bd4a1df57bc44ef4556ba0b7e46c5648f8"
+    }
+  ]
+}

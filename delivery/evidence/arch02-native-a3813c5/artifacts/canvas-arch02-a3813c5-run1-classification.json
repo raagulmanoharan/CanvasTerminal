@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "runId": "arch02-80f25828d7",
+  "classification": "verifier_error",
+  "failure": "Native palette accessible option name acquires recently used suffix; exact full accessible-name selector no longer matches.",
+  "actualEvidence": [
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/report.json",
+      "sha256": "4d5c5a0b178cdfd1a5336d9b8b251785ee891027a40fdd6deac16e05c9812c6a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/failure-alice.png",
+      "sha256": "0ccb0bab35c84f68e617becab41d5d927d939514179e4b15190eb2d92c99a099"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/failure-alice-native.json",
+      "sha256": "eaea045b2cef30d6c5c149a381f56a36ae82da236d81e4d339a10b7d54f6b064"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/report.json",
+      "sha256": "b80d61632cc3c827c5a90d114c6aabd0ba235ccd2af447e229349e3d253838e7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/recent-picker.json",
+      "sha256": "6c24fad38b7719851666f49cfe934217e882a1323d59bc9d313120feb1448fbb"
+    }
+  ],
+  "correctedRoute": "Exact native .label-name child scoped to role=option; no command substitution or source change.",
+  "boundedFormatterAfterpass": "Real curated response paused, peer text committed, stale response rejected visibly and no formatter commit. Full A02-04 remains incomplete.",
+  "unreachedGate": {
+    "id": "gate-70de0269-44f6-479e-b080-500dd048a429",
+    "kind": "formatter-response",
+    "fileId": "fixture-3",
+    "mode": "fail",
+    "state": "armed"
+  },
+  "gateDisposition": "Original browser context closed by failed-run cleanup; its private gate was never reached and cannot carry into a new context. Fresh context will arm a new fail gate.",
+  "sourceHead": 11,
+  "architectureProofsVerified": []
+}

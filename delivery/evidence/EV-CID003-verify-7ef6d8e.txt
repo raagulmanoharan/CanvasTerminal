@@ -1,0 +1,29 @@
+✔ versioned catalog covers all 8 architecture and 30 platform definitions without execution claims (2.027054ms)
+✔ missing and duplicate scenarios are rejected (3.223443ms)
+✔ definitions cannot masquerade as passed execution evidence (3.252786ms)
+✔ negative controls and independent evidence requirements cannot be removed (2.258554ms)
+✔ live runtime and provider requirements cannot silently disappear (0.672717ms)
+✔ malformed catalog data is rejected without throwing (1.432175ms)
+✔ known-good reference passes the independent fixture oracle (69.906503ms)
+✔ task baseline preserves JSON but is correctly rejected for absent CSV behavior (1.304602ms)
+✔ oracle rejects a candidate that bypasses export authorization (0.673688ms)
+✔ oracle rejects a candidate that ignores filters (70.345647ms)
+✔ oracle rejects malformed escaping (122.482502ms)
+✔ oracle rejects eager buffering even when returned CSV bytes are otherwise correct (39.425881ms)
+✔ valid quoted header fields remain acceptable under the task contract (77.291366ms)
+✔ valid streaming can split the header across chunks before reading records (58.052947ms)
+✔ oracle rejects imposing read permission on a user authorized to export (86.616981ms)
+✔ oracle rejects consuming records between partial header chunks (63.657197ms)
+✔ independent parser accepts quoted newlines and rejects ambiguous malformed CSV (0.574718ms)
+✔ health is available without authentication (0.123827ms)
+✔ listing requires authentication and read permission (0.073871ms)
+✔ listing retains filtering, ordering, and pagination (0.097418ms)
+✔ query validation and unknown routes return explicit errors (0.073191ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 630.875447

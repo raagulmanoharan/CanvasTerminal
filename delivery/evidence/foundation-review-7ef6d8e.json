@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "reportType": "independent_code_review",
+  "reviewerRole": "V",
+  "reviewerAgent": "/root/architecture_review",
+  "repository": "/workspace/canvas-ide",
+  "reviewedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+  "headAfterReview": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+  "sourceDirty": false,
+  "workingTreeStatusAtFinish": "?? delivery/evidence/CID002-root-review.json\n?? delivery/evidence/EV-CID001-integration-7ef6d8e.json\n?? delivery/evidence/EV-CID001-integration-7ef6d8e.txt\n?? delivery/evidence/EV-CID002-review-7ef6d8e.json\n?? delivery/evidence/EV-CID003-verify-7ef6d8e.json\n?? delivery/evidence/EV-CID003-verify-7ef6d8e.txt",
+  "createdAt": "2026-11-27T17:24:02.027165+00:00",
+  "disposition": "approved",
+  "findings": [],
+  "scope": "Bounded final review of CID-001 delivery governance and read-only dashboard, CID-003 catalog and controlled fixture; known repairs and integration diff.",
+  "cards": [
+    {
+      "id": "CID-001",
+      "disposition": "approved",
+      "meaning": "Independent code review approved for delivery policy, evidence recorder and read-only tracker. This is not product or release acceptance.",
+      "bugsReviewed": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003",
+        "BUG-004",
+        "BUG-005",
+        "BUG-006",
+        "BUG-007",
+        "BUG-009",
+        "BUG-012",
+        "BUG-013"
+      ]
+    },
+    {
+      "id": "CID-003",
+      "disposition": "approved",
+      "meaning": "Independent code review approved for specification catalog and controlled CSV oracle. Literal expected rows and parser are independent of candidate code; no product scenarios are marked verified.",
+      "bugsReviewed": [
+        "BUG-008",
+        "BUG-010",
+        "BUG-011"
+      ]
+    }
+  ],
+  "bugsReviewed": [
+    {
+      "id": "BUG-001",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Explicit forward/backward dialog focus wrapping and focus restoration are present; browser regression checks both directions.",
+      "evidenceClass": "static_review; execution belongs to independent browser verifier"
+    },
+    {
+      "id": "BUG-002",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Passing evidence requires exit zero, null signal and untruncated capture; byte-level output limiter detects a crossing final chunk.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-003",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "All known failed required-check evidence is considered even if unattached; independent classification must link candidate-matching passing verification. Positive resolved-history control remains valid.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-004",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Each required check must itself carry its required live boundary; unrelated heartbeats cannot substitute.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-005",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Review, verification and integration must attest the identical committed revision.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-006",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Bug closure requires a registered independent verifier, matching fix commit, usable verification evidence, bug ID and regression identifier; duplicate handling preserves severity and blocks.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-007",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Missing and empty gate required-check lists are rejected.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-008",
+      "cardId": "CID-003",
+      "disposition": "review_approved",
+      "assessment": "Header is graded semantically using the independent CSV parser, allowing quoted fields.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-009",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Existing evidence-directory and delivery-parent symlinks are rejected before output writes; final directory validation is repeated after command execution.",
+      "evidenceClass": "executed regression tests and source review"
+    },
+    {
+      "id": "BUG-010",
+      "cardId": "CID-003",
+      "disposition": "review_approved",
+      "assessment": "Bounded multi-chunk header capture allows split CRLF while checking zero record reads after every pull; premature reads between fragments fail.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-011",
+      "cardId": "CID-003",
+      "disposition": "review_approved",
+      "assessment": "Export-only authorization is a positive control and an extra-read-permission mutant is rejected.",
+      "evidenceClass": "executed regression tests"
+    },
+    {
+      "id": "BUG-012",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Displayed WIP uses unblocked stage members like policy enforcement; total stage count remains separate and the browser fixture asserts both.",
+      "evidenceClass": "static_review; execution belongs to independent browser verifier"
+    },
+    {
+      "id": "BUG-013",
+      "cardId": "CID-001",
+      "disposition": "review_approved",
+      "assessment": "Canonical reproductionSteps and failureArtifacts are present and rendered through text-only sections; browser checks compare canonical contents.",
+      "evidenceClass": "static_review; execution belongs to independent browser verifier"
+    }
+  ],
+  "checks": [
+    {
+      "command": "git rev-parse HEAD\ngit status --short --branch\ngit show --stat --oneline HEAD\ngit show HEAD -- scripts/lib/delivery-policy.mjs tests/governance-regressions.test.mjs apps/delivery/app.js apps/delivery/browser-check.mjs package.json .github/workflows/verify.yml",
+      "result": "passed",
+      "exitCode": 0,
+      "toolOutputChunk": "f708c8",
+      "observation": "Exact frozen candidate, initially clean working tree; final integration diff reviewed."
+    },
+    {
+      "command": "node --test --test-isolation=none tests/*.test.mjs apps/delivery/server.test.mjs evals/catalog.test.mjs fixtures/csv-export/tests/oracle.test.mjs fixtures/csv-export/workspace/test/baseline.test.mjs",
+      "result": "passed",
+      "exitCode": 0,
+      "passed": 66,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "toolOutputChunk": "24b3d5",
+      "environment": "v24.22.1",
+      "boundary": "Actual local Node and loopback HTTP server; synthetic ledger, output-directory, catalog and candidate fixtures. No external provider or IDE behavior.",
+      "tests": 66
+    },
+    {
+      "command": "Read delivery/board.json and compare recorded defect fields against renderer and regression identifiers",
+      "result": "passed",
+      "exitCode": 0,
+      "toolOutputChunk": "b7bd26",
+      "observation": "13 observed bug records reviewed; no bug closures or board transitions performed by reviewer."
+    }
+  ],
+  "reviewedFileHashes": {
+    "scripts/lib/delivery-policy.mjs": "f98c2f8a03946c8e21d1c0ecfbf4c744935b75fe6ca3b142ef6060dfe7f5df52",
+    "scripts/lib/evidence-output.mjs": "1c52aa9561c9adb99e48e9254e581246e8054d19eb9fc1522ed9131c6a59dfee",
+    "scripts/record-check.mjs": "466a75d79ca8686c2f036fa7621e815753861c0474ce848e6af4f6b97b4abdd4",
+    "scripts/board.mjs": "929b699ca12ed1f8b77d9e298af985f470a9af6b6ac64d882bc0c335b8cad33b",
+    "tests/delivery-policy.test.mjs": "7d2234a309212d27ed024f53508f7f317e812aba244a9c0a99cc042f42fab0a4",
+    "tests/governance-regressions.test.mjs": "65934a66066532e2431b95c3044a785deb0fc0b882449e2bdef79bd1422ccb40",
+    "tests/evidence-output.test.mjs": "4fccde9617c03738a0875d4978f866c2471cd83ef3bddd74f01d5da8dbffbb59",
+    "apps/delivery/app.js": "51033c11e0703051af4f7a65490493ddcccb84a21adc5d42328f70af0384dd43",
+    "apps/delivery/browser-check.mjs": "5ab8a81a1c954603cc6ed8ca29e926fa4256202a7f89acdcacfb83f7ba7e5399",
+    "apps/delivery/server.test.mjs": "f37eec6c8298447f3bfd3757a15fc028d4cc64b753810cd7a713f619d1e4f5ff",
+    "scripts/serve-delivery.mjs": "55fe4240235030bb4f7ca8853ab5a914a62ca32272b0ecef1eaa7c6eea5eda78",
+    "fixtures/csv-export/verifier/oracle.mjs": "5cbc47ffdbc57368849af105acb4498a98f1209d275005548209b2d5e980feed",
+    "fixtures/csv-export/verifier/csv-parser.mjs": "21ddd0321232fae08629bcffb9ba094c9f44ce984146258ad6b6f337b4bc0647",
+    "fixtures/csv-export/tests/oracle.test.mjs": "7f6dd2b999f75a6da8adcb1218b807c4ee53bdaf2ab60863e1eb3c412baa64be",
+    "evals/validate-catalog.mjs": "a3c7f5c4d69e55d692ad1405ec2b9bf328a0d2cf2de574f9af042043ecb6fb7d",
+    "evals/catalog.test.mjs": "1874009d16e92800c41f8d8710fdb290cef89b904d26f16ddfc72bdd5d66a151"
+  },
+  "limitations": [
+    "This is the V code-review disposition. Independent Q verification and lead-owned evidence attachment, bug closure and card transitions remain separate actions.",
+    "Browser focus, WIP and canonical bug-field changes were statically reviewed together with browser assertions; the reviewer did not rerun Chromium in this final pass. Root reported 12 browser groups and independent Q is verifying them.",
+    "The ledger is a trusted-repository workflow, not authorization against a malicious local user. Entirely omitted historical evidence remains a source-control and process boundary.",
+    "The local CSV verifier imports controlled candidates in-process; adversarial evaluation isolation is not implemented or proved.",
+    "No Theia installation/runtime, source durability, tenancy, E2B, Claude or Codex acceptance is established. ARCH and D product scenarios and G0 remain unverified; live credentials remain deferred.",
+    "CID-002 was authored by this reviewer and is excluded from this independent approval."
+  ]
+}

@@ -1,0 +1,103 @@
+
+> canvas-ide@0.1.0 check
+> npm run board:validate && npm run eval:catalog && npm test && npm run build
+
+
+> canvas-ide@0.1.0 board:validate
+> node scripts/board.mjs validate
+
+Board valid: 51 cards, 10 gates. Evidence digests verified. This is delivery-policy validation, not product acceptance.
+
+> canvas-ide@0.1.0 eval:catalog
+> node evals/validate-catalog.mjs
+
+{
+  "valid": true,
+  "scope": "catalog_structure_only",
+  "scenarioCount": 38,
+  "productScenariosVerified": [],
+  "errors": []
+}
+
+> canvas-ide@0.1.0 test
+> node --test --test-isolation=none tests/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs
+
+✔ serves the configured board unchanged with no-store and defensive headers (21.425207ms)
+✔ only allowlisted static assets are served; traversal cannot reveal repository files (10.904809ms)
+✔ mutation methods are rejected and leave canonical bytes unchanged (3.214267ms)
+✔ missing or malformed board returns an unavailable state without path disclosure (3.438546ms)
+✔ server options require valid ports and an explicit board path (0.356658ms)
+✔ versioned catalog covers all 8 architecture and 30 platform definitions without execution claims (2.405655ms)
+✔ missing and duplicate scenarios are rejected (3.617767ms)
+✔ definitions cannot masquerade as passed execution evidence (3.925642ms)
+✔ negative controls and independent evidence requirements cannot be removed (1.113233ms)
+✔ live runtime and provider requirements cannot silently disappear (3.385276ms)
+✔ malformed catalog data is rejected without throwing (4.139546ms)
+✔ known-good reference passes the independent fixture oracle (64.692412ms)
+✔ task baseline preserves JSON but is correctly rejected for absent CSV behavior (1.644205ms)
+✔ oracle rejects a candidate that bypasses export authorization (1.248327ms)
+✔ oracle rejects a candidate that ignores filters (54.37088ms)
+✔ oracle rejects malformed escaping (120.618186ms)
+✔ oracle rejects eager buffering even when returned CSV bytes are otherwise correct (39.69824ms)
+✔ valid quoted header fields remain acceptable under the task contract (81.609277ms)
+✔ valid streaming can split the header across chunks before reading records (47.886154ms)
+✔ oracle rejects imposing read permission on a user authorized to export (63.033175ms)
+✔ oracle rejects consuming records between partial header chunks (58.536824ms)
+✔ independent parser accepts quoted newlines and rejects ambiguous malformed CSV (0.37695ms)
+✔ health is available without authentication (0.129947ms)
+✔ listing requires authentication and read permission (0.063586ms)
+✔ listing retains filtering, ordering, and pagination (0.098398ms)
+✔ query validation and unknown routes return explicit errors (0.070867ms)
+✔ canonical board has complete references and an honest initial release state (19.337853ms)
+✔ valid independently reviewed integrated increment is accepted (0.793309ms)
+✔ does not mutate the source board when transitioning (0.259792ms)
+✔ rejects stale concurrent board updates (0.301636ms)
+✔ only the lead can change canonical delivery state (0.121504ms)
+✔ cannot skip review and verification (0.122886ms)
+✔ unverified prerequisites block dependent work (0.131639ms)
+✔ reports missing references (0.054823ms)
+✔ unbounded assignments cannot become active work (0.042464ms)
+✔ reports dependency cycles (0.048894ms)
+✔ rejects self review and verification (0.07223ms)
+✔ rejects completion without review and verifier evidence (0.192451ms)
+✔ cannot attach another cards evidence (0.108864ms)
+✔ requires exact integrated-revision acceptance evidence (0.169236ms)
+✔ different reviewed and verified revisions invalidate approval (0.140693ms)
+✔ dirty source cannot qualify as committed evidence (0.082504ms)
+✔ mocked provider cannot satisfy a live boundary (0.091979ms)
+✔ failed acceptance cannot be retried away in evidence (0.087342ms)
+✔ blocked state preserves the workflow position and requires a next action (0.154664ms)
+✔ work-in-progress limits are enforced (0.060291ms)
+✔ an open critical defect stops new implementation (0.09251ms)
+✔ a gate cannot pass merely because it has a label (0.090316ms)
+✔ rejects unsafe evidence artifact paths (0.163787ms)
+✔ evidence artifacts are checked for existence, corruption and symlink escape (3.140646ms)
+✔ invalid top-level data gives useful errors instead of crashing (0.124348ms)
+✔ status summary distinguishes blocked cards from completed ones (0.121955ms)
+✔ BUG-002: any discarded bytes are reported, including a chunk crossing the limit (0.162275ms)
+✔ BUG-009: output directory symlinks cannot redirect evidence outside the repository (1.532876ms)
+✔ positive control: a consistent reviewed, verified, integrated increment remains valid (0.210918ms)
+✔ BUG-002: passed evidence cannot contain a nonzero exit code (0.182435ms)
+✔ BUG-002: truncated output cannot qualify as complete passing evidence (0.13228ms)
+✔ BUG-003: an unclassified same-revision failure cannot be retried away (0.133351ms)
+✔ BUG-003: omitting a known failed record from attachments cannot hide it (0.069665ms)
+✔ BUG-004: mock acceptance plus an unrelated live heartbeat does not satisfy live acceptance (0.154533ms)
+✔ BUG-005: arbitrary unreviewed integrated source cannot reuse approvals from another revision (0.17141ms)
+✔ BUG-006: critical bug closure requires registered independent verification tied to fix evidence (0.140121ms)
+✔ BUG-007: omitted or empty gate checks cannot pass vacuously (0.25858ms)
+✔ BUG-003: a failed run remains visible after independent classified verification (0.139261ms)
+✔ BUG-006: fix-matching independent bug verification is accepted, stale proof is not (0.160853ms)
+✔ a duplicate bug cannot discard severity or its blocked dependency (0.082324ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 66
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 676.752956
+
+> canvas-ide@0.1.0 build
+> node scripts/build.mjs
+
+Delivery UI built in dist/delivery. This is the delivery dashboard, not the IDE product build.

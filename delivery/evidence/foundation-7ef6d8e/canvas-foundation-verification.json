@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "verifiedAt": "2026-11-27T17:27:02.933668+00:00",
+  "testedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+  "result": "passed",
+  "approvedCards": [
+    "CID-001",
+    "CID-002"
+  ],
+  "scope": "Independent integrated foundation verification; delivery policy, dashboard, and unchanged metadata audit only.",
+  "environment": {
+    "node": "v24.22.1",
+    "npm": "11.9.0",
+    "browser": "Local Chromium via pinned Playwright; loopback HTTP",
+    "networkPermission": "Supported additional network permission for child/server/browser operations; no provider or sandbox API calls"
+  },
+  "sourceDirty": false,
+  "worktreeDirty": true,
+  "dirtyFlagExplanation": "Tracked source and canonical board equal the frozen commit. Only concurrent untracked lead/reviewer evidence files exist under delivery/evidence; these do not change tested source.",
+  "gitStatusAtCompletion": [
+    "?? delivery/evidence/CID002-root-review.json",
+    "?? delivery/evidence/EV-CID-001-review-7ef6d8e.json",
+    "?? delivery/evidence/EV-CID-003-review-7ef6d8e.json",
+    "?? delivery/evidence/EV-CID001-integration-7ef6d8e.json",
+    "?? delivery/evidence/EV-CID001-integration-7ef6d8e.txt",
+    "?? delivery/evidence/EV-CID002-integration-7ef6d8e.json",
+    "?? delivery/evidence/EV-CID002-review-7ef6d8e.json",
+    "?? delivery/evidence/EV-CID003-integration-7ef6d8e.json",
+    "?? delivery/evidence/EV-CID003-verify-7ef6d8e.json",
+    "?? delivery/evidence/EV-CID003-verify-7ef6d8e.txt",
+    "?? delivery/evidence/foundation-review-7ef6d8e.json"
+  ],
+  "canonicalBoardSha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06",
+  "checks": [
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": {
+        "total": 66,
+        "passed": 66,
+        "failed": 0,
+        "skipped": 0
+      },
+      "includes": [
+        "51-card/10-gate board and evidence digest validation",
+        "38-definition catalog validation",
+        "local policy/server/catalog/fixture tests",
+        "dashboard source syntax and static build"
+      ],
+      "transcript": "/tmp/canvas-foundation-check.txt"
+    },
+    {
+      "command": "npm run test:browser",
+      "exitCode": 0,
+      "result": "passed",
+      "browserGroups": 12,
+      "uncaughtPageErrors": 0,
+      "transcript": "/tmp/canvas-foundation-browser.txt",
+      "report": "/tmp/canvas-delivery-browser-dMWLaA/report.json"
+    },
+    {
+      "command": "node --test --test-isolation=none --test-reporter=tap /tmp/canvas-governance-regressions.test.mjs",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0
+      },
+      "note": "Unchanged original seven probes: positive control plus six formerly failing governance rejection assertions. These overlap integrated regression coverage; counts are not additive feature coverage.",
+      "transcript": "/tmp/canvas-foundation-governance.txt"
+    },
+    {
+      "command": "node --check scripts/audit/foundation-packages.mjs",
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "command": "node scripts/audit/foundation-packages.mjs --list",
+      "exitCode": 0,
+      "result": "passed",
+      "output": "/tmp/canvas-foundation-audit-list.json"
+    },
+    {
+      "command": "Offline exact group/spec comparison, package metadata/integrity checks, script digest check, initial failure retention, and git diff against reviewed audit commit",
+      "exitCode": 0,
+      "result": "passed",
+      "assertions": {
+        "exactEntries": 42,
+        "available": 41,
+        "expectedUnavailable": 1,
+        "unchangedAuditPaths": 4
+      },
+      "report": "/tmp/canvas-foundation-audit.json"
+    }
+  ],
+  "bugsVerified": [
+    {
+      "bugId": "BUG-001",
+      "regressionScenario": "delivery-dialog-focus-containment",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Real local Chromium: 15 forward and 15 reverse Tab operations preserve dialog focus; Escape restores source-card focus."
+    },
+    {
+      "bugId": "BUG-002",
+      "regressionScenario": "regression:BUG-002",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Original negative controls reject nonzero passed evidence and truncated output; integrated recorder tests also cover partial-chunk truncation."
+    },
+    {
+      "bugId": "BUG-003",
+      "regressionScenario": "regression:BUG-003",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Original failure-plus-pass probe rejected; integrated tests also reject omitted failure attachments and accept independently classified matching verification."
+    },
+    {
+      "bugId": "BUG-004",
+      "regressionScenario": "regression:BUG-004",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Original probe rejects mock acceptance supplemented by an unrelated live heartbeat; required check remains bound to live boundary."
+    },
+    {
+      "bugId": "BUG-005",
+      "regressionScenario": "regression:BUG-005",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Original probe rejects integration at an arbitrary unreviewed revision; exact review/verification/integration equality is enforced."
+    },
+    {
+      "bugId": "BUG-006",
+      "regressionScenario": "regression:BUG-006",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Original probe rejects unknown-verifier/stale closure; integrated positive/negative controls require registered independent fix-matching evidence."
+    },
+    {
+      "bugId": "BUG-007",
+      "regressionScenario": "regression:BUG-007",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Integrated regression rejects both omitted and empty required-check lists for passed gates."
+    },
+    {
+      "bugId": "BUG-009",
+      "regressionScenario": "regression:BUG-009",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Integrated test creates evidence-directory and parent-directory symlinks in temporary repositories; both are rejected and outside directories remain empty."
+    },
+    {
+      "bugId": "BUG-012",
+      "regressionScenario": "regression:BUG-012",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Real Chromium with explicit board fixture: five Building cards including one blocked show total five and WIP 4/4 without over-limit marker."
+    },
+    {
+      "bugId": "BUG-013",
+      "regressionScenario": "regression:BUG-013",
+      "result": "passed",
+      "verifiedCommit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+      "verifier": "Q",
+      "verification": "Real Chromium canonical BUG-001 detail shows all nonempty reproduction steps and original artifact path; static inspection confirms failureArtifacts are rendered separately from evidence attestations."
+    }
+  ],
+  "bugsNotIndependentlyVerifiedByQ": [
+    "BUG-008",
+    "BUG-010",
+    "BUG-011"
+  ],
+  "ownAuthoredScopeHandling": "The omnibus check executes CSV fixture self-tests, but Q authored that scope and makes no independent CID-003 acceptance or closure claim. Root F and reviewer V own that independent disposition.",
+  "priorAuditVerification": {
+    "report": "/tmp/canvas-CID002-verification.json",
+    "testedCommit": "335cab3f2411f95650c2aca243843f3c8b733622",
+    "allFourAuditPathsUnchanged": true,
+    "historicalInvocationError": "node script --check was a verifier usage error, exit 2; corrected node --check passed. Retained and classified in prior report; no current candidate failure."
+  },
+  "boundary": {
+    "real": [
+      "Local delivery HTTP server",
+      "Chromium UI execution",
+      "Filesystem evidence policy",
+      "Offline package-metadata consistency"
+    ],
+    "fixtureOrMock": [
+      "Governance mutation/negative-control boards",
+      "Explicit browser outage/WIP/bug-register/untrusted-text fixtures",
+      "CSV deterministic oracle self-tests"
+    ],
+    "notEvaluated": [
+      "Theia installation or workspace runtime",
+      "Source collaboration and durable persistence",
+      "Provider sessions or recovery",
+      "E2B execution or isolation",
+      "Tenant/security product boundaries",
+      "Capacity, end-to-end user journey, or beta release readiness"
+    ]
+  },
+  "productScenariosVerified": [],
+  "liveGatesPassed": [],
+  "unexpectedFailuresThisVerification": [],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-foundation-check.txt",
+      "sha256": "a00087a903002261975e785bfbacd7814391c318cfeb90d20e15759ca66dfce3",
+      "bytes": 6174
+    },
+    {
+      "path": "/tmp/canvas-foundation-browser.txt",
+      "sha256": "6612469ab80b5d5c2efe3cd5561e37fd4d2c64ddc415c232a362e9c53aa40207",
+      "bytes": 870
+    },
+    {
+      "path": "/tmp/canvas-foundation-governance.txt",
+      "sha256": "9a01caa8d244659c54e63ab961daa43b4d6727120bf297aa20bd47b25ba8d9d8",
+      "bytes": 1732
+    },
+    {
+      "path": "/tmp/canvas-foundation-audit.json",
+      "sha256": "2bc44f94949fb5c57754ae364df8ea92590242dc4aa7c18940d800ae6d9759a9",
+      "bytes": 1007
+    },
+    {
+      "path": "/tmp/canvas-foundation-audit-list.json",
+      "sha256": "391d2b2aa6d052291c34aa745c660352d3ece7b5d66773dc0c89b843c48db378",
+      "bytes": 1463
+    },
+    {
+      "path": "/tmp/canvas-CID002-verification.json",
+      "sha256": "25c73408b75c897281b15e6a2b55f60971572611abee565ea5afe0fd40b97513",
+      "bytes": 1766
+    },
+    {
+      "path": "/tmp/canvas-governance-regressions.test.mjs",
+      "sha256": "8f01feaaec6b6847cf7d45a55753fa2cb2046da9f17d8c9c60ff42fdec1410b8",
+      "bytes": 3902
+    },
+    {
+      "path": "/tmp/canvas-delivery-browser-dMWLaA/report.json",
+      "sha256": "9b35c78f78abba61a44ba1a1136f483a3d099c0fdecf09216467ee7f5797bb52",
+      "bytes": 1801
+    },
+    {
+      "path": "/tmp/canvas-delivery-browser-dMWLaA/canonical-board-snapshot.json",
+      "sha256": "a1a62ef9998c9a701f1901db0455916bb6e094e5a58005c8fd9fd9702934af06",
+      "bytes": 77546
+    },
+    {
+      "path": "/tmp/canvas-delivery-browser-dMWLaA/desktop.png",
+      "sha256": "2002f3a1522433a63c05b2dbc3fc82c11293c5db5b7a71044c45f677e3c2bff1",
+      "bytes": 163946
+    },
+    {
+      "path": "/tmp/canvas-delivery-browser-dMWLaA/mobile-320.png",
+      "sha256": "2cee4f5fd2afb098523df537d916fdde328d177af0f3b64e773b4b57bbd8a367",
+      "bytes": 93286
+    },
+    {
+      "path": "/tmp/canvas-delivery-browser-dMWLaA/mobile-detail.png",
+      "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d",
+      "bytes": 43281
+    }
+  ],
+  "limitations": [
+    "This is foundation acceptance only, not an IDE product build or beta release gate.",
+    "Package audit registry calls were not repeated; integrated metadata and documentation are byte-identical to the earlier independently checked audit.",
+    "Source revision was frozen; only evidence artifacts were written by the verifier in /tmp. Canonical board status was not changed."
+  ]
+}

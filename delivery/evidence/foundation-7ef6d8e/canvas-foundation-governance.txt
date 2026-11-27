@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: positive control: a consistent reviewed, verified, integrated increment remains valid
+ok 1 - positive control: a consistent reviewed, verified, integrated increment remains valid
+  ---
+  duration_ms: 3.121868
+  type: 'test'
+  ...
+# Subtest: BUG-002: passed evidence cannot contain a nonzero exit code
+ok 2 - BUG-002: passed evidence cannot contain a nonzero exit code
+  ---
+  duration_ms: 0.276248
+  type: 'test'
+  ...
+# Subtest: BUG-002: truncated output cannot qualify as complete passing evidence
+ok 3 - BUG-002: truncated output cannot qualify as complete passing evidence
+  ---
+  duration_ms: 0.200694
+  type: 'test'
+  ...
+# Subtest: BUG-003: an unclassified same-revision failure cannot be retried away
+ok 4 - BUG-003: an unclassified same-revision failure cannot be retried away
+  ---
+  duration_ms: 0.28434
+  type: 'test'
+  ...
+# Subtest: BUG-004: mock acceptance plus an unrelated live heartbeat does not satisfy live acceptance
+ok 5 - BUG-004: mock acceptance plus an unrelated live heartbeat does not satisfy live acceptance
+  ---
+  duration_ms: 0.229397
+  type: 'test'
+  ...
+# Subtest: BUG-005: arbitrary unreviewed integrated source cannot reuse approvals from another revision
+ok 6 - BUG-005: arbitrary unreviewed integrated source cannot reuse approvals from another revision
+  ---
+  duration_ms: 0.184288
+  type: 'test'
+  ...
+# Subtest: BUG-006: critical bug closure requires registered independent verification tied to fix evidence
+ok 7 - BUG-006: critical bug closure requires registered independent verification tied to fix evidence
+  ---
+  duration_ms: 0.260524
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25.129445

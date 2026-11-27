@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "cardId": "CID-002",
+  "verifier": "Q",
+  "testedCommit": "335cab3f2411f95650c2aca243843f3c8b733622",
+  "scope": "metadata_and_documentation_verification",
+  "result": "passed",
+  "runtime": "Node v24.22.1",
+  "checks": [
+    {
+      "command": "node --check scripts/audit/foundation-packages.mjs",
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "command": "node scripts/audit/foundation-packages.mjs --list",
+      "exitCode": 0,
+      "result": "passed"
+    },
+    {
+      "command": "Offline Python comparison of --list and committed registry evidence",
+      "exitCode": 0,
+      "result": "passed",
+      "assertions": [
+        "42 exact group/spec pairs match",
+        "41 available packages plus one expected private-helper E404",
+        "auditScriptSha256 matches committed script",
+        "recorded package names and exact versions match requested specs",
+        "archive integrity and registry tarball fields exist",
+        "initial failed-candidate evidence retained"
+      ]
+    }
+  ],
+  "classifiedInvocationError": {
+    "command": "node scripts/audit/foundation-packages.mjs --check",
+    "exitCode": 2,
+    "classification": "verifier_invocation_error",
+    "resolution": "Used documented node --check script syntax; that command passed. This is not an audit product defect."
+  },
+  "limits": [
+    "No network registry audit repeated",
+    "No package installation or build performed",
+    "No browser, Theia runtime, provider, E2B, security, persistence, or recovery acceptance performed",
+    "Source URLs and claimed source boundaries reviewed for consistency; registry evidence is metadata only",
+    "No product gate passed or product scenario verified"
+  ],
+  "productScenariosVerified": []
+}

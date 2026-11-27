@@ -1,0 +1,29 @@
+{
+  "id": "EV-CID003-verify-7ef6d8e",
+  "cardId": "CID-003",
+  "actor": "F",
+  "kind": "verification",
+  "commit": "7ef6d8e5163320744a547ac9dda78331ac034b01",
+  "checks": [
+    "fixture_oracle",
+    "acceptance_catalog"
+  ],
+  "command": "\"node\" \"--test\" \"--test-isolation=none\" \"evals/catalog.test.mjs\" \"fixtures/csv-export/tests/oracle.test.mjs\" \"fixtures/csv-export/workspace/test/baseline.test.mjs\"",
+  "result": "passed",
+  "exitCode": 0,
+  "signal": null,
+  "boundary": "local",
+  "liveBoundaries": [],
+  "environment": "linux/x64; Node v24.22.1",
+  "sourceDirty": false,
+  "sourceChanges": [],
+  "startedAt": "2026-11-27T17:22:44.247Z",
+  "finishedAt": "2026-11-27T17:22:44.926Z",
+  "truncated": false,
+  "artifacts": [
+    {
+      "path": "delivery/evidence/EV-CID003-verify-7ef6d8e.txt",
+      "sha256": "3cc81c053f9489c4aa40a74cdb5d5e9357841dc3b44f68d683f260da25f0e216"
+    }
+  ]
+}

@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-11-27T19:29:13.805512+00:00",
+  "purpose": "Read-only ARCH02 dependency inventory; no implementation or runtime qualification",
+  "runtimeAcceptance": "not_run",
+  "postgres": {
+    "repository": "docker.io/library/postgres",
+    "observedTag": "18-bookworm",
+    "indexDigest": "sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35",
+    "platform": "linux/amd64",
+    "platformDigest": "sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763",
+    "configDigest": "sha256:b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3",
+    "created": "2026-11-24T04:30:29.990922807Z",
+    "env": {
+      "PG_MAJOR": "18",
+      "PG_VERSION": "18.7-1.pgdg12+5",
+      "PGDATA": "/var/lib/postgresql/18/docker"
+    },
+    "volumes": {
+      "/var/lib/postgresql": {}
+    },
+    "architecture": "amd64",
+    "recommendedReference": "docker.io/library/postgres:18.7-bookworm@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763",
+    "exactTag": "18.7-bookworm",
+    "tagLastUpdated": "2026-11-24T10:10:44.089813Z",
+    "supportedMajor": 18,
+    "supportEndDate": "2030-11-14",
+    "supportSource": "https://www.postgresql.org/support/versioning/",
+    "officialImageSource": "https://github.com/docker-library/postgres/tree/31f4af9d429410ba4ad1f6e394daecd9ae7edfa7/18/bookworm",
+    "verifiedIndexManifestConfigHashes": true,
+    "layersDownloaded": false,
+    "imagePulled": false,
+    "containerStarted": false
+  },
+  "newDirectPackages": [
+    {
+      "name": "pg",
+      "version": "8.23.1",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 16.0.0"
+      },
+      "gitHead": "0980cefebe0ae461da8883703be049fe13ca96cf",
+      "tarball": "https://registry.npmjs.org/pg/-/pg-8.23.1.tgz",
+      "integrity": "sha512-aL96AHANtWjPLDOLqnhx+ngp9+UK7ETEU8VJrDCGvsSSi/mGLcWYsS6Herg7lmaBJe4uwrfqsa7gTEFaSizDoQ==",
+      "shasum": "e4848051a04aa2f968fd5671d075f89e5e7918b9",
+      "verifiedArchiveIntegrity": true,
+      "bytes": 28809,
+      "packageJsonSha256": "b1e53333a3d0c2c47c49a5cb919d221135dc03145df740925b899bc2baacc435",
+      "licenseFileSha256": "192b8f5c96900f04a1271dec39688655d7416c1c6ea84a508e18b50d2b6751f3",
+      "licenseFile": "/tmp/canvas-arch02-dependencies/npm-pg/package/LICENSE"
+    },
+    {
+      "name": "@types/pg",
+      "version": "8.23.1",
+      "license": "MIT",
+      "engines": null,
+      "gitHead": null,
+      "tarball": "https://registry.npmjs.org/@types/pg/-/pg-8.23.1.tgz",
+      "integrity": "sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==",
+      "shasum": "7e712ce02cf44ad100862127f10f52e9c6b9d227",
+      "verifiedArchiveIntegrity": true,
+      "bytes": 5484,
+      "packageJsonSha256": "d122ef1e1bdb760edd5cff70d39597b9b3ae757c80e829bc297cd34fb7f01bd3",
+      "licenseFileSha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "licenseFile": "/tmp/canvas-arch02-dependencies/npm-types-pg/pg/LICENSE"
+    }
+  ],
+  "recommendedDirectRuntimeDependencies": {
+    "pg": "8.23.1",
+    "@hocuspocus/server": "4.9.0",
+    "yjs": "13.6.33",
+    "y-protocols": "1.0.7"
+  },
+  "recommendedDirectDevDependencies": {
+    "@types/pg": "8.23.1",
+    "@types/node": "24.19.4"
+  },
+  "existingToolchain": {
+    "node": "24.22.1",
+    "nodeEngine": ">=24 <25",
+    "typescript": "5.9.3"
+  },
+  "alreadyAuditedPackages": [
+    {
+      "name": "@hocuspocus/server",
+      "version": "4.9.0",
+      "license": "MIT",
+      "engines": {
+        "node": ">=22"
+      },
+      "integrity": "sha512-8qRkIcFpcz4cw2WHLgUdwZGAqiUUdueh9iCdhujYfExHsnGnJ3iTiowGOs25HsNfUhxQRj6HJBGi4M2lP3rEpg==",
+      "tarball": "https://registry.npmjs.org/@hocuspocus/server/-/server-4.9.0.tgz"
+    },
+    {
+      "name": "yjs",
+      "version": "13.6.33",
+      "license": "MIT",
+      "engines": {
+        "npm": ">=8.0.0",
+        "node": ">=16.0.0"
+      },
+      "integrity": "sha512-q/UYvr1gOk4XII+Cu1CW2dINjYqJJFifTzogEaIARznrvX7uOlHsdTEXcnOBMuIsrCGEEKdNxi74kyMLZlKVfw==",
+      "tarball": "https://registry.npmjs.org/yjs/-/yjs-13.6.33.tgz"
+    },
+    {
+      "name": "y-protocols",
+      "version": "1.0.7",
+      "license": "MIT",
+      "engines": {
+        "npm": ">=8.0.0",
+        "node": ">=16.0.0"
+      },
+      "integrity": "sha512-YSVsLoXxO67J6eE/nV4AtFtT3QEotZf5sK5BHxFBXso7VDUT3Tx07IfA6hsu5Q5OmBdMkQVmFZ9QOA7fikWvnw==",
+      "tarball": "https://registry.npmjs.org/y-protocols/-/y-protocols-1.0.7.tgz"
+    }
+  ],
+  "resolvedPgDependencyGraph": {
+    "method": "Registry metadata only; no package install or image pull",
+    "resolutionDate": "2026-11-27",
+    "packages": [
+      {
+        "name": "pg",
+        "version": "8.23.1",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": {
+          "node": ">= 16.0.0"
+        },
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-aL96AHANtWjPLDOLqnhx+ngp9+UK7ETEU8VJrDCGvsSSi/mGLcWYsS6Herg7lmaBJe4uwrfqsa7gTEFaSizDoQ==",
+        "tarball": "https://registry.npmjs.org/pg/-/pg-8.23.1.tgz",
+        "dependencies": {
+          "pgpass": "1.0.5",
+          "pg-pool": "^3.14.0",
+          "pg-types": "2.2.0",
+          "pg-protocol": "^1.16.1",
+          "pg-cloudflare": "^1.4.1",
+          "pg-connection-string": "^2.14.1"
+        },
+        "optionalDependencies": {
+          "pg-cloudflare": "^1.4.1"
+        },
+        "peerDependencies": {
+          "pg-native": ">=3.0.1"
+        },
+        "peerDependenciesMeta": {
+          "pg-native": {
+            "optional": true
+          }
+        }
+      },
+      {
+        "name": "pgpass",
+        "version": "1.0.5",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": null,
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-FdW9r/jQZhSeohs1Z3sI1yxFQNFvMcnmfuj4WBMUTxOrAyLMaTcE1aAMBiTlbMNaXvBCQuVi0R7hd8udDSP7ug==",
+        "tarball": "https://registry.npmjs.org/pgpass/-/pgpass-1.0.5.tgz",
+        "dependencies": {
+          "split2": "^4.1.0"
+        },
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "split2",
+        "version": "4.2.0",
+        "kind": "runtime",
+        "license": "ISC",
+        "engines": {
+          "node": ">= 10.x"
+        },
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==",
+        "tarball": "https://registry.npmjs.org/split2/-/split2-4.2.0.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "pg-pool",
+        "version": "3.14.0",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": null,
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-gKtPkFdQPU3DksooVLi9LsjZxrsBUZIpa+7aVx+LV5pNh0KzP4Zleud2po+ConrxbuXGBJ6Hfer6hdgpIBpBaw==",
+        "tarball": "https://registry.npmjs.org/pg-pool/-/pg-pool-3.14.0.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {
+          "pg": ">=8.0"
+        },
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "pg-types",
+        "version": "2.2.0",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": {
+          "node": ">=4"
+        },
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-qTAAlrEsl8s4OiEQY69wDvcMIdQN6wdz5ojQiOy6YRMuynxenON0O5oCpJI6lshc6scgAY8qvJ2On/p+CXY0GA==",
+        "tarball": "https://registry.npmjs.org/pg-types/-/pg-types-2.2.0.tgz",
+        "dependencies": {
+          "pg-int8": "1.0.1",
+          "postgres-date": "~1.0.4",
+          "postgres-array": "~2.0.0",
+          "postgres-bytea": "~1.0.0",
+          "postgres-interval": "^1.1.0"
+        },
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "pg-int8",
+        "version": "1.0.1",
+        "kind": "runtime",
+        "license": "ISC",
+        "engines": {
+          "node": ">=4.0.0"
+        },
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-WCtabS6t3c8SkpDBUlb1kjOs7l66xsGdKpIPZsg4wR+B3+u9UAum2odSsF9tnvxg80h4ZxLWMy4pRjOsFIqQpw==",
+        "tarball": "https://registry.npmjs.org/pg-int8/-/pg-int8-1.0.1.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "postgres-date",
+        "version": "1.0.7",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": {
+          "node": ">=0.10.0"
+        },
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-suDmjLVQg78nMK2UZ454hAG+OAW+HQPZ6n++TNDUX+L0+uUlLywnoxJKDou51Zm+zTCjrCl0Nq6J9C5hP9vK/Q==",
+        "tarball": "https://registry.npmjs.org/postgres-date/-/postgres-date-1.0.7.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "postgres-array",
+        "version": "2.0.0",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": {
+          "node": ">=4"
+        },
+        "types": "index.d.ts",
+        "typeScriptVersion": null,
+        "integrity": "sha512-VpZrUqU5A69eQyW2c5CA1jtLecCsN2U/bD6VilrFDWq5+5UIEVO7nazS3TEcHf1zuPYO/sqGvUvW62g86RXZuA==",
+        "tarball": "https://registry.npmjs.org/postgres-array/-/postgres-array-2.0.0.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "postgres-bytea",
+        "version": "1.0.1",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": {
+          "node": ">=0.10.0"
+        },
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-5+5HqXnsZPE65IJZSMkZtURARZelel2oXUEO8rH83VS/hxH5vv1uHquPg5wZs8yMAfdv971IU+kcPUczi7NVBQ==",
+        "tarball": "https://registry.npmjs.org/postgres-bytea/-/postgres-bytea-1.0.1.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "postgres-interval",
+        "version": "1.2.0",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": {
+          "node": ">=0.10.0"
+        },
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-9ZhXKM/rw350N1ovuWHbGxnGh/SNJ4cnxHiM0rxE4VN41wsg8P8zWn9hv/buK00RP4WvlOyr/RBDiptyxVbkZQ==",
+        "tarball": "https://registry.npmjs.org/postgres-interval/-/postgres-interval-1.2.0.tgz",
+        "dependencies": {
+          "xtend": "^4.0.0"
+        },
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "xtend",
+        "version": "4.0.2",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": {
+          "node": ">=0.4"
+        },
+        "types": null,
+        "typeScriptVersion": null,
+        "integrity": "sha512-LKYU1iAXJXUgAXn9URjiu+MWhyUXHsvfp7mcuYm9dSUKK0/CjtrUwFAxD82/mCWbtLsGjFIad0wIsod4zrTAEQ==",
+        "tarball": "https://registry.npmjs.org/xtend/-/xtend-4.0.2.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "pg-protocol",
+        "version": "1.16.1",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": null,
+        "types": "dist/index.d.ts",
+        "typeScriptVersion": null,
+        "integrity": "sha512-p9VOFMiHB/ZbJATetbg+99PxssTVSQRnyuPSQ67mN1+1KBOjZaZ83ZQzltnxPhJwSsC3nwVjJ10DVJlerbFzLg==",
+        "tarball": "https://registry.npmjs.org/pg-protocol/-/pg-protocol-1.16.1.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "pg-connection-string",
+        "version": "2.14.1",
+        "kind": "runtime",
+        "license": "MIT",
+        "engines": null,
+        "types": "./index.d.ts",
+        "typeScriptVersion": null,
+        "integrity": "sha512-qR3kGNPBLpCNtz0evbKA0Y/MRFXwSSdT+pTJvYp/bXTcReZbvX1kzF0IyTc1QnxqF7AZbOeBhNL8R5mYQZV/MA==",
+        "tarball": "https://registry.npmjs.org/pg-connection-string/-/pg-connection-string-2.14.1.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "@types/pg",
+        "version": "8.23.1",
+        "kind": "development",
+        "license": "MIT",
+        "engines": null,
+        "types": "index.d.ts",
+        "typeScriptVersion": "5.6",
+        "integrity": "sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==",
+        "tarball": "https://registry.npmjs.org/@types/pg/-/pg-8.23.1.tgz",
+        "dependencies": {
+          "pg-types": "^2.2.0",
+          "@types/node": "*",
+          "pg-protocol": "*"
+        },
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "@types/node",
+        "version": "24.19.4",
+        "kind": "development",
+        "license": "MIT",
+        "engines": null,
+        "types": "index.d.ts",
+        "typeScriptVersion": "5.6",
+        "integrity": "sha512-s04odlR3ksJrLu7QLi+pddkWLD0RmSbcP9KuWn2/ozQKAp/YgwBC/6x9kJj8yAzZnGPfxePm7zm7nysVPCRagw==",
+        "tarball": "https://registry.npmjs.org/@types/node/-/node-24.19.4.tgz",
+        "dependencies": {
+          "undici-types": ">=7.24.0 <7.24.7"
+        },
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      },
+      {
+        "name": "undici-types",
+        "version": "7.24.6",
+        "kind": "development",
+        "license": "MIT",
+        "engines": null,
+        "types": "index.d.ts",
+        "typeScriptVersion": null,
+        "integrity": "sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==",
+        "tarball": "https://registry.npmjs.org/undici-types/-/undici-types-7.24.6.tgz",
+        "dependencies": {},
+        "optionalDependencies": {},
+        "peerDependencies": {},
+        "peerDependenciesMeta": {}
+      }
+    ],
+    "edges": [
+      {
+        "from": "pgpass@1.0.5",
+        "to": "split2@4.2.0",
+        "declared": "^4.1.0",
+        "resolvedRange": "^4.1.0"
+      },
+      {
+        "from": "pg@8.23.1",
+        "to": "pgpass@1.0.5",
+        "declared": "1.0.5",
+        "resolvedRange": "1.0.5"
+      },
+      {
+        "from": "pg@8.23.1",
+        "to": "pg-pool@3.14.0",
+        "declared": "^3.14.0",
+        "resolvedRange": "^3.14.0"
+      },
+      {
+        "from": "pg-types@2.2.0",
+        "to": "pg-int8@1.0.1",
+        "declared": "1.0.1",
+        "resolvedRange": "1.0.1"
+      },
+      {
+        "from": "pg-types@2.2.0",
+        "to": "postgres-date@1.0.7",
+        "declared": "~1.0.4",
+        "resolvedRange": "~1.0.4"
+      },
+      {
+        "from": "pg-types@2.2.0",
+        "to": "postgres-array@2.0.0",
+        "declared": "~2.0.0",
+        "resolvedRange": "~2.0.0"
+      },
+      {
+        "from": "pg-types@2.2.0",
+        "to": "postgres-bytea@1.0.1",
+        "declared": "~1.0.0",
+        "resolvedRange": "~1.0.0"
+      },
+      {
+        "from": "postgres-interval@1.2.0",
+        "to": "xtend@4.0.2",
+        "declared": "^4.0.0",
+        "resolvedRange": "^4.0.0"
+      },
+      {
+        "from": "pg-types@2.2.0",
+        "to": "postgres-interval@1.2.0",
+        "declared": "^1.1.0",
+        "resolvedRange": "^1.1.0"
+      },
+      {
+        "from": "pg@8.23.1",
+        "to": "pg-types@2.2.0",
+        "declared": "2.2.0",
+        "resolvedRange": "2.2.0"
+      },
+      {
+        "from": "pg@8.23.1",
+        "to": "pg-protocol@1.16.1",
+        "declared": "^1.16.1",
+        "resolvedRange": "^1.16.1"
+      },
+      {
+        "from": "pg@8.23.1",
+        "to": "pg-connection-string@2.14.1",
+        "declared": "^2.14.1",
+        "resolvedRange": "^2.14.1"
+      },
+      {
+        "from": "@types/pg@8.23.1",
+        "to": "pg-types@2.2.0",
+        "declared": "^2.2.0",
+        "resolvedRange": "^2.2.0"
+      },
+      {
+        "from": "@types/node@24.19.4",
+        "to": "undici-types@7.24.6",
+        "declared": ">=7.24.0 <7.24.7",
+        "resolvedRange": ">=7.24.0 <7.24.7"
+      },
+      {
+        "from": "@types/pg@8.23.1",
+        "to": "@types/node@24.19.4",
+        "declared": "*",
+        "resolvedRange": "24.x"
+      },
+      {
+        "from": "@types/pg@8.23.1",
+        "to": "pg-protocol@1.16.1",
+        "declared": "*",
+        "resolvedRange": "*"
+      }
+    ],
+    "omittedOptionalPackages": [
+      "pg-cloudflare",
+      "pg-native"
+    ],
+    "typescriptCompilerAlreadyPinned": "5.9.3"
+  },
+  "resolutionCaveats": [
+    "Candidate graph is registry metadata resolution, not a generated or installed package-manager lockfile. Implementation must pin these direct versions, capture the actual lockfile and enforce immutable installs.",
+    "Runtime Node service can omit optional pg-cloudflare and optional peer pg-native. Do not globally omit all optional packages in the shared Theia installation.",
+    "@types/node is intentionally constrained to major24 instead of unconstrained latest; graph preserves the declared * edge as well as selected 24.x resolution.",
+    "No additional HTTP framework, ORM, Redis, queue service or object-storage SDK is needed for the bounded ARCH02 proof.",
+    "y-protocols1.0.7 is a required explicitly pinned Hocuspocus peer even if application code does not import it directly."
+  ],
+  "durabilityBoundaries": {
+    "postgres": [
+      "Use actual PostgreSQL18 on a persistent volume at /var/lib/postgresql; default PGDATA is /var/lib/postgresql/18/docker.",
+      "Keep fsync, full_page_writes and synchronous_commit enabled; use logged tables, verify actual server settings in acceptance.",
+      "Use one checked-out pg client for BEGIN through COMMIT or ROLLBACK; ordered source commit, durable receipt and outbox entry commit together.",
+      "No SQLite/in-memory compatibility substitute can qualify ARCH02."
+    ],
+    "blobs": [
+      "Use actual content-addressed files on a persistent local volume. Compute and validate digest/size; sync file contents, publish immutable name atomically without overwriting different bytes, sync the directory before any database commit references the blob.",
+      "Publish blob before database reference; crash-created unreferenced files are acceptable, missing committed blobs are not. No eager garbage collection in ARCH02.",
+      "A failed write/fsync/commit yields storage_unavailable and must not publish a committed receipt."
+    ],
+    "deferred": [
+      "Object storage SDK/bucket can wait until ARCH03.",
+      "ARCH02 persistence must still be real; checkpoint crash/recovery and provider acceptance are not established by this metadata review and remain deferred."
+    ]
+  },
+  "captures": [
+    {
+      "file": "postgres-18-bookworm-hub.json",
+      "bytes": 3648,
+      "sha256": "aabe363d5412458cf15f1d12a03efe9008169e137d7918eac2dc75eea8839d60"
+    },
+    {
+      "file": "postgres-18.7-bookworm-hub.json",
+      "bytes": 3651,
+      "sha256": "c8dc5c3f5fd92169e75e3ae276cd9b6c63e37306cf618f21a31fb4704f0b6d34"
+    },
+    {
+      "file": "postgres-index.json",
+      "bytes": 6491,
+      "sha256": "e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35"
+    },
+    {
+      "file": "postgres-amd64-manifest.json",
+      "bytes": 3264,
+      "sha256": "e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763"
+    },
+    {
+      "file": "postgres-amd64-config.json",
+      "bytes": 10066,
+      "sha256": "b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3"
+    },
+    {
+      "file": "official-images-postgres.txt",
+      "bytes": 4237,
+      "sha256": "3636bbe1f13be70c9aa9a5600dd34126309a789037d01ca9492b3ebf7b990a1d"
+    },
+    {
+      "file": "postgres-versioning.html",
+      "bytes": 12815,
+      "sha256": "41da46a68d93dbb23cd19c3c88836d9d9c044b4ac2f69cd7f6f5798f29902532"
+    },
+    {
+      "file": "npm-pg.json",
+      "bytes": 2393,
+      "sha256": "928cc53cd24d6e2ea6caa11d74422c9291d117d88c8cc4c1974b074f638b9d35"
+    },
+    {
+      "file": "npm-types-pg.json",
+      "bytes": 1772,
+      "sha256": "525a80df119f9acaaf577a38ec9eab0a331465f11ab7597862c10e447edf7ce5"
+    },
+    {
+      "file": "pg-dependency-graph.json",
+      "bytes": 11829,
+      "sha256": "d1a680b76be7f5fd920bd37d3d3ddd0c0ea1c0047e414345f211b65136c7aae7"
+    }
+  ]
+}

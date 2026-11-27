@@ -39,6 +39,11 @@ export class SourceWorkspaceSession {
     this.events.push({ kind, at: Date.now(), ...detail }); if (this.events.length > 256) this.events.shift();
     for (const listener of this.listeners) listener(this.status());
   }
+  markOnline() {
+    if (this.online) return;
+    this.online = true;
+    this.notify('connected');
+  }
   status() { return { enabled: this.enabled, initialized: this.initialized, online: this.online, scope: this.context?.scope, role: this.context?.role, revision: this.revision, pending: this.pending.map(p => ({ operationId: p.request.operationId, files: p.fileIds, status: p.status })), draft: this.draft ? { reason: this.draft.reason, files: Object.keys(this.draft.rendered) } : null, fault: this.failure?.message ?? null }; }
   runtimeIdentity() { return { sharedDocConstructor: Y.Doc === SharedY.Doc, sharedTextConstructor: Y.Text === SharedY.Text, applicationReplicasUseSharedConstructor: [this.doc, this.committed, this.mirror].filter(Boolean).every(doc => doc instanceof SharedY.Doc), replicasAreDistinct: this.doc !== this.committed && (!this.mirror || (this.mirror !== this.doc && this.mirror !== this.committed)) }; }
   isVariant(name) { return this.configuration?.proofInstrumentation === true && this.configuration.proofVariant === name; }
@@ -53,7 +58,7 @@ export class SourceWorkspaceSession {
   async authenticate() {
     this.context = await this.request('/__source-proof/session', decodeSessionInfo);
     this.base = `/api/v1/workspaces/${encodeURIComponent(this.context.scope.workspaceId)}/source`;
-    this.online = true;
+    this.markOnline();
     return this.context;
   }
   async bootstrap() {
@@ -134,7 +139,7 @@ export class SourceWorkspaceSession {
       for (const [sequence, commit] of this.buffered) {
         if (sequence <= this.sequence) { await this.checkKnown(commit); this.buffered.delete(sequence); }
       }
-      this.online = true;
+      this.markOnline();
     });
     this.reconcileTail = run.catch(() => {});
     return run;

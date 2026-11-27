@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "snapshotRoot": "/tmp/canvas-arch02-bug050-independent-8fc5426/after",
+  "boundary": "Exact lifecycle/session/publication/Yjs with Q captured committed deletion. Controlled native binding removal and explicit invocation of actual quarantine with stale_source; no native tab-close, browser reopen, network, database, or service-rejection reachability claim.",
+  "sourceCommit": "7c89215953d5d7da3f8beecf8d19faf4cfa3e39e",
+  "capturedOperationId": "op-c6299d7e-e697-49f2-9b26-e87cba9a011e",
+  "passed": 1,
+  "failed": 1,
+  "results": [
+    {
+      "name": "pending edit with live binding",
+      "bindingClosed": false,
+      "observation": {
+        "exportedBefore": "closed-draft-local\ndelete base\n",
+        "expected": "closed-draft-local\ndelete base\n",
+        "afterCommit": {
+          "draft": true,
+          "pending": [],
+          "exportedDeletedText": "closed-draft-local\ndelete base\n",
+          "yText": "delete base\n",
+          "bindings": 1
+        },
+        "afterRecovery": {
+          "draft": true,
+          "exportedDeletedText": "closed-draft-local\ndelete base\n",
+          "retainedOperations": [
+            "op-8b4d114b-fd61-4c69-80ed-1dbb9f9f08bd"
+          ],
+          "bindings": 1
+        },
+        "released": 1
+      },
+      "result": "passed"
+    },
+    {
+      "name": "pending edit with closed binding",
+      "bindingClosed": true,
+      "observation": {
+        "exportedBefore": "closed-draft-local\ndelete base\n",
+        "expected": "closed-draft-local\ndelete base\n",
+        "afterCommit": {
+          "draft": false,
+          "pending": [
+            "op-bc09848e-84a1-4f1b-be16-299613fea7c5"
+          ],
+          "exportedDeletedText": null,
+          "yText": "closed-draft-local\ndelete base\n",
+          "bindings": 0
+        },
+        "afterRecovery": {
+          "draft": true,
+          "exportedDeletedText": null,
+          "retainedOperations": [
+            "op-bc09848e-84a1-4f1b-be16-299613fea7c5"
+          ],
+          "bindings": 0
+        },
+        "released": 1
+      },
+      "result": "failed",
+      "error": {
+        "name": "AssertionError",
+        "message": "Pending edit recovery must retain rendered text after the binding is removed\n+ actual - expected\n\n+ undefined\n- 'closed-draft-local\\ndelete base\\n'\n"
+      }
+    }
+  ]
+}

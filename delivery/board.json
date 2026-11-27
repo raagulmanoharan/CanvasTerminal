@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 74,
+  "revision": 75,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T23:23:52.395070+00:00",
+    "updatedAt": "2026-11-27T23:29:57.511185+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted. Native formatting and atomic text publication pass; lifecycle repairs and closed-binding draft recovery remain under independent verification. Live E2B/Claude/Codex acceptance stays deferred.",
+    "summary": "Six foundation/proof increments accepted. Deletion, rename and closed-binding draft recovery repairs have passed independent component review; integrated native qualification remains pending. Live acceptance stays deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -511,7 +511,8 @@
         "EV-BUG-051-component-before-7c89215",
         "EV-ARCH02-build-366910d",
         "EV-ARCH02-composition-366910d",
-        "EV-BUG-050-independent-component-8fc5426"
+        "EV-BUG-050-independent-component-8fc5426",
+        "EV-BUG-051-independent-component-6d5f7f7"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -3972,7 +3973,7 @@
       "title": "Pending deleted-file recovery loses rendered text when no editor binding remains",
       "owner": "I",
       "severity": "S1",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "7c89215953d5d7da3f8beecf8d19faf4cfa3e39e",
       "sourceUncommitted": false,
       "environment": "Actual session/lifecycle/Yjs code with captured commit; controlled binding removal and source rejection. Native reachability unproved.",
@@ -3988,14 +3989,16 @@
         "delivery/evidence/arch02-lifecycle-review-7c89215/tmp/canvas-arch02-bug050-source-review/review.json"
       ],
       "evidence": [
-        "EV-BUG-051-component-before-7c89215"
+        "EV-BUG-051-component-before-7c89215",
+        "EV-BUG-051-independent-component-6d5f7f7"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-051",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a"
     }
   ],
   "evidence": [
@@ -14990,6 +14993,40 @@
           "sha256": "e3c49c04aa8e26a762eaf83c4f898cdf05ef7c5ffbc2d9a6aac094e2932ef130"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-051-independent-component-6d5f7f7",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-051",
+      "actor": "V",
+      "kind": "review",
+      "commit": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-051"
+      ],
+      "command": "28 focused independent lifecycle/recovery/history controls and unchanged companion before/after",
+      "environment": "Companion before1pass/1fail, after2pass; original deletion6, recovery6, lifecycle7, history7 pass. Actual class/session with controlled persistence and model lifetime; native IndexedDB/reload/rejection pending. Unchanged companion raw JSON retains its original7c89215 label; wrapper/archive hashes identify actual8fc5426 before and6d5f7f7 after.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-bug051-component-6d5f7f7/archive-index.json",
+          "sha256": "2a2916bb07c35ed7ae19732fe5fc3dd428b93f4a0dc23f472d276a27d7d10c3e"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/artifact-manifest.json",
+          "sha256": "91d617a1261b084ed45996900ca58138116d60849640c5e1d1151963d74c861b"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug051-component-6d5f7f7/tmp/canvas-arch02-bug051-independent-6d5f7f7/review.json",
+          "sha256": "8ebb96df45fb7f492a3ef5f29a9978af640fbe79a45b543c56fa5a774e848720"
+        }
+      ]
     }
   ],
   "history": [
@@ -15462,6 +15499,13 @@
       "action": "component_repair_review_recorded",
       "cardId": "ARCH-02",
       "reason": "Record independent BUG-050 component afterpass and unchanged failures; native qualification remains pending. Retain complete source/Theia/gateway image build logs in evidence."
+    },
+    {
+      "at": "2026-11-27T23:29:57.511185+00:00",
+      "actor": "L",
+      "action": "recovery_component_repair_review_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Record independently verified pending-rendered recovery and private store compatibility. Original failures and raw probe label caveat retained. No native/gate advancement."
     }
   ]
 }

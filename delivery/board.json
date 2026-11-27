@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 62,
+  "revision": 63,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:06:41.707927+00:00",
+    "updatedAt": "2026-11-27T22:07:51.132399+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted, including real Theia routing and the source-v2 contract. Collaborative source is building; real concurrent typing and save passed, formatter and model-reference defects require repair. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -488,7 +488,8 @@
         "EV-arch02-build-8a742ec",
         "EV-ARCH02-foundation-check-8a742ec",
         "EV-BUG-047-initial-8a742ec",
-        "EV-ARCH02-native-core-8a742ec"
+        "EV-ARCH02-native-core-8a742ec",
+        "EV-BUG-045-verification-9bfbd15"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -518,7 +519,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Repair and independently verify BUG-045 native second-reference race and BUG-046 invisible stale formatter rejection before continuing native bulk/lifecycle and negative controls. Real two-browser concurrency and actual Ctrl+S save barrier passed at8a742ec; ARCH-02 remains unaccepted.",
+      "nextAction": "Independently verify native BUG-046 formatter error delivery and BUG-047 reconnect status repairs, then run the complete bulk/lifecycle/auth/storage and negative controls on one frozen candidate. BUG-045 is repaired at the exact-method boundary; its real browser interval remains required.",
       "contributors": [
         "F",
         "I"
@@ -3729,7 +3730,7 @@
       "title": "Native editor creation accepts a stale second model reference",
       "owner": "I",
       "severity": "S1",
-      "status": "open",
+      "status": "closed",
       "affectedCommit": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
       "sourceUncommitted": false,
       "environment": "Minimal model/native-control fixtures, exact extracted methods, real pinned reference/disposable classes and SourceProofControls; no browser, actual DOM editor, authority or Docker.",
@@ -3743,14 +3744,21 @@
         "delivery/evidence/arch02-widget-2399371/widget-acquisition-before.json"
       ],
       "evidence": [
-        "EV-BUG-045-initial-2399371"
+        "EV-BUG-045-initial-2399371",
+        "EV-BUG-045-verification-9bfbd15"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-045",
-      "fixCommit": null,
-      "verification": null
+      "fixCommit": "9bfbd15b567fbebc1379a20016e1264b4f8e4ae8",
+      "verification": {
+        "actor": "V",
+        "commit": "9bfbd15b567fbebc1379a20016e1264b4f8e4ae8",
+        "result": "passed",
+        "evidenceId": "EV-BUG-045-verification-9bfbd15"
+      },
+      "closureBoundary": "Independently verified native-method/reference boundary. Actual browser lifecycle acceptance remains pending."
     },
     {
       "id": "BUG-046",
@@ -13206,6 +13214,68 @@
           "sha256": "a50f32f10b1a86ac99e4e592cf82625736ac1e91cc5e3873ca8f235c8ec0ae57"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-045-verification-9bfbd15",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-045",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "9bfbd15b567fbebc1379a20016e1264b4f8e4ae8",
+      "checks": [
+        "regression:BUG-045"
+      ],
+      "command": "Unchanged4-case second-acquisition probe,6 exact native-method tests and30 pinned postimage checks",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Exact native init and model guard methods, real pinned reference/disposable classes and deterministic minimal model/control fixtures. Actual browser interval remains pending.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/review-BUG-045-9bfbd15.json",
+          "sha256": "7935f8417e9031776be6087054f85bc82034a7c6d5c337cb801c8a4e97c39cf1"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/review-initial-2399371.json",
+          "sha256": "3ae7fb44a5b6163d5bbdc02302d38b00378b5f5c00aca85e77568a777c7e1203"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/bug045-canonical-mapping.json",
+          "sha256": "67c4bb0c5f7296c94c223360199c13ca812b6a54fea900c6eb02f9bce0663be8"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/source-manifest-9bfbd15.json",
+          "sha256": "f160f8625d5cd2d76ad9d1e5f89d030bd9c8a0ab6a922d99e1f253f42fb5e24e"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-probe.mjs",
+          "sha256": "f8212804f3e3d4dec4af8e4210f30c5ab90d27254bf015bfad42b11402125358"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-probe-revision-aware.mjs",
+          "sha256": "25d6259b5d7a37bf5ed695896723bcc32c6b5f570ece23c49c4e8be5ba598058"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-before.json",
+          "sha256": "415fc11e183488068589e7b83e6ada2ae146c2e29a9ce11a4cf0589e58f9541c"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-after-9bfbd15.json",
+          "sha256": "b4500ab6fad2a933aec77937d6a58f4e371c5f803a7f8ec535bfa83b44bba8c5"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-tests-9bfbd15.txt",
+          "sha256": "306ce7886b2fcf9e2b971ba1b9776996bdd606bc46436964494632442de648bc"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/postimages-9bfbd15.txt",
+          "sha256": "fce117a47e95b673b9cb0d4607d900abe6b4d5d15ae8fab0e43804b23b00489a"
+        }
+      ]
     }
   ],
   "history": [
@@ -13594,6 +13664,13 @@
       "action": "native_verification_recorded",
       "cardId": "ARCH-02",
       "reason": "Preserve Q exact partial native results, separate verifier failures, confirmed product defects and count correction. TriageBUG-046S2 because stale edit protection holds but error delivery fails; the acceptance case remains mandatory. No gate advancement."
+    },
+    {
+      "at": "2026-11-27T22:07:51.132399+00:00",
+      "actor": "L",
+      "action": "component_bug_verified",
+      "cardId": "ARCH-02",
+      "reason": "CloseBUG-045 only at V exact-method/reference boundary after unchanged independent before/after assertions; real native lifecycle remains unqualified."
     }
   ]
 }

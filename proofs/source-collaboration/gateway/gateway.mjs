@@ -51,7 +51,7 @@ function responseHeaders(headers, destination, upgrade = false) {
   for (const [name, value] of Object.entries(headers)) if (!hopHeaders.has(name) && name !== 'set-cookie') output[name] = value;
   const name = destination === 'source' ? SOURCE_COOKIE : THEIA_COOKIE;
   const cookies = headers['set-cookie'] || [];
-  const allowed = (Array.isArray(cookies) ? cookies : [cookies]).filter(value => value.startsWith(`${name}=`) && !/;\s*Domain=/i.test(value));
+  const allowed = (Array.isArray(cookies) ? cookies : [cookies]).filter(value => value.startsWith(`${name}=`) && !value.split(';').slice(1).some(attribute => attribute.split('=', 1)[0].trim().toLowerCase() === 'domain'));
   if (allowed.length) output['set-cookie'] = allowed;
   if (upgrade) { output.connection = 'Upgrade'; output.upgrade = 'websocket'; }
   return output;
@@ -62,7 +62,6 @@ export function createGateway(input) {
   const config = validateConfig(input);
   const active = new Set();
   const openSockets = new Set();
-  let checking = false;
   let closing = false;
   function route(request) {
     if (request.headers.host !== config.authority || !request.url?.startsWith('/') || request.url.startsWith('//') || request.url.includes('\\')) return null;
@@ -77,8 +76,8 @@ export function createGateway(input) {
   function session(cookie) {
     if (!cookie) return Promise.resolve(null);
     return new Promise(resolveSession => {
-      let settled = false;
-      const finish = value => { if (!settled) { settled = true; resolveSession(value); } };
+      let settled = false, deadline;
+      const finish = value => { if (!settled) { settled = true; clearTimeout(deadline); resolveSession(value); } };
       const request = http.request({ hostname: config.source.hostname, port: config.source.port, method: 'GET', path: '/__source-proof/session', headers: { host: config.authority, cookie, origin: config.origin }, timeout: 2000 }, response => {
         let body = '', bytes = 0;
         response.on('data', chunk => { bytes += chunk.length; if (bytes > 8192) { response.destroy(); finish(null); } else body += chunk; });
@@ -91,6 +90,10 @@ export function createGateway(input) {
           } catch { finish(null); }
         });
       });
+      // Socket timeouts measure inactivity. A slow response body must not extend
+      // the membership deadline or keep an old upgraded connection authorized.
+      deadline = setTimeout(() => { request.destroy(); finish(null); }, 2000);
+      deadline.unref();
       request.on('timeout', () => { request.destroy(); finish(null); });
       request.on('error', () => finish(null));
       request.end();
@@ -102,16 +105,16 @@ export function createGateway(input) {
     return () => active.delete(item);
   }
   async function revalidate() {
-    if (checking || closing || !active.size) return;
-    checking = true;
-    try {
-      const byCookie = new Map();
-      for (const item of active) { const list = byCookie.get(item.cookie) || []; list.push(item); byCookie.set(item.cookie, list); }
-      await Promise.allSettled([...byCookie].map(async ([cookie, items]) => {
-        const current = await session(cookie);
-        for (const item of items) if (!current || (item.native && current.role === 'viewer')) { active.delete(item); item.destroy(); }
-      }));
-    } finally { checking = false; }
+    if (closing || !active.size) return;
+    // Start bounded checks on every tick, even if an earlier check is slow.
+    // At most the deadline's worth of polls overlap; old successes never add
+    // removed entries back, and one slow session cannot postpone another poll.
+    const byCookie = new Map();
+    for (const item of active) { const list = byCookie.get(item.cookie) || []; list.push(item); byCookie.set(item.cookie, list); }
+    await Promise.allSettled([...byCookie].map(async ([cookie, items]) => {
+      const current = await session(cookie);
+      for (const item of items) if (active.has(item) && (!current || (item.native && current.role === 'viewer'))) { active.delete(item); item.destroy(); }
+    }));
   }
   async function handle(request, response) {
     const match = route(request);

@@ -14,22 +14,29 @@ function own(server) {
   return async () => { for (const socket of sockets) socket.destroy(); if (server.listening) await new Promise(resolve => server.close(resolve)); };
 }
 async function fixture(t) {
-  const state = { authorized: true, role: 'owner', scope, sourceRequests: [], nativeRequests: [], upgrades: [], delayIntrospection: null };
+  const state = { authorized: true, role: 'owner', scope, sourceRequests: [], nativeRequests: [], upgrades: [], delayIntrospection: null, dripIntrospection: false };
   const source = http.createServer(async (request, response) => {
     state.sourceRequests.push({ path: request.url, headers: request.headers });
     if (request.url === '/__source-proof/session' && request.method === 'GET') {
+      if (state.dripIntrospection) {
+        response.writeHead(200, { 'Content-Type': 'application/json' });
+        response.write(' ');
+        const timer = setInterval(() => response.write(' '), 100);
+        response.once('close', () => clearInterval(timer));
+        return;
+      }
       const wasAuthorized = state.authorized && request.headers.cookie === 'canvas_source_proof=valid';
       const delay = state.delayIntrospection; state.delayIntrospection = null;
       if (delay) await delay();
       response.writeHead(wasAuthorized ? 200 : 403, { 'Content-Type': 'application/json' });
       return response.end(JSON.stringify(wasAuthorized ? { ok: true, value: { userId: 'alice', scope: state.scope, role: state.role, membershipVersion: 1 } } : { ok: false, error: { code: 'revoked', retryable: false, message: 'revoked' } }));
     }
-    response.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': ['canvas_source_proof=new; Path=/; HttpOnly; SameSite=Strict', 'theia-connection-token=leak; Path=/', 'canvas_source_proof=domain; Domain=.localhost; Path=/'] });
+    response.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': ['canvas_source_proof=new; Path=/; HttpOnly; SameSite=Strict', 'theia-connection-token=leak; Path=/', 'canvas_source_proof=domain; Domain=.localhost; Path=/', 'canvas_source_proof=spaced; Domain =shared.ide.localhost; Path=/'] });
     response.end(JSON.stringify({ path: request.url }));
   });
   const native = http.createServer((request, response) => {
     state.nativeRequests.push({ path: request.url, headers: request.headers });
-    response.writeHead(200, { 'Content-Type': 'text/plain', 'Set-Cookie': ['theia-connection-token=native-new; Path=/', 'canvas_source_proof=leak; Path=/', 'theia-connection-token=domain; Domain=.localhost; Path=/'] });
+    response.writeHead(200, { 'Content-Type': 'text/plain', 'Set-Cookie': ['theia-connection-token=native-new; Path=/', 'canvas_source_proof=leak; Path=/', 'theia-connection-token=domain; Domain=.localhost; Path=/', 'theia-connection-token=spaced; Domain =shared.ide.localhost; Path=/'] });
     if (request.url === '/stream') { response.write('first'); return; }
     response.end('actual proxy reached the native HTTP fixture');
   });
@@ -165,4 +172,16 @@ test('native access matches the full configured tenant and room scope', async t 
   assert.equal((await f.upgrade()).status, 401);
   assert.equal(f.state.nativeRequests.length, 0);
   assert.equal(f.state.upgrades.length, 0);
+});
+
+test('authentication has an absolute deadline and slow checks cannot suppress later polls', { timeout: 6000 }, async t => {
+  const f = await fixture(t);
+  const native = await f.upgrade();
+  const started = performance.now();
+  const closed = new Promise(resolve => native.socket.once('close', resolve));
+  f.state.dripIntrospection = true;
+  await new Promise(resolve => setTimeout(resolve, 2200));
+  assert.ok(f.state.sourceRequests.filter(r => r.path === '/__source-proof/session').length >= 3, 'later poll must start while an earlier response is still pending');
+  await closed;
+  assert.ok(performance.now() - started < 3600, 'slow body must not extend the one-second interval plus two-second deadline');
 });

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 73,
+  "revision": 74,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T23:20:59.699456+00:00",
+    "updatedAt": "2026-11-27T23:23:52.395070+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted. Native formatting and atomic text publication pass; lifecycle repairs and closed-binding draft recovery remain under independent verification. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
@@ -510,7 +510,8 @@
         "EV-BUG-049-independent-component-7c89215",
         "EV-BUG-051-component-before-7c89215",
         "EV-ARCH02-build-366910d",
-        "EV-ARCH02-composition-366910d"
+        "EV-ARCH02-composition-366910d",
+        "EV-BUG-050-independent-component-8fc5426"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -3940,7 +3941,7 @@
       "title": "Native rename emits disposed-model and unknown-document errors",
       "owner": "I",
       "severity": "S2",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
       "sourceUncommitted": false,
       "environment": "Actual native rename in the supported lifecycle scenario; uncaught browser error messages retained, original full stacks were not captured.",
@@ -3955,14 +3956,16 @@
       ],
       "evidence": [
         "EV-BUG-050-native-observation-366910d",
-        "EV-BUG-050-native-diagnostic-366910d"
+        "EV-BUG-050-native-diagnostic-366910d",
+        "EV-BUG-050-independent-component-8fc5426"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-050",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "8fc542685bfb9d85fdb41bf5b1f3f76cc025a724"
     },
     {
       "id": "BUG-051",
@@ -14885,7 +14888,7 @@
       "artifacts": [
         {
           "path": "delivery/evidence/arch02-build-366910d/archive-index.json",
-          "sha256": "a4819967a005cb2c89363760a301e188b9636924e87aa1af13010489b08523c5"
+          "sha256": "7616e66fdb775856a140ac47e648ba6fc37b06f97a0c5c74410a6a2ed2aa0d48"
         },
         {
           "path": "delivery/evidence/arch02-build-366910d/tmp/canvas-arch02-build-366910d.txt",
@@ -14951,6 +14954,40 @@
         {
           "path": "delivery/evidence/arch02-composition-366910d/tmp/canvas-arch02-integration-review-366910d/review.json",
           "sha256": "83ddb0aa1321369bda9fdf13ed9966fd297fb53ffd89a56028a0309c40658c07"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-050-independent-component-8fc5426",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-050",
+      "actor": "V",
+      "kind": "review",
+      "commit": "8fc542685bfb9d85fdb41bf5b1f3f76cc025a724",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-050"
+      ],
+      "command": "Unchanged actual-class tests against exact prior and repaired patches; 30 postimage identities verified",
+      "environment": "12 new plus7existing component cases pass after; same12before3pass/9fail. Actual native/browser afterpass still required. Tail-error hook tests a throw after stock cleanup, not arbitrary internal cleanup failures.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-bug050-component-8fc5426/archive-index.json",
+          "sha256": "9b904342ba0c8898947f1e01f105d0ce0d36439922e51fa304ae6595191a7a76"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/artifact-manifest.json",
+          "sha256": "a94e408e72494752c18404ca3dda7afbd7567c0badd27ba40607027e8319e43c"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug050-component-8fc5426/tmp/canvas-arch02-bug050-independent-8fc5426/review.json",
+          "sha256": "e3c49c04aa8e26a762eaf83c4f898cdf05ef7c5ffbc2d9a6aac094e2932ef130"
         }
       ]
     }
@@ -15418,6 +15455,13 @@
       "action": "native_dossiers_and_recovery_bug_recorded",
       "cardId": "ARCH-02",
       "reason": "Preserve complete366 before evidence, exact image/build composition, and actual rename diagnostics. Record separate component BUG-051; mark049 component repair awaiting native acceptance. No gate advances."
+    },
+    {
+      "at": "2026-11-27T23:23:52.395070+00:00",
+      "actor": "L",
+      "action": "component_repair_review_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Record independent BUG-050 component afterpass and unchanged failures; native qualification remains pending. Retain complete source/Theia/gateway image build logs in evidence."
     }
   ]
 }

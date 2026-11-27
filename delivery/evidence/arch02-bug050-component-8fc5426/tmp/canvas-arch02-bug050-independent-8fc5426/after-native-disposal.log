@@ -1,0 +1,15 @@
+✔ deferred native removal reads the real old model and final registry before physical disposal (8.171508ms)
+✔ same-URI replacement clears old decorations before adding the real new model (3.352496ms)
+✔ reentrant and repeated disposal retires a scoped model exactly once (0.568479ms)
+✔ throwing removal observer and action still drain all native disposal tails synchronously (1.239703ms)
+✔ ordinary native disposal retains its immediate live-model notification contract (0.682862ms)
+✔ a failed physical tail cannot strand another model or the lifecycle scope (0.650623ms)
+✔ nested lifecycle start is rejected without adding a pause or leaking disposal work (1.509221ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.956504

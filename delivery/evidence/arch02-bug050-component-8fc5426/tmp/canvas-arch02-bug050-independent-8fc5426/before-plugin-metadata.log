@@ -1,0 +1,57 @@
+✖ native encoding delivery waits behind actual queued rename lifecycle (3.097451ms)
+✖ native language delivery waits behind actual queued rename lifecycle (1.235607ms)
+✖ metadata batch installs every final mirror before any actual plugin callback (0.402759ms)
+✔ invalid or unknown metadata rejects the whole batch before changing a real mirror (1.103177ms)
+✔ ordinary metadata delegates immediately to the existing native document API (0.338091ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30.236462
+
+✖ failing tests:
+
+test at packages/theia-source/test/plugin-metadata.test.mjs:22:3
+✖ native encoding delivery waits behind actual queued rename lifecycle (3.097451ms)
+  Error: unknown document: file:///workspace/repo/new.ts
+      at DocumentsExtImpl.$acceptEncodingChanged (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/plugin-ext/lib/plugin/documents.js:155:19)
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/plugin-metadata.test.mjs:28:38)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at packages/theia-source/test/plugin-metadata.test.mjs:22:3
+✖ native language delivery waits behind actual queued rename lifecycle (1.235607ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'plaintext'
+  - 'typescript'
+  
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/plugin-metadata.test.mjs:33:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'plaintext',
+    expected: 'typescript',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/plugin-metadata.test.mjs:39:1
+✖ metadata batch installs every final mirror before any actual plugin callback (0.402759ms)
+  Error: Unknown document in publication
+      at applyDocumentPublication (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/plugin-ext/lib/plugin/document-publication.js:38:58)
+      at DocumentsExtImpl.$acceptDocumentBatch (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/plugin-ext/lib/plugin/documents.js:33:9)
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/plugin-metadata.test.mjs:44:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T21:57:07.261063+00:00",
+  "reviewedCommit": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
+  "sourceUncommitted": false,
+  "decision": "request_changes",
+  "gateAcceptance": false,
+  "scope": "Anticipated pending-widget lifecycle seam, post-acquisition identity and cleanup; no live runtime acceptance.",
+  "sourceMethod": "Exact tracked git source captured in /tmp plus installed MonacoEditor JS verified against its pinned postimage. Source files were not edited.",
+  "findings": [
+    {
+      "id": "widget-post-acquisition-identity",
+      "bugId": "pending root assignment",
+      "status": "confirmed at component-method boundary",
+      "path": "packages/theia-source/patches/generate.mjs",
+      "relatedPaths": [
+        "packages/theia-source/src/browser/model.js",
+        "@theia/monaco/lib/browser/monaco-editor.js"
+      ],
+      "lines": {
+        "generatedNativeInit": [
+          133,
+          135
+        ],
+        "bindingGuard": [
+          106,
+          110
+        ]
+      },
+      "problem": "The final binding/path/disposal guard runs before the awaited second createModelReference. No guard validates the original document or the acquired model after that promise resolves, so init can return a disposed original document or a second reference for a replacement model at the reused URI.",
+      "reproduction": "Exact patched static create/init methods and exact binding guards use real ReferenceCollection with a deterministic second-reference delay. Dispose/remove the original file after beforeWidgetInit finishes; resolve either its already-acquired reference or a new model at the recycled URI. Both return success with no cleanup. Stable acquisition and deletion while the pre-init pause is held pass.",
+      "actualExitCode": 1,
+      "passingControls": 2,
+      "failingAssertions": 2,
+      "boundary": "Minimal model/native-control fixtures, exact extracted methods, real pinned reference/disposable classes and SourceProofControls; no browser, actual DOM editor, authority or Docker.",
+      "requiredRepair": "After awaiting the second model reference, synchronously validate both current original binding and acquired reference identity; release the newly acquired reference and reject stale_source on mismatch before publishing successful editor creation. Preserve ordinary noncanonical behavior."
+    }
+  ],
+  "checksActuallyExecuted": [
+    {
+      "command": "node --test --test-isolation=none test/*.test.mjs",
+      "cwd": "/tmp/canvas-arch02-widget-review-2399371/exact/packages/theia-source",
+      "exitCode": 0,
+      "passed": 33,
+      "failed": 0
+    },
+    {
+      "command": "node patches/apply.mjs --node-modules=/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules --verify",
+      "cwd": "/tmp/canvas-arch02-widget-review-2399371/exact/packages/theia-source",
+      "exitCode": 0,
+      "verifiedPostimages": 30,
+      "readOnly": true
+    },
+    {
+      "command": "node /tmp/canvas-arch02-widget-review-2399371/widget-acquisition-probe.mjs",
+      "exitCode": 1,
+      "passed": 2,
+      "failed": 2
+    },
+    {
+      "command": "node /tmp/canvas-arch02-widget-review-2399371/provider-cleanup-probe.mjs",
+      "exitCode": 0,
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "sourceObservations": [
+    "Private widget gate is inside native init after actual control construction and initial provider reference; it accepts pause only, records model identity/version/source revision/generation, and cannot fabricate an edit or receipt.",
+    "Static create cleanup disposes a failed canonical editor; provider override releases its initial reference/scoped context and surfaces rejection. Four exact-method controls establish the bounded cleanup branches.",
+    "Pinned JS/TS postimages and preserved EPL/secondary-license headers match the 30-file manifest.",
+    "Ordinary init does not call the source adapter or extra init hook; provider wrapper delegates noncanonical errors without added cleanup. Builder ordinary-browser evidence is preserved and hash-consistent, not independently executed."
+  ],
+  "builderEvidence": {
+    "all8RecordedHashesMatch": true,
+    "reviewerExecutedBuildOrBrowser": false,
+    "scope": "Builder actual ordinary-mode open/type/save only; first focus-only runner failure retained, second passed with product source unchanged according to preserved metadata."
+  },
+  "limitations": [
+    "Parent/Q still must exercise collaborative real Quick Open pause with peer rename/delete, URI reuse where supported, native-control and model-reference cleanup, and successful reopening of current path.",
+    "The source-review finding is a real method-boundary failure with controlled async timing, not an observed browser lifecycle bug.",
+    "No Docker, current Q fixtures, live source service, providers or board touched. Overall ARCH-02 remains pending."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/source-manifest.json",
+      "sha256": "ce1c148bd33846e699f5ba84e7a3326de66083a85cbc1ba91f346cca9e73b28d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/library-tests.txt",
+      "sha256": "8b08b6b4371302fa9b4c0ea1f769bdb31581705487c8a4dae013560efa1b21d6"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/postimages.txt",
+      "sha256": "9c328adffeee0ba068bdd1c8f7d2f5ab2627b0faed3c10eeba4c1b8486a4a565"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/builder-artifact-integrity.json",
+      "sha256": "00b65f94928cb5b8d9589929e3a68ded761486d897651ee96e60a4e4eb3ce346"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/widget-acquisition-probe.mjs",
+      "sha256": "f8212804f3e3d4dec4af8e4210f30c5ab90d27254bf015bfad42b11402125358"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/widget-acquisition-before.json",
+      "sha256": "415fc11e183488068589e7b83e6ada2ae146c2e29a9ce11a4cf0589e58f9541c"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/provider-cleanup-probe.mjs",
+      "sha256": "31408bc9f0b471b4645baebf25a789302dfa0998c54287b751347ad601f53bff"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/provider-cleanup-result.json",
+      "sha256": "e970d15f8564b27fc981bb3d19f1469dd4b38575fca2bd25e4a534f5a45acd8d"
+    }
+  ]
+}

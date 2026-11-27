@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 58,
+  "revision": 59,
   "metadata": {
-    "title": "Canvas IDE · Delivery",
+    "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T21:49:24.037452+00:00",
+    "updatedAt": "2026-11-27T22:00:41.777622+00:00",
     "releaseState": "not_ready",
-    "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
+    "summary": "Six foundation/proof increments accepted, including real Theia routing and the source-v2 contract. Collaborative source is building; real concurrent typing and save passed, formatter and model-reference defects require repair. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -86,61 +86,61 @@
     {
       "id": "S0",
       "title": "Foundation and architecture proofs",
-      "weeks": "1–2",
+      "weeks": "1\u20132",
       "gateId": "G0"
     },
     {
       "id": "S1",
       "title": "Private rooms and shared canvas",
-      "weeks": "3–4",
+      "weeks": "3\u20134",
       "gateId": "G1"
     },
     {
       "id": "S2",
       "title": "Durable collaborative IDE",
-      "weeks": "5–6",
+      "weeks": "5\u20136",
       "gateId": "G2"
     },
     {
       "id": "S3",
       "title": "Controlled execution",
-      "weeks": "7–8",
+      "weeks": "7\u20138",
       "gateId": "G3"
     },
     {
       "id": "S4",
       "title": "Agents and explicit context",
-      "weeks": "9–10",
+      "weeks": "9\u201310",
       "gateId": "G4"
     },
     {
       "id": "S5",
       "title": "Reviewed contributions",
-      "weeks": "11–12",
+      "weeks": "11\u201312",
       "gateId": "G5"
     },
     {
       "id": "S6",
       "title": "Integrated feature delivery",
-      "weeks": "13–14",
+      "weeks": "13\u201314",
       "gateId": "G6"
     },
     {
       "id": "S7",
       "title": "Qualification",
-      "weeks": "15–16",
+      "weeks": "15\u201316",
       "gateId": "G7"
     },
     {
       "id": "S8",
       "title": "Pilot onboarding",
-      "weeks": "17–18",
+      "weeks": "17\u201318",
       "gateId": "G8"
     },
     {
       "id": "S9",
       "title": "Pilot outcomes",
-      "weeks": "19–20",
+      "weeks": "19\u201320",
       "gateId": "G9"
     }
   ],
@@ -482,7 +482,9 @@
         "EV-arch02-build-7a79360",
         "EV-arch02-build-d7dd0cc",
         "EV-arch02-build-0ecec03",
-        "EV-ARCH02-foundation-check-7a79360"
+        "EV-ARCH02-foundation-check-7a79360",
+        "EV-BUG-045-initial-2399371",
+        "EV-BUG-046-initial-8a742ec"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -512,7 +514,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Independently verify native save, formatting, bulk/lifecycle, failure and negative-control cases on the combined runtime. Real two-browser Unicode LF/CRLF concurrency passed at8a742ec; full ARCH-02 acceptance remains pending.",
+      "nextAction": "Repair and independently verify BUG-045 native second-reference race and BUG-046 invisible stale formatter rejection before continuing native bulk/lifecycle and negative controls. Real two-browser concurrency and actual Ctrl+S save barrier passed at8a742ec; ARCH-02 remains unaccepted.",
       "contributors": [
         "F",
         "I"
@@ -3040,7 +3042,7 @@
       "sourceUncommitted": false,
       "environment": "Independent V protocol review and deterministic revision-equality trace; no runtime history implementation exists",
       "reproductionSteps": [
-        "Commit local LF→CRLF atR1 and CRLF→LF atR2.",
+        "Commit local LF\u2192CRLF atR1 and CRLF\u2192LF atR2.",
         "Undo R2 intoR3, then attempt undo ofR1 using the original specified R1 guard."
       ],
       "expected": "Successive owned local undo/redo preserves guard lineage while every intervening foreign EOL operation remains protected.",
@@ -3717,6 +3719,65 @@
         "evidenceId": "EV-BUG-044-verification-6ab2597"
       },
       "closureBoundary": "Actual adapter classes/pinned libraries with independent unchanged assertions; real source/browser acceptance remains pending."
+    },
+    {
+      "id": "BUG-045",
+      "title": "Native editor creation accepts a stale second model reference",
+      "owner": "I",
+      "severity": "S1",
+      "status": "open",
+      "affectedCommit": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
+      "sourceUncommitted": false,
+      "environment": "Minimal model/native-control fixtures, exact extracted methods, real pinned reference/disposable classes and SourceProofControls; no browser, actual DOM editor, authority or Docker.",
+      "reproductionSteps": [
+        "Exact patched static create/init methods and exact binding guards use real ReferenceCollection with a deterministic second-reference delay. Dispose/remove the original file after beforeWidgetInit finishes; resolve either its already-acquired reference or a new model at the recycled URI. Both return success with no cleanup. Stable acquisition and deletion while the pre-init pause is held pass."
+      ],
+      "expected": "After awaiting the second reference, validate the original binding and returned document identity; release the newly acquired reference and reject a mismatch before successful editor creation.",
+      "observed": "The final binding/path/disposal guard runs before the awaited second createModelReference. No guard validates the original document or the acquired model after that promise resolves, so init can return a disposed original document or a second reference for a replacement model at the reused URI.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-widget-2399371/review-initial-2399371.json",
+        "delivery/evidence/arch02-widget-2399371/widget-acquisition-before.json"
+      ],
+      "evidence": [
+        "EV-BUG-045-initial-2399371"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-045",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-046",
+      "title": "Stale native formatter cancellation does not show an error",
+      "owner": "I",
+      "severity": "S1",
+      "status": "open",
+      "affectedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "sourceUncommitted": false,
+      "environment": "Actual native Format Document and curated TypeScript provider in two-browser local source authority fixture.",
+      "reproductionSteps": [
+        "Invoke native Format Document, pause the actual provider response containing14 edits, observe a later peer source commit, release and observe the UI for30 seconds."
+      ],
+      "expected": "Reject the stale formatter result without overwriting the peer commit, show a visible user error, and handle the command promise without an unhandled page error.",
+      "observed": "The peer edit is preserved, but cancellation throws an unhandled pageerror (stale_source: formatter result was cancelled after a model change) and no visible error is delivered. Independent A02-04 failed; later groups were not run.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-native-8a742ec-initial/report.json",
+        "delivery/evidence/arch02-native-8a742ec-initial/failure-alice.png",
+        "delivery/evidence/arch02-native-8a742ec-initial/failure-alice-native.json",
+        "delivery/evidence/arch02-native-8a742ec-initial/preservation.json",
+        "delivery/evidence/arch02-native-8a742ec-initial/runner.mjs"
+      ],
+      "evidence": [
+        "EV-BUG-046-initial-8a742ec"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-046",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -12299,6 +12360,106 @@
           "sha256": "b0a657e0a0bec22264f1deb30b81260bbaa616464b489375e0233d69612f9191"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "kind": "verification",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-BUG-045-initial-2399371",
+      "bugId": "BUG-045",
+      "actor": "V",
+      "commit": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
+      "checks": [
+        "regression:BUG-045"
+      ],
+      "command": "Independent exact-method second model-reference acquisition probe; original exit1 retained",
+      "environment": "Minimal model/native-control fixtures, exact extracted methods, real pinned reference/disposable classes and SourceProofControls; no browser, actual DOM editor, authority or Docker.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/review-initial-2399371.json",
+          "sha256": "3ae7fb44a5b6163d5bbdc02302d38b00378b5f5c00aca85e77568a777c7e1203"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/source-manifest.json",
+          "sha256": "ce1c148bd33846e699f5ba84e7a3326de66083a85cbc1ba91f346cca9e73b28d"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/library-tests.txt",
+          "sha256": "8b08b6b4371302fa9b4c0ea1f769bdb31581705487c8a4dae013560efa1b21d6"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/postimages.txt",
+          "sha256": "9c328adffeee0ba068bdd1c8f7d2f5ab2627b0faed3c10eeba4c1b8486a4a565"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/builder-artifact-integrity.json",
+          "sha256": "00b65f94928cb5b8d9589929e3a68ded761486d897651ee96e60a4e4eb3ce346"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-probe.mjs",
+          "sha256": "f8212804f3e3d4dec4af8e4210f30c5ab90d27254bf015bfad42b11402125358"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-before.json",
+          "sha256": "415fc11e183488068589e7b83e6ada2ae146c2e29a9ce11a4cf0589e58f9541c"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/provider-cleanup-probe.mjs",
+          "sha256": "31408bc9f0b471b4645baebf25a789302dfa0998c54287b751347ad601f53bff"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/provider-cleanup-result.json",
+          "sha256": "e970d15f8564b27fc981bb3d19f1469dd4b38575fca2bd25e4a534f5a45acd8d"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "kind": "verification",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-BUG-046-initial-8a742ec",
+      "bugId": "BUG-046",
+      "actor": "Q",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "checks": [
+        "regression:BUG-046"
+      ],
+      "command": "Actual native Format Document with curated TypeScript provider; hold14 edits, admit peer commit, release and observe visible error",
+      "environment": "Two actual Chromium155 browsers, Theia1.77, real PostgreSQL18.7/CAS/projector and private source gateway. Runarch02-ca93367e1d; no live paid providers.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-8a742ec-initial/report.json",
+          "sha256": "ee76e6987c7680ea251931044012e153a83f44744c3c836ce06079bd4aafd3b4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8a742ec-initial/failure-alice.png",
+          "sha256": "8150b8eb6ae7bfefc1a72879683cf3c902e31338bef491128c336eaddb3bb515"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8a742ec-initial/failure-alice-native.json",
+          "sha256": "1bc22aaa00aa530a06a7535a99863c614686a6ac15e5d6c7a552de175f8888f3"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8a742ec-initial/preservation.json",
+          "sha256": "d674e5e76c5fcae1d0de7a3b39046a3a77d329465758a818fc73b6ac835e27a8"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8a742ec-initial/runner.mjs",
+          "sha256": "8ee8063b1dbce20fb674d39bae4e2ed2fc2f9a775ec32153fe1bc62f9ea55472"
+        }
+      ]
     }
   ],
   "history": [
@@ -12518,7 +12679,7 @@
       "id": "ARCH-01",
       "from": "verification",
       "to": "ready_to_merge",
-      "reason": "V reviewed and Q independently verified exact3cc2548; real candidate, actual misroute negative control and017–020 regressions passed."
+      "reason": "V reviewed and Q independently verified exact3cc2548; real candidate, actual misroute negative control and017\u2013020 regressions passed."
     },
     {
       "at": "2026-11-27T19:26:10.478Z",
@@ -12616,14 +12777,14 @@
       "actor": "L",
       "action": "bugs_recorded",
       "cardId": "ARCH-02",
-      "reason": "Independent component verification closes gateway BUG-025–027; V source review records BUG-028–031 for service repair. Architecture acceptance and live-provider gates remain unpassed."
+      "reason": "Independent component verification closes gateway BUG-025\u2013027; V source review records BUG-028\u2013031 for service repair. Architecture acceptance and live-provider gates remain unpassed."
     },
     {
       "at": "2026-11-27T20:56:50.404731+00:00",
       "actor": "L",
       "action": "bugs_recorded",
       "cardId": "ARCH-02",
-      "reason": "BUG-034–037 record independently observed orchestration defects; draft repairs await committed verification and actual runtime. BUG-032/033 IDs reserved for builder-reproduced adapter/source findings."
+      "reason": "BUG-034\u2013037 record independently observed orchestration defects; draft repairs await committed verification and actual runtime. BUG-032/033 IDs reserved for builder-reproduced adapter/source findings."
     },
     {
       "at": "2026-11-27T21:05:39.292758+00:00",
@@ -12659,6 +12820,13 @@
       "action": "progress_updated",
       "cardId": "ARCH-02",
       "reason": "Link component/build evidence to active proof card; keep state building and all architecture/product gates unchanged while real native writer acceptance continues."
+    },
+    {
+      "at": "2026-11-27T22:00:41.777622+00:00",
+      "actor": "L",
+      "action": "bugs_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Preserve independent BUG-045 method-boundary failure and BUG-046 actual native formatter error-delivery failure. Stop dependent acceptance until repairs; no gate advancement."
     }
   ]
 }

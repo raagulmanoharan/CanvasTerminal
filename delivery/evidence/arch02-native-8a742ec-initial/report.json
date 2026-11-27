@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-04",
+    "A02-05",
+    "A02-06"
+  ],
+  "omittedPreparedGroups": [
+    "A02-02",
+    "A02-03",
+    "A02-07",
+    "A02-08",
+    "A02-10",
+    "A02-11",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "startedAt": "2026-11-27T21:56:05.416Z",
+  "sourceDirty": false,
+  "result": "failed",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-ca93367e1d",
+  "origin": "http://arch02-ca93367e1d.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:d0a28606dee3e7b130a5a32ce3b4dba5c40d350fbd48f094ab93aaac6d8b05ad",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:72f450c70f1acc4f37c2be5a641b08c024d791a56bb7cf43a109a299b2e593e0",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:64e0ed291e56ffd16d0a21288d379e94f32d27292fa90a00a754c7e55546c0d8",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    }
+  },
+  "sourceContextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993",
+  "runnerSha256": "8ee8063b1dbce20fb674d39bae4e2ed2fc2f9a775ec32153fe1bc62f9ea55472",
+  "checks": [
+    {
+      "id": "A02-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-27T21:56:05.741Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "fd1ca2bc93464d0e8672cee48c27bf06595040a12147bc1ef0894b7fbf5be1fa",
+            "image": "sha256:d0a28606dee3e7b130a5a32ce3b4dba5c40d350fbd48f094ab93aaac6d8b05ad",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-ca93367e1d-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-ca93367e1d-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-ca93367e1d-internal"
+            ]
+          },
+          "theia": {
+            "id": "b2564b3fd1705502401e970a30554540829e2bae42069943e0a07378eb56d15f",
+            "image": "sha256:72f450c70f1acc4f37c2be5a641b08c024d791a56bb7cf43a109a299b2e593e0",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-ca93367e1d-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-ca93367e1d-internal"
+            ]
+          },
+          "gateway": {
+            "id": "497720c151165dfc7c97824ea267671df00aa18a964d0bbce8d0d9d477e87e63",
+            "image": "sha256:64e0ed291e56ffd16d0a21288d379e94f32d27292fa90a00a754c7e55546c0d8",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-ca93367e1d-edge",
+              "arch02-ca93367e1d-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "committedEvidenceArtifacts": 1649
+      },
+      "finishedAt": "2026-11-27T21:56:10.080Z"
+    },
+    {
+      "id": "A02-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-27T21:56:10.080Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          96719,
+          96866
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "mode": "explicit-revision-checkpoint-rebootstrap",
+        "revision": {
+          "id": "59d96e39-19c5-4c8a-aef1-67c0bfca4ae2",
+          "scope": {
+            "tenantId": "t-arch02-ca93367e1d",
+            "roomId": "r-arch02-ca93367e1d",
+            "workspaceId": "w-arch02-ca93367e1d"
+          },
+          "sequence": 10,
+          "writerEpoch": 1
+        },
+        "manifestHash": "88c089481bf0f2ee8cf36d7579aaecebe8111cffb6beb954ca162601c446f20f",
+        "originalFixtureVerification": "/tmp/canvas-arch02-8a742ec-run2/report.json"
+      },
+      "finishedAt": "2026-11-27T21:56:20.870Z"
+    },
+    {
+      "id": "A02-04",
+      "title": "Actual curated formatter stale/failure boundaries",
+      "startedAt": "2026-11-27T21:56:20.870Z",
+      "result": "failed",
+      "error": {
+        "name": "Error",
+        "message": "Timed out: visible stale formatter rejection"
+      },
+      "finishedAt": "2026-11-27T21:56:52.030Z"
+    }
+  ],
+  "browserErrors": [
+    {
+      "principal": "alice",
+      "message": "stale_source: formatter result was cancelled after a model change"
+    }
+  ],
+  "networkOperations": [
+    {
+      "principal": "alice",
+      "operationId": "op-cf5dc918-6991-4446-9709-a0524108db86",
+      "digest": "b4ceac462cef6e14a683301522879c4456d9bd7e9504c850f72bec063cbeae5e",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795816580922
+    },
+    {
+      "principal": "bob",
+      "operationId": "op-720bc3c6-67e9-4369-a24f-5d9968049f8a",
+      "digest": "4a94e2c6de071117553f03750a93ef09ab46595ab0cc999f62ef65dc443c5652",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795816581309
+    }
+  ],
+  "remainingGroups": [
+    "A02-06 successful lifecycle callback batch and later native widget-open interval",
+    "A02-09",
+    "A02-12",
+    "A02-13",
+    "all actual negative-control executions"
+  ],
+  "boundary": "Real integrated local core writer checks, if executed. This partial runner cannot qualify ARCH-02; no ARCH-03, hosted identity, provider or release claim.",
+  "continuation": {
+    "checkpointSha256": "fbc85ddd1fa1e884646a064e2398a25e942ef1e31e5fd1f1063bdd4bb7f092ff",
+    "previousReport": "/tmp/canvas-arch02-8a742ec-run2/report.json",
+    "expectedRevision": {
+      "id": "59d96e39-19c5-4c8a-aef1-67c0bfca4ae2",
+      "scope": {
+        "roomId": "r-arch02-ca93367e1d",
+        "tenantId": "t-arch02-ca93367e1d",
+        "workspaceId": "w-arch02-ca93367e1d"
+      },
+      "sequence": 10,
+      "writerEpoch": 1
+    },
+    "evidence": [
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1/report.json",
+        "sha256": "5f6b3f5953238d8df1c92881187b9e8748262374177d82dc300942bdf7c3ac92"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1/failure-database.json",
+        "sha256": "4e3e217621750985320fe5ee2d7d982f0cba9d81c3298fc50a73794945c634ed"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1/failure-alice-native.json",
+        "sha256": "5e5d8e840530b9a8427d22bd8ab4669d266e63afbb6af84faea5f2f71bc37f0b"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1/failure-alice.png",
+        "sha256": "e46d41a40eb61529971fb2b1511e0c97ae6f7606f1a35d52856d1ef126e29f9a"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1.log",
+        "sha256": "5d2e8d4541728fde52fb13dc94ba0da3439e93e5b06696ae42fab57cf1d7285e"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic.json",
+        "sha256": "9c30ac2cb2aad5efd592cc29260205f2d1c5d534c677a70951a1336a52be7125"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic2.json",
+        "sha256": "382319a8431aeead5d1c3bc8b02b44e4d36c13b6f3107cd6b64359cdf41b6057"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic3.json",
+        "sha256": "f808bf37a7a51abd00af04f92393d2f8951bd2d9a2141ba2820c709c794ea86b"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic4.json",
+        "sha256": "77900efb9f20573cce4c3a057f559768f59eb5fdd31ee1c4c25db732828c4946"
+      },
+      {
+        "path": "/tmp/canvas-arch02-open-diagnostic4.mjs",
+        "sha256": "2e3e3ac97358088da9414465bc9a0c765441d77dd76d4c4804c691bcbf39cd08"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1-classification.json",
+        "sha256": "0d05e444e327c133645401fd4ca477a8e06f6ededdb5f6ed1927bfa28b896ea3"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run2/report.json",
+        "sha256": "614ee3d3481bfa521d10353661dcbbfce19684fe12f7b2fb8578b7f3121db141"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run2/failure-database.json",
+        "sha256": "9b209e064d202e657013ea3a169a184ce54764d376db9f308912e1337cc1043b"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run2/failure-alice-native.json",
+        "sha256": "d404b7f4d27a62b154805d8926e228ea5989513936605a8e866622aa7b855c56"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run2/failure-alice.png",
+        "sha256": "0d4983e11bd098e978858cb4a21346ed8acd20b67b7c45d111c48002000822fe"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run2.log",
+        "sha256": "fcd8996b492149f25e2478411806922029f8c818e13aa9c13b6c1c845b988cb1"
+      },
+      {
+        "path": "/tmp/canvas-arch02-independent-8a742ec-run2.mjs",
+        "sha256": "9c48dd12131042a7148e173f61f553cfb4dd2b04f1dddc888b95cd416b9609b9"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run2-classification.json",
+        "sha256": "7855a6e9096d35c4310ba25bb41c5092f048caadb8dd1936294d07b1e01cc4ec"
+      }
+    ],
+    "reason": "Continue authorized remaining A02-04 through A02-06 after retained verifier-only palette ambiguity. Real A02-03 Ctrl+S barrier passed; formatter had not been invoked. New browser contexts, same clean source/images/owned revision 10, no full gate claim."
+  },
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  },
+  "failure": {
+    "name": "Error",
+    "message": "Timed out: visible stale formatter rejection",
+    "stack": "Error: Timed out: visible stale formatter rejection\n    at poll (file:///tmp/canvas-arch02-independent-8a742ec-run3.mjs:99:9)\n    at async file:///tmp/canvas-arch02-independent-8a742ec-run3.mjs:436:5\n    at async check (file:///tmp/canvas-arch02-independent-8a742ec-run3.mjs:106:29)\n    at async file:///tmp/canvas-arch02-independent-8a742ec-run3.mjs:430:3"
+  },
+  "detectedDefect": false,
+  "finalCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "sourceDirtyAfter": false,
+  "finishedAt": "2026-11-27T21:56:52.535Z"
+}

@@ -9,7 +9,7 @@ WORKDIR /app/services/source
 RUN --mount=type=secret,id=npm_ca,required=false \
     if [ -f /run/secrets/npm_ca ]; then NODE_EXTRA_CA_CERTS=/run/secrets/npm_ca npm ci --ignore-scripts --no-audit --no-fund; else npm ci --ignore-scripts --no-audit --no-fund; fi
 COPY services/source/src /app/services/source/src
-RUN mkdir -p /data/cas /data/projection && chown -R node:node /data
+RUN mkdir -p /data/cas /data/projection && chown -R node:node /app /data
 USER 1000:1000
 EXPOSE 8080
 CMD ["node", "src/main.js"]

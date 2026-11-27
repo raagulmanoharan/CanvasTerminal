@@ -1,0 +1,9 @@
+{
+  "name": "@canvas/source-authority",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": { "start": "node src/main.js", "test": "node --test --test-isolation=none test/*.test.mjs", "test:integration": "node --test --test-isolation=none test/integration.mjs" },
+  "dependencies": { "@canvas/contracts": "file:../../packages/contracts", "@canvas/source-runtime": "file:../../packages/source-runtime", "@hocuspocus/server": "4.9.0", "pg": "8.23.1", "y-protocols": "1.0.7", "yjs": "13.6.33" }
+}

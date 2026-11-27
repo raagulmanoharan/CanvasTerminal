@@ -38,6 +38,9 @@ test('read-only layout helpers preserve stable file text across clones',()=>{
   const clone=R.cloneSourceDoc(doc);assert.equal(R.getFileText(clone,'f').toString(),'😀\nx');assert.equal(clone.gc,false);
   assert.throws(()=>R.getFileText(clone,'absent'));
   assert.deepEqual([...clone.share.keys()].sort(),['file:f','manifest','tombstones']);
+  doc.getMap(R.ROOT_MANIFEST).set('empty',{id:'empty',encoding:'utf8'});
+  const emptyClone=R.cloneSourceDoc(doc);
+  assert.equal(R.getFileText(emptyClone,'empty').length,0);
 });
 test('commit-page cursor and projection discriminants fail closed',()=>{
   const revision={id:'r',scope,sequence:1,writerEpoch:1};

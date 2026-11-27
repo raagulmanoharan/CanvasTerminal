@@ -7,7 +7,7 @@
   "types": "./index.d.ts",
   "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
   "scripts": { "test": "node --test test/*.test.mjs" },
-  "peerDependencies": { "yjs": "13.6.33" },
-  "devDependencies": { "yjs": "13.6.33" },
+  "peerDependencies": { "@canvas/contracts": "0.1.0", "yjs": "13.6.33" },
+  "devDependencies": { "@canvas/contracts": "file:../contracts", "yjs": "13.6.33" },
   "engines": { "node": ">=24 <25" }
 }

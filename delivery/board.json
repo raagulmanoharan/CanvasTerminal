@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 55,
+  "revision": 56,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T21:28:32.364412+00:00",
+    "updatedAt": "2026-11-27T21:31:27.606694+00:00",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -11672,6 +11672,31 @@
           "sha256": "1e3a15ec3d566f8f5c6b37bbb79d360b3b667ed97f0362967083fd40e19a6631"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH02-foundation-check-7a79360",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "check",
+      "commit": "7a7936019783f2484cd7492ffa85b0510ccdd2fe",
+      "checks": [
+        "regression:foundation"
+      ],
+      "command": "npm run check",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual integration checkout;73 foundation tests, contracts, board, eval catalog and delivery UI build. Does not execute source/browser acceptance.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/canvas-arch02-integration-foundation-after.txt",
+          "sha256": "4571ce8ca0ec7a9e3cb4e78e24dae94f2f7d37f4bd4688bddff639050d37eb1d"
+        }
+      ]
     }
   ],
   "history": [
@@ -12011,6 +12036,13 @@
       "action": "component_evidence_recorded",
       "cardId": "ARCH-02",
       "reason": "Record source service repairs, close independently checked adapter BUG-032/038/039/042 at library boundary, preserve actual build failures and success. No architecture gate or provider acceptance advances."
+    },
+    {
+      "at": "2026-11-27T21:31:27.606694+00:00",
+      "actor": "L",
+      "action": "check_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Retain exact integration foundation pass after evidence-packaging repair; source architecture acceptance remains pending."
     }
   ]
 }

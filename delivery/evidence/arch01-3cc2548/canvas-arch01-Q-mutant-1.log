@@ -1,0 +1,11 @@
+START A01-01 Frozen source, actual isolated backends, image/source parity and fresh fixtures
+PASS A01-01
+START M01-setup Real apps started via native terminal path before mutant assertion
+PASS M01-setup
+START A01-11 Same target oracle must reject a real global-focus misroute
+Error: Actual target mismatch: requested a/ALPHA, observed b/BETA
+    at targetOracle (file:///tmp/canvas-arch01-independent.mjs:126:19)
+    at file:///tmp/canvas-arch01-independent.mjs:405:7
+    at async check (file:///tmp/canvas-arch01-independent.mjs:82:28)
+    at async file:///tmp/canvas-arch01-independent.mjs:400:5
+{"result":"failed","mode":"mutant","expectedFailureObserved":true,"report":"/tmp/canvas-arch01-Q-mutant-1/report.json","sourceCommit":"3cc2548b354a5caf9be3b4c109881ffbc1f87f30"}

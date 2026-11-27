@@ -1,0 +1,11 @@
+START A01-01 Frozen source, actual isolated backends, image/source parity and fresh fixtures
+PASS A01-01
+START A01-02 Two independently authenticated real Theia browser processes
+PASS A01-02
+START A01-03 Real UI edits and explicit saves affect only their requested filesystem
+frame.waitForFunction: Timeout 15000ms exceeded.
+    at openIdentity (/tmp/canvas-arch01-independent.mjs:200:15)
+    at async file:///tmp/canvas-arch01-independent.mjs:400:9
+    at async check (/tmp/canvas-arch01-independent.mjs:78:28)
+    at async file:///tmp/canvas-arch01-independent.mjs:393:5
+{"result":"failed","mode":"candidate","expectedFailureObserved":false,"report":"/tmp/canvas-arch01-Q-candidate-1/report.json","sourceCommit":"3cc2548b354a5caf9be3b4c109881ffbc1f87f30"}

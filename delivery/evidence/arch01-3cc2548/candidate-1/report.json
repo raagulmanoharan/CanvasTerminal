@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "scenario": "ARCH-01",
+  "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "startedAt": "2026-11-27T18:49:18.025Z",
+  "mode": "candidate",
+  "sourceDirty": false,
+  "initialGitStatus": "",
+  "result": "failed",
+  "checks": [
+    {
+      "id": "A01-01",
+      "title": "Frozen source, actual isolated backends, image/source parity and fresh fixtures",
+      "startedAt": "2026-11-27T18:49:18.029Z",
+      "result": "passed",
+      "observation": {
+        "realBackends": 2,
+        "sameRepositoryPath": "/workspace/repo",
+        "sameInternalPorts": [
+          3001,
+          3000
+        ],
+        "sourceImageParity": true,
+        "hostPorts": "gateway loopback only"
+      },
+      "finishedAt": "2026-11-27T18:49:20.779Z"
+    },
+    {
+      "id": "A01-02",
+      "title": "Two independently authenticated real Theia browser processes",
+      "startedAt": "2026-11-27T18:49:20.780Z",
+      "result": "passed",
+      "observation": [
+        {
+          "workspace": "a",
+          "principal": "alice",
+          "browserVersion": "155.0.8059.79",
+          "actualTheiaIframe": true
+        },
+        {
+          "workspace": "b",
+          "principal": "bob",
+          "browserVersion": "155.0.8059.79",
+          "actualTheiaIframe": true
+        }
+      ],
+      "finishedAt": "2026-11-27T18:49:27.408Z"
+    },
+    {
+      "id": "A01-03",
+      "title": "Real UI edits and explicit saves affect only their requested filesystem",
+      "startedAt": "2026-11-27T18:49:27.410Z",
+      "result": "failed",
+      "error": "frame.waitForFunction: Timeout 15000ms exceeded.",
+      "finishedAt": "2026-11-27T18:49:42.888Z"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-11-27T18:49:21.392Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:49:22.738Z",
+      "kind": "browser-websocket",
+      "workspace": "a",
+      "origin": "ws://a-g1.ide.localhost:4331",
+      "pathname": "/socket.io/"
+    },
+    {
+      "at": "2026-11-27T18:49:24.863Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:49:25.936Z",
+      "kind": "browser-websocket",
+      "workspace": "b",
+      "origin": "ws://b-g1.ide.localhost:4331",
+      "pathname": "/socket.io/"
+    }
+  ],
+  "browserErrors": [],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-1/before-a-identity.ts",
+      "sha256": "3fe73fb68c51098404bfd924600297293e5f56fcc1198e37e6df56a647c97f53",
+      "bytes": 81
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-1/before-b-identity.ts",
+      "sha256": "af31ed2eba4e38a32b0dca4121d7ad046b129d26afb998dd0da9fff7985308fa",
+      "bytes": 112
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-1/environment.json",
+      "sha256": "d87c079882989b0e3bd34ae937b3d51cf3d319a8c8d962c8b9a3c6527ccb38d4",
+      "bytes": 7925
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-1/source-manifest.json",
+      "sha256": "e60879754a74bb41596a9d7dacbcf0ed5b21052f4d2ac0ea3e3e9e34334f3d3c",
+      "bytes": 3549
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-1/timeline.json",
+      "sha256": "fe352557dd3dc4edd92ba07ae376056015929e164df02a4598105caab8072154",
+      "bytes": 537
+    }
+  ],
+  "boundary": "Real local Theia routing only. No provider, E2B, collaboration/durable-save or production tenant-security claim.",
+  "productReleaseGatesPassed": [],
+  "architectureProofsVerified": [],
+  "fixtureAuthentication": "Public local-only Alice(A)/Bob(B) principals; no production identity claim",
+  "resources": {
+    "runId": "arch01-962db6c1fe",
+    "statePath": "/workspace/canvas-ide-integration/.local/arch01-Q.json",
+    "port": 4331
+  },
+  "expectedFailureObserved": false,
+  "limitations": [
+    "Candidate results require a separate actual-misroute mutant record and independent review before ARCH-01 acceptance.",
+    "No provider, sandbox, durability, collaboration, capacity or G0 gate is inferred."
+  ],
+  "environment": {
+    "node": "v24.22.1",
+    "playwright": "1.62.1",
+    "disconnectWaitMs": 12000
+  },
+  "failure": {
+    "message": "frame.waitForFunction: Timeout 15000ms exceeded.",
+    "stack": "frame.waitForFunction: Timeout 15000ms exceeded.\n    at openIdentity (/tmp/canvas-arch01-independent.mjs:200:15)\n    at async file:///tmp/canvas-arch01-independent.mjs:400:9\n    at async check (/tmp/canvas-arch01-independent.mjs:78:28)\n    at async file:///tmp/canvas-arch01-independent.mjs:393:5"
+  },
+  "resourceDisposition": "Explicitly retained handed-off task resources for review; lead must execute recorded scoped stop command",
+  "cleanupCommand": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/canvas-ide-integration/scripts/proofs/workspace-routing.mjs",
+    "stop",
+    "/workspace/canvas-ide-integration/.local/arch01-Q.json"
+  ],
+  "finishedAt": "2026-11-27T18:49:43.026Z",
+  "finalGitStatus": ""
+}

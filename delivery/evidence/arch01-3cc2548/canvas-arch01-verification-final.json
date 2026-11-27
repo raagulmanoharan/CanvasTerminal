@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "cardId": "ARCH-01",
+  "verifier": "Q",
+  "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "result": "passed",
+  "verifiedAt": "2026-11-27T19:21:52.057Z",
+  "scope": "Independent local Theia workspace-routing proof only; reviewer/gate decision remains separate.",
+  "runnerSha256": "c87638c634a0eb1153d4c304f23851a277c3f2c0c68e082421cd621e9645c103",
+  "sourceDirty": false,
+  "worktreeDirty": false,
+  "aggregationCommand": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/tmp/canvas-arch01-aggregate.mjs",
+    "/tmp/canvas-arch01-Q-candidate-3/report.json",
+    "/tmp/canvas-arch01-Q-mutant-1/report.json",
+    "/tmp/canvas-arch01-verification-final.json"
+  ],
+  "aggregationScriptSha256": "4e96246ac751d98426da4cdfdb54d79134bf9f3268ac74105f1ffcd36225018d",
+  "candidate": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/tmp/canvas-arch01-independent.mjs",
+      "--execute",
+      "--repo",
+      "/workspace/canvas-ide-integration",
+      "--commit",
+      "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "--state",
+      "/workspace/canvas-ide-integration/.local/arch01-Q3.json",
+      "--run-id",
+      "arch01-36a0e543b2",
+      "--mode",
+      "candidate",
+      "--out",
+      "/tmp/canvas-arch01-Q-candidate-3",
+      "--theia-image",
+      "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+      "--gateway-image",
+      "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+      "--build-manifest",
+      "/tmp/canvas-arch01-build-integrated/source-manifest.json"
+    ],
+    "exitCode": 0,
+    "groupsPassed": 12,
+    "groups": [
+      {
+        "id": "A01-01",
+        "title": "Frozen source, actual isolated backends, image/source parity and fresh fixtures",
+        "result": "passed"
+      },
+      {
+        "id": "A01-02",
+        "title": "Two independently authenticated real Theia browser processes",
+        "result": "passed"
+      },
+      {
+        "id": "A01-03",
+        "title": "Real UI edits and explicit saves affect only their requested filesystem",
+        "result": "passed"
+      },
+      {
+        "id": "A01-04",
+        "title": "Actual language providers see newly edited per-workspace types",
+        "result": "passed"
+      },
+      {
+        "id": "A01-05a",
+        "title": "Ordinary foreground app starts from each stock Theia terminal",
+        "result": "passed"
+      },
+      {
+        "id": "A01-06",
+        "title": "Real same-port application previews remain explicitly scoped",
+        "result": "passed"
+      },
+      {
+        "id": "A01-05b/A01-07",
+        "title": "Delayed native commands and language/preview operations survive rapid focus changes",
+        "result": "passed"
+      },
+      {
+        "id": "A01-09/A01-10",
+        "title": "Existing HTTP and real Socket.IO positives precede server-side scope/origin/generation rejections",
+        "result": "passed"
+      },
+      {
+        "id": "BUG-019",
+        "title": "Malformed local-session bodies cannot crash or restart the gateway",
+        "result": "passed"
+      },
+      {
+        "id": "A01-08",
+        "title": "Actual workspace removal and both-browser departure preserve the same foreground jobs beyond timeout",
+        "result": "passed"
+      },
+      {
+        "id": "BUG-020",
+        "title": "Signal/spawn failures in the build runner remain failures with flushed output",
+        "result": "passed"
+      },
+      {
+        "id": "A01-12",
+        "title": "All required candidate observations are reconciled without browser errors",
+        "result": "passed"
+      }
+    ],
+    "report": "/tmp/canvas-arch01-Q-candidate-3/report.json",
+    "runId": "arch01-36a0e543b2",
+    "uncaughtBrowserErrors": 0
+  },
+  "negativeControl": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "/tmp/canvas-arch01-independent.mjs",
+      "--execute",
+      "--repo",
+      "/workspace/canvas-ide-integration",
+      "--commit",
+      "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "--state",
+      "/workspace/canvas-ide-integration/.local/arch01-Q-mutant.json",
+      "--run-id",
+      "arch01-b31d791eb5",
+      "--mode",
+      "mutant",
+      "--out",
+      "/tmp/canvas-arch01-Q-mutant-1",
+      "--theia-image",
+      "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+      "--gateway-image",
+      "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+      "--build-manifest",
+      "/tmp/canvas-arch01-build-integrated/source-manifest.json"
+    ],
+    "rawExitCode": 1,
+    "classification": "expected_failure",
+    "expectedFailureObserved": true,
+    "actualErrorCode": "TARGET_MISMATCH",
+    "requestedWorkspace": "a",
+    "requestedMarker": "ALPHA",
+    "actualWorkspace": "b",
+    "actualMarker": "BETA",
+    "report": "/tmp/canvas-arch01-Q-mutant-1/report.json",
+    "runId": "arch01-b31d791eb5",
+    "meaning": "The identical target oracle rejected the actual deliberately misrouted app response; setup passed first."
+  },
+  "failureReconciliation": [
+    {
+      "run": 1,
+      "rawExitCode": 1,
+      "classification": "verifier_query_syntax_error",
+      "originalRunnerSha256": "4086aaa5448016d02b44eb17cf81e8849625368ea2db8932145194a3109e8bc0",
+      "artifact": "/tmp/canvas-arch01-run1-classification.json",
+      "leadDisposition": "Approved in team instruction; original failures preserved",
+      "resolvedBy": {
+        "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+        "report": "/tmp/canvas-arch01-Q-candidate-3/report.json",
+        "exitCode": 0
+      },
+      "productSourceChanged": false
+    },
+    {
+      "run": 2,
+      "rawExitCode": 1,
+      "classification": "verifier_context_sensitive_command_usage",
+      "originalRunnerSha256": "190d441cce67336ebea8389ca7f5406288d49d89a00b4158df4333d0896917be",
+      "artifact": "/tmp/canvas-arch01-run2-classification.json",
+      "leadDisposition": "Approved in team instruction; original failures preserved",
+      "resolvedBy": {
+        "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+        "report": "/tmp/canvas-arch01-Q-candidate-3/report.json",
+        "exitCode": 0
+      },
+      "productSourceChanged": false
+    }
+  ],
+  "bugsVerified": [
+    {
+      "bugId": "BUG-017",
+      "regressionScenario": "regression:BUG-017",
+      "verifier": "Q",
+      "verifiedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "result": "passed",
+      "description": "Non-root real backend/gateway startup, active source-image parity/readability, and both real Theia UIs passed."
+    },
+    {
+      "bugId": "BUG-018",
+      "regressionScenario": "regression:BUG-018",
+      "verifier": "Q",
+      "verifiedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "result": "passed",
+      "description": "Both real Theia browser transports worked; explicit scoped Socket.IO alias returned101 with an actual Engine.IO open packet before negative routing controls."
+    },
+    {
+      "bugId": "BUG-019",
+      "regressionScenario": "regression:BUG-019",
+      "verifier": "Q",
+      "verifiedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "result": "passed",
+      "description": "Null, array, boolean, number, string and invalid JSON session bodies returned client errors without gateway restart; valid scoped previews still worked."
+    },
+    {
+      "bugId": "BUG-020",
+      "regressionScenario": "regression:BUG-020",
+      "verifier": "Q",
+      "verifiedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "result": "passed",
+      "description": "Independent execution of both signal/spawn-failure logger regressions passed, preserving nonzero status and flushed output."
+    }
+  ],
+  "bugsRemainingOpen": [
+    {
+      "bugId": "BUG-021",
+      "scope": "Public VS Code completion command API compatibility",
+      "blocks": [
+        "CID-202"
+      ],
+      "disposition": "Not closed by native UI completion proof; original failure retained."
+    }
+  ],
+  "processLifecycle": {
+    "waitAfterIframeRemovalMs": 12000,
+    "waitAfterAllBrowserProcessClosureMs": 12000,
+    "originalProcessIdsPreserved": true,
+    "startIdentitiesChecked": true,
+    "heartbeatsAdvanced": true,
+    "freshReconnectObservedSameProcesses": true,
+    "rawEvidence": "/tmp/canvas-arch01-Q-candidate-3/lifecycle-observations.json",
+    "actualGraceLogs": "/tmp/canvas-arch01-Q-run3-container-evidence/manifest.json"
+  },
+  "cleanup": {
+    "result": "passed",
+    "report": "/tmp/canvas-arch01-cleanup-verification.json",
+    "candidateAndMutantResourcesRemoved": true,
+    "intentionallyMisroutingGatewayRemoved": true,
+    "imageCachePreserved": true,
+    "globalPrunePerformed": false
+  },
+  "architectureProofsVerified": [
+    "ARCH-01"
+  ],
+  "productReleaseGatesPassed": [],
+  "liveProviderOrSandboxGatesPassed": [],
+  "limits": [
+    "Real local Theia, filesystem, native language service, PTY process and authenticated-browser routing only.",
+    "Fixture auth, separate local containers and shared task-private networking do not establish production tenant/sandbox security.",
+    "Local filesystem saves do not prove collaborative source authority or durable database commits.",
+    "No E2B/Claude/Codex, crash recovery, stable capture, capacity or G0/beta acceptance performed.",
+    "Explicit Kill Terminal is a stop intent; tested closure removes the workspace frontend and closes browser processes without sending Stop.",
+    "No product source or canonical board edited by Q."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-3/report.json",
+      "sha256": "c8c5302b308469b31e9b811f64c035012027a501287b1f032e111413c60ed5aa",
+      "bytes": 31815
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-mutant-1/report.json",
+      "sha256": "2abedd9129f0d6a594cfc9150c279fa0876e0132a4ca0654a8eb34f1a7116020",
+      "bytes": 8902
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-3/execution.json",
+      "sha256": "77f74c65f7d87751cdaec8901b0cf2de41861c2d4c6d6933f7958d879a1a359f",
+      "bytes": 1254
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-mutant-1/execution.json",
+      "sha256": "804ac9a52d1582209279d4c835c120db2e870685dd15402174f665d26823e9b2",
+      "bytes": 1251
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-3.log",
+      "sha256": "78ca750be416f6a7d8c8fc79ec20ba21ee102a678189aeb78eef9ee44f6badb6",
+      "bytes": 1422
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-mutant-1.log",
+      "sha256": "0d0af97d87bf714f83a4111816b62d8486d2ac7971a2082acee485ed134b4eb6",
+      "bytes": 776
+    },
+    {
+      "path": "/tmp/canvas-arch01-run1-classification.json",
+      "sha256": "1f9f79b64192f3b6f1598a38fc976b11a6d38618e28e9094d84b1e20cb62e84a",
+      "bytes": 2877
+    },
+    {
+      "path": "/tmp/canvas-arch01-run2-classification.json",
+      "sha256": "58bf96877179a7f5e0fbaaafbac416ef5999a7dfdaa591769a48b527b2df729d",
+      "bytes": 2890
+    },
+    {
+      "path": "/tmp/canvas-arch01-cleanup-verification.json",
+      "sha256": "02bd53fa1cf367ddaac6d3462a83b9afb9fb3734bd0cbc95e097a8428eab86b4",
+      "bytes": 829
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-run3-container-evidence/manifest.json",
+      "sha256": "f4d5af6e5d0a4d76a7f6f81c65fcb92cf5fc2c7b211476feaf10ca0e1cba0888",
+      "bytes": 4765
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-mutant-container-evidence/manifest.json",
+      "sha256": "ddc2af627615ad4fbc4e0a2c8612865c249172a91cebf31b260c3aa76050e990",
+      "bytes": 2607
+    }
+  ]
+}

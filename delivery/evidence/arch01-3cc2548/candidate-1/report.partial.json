@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "scenario": "ARCH-01",
+  "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "startedAt": "2026-11-27T18:49:18.025Z",
+  "mode": "candidate",
+  "sourceDirty": false,
+  "initialGitStatus": "",
+  "result": "running",
+  "checks": [
+    {
+      "id": "A01-01",
+      "title": "Frozen source, actual isolated backends, image/source parity and fresh fixtures",
+      "startedAt": "2026-11-27T18:49:18.029Z",
+      "result": "passed",
+      "observation": {
+        "realBackends": 2,
+        "sameRepositoryPath": "/workspace/repo",
+        "sameInternalPorts": [
+          3001,
+          3000
+        ],
+        "sourceImageParity": true,
+        "hostPorts": "gateway loopback only"
+      },
+      "finishedAt": "2026-11-27T18:49:20.779Z"
+    },
+    {
+      "id": "A01-02",
+      "title": "Two independently authenticated real Theia browser processes",
+      "startedAt": "2026-11-27T18:49:20.780Z",
+      "result": "passed",
+      "observation": [
+        {
+          "workspace": "a",
+          "principal": "alice",
+          "browserVersion": "155.0.8059.79",
+          "actualTheiaIframe": true
+        },
+        {
+          "workspace": "b",
+          "principal": "bob",
+          "browserVersion": "155.0.8059.79",
+          "actualTheiaIframe": true
+        }
+      ],
+      "finishedAt": "2026-11-27T18:49:27.408Z"
+    },
+    {
+      "id": "A01-03",
+      "title": "Real UI edits and explicit saves affect only their requested filesystem",
+      "startedAt": "2026-11-27T18:49:27.410Z",
+      "result": "failed",
+      "error": "frame.waitForFunction: Timeout 15000ms exceeded.",
+      "finishedAt": "2026-11-27T18:49:42.888Z"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-11-27T18:49:21.392Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:49:22.738Z",
+      "kind": "browser-websocket",
+      "workspace": "a",
+      "origin": "ws://a-g1.ide.localhost:4331",
+      "pathname": "/socket.io/"
+    },
+    {
+      "at": "2026-11-27T18:49:24.863Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:49:25.936Z",
+      "kind": "browser-websocket",
+      "workspace": "b",
+      "origin": "ws://b-g1.ide.localhost:4331",
+      "pathname": "/socket.io/"
+    }
+  ],
+  "browserErrors": [],
+  "artifacts": [],
+  "boundary": "Real local Theia routing only. No provider, E2B, collaboration/durable-save or production tenant-security claim.",
+  "productReleaseGatesPassed": [],
+  "architectureProofsVerified": [],
+  "fixtureAuthentication": "Public local-only Alice(A)/Bob(B) principals; no production identity claim",
+  "resources": {
+    "runId": "arch01-962db6c1fe",
+    "statePath": "/workspace/canvas-ide-integration/.local/arch01-Q.json",
+    "port": 4331
+  },
+  "expectedFailureObserved": false,
+  "limitations": [
+    "Candidate results require a separate actual-misroute mutant record and independent review before ARCH-01 acceptance.",
+    "No provider, sandbox, durability, collaboration, capacity or G0 gate is inferred."
+  ],
+  "environment": {
+    "node": "v24.22.1",
+    "playwright": "1.62.1",
+    "disconnectWaitMs": 12000
+  }
+}

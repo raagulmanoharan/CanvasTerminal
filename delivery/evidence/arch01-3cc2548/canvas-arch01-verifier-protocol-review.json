@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "reviewedAt": "2026-11-27T19:08:10.209775+00:00",
+  "reviewedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "cardId": "ARCH-01",
+  "scope": "Independent read-only review of failed-run classifications and revised verifier protocol. No container, browser, application, or source mutation performed by reviewer.",
+  "runner": {
+    "path": "/tmp/canvas-arch01-independent.mjs",
+    "sha256": "c87638c634a0eb1153d4c304f23851a277c3f2c0c68e082421cd621e9645c103"
+  },
+  "decision": "approved_protocol_and_failure_classifications",
+  "blockingFindings": [],
+  "architectureAcceptance": "pending_complete_candidate_runtime_and_actual_misroute_mutant_evidence",
+  "failureClassifications": [
+    {
+      "run": 1,
+      "decision": "agreed_verifier_query_syntax_error",
+      "reason": "The filename Quick Open route is observed to work. Exact published file-search 1.77.0 passes the filter to root-relative ripgrep candidates; an absolute prefix is not normalized away. Revised protocol verifies the actual file URI, visible workspace content, and editor focus before real UI edit/save. No general file-search defect is inferred."
+    },
+    {
+      "run": 2,
+      "decision": "agreed_verifier_context_sensitive_command_usage",
+      "reason": "Reopening the palette changes the active terminal context. Revised protocol selects the exact terminal picker result, checks xterm focus, uses native Select All without an extra menubar click, and invokes the documented native Ctrl+C copy binding. No terminal-output acceptance was waived."
+    }
+  ],
+  "retainedAcceptance": [
+    {
+      "boundary": "Actual terminal output",
+      "evidence": "The copy path writes a known clipboard sentinel first; the copied real terminal buffer must replace it and include CANVAS_COMMAND, the fresh per-workspace nonce and marker, while excluding the other workspace nonce. The transcript and screenshot are retained. Source confirms ctrlcmd+c when terminalFocus; command eligibility requires an active TerminalWidget with a selection and terminal.enableCopy."
+    },
+    {
+      "boundary": "Source and language routing",
+      "evidence": "Actual UI edit/save exact-byte comparison and other-workspace unchanged checks remain. Fresh typed properties, wordBasedSuggestions off, snippetSuggestions none, semantic UI completion, real hover and definition remain required."
+    },
+    {
+      "boundary": "HTTP and WebSocket routing",
+      "evidence": "Successful scoped app previews precede negative HTTP assertions. A real authenticated Socket.IO alias upgrade and Engine.IO open frame precede wrong workspace, missing session, wrong origin, stale generation and other-host-cookie denials. Source/command/process fingerprints must remain unchanged after negative probes."
+    },
+    {
+      "boundary": "Process lifecycle",
+      "evidence": "Fresh ordinary foreground apps must start through stock terminals. The actual iframe is removed, heartbeat advances and original container/PID/start timestamp/proc start ticks are compared. All browser processes then close; heartbeat and original identities are checked after the wait. Fresh authenticated browsers and actual previews must observe the original PID/start timestamp."
+    },
+    {
+      "boundary": "Actual mutant oracle",
+      "evidence": "Separate fresh mutant fixtures start both real apps through native terminals. After focus B, an authenticated request for A must return HTTP200 and produce the same target oracle mismatch with observed workspace B. Setup failure, missing backend, unrelated error, and unexpected pass cannot count as mutant detection; process exit remains nonzero."
+    },
+    {
+      "boundary": "Build provenance and regressions",
+      "evidence": "Commit, clean tracked source, image IDs and labels, build-context hashes, selected source/image parity, isolated networks/no host mounts/loopback publication, malformed-login survival and signal/spawn regression checks remain unchanged."
+    }
+  ],
+  "comparisonResults": {
+    "run1ToRun2": "Added self-recorded runner provenance, strict native editor guards, observed quick-input locators and failure diagnostics; no required acceptance removed.",
+    "run2ToRun3": "Only palette focus preservation and actual terminal picker/select/copy interaction changed. Auth, process lifecycle and mutant code are byte-for-byte unchanged in this delta.",
+    "classificationArtifactIntegrity": "All 19 artifacts listed by the two classification reports independently hash-matched.",
+    "staticSyntaxCheck": {
+      "command": "node --check /tmp/canvas-arch01-independent.mjs",
+      "exitCode": 0
+    }
+  },
+  "timeoutSemantics": {
+    "meaning": "frontendConnectionTimeout is reconnectable frontend-channel grace, not a terminal-process TTL.",
+    "source": "Public application-package/application-manager emit theia.backend.config; core uses FRONTEND_CONNECTION_TIMEOUT environment override first. The reviewed launcher does not inject that override.",
+    "observedSupplement": "Read preserved run2 a.log: close timeout 3000 set at 2026-11-27T18:57:59.750Z; connection closes at 18:58:02.759Z. Read postdeparture snapshot at18:59:12.630333Z with original PID/start ticks and heartbeat112/110. This corroborates run2 behavior but is not a substitute for complete run3 iframe-removal/reconnect acceptance.",
+    "finalEvidence": "When describing the final run as beyond channel grace, reconcile its effective timeout or close-timeout log with its actual departure timestamps."
+  },
+  "limitations": [
+    "Review did not execute the live runner or operate containers.",
+    "Prior failed runs remain failed, with separate classified verifier repairs.",
+    "Source approval and protocol approval do not pass ARCH-01, G0, production security, providers or collaborative durability.",
+    "BUG-021 public completion API incompatibility remains open; actual native semantic completion remains required."
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/canvas-arch01-run1-classification.json",
+      "sha256": "1f9f79b64192f3b6f1598a38fc976b11a6d38618e28e9094d84b1e20cb62e84a"
+    },
+    {
+      "path": "/tmp/canvas-arch01-run2-classification.json",
+      "sha256": "58bf96877179a7f5e0fbaaafbac416ef5999a7dfdaa591769a48b527b2df729d"
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-1/runner.mjs",
+      "sha256": "4086aaa5448016d02b44eb17cf81e8849625368ea2db8932145194a3109e8bc0"
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/runner.mjs",
+      "sha256": "190d441cce67336ebea8389ca7f5406288d49d89a00b4158df4333d0896917be"
+    },
+    {
+      "path": "/tmp/canvas-arch01-independent.mjs",
+      "sha256": "c87638c634a0eb1153d4c304f23851a277c3f2c0c68e082421cd621e9645c103"
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-run2-container-evidence/a.log",
+      "sha256": "6ef6113b7df538db607256802a9cf09d7a50e2cbfad0ef7f49653f70e6a1b51f"
+    },
+    {
+      "path": "/tmp/canvas-arch01-run2-postdeparture.json",
+      "sha256": "4b2e138b7b8db6e59a1976660d29f6755f908616438d3afa2fc6da681022446a"
+    }
+  ]
+}

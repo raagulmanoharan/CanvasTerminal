@@ -1,0 +1,148 @@
+{
+  "manifest": {
+    "commit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+    "sourceUncommitted": false,
+    "contextSha256": "b6f48b60d2691496c2ded743552a17dc11c741649a3d991070e05acd4c59a0a4",
+    "files": [
+      {
+        "path": "apps/theia/.gitignore",
+        "sha256": "3a4893a09689c33fbca9e72476999d4a8e756ae9ed16f34100ea7dcb33185939"
+      },
+      {
+        "path": "apps/theia/Dockerfile",
+        "sha256": "52cb81814a3356f47ec7d4424f83f9be1d6ec19f522aafb71e52361245a36d8c"
+      },
+      {
+        "path": "apps/theia/package-lock.json",
+        "sha256": "3ecefe1ffbb6ad075b4b8051c940955748214bc1ccfbfd1f40e2b01682a88835"
+      },
+      {
+        "path": "apps/theia/package.json",
+        "sha256": "8974175cdd512a9a62b8b460153102e8e4d39289a45d21c8a9b3487e2c20104a"
+      },
+      {
+        "path": "proofs/workspace-routing/.dockerignore",
+        "sha256": "893acb91643519428715a11994e3ddb7dadf9a0bd834438fbc5f1420c453e49b"
+      },
+      {
+        "path": "proofs/workspace-routing/.gitattributes",
+        "sha256": "06ceb7c2368c50e9708ebd0693ad45eb89226254c68334258052e96607cad9d6"
+      },
+      {
+        "path": "proofs/workspace-routing/browser.mjs",
+        "sha256": "4c122b9ba3b7d179ccf162ec9a16197390f8e1d77819ff4f1e54b24354d2e6fa"
+      },
+      {
+        "path": "proofs/workspace-routing/entrypoint.mjs",
+        "sha256": "ed23425468bcfe392e84bb620f8519cdab08b822b0e38cd56284d1e3c089e72f"
+      },
+      {
+        "path": "proofs/workspace-routing/extension-inventory.json",
+        "sha256": "577e72a9c8f883dc233b62ee00671481d1e8dba98a4d7b9e51a92d26b7ef29b5"
+      },
+      {
+        "path": "proofs/workspace-routing/fetch-extensions.py",
+        "sha256": "715dfab4b9619a0c9f8a8c2bab91fab306592d47b927a74538559a6dd516116b"
+      },
+      {
+        "path": "proofs/workspace-routing/fixture/.theia/settings.json",
+        "sha256": "e36232df9c3475d836900fa709723e70f667e46d9da64b38db0fa26d6d5265df"
+      },
+      {
+        "path": "proofs/workspace-routing/fixture/app.mjs",
+        "sha256": "e8cfff3098f1a848016a303095679f6635f6486336e289f1193b401aeeb07e10"
+      },
+      {
+        "path": "proofs/workspace-routing/fixture/README.md",
+        "sha256": "a01d2f1a67f04100c508696a4ef3737e46d1f4700a5a960a96c6844444ff1570"
+      },
+      {
+        "path": "proofs/workspace-routing/fixture/tsconfig.json",
+        "sha256": "4f55c614f990d0ff7b6c8ecbf6140ed50167e4c9c67acb5535a21963a2b9e4d0"
+      },
+      {
+        "path": "proofs/workspace-routing/Gateway.Dockerfile",
+        "sha256": "ed8775805917d6a47102d0d4adddc927a1ec6f5334ab981689517fee19bb7a07"
+      },
+      {
+        "path": "proofs/workspace-routing/gateway.mjs",
+        "sha256": "80b47354f14bd9e9c50bcb5fc7aa1d05789e6c758582a73bb736acd28f1db54b"
+      },
+      {
+        "path": "proofs/workspace-routing/logged-process.mjs",
+        "sha256": "94f13c3b6a2d46a9695d3fdc2fe06e069fc9bc4c5f5c708c4cb643ceb715797e"
+      },
+      {
+        "path": "proofs/workspace-routing/notices/typescript-LICENSE.txt",
+        "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+      },
+      {
+        "path": "proofs/workspace-routing/notices/typescript-ThirdPartyNoticeText.txt",
+        "sha256": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c"
+      },
+      {
+        "path": "proofs/workspace-routing/proof-extension/extension.cjs",
+        "sha256": "2c6e985902d8684db7e78987918018776ed32149de1f5e4253c2f3094ed24653"
+      },
+      {
+        "path": "proofs/workspace-routing/proof-extension/package.json",
+        "sha256": "c146b547f6c4f9f5817998f03d74f7a9d83f784b89c0ea74aca5ceaada25a7b4"
+      }
+    ],
+    "buildRunnerSha256": "176d87db914db74e8ad45c60f069c90bbf4cd0822ab7fce9a9691c15724c68dd"
+  },
+  "results": [
+    {
+      "command": [
+        "docker",
+        "build",
+        "--progress=plain",
+        "-t",
+        "canvas-arch01-theia:local",
+        "--label",
+        "org.canvas-ide.source-context-sha256=b6f48b60d2691496c2ded743552a17dc11c741649a3d991070e05acd4c59a0a4",
+        "--label",
+        "org.canvas-ide.source-revision=3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+        "--label",
+        "org.canvas-ide.source-uncommitted=false",
+        "--secret",
+        "id=proxy_ca,src=/usr/local/share/ca-certificates/environment-proxy-ca.crt",
+        "--secret",
+        "id=combined_ca,src=/etc/ssl/certs/ca-certificates.crt",
+        "-f",
+        "Dockerfile.session",
+        "/tmp/canvas-arch01-build-Zy9g60"
+      ],
+      "exitCode": 0,
+      "rawExitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-27T18:42:41.079Z"
+    },
+    {
+      "command": [
+        "docker",
+        "build",
+        "--progress=plain",
+        "-t",
+        "canvas-arch01-gateway:local",
+        "--label",
+        "org.canvas-ide.source-context-sha256=b6f48b60d2691496c2ded743552a17dc11c741649a3d991070e05acd4c59a0a4",
+        "--label",
+        "org.canvas-ide.source-revision=3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+        "--label",
+        "org.canvas-ide.source-uncommitted=false",
+        "-f",
+        "proofs/workspace-routing/Gateway.Dockerfile",
+        "/tmp/canvas-arch01-build-Zy9g60/proofs/workspace-routing"
+      ],
+      "exitCode": 0,
+      "rawExitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-27T18:42:41.234Z"
+    }
+  ],
+  "images": {
+    "theia": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+    "gateway": "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b"
+  }
+}

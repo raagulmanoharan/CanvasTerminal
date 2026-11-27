@@ -1,0 +1,12 @@
+{
+  "command": "node /tmp/canvas-arch01-aggregate.mjs /tmp/canvas-arch01-Q-candidate-3/report.json /tmp/canvas-arch01-Q-mutant-1/report.json /tmp/canvas-arch01-verification-final.json",
+  "exitCode": 1,
+  "classification": "environment",
+  "reason": "Default managed execution context produced spawnSync git EPERM during final source-HEAD validation; artifact assertions before that point did not fail.",
+  "resolution": "Run the unchanged aggregation with supported additional network permission for child operations.",
+  "sourceOrRunnerChanged": false,
+  "artifact": {
+    "path": "/tmp/canvas-arch01-aggregation-environment-failure.txt",
+    "sha256": "73de19f7cb21a93fcc1b3c12afb384fd7f3036c6376aaeeb46a5c343cabfc702"
+  }
+}

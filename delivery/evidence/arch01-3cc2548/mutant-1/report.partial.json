@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "scenario": "ARCH-01",
+  "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "startedAt": "2026-11-27T19:15:59.123Z",
+  "mode": "mutant",
+  "sourceDirty": false,
+  "initialGitStatus": "",
+  "result": "running",
+  "checks": [
+    {
+      "id": "A01-01",
+      "title": "Frozen source, actual isolated backends, image/source parity and fresh fixtures",
+      "startedAt": "2026-11-27T19:15:59.128Z",
+      "result": "passed",
+      "observation": {
+        "realBackends": 2,
+        "sameRepositoryPath": "/workspace/repo",
+        "sameInternalPorts": [
+          3001,
+          3000
+        ],
+        "sourceImageParity": true,
+        "hostPorts": "gateway loopback only"
+      },
+      "finishedAt": "2026-11-27T19:16:01.716Z"
+    },
+    {
+      "id": "M01-setup",
+      "title": "Real apps started via native terminal path before mutant assertion",
+      "startedAt": "2026-11-27T19:16:01.717Z",
+      "result": "passed",
+      "observation": [
+        {
+          "workspace": "a",
+          "principal": "alice",
+          "browserVersion": "155.0.8059.79",
+          "actualTheiaIframe": true
+        },
+        {
+          "value": {
+            "workspaceId": "a",
+            "generation": 1,
+            "marker": "ALPHA",
+            "pid": 227,
+            "startedAt": "2026-11-27T19:16:05.226Z",
+            "heartbeat": 1,
+            "cwd": "/workspace/repo",
+            "internalPort": 3000
+          },
+          "identity": {
+            "containerId": "2c9a0f8df825001f2023f83af9ce60bfa235749988e5e6d854f34f04d3f798b7",
+            "pid": 227,
+            "startedAt": "2026-11-27T19:16:05.226Z",
+            "startTicks": "1522251"
+          }
+        },
+        {
+          "workspace": "b",
+          "principal": "bob",
+          "browserVersion": "155.0.8059.79",
+          "actualTheiaIframe": true
+        },
+        {
+          "value": {
+            "workspaceId": "b",
+            "generation": 1,
+            "marker": "BETA",
+            "pid": 227,
+            "startedAt": "2026-11-27T19:16:10.248Z",
+            "heartbeat": 1,
+            "cwd": "/workspace/repo",
+            "internalPort": 3000
+          },
+          "identity": {
+            "containerId": "e7e6d9205d7691f22b20547e6652ac1e55e4d44f521df16b53b58666ed5b9d14",
+            "pid": 227,
+            "startedAt": "2026-11-27T19:16:10.248Z",
+            "startTicks": "1522751"
+          }
+        }
+      ],
+      "finishedAt": "2026-11-27T19:16:11.614Z"
+    },
+    {
+      "id": "A01-11",
+      "title": "Same target oracle must reject a real global-focus misroute",
+      "startedAt": "2026-11-27T19:16:11.616Z",
+      "result": "failed",
+      "error": "Actual target mismatch: requested a/ALPHA, observed b/BETA",
+      "finishedAt": "2026-11-27T19:16:11.670Z"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-11-27T19:16:02.228Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T19:16:03.145Z",
+      "kind": "browser-websocket",
+      "workspace": "a",
+      "origin": "ws://a-g1.ide.localhost:4331",
+      "pathname": "/socket.io/"
+    },
+    {
+      "at": "2026-11-27T19:16:04.837Z",
+      "kind": "command-palette",
+      "workspace": "a",
+      "query": "Canvas Proof: Start Workspace Process"
+    },
+    {
+      "at": "2026-11-27T19:16:06.975Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T19:16:08.081Z",
+      "kind": "browser-websocket",
+      "workspace": "b",
+      "origin": "ws://b-g1.ide.localhost:4331",
+      "pathname": "/socket.io/"
+    },
+    {
+      "at": "2026-11-27T19:16:09.850Z",
+      "kind": "command-palette",
+      "workspace": "b",
+      "query": "Canvas Proof: Start Workspace Process"
+    },
+    {
+      "at": "2026-11-27T19:16:11.650Z",
+      "kind": "focus",
+      "workspace": "b"
+    }
+  ],
+  "browserErrors": [],
+  "artifacts": [],
+  "boundary": "Real local Theia routing only. No provider, E2B, collaboration/durable-save or production tenant-security claim.",
+  "productReleaseGatesPassed": [],
+  "architectureProofsVerified": [],
+  "fixtureAuthentication": "Public local-only Alice(A)/Bob(B) principals; no production identity claim",
+  "resources": {
+    "runId": "arch01-b31d791eb5",
+    "statePath": "/workspace/canvas-ide-integration/.local/arch01-Q-mutant.json",
+    "port": 4331
+  },
+  "expectedFailureObserved": false,
+  "limitations": [
+    "Candidate results require a separate actual-misroute mutant record and independent review before ARCH-01 acceptance.",
+    "No provider, sandbox, durability, collaboration, capacity or G0 gate is inferred."
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/tmp/canvas-arch01-independent.mjs",
+    "--execute",
+    "--repo",
+    "/workspace/canvas-ide-integration",
+    "--commit",
+    "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+    "--state",
+    "/workspace/canvas-ide-integration/.local/arch01-Q-mutant.json",
+    "--run-id",
+    "arch01-b31d791eb5",
+    "--mode",
+    "mutant",
+    "--out",
+    "/tmp/canvas-arch01-Q-mutant-1",
+    "--theia-image",
+    "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+    "--gateway-image",
+    "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+    "--build-manifest",
+    "/tmp/canvas-arch01-build-integrated/source-manifest.json"
+  ],
+  "runnerSha256": "c87638c634a0eb1153d4c304f23851a277c3f2c0c68e082421cd621e9645c103",
+  "environment": {
+    "node": "v24.22.1",
+    "playwright": "1.62.1",
+    "disconnectWaitMs": 12000
+  }
+}

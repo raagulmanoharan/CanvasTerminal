@@ -1,0 +1,25 @@
+START A01-01 Frozen source, actual isolated backends, image/source parity and fresh fixtures
+PASS A01-01
+START A01-02 Two independently authenticated real Theia browser processes
+PASS A01-02
+START A01-03 Real UI edits and explicit saves affect only their requested filesystem
+PASS A01-03
+START A01-04 Actual language providers see newly edited per-workspace types
+PASS A01-04
+START A01-05a Ordinary foreground app starts from each stock Theia terminal
+PASS A01-05a
+START A01-06 Real same-port application previews remain explicitly scoped
+PASS A01-06
+START A01-05b/A01-07 Delayed native commands and language/preview operations survive rapid focus changes
+PASS A01-05b/A01-07
+START A01-09/A01-10 Existing HTTP and real Socket.IO positives precede server-side scope/origin/generation rejections
+PASS A01-09/A01-10
+START BUG-019 Malformed local-session bodies cannot crash or restart the gateway
+PASS BUG-019
+START A01-08 Actual workspace removal and both-browser departure preserve the same foreground jobs beyond timeout
+PASS A01-08
+START BUG-020 Signal/spawn failures in the build runner remain failures with flushed output
+PASS BUG-020
+START A01-12 All required candidate observations are reconciled without browser errors
+PASS A01-12
+{"result":"passed","mode":"candidate","expectedFailureObserved":false,"report":"/tmp/canvas-arch01-Q-candidate-3/report.json","sourceCommit":"3cc2548b354a5caf9be3b4c109881ffbc1f87f30"}

@@ -1,0 +1,15 @@
+$ node -e 'const fs=require("node:fs");const identity=JSON.parse(fs.readFileSync("workspace.json","utf8"));setTimeout(()=>{const value={...identity,cwd:process.cwd(),pid:process.pid,nonce:Buffer.from(process.argv[1],"base64").toString()};fs.writeFileSync(".proof/command.json",JSON.stringify(value));console.log("CANVAS_COMMAND",JSON.stringify(value));},5000)' 'Y29tbWFuZC1iLTk3MTFmODAyNWM='
+CANVAS_COMMAND {"workspaceId":"b","generation":1,"marker":"BETA","cwd":"/workspace/repo","pid":436,"nonce":"command-b-9711f8025c"}
+$ 
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,67 @@
+{
+  "capturedAt": "2026-11-27T19:18:00.176705+00:00",
+  "runId": "arch01-b31d791eb5",
+  "state": {
+    "runId": "arch01-b31d791eb5",
+    "image": "canvas-arch01-theia:local",
+    "imageId": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+    "gatewayImage": "canvas-arch01-gateway:local",
+    "gatewayImageId": "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+    "port": 4331,
+    "mode": "global-focus-mutant",
+    "network": "arch01-b31d791eb5-net",
+    "edgeNetwork": "arch01-b31d791eb5-edge",
+    "containers": {
+      "a": {
+        "name": "arch01-b31d791eb5-a",
+        "id": "2c9a0f8df825001f2023f83af9ce60bfa235749988e5e6d854f34f04d3f798b7"
+      },
+      "b": {
+        "name": "arch01-b31d791eb5-b",
+        "id": "e7e6d9205d7691f22b20547e6652ac1e55e4d44f521df16b53b58666ed5b9d14"
+      },
+      "gateway": {
+        "name": "arch01-b31d791eb5-gateway",
+        "id": "a7a42413e501b7201e6d9a86d820fccd63a48b3ba920974d5ca9c088336e0512"
+      }
+    },
+    "createdAt": "2026-11-27T19:14:10.245Z",
+    "origins": {
+      "a": {
+        "ide": "http://a-g1.ide.localhost:4331",
+        "preview": "http://a-g1.preview.localhost:4331"
+      },
+      "b": {
+        "ide": "http://b-g1.ide.localhost:4331",
+        "preview": "http://b-g1.preview.localhost:4331"
+      }
+    }
+  },
+  "records": [
+    {
+      "container": "a",
+      "id": "2c9a0f8df825001f2023f83af9ce60bfa235749988e5e6d854f34f04d3f798b7",
+      "image": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+      "log": "/tmp/canvas-arch01-Q-mutant-container-evidence/a.log",
+      "sha256": "5940152095af7d8f2bc896c5e11bb064d9f9fa0dbf1866fec07da676123400d8",
+      "bytes": 12721
+    },
+    {
+      "container": "b",
+      "id": "e7e6d9205d7691f22b20547e6652ac1e55e4d44f521df16b53b58666ed5b9d14",
+      "image": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+      "log": "/tmp/canvas-arch01-Q-mutant-container-evidence/b.log",
+      "sha256": "fe300b714eef2c2c63cc93a45859c73f727a39ed66f5d2714c50345fed71673e",
+      "bytes": 12719
+    },
+    {
+      "container": "gateway",
+      "id": "a7a42413e501b7201e6d9a86d820fccd63a48b3ba920974d5ca9c088336e0512",
+      "image": "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+      "log": "/tmp/canvas-arch01-Q-mutant-container-evidence/gateway.log",
+      "sha256": "29929f74dfe3947610d895ec24128f42a78609e2db0eb163a79efca928369994",
+      "bytes": 110
+    }
+  ],
+  "boundary": "Owned local fixture logs only; named local-session token patterns redacted."
+}

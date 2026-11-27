@@ -1,0 +1,60 @@
+{
+  "observedAt": "2026-11-27T18:56:40.694538+00:00",
+  "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "runId": "arch01-962db6c1fe",
+  "originalRunExitCode": 1,
+  "originalRunnerSha256": "4086aaa5448016d02b44eb17cf81e8849625368ea2db8932145194a3109e8bc0",
+  "classification": "verifier_query_syntax_error",
+  "observations": [
+    "Absolute-path string in the search-by-filename field yielded zero results and no editor; the active editor guard stopped before typing/saving.",
+    "Independent Bob/B UI diagnostic with identity.ts yielded one src/identity.ts result and an active real editor showing betaOnly/BETA.",
+    "Separate Alice/A native openTextDocument/showTextDocument diagnostic exposed the exact file URI and ALPHA editor content, confirming editor availability without assuming search absence."
+  ],
+  "correction": "Use the observed filename Quick Open route, await its actual result, and retain visible file URI, workspace marker and active-editor guards before typing.",
+  "notAProductClaim": "No routing, source save, terminal, preview or lifecycle acceptance inferred from these diagnostics. No general absence of file search claimed.",
+  "productSourceChanged": false,
+  "rootDispositionRequired": true,
+  "nextRunnerSha256": "190d441cce67336ebea8389ca7f5406288d49d89a00b4158df4333d0896917be",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-1/report.json",
+      "sha256": "7ac8337979b8a7b12931b1aa83bb1e04f81301f019b26b4f1fa6e71d8d26ddf5"
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-1.log",
+      "sha256": "ebf28f5c11cc385a72df451134fe9b96a0324bb5ba54d9e780ad4cb4a6c356e9"
+    },
+    {
+      "path": "/tmp/canvas-arch01-open-diagnostic.json",
+      "sha256": "0fc45f5bac9053616fcfff48d291fd24ae5796a35dd872a0b1aca183cca723d6"
+    },
+    {
+      "path": "/tmp/canvas-arch01-open-before.png",
+      "sha256": "5bd5ee11d721d1397373d57e87c1fc838d2138c213e316471708d9dc336f0421"
+    },
+    {
+      "path": "/tmp/canvas-arch01-open-after.png",
+      "sha256": "5bd5ee11d721d1397373d57e87c1fc838d2138c213e316471708d9dc336f0421"
+    },
+    {
+      "path": "/tmp/canvas-arch01-name-open-diagnostic.json",
+      "sha256": "733db0b68f11c3ae8f4e1e86bea818f6ee010852ce922e6ce518d9bc49b06a14"
+    },
+    {
+      "path": "/tmp/canvas-arch01-name-open-before.png",
+      "sha256": "c6ebba95758db609b323440f3ecfe69556a2c4b50c2d3369ac6a5261b524dbc0"
+    },
+    {
+      "path": "/tmp/canvas-arch01-name-open-after.png",
+      "sha256": "64c722f190110f1b7ce96ddcdabf1e68efc7af0fa03ec2edd9f18b2d5b51ce2c"
+    },
+    {
+      "path": "/tmp/canvas-arch01-native-open-diagnostic.json",
+      "sha256": "f3dc5a03c5b9a121c99ab26155d88d89794995fe8014529193998c974df7b7ef"
+    },
+    {
+      "path": "/tmp/canvas-arch01-native-open.png",
+      "sha256": "e87872701ff73f07d29be729a4de190b4c493e29b49721727dc751e646ed5af5"
+    }
+  ]
+}

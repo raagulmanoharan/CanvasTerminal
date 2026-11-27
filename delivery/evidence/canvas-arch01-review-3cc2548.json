@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "reportType": "independent_source_review",
+  "reviewerRole": "V",
+  "reviewerAgent": "/root/architecture_review",
+  "cardId": "ARCH-01",
+  "repository": "/workspace/canvas-ide-integration",
+  "reviewedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "headAfterReview": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "supersededReviewTarget": "45d278f59c66b99af1c9d2c8a9d2db9a71bf1a8c",
+  "sourceDirty": false,
+  "createdAt": "2026-11-27T18:49:22.976266+00:00",
+  "disposition": "approved",
+  "approvalScope": "source_review_only",
+  "architectureAcceptance": "pending_independent_runtime_evidence",
+  "runtimeGatePassed": false,
+  "summary": "Bounded source repairs and proof design are acceptable. Code review and local utility checks do not pass ARCH-01; real dual-workspace browser, language, terminal, departure and mutant evidence are still required.",
+  "bugsReviewed": [
+    {
+      "id": "BUG-017",
+      "disposition": "source_fix_approved_runtime_verification_pending",
+      "assessment": "Theia image makes copied source/directories readable and traversable before switching to node; gateway uses explicit0444 file and0755 parent modes. Actual non-root startup must verify the repaired image."
+    },
+    {
+      "id": "BUG-018",
+      "disposition": "source_fix_approved_runtime_verification_pending",
+      "assessment": "Gateway strips its identity cookie and credentials before proxying, while retaining exactly one native theia-connection-token cookie only for Theia port3001. Actual native authenticated Socket.IO positive controls remain mandatory."
+    },
+    {
+      "id": "BUG-019",
+      "disposition": "source_fix_approved_runtime_verification_pending",
+      "assessment": "Null/non-object credential bodies are rejected before property access. Async HTTP failures and synchronous upgrade parsing errors are contained. Independent malformed-input requests must confirm the same running gateway survives."
+    },
+    {
+      "id": "BUG-020",
+      "disposition": "review_approved_local_regressions_passed",
+      "assessment": "loggedProcess captures raw code, signal and spawn errors; waits for close and output flush; only zero without signal/spawn error passes. The build runner derives nonzero failure from any unsuccessful result. Signal, missing executable and normal-success tests pass and are now in npm test."
+    },
+    {
+      "id": "BUG-021",
+      "disposition": "remains_open_scoped_deferral",
+      "assessment": "Public completion API incompatibility is explicitly retained; raw diagnostics are not reclassified as API success. Native semantic UI completion may satisfy ARCH-01 only with wordBasedSuggestions off, snippets none, distinct workspace-specific results and independent observations. Full public API support stays CID202/G2 work."
+    }
+  ],
+  "findings": [
+    {
+      "id": "DOC-PROVENANCE",
+      "severity": "S3",
+      "blocking": false,
+      "path": "docs/proofs/ARCH-01.md",
+      "finding": "The statement that the published-package/tag difference is only the changelog is narrower than the completed bidirectional inventory. CHANGELOG, core README and package-version metadata differ; no TS/JS implementation differences were found. The adjacent ARCH-02 source-review document records the distinction accurately.",
+      "disposition": "Lead acknowledged a later prose correction without changing frozen runtime source."
+    },
+    {
+      "id": "DOC-NUMBERING",
+      "severity": "S3",
+      "blocking": false,
+      "path": "docs/proofs/ARCH-01.md",
+      "finding": "Observable behavior list repeats item4.",
+      "disposition": "Minor documentation follow-up."
+    }
+  ],
+  "reviewedBoundaries": [
+    "Explicit server-owned workspace/generation hosts determine HTTP and WebSocket backends; ordinary mode does not use focus. The deliberate mutant is separately labeled.",
+    "Fixture sessions are random, expiring, HttpOnly, host-only and bound to workspace/generation. The public local fixture credentials are not production authentication.",
+    "Theia and app containers have identical roots/internal ports with separate filesystem/network namespaces. Launcher publishes only gateway loopback and uses immutable image IDs after lookup; this source design still requires actual resource inspection.",
+    "Build output includes scoped context file hashes, source revision/dirty state, runner hash, image provenance labels and immutable IDs. Frozen image/source parity must be verified; old image labels or author startup alone are insufficient.",
+    "Diagnostic preview/socket aliases intentionally permit same-workspace cross-surface routing. They do not provide production preview-origin/credential isolation and cannot qualify ARCH-07.",
+    "Foreground test processes have no nohup/disown/supervisor workaround. Native PTY processId is awaited before sending commands. Departure assertions compare original PID/start identity and increasing heartbeat; no replacement process is invoked to satisfy them.",
+    "Selected VSIXs are pinned by archive and individual hashes, and notices are retained. The .gitattributes exception applies only to vendored notice text and preserves its bytes; supplemental notice digests match inventory."
+  ],
+  "checks": [
+    {
+      "command": "npm test",
+      "result": "passed",
+      "exitCode": 0,
+      "tests": 73,
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "toolOutputChunk": "a2186f",
+      "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "boundary": "Local delivery, catalog/fixture, contract and logged-process utility tests; no Theia container or browser operation."
+    },
+    {
+      "command": "node --check proofs/workspace-routing/gateway.mjs\nnode --check scripts/proofs/check-routing.mjs\nnode --check scripts/proofs/build-theia.mjs\nnode --check proofs/workspace-routing/proof-extension/extension.cjs",
+      "result": "passed",
+      "exitCode": 0,
+      "toolOutputChunk": "875cd6"
+    },
+    {
+      "command": "Compute SHA256 of both supplemental TypeScript notices and compare with extension-inventory.json",
+      "result": "passed",
+      "toolOutputChunk": "875cd6"
+    },
+    {
+      "command": "Inspect one-line45d278f-to3cc2548 npm-test integration delta and scoped vendor attributes",
+      "result": "completed",
+      "toolOutputChunk": "396dee",
+      "observation": "The added scripts/proofs/*.test.mjs glob includes the signal/spawn regression tests in the default suite."
+    },
+    {
+      "command": "Read exact published @theia/core1.77.0 frontend disconnect timeout implementation",
+      "result": "completed",
+      "toolOutputChunk": "5f54f5",
+      "sourceGitHead": "9c6d81590b559ee8a78a7808203674f3127411f1",
+      "packageTarballSha256": "b887df16f571cde609e3220918ccb89688a059a2255234e06c669cfff7042d79",
+      "observation": "websocket-frontend-connection-service.ts reads FRONTEND_CONNECTION_TIMEOUT or BackendApplicationConfigProvider.frontendConnectionTimeout and schedules channel close. Runtime evidence should confirm effective3s config/no overriding environment."
+    }
+  ],
+  "pendingAcceptance": [
+    "Independent Q must run the frozen candidate against fresh owned real resources and retain actual image/source parity, gateway loopback binding and native HTTP/Socket.IO positive controls.",
+    "Native semantic UI completion, typed hover/definition, real editor saves and command effects must retain distinct workspace-specific results during focus changes.",
+    "Missing/wrong-scope cookies, correct-alias101 positive, wrong workspace/generation/origin and malformed login controls are absent or partial in the author runner; the prepared independent Q runner includes these cases and must actually execute them.",
+    "Browser-visible terminal output routing should be explicitly observed, since both prepared runners principally verify command nonce via the backend .proof/command.json artifact.",
+    "Original foreground process identity and advancing output must survive view removal, all-browser departure beyond effective channel timeout and fresh reconnection.",
+    "The global-focus mutant must produce an actual wrong-workspace marker and expected failing exit, rather than a timeout, authentication failure or setup error."
+  ],
+  "preparedIndependentRunner": {
+    "path": "/tmp/canvas-arch01-independent.mjs",
+    "sha256": "4086aaa5448016d02b44eb17cf81e8849625368ea2db8932145194a3109e8bc0",
+    "reviewStatus": "Read selected acceptance/image/auth/lifecycle sections; no execution by V."
+  },
+  "reviewedFileHashes": {
+    "apps/theia/package.json": "8974175cdd512a9a62b8b460153102e8e4d39289a45d21c8a9b3487e2c20104a",
+    "apps/theia/package-lock.json": "3ecefe1ffbb6ad075b4b8051c940955748214bc1ccfbfd1f40e2b01682a88835",
+    "apps/theia/Dockerfile": "52cb81814a3356f47ec7d4424f83f9be1d6ec19f522aafb71e52361245a36d8c",
+    "proofs/workspace-routing/Gateway.Dockerfile": "ed8775805917d6a47102d0d4adddc927a1ec6f5334ab981689517fee19bb7a07",
+    "proofs/workspace-routing/gateway.mjs": "80b47354f14bd9e9c50bcb5fc7aa1d05789e6c758582a73bb736acd28f1db54b",
+    "proofs/workspace-routing/entrypoint.mjs": "ed23425468bcfe392e84bb620f8519cdab08b822b0e38cd56284d1e3c089e72f",
+    "proofs/workspace-routing/browser.mjs": "4c122b9ba3b7d179ccf162ec9a16197390f8e1d77819ff4f1e54b24354d2e6fa",
+    "proofs/workspace-routing/logged-process.mjs": "94f13c3b6a2d46a9695d3fdc2fe06e069fc9bc4c5f5c708c4cb643ceb715797e",
+    "proofs/workspace-routing/proof-extension/extension.cjs": "2c6e985902d8684db7e78987918018776ed32149de1f5e4253c2f3094ed24653",
+    "proofs/workspace-routing/proof-extension/package.json": "c146b547f6c4f9f5817998f03d74f7a9d83f784b89c0ea74aca5ceaada25a7b4",
+    "proofs/workspace-routing/fixture/app.mjs": "e8cfff3098f1a848016a303095679f6635f6486336e289f1193b401aeeb07e10",
+    "proofs/workspace-routing/fetch-extensions.py": "715dfab4b9619a0c9f8a8c2bab91fab306592d47b927a74538559a6dd516116b",
+    "proofs/workspace-routing/extension-inventory.json": "577e72a9c8f883dc233b62ee00671481d1e8dba98a4d7b9e51a92d26b7ef29b5",
+    "proofs/workspace-routing/.gitattributes": "06ceb7c2368c50e9708ebd0693ad45eb89226254c68334258052e96607cad9d6",
+    "scripts/proofs/build-theia.mjs": "176d87db914db74e8ad45c60f069c90bbf4cd0822ab7fce9a9691c15724c68dd",
+    "scripts/proofs/workspace-routing.mjs": "781525f1aba1c8d1d0783b83c3a7b8d7ef43a4e06fafeada63aca336ebc498e1",
+    "scripts/proofs/check-routing.mjs": "7d21698fc466a0c4c4bbbc67358dd01fba816e7ebe49af0aa853c70559917bc7",
+    "scripts/proofs/logged-process.test.mjs": "337b57d826e1b5a3d7d53dcaea9dcc45eeed442b9e8920f110c718dd45f0e324",
+    "docs/proofs/ARCH-01.md": "7ce12b8d3145ec108f5f2b86c2a40ddd5014f12df09554fd3edaa6b132cfe0dd",
+    "package.json": "50f735dc4a2047079e6a492db8b7c2ee2800ed6b794aa2ad73647210dd194be7"
+  },
+  "limitations": [
+    "No source or board changes performed by reviewer.",
+    "No containers operated, images built, running gateway requests sent, or browser sessions launched by reviewer.",
+    "No ARCH-02/03 source authority, persistence, collaboration, patch acceptance, provider/runtime service, tenant security or G0/release gate is passed by this review.",
+    "Code review approval does not close bugs requiring independent runtime regression evidence."
+  ]
+}

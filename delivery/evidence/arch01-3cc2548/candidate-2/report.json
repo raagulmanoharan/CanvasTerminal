@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "scenario": "ARCH-01",
+  "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "startedAt": "2026-11-27T18:57:04.254Z",
+  "mode": "candidate",
+  "sourceDirty": false,
+  "initialGitStatus": "",
+  "result": "failed",
+  "checks": [
+    {
+      "id": "A01-01",
+      "title": "Frozen source, actual isolated backends, image/source parity and fresh fixtures",
+      "startedAt": "2026-11-27T18:57:04.259Z",
+      "result": "passed",
+      "observation": {
+        "realBackends": 2,
+        "sameRepositoryPath": "/workspace/repo",
+        "sameInternalPorts": [
+          3001,
+          3000
+        ],
+        "sourceImageParity": true,
+        "hostPorts": "gateway loopback only"
+      },
+      "finishedAt": "2026-11-27T18:57:07.305Z"
+    },
+    {
+      "id": "A01-02",
+      "title": "Two independently authenticated real Theia browser processes",
+      "startedAt": "2026-11-27T18:57:07.306Z",
+      "result": "passed",
+      "observation": [
+        {
+          "workspace": "a",
+          "principal": "alice",
+          "browserVersion": "155.0.8059.79",
+          "actualTheiaIframe": true
+        },
+        {
+          "workspace": "b",
+          "principal": "bob",
+          "browserVersion": "155.0.8059.79",
+          "actualTheiaIframe": true
+        }
+      ],
+      "finishedAt": "2026-11-27T18:57:13.420Z"
+    },
+    {
+      "id": "A01-03",
+      "title": "Real UI edits and explicit saves affect only their requested filesystem",
+      "startedAt": "2026-11-27T18:57:13.421Z",
+      "result": "passed",
+      "observation": {
+        "a": {
+          "sha256": "217f30f81b1675b4f77f5988503db2a9cabd50557cf3411c7e4e55c74ccf1ad6",
+          "newLanguageProperty": "qa_a_5dfc42c8f3"
+        },
+        "b": {
+          "sha256": "401fd919a6b9005bd24a303245627456e78c2161c7e7acd44bed4af6ef59b418",
+          "newLanguageProperty": "qa_b_5dfc42c8f3"
+        }
+      },
+      "finishedAt": "2026-11-27T18:57:17.216Z"
+    },
+    {
+      "id": "A01-04",
+      "title": "Actual language providers see newly edited per-workspace types",
+      "startedAt": "2026-11-27T18:57:17.217Z",
+      "result": "passed",
+      "observation": [
+        {
+          "workspace": "a",
+          "nativeUiCompletion": {
+            "workspace": "a",
+            "path": "/workspace/repo/src/identity.ts",
+            "uiLine": 2,
+            "uiColumn": 10,
+            "observedRows": [
+              "alphaOnly\n(property) alphaOnly: \"ALPHA\"",
+              "qa_a_5dfc42c8f3"
+            ],
+            "requiredMember": "alphaOnly",
+            "requiredVerifierProperty": "qa_a_5dfc42c8f3"
+          },
+          "publicCompletionApiStatus": "BUG-021 remains open; raw observation retained",
+          "definitionLine": 0
+        },
+        {
+          "workspace": "b",
+          "nativeUiCompletion": {
+            "workspace": "b",
+            "path": "/workspace/repo/src/identity.ts",
+            "uiLine": 3,
+            "uiColumn": 10,
+            "observedRows": [
+              "betaOnly\n(property) betaOnly: \"BETA\"",
+              "qa_b_5dfc42c8f3"
+            ],
+            "requiredMember": "betaOnly",
+            "requiredVerifierProperty": "qa_b_5dfc42c8f3"
+          },
+          "publicCompletionApiStatus": "BUG-021 remains open; raw observation retained",
+          "definitionLine": 1
+        }
+      ],
+      "finishedAt": "2026-11-27T18:57:19.867Z"
+    },
+    {
+      "id": "A01-05a",
+      "title": "Ordinary foreground app starts from each stock Theia terminal",
+      "startedAt": "2026-11-27T18:57:19.867Z",
+      "result": "passed",
+      "observation": {
+        "a": {
+          "value": {
+            "workspaceId": "a",
+            "generation": 1,
+            "marker": "ALPHA",
+            "pid": 598,
+            "startedAt": "2026-11-27T18:57:20.204Z",
+            "heartbeat": 1,
+            "cwd": "/workspace/repo",
+            "internalPort": 3000
+          },
+          "identity": {
+            "containerId": "d2a19e7ddffd7ad6559ef3878cce5c43ea17c5e7fd5ae92a49c99096520e1fb8",
+            "pid": 598,
+            "startedAt": "2026-11-27T18:57:20.204Z",
+            "startTicks": "1409749"
+          }
+        },
+        "b": {
+          "value": {
+            "workspaceId": "b",
+            "generation": 1,
+            "marker": "BETA",
+            "pid": 580,
+            "startedAt": "2026-11-27T18:57:22.007Z",
+            "heartbeat": 1,
+            "cwd": "/workspace/repo",
+            "internalPort": 3000
+          },
+          "identity": {
+            "containerId": "779529d9a429a7e92c9d52b3e9f5e3baeb02b7c9f5cb445e8050aee9a40d3939",
+            "pid": 580,
+            "startedAt": "2026-11-27T18:57:22.007Z",
+            "startTicks": "1409928"
+          }
+        }
+      },
+      "finishedAt": "2026-11-27T18:57:23.270Z"
+    },
+    {
+      "id": "A01-06",
+      "title": "Real same-port application previews remain explicitly scoped",
+      "startedAt": "2026-11-27T18:57:23.271Z",
+      "result": "passed",
+      "observation": {
+        "a": {
+          "scopedActualApp": {
+            "workspaceId": "a",
+            "generation": 1,
+            "marker": "ALPHA",
+            "pid": 598,
+            "startedAt": "2026-11-27T18:57:20.204Z",
+            "heartbeat": 3,
+            "cwd": "/workspace/repo",
+            "internalPort": 3000
+          },
+          "separatePreviewHost": {
+            "workspaceId": "a",
+            "generation": 1,
+            "marker": "ALPHA",
+            "pid": 598,
+            "startedAt": "2026-11-27T18:57:20.204Z",
+            "heartbeat": 3,
+            "cwd": "/workspace/repo",
+            "internalPort": 3000
+          }
+        },
+        "b": {
+          "scopedActualApp": {
+            "workspaceId": "b",
+            "generation": 1,
+            "marker": "BETA",
+            "pid": 580,
+            "startedAt": "2026-11-27T18:57:22.007Z",
+            "heartbeat": 1,
+            "cwd": "/workspace/repo",
+            "internalPort": 3000
+          },
+          "separatePreviewHost": {
+            "workspaceId": "b",
+            "generation": 1,
+            "marker": "BETA",
+            "pid": 580,
+            "startedAt": "2026-11-27T18:57:22.007Z",
+            "heartbeat": 1,
+            "cwd": "/workspace/repo",
+            "internalPort": 3000
+          }
+        }
+      },
+      "finishedAt": "2026-11-27T18:57:23.759Z"
+    },
+    {
+      "id": "A01-05b/A01-07",
+      "title": "Delayed native commands and language/preview operations survive rapid focus changes",
+      "startedAt": "2026-11-27T18:57:23.760Z",
+      "result": "failed",
+      "error": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Terminal: Copy Selection', { exact: true }) to be visible\u001b[22m\n",
+      "finishedAt": "2026-11-27T18:57:59.584Z"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-11-27T18:57:07.893Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:09.211Z",
+      "kind": "browser-websocket",
+      "workspace": "a",
+      "origin": "ws://a-g1.ide.localhost:4331",
+      "pathname": "/socket.io/"
+    },
+    {
+      "at": "2026-11-27T18:57:11.061Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:12.140Z",
+      "kind": "browser-websocket",
+      "workspace": "b",
+      "origin": "ws://b-g1.ide.localhost:4331",
+      "pathname": "/socket.io/"
+    },
+    {
+      "at": "2026-11-27T18:57:14.551Z",
+      "kind": "verified-native-editor",
+      "workspace": "a",
+      "uri": "file:///workspace/repo/src/identity.ts",
+      "openingRoute": "filename Quick Open or existing exact document; visible URI/content and active-editor guard"
+    },
+    {
+      "at": "2026-11-27T18:57:15.467Z",
+      "kind": "ui-save",
+      "workspace": "a",
+      "path": "/workspace/repo/src/identity.ts",
+      "sha256": "217f30f81b1675b4f77f5988503db2a9cabd50557cf3411c7e4e55c74ccf1ad6"
+    },
+    {
+      "at": "2026-11-27T18:57:16.445Z",
+      "kind": "verified-native-editor",
+      "workspace": "b",
+      "uri": "file:///workspace/repo/src/identity.ts",
+      "openingRoute": "filename Quick Open or existing exact document; visible URI/content and active-editor guard"
+    },
+    {
+      "at": "2026-11-27T18:57:17.216Z",
+      "kind": "ui-save",
+      "workspace": "b",
+      "path": "/workspace/repo/src/identity.ts",
+      "sha256": "401fd919a6b9005bd24a303245627456e78c2161c7e7acd44bed4af6ef59b418"
+    },
+    {
+      "at": "2026-11-27T18:57:17.329Z",
+      "kind": "command-palette",
+      "workspace": "a",
+      "query": "Canvas Proof: Inspect Real TypeScript"
+    },
+    {
+      "at": "2026-11-27T18:57:18.004Z",
+      "kind": "verified-native-editor",
+      "workspace": "a",
+      "uri": "file:///workspace/repo/src/identity.ts",
+      "openingRoute": "filename Quick Open or existing exact document; visible URI/content and active-editor guard"
+    },
+    {
+      "at": "2026-11-27T18:57:18.545Z",
+      "kind": "command-palette",
+      "workspace": "b",
+      "query": "Canvas Proof: Inspect Real TypeScript"
+    },
+    {
+      "at": "2026-11-27T18:57:19.447Z",
+      "kind": "verified-native-editor",
+      "workspace": "b",
+      "uri": "file:///workspace/repo/src/identity.ts",
+      "openingRoute": "filename Quick Open or existing exact document; visible URI/content and active-editor guard"
+    },
+    {
+      "at": "2026-11-27T18:57:19.961Z",
+      "kind": "command-palette",
+      "workspace": "a",
+      "query": "Canvas Proof: Start Workspace Process"
+    },
+    {
+      "at": "2026-11-27T18:57:21.716Z",
+      "kind": "command-palette",
+      "workspace": "b",
+      "query": "Canvas Proof: Start Workspace Process"
+    },
+    {
+      "at": "2026-11-27T18:57:23.875Z",
+      "kind": "command-palette",
+      "workspace": "a",
+      "query": "Canvas Proof: Run Workspace Command"
+    },
+    {
+      "at": "2026-11-27T18:57:23.923Z",
+      "kind": "delayed-command-submitted",
+      "workspace": "a",
+      "nonce": "command-a-5dfc42c8f3"
+    },
+    {
+      "at": "2026-11-27T18:57:24.025Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:24.170Z",
+      "kind": "command-palette",
+      "workspace": "b",
+      "query": "Canvas Proof: Run Workspace Command"
+    },
+    {
+      "at": "2026-11-27T18:57:24.202Z",
+      "kind": "delayed-command-submitted",
+      "workspace": "b",
+      "nonce": "command-b-5dfc42c8f3"
+    },
+    {
+      "at": "2026-11-27T18:57:24.304Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:24.312Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:24.423Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:24.459Z",
+      "kind": "command-palette",
+      "workspace": "a",
+      "query": "Canvas Proof: Inspect Real TypeScript"
+    },
+    {
+      "at": "2026-11-27T18:57:24.575Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:24.586Z",
+      "kind": "command-palette",
+      "workspace": "b",
+      "query": "Canvas Proof: Inspect Real TypeScript"
+    },
+    {
+      "at": "2026-11-27T18:57:24.709Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:24.816Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:25.161Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:25.183Z",
+      "kind": "verified-native-editor",
+      "workspace": "a",
+      "uri": "file:///workspace/repo/src/identity.ts",
+      "openingRoute": "filename Quick Open or existing exact document; visible URI/content and active-editor guard"
+    },
+    {
+      "at": "2026-11-27T18:57:25.264Z",
+      "kind": "verified-native-editor",
+      "workspace": "b",
+      "uri": "file:///workspace/repo/src/identity.ts",
+      "openingRoute": "filename Quick Open or existing exact document; visible URI/content and active-editor guard"
+    },
+    {
+      "at": "2026-11-27T18:57:25.343Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:25.451Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:25.557Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:25.664Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:25.775Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:25.883Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:25.990Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:26.094Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:26.198Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:26.302Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:26.407Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:26.512Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:26.617Z",
+      "kind": "focus",
+      "workspace": "a"
+    },
+    {
+      "at": "2026-11-27T18:57:26.721Z",
+      "kind": "focus",
+      "workspace": "b"
+    },
+    {
+      "at": "2026-11-27T18:57:29.319Z",
+      "kind": "command-palette",
+      "workspace": "a",
+      "query": "View: Show All Opened Terminals"
+    },
+    {
+      "at": "2026-11-27T18:57:29.495Z",
+      "kind": "command-palette",
+      "workspace": "a",
+      "query": "Terminal: Select All"
+    }
+  ],
+  "browserErrors": [],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/after-a-identity.ts",
+      "sha256": "217f30f81b1675b4f77f5988503db2a9cabd50557cf3411c7e4e55c74ccf1ad6",
+      "bytes": 153
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/after-b-identity.ts",
+      "sha256": "401fd919a6b9005bd24a303245627456e78c2161c7e7acd44bed4af6ef59b418",
+      "bytes": 184
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/before-a-identity.ts",
+      "sha256": "3fe73fb68c51098404bfd924600297293e5f56fcc1198e37e6df56a647c97f53",
+      "bytes": 81
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/before-b-identity.ts",
+      "sha256": "af31ed2eba4e38a32b0dca4121d7ad046b129d26afb998dd0da9fff7985308fa",
+      "bytes": 112
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/command-a.json",
+      "sha256": "60e76430b44cbc82e941cf96f00cea08c337c8f62ed5604ad2c052f74ae97c2e",
+      "bytes": 142
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/editor-a.png",
+      "sha256": "f8688e17bf34eec4a09c1c7a7f4fcf974c00c93d1f37657a9ae652945aa5f5e5",
+      "bytes": 48891
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/editor-b.png",
+      "sha256": "46f0d7e6edb0b24502c4f6b09a76b9ef2de5158c6c1e9e776b5a52d858dfd0f2",
+      "bytes": 51735
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/environment.json",
+      "sha256": "d87c079882989b0e3bd34ae937b3d51cf3d319a8c8d962c8b9a3c6527ccb38d4",
+      "bytes": 7925
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/failure-a.png",
+      "sha256": "301074ed0113f4b676db70f24777ba48f0b782221fc5e2959334223d7a4dfa33",
+      "bytes": 83567
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/failure-b.png",
+      "sha256": "3126044072a2f9400d21b3ebda75911280c349e5c05d187090f07204cc356131",
+      "bytes": 157551
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/failure-ui-a.json",
+      "sha256": "bc8a02364271562170661ea29af8c03cfcaebfb58c6f0fa8f2ecd6f389b660cd",
+      "bytes": 901
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/failure-ui-b.json",
+      "sha256": "5079a88b2f647210553c38046d467386bc8057ad46bdeffea1e6f1b72f0ee473",
+      "bytes": 3960
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/initial-process-a.json",
+      "sha256": "eca88d4e1561f7f1edc6c561232d61f9fa9167de8700e8e2375034a204239d11",
+      "bytes": 396
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/initial-process-b.json",
+      "sha256": "5a36ce00c85e05830bc828c3c1b5107137ebd4ac44055a4d80e78aae3bf78bf1",
+      "bytes": 395
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/language-a-1795805837982.json",
+      "sha256": "a385bc1dd0217b8ec95dbcfdd3f48c904aad37d5d55448cf07cf1c4b16d54932",
+      "bytes": 22984
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/language-a-1795805845005.json",
+      "sha256": "ca2f44b55c9b212b705dd76ed8acd8cdcf769a91be77b43d07954a60226d532d",
+      "bytes": 22984
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/language-b-1795805839413.json",
+      "sha256": "b71534fd1dd018f9f2c85a7ce0fdf6f39329c45c12609387bb9ced1bbbe91053",
+      "bytes": 22981
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/language-b-1795805845156.json",
+      "sha256": "d1f9e64731647afaac0159d2b9537eec22e9f3df5f31b311cff8e4093ff7c264",
+      "bytes": 22981
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/preview-a.png",
+      "sha256": "0dc90eab764c302d79616db59979aff34b63a7e559a1692d1e59cfd83060eb72",
+      "bytes": 16515
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/preview-b.png",
+      "sha256": "a9d971d5e6d91ff123f5560fe1f64590c78bdd1f569a66948d5c18f1f7a3b448",
+      "bytes": 16825
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/runner.mjs",
+      "sha256": "190d441cce67336ebea8389ca7f5406288d49d89a00b4158df4333d0896917be",
+      "bytes": 46394
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/semantic-ui-a-1795805838371.json",
+      "sha256": "079f26ba960c9c95c1aa137e4e0a5fdc0f51aca5ffe6ccc4d9fe78f862c2c7f6",
+      "bytes": 280
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/semantic-ui-a-1795805838372.png",
+      "sha256": "c0f3b719580fd1e55d7e10300ea9786c19902bbab48c22788af5fb13d5b8ffa8",
+      "bytes": 158435
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/semantic-ui-a-1795805845583.json",
+      "sha256": "079f26ba960c9c95c1aa137e4e0a5fdc0f51aca5ffe6ccc4d9fe78f862c2c7f6",
+      "bytes": 280
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/semantic-ui-a-1795805845584.png",
+      "sha256": "73be23c459c433526ca4df38f4a9566a5aeed15e29b718715b751b86b185ecd8",
+      "bytes": 160685
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/semantic-ui-b-1795805839792.json",
+      "sha256": "3909ad9ed7a46483ab15d7711087ab651ec48aa1924818cc4f841d18dbe00c3d",
+      "bytes": 276
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/semantic-ui-b-1795805839792.png",
+      "sha256": "335942db5a3dc2021cbe653673bd3b6580f225f0808bb56c8b0ea49e15f2c938",
+      "bytes": 161369
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/semantic-ui-b-1795805845584.json",
+      "sha256": "3909ad9ed7a46483ab15d7711087ab651ec48aa1924818cc4f841d18dbe00c3d",
+      "bytes": 276
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/semantic-ui-b-1795805845585.png",
+      "sha256": "211226965baec1c171dc387b9a517d676fa69168ded1110ffeb5bd265892c452",
+      "bytes": 163617
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/source-manifest.json",
+      "sha256": "e60879754a74bb41596a9d7dacbcf0ed5b21052f4d2ac0ea3e3e9e34334f3d3c",
+      "bytes": 3549
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/timeline.json",
+      "sha256": "29f9e1c6db81d91dbe513da8d56432ca5061acdb8b1bc7e356c90aa5aa3af046",
+      "bytes": 6374
+    }
+  ],
+  "boundary": "Real local Theia routing only. No provider, E2B, collaboration/durable-save or production tenant-security claim.",
+  "productReleaseGatesPassed": [],
+  "architectureProofsVerified": [],
+  "fixtureAuthentication": "Public local-only Alice(A)/Bob(B) principals; no production identity claim",
+  "resources": {
+    "runId": "arch01-962db6c1fe",
+    "statePath": "/workspace/canvas-ide-integration/.local/arch01-Q.json",
+    "port": 4331
+  },
+  "expectedFailureObserved": false,
+  "limitations": [
+    "Candidate results require a separate actual-misroute mutant record and independent review before ARCH-01 acceptance.",
+    "No provider, sandbox, durability, collaboration, capacity or G0 gate is inferred."
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/tmp/canvas-arch01-independent.mjs",
+    "--execute",
+    "--repo",
+    "/workspace/canvas-ide-integration",
+    "--commit",
+    "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+    "--state",
+    "/workspace/canvas-ide-integration/.local/arch01-Q.json",
+    "--run-id",
+    "arch01-962db6c1fe",
+    "--mode",
+    "candidate",
+    "--out",
+    "/tmp/canvas-arch01-Q-candidate-2",
+    "--theia-image",
+    "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+    "--gateway-image",
+    "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+    "--build-manifest",
+    "/tmp/canvas-arch01-build-integrated/source-manifest.json"
+  ],
+  "runnerSha256": "190d441cce67336ebea8389ca7f5406288d49d89a00b4158df4333d0896917be",
+  "environment": {
+    "node": "v24.22.1",
+    "playwright": "1.62.1",
+    "disconnectWaitMs": 12000
+  },
+  "failure": {
+    "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Terminal: Copy Selection', { exact: true }) to be visible\u001b[22m\n",
+    "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Terminal: Copy Selection', { exact: true }) to be visible\u001b[22m\n\n    at palette (/tmp/canvas-arch01-independent.mjs:195:49)\n    at async terminalOutput (/tmp/canvas-arch01-independent.mjs:312:3)\n    at async file:///tmp/canvas-arch01-independent.mjs:460:46\n    at async check (/tmp/canvas-arch01-independent.mjs:82:28)\n    at async file:///tmp/canvas-arch01-independent.mjs:436:5"
+  },
+  "resourceDisposition": "Explicitly retained handed-off task resources for review; lead must execute recorded scoped stop command",
+  "cleanupCommand": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/canvas-ide-integration/scripts/proofs/workspace-routing.mjs",
+    "stop",
+    "/workspace/canvas-ide-integration/.local/arch01-Q.json"
+  ],
+  "finishedAt": "2026-11-27T18:57:59.874Z",
+  "finalGitStatus": ""
+}

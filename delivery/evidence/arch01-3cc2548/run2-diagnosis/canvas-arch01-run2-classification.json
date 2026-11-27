@@ -1,0 +1,55 @@
+{
+  "observedAt": "2026-11-27T19:05:16.808758+00:00",
+  "testedCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "originalRunExitCode": 1,
+  "originalRunnerSha256": "190d441cce67336ebea8389ca7f5406288d49d89a00b4158df4333d0896917be",
+  "classification": "verifier_context_sensitive_command_usage",
+  "observations": [
+    "Run2 stopped because Terminal: Copy Selection was absent from the opened command palette; native output was not counted as passed.",
+    "A diagnostic confirmed actual terminal focus and selection, with visible CANVAS_COMMAND output and nonce; reopening the command palette still made Copy Selection unavailable.",
+    "A subsequent bounded diagnostic used the documented native Ctrl+C binding immediately after Select All and replaced a known clipboard sentinel with the actual terminal buffer containing the unique nonce. Exit0; 573 bytes retained."
+  ],
+  "correction": "Scope terminal selection to the actual quick picker, assert xterm focus, preserve terminal context for Select All, and copy via the documented native Ctrl+C binding rather than reopening the palette.",
+  "productSourceChanged": false,
+  "rootDispositionRequired": true,
+  "note": "No terminal output waiver. Full candidate acceptance remains incomplete pending a fresh complete run. Original ordinary apps remained alive; no process restart was used to claim survival.",
+  "nextRunnerSha256": "c87638c634a0eb1153d4c304f23851a277c3f2c0c68e082421cd621e9645c103",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2/report.json",
+      "sha256": "72bacbe27c88d6daa505ba9dabda54891fce7dd2963507fee40134a4cac327eb"
+    },
+    {
+      "path": "/tmp/canvas-arch01-Q-candidate-2.log",
+      "sha256": "ef353e992a7752df6b0a172765ce8ad6ee84f24b4fb3915461429f87d3d42d40"
+    },
+    {
+      "path": "/tmp/canvas-arch01-run2-postdeparture.json",
+      "sha256": "4b2e138b7b8db6e59a1976660d29f6755f908616438d3afa2fc6da681022446a"
+    },
+    {
+      "path": "/tmp/canvas-arch01-terminal-diagnostic.json",
+      "sha256": "2b79a82d5b4b2827bcf4b36763041aba24c17a9adba8fe5bdbe71e84be503980"
+    },
+    {
+      "path": "/tmp/canvas-arch01-terminal-selected.png",
+      "sha256": "8422115348989b6949990f40bc63dda4fa68d78014012166f38d20413b8e426b"
+    },
+    {
+      "path": "/tmp/canvas-arch01-terminal-key-diagnostic.json",
+      "sha256": "c1c6ceb024c394816b2669ec029726ab3d920671b411f79dfe1924dd66662b93"
+    },
+    {
+      "path": "/tmp/canvas-arch01-terminal-key-output.txt",
+      "sha256": "6195d66a0c3da83381ab95c691e1d409355fce3e48a1f429f8071aaab0580319"
+    },
+    {
+      "path": "/tmp/canvas-arch01-terminal-key-selected.png",
+      "sha256": "7657fb6f3e97c795c95cd664edcd4d3f689b2a219a88e932840b2a920e1e44d5"
+    },
+    {
+      "path": "/tmp/canvas-arch01-terminal-key-copied.png",
+      "sha256": "7657fb6f3e97c795c95cd664edcd4d3f689b2a219a88e932840b2a920e1e44d5"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "capturedAt": "2026-11-27T19:12:08.800712+00:00",
+  "runId": "arch01-36a0e543b2",
+  "state": {
+    "runId": "arch01-36a0e543b2",
+    "image": "canvas-arch01-theia:local",
+    "imageId": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+    "gatewayImage": "canvas-arch01-gateway:local",
+    "gatewayImageId": "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+    "port": 4331,
+    "mode": "explicit",
+    "network": "arch01-36a0e543b2-net",
+    "edgeNetwork": "arch01-36a0e543b2-edge",
+    "containers": {
+      "a": {
+        "name": "arch01-36a0e543b2-a",
+        "id": "bc40286167dc4d5f08be6077248a03aa7ca8bd4e4a25ab0fac30145b33f8d2b7"
+      },
+      "b": {
+        "name": "arch01-36a0e543b2-b",
+        "id": "012b12dd26340334f3f47340163c8b151c4d5a1f6a9a46a27c2e8b62460c09a6"
+      },
+      "gateway": {
+        "name": "arch01-36a0e543b2-gateway",
+        "id": "03c523e841dd7660b32d43f82dc03e63717eda9858fc57e7caf8f3cdc02f6233"
+      }
+    },
+    "createdAt": "2026-11-27T19:09:11.613Z",
+    "origins": {
+      "a": {
+        "ide": "http://a-g1.ide.localhost:4331",
+        "preview": "http://a-g1.preview.localhost:4331"
+      },
+      "b": {
+        "ide": "http://b-g1.ide.localhost:4331",
+        "preview": "http://b-g1.preview.localhost:4331"
+      }
+    }
+  },
+  "records": [
+    {
+      "container": "a",
+      "id": "bc40286167dc4d5f08be6077248a03aa7ca8bd4e4a25ab0fac30145b33f8d2b7",
+      "image": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+      "running": true,
+      "frontendConnectionTimeoutOverride": null,
+      "log": "/tmp/canvas-arch01-Q-run3-container-evidence/a.log",
+      "sha256": "eeab59fa0149bd02c43aaa8b520ae5d005f09adb418daacb15ce8c3265062045",
+      "bytes": 30345,
+      "closeGraceLogLines": [
+        "2026-11-27T19:10:45.919236162Z 2026-11-27T19:10:45.918Z core:WebsocketFrontendConnectionService INFO setting close timeout for id 8ded583e-c2b2-4e04-bc1d-f9a63429b0f4 to 3000",
+        "2026-11-27T19:10:48.922946364Z 2026-11-27T19:10:48.922Z core:WebsocketFrontendConnectionService INFO closing connection for 8ded583e-c2b2-4e04-bc1d-f9a63429b0f4",
+        "2026-11-27T19:10:59.423637477Z 2026-11-27T19:10:59.422Z core:WebsocketFrontendConnectionService INFO setting close timeout for id 67957edc-d97f-405e-8352-9c4271d6ff2c to 3000",
+        "2026-11-27T19:11:02.433024682Z 2026-11-27T19:11:02.428Z core:WebsocketFrontendConnectionService INFO closing connection for 67957edc-d97f-405e-8352-9c4271d6ff2c",
+        "2026-11-27T19:11:18.541727477Z 2026-11-27T19:11:18.540Z core:WebsocketFrontendConnectionService INFO setting close timeout for id 301894f4-bcd9-4d4c-919a-0ce3dc2dce3a to 3000",
+        "2026-11-27T19:11:21.556285349Z 2026-11-27T19:11:21.554Z core:WebsocketFrontendConnectionService INFO closing connection for 301894f4-bcd9-4d4c-919a-0ce3dc2dce3a"
+      ]
+    },
+    {
+      "container": "b",
+      "id": "012b12dd26340334f3f47340163c8b151c4d5a1f6a9a46a27c2e8b62460c09a6",
+      "image": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+      "running": true,
+      "frontendConnectionTimeoutOverride": null,
+      "log": "/tmp/canvas-arch01-Q-run3-container-evidence/b.log",
+      "sha256": "1f4d36f40684d45ba35f4c0a2db23e77396dbf6de9220420a8d96a868cdcf437",
+      "bytes": 22559,
+      "closeGraceLogLines": [
+        "2026-11-27T19:10:59.471513796Z 2026-11-27T19:10:59.471Z core:WebsocketFrontendConnectionService INFO setting close timeout for id d157a845-2998-4a52-83e9-f8b8d783f194 to 3000",
+        "2026-11-27T19:11:02.489745063Z 2026-11-27T19:11:02.486Z core:WebsocketFrontendConnectionService INFO closing connection for d157a845-2998-4a52-83e9-f8b8d783f194",
+        "2026-11-27T19:11:18.615163734Z 2026-11-27T19:11:18.613Z core:WebsocketFrontendConnectionService INFO setting close timeout for id 37623cac-00fa-4318-b875-6f148a328549 to 3000",
+        "2026-11-27T19:11:21.663524511Z 2026-11-27T19:11:21.643Z core:WebsocketFrontendConnectionService INFO closing connection for 37623cac-00fa-4318-b875-6f148a328549"
+      ]
+    },
+    {
+      "container": "gateway",
+      "id": "03c523e841dd7660b32d43f82dc03e63717eda9858fc57e7caf8f3cdc02f6233",
+      "image": "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+      "running": true,
+      "frontendConnectionTimeoutOverride": null,
+      "log": "/tmp/canvas-arch01-Q-run3-container-evidence/gateway.log",
+      "sha256": "fdf4b68e735b2d3dc9d8b01fdd7b93a4c99958b343952c631923c6efb9ae09f5",
+      "bytes": 99,
+      "closeGraceLogLines": []
+    }
+  ],
+  "boundary": "Task-owned fixture logs and specific frontend timeout setting only; no raw environment dump; named local-session token patterns redacted."
+}

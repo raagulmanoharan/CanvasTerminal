@@ -1,0 +1,25 @@
+node:internal/child_process:1191
+    result.error = new ErrnoException(result.error, 'spawnSync ' + options.file);
+                   ^
+
+<ref *1> Error: spawnSync git EPERM
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at spawnSync (node:child_process:929:24)
+    at execFileSync (node:child_process:972:15)
+    at git (file:///tmp/canvas-arch01-aggregate.mjs:50:22)
+    at file:///tmp/canvas-arch01-aggregate.mjs:51:14 {
+  errno: -1,
+  code: 'EPERM',
+  syscall: 'spawnSync git',
+  path: 'git',
+  spawnargs: [ 'rev-parse', 'HEAD' ],
+  error: [Circular *1],
+  status: 0,
+  signal: null,
+  output: [ null, '3cc2548b354a5caf9be3b4c109881ffbc1f87f30\n', '' ],
+  pid: 45522,
+  stdout: '3cc2548b354a5caf9be3b4c109881ffbc1f87f30\n',
+  stderr: ''
+}
+
+Node.js v24.22.1

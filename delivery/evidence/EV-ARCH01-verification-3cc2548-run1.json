@@ -1,0 +1,103 @@
+{
+  "id": "EV-ARCH01-verification-3cc2548-run1",
+  "cardId": "ARCH-01",
+  "actor": "Q",
+  "kind": "verification",
+  "commit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "checks": [
+    "acceptance:ARCH-01"
+  ],
+  "command": "Independent real-browser runner; exact runner snapshot and command transcript retained in artifacts",
+  "result": "failed",
+  "exitCode": 1,
+  "signal": null,
+  "truncated": false,
+  "boundary": "local",
+  "liveBoundaries": [],
+  "environment": "Real Docker Theia1.77.0; Chromium155.0.8059.79; Playwright1.62.1; Node24.22.1",
+  "sourceDirty": false,
+  "startedAt": "2026-11-27T18:49:18.025Z",
+  "finishedAt": "2026-11-27T18:49:43.026Z",
+  "artifacts": [
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/before-a-identity.ts",
+      "sha256": "3fe73fb68c51098404bfd924600297293e5f56fcc1198e37e6df56a647c97f53"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/before-b-identity.ts",
+      "sha256": "af31ed2eba4e38a32b0dca4121d7ad046b129d26afb998dd0da9fff7985308fa"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/command.txt",
+      "sha256": "ebf28f5c11cc385a72df451134fe9b96a0324bb5ba54d9e780ad4cb4a6c356e9"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/environment.json",
+      "sha256": "d87c079882989b0e3bd34ae937b3d51cf3d319a8c8d962c8b9a3c6527ccb38d4"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/report.json",
+      "sha256": "7ac8337979b8a7b12931b1aa83bb1e04f81301f019b26b4f1fa6e71d8d26ddf5"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/report.partial.json",
+      "sha256": "8b6268c040ef2ce5daf4c87139b968301c9ab2d341cfce45a5fd5ec07a404638"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/runner.mjs",
+      "sha256": "4086aaa5448016d02b44eb17cf81e8849625368ea2db8932145194a3109e8bc0"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/source-manifest.json",
+      "sha256": "e60879754a74bb41596a9d7dacbcf0ed5b21052f4d2ac0ea3e3e9e34334f3d3c"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/candidate-1/timeline.json",
+      "sha256": "fe352557dd3dc4edd92ba07ae376056015929e164df02a4598105caab8072154"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-name-open-after.png",
+      "sha256": "64c722f190110f1b7ce96ddcdabf1e68efc7af0fa03ec2edd9f18b2d5b51ce2c"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-name-open-before.png",
+      "sha256": "c6ebba95758db609b323440f3ecfe69556a2c4b50c2d3369ac6a5261b524dbc0"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-name-open-diagnostic.json",
+      "sha256": "733db0b68f11c3ae8f4e1e86bea818f6ee010852ce922e6ce518d9bc49b06a14"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-native-open-diagnostic.json",
+      "sha256": "f3dc5a03c5b9a121c99ab26155d88d89794995fe8014529193998c974df7b7ef"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-native-open.png",
+      "sha256": "e87872701ff73f07d29be729a4de190b4c493e29b49721727dc751e646ed5af5"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-open-after.png",
+      "sha256": "5bd5ee11d721d1397373d57e87c1fc838d2138c213e316471708d9dc336f0421"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-open-before.png",
+      "sha256": "5bd5ee11d721d1397373d57e87c1fc838d2138c213e316471708d9dc336f0421"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-open-diagnostic.json",
+      "sha256": "0fc45f5bac9053616fcfff48d291fd24ae5796a35dd872a0b1aca183cca723d6"
+    },
+    {
+      "path": "delivery/evidence/arch01-3cc2548/run1-diagnosis/canvas-arch01-run1-classification.json",
+      "sha256": "1f9f79b64192f3b6f1598a38fc976b11a6d38618e28e9094d84b1e20cb62e84a"
+    }
+  ],
+  "failureSummary": "Image/source/topology and two authenticated browsers passed; active-editor focus guard timed out before edits. Classification pending actual UI inspection.",
+  "diagnosis": "Q observed filename search succeed in the same scaffold; the original absolute-path search was a verifier query-syntax assumption. Original failure retained; complete matching runtime verification is still required.",
+  "resolution": {
+    "classification": "fixed",
+    "actor": "Q",
+    "reason": "Verifier used absolute path in a filename search; actual filename route and exact URI/content/focus checks fixed the automation assumption. Independent V protocol review approved the change; original failure and all diagnostics remain retained.",
+    "evidenceId": "EV-ARCH01-verification-3cc2548"
+  }
+}

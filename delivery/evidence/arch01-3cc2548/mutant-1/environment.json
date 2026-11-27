@@ -1,0 +1,199 @@
+{
+  "runId": "arch01-b31d791eb5",
+  "imageLabels": {
+    "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195": {
+      "org.canvas-ide.proof": "ARCH-01",
+      "org.canvas-ide.source-context-sha256": "b6f48b60d2691496c2ded743552a17dc11c741649a3d991070e05acd4c59a0a4",
+      "org.canvas-ide.source-revision": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "org.canvas-ide.source-uncommitted": "false"
+    },
+    "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b": {
+      "org.canvas-ide.proof": "ARCH-01",
+      "org.canvas-ide.source-context-sha256": "b6f48b60d2691496c2ded743552a17dc11c741649a3d991070e05acd4c59a0a4",
+      "org.canvas-ide.source-revision": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+      "org.canvas-ide.source-uncommitted": "false"
+    }
+  },
+  "networks": {
+    "private": {
+      "name": "arch01-b31d791eb5-net",
+      "id": "ff491993b4d513d8cf5ea9fb3687a53fe752331bed046b4b424f7f523f67c9b8",
+      "internal": true,
+      "containers": [
+        "2c9a0f8df825001f2023f83af9ce60bfa235749988e5e6d854f34f04d3f798b7",
+        "a7a42413e501b7201e6d9a86d820fccd63a48b3ba920974d5ca9c088336e0512",
+        "e7e6d9205d7691f22b20547e6652ac1e55e4d44f521df16b53b58666ed5b9d14"
+      ]
+    },
+    "edge": {
+      "name": "arch01-b31d791eb5-edge",
+      "id": "fe01586b1768e87f35b908e39648e56594aa16bf47732dc29ed75ddeb79b4483",
+      "internal": false,
+      "containers": [
+        "a7a42413e501b7201e6d9a86d820fccd63a48b3ba920974d5ca9c088336e0512"
+      ]
+    }
+  },
+  "buildContextSha256": "b6f48b60d2691496c2ded743552a17dc11c741649a3d991070e05acd4c59a0a4",
+  "backends": {
+    "a": {
+      "containerId": "2c9a0f8df825001f2023f83af9ce60bfa235749988e5e6d854f34f04d3f798b7",
+      "namespacePid": 42699,
+      "image": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+      "mounts": [],
+      "ports": {
+        "3000/tcp": null,
+        "3001/tcp": null
+      },
+      "networks": [
+        "arch01-b31d791eb5-net"
+      ],
+      "repository": "/workspace/repo",
+      "internalTheiaPort": 3001,
+      "internalAppPort": 3000,
+      "frontendTimeout": 3000,
+      "versions": {
+        "node": "v24.22.1",
+        "theia": "1.77.0",
+        "monaco": "1.108.201"
+      },
+      "parity": [
+        {
+          "sourcePath": "apps/theia/package.json",
+          "sha256": "8974175cdd512a9a62b8b460153102e8e4d39289a45d21c8a9b3487e2c20104a"
+        },
+        {
+          "sourcePath": "apps/theia/package-lock.json",
+          "sha256": "3ecefe1ffbb6ad075b4b8051c940955748214bc1ccfbfd1f40e2b01682a88835"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/entrypoint.mjs",
+          "sha256": "ed23425468bcfe392e84bb620f8519cdab08b822b0e38cd56284d1e3c089e72f"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/proof-extension/extension.cjs",
+          "sha256": "2c6e985902d8684db7e78987918018776ed32149de1f5e4253c2f3094ed24653"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/proof-extension/extension.cjs",
+          "sha256": "2c6e985902d8684db7e78987918018776ed32149de1f5e4253c2f3094ed24653"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/fixture/app.mjs",
+          "sha256": "e8cfff3098f1a848016a303095679f6635f6486336e289f1193b401aeeb07e10"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/fixture/app.mjs",
+          "sha256": "e8cfff3098f1a848016a303095679f6635f6486336e289f1193b401aeeb07e10"
+        }
+      ]
+    },
+    "b": {
+      "containerId": "e7e6d9205d7691f22b20547e6652ac1e55e4d44f521df16b53b58666ed5b9d14",
+      "namespacePid": 42831,
+      "image": "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+      "mounts": [],
+      "ports": {
+        "3000/tcp": null,
+        "3001/tcp": null
+      },
+      "networks": [
+        "arch01-b31d791eb5-net"
+      ],
+      "repository": "/workspace/repo",
+      "internalTheiaPort": 3001,
+      "internalAppPort": 3000,
+      "frontendTimeout": 3000,
+      "versions": {
+        "node": "v24.22.1",
+        "theia": "1.77.0",
+        "monaco": "1.108.201"
+      },
+      "parity": [
+        {
+          "sourcePath": "apps/theia/package.json",
+          "sha256": "8974175cdd512a9a62b8b460153102e8e4d39289a45d21c8a9b3487e2c20104a"
+        },
+        {
+          "sourcePath": "apps/theia/package-lock.json",
+          "sha256": "3ecefe1ffbb6ad075b4b8051c940955748214bc1ccfbfd1f40e2b01682a88835"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/entrypoint.mjs",
+          "sha256": "ed23425468bcfe392e84bb620f8519cdab08b822b0e38cd56284d1e3c089e72f"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/proof-extension/extension.cjs",
+          "sha256": "2c6e985902d8684db7e78987918018776ed32149de1f5e4253c2f3094ed24653"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/proof-extension/extension.cjs",
+          "sha256": "2c6e985902d8684db7e78987918018776ed32149de1f5e4253c2f3094ed24653"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/fixture/app.mjs",
+          "sha256": "e8cfff3098f1a848016a303095679f6635f6486336e289f1193b401aeeb07e10"
+        },
+        {
+          "sourcePath": "proofs/workspace-routing/fixture/app.mjs",
+          "sha256": "e8cfff3098f1a848016a303095679f6635f6486336e289f1193b401aeeb07e10"
+        }
+      ]
+    }
+  },
+  "gateway": {
+    "containerId": "a7a42413e501b7201e6d9a86d820fccd63a48b3ba920974d5ca9c088336e0512",
+    "image": "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b",
+    "bindings": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "4331"
+      }
+    ]
+  },
+  "disconnectWaitMs": 12000,
+  "extensionInventory": {
+    "source": "https://github.com/eclipse-theia/vscode-builtin-extensions/releases/download/1.108.2/vscode-builtin-extensions-1.108.2.tar.gz",
+    "sha256": "05a20cf3e671c8d328b04d9ce72b25688b0e762e4a3f5592f31a21ee38280367",
+    "upstreamProductCommit": "93b8b1375b27e2455816993a8b3c3c0718bc960f",
+    "theiaFrameworkCommit": "17288a24d401a0ff8d72c11be75c39f1651d3320",
+    "publishedTheiaPackageGitHead": "9c6d81590b559ee8a78a7808203674f3127411f1",
+    "provenanceNote": "Release tag and published-package gitHead are distinct provenance records; the npm lockfile pins package tarballs and integrity. The tag is not asserted to be the exact published source tree.",
+    "extensions": [
+      {
+        "archive": "vscode.typescript-language-features.vsix",
+        "id": "vscode.typescript-language-features",
+        "version": "1.108.2",
+        "sha256": "616bdc301fd96b060081f5d9c303b39ee032dbd00b89b55c212dffe3e68807a9",
+        "licenseFile": "extension/LICENSE-vscode.txt",
+        "license": "MIT",
+        "runtime": {
+          "name": "typescript",
+          "version": "5.9.3",
+          "license": "Apache-2.0"
+        }
+      },
+      {
+        "archive": "vscode.typescript.vsix",
+        "id": "vscode.typescript",
+        "version": "1.108.2",
+        "sha256": "efae51165edddf8bbd2269d4daee0fded26f0d49b4670fa7526a4cbff913f1f6",
+        "licenseFile": "extension/LICENSE-vscode.txt",
+        "license": "MIT"
+      }
+    ],
+    "boundary": "Curated upstream VS Code built-ins, not Microsoft Marketplace. Entire selected VSIX contents and notices retained. No language-service mock.",
+    "supplementalNotices": [
+      {
+        "source": "https://raw.githubusercontent.com/microsoft/TypeScript/v5.9.3/LICENSE.txt",
+        "path": "notices/typescript-LICENSE.txt",
+        "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+      },
+      {
+        "source": "https://raw.githubusercontent.com/microsoft/TypeScript/v5.9.3/ThirdPartyNoticeText.txt",
+        "path": "notices/typescript-ThirdPartyNoticeText.txt",
+        "sha256": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c"
+      }
+    ]
+  }
+}

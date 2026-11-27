@@ -1,4 +1,3 @@
-import * as Y from 'yjs';
 import { URI } from '@theia/monaco-editor-core/esm/vs/base/common/uri.js';
 import { cloneSourceDoc, getFileText, importUtf8, renderText, validateLogicalText, SourceProtocolError } from '@canvas/source-runtime';
 import { ResourceEdit, ResourceTextEdit, ResourceFileEdit } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js';
@@ -29,7 +28,9 @@ export class SourceBulkAdapter {
     const initial = new Map(this.session.files);
     const paths = new Map([...initial.values()].map(file => [file.path, { ...file, original: true }]));
     const candidate = cloneSourceDoc(this.session.doc);
-    const vector = Y.encodeStateVector(candidate);
+    const stagedOrigin = {}; let stagedUpdate;
+    const capture = (update, origin) => { if (origin === stagedOrigin) stagedUpdate = update; };
+    candidate.on('update', capture);
     const operations = []; const affected = new Set(); const edited = new Set();
     const textGroups = new Map(); const creates = new Map(); const existingEolIntents = new Set();
     try {
@@ -90,7 +91,7 @@ export class SourceBulkAdapter {
           validateLogicalText(text);
           if (fresh) fresh.text = text; else edited.add(id);
         }
-      }, 'staged-semantic');
+      }, stagedOrigin);
       if (existingEolIntents.size && (existingEolIntents.size !== 1 || affected.size !== 1 || creates.size || operations.length || edited.size)) throw unsupported('Combined text/structural and EOL edits require separate explicit intents');
       for (const file of paths.values()) {
         if (creates.has(file.id)) {
@@ -101,7 +102,9 @@ export class SourceBulkAdapter {
           operations.push({ kind: 'set_eol', fileId: file.id, expectedVersion: file.version, expectedEolRevision: file.eolRevision, eol: file.finalEol });
         }
       }
-      if (edited.size) operations.unshift({ kind: 'edit', fileIds: [...edited], update: Y.encodeStateAsUpdate(candidate, vector) });
+      // State-vector diffs also contain historical DeleteSets, including server metadata.
+      // The transaction event contains only this staged text intent; a no-op emits none.
+      if (edited.size && stagedUpdate) operations.unshift({ kind: 'edit', fileIds: [...edited], update: stagedUpdate });
       if (!operations.length) return { isApplied: true, ariaSummary: 'No source changes' };
       if (operations.length === 1 && operations[0].kind === 'set_eol') {
         await this.session.history(operations[0].fileId).changeEol(operations[0].eol);
@@ -111,6 +114,6 @@ export class SourceBulkAdapter {
       const preconditions = [...affected].filter(id => initial.has(id)).map(id => ({ fileId: id, expectedVersion: expectedVersions?.get(id) ?? initial.get(id).version }));
       await this.session.semantic(operations, preconditions, [...affected]);
       return { isApplied: true, ariaSummary: `Committed ${affected.size} source files atomically` };
-    } finally { candidate.destroy(); }
+    } finally { candidate.off('update', capture); candidate.destroy(); }
   }
 }

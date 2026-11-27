@@ -11,6 +11,7 @@ import { canonicalPath } from '../common/positions.js';
 import { PendingStore } from './pending-store.js';
 import { FileHistory } from './history.js';
 import { SourceProofControls } from './proof-controls.js';
+import { SOURCE_PROOF_VARIANTS } from '../common/proof-variants.js';
 
 const sameRevision = (a, b) => Boolean(a && b && a.id === b.id && a.sequence === b.sequence && a.writerEpoch === b.writerEpoch && sameScope(a.scope, b.scope));
 const sameReceipt = (a, b) => a.operationId === b.operationId && a.durability === b.durability && sameRevision(a.revision, b.revision);
@@ -40,6 +41,7 @@ export class SourceWorkspaceSession {
   }
   status() { return { enabled: this.enabled, initialized: this.initialized, online: this.online, scope: this.context?.scope, role: this.context?.role, revision: this.revision, pending: this.pending.map(p => ({ operationId: p.request.operationId, files: p.fileIds, status: p.status })), draft: this.draft ? { reason: this.draft.reason, files: Object.keys(this.draft.rendered) } : null, fault: this.failure?.message ?? null }; }
   runtimeIdentity() { return { sharedDocConstructor: Y.Doc === SharedY.Doc, sharedTextConstructor: Y.Text === SharedY.Text, applicationReplicasUseSharedConstructor: [this.doc, this.committed, this.mirror].filter(Boolean).every(doc => doc instanceof SharedY.Doc), replicasAreDistinct: this.doc !== this.committed && (!this.mirror || (this.mirror !== this.doc && this.mirror !== this.committed)) }; }
+  isVariant(name) { return this.configuration?.proofInstrumentation === true && this.configuration.proofVariant === name; }
   async request(path, decoder, init = {}) {
     const response = await fetch(path, { credentials: 'same-origin', cache: 'no-store', signal: AbortSignal.timeout(15000), ...init });
     const body = await response.json();
@@ -61,6 +63,7 @@ export class SourceWorkspaceSession {
     this.configuration = configuration;
     if (configuration.enabled === false) { this.enabled = false; this.initialized = true; return; }
     if (configuration.enabled !== true || configuration.root !== '/workspace/repo') throw new Error('Invalid source mode configuration');
+    if (!SOURCE_PROOF_VARIANTS.includes(configuration.proofVariant ?? 'none') || ((configuration.proofVariant ?? 'none') !== 'none' && !configuration.proofInstrumentation)) throw new Error('Invalid source proof variant');
     await this.authenticate();
     let replicaId = sessionStorage.getItem('canvas-source-replica-v2');
     if (!replicaId) { replicaId = crypto.randomUUID(); sessionStorage.setItem('canvas-source-replica-v2', replicaId); }
@@ -252,6 +255,7 @@ export class SourceWorkspaceSession {
     // Shared encoder validates and records the exact immutable logical request.
     const record = this.record(decodeSubmission(encodeSubmission(request)));
     this.pending.push(record);
+    if (record.fileIds.length === 1) this.lastLocalFileId = record.fileIds[0];
     this.persist().then(() => { this.refreshDirty(); this.pump(); }).catch(error => this.fault(error, 'pending-storage'));
     this.notify('pending', { operationId: record.request.operationId });
     return record;

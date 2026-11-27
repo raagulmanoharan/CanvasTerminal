@@ -17,9 +17,10 @@ export class SourcePublication {
     if (this.depth !== 0) throw new Error('Reentrant source publication');
     this.depth = 1; this.batchId = id;
     const ends = [];
-    const endLifecycle = this.beginLifecycle?.();
+    const immediate = this.session?.isVariant('native-immediate');
+    const endLifecycle = immediate ? undefined : this.beginLifecycle?.();
     try {
-      for (const model of models) ends.push(model.beginCanvasSourceUpdate());
+      if (!immediate) for (const model of models) ends.push(model.beginCanvasSourceUpdate());
       const value = action();
       if (value?.then) throw new Error('Source publication installation cannot be asynchronous');
       return value;
@@ -70,6 +71,7 @@ class PublicationHost {
     } });
   }
   editors(native) {
+    this.nativeEditors = native;
     return new Proxy(native, { get: (target, name) => {
       if (name === '$acceptEditorsAndDocumentsDelta') return delta => {
         const canonical = this.owner.depth || (delta.addedDocuments ?? []).some(doc => this.owner.handles(doc.uri)) || (delta.removedDocuments ?? []).some(uri => this.owner.handles(uri));
@@ -86,7 +88,25 @@ class PublicationHost {
     const removed = new Set(events.filter(event => event.kind === 'lifecycle').flatMap(event => event.delta.removedDocuments ?? []).map(uri => JSON.stringify(uri)));
     // A renamed/closed mirror is replaced by its final lifecycle snapshot in this batch.
     const batch = { id, events: events.filter(event => event.kind === 'lifecycle' || !removed.has(JSON.stringify(event.uri))) };
-    this.tail = this.tail.then(() => this.native.$acceptDocumentBatch(batch)).catch(error => {
+    this.tail = this.tail.then(async () => {
+      if (this.owner.session?.isVariant('plugin-per-file')) {
+        for (const event of batch.events) {
+          if (event.kind === 'change') await this.native.$acceptModelChanged(event.uri, event.change, event.dirty);
+          else if (event.kind === 'dirty') await this.native.$acceptDirtyStateChanged(event.uri, event.dirty);
+          else if (event.kind === 'saved') await this.native.$acceptModelSaved(event.uri);
+          else if (event.kind === 'lifecycle') await this.nativeEditors.$acceptEditorsAndDocumentsDelta(event.delta);
+        }
+      } else if (this.owner.session?.isVariant('saved-clean')) {
+        let pending = [];
+        for (const event of batch.events) {
+          if (event.kind === 'saved') {
+            if (pending.length) { await this.native.$acceptDocumentBatch({ id, events: pending }); pending = []; }
+            await this.native.$acceptModelSaved(event.uri);
+          } else pending.push(event);
+        }
+        if (pending.length) await this.native.$acceptDocumentBatch({ id, events: pending });
+      } else await this.native.$acceptDocumentBatch(batch);
+    }).catch(error => {
       this.owner.session?.fault(error, 'plugin-publication');
       throw error;
     });

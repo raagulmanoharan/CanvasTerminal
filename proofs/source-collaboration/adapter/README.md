@@ -36,4 +36,21 @@ The installed VS Code proof extension activates only in collaborative mode. Its 
 
 WorkspaceEdit operations use `kind:'text'` with zero-based `startLine,startCharacter,endLine,endCharacter,text`; `create`/`delete` with `path`; `rename` with `path,newPath`; or `eol` with the VS Code EndOfLine enum. Unsupported options must not be represented as successful changes.
 
-For deterministic races, set the private container environment `CANVAS_SOURCE_PROOF_INSTRUMENTATION=1`. `canvas.source.proof.arm({kind,mode,fileId?})` returns a gate ID; `kind` is `save-barrier`, `formatter-response` or `eol-receipt`, and `mode` is `pause` or `fail` (EOL accepts pause only). `canvas.source.proof.inspect` records reached gates with exact operation IDs, EOL receipts or actual curated formatter result identity. `canvas.source.proof.release(id)` resumes a reached pause. A save pause occurs after capturing its genuine operation watermark, before awaiting/announcing completion; it cannot fabricate a receipt or dirty state. A formatter pause/failure occurs after the real provider returned and before stale-result validation/application. An EOL pause occurs after its genuine durable receipt and reconciliation, before the local history continuation; peer source commits can still arrive during the pause. Unarmed gates leave the ordinary path unchanged. Browser negative-control variants and integrated qualification remain unfinished in this checkpoint.
+For deterministic races, set the private container environment `CANVAS_SOURCE_PROOF_INSTRUMENTATION=1`. `canvas.source.proof.arm({kind,mode,fileId?})` returns a gate ID; `kind` is `save-barrier`, `formatter-response` or `eol-receipt`, and `mode` is `pause` or `fail` (EOL accepts pause only). `canvas.source.proof.inspect` records reached gates with exact operation IDs, EOL receipts or actual curated formatter result identity. `canvas.source.proof.release(id)` resumes a reached pause. A save pause occurs after capturing its genuine operation watermark, before awaiting/announcing completion; it cannot fabricate a receipt or dirty state. A formatter pause/failure occurs after the real provider returned and before stale-result validation/application. An EOL pause occurs after its genuine durable receipt and reconciliation, before the local history continuation; peer source commits can still arrive during the pause. Unarmed gates leave the ordinary path unchanged.
+
+## Deliberately broken runtime variants
+
+The launcher selects `CANVAS_SOURCE_PROOF_VARIANT` privately on a fresh owned fixture; it defaults to `none`. Every other value requires collaborative mode and `CANVAS_SOURCE_PROOF_INSTRUMENTATION=1`. Invalid values fail startup. There is no public variant-toggle endpoint. These branches change real behavior; the verifier must observe the expected defect through its ordinary native browser/source oracle. Merely returning a variant name is not evidence.
+
+| Variant | Actual changed path | Required failed observation |
+| --- | --- | --- |
+| `native-immediate` | Omits native model content/lifecycle event deferral | First native callback reads one new and one old affected model |
+| `plugin-per-file` | Calls the real stock per-file document RPCs | First plugin callback sees mixed affected document mirrors |
+| `saved-clean` | Calls stock `$acceptModelSaved` for the older completion | Plugin saved callback clears dirty while a newer edit is pending |
+| `whole-file-overwrite` | Replaces the entire Y.Text from the native model on every local edit | Concurrent native edits violate the expected intent-preserving merged text |
+| `partial-bulk` | Applies a multi-edit WorkspaceEdit as separately committed prefixes | Atomicity oracle sees a partial state, including when a later edit fails |
+| `wrong-crlf-offset` | Applies raw Monaco CRLF offsets directly to LF Y.Text | Real multi-line edits diverge from expected source/rendered bytes |
+| `global-undo` | Native focused Undo/Redo selects the last locally edited file | Ctrl+Z in A changes B after a later independent local edit in B |
+| `premature-save` | Emits native Saved and clears model dirty before awaiting durability | Saved occurs while that file's operation has no durable receipt |
+
+The writable-projection negative control belongs to orchestration: mount the isolated candidate projection writable and use the real Node/shell writer probe. The source authority and immutable blobs remain separate. All runtime variants still require independent real-browser execution; library controls alone do not qualify them.

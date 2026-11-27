@@ -4,6 +4,7 @@ import { FileSystemProvider } from '@theia/filesystem/lib/common/files';
 import { DiskFileSystemProvider } from '@theia/filesystem/lib/node/disk-file-system-provider';
 import { NodeFileUploadService } from '@theia/filesystem/lib/node/upload/node-file-upload-service';
 import { canonicalPath } from '../common/positions.js';
+import { SOURCE_PROOF_VARIANTS } from '../common/proof-variants.js';
 
 const enabled = () => process.env.CANVAS_COLLABORATIVE_SOURCE === '1';
 const deny = () => Object.assign(new Error('unsupported_writer: canonical source is read-only; use a supported source command'), { code: 'NoPermissions' });
@@ -38,7 +39,12 @@ export class SourceUploadService extends NodeFileUploadService {
 decorate(injectable(), SourceUploadService);
 
 class SourceBackendConfig {
-  configure(app) { app.get('/__canvas-source/config', (_request, response) => response.set('Cache-Control', 'no-store').json({ enabled: enabled(), root: '/workspace/repo', proofInstrumentation: process.env.CANVAS_SOURCE_PROOF_INSTRUMENTATION === '1' })); }
+  configure(app) {
+    const proofInstrumentation = enabled() && process.env.CANVAS_SOURCE_PROOF_INSTRUMENTATION === '1';
+    const proofVariant = enabled() ? process.env.CANVAS_SOURCE_PROOF_VARIANT ?? 'none' : 'none';
+    if (!SOURCE_PROOF_VARIANTS.includes(proofVariant) || (proofVariant !== 'none' && !proofInstrumentation)) throw new Error('Invalid or unarmed source proof variant');
+    app.get('/__canvas-source/config', (_request, response) => response.set('Cache-Control', 'no-store').json({ enabled: enabled(), root: '/workspace/repo', proofInstrumentation, proofVariant }));
+  }
 }
 decorate(injectable(), SourceBackendConfig);
 

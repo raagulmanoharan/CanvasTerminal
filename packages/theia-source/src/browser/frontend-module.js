@@ -82,7 +82,8 @@ class SourceFrontend {
         const binding = this.session.bindingForUri(editor.getModel()?.uri);
         if (!binding) return false;
         // A rejected source action is still handled: no native undo fallback.
-        binding.history.perform(direction).catch(error => binding.report(error));
+        const history = this.session.isVariant('global-undo') && this.session.lastLocalFileId ? this.session.history(this.session.lastLocalFileId) : binding.history;
+        history.perform(direction).catch(error => binding.report(error));
         return true;
       });
       this.session.logicalFileEvents = (before, after) => this.files.publish(before, after);

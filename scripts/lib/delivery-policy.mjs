@@ -12,6 +12,7 @@ const sha = value => typeof value === 'string' && /^(?:[a-f0-9]{40}|[a-f0-9]{64}
 const list = value => Array.isArray(value) ? value : [];
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const passed = record => record?.status === 'done' || record?.status === 'passed';
+const usable = record => record?.result === 'passed' && record.sourceDirty === false && record.exitCode === 0 && record.signal === null && record.truncated === false;
 
 export function validateBoard(board) {
   const errors = [];
@@ -42,6 +43,10 @@ export function validateBoard(board) {
     if (typeof item.sourceDirty !== 'boolean') errors.push(`${item.id}: sourceDirty must explicitly identify uncommitted source.`);
     if (!text(item.command) || !text(item.environment)) errors.push(`${item.id}: command and environment are required.`);
     if (!Array.isArray(item.checks) || !item.checks.length) errors.push(`${item.id}: check identifiers are required.`);
+    if (item.result === 'passed') {
+      if (item.exitCode !== 0 || item.signal !== null) errors.push(`${item.id}: passing evidence requires exit code zero and no signal.`);
+      if (item.truncated !== false) errors.push(`${item.id}: passing evidence requires explicitly untruncated output.`);
+    }
     if (!Array.isArray(item.artifacts) || !item.artifacts.length) errors.push(`${item.id}: artifacts are required.`);
     for (const artifact of list(item.artifacts)) {
       if (!text(artifact.path) || path.isAbsolute(artifact.path) || artifact.path.split(/[\\/]/).includes('..') || /^[a-z]+:/i.test(artifact.path)) errors.push(`${item.id}: artifact must be repository-relative.`);
@@ -72,12 +77,17 @@ export function validateBoard(board) {
     return result;
   }
   function completion(item, records, commit) {
-    const qualifying = records.filter(e => e.result === 'passed' && e.commit === commit && e.sourceDirty === false);
+    const qualifying = records.filter(e => usable(e) && e.commit === commit);
     for (const check of list(item.requiredChecks)) {
       if (!qualifying.some(e => list(e.checks).includes(check))) errors.push(`${item.id}: missing passing ${check} evidence for exact integrated commit.`);
+      for (const boundary of list(item.liveRequirements)) {
+        if (!qualifying.some(e => list(e.checks).includes(check) && e.boundary === 'live' && list(e.liveBoundaries).includes(boundary))) errors.push(`${item.id}: live boundary ${boundary} is unverified for ${check}.`);
+      }
     }
-    for (const boundary of list(item.liveRequirements)) {
-      if (!qualifying.some(e => e.boundary === 'live' && list(e.liveBoundaries).includes(boundary))) errors.push(`${item.id}: live boundary ${boundary} is unverified.`);
+    for (const failure of records.filter(e => e.result === 'failed' && list(e.checks).some(check => list(item.requiredChecks).includes(check)))) {
+      const resolution = failure.resolution, proof = evidence.get(resolution?.evidenceId);
+      const failedChecks = list(failure.checks).filter(check => list(item.requiredChecks).includes(check));
+      if (!resolution || !['fixed','environment','expected_failure'].includes(resolution.classification) || !text(resolution.reason) || !agents.has(resolution.actor) || resolution.actor === item.owner || !usable(proof) || proof.kind !== 'verification' || proof.actor !== resolution.actor || proof.cardId !== item.id || proof.commit !== commit || !records.includes(proof) || !failedChecks.every(check => list(proof.checks).includes(check))) errors.push(`${item.id}: unresolved failed evidence ${failure.id}; independent classification and matching verification are required.`);
     }
     for (const bug of board.bugs) {
       if (['S0','S1'].includes(bug.severity) && !['closed','duplicate'].includes(bug.status) && list(bug.blocks).includes(item.id)) errors.push(`${item.id}: blocked by ${bug.id}.`);
@@ -107,6 +117,7 @@ export function validateBoard(board) {
     }
     if (card.status === 'done') {
       if (!sha(card.integratedCommit)) errors.push(`${card.id}: integrated commit required.`);
+      if (card.review?.commit !== card.integratedCommit || card.verification?.commit !== card.integratedCommit) errors.push(`${card.id}: review and verification must attest the exact integrated revision.`);
       completion(card, records, card.integratedCommit);
       if (!records.some(e => e.kind === 'integration' && e.result === 'passed' && e.commit === card.integratedCommit && !e.sourceDirty)) errors.push(`${card.id}: integrated result has not been tested.`);
     }
@@ -116,6 +127,7 @@ export function validateBoard(board) {
   }
   for (const gate of board.gates) {
     if (!['not_run','passed','failed','blocked'].includes(gate.status)) errors.push(`${gate.id}: invalid gate status.`);
+    if (!list(gate.requiredChecks).length) errors.push(`${gate.id}: gate requires nonempty required checks.`);
     const records = evidenceFor(gate);
     if (gate.status === 'passed') {
       if (['G7','G8','G9'].includes(gate.id) && board.bugs.some(b => ['S0','S1'].includes(b.severity) && !['closed','duplicate'].includes(b.status))) errors.push(`${gate.id}: open critical/high defects block release.`);
@@ -127,7 +139,14 @@ export function validateBoard(board) {
   for (const bug of board.bugs) {
     if (!text(bug.id) || !text(bug.title) || !agents.has(bug.owner)) errors.push('Bug needs id, title, and owner.');
     if (!['S0','S1','S2','S3'].includes(bug.severity)) errors.push(`${bug.id}: invalid severity.`);
-    if (bug.status === 'closed' && (!sha(bug.fixCommit) || !bug.verification || bug.verification.actor === bug.owner || bug.verification.result !== 'passed')) errors.push(`${bug.id}: closure needs integrated fix and independent verification.`);
+    if (bug.status === 'closed') {
+      const v = bug.verification, record = evidence.get(v?.evidenceId);
+      if (!sha(bug.fixCommit) || !v || !agents.has(v.actor) || v.actor === bug.owner || v.result !== 'passed' || v.commit !== bug.fixCommit || !usable(record) || record.kind !== 'verification' || record.actor !== v.actor || record.commit !== bug.fixCommit || record.bugId !== bug.id || !list(record.checks).includes(bug.regressionScenario)) errors.push(`${bug.id}: closure needs fix-matching evidence from a registered independent verifier.`);
+    }
+    if (bug.status === 'duplicate') {
+      const original = board.bugs.find(b => b.id === bug.duplicateOf);
+      if (!original || original.id === bug.id || original.status === 'duplicate' || original.severity > bug.severity || !list(bug.blocks).every(id => list(original.blocks).includes(id))) errors.push(`${bug.id}: duplicate requires a canonical bug preserving severity and blocked dependencies.`);
+    }
   }
   return [...new Set(errors)];
 }

@@ -16,7 +16,7 @@ function completed() {
   const b=fixture(),c=b.cards[0];
   c.status='done';c.integratedCommit=commit;
   for(const [id,kind,actor] of [['E-R','review','V'],['E-V','verification','Q'],['E-I','integration','L']]){
-    b.evidence.push({id,kind,actor,cardId:c.id,commit,command:'node --test acceptance.test.mjs',result:'passed',boundary:'local',environment:'Node fixture',sourceDirty:false,checks:['acceptance'],artifacts:[{path:'delivery/evidence/example.txt',sha256:'c'.repeat(64)}]});c.evidence.push(id);
+    b.evidence.push({id,kind,actor,cardId:c.id,commit,command:'node --test acceptance.test.mjs',result:'passed',exitCode:0,signal:null,truncated:false,boundary:'local',environment:'Node fixture',sourceDirty:false,checks:['acceptance'],artifacts:[{path:'delivery/evidence/example.txt',sha256:'c'.repeat(64)}]});c.evidence.push(id);
   }
   c.review={actor:'V',commit,decision:'approved',evidenceId:'E-R'};
   c.verification={actor:'Q',commit,result:'passed',evidenceId:'E-V'};

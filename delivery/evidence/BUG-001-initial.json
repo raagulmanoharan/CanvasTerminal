@@ -1,0 +1,21 @@
+{
+  "boundary": "Delivery dashboard only; real local HTTP + Chromium, canonical board; explicit mock cases for error and untrusted text. No IDE/runtime/provider gates evaluated.",
+  "boardSha256": "02cecc01b5c5374d23d73240db675f5a8cfbcb4e629b8936efa065cfc28d3802",
+  "checks": [
+    {
+      "name": "Canonical counts and verified-build distinction",
+      "result": "passed"
+    },
+    {
+      "name": "Sprint, owner, type, blocked and reset filters",
+      "result": "passed"
+    },
+    {
+      "name": "Search shortcut, empty state and clear filters",
+      "result": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "result": "failed",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at /tmp/canvas-delivery-qa/smoke.cjs:62:14"
+}

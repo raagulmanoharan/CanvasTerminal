@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 2,
   "metadata": {
-    "title": "Canvas IDE · Delivery",
+    "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T16:59:48.098Z",
+    "updatedAt": "2026-11-27T17:18:23.288385+00:00",
     "releaseState": "not_ready",
     "summary": "Delivery governance and independent fixtures are being implemented. User-directed live E2B/Claude/Codex acceptance remains blocked.",
     "verifiedProductBuilds": 0,
@@ -86,61 +86,61 @@
     {
       "id": "S0",
       "title": "Foundation and architecture proofs",
-      "weeks": "1–2",
+      "weeks": "1\u20132",
       "gateId": "G0"
     },
     {
       "id": "S1",
       "title": "Private rooms and shared canvas",
-      "weeks": "3–4",
+      "weeks": "3\u20134",
       "gateId": "G1"
     },
     {
       "id": "S2",
       "title": "Durable collaborative IDE",
-      "weeks": "5–6",
+      "weeks": "5\u20136",
       "gateId": "G2"
     },
     {
       "id": "S3",
       "title": "Controlled execution",
-      "weeks": "7–8",
+      "weeks": "7\u20138",
       "gateId": "G3"
     },
     {
       "id": "S4",
       "title": "Agents and explicit context",
-      "weeks": "9–10",
+      "weeks": "9\u201310",
       "gateId": "G4"
     },
     {
       "id": "S5",
       "title": "Reviewed contributions",
-      "weeks": "11–12",
+      "weeks": "11\u201312",
       "gateId": "G5"
     },
     {
       "id": "S6",
       "title": "Integrated feature delivery",
-      "weeks": "13–14",
+      "weeks": "13\u201314",
       "gateId": "G6"
     },
     {
       "id": "S7",
       "title": "Qualification",
-      "weeks": "15–16",
+      "weeks": "15\u201316",
       "gateId": "G7"
     },
     {
       "id": "S8",
       "title": "Pilot onboarding",
-      "weeks": "17–18",
+      "weeks": "17\u201318",
       "gateId": "G8"
     },
     {
       "id": "S9",
       "title": "Pilot outcomes",
-      "weeks": "19–20",
+      "weeks": "19\u201320",
       "gateId": "G9"
     }
   ],
@@ -2113,7 +2113,293 @@
       ]
     }
   ],
-  "bugs": [],
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "title": "Keyboard focus escapes the delivery card detail dialog",
+      "severity": "S2",
+      "status": "fixing",
+      "owner": "W",
+      "description": "Author browser acceptance found repeated Tab navigation could place focus outside the open native details dialog.",
+      "affectedCommit": "2acabde9dc8d9c086f2804e08ba67fb26a128a89",
+      "sourceUncommitted": true,
+      "environment": "Local delivery-dashboard worktree, Chromium, author browser smoke",
+      "reproductionSteps": [
+        "Open a card detail dialog",
+        "Press Tab repeatedly",
+        "Inspect document.activeElement containment"
+      ],
+      "expected": "Keyboard focus remains within the open modal until it is closed.",
+      "observed": "The containment assertion failed during repeated Tab navigation.",
+      "reproductionRate": "Observed in the first author browser acceptance run; preserved report pending independent verification.",
+      "evidence": [
+        "delivery/evidence/BUG-001-initial.json"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "delivery-dialog-focus-containment",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-002",
+      "title": "Contradictory execution evidence can qualify as passed",
+      "severity": "S1",
+      "status": "reproduced",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Reject contradictory or incomplete passing evidence.",
+      "observed": "A passed result with exitCode 17, or truncated output, is accepted by the policy.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-002",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-003",
+      "title": "Passing retry hides an unclassified failed acceptance",
+      "severity": "S1",
+      "status": "reproduced",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Retain failure history and require independent classification/resolution.",
+      "observed": "A same-card failed acceptance followed by a passing retry can complete without a resolution record.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-003",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-004",
+      "title": "Unrelated live heartbeat can qualify mocked acceptance",
+      "severity": "S1",
+      "status": "reproduced",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Bind required live boundaries to the specific acceptance check.",
+      "observed": "Mock acceptance plus an unrelated live provider heartbeat satisfies global live requirements.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-004",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-005",
+      "title": "Reviewed and integrated revisions can differ without proof",
+      "severity": "S1",
+      "status": "reproduced",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Require review, verification and integrated acceptance of the same candidate.",
+      "observed": "Review and verification on commit A plus integration evidence on arbitrary commit B is accepted.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-005",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-006",
+      "title": "Bug closure accepts an unknown verifier without evidence",
+      "severity": "S1",
+      "status": "reproduced",
+      "owner": "F",
+      "description": "Independent QA negative probe against delivery-governance policy.",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node v24.22.1; in-memory copies of policy records",
+      "reproductionSteps": [
+        "Construct otherwise valid completed card or bug",
+        "Apply the negative mutation described in observed",
+        "Run validateBoard"
+      ],
+      "expected": "Require a known independent verifier and evidence matching the fix revision.",
+      "observed": "A closed critical bug with an unknown verification actor and no matching evidence passes validation.",
+      "reproductionRate": "Reproduced by independent QA; regression packet pending.",
+      "evidence": [
+        "delivery/evidence/canvas-governance-initial.json",
+        "delivery/evidence/canvas-governance-initial.txt"
+      ],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-006",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-007",
+      "title": "A gate with no required checks can pass",
+      "severity": "S1",
+      "owner": "F",
+      "status": "reproduced",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1; isolated local regression fixture",
+      "reproduction": [
+        "G0 with no requiredChecks and no evidence passes validation."
+      ],
+      "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
+      "observed": "G0 with no requiredChecks and no evidence passes validation.",
+      "evidence": [],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-007",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-008",
+      "title": "CSV oracle rejects valid quoted header fields",
+      "severity": "S2",
+      "owner": "Q",
+      "status": "reproduced",
+      "affectedCommit": "593053260a84bd740e7112b62d42fffa222cf984",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1; isolated local regression fixture",
+      "reproduction": [
+        "A correctly quoted CSV header is rejected by FIX-CSV-07."
+      ],
+      "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
+      "observed": "A correctly quoted CSV header is rejected by FIX-CSV-07.",
+      "evidence": [
+        "delivery/evidence/BUG-008-before.txt"
+      ],
+      "blocks": [
+        "CID-003"
+      ],
+      "regressionScenario": "regression:BUG-008",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-009",
+      "title": "Evidence recorder follows output directory symlinks",
+      "severity": "S2",
+      "owner": "F",
+      "status": "reproduced",
+      "affectedCommit": "f59abdaefe5b68c0817400867570f710f0756e5f",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1; isolated local regression fixture",
+      "reproduction": [
+        "An existing delivery/evidence symlink allows logs outside repository root."
+      ],
+      "expected": "Reject invalid evidence or gates; accept valid CSV per task contract.",
+      "observed": "An existing delivery/evidence symlink allows logs outside repository root.",
+      "evidence": [],
+      "blocks": [
+        "CID-001"
+      ],
+      "regressionScenario": "regression:BUG-009",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-010",
+      "title": "CSV streaming oracle rejects split header chunks",
+      "severity": "S2",
+      "owner": "Q",
+      "status": "fixing",
+      "affectedCommit": "49110db24d958841ef9f5d40b8e898dab414d115",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1 independent oracle review",
+      "reproduction": [
+        "Valid header split across chunks fails FIX-CSV-07 despite no record consumption."
+      ],
+      "expected": "Accept every task-compliant candidate and reject the demonstrated permission regression.",
+      "observed": "Valid header split across chunks fails FIX-CSV-07 despite no record consumption.",
+      "evidence": [],
+      "blocks": [
+        "CID-003"
+      ],
+      "regressionScenario": "regression:BUG-010",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-011",
+      "title": "CSV oracle misses export-only authorization regression",
+      "severity": "S2",
+      "owner": "Q",
+      "status": "fixing",
+      "affectedCommit": "49110db24d958841ef9f5d40b8e898dab414d115",
+      "sourceUncommitted": false,
+      "environment": "Node 24.22.1 independent oracle review",
+      "reproduction": [
+        "A mutant requiring records:read for CSV export passes despite an export-only user being authorized."
+      ],
+      "expected": "Accept every task-compliant candidate and reject the demonstrated permission regression.",
+      "observed": "A mutant requiring records:read for CSV export passes despite an export-only user being authorized.",
+      "evidence": [],
+      "blocks": [
+        "CID-003"
+      ],
+      "regressionScenario": "regression:BUG-011",
+      "fixCommit": null,
+      "verification": null
+    }
+  ],
   "evidence": [],
   "history": [
     {
@@ -2121,6 +2407,12 @@
       "actor": "L",
       "action": "initialize",
       "reason": "User authorized implementation; 3 foundation packets assigned. No product evidence inherited."
+    },
+    {
+      "at": "2026-11-27T17:18:23.288385+00:00",
+      "actor": "L",
+      "id": "foundation-review",
+      "reason": "Log independent findings and retain original failures; no feature completion claimed."
     }
   ]
 }

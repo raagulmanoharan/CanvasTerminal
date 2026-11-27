@@ -26,9 +26,9 @@ Record checks against committed source. The recorder redacts known secret enviro
 node scripts/record-check.mjs --id EV-unique --card CID-001 --actor Q --kind verification --check delivery_policy -- node --test --test-isolation=none tests/delivery-policy.test.mjs
 ```
 
-The lead attaches the resulting record to the board only after checking its applicability. A code-review record must identify the independent reviewer, reviewed commit, actual findings, and a hashed report. Screenshots do not prove authorization or durability. Live requirements need explicit live evidence, not mocks.
+The lead attaches the resulting record to the board only after checking its applicability. A code-review record must identify the independent reviewer, reviewed commit, actual findings, and a hashed report. Screenshots do not prove authorization or durability. Every required check must name its own verified live boundaries; an unrelated provider heartbeat cannot qualify it. Passing records require exit code zero, no signal, and complete output.
 
-Evidence is historical and bound to revisions. A later change invalidates affected approval; unrelated documentation or board metadata need proportionate revalidation. Bugs are observed defects, risks are unproved assumptions, and missing prerequisites are blockers. Keep all original failures and reruns.
+Evidence is historical and bound to revisions. A later change invalidates affected approval; unrelated documentation or board metadata need proportionate revalidation. Bugs are observed defects, risks are unproved assumptions, and missing prerequisites are blockers. Keep all original failures and reruns. A failed required check needs an independent classification (`fixed`, `environment`, or `expected_failure`), a reason, and a linked passing verification record for that check at the candidate revision. The first implementation requires review, verification, and integration to name the same commit; arbitrary merge hashes cannot inherit approval.
 
 ## Initial scope
 
@@ -41,7 +41,7 @@ The user chose to keep live E2B, Claude and Codex acceptance blocked until crede
 - S0: halt new implementation and merges; integrity, cross-tenant access, unauthorized or destructive duplicate execution.
 - S1: block the affected dependency chain and external release.
 - S2/S3: explicit owner, workaround and review date for any deferral.
-- Closure requires a fix revision, regression evidence and independent verification.
+- Closure requires a fix revision and a linked passing verification record at that revision, with the bug ID, regression check, and a registered verifier different from the fixer.
 - Critical tests cannot be quarantined to pass a release gate.
 - Feature Done and release Ready are separate decisions.
 

@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: versioned catalog covers all 8 architecture and 30 platform definitions without execution claims
+ok 1 - versioned catalog covers all 8 architecture and 30 platform definitions without execution claims
+  ---
+  duration_ms: 1.787
+  type: 'test'
+  ...
+# Subtest: missing and duplicate scenarios are rejected
+ok 2 - missing and duplicate scenarios are rejected
+  ---
+  duration_ms: 1.458063
+  type: 'test'
+  ...
+# Subtest: definitions cannot masquerade as passed execution evidence
+ok 3 - definitions cannot masquerade as passed execution evidence
+  ---
+  duration_ms: 1.531384
+  type: 'test'
+  ...
+# Subtest: negative controls and independent evidence requirements cannot be removed
+ok 4 - negative controls and independent evidence requirements cannot be removed
+  ---
+  duration_ms: 1.067413
+  type: 'test'
+  ...
+# Subtest: live runtime and provider requirements cannot silently disappear
+ok 5 - live runtime and provider requirements cannot silently disappear
+  ---
+  duration_ms: 0.743903
+  type: 'test'
+  ...
+# Subtest: malformed catalog data is rejected without throwing
+ok 6 - malformed catalog data is rejected without throwing
+  ---
+  duration_ms: 1.392904
+  type: 'test'
+  ...
+# Subtest: known-good reference passes the independent fixture oracle
+ok 7 - known-good reference passes the independent fixture oracle
+  ---
+  duration_ms: 48.142007
+  type: 'test'
+  ...
+# Subtest: task baseline preserves JSON but is correctly rejected for absent CSV behavior
+ok 8 - task baseline preserves JSON but is correctly rejected for absent CSV behavior
+  ---
+  duration_ms: 1.235056
+  type: 'test'
+  ...
+# Subtest: oracle rejects a candidate that bypasses export authorization
+ok 9 - oracle rejects a candidate that bypasses export authorization
+  ---
+  duration_ms: 0.722461
+  type: 'test'
+  ...
+# Subtest: oracle rejects a candidate that ignores filters
+ok 10 - oracle rejects a candidate that ignores filters
+  ---
+  duration_ms: 36.333739
+  type: 'test'
+  ...
+# Subtest: oracle rejects malformed escaping
+ok 11 - oracle rejects malformed escaping
+  ---
+  duration_ms: 68.492561
+  type: 'test'
+  ...
+# Subtest: oracle rejects eager buffering even when returned CSV bytes are otherwise correct
+ok 12 - oracle rejects eager buffering even when returned CSV bytes are otherwise correct
+  ---
+  duration_ms: 27.783712
+  type: 'test'
+  ...
+# Subtest: valid quoted header fields remain acceptable under the task contract
+ok 13 - valid quoted header fields remain acceptable under the task contract
+  ---
+  duration_ms: 46.539727
+  type: 'test'
+  ...
+# Subtest: independent parser accepts quoted newlines and rejects ambiguous malformed CSV
+ok 14 - independent parser accepts quoted newlines and rejects ambiguous malformed CSV
+  ---
+  duration_ms: 0.591694
+  type: 'test'
+  ...
+# Subtest: health is available without authentication
+ok 15 - health is available without authentication
+  ---
+  duration_ms: 0.185741
+  type: 'test'
+  ...
+# Subtest: listing requires authentication and read permission
+ok 16 - listing requires authentication and read permission
+  ---
+  duration_ms: 0.091097
+  type: 'test'
+  ...
+# Subtest: listing retains filtering, ordering, and pagination
+ok 17 - listing retains filtering, ordering, and pagination
+  ---
+  duration_ms: 0.183877
+  type: 'test'
+  ...
+# Subtest: query validation and unknown routes return explicit errors
+ok 18 - query validation and unknown routes return explicit errors
+  ---
+  duration_ms: 0.116095
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 254.97746

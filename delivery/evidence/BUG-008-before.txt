@@ -1,0 +1,79 @@
+TAP version 13
+# Subtest: known-good reference passes the independent fixture oracle
+ok 1 - known-good reference passes the independent fixture oracle
+  ---
+  duration_ms: 87.129329
+  type: 'test'
+  ...
+# Subtest: task baseline preserves JSON but is correctly rejected for absent CSV behavior
+ok 2 - task baseline preserves JSON but is correctly rejected for absent CSV behavior
+  ---
+  duration_ms: 1.090107
+  type: 'test'
+  ...
+# Subtest: oracle rejects a candidate that bypasses export authorization
+ok 3 - oracle rejects a candidate that bypasses export authorization
+  ---
+  duration_ms: 0.658725
+  type: 'test'
+  ...
+# Subtest: oracle rejects a candidate that ignores filters
+ok 4 - oracle rejects a candidate that ignores filters
+  ---
+  duration_ms: 58.727505
+  type: 'test'
+  ...
+# Subtest: oracle rejects malformed escaping
+ok 5 - oracle rejects malformed escaping
+  ---
+  duration_ms: 116.662323
+  type: 'test'
+  ...
+# Subtest: oracle rejects eager buffering even when returned CSV bytes are otherwise correct
+ok 6 - oracle rejects eager buffering even when returned CSV bytes are otherwise correct
+  ---
+  duration_ms: 24.27467
+  type: 'test'
+  ...
+# Subtest: valid quoted header fields remain acceptable under the task contract
+not ok 7 - valid quoted header fields remain acceptable under the task contract
+  ---
+  duration_ms: 85.507149
+  type: 'test'
+  location: '/workspace/canvas-ide-qa/fixtures/csv-export/tests/oracle.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'FIX-CSV-07'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'FIX-CSV-07'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/canvas-ide-qa/fixtures/csv-export/tests/oracle.test.mjs:72:10)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: independent parser accepts quoted newlines and rejects ambiguous malformed CSV
+ok 8 - independent parser accepts quoted newlines and rejects ambiguous malformed CSV
+  ---
+  duration_ms: 0.513075
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 393.561385

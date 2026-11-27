@@ -20,7 +20,8 @@ await mkdir(out, { recursive: true });
 const requireApp = createRequire(join(root, 'apps/theia/package.json'));
 const requireRoot = createRequire(join(root, 'package.json'));
 const { build } = requireApp('esbuild');
-const { chromium } = await import(pathToFileURL(options.playwright ? resolve(options.playwright) : requireRoot.resolve('playwright')).href);
+const playwright = await import(pathToFileURL(options.playwright ? resolve(options.playwright) : requireRoot.resolve('playwright')).href);
+const { chromium } = playwright.default ?? playwright;
 let executablePath = options.chromium;
 if (!executablePath) { try { await access('/usr/bin/chromium'); executablePath = '/usr/bin/chromium'; } catch {} }
 const sha = value => createHash('sha256').update(value).digest('hex');

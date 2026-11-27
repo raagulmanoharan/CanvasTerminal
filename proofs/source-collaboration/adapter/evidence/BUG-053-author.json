@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-053",
+  "author": "I",
+  "classification": "proof-runner Playwright CommonJS interoperability",
+  "beforeCommit": "1f6a65fa830edb388c30449d46fd6fe1087ef262",
+  "beforeRunnerSha256": "b472325b520d2dbb70c8b55bacfb56603297a1a75e928d97bdb585933355f0f9",
+  "afterRunnerSha256": "3e147e6aa0e22b1faa201c5b8af9e14cc36d88d3a1f4ac7af6441c65849770b7",
+  "command": "NODE_PATH=/workspace/canvas-ide/node_modules node proofs/source-collaboration/adapter/.check-native-view-BUG053.mjs --out=.local/BUG-053-default",
+  "dependencyResolution": "No --playwright override. NODE_PATH locates the existing root-installed dependency for this isolated worktree; createRequire(root/package.json).resolve(playwright) selects its normal CommonJS index.js entry.",
+  "before": {
+    "exitCode": 1,
+    "error": "Cannot read properties of undefined (reading launch)",
+    "assertionsReached": false
+  },
+  "after": {
+    "exitCode": 0,
+    "passed": 6,
+    "failed": 0
+  },
+  "modules": [
+    {
+      "path": "/workspace/canvas-ide/node_modules/playwright/index.js",
+      "hasNamedChromium": false,
+      "hasDefaultChromium": true,
+      "usableAfterInterop": true
+    },
+    {
+      "path": "/workspace/canvas-ide/node_modules/playwright/index.mjs",
+      "hasNamedChromium": true,
+      "hasDefaultChromium": true,
+      "usableAfterInterop": true
+    }
+  ],
+  "artifacts": {
+    "BUG-053-default-after.json": "7270c63d34438ca9e305e20a988d8a76d19bea906f792c50bcf842cbc198430f",
+    "BUG-053-default-before.txt": "4c5b734615d327be6bdf81e16cdf51ceaf03e559a900862e942a56cddf58c17a",
+    "BUG-053-default-after.txt": "fb5ffcceceb9f8129b1eaa0db7aa6f0559b9f14ff6eb240ba8b8cb60b047e304"
+  },
+  "boundary": "Runner startup repair; BUG-052 product model/native patches and six assertions unchanged. No IDE/source gate result."
+}

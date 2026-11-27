@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "source_feasibility (independent supporting composition review)",
+  "recordedAt": "2026-11-27T23:31:53.500414+00:00",
+  "candidate": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+  "worktree": "/workspace/canvas-ide-integration",
+  "worktreeCleanBeforeAndAfter": true,
+  "disposition": "composition_approved_for_independent_runtime_verification",
+  "architectureGateApproval": false,
+  "productGateApproval": false,
+  "comparisons": {
+    "reviewedNativeBaseline": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+    "reviewedAdapter": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a",
+    "adapterAndAdapterProofPathsExactlyMatch": 111,
+    "allOtherNonDeliveryTrackedPathsExactlyMatchBaseline": 129,
+    "unexpectedSourceChanges": [],
+    "changedRuntimeAndPatchPaths": [
+      "packages/theia-source/patches/generate.mjs",
+      "packages/theia-source/patches/manifest.json",
+      "packages/theia-source/patches/publication-receiver.js",
+      "packages/theia-source/src/browser/lifecycle.js",
+      "packages/theia-source/src/browser/publication.js",
+      "packages/theia-source/src/browser/session.js"
+    ],
+    "addedFocusedTestPaths": [
+      "packages/theia-source/test/draft-recovery.test.mjs",
+      "packages/theia-source/test/lifecycle-pending.test.mjs",
+      "packages/theia-source/test/native-disposal.test.mjs",
+      "packages/theia-source/test/plugin-metadata.test.mjs"
+    ],
+    "deliveryMetadataChangedPaths": 238
+  },
+  "retainedEvidence": {
+    "independentFlatManifestArtifactsVerified": 34,
+    "mismatches": 0,
+    "description": "Each BUG-050/051 flat-manifest artifact was read from the exact candidate Git object and hashed against the original declared SHA256, rather than depending on /tmp files or the live worktree."
+  },
+  "boardBoundary": {
+    "revision": 75,
+    "bugs": [
+      {
+        "id": "BUG-049",
+        "status": "fixed_pending_verification",
+        "candidateFixCommit": "7c89215953d5d7da3f8beecf8d19faf4cfa3e39e",
+        "verification": null
+      },
+      {
+        "id": "BUG-050",
+        "status": "fixed_pending_verification",
+        "candidateFixCommit": "8fc542685bfb9d85fdb41bf5b1f3f76cc025a724",
+        "verification": null
+      },
+      {
+        "id": "BUG-051",
+        "status": "fixed_pending_verification",
+        "candidateFixCommit": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a",
+        "verification": null
+      }
+    ],
+    "ARCH-02": {
+      "status": "building",
+      "gateStatus": "not_run",
+      "verification": null
+    }
+  },
+  "reviewBasis": [
+    {
+      "path": "/tmp/canvas-arch02-bug050-independent-8fc5426/review.json",
+      "sha256": "e3c49c04aa8e26a762eaf83c4f898cdf05ef7c5ffbc2d9a6aac094e2932ef130"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/review.json",
+      "sha256": "8ebb96df45fb7f492a3ef5f29a9978af640fbe79a45b543c56fa5a774e848720"
+    }
+  ],
+  "conclusion": "Final integration contains the exact independently reviewed 6d5f7f7 adapter and its proofs. Source authority/runtime/contracts/gateway/orchestration/app configuration and all other non-delivery paths remain byte-identical by Git object+mode/type to reviewed 366910d. No merge-only source difference requires a new component test run. BUG-049/050/051 remain fixed_pending_verification and ARCH-02 remains not_run.",
+  "remainingWork": "Root frozen foundation/build checks and Q actual two-browser/native PostgreSQL/source acceptance, including native close/reload reachability and negative controls. This review makes no build/image/runtime success claim.",
+  "evidence": [
+    {
+      "path": "/tmp/canvas-arch02-composition-658a7df/composition-manifest.json",
+      "sha256": "055e71e0c386472b5ab468b062ccba52eb643392bd5606c7d1bf914ca00c7273"
+    },
+    {
+      "path": "/tmp/canvas-arch02-composition-658a7df/commands.json",
+      "sha256": "d6e43311e3e4e96515635d8ca1a0db53485cab8993db2a4410659184d613df64"
+    }
+  ],
+  "restrictionsObserved": [
+    "No tests, builds, containers, browser, database, network, provider or Q fixture operation",
+    "No repository, board or installed dependency mutation",
+    "Only /tmp composition and artifact reports written"
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "source_feasibility (independent supporting component review)",
+  "bug": "BUG-051",
+  "recordedAt": "2026-11-27T23:29:32.296889+00:00",
+  "candidate": "6d5f7f795f86388fb58570ccb83ac003fbb2b91a",
+  "baseline": "8fc542685bfb9d85fdb41bf5b1f3f76cc025a724",
+  "disposition": "component_approval_only",
+  "gateApproval": false,
+  "bugClosure": false,
+  "findings": [
+    {
+      "boundary": "same-session deleted pending file with no binding",
+      "result": "unchanged companion before 1 pass/1 fail exit1; after 2 pass/0 fail exit0",
+      "evidence": "Actual source session/replay/publication/Yjs plus evaluated exact lifecycle and controlled native binding removal; pending text and original request survive peer deletion before and after actual quarantine invocation. No native close gesture or transport result is inferred."
+    },
+    {
+      "boundary": "bootstrap restore and private pending persistence",
+      "result": "six focused recovery cases pass",
+      "evidence": "bootstrap calls restorePending after durable snapshot/replay and stored-record read. Private PendingStore schemaVersion2 record gains optional pendingRendered for affected pending IDs. Tests use actual restore/session.pump recovery with controlled store and transport rejection; deleted manifest entries and a controlled missing historic CRDT base retain original requests/rendered text, followed by exact explicit-draft second restoration.",
+      "compatibility": "Existing records without pendingRendered can reconstruct from an existing Yjs text root; if both old rendering and usable base are absent, original operations remain and unavailableFileIds explicitly identifies missing text. This does not manufacture a reconstruction or imply data recovery from unavailable inputs."
+    },
+    {
+      "boundary": "pending retirement and excluded history",
+      "result": "controlled acknowledged/discarded state cases pass; source selection reviewed",
+      "evidence": "rememberPendingText derives keys from current pending fileIds and prunes retired entries; recoveryText exports current UTF-8 files plus those pending renderings. Unrelated historical tombstoned roots are excluded. Exact empty text is preserved, unrelated pendingRendered keys and invalid text rejected.",
+      "limitation": "Acknowledged/discarded tests supply pending-state retirement explicitly. The six original deletion controls separately verify real applyCommit retirement. These do not claim native discard UI or a supported canonical revert operation."
+    },
+    {
+      "boundary": "existing lifecycle and local history",
+      "result": "original deletion probe6/6, lifecycle7/7, history7/7",
+      "evidence": "Later local edits, peer edits, reservation overlap, after-prepare edits and unrelated pending work remain covered. History controls retain guarded EOL lineage, local-versus-peer text history, semantic barriers and typing while inverse/flush awaits. History service inputs remain controlled component fixtures."
+    }
+  ],
+  "checks": {
+    "unchangedClosedBindingBefore": {
+      "passed": 1,
+      "failed": 1,
+      "exitCode": 1
+    },
+    "unchangedClosedBindingAfter": {
+      "passed": 2,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "originalDeletionAfter": {
+      "passed": 6,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "recovery": {
+      "passed": 6,
+      "failed": 0
+    },
+    "lifecycle": {
+      "passed": 7,
+      "failed": 0
+    },
+    "history": {
+      "passed": 7,
+      "failed": 0
+    },
+    "afterTotalPassed": 28,
+    "afterTotalFailed": 0
+  },
+  "probeMetadataNote": "The unchanged companion raw JSON contains a sourceCommit field hard-coded to its original 7c892159 baseline. It is not the executed candidate identity. Preserve raw bytes; use snapshotRoot, wrapper command records, exact Git archives and this report candidate/baseline fields for the before/after identity. Assertions and probe hash remain unchanged.",
+  "unchangedProbes": [
+    {
+      "path": "/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.mjs",
+      "sha256": "a8339d1b63f013e39ed04c6fade38dab469a0a2d49e2a806a6db5547eaecb037"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug049-review/lifecycle-delete-probe.mjs",
+      "sha256": "cefe866ccafdb50c0123300ed17f77b5bb5841feecf938bdf23ef976c585561f"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "packages/theia-source/src/browser/lifecycle.js",
+      "sha256": "966d6764905ef0132a260b8e3bfcbba70974b4ebf6dcda725d58974d0c086efd"
+    },
+    {
+      "path": "packages/theia-source/src/browser/session.js",
+      "sha256": "50c7fcbd9c2195b01bc1e0149e8d51732cf19c722db2dea464403fc526f71f1f"
+    },
+    {
+      "path": "packages/theia-source/src/browser/pending-store.js",
+      "sha256": "540dad125a789dfef52489c5a4cf6eaa30c655513043e0480c1992eaa4f530c5"
+    },
+    {
+      "path": "packages/theia-source/src/browser/history.js",
+      "sha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6"
+    },
+    {
+      "path": "packages/theia-source/test/draft-recovery.test.mjs",
+      "sha256": "e77cae085fe575acd7b5b8f1d6486b714202d7ffb6d74bb4862b6410d435c27f"
+    },
+    {
+      "path": "packages/theia-source/test/lifecycle-pending.test.mjs",
+      "sha256": "098e074137ea87dd68836f7f4a769e1bcaeb3c2b2bb56a34727933c210c2dfcf"
+    },
+    {
+      "path": "packages/theia-source/test/history.test.mjs",
+      "sha256": "3cce1cda2279a83ccf9f282488eccd6d77c6ef3211b4dd7d7e128877922ac281"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "node",
+        "packages/theia-source/test/draft-recovery.test.mjs"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/source",
+      "startedAt": "2026-11-27T23:27:56.893565+00:00",
+      "finishedAt": "2026-11-27T23:27:57.153570+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/draft-recovery.log",
+      "logSha256": "1aae40bad5c4becfdb3a9928c79655efe836e2e3b22efcc09bfe4102ada41213",
+      "commandRecordPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/draft-recovery-command.json",
+      "commandRecordSha256": "bec60b780c5d32c94e45b77798b36d6fcfa00c1292c8e9d000c5861f161e7ac8",
+      "counts": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": [
+        "node",
+        "packages/theia-source/test/history.test.mjs"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/source",
+      "startedAt": "2026-11-27T23:27:56.909003+00:00",
+      "finishedAt": "2026-11-27T23:27:57.095821+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/history.log",
+      "logSha256": "cec9c31232bc013aa85f0989eebb26a9e06cd93efa6dacc0c310fc8d27feaa17",
+      "commandRecordPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/history-command.json",
+      "commandRecordSha256": "527744974115c55f8c3d26b1034a47ee495f260860895cf01851741ce9dffdfe",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": [
+        "node",
+        "packages/theia-source/test/lifecycle-pending.test.mjs"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/source",
+      "startedAt": "2026-11-27T23:27:56.884379+00:00",
+      "finishedAt": "2026-11-27T23:27:57.140400+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/lifecycle-pending.log",
+      "logSha256": "ca8a74a900a85b00936eef3881e4d87490bc6127b42b4b0b9e08716c03daa79d",
+      "commandRecordPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/lifecycle-pending-command.json",
+      "commandRecordSha256": "3ede6bcf49b80272684cb8c8fa8c637c27a7a26e0c157ab28b38b89ef5e4bf42",
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.mjs",
+        "/tmp/canvas-arch02-bug050-independent-8fc5426/after",
+        "/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-before-8fc5426.json"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug050-independent-8fc5426/after",
+      "sourceCommit": "8fc542685bfb9d85fdb41bf5b1f3f76cc025a724",
+      "recordedAt": "2026-11-27T23:28:54.064301+00:00",
+      "exitCode": 1,
+      "log": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-before-8fc5426.log",
+      "logSha256": "264f1f82fd6abe8e7d45a7b34cb4dbae1d4e504d288047fb5819d527757ba49e",
+      "commandRecordPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-before-8fc5426-command.json",
+      "commandRecordSha256": "ec5fb2f2655146dc91344bc733b61b948a48f3b790b9df2b961cfe50f656b701",
+      "counts": {}
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug049-review/independent-7c89215/closed-binding-companion.mjs",
+        "/tmp/canvas-arch02-bug051-independent-6d5f7f7/source",
+        "/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-after.json"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/source",
+      "startedAt": "2026-11-27T23:27:56.920556+00:00",
+      "finishedAt": "2026-11-27T23:27:57.171139+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding.log",
+      "logSha256": "7a6c2280427f59b6719aaec111b5e1976ba30eed1c13481ecd6c87cce0f355df",
+      "commandRecordPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-closed-binding-command.json",
+      "commandRecordSha256": "c0155a10bda387ef0c119cdbfb512fd9c31d14a04e338f5694a3809f6f7e67cc",
+      "counts": {}
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug049-review/lifecycle-delete-probe.mjs",
+        "/tmp/canvas-arch02-bug051-independent-6d5f7f7/source",
+        "/tmp/canvas-arch02-bug051-independent-6d5f7f7/deletion-after.json"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/source",
+      "startedAt": "2026-11-27T23:27:56.897271+00:00",
+      "finishedAt": "2026-11-27T23:27:57.190100+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-deletion.log",
+      "logSha256": "d7e5ea45fb408a520fa059166847fa536682948158e4cc746b5b252b89fb6bee",
+      "commandRecordPath": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/unchanged-deletion-command.json",
+      "commandRecordSha256": "1befd005ec98794c7cb199f12d81a8944136c65bc488288df4d68a0e5d342da5",
+      "counts": {}
+    }
+  ],
+  "setupManifest": {
+    "path": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/setup-manifest.json",
+    "sha256": "17ce23a9f4de689082cd48f5c2b549261a111b904a56274f7fff1feef3de0564"
+  },
+  "afterDependencyVerification": {
+    "path": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/after-dependency-verification.json",
+    "sha256": "d73c2f481d722765a4a867790b5358f6771e88731362569c8ff7d99b569f6587",
+    "verified": 30
+  },
+  "outputs": [
+    {
+      "path": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-before-8fc5426.json",
+      "sha256": "fc89982fd08573a2f3cf4cbd75e6223b3893e118cd6ff826eadf1e8ba9391ca3"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/closed-binding-after.json",
+      "sha256": "6a127a14291b9e481603251bab434dd6850ee3976d533e5ce991e13f1302a9c6"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/deletion-after.json",
+      "sha256": "a10a91a78f265be5de55ed926da87e70195bd654419ac280d25fd5ad5a2e9ceb"
+    }
+  ],
+  "nativeAcceptanceStillRequired": [
+    "Real offline native close protection and unforced document departure",
+    "Actual strict IndexedDB pendingRendered persistence, same replica recovery and service stale_source rejection before any deleted-file binding reopens",
+    "Exact rendered draft/request log and no deleted-source recreation; second real reload preserves explicit draft without automatic resubmission"
+  ],
+  "restrictionsObserved": [
+    "No browser, Docker, network, PostgreSQL, provider or Q fixture operation",
+    "No tracked repository or installed dependency mutation",
+    "Only /tmp snapshots and evidence written; no broad test/build reruns"
+  ]
+}

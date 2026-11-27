@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 47,
+  "revision": 50,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T19:53:50.815Z",
+    "updatedAt": "2026-11-27T19:57:23.912Z",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -470,7 +470,7 @@
         "ARCH-01",
         "CID-005"
       ],
-      "status": "backlog",
+      "status": "building",
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
@@ -480,18 +480,33 @@
       "priority": "P0",
       "acceptanceCriteria": [
         "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
-        "Enumerate file writers; unsupported direct writes fail visibly without whole-file overwrite workarounds."
+        "Enumerate file writers; unsupported direct writes fail visibly without whole-file overwrite workarounds.",
+        "Native frontend and plugin document callbacks observe complete multi-file commits; older save completion preserves newer dirty edits.",
+        "Real PostgreSQL, read-only Hocuspocus, read-only canonical mounts and independent negative controls prove the bounded writer envelope; type-only evidence cannot qualify it."
       ],
       "requiredChecks": [
         "acceptance:ARCH-02"
       ],
       "liveRequirements": [],
-      "scope": [],
+      "scope": [
+        "services/source/",
+        "packages/source-runtime/",
+        "packages/theia-source/",
+        "apps/theia/",
+        "proofs/source-collaboration/",
+        "scripts/proofs/source-collaboration*",
+        "docs/proofs/ARCH-02*",
+        "package.json"
+      ],
       "blocked": null,
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete proof and attach independent evidence."
+      "nextAction": "Build actual PostgreSQL/source authority and pinned Theia writer adapters in isolated worktrees; independently qualify the integrated runtime before ARCH-03.",
+      "contributors": [
+        "F",
+        "I"
+      ]
     },
     {
       "id": "ARCH-03",
@@ -10140,6 +10155,29 @@
       "from": "ready_to_merge",
       "to": "done",
       "reason": "Exact reviewed/verified candidate fast-forward integrated and root full check passed"
+    },
+    {
+      "at": "2026-11-27T19:57:23.902Z",
+      "actor": "L",
+      "action": "packet_assigned",
+      "cardId": "ARCH-02",
+      "reason": "Accepted ARCH-01 and CID-005 prerequisites; bounded F/I scopes and shared runtime packet established."
+    },
+    {
+      "at": "2026-11-27T19:57:23.904Z",
+      "actor": "L",
+      "id": "ARCH-02",
+      "from": "backlog",
+      "to": "ready",
+      "reason": "Both independently accepted prerequisites available; shared layout/transport packet recorded"
+    },
+    {
+      "at": "2026-11-27T19:57:23.912Z",
+      "actor": "L",
+      "id": "ARCH-02",
+      "from": "ready",
+      "to": "building",
+      "reason": "Assign F real source service and I pinned Theia adapters; independent acceptance remains pending"
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 53,
+  "revision": 54,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T20:56:50.404731+00:00",
+    "updatedAt": "2026-11-27T21:05:39.292758+00:00",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -3420,6 +3420,31 @@
       "fixCommit": null,
       "verification": null,
       "draftFinding": "ORCHESTRATION-DRAFT-04"
+    },
+    {
+      "id": "BUG-041",
+      "title": "Committed gateway evidence omits ignored raw log artifacts",
+      "severity": "S2",
+      "owner": "L",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "91920472f63512b001af960002974c91ebf8eaa6",
+      "sourceUncommitted": false,
+      "environment": "Actual clean integration checkout; Node24.22.1 board artifact validation",
+      "reproductionSteps": [
+        "Run npm run check from a checkout of the committed integration candidate."
+      ],
+      "expected": "Every digest-bound evidence artifact exists in a clean checkout.",
+      "observed": "Board validation fails because retained gateway .log files were ignored by the repository log rule and not committed. Main filesystem validation had passed.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-arch02-integration-foundation-first.txt"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-041",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -10682,6 +10707,31 @@
           "sha256": "f062966eaf5468d9f71a44fc07088ab29aba8d46acdf2b2d97d86da36b501991"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH02-retained-evidence-failure-9192047",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "check",
+      "commit": "91920472f63512b001af960002974c91ebf8eaa6",
+      "checks": [
+        "packaging:retained-evidence"
+      ],
+      "command": "npm run check",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Clean integration checkout; actual evidence digest validation",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/canvas-arch02-integration-foundation-first.txt",
+          "sha256": "7a088fd6682b9bd2d68ca6b59cd7b33ec0534abb27a1172bef2412772d2c5fda"
+        }
+      ]
     }
   ],
   "history": [
@@ -11007,6 +11057,13 @@
       "action": "bugs_recorded",
       "cardId": "ARCH-02",
       "reason": "BUG-034–037 record independently observed orchestration defects; draft repairs await committed verification and actual runtime. BUG-032/033 IDs reserved for builder-reproduced adapter/source findings."
+    },
+    {
+      "at": "2026-11-27T21:05:39.292758+00:00",
+      "actor": "L",
+      "action": "bug_fix_staged",
+      "cardId": "ARCH-02",
+      "reason": "BUG-041: explicitly track all digest-bound raw gateway logs; preserve clean-checkout failure for independent portability verification."
     }
   ]
 }

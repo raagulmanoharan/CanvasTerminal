@@ -1,0 +1,46 @@
+{
+  "scope": "Exact FileHistory class evaluated with real pinned Yjs UndoManager and an isolated deterministic receipt/replay fixture; no server/browser",
+  "sourcePath": "packages/theia-source/src/browser/history.js",
+  "sourceSha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6",
+  "expected": "Undo R1 stays blocked after foreign same-value R2 even after local R3 and undo R3",
+  "blocked": true,
+  "final": {
+    "eol": "crlf",
+    "eolRevision": "R4",
+    "lineage": "R2"
+  },
+  "events": [
+    {
+      "kind": "own-commit",
+      "revision": "R1",
+      "eol": "crlf",
+      "guard": "R0"
+    },
+    {
+      "kind": "peer-commit",
+      "revision": "R2",
+      "eol": "crlf"
+    },
+    {
+      "kind": "after-own-R1-continuation",
+      "fileEolRevision": "R2",
+      "lineage": "R2"
+    },
+    {
+      "kind": "own-commit",
+      "revision": "R3",
+      "eol": "lf",
+      "guard": "R2"
+    },
+    {
+      "kind": "own-commit",
+      "revision": "R4",
+      "eol": "crlf",
+      "guard": "R3"
+    }
+  ],
+  "error": {
+    "code": "stale_source",
+    "message": "A peer EOL operation blocks this history action"
+  }
+}

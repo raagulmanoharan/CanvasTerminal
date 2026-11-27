@@ -3,7 +3,8 @@ export class SourceProofControls {
   constructor(session) { this.session = session; this.entries = new Map(); this.trace = []; }
   arm({ kind, fileId, mode = 'pause' }) {
     if (!this.session.configuration?.proofInstrumentation) throw new Error('Source proof instrumentation is disabled');
-    if (!['save-barrier', 'formatter-response'].includes(kind) || !['pause', 'fail'].includes(mode)) throw new Error('Unknown proof gate');
+    if (!['save-barrier', 'formatter-response', 'eol-receipt'].includes(kind) || !['pause', 'fail'].includes(mode)) throw new Error('Unknown proof gate');
+    if (kind === 'eol-receipt' && mode !== 'pause') throw new Error('Committed EOL receipts may only be paused for observation');
     const id = `gate-${crypto.randomUUID()}`; let release;
     const waiting = new Promise(resolve => { release = resolve; });
     this.entries.set(id, { id, kind, fileId, mode, state: 'armed', waiting, release });

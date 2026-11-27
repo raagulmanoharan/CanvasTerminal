@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "kind": "bounded_bug_closure_coverage_review",
+  "reviewer": "/root/source_feasibility",
+  "role": "V",
+  "recordedAt": "2026-11-27T22:12:59.788402+00:00",
+  "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "fullGateAcceptance": false,
+  "bugClosuresPerformed": [],
+  "coverage": [
+    {
+      "bug": "BUG-034",
+      "coverage": "Matching committed-build and independent real-runtime provenance observations exist.",
+      "sourceReferences": [
+        "scripts/proofs/source-collaboration-build.mjs:13-37"
+      ],
+      "evidence": [
+        "Completed exact8a source/Theia/gateway build; sourceMode Exact captured Git commit archive.",
+        "Independent current readcheck matches all117 manifest paths and bytes to the captured Git tree and approved path set, with no missing/extra paths. Build-runner SHA matches committed bytes.",
+        "Q A02-00 passed in runs1/2/3: actual running container imageIDs equal completed-build IDs and image labels equal exact commit/context. Used Dockerfile and ignore hashes also match retained build records."
+      ],
+      "remaining": "No additional full Docker build is needed to establish the retained8a build provenance. A temporary archive-only ignored-sentinel/concurrent-checkout adversarial fixture was not run; do not claim that specific negative observation. The captured-commit algorithm and exact tree comparison cover this actual build.",
+      "recommendation": "Use retained exact-build/Q observations plus this independent committed-byte/path check for the bounded provenance disposition; keep full ARCH02 gate separate."
+    },
+    {
+      "bug": "BUG-035",
+      "coverage": "Source repair and prior pure helper controls exist; original interrupted-cleanup runtime coverage is missing, and a remaining name/ID mismatch is reproduced in the current helper.",
+      "sourceReferences": [
+        "scripts/proofs/source-collaboration.mjs:34-38",
+        "scripts/proofs/source-collaboration.mjs:46-70",
+        "scripts/proofs/source-collaboration.mjs:216-223"
+      ],
+      "evidence": [
+        "Prior V repair helper fixture passed9 cases with injected callbacks; current imageFor/reconcile helper bodies are byte-identical to those reviewed helpers.",
+        "Retained ordinary stop8a receipt and state list removed containers/networks/volumes, but no interrupted create/remove state-write window was exercised there.",
+        "Old0ece image/cache cleanup JSON records three exact old image deletions and three exact build-cache removals. It does not invoke or verify container/network/volume state reconciliation.",
+        "Current pure helper probe exits1: recorded ID refers to renamed same-run/proof/role container while fixed name exists with a different ID; reconciliation inspects only recorded ID and accepts the mismatch. Exact before source/probe/stdout preserved."
+      ],
+      "remaining": "Repair and rerun unchanged mismatch rejection assertion; also reject fixed name absent while recorded ID still exists renamed. Q scratch resources must cover created-but-unrecorded discovery, removed-but-unpersisted retry, exact name/ID/run/proof/role mismatch refusal, listing-error refusal and final exact-owned absence with unrelated resources preserved.",
+      "recommendation": "Do not treat basic stop or image/cache deletion as closure of the interrupted ownership defect. Root owns the repair; no cleanup or repository mutation was performed by this reviewer."
+    },
+    {
+      "bug": "BUG-036",
+      "coverage": "Specific missing-context-hash defect has matching prior negative helper evidence plus real integrated image/build binding.",
+      "sourceReferences": [
+        "scripts/proofs/source-collaboration.mjs:40-44",
+        "scripts/proofs/source-collaboration.mjs:148-149",
+        "/tmp/canvas-arch02-8a742ec-run3/runner.mjs:347-361"
+      ],
+      "evidence": [
+        "Canonical lowercase64-character context digest,40-character source revision and role are now checked before creating resources.",
+        "The extracted imageFor helper body is byte-identical to the V-reviewed version whose missing/malformed-hash and wrong-role controls rejected.",
+        "Q A02-00 binds source/Theia/gateway actual image IDs to the completed8a result and exact context a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993."
+      ],
+      "remaining": "No new image build or duplicate missing-hash helper probe is needed for this specific defect. Startup itself checks labels and shared identity, while completed-build ID matching is enforced by independent Q preflight; do not claim startup independently loads the completed-build receipt.",
+      "recommendation": "Reuse the exact unchanged helper negatives and retained real Q image comparisons for the bounded provenance guard disposition."
+    },
+    {
+      "bug": "BUG-037",
+      "coverage": "Corrected source configuration is present, but supplied8a runs have no matching role/permission-denial observation.",
+      "sourceReferences": [
+        "scripts/proofs/source-collaboration.mjs:159-170",
+        "/tmp/canvas-arch02-8a742ec-run3/runner.mjs:371-372",
+        "/tmp/canvas-arch02-8a742ec-run3/runner.mjs:531-545"
+      ],
+      "evidence": [
+        "Launcher creates independent canvas_admin and canvas_source credentials; CREATE ROLE includes NOSUPERUSER NOCREATEDB NOCREATEROLE and source uses canvas_source.",
+        "Q A02-00 queries durable PostgreSQL settings, not service-role superuser status.",
+        "All supplied runs stopped before A02-14. The prepared A02-14 raises a scoped SQL trigger exception; a superuser also receives that exception, so even a future pass would not specifically detect the original superuser misconfiguration."
+      ],
+      "remaining": "Independently bind an actual source backend/session to current_user canvas_source and rolsuper=false (plus createdb/createrole=false), then revoke INSERT on source_commits for that role, submit an authorized source operation, and prove actual permission denial/no saved receipt/no head/commit/outbox/manifest change. Restore grants in finally and retry the same ID/body exactly once. Keep the trigger test as a separate post-DML atomic rollback/UI-save test.",
+      "recommendation": "A narrow real PostgreSQL/source test using the already built image can fill this gap; a full image rebuild or browser-suite restart is unnecessary solely for BUG037."
+    },
+    {
+      "bug": "BUG-041",
+      "coverage": "Specific independent clean-archive regression passed.",
+      "sourceReferences": [
+        "scripts/lib/delivery-policy.mjs:154-164",
+        "/tmp/canvas-arch02-8a742ec-run3/runner.mjs:348-353"
+      ],
+      "evidence": [
+        "Executed exact committed verifyArtifacts against archived8a board and artifacts wholly under/tmp: exit0,1649 digest-bound references,653 unique paths,zero errors.",
+        "All five original missing gateway.log paths exist in the archive and have matching recorded SHA256.",
+        "Raw Q run1/2/3 A02-00 each reports1649. Aggregate1511 was a copied earlier baseline; supplied append-only correction changes metadata only and preserves test outcomes."
+      ],
+      "remaining": "No further runtime/native rebuild check needed for this packaging failure. This result is distinct from overall Q runs failing formatter and does not qualify ARCH02.",
+      "recommendation": "Use bug041-regression-verification.json as the narrow independent regression evidence; root retains closure authority."
+    }
+  ],
+  "supportingArtifacts": [
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/build-and-runtime-binding-readcheck.json",
+      "sha256": "a7b4d27fbac40138f8b58acf7d46d626802f58af0e99c4967a885740b4250bc2"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug041-regression-verification.json",
+      "sha256": "29c359bb57b32441c3230fd4b6e19ea430524fa32483da0673b85dbeb7114c1f"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug041-archive-check.json",
+      "sha256": "14986c3562d1a4bbe2283c2c9f2f9b34099f44ea4de99e4dc659c6281f1ada65"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-before.json",
+      "sha256": "0bff838b2b70a81011c9af4009929e6fdc0917288f607a438e2694840b12dbcc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-before.stdout.json",
+      "sha256": "006c734be5af93f8ac82b2a05e51c0a2356ead068b9c041d3e98cce40b378348"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-probe.mjs",
+      "sha256": "780fa4492c44162d1f44a221e1f5929089655e7939e183ee5c3ae031946da1db"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/before/source-collaboration.mjs",
+      "sha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52"
+    }
+  ],
+  "sourceAndEvidenceManifest": [
+    {
+      "path": "scripts/proofs/source-collaboration-build.mjs",
+      "sha256": "195392f78f9e3490446cd77deeb0bea91b1c3cb222335c7408744220761f6f1a",
+      "bytes": 8105,
+      "readFromCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration.mjs",
+      "sha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52",
+      "bytes": 22095,
+      "readFromCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701"
+    },
+    {
+      "path": "scripts/lib/delivery-policy.mjs",
+      "sha256": "f98c2f8a03946c8e21d1c0ecfbf4c744935b75fe6ca3b142ef6060dfe7f5df52",
+      "bytes": 14546,
+      "readFromCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701"
+    },
+    {
+      "path": "delivery/evidence/arch02-orchestration-draft-e482232/repair-review.json",
+      "sha256": "4ebd362588f4e9f92ce25a5865e269a9849a99bd7907f0eae311bc01b518d17b",
+      "bytes": 5987,
+      "readFromCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701"
+    },
+    {
+      "path": "delivery/evidence/arch02-orchestration-draft-e482232/repair-helper-checks.json",
+      "sha256": "539515b1a9dd748131eeb50d21102bee07c7318d7af1728b3517bf07c589092e",
+      "bytes": 1421,
+      "readFromCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701"
+    },
+    {
+      "path": "delivery/evidence/canvas-arch02-integration-foundation-first.txt",
+      "sha256": "7a088fd6682b9bd2d68ca6b59cd7b33ec0534abb27a1172bef2412772d2c5fda",
+      "bytes": 2590,
+      "readFromCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701"
+    },
+    {
+      "path": "delivery/evidence/canvas-arch02-integration-foundation-after.txt",
+      "sha256": "4571ce8ca0ec7a9e3cb4e78e24dae94f2f7d37f4bd4688bddff639050d37eb1d",
+      "bytes": 7015,
+      "readFromCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701"
+    },
+    {
+      "path": "/workspace/canvas-ide-integration/.local/arch02-build-8a742ec/result.json",
+      "sha256": "cb1c6fe7043357fcbea5c0371da9e7e78181a2621adc28485b4a24e83f3c9d29",
+      "bytes": 24517
+    },
+    {
+      "path": "/workspace/canvas-ide-integration/.local/arch02-build-8a742ec/source-manifest.json",
+      "sha256": "ff86cf42c68a887a956de248bacd821851dda8b815acc92c8db1f7d31bd7d0e0",
+      "bytes": 19026
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ece-image-cleanup.json",
+      "sha256": "4ea96a9eb45a17a39d2e6577754e5036d60ce482315d1245224a7a343abeca10",
+      "bytes": 2643
+    },
+    {
+      "path": "/tmp/canvas-arch02-stop-8a742ec.txt",
+      "sha256": "18e3c22a4f752ceea96ff8ae188b40465cf95ea5a131cfed07cde25ec22ea883",
+      "bytes": 151
+    },
+    {
+      "path": "/tmp/canvas-arch02-core-verification-8a742ec.json",
+      "sha256": "44df5d9181c06fbc1f9cac10e518866a3e5f6b745c9de327cc87d4db61c37804",
+      "bytes": 4796
+    },
+    {
+      "path": "/tmp/canvas-arch02-core-verification-8a742ec-count-correction.json",
+      "sha256": "b929a2f7de61b4de4f4991998cface254deb508b8fb154deaf136c0806e5e26d",
+      "bytes": 1377
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/report.json",
+      "sha256": "5f6b3f5953238d8df1c92881187b9e8748262374177d82dc300942bdf7c3ac92",
+      "bytes": 10812
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run2/report.json",
+      "sha256": "614ee3d3481bfa521d10353661dcbbfce19684fe12f7b2fb8578b7f3121db141",
+      "bytes": 13321
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run3/report.json",
+      "sha256": "ee76e6987c7680ea251931044012e153a83f44744c3c836ce06079bd4aafd3b4",
+      "bytes": 11987
+    }
+  ],
+  "limits": [
+    "No Docker/PostgreSQL/browser operation; no repository or Q-fixture mutation.",
+    "Actual runtime facts come from retained independent Q records, not new runtime execution by this reviewer.",
+    "New executed checks: exact Git archive artifact verification, committed build-input byte/path verification, and pure injected-helper name/ID negative probe.",
+    "The BUG035 root repair and Q scratch-resource verification are separate follow-up work, not asserted complete here.",
+    "No architecture proof, production deployment or provider acceptance inferred."
+  ]
+}

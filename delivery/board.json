@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 64,
+  "revision": 65,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:14:47.110129+00:00",
+    "updatedAt": "2026-11-27T22:15:15.633181+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted, including real Theia routing and the source-v2 contract. Collaborative source is building; real concurrent typing and save passed, formatter and model-reference defects require repair. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -490,7 +490,9 @@
         "EV-BUG-047-initial-8a742ec",
         "EV-ARCH02-native-core-8a742ec",
         "EV-BUG-045-verification-9bfbd15",
-        "EV-ARCH02-adapter-component-repairs-f82f5d3"
+        "EV-ARCH02-adapter-component-repairs-f82f5d3",
+        "EV-BUG-041-verification-8a742ec",
+        "EV-BUG-035-name-id-initial-8a742ec"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -3436,12 +3438,16 @@
         "Mismatch ID/name/proof/run/role labels and require cleanup refusal; no broad prune."
       ],
       "expected": "Reconcile actual exact-run fixed-role resources and recorded state before cleanup; tolerate already-absent recorded objects; retain mismatch refusals and final exact-label absence evidence.",
-      "observed": "Resource creation and state persistence are separate; an owned container/network/volume created before a failed state write is absent from stop traversal. Conversely, rm may succeed before removedAt persistence; a subsequent stop throws at inspect of the already-removed resource and never cleans remaining owned resources.",
+      "observed": "Resource creation and state persistence are separate; an owned container/network/volume created before a failed state write is absent from stop traversal. Conversely, rm may succeed before removedAt persistence; a subsequent stop throws at inspect of the already-removed resource and never cleans remaining owned resources. Additional independent helper probe at8a742ec: a recorded ID renamed away from the fixed name is accepted when another same-label object occupies that name. Actual Name was not compared.",
       "failureArtifacts": [
         "delivery/evidence/arch02-orchestration-draft-e482232/review.json",
-        "delivery/evidence/arch02-orchestration-draft-e482232/source-manifest.json"
+        "delivery/evidence/arch02-orchestration-draft-e482232/source-manifest.json",
+        "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-before.json",
+        "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-before.stdout.json"
       ],
-      "evidence": [],
+      "evidence": [
+        "EV-BUG-035-name-id-initial-8a742ec"
+      ],
       "blocks": [
         "ARCH-02"
       ],
@@ -3604,7 +3610,7 @@
       "title": "Committed gateway evidence omits ignored raw log artifacts",
       "severity": "S2",
       "owner": "L",
-      "status": "fixed_pending_verification",
+      "status": "closed",
       "affectedCommit": "91920472f63512b001af960002974c91ebf8eaa6",
       "sourceUncommitted": false,
       "environment": "Actual clean integration checkout; Node24.22.1 board artifact validation",
@@ -3616,13 +3622,21 @@
       "failureArtifacts": [
         "delivery/evidence/canvas-arch02-integration-foundation-first.txt"
       ],
-      "evidence": [],
+      "evidence": [
+        "EV-BUG-041-verification-8a742ec"
+      ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-041",
-      "fixCommit": null,
-      "verification": null
+      "fixCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "verification": {
+        "actor": "V",
+        "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+        "result": "passed",
+        "evidenceId": "EV-BUG-041-verification-8a742ec"
+      },
+      "closureBoundary": "Committed evidence portability only; independent archive check verifies original missing files and all referenced digests."
     },
     {
       "id": "BUG-042",
@@ -13394,6 +13408,78 @@
           "sha256": "86ed0bc92b72648ea3505a2f07755463d788050315ede47e0bf44766bb256fd2"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-041-verification-8a742ec",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-041",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "checks": [
+        "regression:BUG-041"
+      ],
+      "command": "Independent exact git archive of8a742ec, then archive-local verifyArtifacts against archived board and committed files",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Clean temporary Git archive;1649 evidence references /653 unique paths and all5 originally missing logs verified. No live/native architecture acceptance.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug041-regression-verification.json",
+          "sha256": "29c359bb57b32441c3230fd4b6e19ea430524fa32483da0673b85dbeb7114c1f"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug041-archive-check.json",
+          "sha256": "14986c3562d1a4bbe2283c2c9f2f9b34099f44ea4de99e4dc659c6281f1ada65"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug041-archive-check.stdout.json",
+          "sha256": "92e42098cb68de3708b4b8dad669003d091923b9aa3b7f175c8c234a869d5832"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-035-name-id-initial-8a742ec",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-035",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "checks": [
+        "regression:BUG-035-name-id"
+      ],
+      "command": "Independent exact source helper probe with same-run/proof/role name-ID collision",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Real orchestration helper bodies with injected read-only inventory/inspect/write callbacks. No Docker resources or actual cleanup operated.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-before.json",
+          "sha256": "0bff838b2b70a81011c9af4009929e6fdc0917288f607a438e2694840b12dbcc"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-before.stdout.json",
+          "sha256": "006c734be5af93f8ac82b2a05e51c0a2356ead068b9c041d3e98cce40b378348"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-probe.mjs",
+          "sha256": "780fa4492c44162d1f44a221e1f5929089655e7939e183ee5c3ae031946da1db"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/before/source-collaboration.mjs",
+          "sha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52"
+        }
+      ]
     }
   ],
   "history": [
@@ -13796,6 +13882,13 @@
       "action": "component_repairs_reviewed",
       "cardId": "ARCH-02",
       "reason": "V independently approved045/046/047 bounded repairs. Native046/047 remain pending browser verification. Clarify formatter propagation follows the pre-existing oracle: visible rejection and preserved source, with the expected rejected command retained rather than silently swallowed."
+    },
+    {
+      "at": "2026-11-27T22:15:15.633181+00:00",
+      "actor": "L",
+      "action": "regression_review_recorded",
+      "cardId": "ARCH-02",
+      "reason": "CloseBUG-041 at clean committed artifact boundary; preserve additionalBUG-035 name-ID mismatch before root repair. Runtime cleanup and DB-role checks remain pending."
     }
   ]
 }

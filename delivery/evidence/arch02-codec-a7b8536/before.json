@@ -1,0 +1,554 @@
+{
+  "phase": "before",
+  "commit": "94e7ef00abed745074f0dfdb02b02576a0379900",
+  "reviewer": "V",
+  "boundary": "Actual committed shared codecs using installed Yjs13.6.33. No source service, transport, database or editor/runtime qualification.",
+  "moduleSha256": "2ecbf2d6b7214c2db745a793ccb738382c01c4a610e36e91fbfa9fcc09c75345",
+  "cases": [
+    {
+      "name": "valid_complete_page",
+      "expectedAccepted": true,
+      "accepted": true,
+      "passed": true,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "afterSequence": 0,
+        "throughSequence": 1,
+        "headRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        },
+        "commits": [
+          {
+            "schemaVersion": 2,
+            "receipt": {
+              "operationId": "operation-1",
+              "revision": {
+                "id": "revision-1",
+                "scope": {
+                  "tenantId": "tenant",
+                  "roomId": "room",
+                  "workspaceId": "workspace"
+                },
+                "sequence": 1,
+                "writerEpoch": 1
+              },
+              "durability": "committed"
+            },
+            "update": "AAA=",
+            "files": [],
+            "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "valid_truncated_page",
+      "expectedAccepted": true,
+      "accepted": true,
+      "passed": true,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "afterSequence": 0,
+        "throughSequence": 1,
+        "headRevision": {
+          "id": "revision-2",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 2,
+          "writerEpoch": 1
+        },
+        "commits": [
+          {
+            "schemaVersion": 2,
+            "receipt": {
+              "operationId": "operation-1",
+              "revision": {
+                "id": "revision-1",
+                "scope": {
+                  "tenantId": "tenant",
+                  "roomId": "room",
+                  "workspaceId": "workspace"
+                },
+                "sequence": 1,
+                "writerEpoch": 1
+              },
+              "durability": "committed"
+            },
+            "update": "AAA=",
+            "files": [],
+            "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "valid_historical_projection",
+      "expectedAccepted": true,
+      "accepted": true,
+      "passed": true,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "sourceRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        },
+        "state": "pending",
+        "acknowledgment": {
+          "schemaVersion": 2,
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "revision": {
+            "id": "genesis",
+            "scope": {
+              "tenantId": "tenant",
+              "roomId": "room",
+              "workspaceId": "workspace"
+            },
+            "sequence": 0,
+            "writerEpoch": 1
+          },
+          "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4",
+          "state": "projected"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "valid_ready_projection",
+      "expectedAccepted": true,
+      "accepted": true,
+      "passed": true,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "sourceRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        },
+        "state": "ready",
+        "acknowledgment": {
+          "schemaVersion": 2,
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "revision": {
+            "id": "revision-1",
+            "scope": {
+              "tenantId": "tenant",
+              "roomId": "room",
+              "workspaceId": "workspace"
+            },
+            "sequence": 1,
+            "writerEpoch": 1
+          },
+          "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4",
+          "state": "projected"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "tail_head_id_mismatch",
+      "expectedAccepted": false,
+      "accepted": true,
+      "passed": false,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "afterSequence": 0,
+        "throughSequence": 1,
+        "headRevision": {
+          "id": "other-revision",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        },
+        "commits": [
+          {
+            "schemaVersion": 2,
+            "receipt": {
+              "operationId": "operation-1",
+              "revision": {
+                "id": "revision-1",
+                "scope": {
+                  "tenantId": "tenant",
+                  "roomId": "room",
+                  "workspaceId": "workspace"
+                },
+                "sequence": 1,
+                "writerEpoch": 1
+              },
+              "durability": "committed"
+            },
+            "update": "AAA=",
+            "files": [],
+            "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "tail_head_writer_epoch_mismatch",
+      "expectedAccepted": false,
+      "accepted": true,
+      "passed": false,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "afterSequence": 0,
+        "throughSequence": 1,
+        "headRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 2
+        },
+        "commits": [
+          {
+            "schemaVersion": 2,
+            "receipt": {
+              "operationId": "operation-1",
+              "revision": {
+                "id": "revision-1",
+                "scope": {
+                  "tenantId": "tenant",
+                  "roomId": "room",
+                  "workspaceId": "workspace"
+                },
+                "sequence": 1,
+                "writerEpoch": 1
+              },
+              "durability": "committed"
+            },
+            "update": "AAA=",
+            "files": [],
+            "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "truncated_head_reuses_earlier_revision_id",
+      "expectedAccepted": false,
+      "accepted": true,
+      "passed": false,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "afterSequence": 0,
+        "throughSequence": 1,
+        "headRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 2,
+          "writerEpoch": 1
+        },
+        "commits": [
+          {
+            "schemaVersion": 2,
+            "receipt": {
+              "operationId": "operation-1",
+              "revision": {
+                "id": "revision-1",
+                "scope": {
+                  "tenantId": "tenant",
+                  "roomId": "room",
+                  "workspaceId": "workspace"
+                },
+                "sequence": 1,
+                "writerEpoch": 1
+              },
+              "durability": "committed"
+            },
+            "update": "AAA=",
+            "files": [],
+            "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "name": "projection_ack_from_future_sequence",
+      "expectedAccepted": false,
+      "accepted": true,
+      "passed": false,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "sourceRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        },
+        "state": "pending",
+        "acknowledgment": {
+          "schemaVersion": 2,
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "revision": {
+            "id": "future-revision",
+            "scope": {
+              "tenantId": "tenant",
+              "roomId": "room",
+              "workspaceId": "workspace"
+            },
+            "sequence": 2,
+            "writerEpoch": 1
+          },
+          "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4",
+          "state": "projected"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "projection_same_sequence_wrong_id",
+      "expectedAccepted": false,
+      "accepted": true,
+      "passed": false,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "sourceRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        },
+        "state": "pending",
+        "acknowledgment": {
+          "schemaVersion": 2,
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "revision": {
+            "id": "other-revision",
+            "scope": {
+              "tenantId": "tenant",
+              "roomId": "room",
+              "workspaceId": "workspace"
+            },
+            "sequence": 1,
+            "writerEpoch": 1
+          },
+          "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4",
+          "state": "projected"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "projection_same_sequence_wrong_epoch",
+      "expectedAccepted": false,
+      "accepted": true,
+      "passed": false,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "sourceRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        },
+        "state": "pending",
+        "acknowledgment": {
+          "schemaVersion": 2,
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "revision": {
+            "id": "revision-1",
+            "scope": {
+              "tenantId": "tenant",
+              "roomId": "room",
+              "workspaceId": "workspace"
+            },
+            "sequence": 1,
+            "writerEpoch": 2
+          },
+          "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4",
+          "state": "projected"
+        }
+      },
+      "error": null
+    },
+    {
+      "name": "projection_older_ack_reuses_current_revision_id",
+      "expectedAccepted": false,
+      "accepted": true,
+      "passed": false,
+      "input": {
+        "schemaVersion": 2,
+        "scope": {
+          "tenantId": "tenant",
+          "roomId": "room",
+          "workspaceId": "workspace"
+        },
+        "sourceRevision": {
+          "id": "revision-1",
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        },
+        "state": "pending",
+        "acknowledgment": {
+          "schemaVersion": 2,
+          "scope": {
+            "tenantId": "tenant",
+            "roomId": "room",
+            "workspaceId": "workspace"
+          },
+          "revision": {
+            "id": "revision-1",
+            "scope": {
+              "tenantId": "tenant",
+              "roomId": "room",
+              "workspaceId": "workspace"
+            },
+            "sequence": 0,
+            "writerEpoch": 1
+          },
+          "manifestHash": "3258cc4a9b62d700d83f5c7d928fb11f0f1914f3f674b6a6c0c61a42cfb3b9e4",
+          "state": "projected"
+        }
+      },
+      "error": null
+    }
+  ],
+  "byteChecks": [
+    {
+      "name": "literal_BOM_astral_CRLF_bytes",
+      "passed": true
+    },
+    {
+      "name": "literal_LF_without_BOM",
+      "passed": true
+    },
+    {
+      "name": "BOM_only_with_explicit_CRLF_policy",
+      "passed": true
+    }
+  ],
+  "failed": [
+    "tail_head_id_mismatch",
+    "tail_head_writer_epoch_mismatch",
+    "truncated_head_reuses_earlier_revision_id",
+    "projection_ack_from_future_sequence",
+    "projection_same_sequence_wrong_id",
+    "projection_same_sequence_wrong_epoch",
+    "projection_older_ack_reuses_current_revision_id"
+  ],
+  "passed": false
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "reviewedAt": "2026-11-27T20:11:57.757692+00:00",
+  "scope": "Preliminary ARCH02 review of committed packages/source-runtime only. Source service and Theia adapter implementation were not reviewed or qualified.",
+  "initialCommit": "94e7ef00abed745074f0dfdb02b02576a0379900",
+  "reviewedCommit": "a7b85368adf7a6bdec74ba47662960f49c1d0e3b",
+  "decision": "no_blocking_findings_in_fixed_shared_checkpoint",
+  "architectureGatePassed": false,
+  "bug": {
+    "id": "BUG-024",
+    "originalStatus": "independently_reproduced",
+    "fixedStatus": "independently_verified_at_shared_codec_boundary",
+    "originalLocation": "packages/source-runtime/index.js:130-136 and153-159 at94e7ef0",
+    "description": "Page scopes and sequences were internally plausible while revision ID/epoch contradicted the declared head, and historical projection acknowledgments could come from a future or contradictory revision.",
+    "actualBeforeResult": "Seven malformed identity cases were accepted; the independent regression command exited1.",
+    "actualAfterResult": "The same unchanged probe rejects all seven malformed cases at a7b8536; four valid controls remain accepted and command exits0.",
+    "cases": [
+      "tail_head_id_mismatch",
+      "tail_head_writer_epoch_mismatch",
+      "truncated_head_reuses_earlier_revision_id",
+      "projection_ack_from_future_sequence",
+      "projection_same_sequence_wrong_id",
+      "projection_same_sequence_wrong_epoch",
+      "projection_older_ack_reuses_current_revision_id"
+    ],
+    "fixAssessment": "Full tail/head revision equality is required at the observed head; a truncated head cannot reuse an earlier returned revision ID. Projection acknowledgments cannot be future, differ in identity at equal sequence, or reuse the current source revision ID at an older sequence."
+  },
+  "actualCommands": [
+    {
+      "command": "node /tmp/canvas-source-runtime-review-94e7ef0/probe.mjs before",
+      "exitCode": 1,
+      "result": "4 valid controls pass;7 malformed identity cases fail rejection requirements;3 independent literal byte fixtures pass."
+    },
+    {
+      "command": "node /tmp/canvas-source-runtime-review-94e7ef0/probe.mjs after",
+      "exitCode": 0,
+      "result": "11 identity cases and3 independent literal byte fixtures pass."
+    },
+    {
+      "command": "node --test --test-isolation=none /tmp/canvas-source-runtime-review-94e7ef0/before/test/runtime.test.mjs",
+      "exitCode": 0,
+      "result": "6/6 existing package tests pass, demonstrating the original coverage gap."
+    },
+    {
+      "command": "node --test --test-isolation=none /tmp/canvas-source-runtime-review-94e7ef0/after/test/runtime.test.mjs",
+      "exitCode": 0,
+      "result": "6/6 package tests including added identity assertions pass."
+    }
+  ],
+  "otherReview": {
+    "byteFormats": "No concrete format defect found. Independent fixtures use literal UTF8 bytes for BOM+astral+CRLF, astral LF without BOM, and BOM-only with explicit CRLF policy; decoded metadata and rendered bytes matched literal expectations.",
+    "canonicalization": "Request/hash shapes reject unsupported authority fields and preserve operation ordering; preconditions are canonically sorted. No runtime source-authority authorization inferred.",
+    "moduleBoundary": "The additional Y re-export references the same imported module and declaration; it does not itself create a second Yjs runtime. Actual Theia bundle singleton qualification remains pending."
+  },
+  "limitations": [
+    "Shape decoding intentionally does not verify manifest hashes, Yjs update semantics, source permissions or durable storage.",
+    "Consumers must compare requested cursor/scope and known contiguous history, validate hashes/update-manifest consistency, and detect cross-page conflicts before application.",
+    "HTTP and encoded page-size limits must be enforced by transport/source admission; this checkpoint is not a proof of those paths.",
+    "No container, service, database, browser or provider operation was performed. No tracked file or delivery board was modified.",
+    "Fixed commit is a preliminary source checkpoint, not integrated ARCH02 acceptance; later independent integrated review/verification remains required."
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/canvas-source-runtime-review-94e7ef0/probe.mjs",
+      "sha256": "8244efef53ddb92c15e46e428c050851576f9a4e16e0f5c4fb996cb67744b554"
+    },
+    {
+      "path": "/tmp/canvas-source-runtime-review-94e7ef0/before.json",
+      "sha256": "9c40399ca473035bc957dec6c792926d03ae461bd54df7dfdea4c2df2f269ae3"
+    },
+    {
+      "path": "/tmp/canvas-source-runtime-review-94e7ef0/after.json",
+      "sha256": "678951251991ededbe939a3f1884e6a8f8074865c8f663c7df45d8d0eebf7e3b"
+    },
+    {
+      "path": "/tmp/canvas-source-runtime-review-94e7ef0/before/index.js",
+      "sha256": "2ecbf2d6b7214c2db745a793ccb738382c01c4a610e36e91fbfa9fcc09c75345"
+    },
+    {
+      "path": "/tmp/canvas-source-runtime-review-94e7ef0/after/index.js",
+      "sha256": "d826d26db9f10671ed4afd5f1655366830cf891b3cd518fb34c716599d8c5e27"
+    },
+    {
+      "path": "/tmp/canvas-source-runtime-review-94e7ef0/before/test/runtime.test.mjs",
+      "sha256": "a8b5036f32383e68df8065804c26375bca81d9218696cc6650df53b3a84d9008"
+    },
+    {
+      "path": "/tmp/canvas-source-runtime-review-94e7ef0/after/test/runtime.test.mjs",
+      "sha256": "6268d7e6eaa764cbc2d6cb9352878f5e748da531d26bdd09b8cdb68e428f6742"
+    }
+  ],
+  "provenance": "Both module snapshots were extracted directly from the named Git commits. Before index.js was additionally byte-compared with the frozen root-applied orchestration copy. Execution used the installed real Yjs13.6.33 dependency via a temporary node_modules symlink; no dependency installation or source edit was performed."
+}

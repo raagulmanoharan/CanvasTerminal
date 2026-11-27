@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 50,
+  "revision": 51,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T19:57:23.912Z",
+    "updatedAt": "2026-11-27T20:21:52.859Z",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -496,7 +496,8 @@
         "proofs/source-collaboration/",
         "scripts/proofs/source-collaboration*",
         "docs/proofs/ARCH-02*",
-        "package.json"
+        "package.json",
+        "packages/contracts/package.json"
       ],
       "blocked": null,
       "review": null,
@@ -3051,6 +3052,67 @@
         "result": "passed",
         "evidenceId": "EV-BUG-023-verification-8974faf"
       }
+    },
+    {
+      "id": "BUG-024",
+      "title": "Shared codec accepts contradictory replay and projection revision identities",
+      "severity": "S1",
+      "owner": "F",
+      "status": "closed",
+      "affectedCommit": "94e7ef00abed745074f0dfdb02b02576a0379900",
+      "sourceUncommitted": false,
+      "environment": "Independent V execution of exact committed module snapshots with actual Yjs13.6.33; no service/database/browser proof",
+      "reproductionSteps": [
+        "Decode a page whose last receipt and declared head have equal scope/sequence but different revision ID or writer epoch.",
+        "Decode future, equal-sequence conflicting, or older reused-ID projection acknowledgments."
+      ],
+      "expected": "Contradictory revision identities are rejected before application.",
+      "observed": "All7 malformed cases were accepted in the first checkpoint despite6existing package tests passing. The unchanged independent probe rejects all7 after the fix, preserving4valid controls and3literal byte fixtures.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-codec-a7b8536/before.json",
+        "delivery/evidence/arch02-codec-a7b8536/review.json"
+      ],
+      "evidence": [
+        "EV-BUG-024-verification-a7b8536"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-024",
+      "fixCommit": "a7b85368adf7a6bdec74ba47662960f49c1d0e3b",
+      "verification": {
+        "actor": "V",
+        "commit": "a7b85368adf7a6bdec74ba47662960f49c1d0e3b",
+        "result": "passed",
+        "evidenceId": "EV-BUG-024-verification-a7b8536"
+      }
+    },
+    {
+      "id": "BUG-025",
+      "title": "Proof gateway admitted viewers to the native executable workbench",
+      "severity": "S1",
+      "owner": "L",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "b1fa38c5bae0199d317d124868cb39a02cec581d",
+      "sourceUncommitted": true,
+      "affectedSourceSha256": "54436f162811026789bd89e1380537ca4a8c653286bda95e6a1db1932e31a71f",
+      "environment": "Real local HTTP proxy against authenticated upstream fixtures; actual viewer PTY execution was not performed",
+      "reproductionSteps": [
+        "Return a valid viewer session from source introspection and request the native workbench route."
+      ],
+      "expected": "Viewers cannot use native Theia process/PTY capabilities; source reads remain permitted.",
+      "observed": "Initial gateway returned200 and forwarded the viewer request. Corrected gateway rejects native HTTP/WS and closes native streams on downgrade; component checks now pass, integrated verification pending.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-arch02-gateway-viewer-before.txt",
+        "delivery/evidence/canvas-arch02-gateway-viewer-before-sha.txt"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-025",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -9874,6 +9936,93 @@
           "sha256": "c272a18ead9659f1638252889f844eda917d0cbf05205d3681b24882296dc612"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-024-verification-a7b8536",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-024",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "a7b85368adf7a6bdec74ba47662960f49c1d0e3b",
+      "checks": [
+        "regression:BUG-024"
+      ],
+      "command": "Independent unchanged probe against exact before/after Git module archives; actual commands and hashes in review.json",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Independent V execution of exact committed module snapshots with actual Yjs13.6.33; no service/database/browser proof",
+      "sourceDirty": false,
+      "sourceMode": "Exact committed module archives; not an acceptance claim about the evolving full worktree",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/after/README.md",
+          "sha256": "895385e889d8c180e3a30339fe502bb6c0ff8b8bcb13ab3a59218657f7975e9b"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/after/index.d.ts",
+          "sha256": "c378ecb9beff144ba960c5e59c93b842e2cd6ba1534e47f865efb6a58d811699"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/after/index.js",
+          "sha256": "d826d26db9f10671ed4afd5f1655366830cf891b3cd518fb34c716599d8c5e27"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/after/package-lock.json",
+          "sha256": "9c1ce255e22f7d9f8a10600bd4b45dbc416cbbef19d4021dffaf2190ea4b607a"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/after/package.json",
+          "sha256": "21a60b8a5af350480cb84cc80228859a4ff625c5c9b0ec50e3851ef6976aeb83"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/after/test/runtime.test.mjs",
+          "sha256": "6268d7e6eaa764cbc2d6cb9352878f5e748da531d26bdd09b8cdb68e428f6742"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/after.json",
+          "sha256": "678951251991ededbe939a3f1884e6a8f8074865c8f663c7df45d8d0eebf7e3b"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/before/README.md",
+          "sha256": "895385e889d8c180e3a30339fe502bb6c0ff8b8bcb13ab3a59218657f7975e9b"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/before/index.d.ts",
+          "sha256": "41d9e3a5ce46f34d30469d96af7c416eff992c43b440ac73a5796a9f95de95a0"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/before/index.js",
+          "sha256": "2ecbf2d6b7214c2db745a793ccb738382c01c4a610e36e91fbfa9fcc09c75345"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/before/package-lock.json",
+          "sha256": "9c1ce255e22f7d9f8a10600bd4b45dbc416cbbef19d4021dffaf2190ea4b607a"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/before/package.json",
+          "sha256": "21a60b8a5af350480cb84cc80228859a4ff625c5c9b0ec50e3851ef6976aeb83"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/before/test/runtime.test.mjs",
+          "sha256": "a8b5036f32383e68df8065804c26375bca81d9218696cc6650df53b3a84d9008"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/before.json",
+          "sha256": "9c40399ca473035bc957dec6c792926d03ae461bd54df7dfdea4c2df2f269ae3"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/probe.mjs",
+          "sha256": "8244efef53ddb92c15e46e428c050851576f9a4e16e0f5c4fb996cb67744b554"
+        },
+        {
+          "path": "delivery/evidence/arch02-codec-a7b8536/review.json",
+          "sha256": "6cfbed08346bf66d3dbcab32a1cbdcbe47e40184d11d4e78fa7abfe0c3774fe3"
+        }
+      ]
     }
   ],
   "history": [
@@ -10178,6 +10327,13 @@
       "from": "ready",
       "to": "building",
       "reason": "Assign F real source service and I pinned Theia adapters; independent acceptance remains pending"
+    },
+    {
+      "at": "2026-11-27T20:21:52.859Z",
+      "actor": "L",
+      "action": "bugs_recorded",
+      "cardId": "ARCH-02",
+      "reason": "BUG-024 independently fixed at shared codec boundary; BUG-025 gateway component fix awaits integrated verification. No architecture gate passed."
     }
   ]
 }

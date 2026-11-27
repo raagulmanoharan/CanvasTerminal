@@ -70,10 +70,29 @@ await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/common/mode
 });
 await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/common/model/textModel.d.ts', r => r('    private readonly _eventEmitter;', '    private readonly _eventEmitter;\n    beginCanvasSourceUpdate(): () => void;'));
 await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/format/browser/format.js', r => {
-  r('    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits', '    const canvasFormat = model.canvasSourceAdapter?.beginFormat(provider);\n    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits');
-  r('const rawEdits = await provider.provideDocumentFormattingEdits(model, model.getFormattingOptions(), cts.token);', 'const rawEdits = await provider.provideDocumentFormattingEdits(model, model.getFormattingOptions(), cts.token);\n        if (canvasFormat) await model.canvasSourceAdapter.formatResponse(canvasFormat, rawEdits);');
-  r('edits = await workerService.computeMoreMinimalEdits(model.uri, rawEdits);\n        if (cts.token.isCancellationRequested) {\n            return true;', "edits = await workerService.computeMoreMinimalEdits(model.uri, rawEdits);\n        if (cts.token.isCancellationRequested) {\n            if (canvasFormat) throw new Error('stale_source: formatter result was cancelled after a model change');\n            return true;");
-  r('    if (!edits || edits.length === 0) {\n        return false;\n    }\n    if (isCodeEditor(editorOrModel)) {', '    if (!edits || edits.length === 0) {\n        return false;\n    }\n    if (canvasFormat) {\n        await model.canvasSourceAdapter.applyFormat(edits, canvasFormat);\n        return true;\n    }\n    if (isCodeEditor(editorOrModel)) {');
+  r('    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits', `    const sourceAdapter = model.canvasSourceAdapter;
+    if (sourceAdapter) {
+        try {
+            const canvasFormat = sourceAdapter.beginFormat(provider);
+            const rawEdits = await provider.provideDocumentFormattingEdits(model, model.getFormattingOptions(), cts.token);
+            await sourceAdapter.formatResponse(canvasFormat, rawEdits);
+            const edits = await workerService.computeMoreMinimalEdits(model.uri, rawEdits);
+            if (cts.token.isCancellationRequested) {
+                throw Object.assign(new Error('stale_source: formatter result was cancelled after a model change'), { code: 'stale_source' });
+            }
+            if (!edits || edits.length === 0) return false;
+            await sourceAdapter.applyFormat(edits, canvasFormat);
+            return true;
+        } catch (error) {
+            sourceAdapter.reportFormat(error);
+            throw error;
+        } finally {
+            cts.dispose();
+        }
+    }
+    let edits;
+    try {
+        const rawEdits = await provider.provideDocumentFormattingEdits`);
 });
 await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/format/browser/formattingEdit.js', r => {
   r('    static execute(editor, _edits, addUndoStops) {', "    static execute(editor, _edits, addUndoStops) {\n        if (editor.getModel()?.canvasSourceAdapter) throw new Error('unsupported_writer: only the guarded whole-document formatter is admitted');");

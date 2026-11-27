@@ -92,6 +92,7 @@ export class SourceBinding {
       history: direction => this.history.perform(direction).catch(error => this.report(error)),
       beginFormat: provider => this.beginFormat(provider),
       formatResponse: (token, edits) => this.formatResponse(token, edits),
+      reportFormat: error => this.report(error),
       beforeWidgetInit: () => this.beforeWidgetInit(),
       applyFormat: (edits, token) => this.applyFormat(edits, token),
     };
@@ -102,7 +103,11 @@ export class SourceBinding {
     this.disposal = model.onWillDispose(() => { this.disposed = true; this.attachment.dispose(); });
     this.refreshDirty();
   }
-  report(error) { this.messages?.error(error.message); this.session.notify('writer-rejected', { code: error.code ?? 'unsupported_writer', fileId: this.fileId }); }
+  report(error) {
+    // MessageService resolves when a notification is dismissed; rejection must not wait for it.
+    this.messages?.error(error?.message ?? String(error));
+    this.session.notify('writer-rejected', { code: error?.code ?? 'unsupported_writer', fileId: this.fileId });
+  }
   async beforeWidgetInit() {
     const native = this.model.textEditorModel;
     this.assertCurrentWidgetModel(native);

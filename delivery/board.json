@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 59,
+  "revision": 60,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:00:41.777622+00:00",
+    "updatedAt": "2026-11-27T22:01:49.858828+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted, including real Theia routing and the source-v2 contract. Collaborative source is building; real concurrent typing and save passed, formatter and model-reference defects require repair. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -484,7 +484,9 @@
         "EV-arch02-build-0ecec03",
         "EV-ARCH02-foundation-check-7a79360",
         "EV-BUG-045-initial-2399371",
-        "EV-BUG-046-initial-8a742ec"
+        "EV-BUG-046-initial-8a742ec",
+        "EV-arch02-build-8a742ec",
+        "EV-ARCH02-foundation-check-8a742ec"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -12460,6 +12462,92 @@
           "sha256": "8ee8063b1dbce20fb674d39bae4e2ed2fc2f9a775ec32153fe1bc62f9ea55472"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-arch02-build-8a742ec",
+      "checks": [
+        "build:ARCH-02"
+      ],
+      "command": "node scripts/proofs/source-collaboration-build.mjs .local/arch02-build-8a742ec",
+      "environment": "Docker BuildKit on Linux amd64, VFS storage; exact clean Git archive, three immutable images, TLS trust mounts. Build only; no runtime acceptance.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/result.json",
+          "sha256": "cb1c6fe7043357fcbea5c0371da9e7e78181a2621adc28485b4a24e83f3c9d29"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/source-manifest.json",
+          "sha256": "ff86cf42c68a887a956de248bacd821851dda8b815acc92c8db1f7d31bd7d0e0"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/source.log",
+          "sha256": "a6494974e457a667d320436de09ec6d568311669a095c4514df8c6fb8460e91c"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/theia.log",
+          "sha256": "b328cba9dee6d964d7c2d33bcc39df4aa5bc50269cb3704f4d472906e91ed5d9"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/gateway.log",
+          "sha256": "c5d94526fb54b687b8b3a0a9e07366150bfb1afa6dc0b102584aca8b548f3c2b"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/Dockerfile.source.used",
+          "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/Dockerfile.source.ignore.used",
+          "sha256": "8843559f22f679383f61934fadf09bb48220377fe9b78082788bb1d7da741f57"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/Dockerfile.theia.used",
+          "sha256": "cb7b490e74739d47a12f8ad8bc50b068de489ae00cfe7431aec6ec146c2d9744"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/Dockerfile.theia.ignore.used",
+          "sha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/Dockerfile.gateway.used",
+          "sha256": "0c5d331a609a5d304d9138bef50c7d712961a8e127f9acee6a3516ad418f1264"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-ARCH02-foundation-check-8a742ec",
+      "checks": [
+        "foundation:ARCH-02"
+      ],
+      "command": "npm run check",
+      "environment": "Node24.22.1; board artifact validation, eval catalog, contracts typecheck,73 foundation tests and delivery build. No native/source acceptance claim.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-8a742ec/foundation-check.txt",
+          "sha256": "cd967b3880c732dcce4c9a8e866ea6b0588c93598354f5e79e0d2cbdb983a032"
+        }
+      ]
     }
   ],
   "history": [
@@ -12827,6 +12915,13 @@
       "action": "bugs_recorded",
       "cardId": "ARCH-02",
       "reason": "Preserve independent BUG-045 method-boundary failure and BUG-046 actual native formatter error-delivery failure. Stop dependent acceptance until repairs; no gate advancement."
+    },
+    {
+      "at": "2026-11-27T22:01:49.858828+00:00",
+      "actor": "L",
+      "action": "check_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Retain exact8a742ec three-image build and foundation checks independently of subsequent native writer failure; do not advance acceptance."
     }
   ]
 }

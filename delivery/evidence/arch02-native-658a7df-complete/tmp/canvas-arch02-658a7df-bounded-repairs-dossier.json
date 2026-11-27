@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+  "runId": "arch02-4495a77368",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:db354a5ea46abb1cd870fe53c7e60e14a63b9a7988d2f5149a14c00d4c4a9168",
+      "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "contextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:5fa8b62345c4a573accab20d0c2fb4d5abdab29d4db20b075cd37e753563f4da",
+      "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "contextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:b102fd219dbd1f295a0333f9772dc1d49b2ce3770f925a32049baf10a8aea129",
+      "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "contextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01"
+    }
+  },
+  "sourceContextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01",
+  "runnerSha256": "2c14868345fd9548198caa33b3f314f03d116e51bfe1440b68ec731c3c207537",
+  "sourceDirty": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "result": "bounded_subcase_observations",
+  "BUG049": {
+    "result": "original_committed_own_delete_quarantine_not_reproduced",
+    "observation": "Actual supported create/text/rename/delete transaction committed once at head21. Both clients have empty pending, draft null and fault null, removed deleted binding/URI, complete native/plugin lifecycle tuple observations and matching authority/projection/mounted bytes.",
+    "limit": "A02-06 still failed on separately observed BUG-052; no full lifecycle or gate approval."
+  },
+  "BUG050": {
+    "result": "reviewed_original_disposal_encoding_errors_not_reproduced",
+    "observation": "Standalone rename preserves actual Y.Text/document/history Object.is and prior history description. Its immediate error check is empty. No Model is disposed or unknown document errors appear anywhere in this run.",
+    "limit": "A later native undo emits the separate BUG-052 visible-range error. Normal rename identity is a bounded after-observation, not proof that every native lifecycle path is correct."
+  },
+  "BUG051": {
+    "result": "not_run",
+    "reason": "A02-13 was not reached after A02-06 failed."
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/single-rename-identity-before.json",
+      "sha256": "2f908ee65ead884d5aa568750487e134869d767a5d2e616e8e7bc72dacb5f69f",
+      "bytes": 664
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/single-rename-identity-after.json",
+      "sha256": "3d8fcfa230a116f8f84fe57feb682ca9e256461ddb78a9f13127bd17ab3a9bfc",
+      "bytes": 665
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/single-rename-history-consistency.json",
+      "sha256": "06d2d3bc88a40b1cd08b7909a57a5941612699001913816ee4f56562e3cb3c41",
+      "bytes": 21363
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/lifecycle-before.json",
+      "sha256": "c8e5873ad25e7ecdc35e16cbd0fb646791f09aedc95a34ec161afecdf5dd650a",
+      "bytes": 91297
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/lifecycle-batch-result.json",
+      "sha256": "660d36fc46826357e2718ca44c2f930d1dae25bdd11d1c93884007ec21d471fb",
+      "bytes": 85943
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/lifecycle-batch-consistency.json",
+      "sha256": "913fd7a35a69ba8d3bdda2ecdbc028cfbd3c751868e85fbb686b5d269f00a99b",
+      "bytes": 26167
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/native-lifecycle-alice.json",
+      "sha256": "d01b36a988bd31de58fb6c50bd88451f27515bd828d976003ee7ab4ac091cdb0",
+      "bytes": 653
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/native-lifecycle-bob.json",
+      "sha256": "bb732918da3fe853e9a2e14e54d9bbacd9755105ca84b1fb128a343313173626",
+      "bytes": 653
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-alice-plugin-q_ed19d9ded160_alice_lifecycle.json",
+      "sha256": "e380cd0a1cc9ff075f33062769066685b268e47a68161cccb93cde12eff22687",
+      "bytes": 72228
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-bob-plugin-q_ed19d9ded160_bob_lifecycle.json",
+      "sha256": "07a9b6e4274e8b1519b2fdebc27e015350761d0d3dbe670173ea07a2f3f8feb9",
+      "bytes": 40595
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-alice-native.json",
+      "sha256": "54135ec3d55b9cee91a3ad6e5c8536ad7c646ba0c90ddd63c21fd44d91dae61c",
+      "bytes": 40808
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-bob-native.json",
+      "sha256": "c2e199356e8c5a5906476c78584c0904f15c093e9ff74fab7261be7f1890c006",
+      "bytes": 18356
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG052-artifact-map.json",
+      "sha256": "9a37442c5784585bc1e6b93c43b5fe34d87b29bb8e05803f2ff542abcbe62ec4",
+      "bytes": 13990
+    }
+  ]
+}

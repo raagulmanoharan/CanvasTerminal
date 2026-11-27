@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 78,
+  "revision": 79,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T23:37:49.969866+00:00",
+    "updatedAt": "2026-11-27T23:41:28.787211+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted. Repaired source passes native formatting, atomic text and structural state checks, but Undo exposed a native view-range error. Independent acceptance remains incomplete; live provider tests stay deferred.",
     "verifiedProductBuilds": 0,
@@ -515,7 +515,8 @@
         "EV-BUG-051-independent-component-6d5f7f7",
         "EV-ARCH02-build-658a7df",
         "EV-ARCH02-composition-658a7df",
-        "EV-BUG-052-native-initial-658a7df"
+        "EV-BUG-052-native-initial-658a7df",
+        "EV-ARCH02-native-core-658a7df"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -3938,7 +3939,8 @@
       "evidence": [
         "EV-BUG-049-native-initial-366910d",
         "EV-ARCH02-native-core-366910d",
-        "EV-BUG-049-independent-component-7c89215"
+        "EV-BUG-049-independent-component-7c89215",
+        "EV-ARCH02-native-core-658a7df"
       ],
       "blocks": [
         "ARCH-02"
@@ -3969,7 +3971,8 @@
       "evidence": [
         "EV-BUG-050-native-observation-366910d",
         "EV-BUG-050-native-diagnostic-366910d",
-        "EV-BUG-050-independent-component-8fc5426"
+        "EV-BUG-050-independent-component-8fc5426",
+        "EV-ARCH02-native-core-658a7df"
       ],
       "blocks": [
         "ARCH-02"
@@ -4001,7 +4004,8 @@
       ],
       "evidence": [
         "EV-BUG-051-component-before-7c89215",
-        "EV-BUG-051-independent-component-6d5f7f7"
+        "EV-BUG-051-independent-component-6d5f7f7",
+        "EV-ARCH02-native-core-658a7df"
       ],
       "blocks": [
         "ARCH-02"
@@ -4032,7 +4036,8 @@
         "delivery/evidence/arch02-bug052-initial-658a7df/tmp/canvas-arch02-independent-658a7df.mjs"
       ],
       "evidence": [
-        "EV-BUG-052-native-initial-658a7df"
+        "EV-BUG-052-native-initial-658a7df",
+        "EV-ARCH02-native-core-658a7df"
       ],
       "blocks": [
         "ARCH-02"
@@ -15298,6 +15303,70 @@
           "sha256": "2c14868345fd9548198caa33b3f314f03d116e51bfe1440b68ec731c3c207537"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH02-native-core-658a7df",
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "A02-00",
+        "A02-01",
+        "A02-02",
+        "A02-03",
+        "A02-04",
+        "A02-05",
+        "A02-06",
+        "regression:BUG-052"
+      ],
+      "command": "Frozen full native acceptance with exact exit recorder; no retries after observed error",
+      "environment": "Actual native save/formatting/atomic text pass. Rename then Undo emits BUG-052 before later structural batch, whose state/callback/projection assertions pass. Same-group error prevents06 pass. All21 commits/snapshot/projector/mounted bytes and draft/identity callbacks preserved.049/050 bounded after observations retained;051 native case unrun. Q released athead21; exact owned cleanup exited0.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/archive-index.json",
+          "sha256": "6ce8e93443bcae3e41120e7d8da2715ede4816e771b9d1675ebbabadd1a7b14b"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/tmp/canvas-arch02-658a7df-BUG052-dossier.json",
+          "sha256": "150e70c5fc7f337668d9d2df3af0f6d4fe4a07789adb7e1d97abdc5fe0a232c1"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/tmp/canvas-arch02-658a7df-authority-dossier.json",
+          "sha256": "9b941e50bc7da649fe30d8765b3d9bfbd6ba27a51f5910a6606b9bfa97debb58"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/tmp/canvas-arch02-658a7df-bounded-repairs-dossier.json",
+          "sha256": "b555d2ffb479fdc5c7fc8a280a0f10e55639ddfaeff87d70f6e6d342246fb986"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/tmp/canvas-arch02-658a7df-positive-dossier.json",
+          "sha256": "3f37fbcc6d5fe89f9164a5060b8b0425d2ef3d6eb1f6a05d4efc2796c5871800"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/tmp/canvas-arch02-658a7df-release.json",
+          "sha256": "bf36ea6dfa2d2c727450c3c52127dc900a349ba9e86bc6d6d2d71cbce4142207"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/tmp/canvas-arch02-BUG052-artifact-map.json",
+          "sha256": "9a37442c5784585bc1e6b93c43b5fe34d87b29bb8e05803f2ff542abcbe62ec4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/tmp/canvas-arch02-core-verification-658a7df.json",
+          "sha256": "396cd4c9fda877c410eac08a5101bd0835faddfb574e6837c076e5f6ad12a52c"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-658a7df-complete/tmp/canvas-arch02-stop-658a7df.txt",
+          "sha256": "79959291b848462e594ca1e83aaf6f334ff9503ab0d57c4d374895c967097318"
+        }
+      ]
     }
   ],
   "history": [
@@ -15798,6 +15867,13 @@
       "action": "native_undo_bug_recorded",
       "cardId": "ARCH-02",
       "reason": "Record distinct BUG-052 with timestamp-refined Undo trigger, preserve original accumulated-error assertion and command exit1. Stop dependent acceptance and return card to building."
+    },
+    {
+      "at": "2026-11-27T23:41:28.787211+00:00",
+      "actor": "L",
+      "action": "native_before_dossier_preserved",
+      "cardId": "ARCH-02",
+      "reason": "Preserve full658 failure/timing evidence and bounded earlier-repair observations. Q releases unchangedhead21; root captures final logs and removes exact owned fixture data. Source/images stay frozen for reproduction; no gate advances."
     }
   ]
 }

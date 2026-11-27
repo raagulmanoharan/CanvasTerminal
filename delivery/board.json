@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 56,
+  "revision": 57,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T21:31:27.606694+00:00",
+    "updatedAt": "2026-11-27T21:45:18.759633+00:00",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -3640,6 +3640,74 @@
         "evidenceId": "EV-BUG-042-verification-b90cade"
       },
       "closureBoundary": "Independently verified adapter library boundary; real two-browser integration remains pending."
+    },
+    {
+      "id": "BUG-043",
+      "title": "Compound EOL preflight loses the marker when its file is deleted",
+      "severity": "S1",
+      "owner": "I",
+      "status": "closed",
+      "affectedCommit": "9181e1bb8e8ae23466f3be123213980f83a83c40",
+      "sourceUncommitted": false,
+      "environment": "Exact adapter class and real pinned ResourceEdit/URI/Yjs/shared runtime; instrumented session upload/semantic calls. No live source or CAS writes.",
+      "reproductionSteps": [
+        "Exact adapter receives ResourceTextEdit(a,{eol:1}), ResourceFileEdit(a,undefined), optionally ResourceFileEdit(undefined,b,{contents}). EOL+delete returns applied and calls semantic(delete); adding create calls upload and semantic(delete+create). Standalone EOL and EOL+text rejection controls pass."
+      ],
+      "expected": "Track every existing-file EOL intent independently of final path survival and reject unsupported combinations before upload or append.",
+      "observed": "Compound EOL preflight derives intents only from surviving final paths. Deleting the same existing file removes its EOL intent from validation, allowing a supposedly rejected batch to upload a create blob and submit structural mutations.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-adapter-6ab2597/review-initial-9181e1b.json",
+        "delivery/evidence/arch02-adapter-6ab2597/compound-eol-before.json"
+      ],
+      "evidence": [
+        "EV-BUG-043-verification-6ab2597"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-043",
+      "fixCommit": "6ab2597296960da24444829b0f38f37ceebedf08",
+      "verification": {
+        "actor": "V",
+        "commit": "6ab2597296960da24444829b0f38f37ceebedf08",
+        "result": "passed",
+        "evidenceId": "EV-BUG-043-verification-6ab2597"
+      },
+      "closureBoundary": "Actual adapter classes/pinned libraries with independent unchanged assertions; real source/browser acceptance remains pending."
+    },
+    {
+      "id": "BUG-044",
+      "title": "Repeated quarantine overwrites the original unsaved draft",
+      "severity": "S1",
+      "owner": "I",
+      "status": "closed",
+      "affectedCommit": "9181e1bb8e8ae23466f3be123213980f83a83c40",
+      "sourceUncommitted": false,
+      "environment": "Exact session, FileHistory and SourcePublication classes with real pinned Yjs. No browser/service/SQL.",
+      "reproductionSteps": [
+        "Create real local Yjs text history and a pending edit in a file without an open model. Quarantine retains the complete original draft. Subsequent transportFailure(revoked) and fault calls overwrite it with committed base text, empty operations/history and null rejected identity."
+      ],
+      "expected": "Preserve the first retained draft idempotently across subsequent transport/publication failures; maintain visible read-only rejection state.",
+      "observed": "Repeated quarantine replaces the original unsaved draft after the optimistic replica has already been reset, losing unsaved text, operation/rejected identity and history.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-adapter-6ab2597/review-initial-9181e1b.json",
+        "delivery/evidence/arch02-adapter-6ab2597/repeated-quarantine-before.json"
+      ],
+      "evidence": [
+        "EV-BUG-044-verification-6ab2597"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-044",
+      "fixCommit": "6ab2597296960da24444829b0f38f37ceebedf08",
+      "verification": {
+        "actor": "V",
+        "commit": "6ab2597296960da24444829b0f38f37ceebedf08",
+        "result": "passed",
+        "evidenceId": "EV-BUG-044-verification-6ab2597"
+      },
+      "closureBoundary": "Actual adapter classes/pinned libraries with independent unchanged assertions; real source/browser acceptance remains pending."
     }
   ],
   "evidence": [
@@ -11697,6 +11765,531 @@
           "sha256": "4571ce8ca0ec7a9e3cb4e78e24dae94f2f7d37f4bd4688bddff639050d37eb1d"
         }
       ]
+    },
+    {
+      "id": "EV-BUG-043-verification-6ab2597",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-043",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "6ab2597296960da24444829b0f38f37ceebedf08",
+      "checks": [
+        "regression:BUG-043"
+      ],
+      "command": "Independent before/after adapter class probes and33 actual-class tests; reports preserve source hashes and original failures",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Exact adapter class and real pinned ResourceEdit/URI/Yjs/shared runtime; instrumented session upload/semantic calls. No live source or CAS writes.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/review-repair-6ab2597.json",
+          "sha256": "7597444ce42810274f3ff6a10594b070902ca61e298147a54f11667f4e9d402d"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-044-verification-6ab2597",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-044",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "6ab2597296960da24444829b0f38f37ceebedf08",
+      "checks": [
+        "regression:BUG-044"
+      ],
+      "command": "Independent before/after adapter class probes and33 actual-class tests; reports preserve source hashes and original failures",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Exact session, FileHistory and SourcePublication classes with real pinned Yjs. No browser/service/SQL.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/review-repair-6ab2597.json",
+          "sha256": "7597444ce42810274f3ff6a10594b070902ca61e298147a54f11667f4e9d402d"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH02-adapter-component-dossier-6ab2597",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "6ab2597296960da24444829b0f38f37ceebedf08",
+      "checks": [
+        "component:source-adapter"
+      ],
+      "command": "Exact9181 initial review plus6ab repaired review; independent library/config controls and before/after probes",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Pinned actual library classes, isolated real-code probes and read-only source review; no runtime architecture acceptance",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/compound-eol-after-6ab2597.json",
+          "sha256": "5a70d0fa8e42423295c390b9722d57d63054349a4f3ae45ad086fc0d73d8f083"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/compound-eol-before.json",
+          "sha256": "1c198f7eb038e87bc4c16f0d370381c7c91341df284bf85ed48dd5bf619bfac8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/compound-eol-probe-revision-aware.mjs",
+          "sha256": "ac266d485a0ad76dddbd7d89c39770ad985e145f00f8787ebc40b51fcfa1bffc"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/compound-eol-probe.mjs",
+          "sha256": "6478e9e29e6f6e7b169d9c5679fcc0cece57767341aab573372b3e4ef8f9a7a7"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/apps/theia/Dockerfile",
+          "sha256": "d0c73205d985787b46011c30e249906c8dcb62ddacaffef654cb2f21e91c58a0"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/apps/theia/Dockerfile.dockerignore",
+          "sha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/.gitignore",
+          "sha256": "bfb16fc2dc3b7f24e20981aa586e31d66293c81eb7c2e5d0a9bbb252b13c6271"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/package.json",
+          "sha256": "b14ef7694c0965df51a52916204e0a2f469f28c0560c78a063fa4ea42e3e505b"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/patches/NOTICE.md",
+          "sha256": "979ac08a39e3b5141eb78049293cb825932aae7260e7b8644efe8a979d8e393a"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/patches/apply.mjs",
+          "sha256": "798945c9e0723b01cf87fcd1b9e00a9d0cf9375a46035c7a2f5c505421570b22"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/patches/generate.mjs",
+          "sha256": "58db971fdc557ffb89ae4bff51d8b029b1b7e78c7d8d78be156ec2bc9c40a6f3"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/patches/manifest.json",
+          "sha256": "8161f64288c1c8f658ddad79dec1adc781f7453f27f8bbc99ea90e63e43d8479"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/patches/publication-receiver.js",
+          "sha256": "b34e33e430c8cbc65a847ea0049a2e0352b450d458c702cddf41ef6e235394c0"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/bulk.js",
+          "sha256": "e0c580eeff62e7e2e9aca4a1b322edc853dd41885a6f93c0f1b416f4f24df405"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/file-service.js",
+          "sha256": "c5d89e01bfddd3e2456b7f0f2eb1de6863a07320d0deab91902441dccba5dabf"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/frontend-module.js",
+          "sha256": "31f7641bba137b967c0971ff13d15b0d0194f509f3f41221615381c1b689fb1c"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/history.js",
+          "sha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/lifecycle.js",
+          "sha256": "f788ef61c2283640c80ca14cf38d1470ca0d112830081de68ad562735826b536"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/model.js",
+          "sha256": "9709f44b9c8cdd3462b08dc26bef12094c96648d27d268ae79183dc528b66d9c"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/pending-store.js",
+          "sha256": "540dad125a789dfef52489c5a4cf6eaa30c655513043e0480c1992eaa4f530c5"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/proof-controls.js",
+          "sha256": "194aac8a86edda74df68f1a933630bfb7bb4b9b56477d03ff0bb86319398e957"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/publication.js",
+          "sha256": "2a01f519e2c36a9e5189e9c0de54559ed10d865f7d50af068b202d2938cfb0a2"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/browser/session.js",
+          "sha256": "1007f74ba0215cb25eeacdee750fe16fef84a22c4886f3a05f7c4a6f32a33960"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/common/positions.js",
+          "sha256": "6ed332bf80fe7489a5867d29395f20d03f2a8b353d102cdafc8806465ac2c0c8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/common/proof-variants.js",
+          "sha256": "22000c4afff64958571392e82143ddb917d2c44792b6b12ba079e40978d106ca"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/src/node/backend-module.js",
+          "sha256": "f3e1f3e91c2748b1bd0e32fc287bd50e3f7f40b4c1e48faced982cffabdfe485"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/test/history.test.mjs",
+          "sha256": "3cce1cda2279a83ccf9f282488eccd6d77c6ef3211b4dd7d7e128877922ac281"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/test/model-reservations.test.mjs",
+          "sha256": "2522b44acfa336d816ae60b5c716aa394640d488f76ef390c0039b10cd54fea3"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/test/plugin-publication.test.mjs",
+          "sha256": "7a27839568ae68584b7dc1bcf77d8ce7db7784db6fb0847286a4a57915f0cc70"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/test/positions.test.mjs",
+          "sha256": "ce5af55b92033866c537dda05d93e074a6b475bd3cec97543dcaa1ecb54da299"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/test/reference-lifecycle.test.mjs",
+          "sha256": "4ea536714b44090c13f51fdcee9a55296a6be5fb816d245b442095d8338d6876"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/packages/theia-source/test/replicas.test.mjs",
+          "sha256": "72981a0c5a732b91197c7c4f67a2b26ba810fba2a4662aa243334c01b9a950be"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/.gitattributes",
+          "sha256": "aa74cdad8c878a33eda9614140c4a12783b5a78cee5584aadd228b3f32fd1442"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/README.md",
+          "sha256": "07b9806b0b4669e60c9660b20bd7f073d8003f8a62683017280c5ce81bd62a34"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/checkpoint-tests.tap",
+          "sha256": "7032c6f77ce6fbe872d4233a35ee85dca7f7f365dd94425ae0cb438964eaff5d"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/checkpoint.json",
+          "sha256": "fc2b5d0ae237e69a1d1e184dc4fe4c51b5982f4f014412f6e2be6a8b36ed493a"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/eol-lineage-after-author.json",
+          "sha256": "3e90b55d4afa177ecf552d1722c504105c1d1db9c12c5cf67a2f6a5acf4444ec"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/history-typing-after-author.json",
+          "sha256": "db2dff6333e6a54b5148fed6ee896254e4cf1ac7f83be4b6c41dc24b896c42f9"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/lifecycle-author.json",
+          "sha256": "9352f3409e8efc7fe10077bb9aa6789101472fb6cf8836613e67dfe7676c2ef6"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/lifecycle-packed.tap",
+          "sha256": "7a6101b8619f0b3b960bacf279d4b433f9d6f812f879bb8a4ff3f5473e0a5c7f"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/position-regression-after.json",
+          "sha256": "ee8f120571f38fbe37c99a8e01ecbcb93ebab6b5475c0c720561b605ae7914c8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/position-regression-after.tap",
+          "sha256": "2a4e45786d05298ac5e0f9442446a3f2b45af3b2a60bf0bc2909ed4e8ed75d50"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/position-regression-before.json",
+          "sha256": "2bceb14a65fdc40c79c250b948283d4d587db9b28fd7df6ec22c68525aa30a8e"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/position-regression-before.tap",
+          "sha256": "c46c573939ec9e9a0170125271c14c5786df0b2d3c5ef286e58465612dad3fb4"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/review-repairs-packed.tap",
+          "sha256": "86ce3c9f8f1b44d6a57ace1ad427177a92c13e9437785616d3c559fd56cea3da"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/review-repairs.json",
+          "sha256": "9be4fcec3c605b5adb8cf33e8a3be1047ea4fba94af8dc343ae5af02c39ce5cb"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/variants-author.json",
+          "sha256": "0636686cbeb8fc1b18c0a54277ea355a42445afeceaf909ef89e8ea4ccecbb44"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/evidence/variants-packed.tap",
+          "sha256": "cf0f5023497d05ef0653cf708f9a927d09bc9d5cac3dbf3cad1d3075d58741f0"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/proof-extension/extension.cjs",
+          "sha256": "85e4b6dd3dc79ddf7deef2ecf9ca4fd880e435d7b359b1caf47f2322d7c3aebd"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact/proofs/source-collaboration/adapter/proof-extension/package.json",
+          "sha256": "3e31bdeff4a42832eb093340ed3c7b1cc622dcfb2a9697d3bba7660d6762d319"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/.gitignore",
+          "sha256": "bfb16fc2dc3b7f24e20981aa586e31d66293c81eb7c2e5d0a9bbb252b13c6271"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/package.json",
+          "sha256": "b14ef7694c0965df51a52916204e0a2f469f28c0560c78a063fa4ea42e3e505b"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/patches/NOTICE.md",
+          "sha256": "979ac08a39e3b5141eb78049293cb825932aae7260e7b8644efe8a979d8e393a"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/patches/apply.mjs",
+          "sha256": "798945c9e0723b01cf87fcd1b9e00a9d0cf9375a46035c7a2f5c505421570b22"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/patches/generate.mjs",
+          "sha256": "58db971fdc557ffb89ae4bff51d8b029b1b7e78c7d8d78be156ec2bc9c40a6f3"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/patches/manifest.json",
+          "sha256": "8161f64288c1c8f658ddad79dec1adc781f7453f27f8bbc99ea90e63e43d8479"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/patches/publication-receiver.js",
+          "sha256": "b34e33e430c8cbc65a847ea0049a2e0352b450d458c702cddf41ef6e235394c0"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/bulk.js",
+          "sha256": "d8363ce663e9b484d0bca74cd21985c0733d0370a4c32995afab094aa81954ec"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/file-service.js",
+          "sha256": "c5d89e01bfddd3e2456b7f0f2eb1de6863a07320d0deab91902441dccba5dabf"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/frontend-module.js",
+          "sha256": "31f7641bba137b967c0971ff13d15b0d0194f509f3f41221615381c1b689fb1c"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/history.js",
+          "sha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/lifecycle.js",
+          "sha256": "f788ef61c2283640c80ca14cf38d1470ca0d112830081de68ad562735826b536"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/model.js",
+          "sha256": "9709f44b9c8cdd3462b08dc26bef12094c96648d27d268ae79183dc528b66d9c"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/pending-store.js",
+          "sha256": "540dad125a789dfef52489c5a4cf6eaa30c655513043e0480c1992eaa4f530c5"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/proof-controls.js",
+          "sha256": "194aac8a86edda74df68f1a933630bfb7bb4b9b56477d03ff0bb86319398e957"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/publication.js",
+          "sha256": "2a01f519e2c36a9e5189e9c0de54559ed10d865f7d50af068b202d2938cfb0a2"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/browser/session.js",
+          "sha256": "3ac6c60a0981bca5c15d5ee14f38cfc9fccb54e978024488e03d6cf6e81542e3"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/common/positions.js",
+          "sha256": "6ed332bf80fe7489a5867d29395f20d03f2a8b353d102cdafc8806465ac2c0c8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/common/proof-variants.js",
+          "sha256": "22000c4afff64958571392e82143ddb917d2c44792b6b12ba079e40978d106ca"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/src/node/backend-module.js",
+          "sha256": "f3e1f3e91c2748b1bd0e32fc287bd50e3f7f40b4c1e48faced982cffabdfe485"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/test/bulk-admission.test.mjs",
+          "sha256": "3ed2be7fc40d72fd7c5f224543aa81eb26fd509d35033623975cd5ebbad017ba"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/test/history.test.mjs",
+          "sha256": "3cce1cda2279a83ccf9f282488eccd6d77c6ef3211b4dd7d7e128877922ac281"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/test/model-reservations.test.mjs",
+          "sha256": "2522b44acfa336d816ae60b5c716aa394640d488f76ef390c0039b10cd54fea3"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/test/plugin-publication.test.mjs",
+          "sha256": "7a27839568ae68584b7dc1bcf77d8ce7db7784db6fb0847286a4a57915f0cc70"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/test/positions.test.mjs",
+          "sha256": "ce5af55b92033866c537dda05d93e074a6b475bd3cec97543dcaa1ecb54da299"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/test/reference-lifecycle.test.mjs",
+          "sha256": "4ea536714b44090c13f51fdcee9a55296a6be5fb816d245b442095d8338d6876"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/packages/theia-source/test/replicas.test.mjs",
+          "sha256": "a39757da9a935490c63cca87a858c031736419f24de61904f858eac671f209e8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/.gitattributes",
+          "sha256": "52b047cc083400e9bfb7e2c8d0cf4611db4f2ab5e41accbc4beae386324ee612"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/README.md",
+          "sha256": "07b9806b0b4669e60c9660b20bd7f073d8003f8a62683017280c5ce81bd62a34"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/checkpoint-tests.tap",
+          "sha256": "7032c6f77ce6fbe872d4233a35ee85dca7f7f365dd94425ae0cb438964eaff5d"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/checkpoint.json",
+          "sha256": "fc2b5d0ae237e69a1d1e184dc4fe4c51b5982f4f014412f6e2be6a8b36ed493a"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/compound-eol-after-author.json",
+          "sha256": "cf95a0240ae13c6ed8cd4e9987f92142026c5b88bf36cfe4b732c39519716157"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/eol-lineage-after-author.json",
+          "sha256": "3e90b55d4afa177ecf552d1722c504105c1d1db9c12c5cf67a2f6a5acf4444ec"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/history-typing-after-author.json",
+          "sha256": "db2dff6333e6a54b5148fed6ee896254e4cf1ac7f83be4b6c41dc24b896c42f9"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/lifecycle-author.json",
+          "sha256": "9352f3409e8efc7fe10077bb9aa6789101472fb6cf8836613e67dfe7676c2ef6"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/lifecycle-packed.tap",
+          "sha256": "7a6101b8619f0b3b960bacf279d4b433f9d6f812f879bb8a4ff3f5473e0a5c7f"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/position-regression-after.json",
+          "sha256": "ee8f120571f38fbe37c99a8e01ecbcb93ebab6b5475c0c720561b605ae7914c8"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/position-regression-after.tap",
+          "sha256": "2a4e45786d05298ac5e0f9442446a3f2b45af3b2a60bf0bc2909ed4e8ed75d50"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/position-regression-before.json",
+          "sha256": "2bceb14a65fdc40c79c250b948283d4d587db9b28fd7df6ec22c68525aa30a8e"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/position-regression-before.tap",
+          "sha256": "c46c573939ec9e9a0170125271c14c5786df0b2d3c5ef286e58465612dad3fb4"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/repeated-quarantine-after-author.json",
+          "sha256": "3e778d3e7758f562fcc9e6b3969fd3862d67f225b5f7d5da43eeb86bd8d47dc2"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/repeated-quarantine-before.json",
+          "sha256": "b4e3f28b2bb8762790aa166129f27e12908e1bb2f4a747385faefbd5a809dd45"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/repeated-quarantine-before.tap",
+          "sha256": "5e38f09700282d01e18f0044e51b8e3456c72c0fec008f31beb84d3f9e6cb25e"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/retention-author.json",
+          "sha256": "baa3c0b5a2ed196f51ac77829893c98e3636909d2195f9fdf5f460edddcfeafc"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/retention-packed.tap",
+          "sha256": "f29a53609691fc4b26e91e7bd035665cee2e5a921d765405b403c0f91b82e36d"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/review-repairs-packed.tap",
+          "sha256": "86ce3c9f8f1b44d6a57ace1ad427177a92c13e9437785616d3c559fd56cea3da"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/review-repairs.json",
+          "sha256": "9be4fcec3c605b5adb8cf33e8a3be1047ea4fba94af8dc343ae5af02c39ce5cb"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/variants-author.json",
+          "sha256": "0636686cbeb8fc1b18c0a54277ea355a42445afeceaf909ef89e8ea4ccecbb44"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/evidence/variants-packed.tap",
+          "sha256": "cf0f5023497d05ef0653cf708f9a927d09bc9d5cac3dbf3cad1d3075d58741f0"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/proof-extension/extension.cjs",
+          "sha256": "85e4b6dd3dc79ddf7deef2ecf9ca4fd880e435d7b359b1caf47f2322d7c3aebd"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/exact-6ab2597/proofs/source-collaboration/adapter/proof-extension/package.json",
+          "sha256": "3e31bdeff4a42832eb093340ed3c7b1cc622dcfb2a9697d3bba7660d6762d319"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/library-tests-6ab2597.txt",
+          "sha256": "39c323562259982b12f1d541b7812f96c262824ea8fadb9914def56b8397e64c"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/library-tests.txt",
+          "sha256": "ee7f8c6cd4c2a1457831f146e77fb6ef0a09e7f50905eaddfa8e884181f12de6"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/postimages.txt",
+          "sha256": "408d35b7367a270167e8af52274c9c589cb18f011ae7f9290371169db7ef6a35"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/repeated-quarantine-after-6ab2597.json",
+          "sha256": "a869b0a025a0c44d28c48a37e29c8ebf370ada4c0cf67ee4a773c390fc324bc2"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/repeated-quarantine-before.json",
+          "sha256": "8ffa709a9878482caf8fb7d3993af7a724bc302e36ee81ae2228f7d00193985a"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/repeated-quarantine-probe.mjs",
+          "sha256": "dc8f040d0eb0a5d9a01a31d7eb35c55cc0f26eaffae9c52a9775d2da5a11271a"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/review-initial-9181e1b.json",
+          "sha256": "29e1a89bca1db249353b2f185403fb50aec247d893f7e6a717f84f9d4b420908"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/review-repair-6ab2597.json",
+          "sha256": "7597444ce42810274f3ff6a10594b070902ca61e298147a54f11667f4e9d402d"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/source-manifest-6ab2597.json",
+          "sha256": "e09f42499e6933c95f4ef34b5f5eb31682035dc4122a1799acb2ce8073e1aab1"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/source-manifest.json",
+          "sha256": "cb93a68606b37d6da6d999ed7c0d41c7b59e430ea30db6c22153bd7117c221da"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/variant-config-probe.mjs",
+          "sha256": "cdd4a62d15091f9e759711e96dfd4ee85fb11b7c4879256b6602ab794c8c9a3e"
+        },
+        {
+          "path": "delivery/evidence/arch02-adapter-6ab2597/variant-config-result.json",
+          "sha256": "b0a657e0a0bec22264f1deb30b81260bbaa616464b489375e0233d69612f9191"
+        }
+      ]
     }
   ],
   "history": [
@@ -12043,6 +12636,13 @@
       "action": "check_recorded",
       "cardId": "ARCH-02",
       "reason": "Retain exact integration foundation pass after evidence-packaging repair; source architecture acceptance remains pending."
+    },
+    {
+      "at": "2026-11-27T21:45:18.759633+00:00",
+      "actor": "L",
+      "action": "component_bugs_verified",
+      "cardId": "ARCH-02",
+      "reason": "Independently reproduced and verified BUG-043/044 at exact adapter class boundary; preserve pending native widget interval as an unproved acceptance risk."
     }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "scope": "Exact FileHistory with real pinned Yjs UndoManager and deterministic await gates; no browser/server",
+  "sourcePath": "packages/theia-source/src/browser/history.js",
+  "sourceSha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6",
+  "observations": [
+    {
+      "phase": "before-dispatch",
+      "afterFirst": {
+        "undoKinds": [
+          "eol",
+          "text"
+        ],
+        "redoKinds": [],
+        "eol": "crlf",
+        "text": "B-base",
+        "firstError": {
+          "code": "stale_source",
+          "message": "Local history changed while waiting; retry the intended action"
+        }
+      },
+      "preservedNewerText": true,
+      "nextUndoReachedNewText": true,
+      "finalText": "base"
+    },
+    {
+      "phase": "after-commit-before-continuation",
+      "afterFirst": {
+        "undoKinds": [
+          "text"
+        ],
+        "redoKinds": [],
+        "eol": "lf",
+        "text": "B-base"
+      },
+      "preservedNewerText": true,
+      "nextUndoReachedNewText": true,
+      "finalText": "base"
+    }
+  ]
+}

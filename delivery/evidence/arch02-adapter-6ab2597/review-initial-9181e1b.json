@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T21:38:45.527118+00:00",
+  "reviewedCommit": "9181e1bb8e8ae23466f3be123213980f83a83c40",
+  "beforeAcceptedComponentCommit": "b90cade77aee2126c770f8e7808f95cb74960572",
+  "sourceUncommitted": false,
+  "sourceMethod": "Read exact git revision and capture 46 tracked files into /tmp. Current builder worktree repairs after snapshot are excluded. Tests import captured adapter files and the existing pinned installed dependencies; no source files patched by reviewer.",
+  "decision": "request_changes",
+  "gateAcceptance": false,
+  "scope": [
+    "Native/plugin lifecycle publication and queued model reservations",
+    "Private behavioral variants and default-none isolation",
+    "Compound EOL rejection before blob/source submission",
+    "Native task proof command and Docker/header changes",
+    "Retained draft preservation on repeated quarantine"
+  ],
+  "findings": [
+    {
+      "id": "BUG-043",
+      "severity": "S1",
+      "status": "confirmed",
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "lines": [
+        45,
+        63,
+        93,
+        98,
+        112
+      ],
+      "sourceSha256": "e0c580eeff62e7e2e9aca4a1b322edc853dd41885a6f93c0f1b416f4f24df405",
+      "problem": "Compound EOL preflight derives intents only from surviving final paths. Deleting the same existing file removes its EOL intent from validation, allowing a supposedly rejected batch to upload a create blob and submit structural mutations.",
+      "reproduction": "Exact adapter receives ResourceTextEdit(a,{eol:1}), ResourceFileEdit(a,undefined), optionally ResourceFileEdit(undefined,b,{contents}). EOL+delete returns applied and calls semantic(delete); adding create calls upload and semantic(delete+create). Standalone EOL and EOL+text rejection controls pass.",
+      "actualExitCode": 1,
+      "boundary": "Exact adapter class and real pinned ResourceEdit/URI/Yjs/shared runtime; instrumented session upload/semantic calls. No live source or CAS writes.",
+      "requiredRepair": "Track every existing-file EOL intent independently of final path survival and reject unsupported combinations before upload or append."
+    },
+    {
+      "id": "BUG-044",
+      "severity": "S1",
+      "status": "confirmed",
+      "path": "packages/theia-source/src/browser/session.js",
+      "lines": [
+        368,
+        372,
+        376
+      ],
+      "sourceSha256": "1007f74ba0215cb25eeacdee750fe16fef84a22c4886f3a05f7c4a6f32a33960",
+      "problem": "Repeated quarantine replaces the original unsaved draft after the optimistic replica has already been reset, losing unsaved text, operation/rejected identity and history.",
+      "reproduction": "Create real local Yjs text history and a pending edit in a file without an open model. Quarantine retains the complete original draft. Subsequent transportFailure(revoked) and fault calls overwrite it with committed base text, empty operations/history and null rejected identity.",
+      "actualExitCode": 1,
+      "boundary": "Exact session, FileHistory and SourcePublication classes with real pinned Yjs. No browser/service/SQL.",
+      "requiredRepair": "Preserve the first retained draft idempotently across subsequent transport/publication failures; maintain visible read-only rejection state."
+    }
+  ],
+  "checksActuallyExecuted": [
+    {
+      "command": "node --test --test-isolation=none test/*.test.mjs",
+      "cwd": "/tmp/canvas-arch02-adapter-review-9181e1b/exact/packages/theia-source",
+      "exitCode": 0,
+      "passed": 28,
+      "failed": 0,
+      "boundary": "Actual Node plugin classes and extracted exact pinned registry hooks with real ReferenceCollection; no native browser widgets."
+    },
+    {
+      "command": "node patches/apply.mjs --node-modules=/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules --verify",
+      "cwd": "/tmp/canvas-arch02-adapter-review-9181e1b/exact/packages/theia-source",
+      "exitCode": 0,
+      "verifiedPostimages": 28,
+      "allVerified": true,
+      "mutation": false
+    },
+    {
+      "command": "node /tmp/canvas-arch02-adapter-review-9181e1b/variant-config-probe.mjs",
+      "exitCode": 0,
+      "casesPassed": 13,
+      "boundary": "Exact backend config class/frontend variant selector with synthetic private environment and response objects; not behavioral mutant acceptance."
+    },
+    {
+      "command": "node /tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-probe.mjs /tmp/canvas-arch02-adapter-review-9181e1b/exact/packages/theia-source/src/browser/bulk.js /tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-before.json",
+      "exitCode": 1,
+      "passed": 2,
+      "failed": 2
+    },
+    {
+      "command": "node /tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-probe.mjs /tmp/canvas-arch02-adapter-review-9181e1b/exact/packages/theia-source/src/browser/session.js /tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-before.json",
+      "exitCode": 1,
+      "passed": 1,
+      "failed": 2
+    }
+  ],
+  "positiveSourceObservations": [
+    "Variant configuration defaults to none and only private collaborative instrumentation can select a known mutation; no public toggle endpoint was added. Each variant changes actual selected adapter behavior rather than reporting a fabricated failure.",
+    "Registry reserves old/new URI keys, waits prior factories, fences later createModelReference calls, adopts a counted replacement and keeps a pin on failed view reopening. Three installed-hook tests cover existing load completion, queued reservations and failed factories.",
+    "Commit application now awaits post-publication processing before advancing replay. Native logical file operations are emitted through the existing native event path after document mirrors settle; later view reopening is detached and generation checked.",
+    "Docker uses one curated source COPY, exact node/header path and one expansion/build layer, retaining user node and source-file read modes. No container build/run performed by reviewer."
+  ],
+  "unprovedRisksAndAcceptanceBoundaries": [
+    {
+      "risk": "An already-started native widget creation has awaits after model factory completion and MonacoEditor.init reacquires its URI. A reservation that waits only model pendingValues does not itself prove the pending-widget interval safe.",
+      "sourceReferences": [
+        "@theia/monaco/lib/browser/monaco-editor-provider.js:158",
+        "@theia/monaco/lib/browser/monaco-editor.js:69",
+        "@theia/monaco/lib/browser/monaco-editor.js:128"
+      ],
+      "status": "Source-level qualification risk sent to builder, not an observed runtime bug; real pending-open checks must include the later widget-construction interval."
+    },
+    "Actual native/plugin multi-file lifecycle callbacks, repeated rename/delete and failed reopen, real compound WorkspaceEdit authority/SQL/projection invariance, native tasks, all eight behavioral mutants, and integrated writer/save/formatter/history scenarios remain Q acceptance requirements.",
+    "The Task command returns an error field on failure; the independent oracle must require no error, a real process identity and the expected exit/result bytes. Configuration and library tests are not native task evidence.",
+    "No Docker, containers, current Q fixtures, source service, live provider credentials or board state operated."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/source-manifest.json",
+      "sha256": "cb93a68606b37d6da6d999ed7c0d41c7b59e430ea30db6c22153bd7117c221da"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/library-tests.txt",
+      "sha256": "ee7f8c6cd4c2a1457831f146e77fb6ef0a09e7f50905eaddfa8e884181f12de6"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/postimages.txt",
+      "sha256": "408d35b7367a270167e8af52274c9c589cb18f011ae7f9290371169db7ef6a35"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-probe.mjs",
+      "sha256": "6478e9e29e6f6e7b169d9c5679fcc0cece57767341aab573372b3e4ef8f9a7a7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-before.json",
+      "sha256": "1c198f7eb038e87bc4c16f0d370381c7c91341df284bf85ed48dd5bf619bfac8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-probe.mjs",
+      "sha256": "dc8f040d0eb0a5d9a01a31d7eb35c55cc0f26eaffae9c52a9775d2da5a11271a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-before.json",
+      "sha256": "8ffa709a9878482caf8fb7d3993af7a724bc302e36ee81ae2228f7d00193985a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/variant-config-probe.mjs",
+      "sha256": "cdd4a62d15091f9e759711e96dfd4ee85fb11b7c4879256b6602ab794c8c9a3e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/variant-config-result.json",
+      "sha256": "b0a657e0a0bec22264f1deb30b81260bbaa616464b489375e0233d69612f9191"
+    }
+  ],
+  "lookupErrors": "Two read-only exploratory lookups used nonexistent dependency/test filenames and exited 2; corrected by listing actual files. Neither was a product test, and all asserted test/probe outcomes are recorded separately."
+}

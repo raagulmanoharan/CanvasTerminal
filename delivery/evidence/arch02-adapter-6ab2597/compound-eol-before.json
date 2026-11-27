@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "commit": "9181e1bb8e8ae23466f3be123213980f83a83c40",
+  "sourcePath": "/tmp/canvas-arch02-adapter-review-9181e1b/exact/packages/theia-source/src/browser/bulk.js",
+  "sourceSha256": "e0c580eeff62e7e2e9aca4a1b322edc853dd41885a6f93c0f1b416f4f24df405",
+  "boundary": "Exact SourceBulkAdapter class; real pinned ResourceEdit/URI/Yjs/shared runtime; instrumented session upload and semantic methods. No browser, service, database or blob writes.",
+  "outcomes": [
+    {
+      "name": "standalone EOL remains supported",
+      "expectedReject": false,
+      "passed": true,
+      "result": {
+        "isApplied": true,
+        "ariaSummary": "Committed source EOL conversion"
+      },
+      "uploads": [],
+      "submissions": [],
+      "eolChanges": [
+        "crlf"
+      ]
+    },
+    {
+      "name": "EOL and text rejects before source effects",
+      "expectedReject": true,
+      "passed": true,
+      "error": {
+        "name": "SourceProtocolError",
+        "code": "unsupported_writer",
+        "message": "Combined text/structural and EOL edits require separate explicit intents"
+      },
+      "uploads": [],
+      "submissions": [],
+      "eolChanges": []
+    },
+    {
+      "name": "EOL followed by same-file delete rejects before source effects",
+      "expectedReject": true,
+      "passed": false,
+      "result": {
+        "isApplied": true,
+        "ariaSummary": "Committed 1 source files atomically"
+      },
+      "uploads": [],
+      "submissions": [
+        [
+          {
+            "kind": "delete",
+            "fileId": "file-a",
+            "expectedVersion": 1
+          }
+        ]
+      ],
+      "eolChanges": []
+    },
+    {
+      "name": "EOL followed by same-file delete and create rejects before blob admission",
+      "expectedReject": true,
+      "passed": false,
+      "result": {
+        "isApplied": true,
+        "ariaSummary": "Committed 2 source files atomically"
+      },
+      "uploads": [
+        {
+          "bytes": 4
+        }
+      ],
+      "submissions": [
+        [
+          {
+            "kind": "delete",
+            "fileId": "file-a",
+            "expectedVersion": 1
+          },
+          {
+            "kind": "create",
+            "fileId": "file-9452f51f-0b2e-4567-9d6a-f5641e154170",
+            "path": "b.ts",
+            "blob": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "encoding": "utf8",
+            "eol": "lf",
+            "executable": false
+          }
+        ]
+      ],
+      "eolChanges": []
+    }
+  ],
+  "passed": false
+}

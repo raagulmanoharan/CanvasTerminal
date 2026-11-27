@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "commit": "6ab2597296960da24444829b0f38f37ceebedf08",
+  "sourcePath": "/tmp/canvas-arch02-adapter-review-9181e1b/exact-6ab2597/packages/theia-source/src/browser/bulk.js",
+  "sourceSha256": "d8363ce663e9b484d0bca74cd21985c0733d0370a4c32995afab094aa81954ec",
+  "boundary": "Exact SourceBulkAdapter class; real pinned ResourceEdit/URI/Yjs/shared runtime; instrumented session upload and semantic methods. No browser, service, database or blob writes.",
+  "outcomes": [
+    {
+      "name": "standalone EOL remains supported",
+      "expectedReject": false,
+      "passed": true,
+      "result": {
+        "isApplied": true,
+        "ariaSummary": "Committed source EOL conversion"
+      },
+      "uploads": [],
+      "submissions": [],
+      "eolChanges": [
+        "crlf"
+      ]
+    },
+    {
+      "name": "EOL and text rejects before source effects",
+      "expectedReject": true,
+      "passed": true,
+      "error": {
+        "name": "SourceProtocolError",
+        "code": "unsupported_writer",
+        "message": "Combined text/structural and EOL edits require separate explicit intents"
+      },
+      "uploads": [],
+      "submissions": [],
+      "eolChanges": []
+    },
+    {
+      "name": "EOL followed by same-file delete rejects before source effects",
+      "expectedReject": true,
+      "passed": true,
+      "error": {
+        "name": "SourceProtocolError",
+        "code": "unsupported_writer",
+        "message": "Combined text/structural and EOL edits require separate explicit intents"
+      },
+      "uploads": [],
+      "submissions": [],
+      "eolChanges": []
+    },
+    {
+      "name": "EOL followed by same-file delete and create rejects before blob admission",
+      "expectedReject": true,
+      "passed": true,
+      "error": {
+        "name": "SourceProtocolError",
+        "code": "unsupported_writer",
+        "message": "Combined text/structural and EOL edits require separate explicit intents"
+      },
+      "uploads": [],
+      "submissions": [],
+      "eolChanges": []
+    }
+  ],
+  "passed": true
+}

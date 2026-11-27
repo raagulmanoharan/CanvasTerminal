@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/source_feasibility",
+  "role": "supporting independent source review",
+  "recordedAt": "2026-11-27T21:14:41.883346+00:00",
+  "candidate": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+  "clean": true,
+  "decision": "No additional actionable defect identified in the six requested fixes; source review only.",
+  "gateApproval": false,
+  "runtimeAcceptance": "not_run_by_this_reviewer",
+  "requestedBugs": [
+    "BUG-028",
+    "BUG-029",
+    "BUG-030",
+    "BUG-031",
+    "BUG-033",
+    "BUG-040"
+  ],
+  "fixAssessments": [
+    {
+      "bug": "BUG-028",
+      "assessment": "Source repair covers current-role reads and irreversible old-token revocation; no remaining defect identified in reviewed paths.",
+      "references": [
+        "services/source/src/authority.js:49-64",
+        "services/source/src/authority.js:78-83",
+        "services/source/src/schema.sql:23-31",
+        "services/source/src/server.js:33-51"
+      ],
+      "reason": "session() returns current role/version and compares separate revocation epochs. authorize(edit=false) does not reject a normal membership-version change; mutation paths still enforce current nonviewer role and prepared-version match. The trigger increments only on false-to-true revocation and preserves the epoch on restoration, so a previously revoked token remains invalid.",
+      "testsRead": [
+        "services/source/test/integration.mjs:130-143"
+      ],
+      "interleavings": "Downgrade without revocation preserves read membership while edit/blob paths fail. Restore after explicit revocation does not revive the old token. Gateway/native workbench removal is outside this source-only review.",
+      "coverageLimit": "Builder test covers session/snapshot/SSE and a Hocus socket staying open, but does not explicitly assert post-downgrade blob/replay reads or receipt of a Hocus update."
+    },
+    {
+      "bug": "BUG-029",
+      "assessment": "Source repair serializes blob admission with membership/session mutations; no remaining admission race identified.",
+      "references": [
+        "services/source/src/authority.js:89-96",
+        "services/source/src/authority.js:49-64"
+      ],
+      "reason": "CAS bytes are made durable first; workspace admission is a checked-out SQL transaction holding workspace FOR UPDATE, membership FOR SHARE and session FOR SHARE through COMMIT. Completed revocation is observed on lock acquisition; a later revoker waits. Unreferenced CAS bytes after denial are intentional and do not grant workspace access.",
+      "testsRead": [
+        "services/source/test/integration.mjs:145-154",
+        "services/source/test/integration.mjs:167-172"
+      ],
+      "interleavings": "Both membership lock orders are represented in builder tests, including pg_stat_activity proof of a blocked revoker. Session removal before the admission lock produces no source_blobs row.",
+      "coverageLimit": "These real-PostgreSQL tests were inspected, not rerun by this reviewer. Independent integrated container proof remains necessary."
+    },
+    {
+      "bug": "BUG-030",
+      "assessment": "The future-head byte reserve covers the current admitted identifier/counter envelope; no residual sizing defect identified.",
+      "references": [
+        "services/source/src/candidate.js:50-56",
+        "services/source/src/candidate.js:118-124",
+        "services/source/src/authority.js:147-157",
+        "packages/source-runtime/index.js:26-31",
+        "packages/source-runtime/index.js:131-142"
+      ],
+      "reason": "Admission measures the exact JSON success/commit-page envelope, then replaces only mutable head-revision overhead with a 128-character ASCII ID and maximal safe sequence/epoch counters. Scope and the retained commit/cursors are immutable. IDs are restricted to unescaped ASCII and counters to safe integers, so this upper bound covers future head growth under the same protocol.",
+      "testsRead": [
+        "services/source/test/page-budget.test.mjs:5-18",
+        "services/source/test/integration.mjs:226-230"
+      ],
+      "interleavings": "A commit retained from sequence9 fits or rejects using the largest later metadata; commitsAfter cannot strand that commit because a later head adds a few bytes.",
+      "coverageLimit": "The independent unit test covers exact cap, decimal widening and maximal metadata. The builder near-cap HTTP test advances the head but does not intentionally cross a decimal-width boundary; it does not independently reproduce the old edge by itself."
+    },
+    {
+      "bug": "BUG-031",
+      "assessment": "Private session binding and post-wait wall-clock validation repair retained-context admission; no remaining defect identified in the specified before-admission interleavings.",
+      "references": [
+        "services/source/src/authority.js:18",
+        "services/source/src/authority.js:49-64",
+        "services/source/src/authority.js:78-83",
+        "services/source/src/authority.js:119-137",
+        "services/source/src/server.js:83-100"
+      ],
+      "reason": "Contexts are linked to a token hash/revocation epoch in a server WeakMap. Admission rechecks session existence and revocation epoch with a session row lock, then executes a separate expires_at > clock_timestamp() query after row-lock waits. Append repeats authorization after candidate construction. A context decoded from public JSON does not gain that private binding.",
+      "testsRead": [
+        "services/source/test/integration.mjs:155-172",
+        "services/source/test/integration.mjs:210-212"
+      ],
+      "interleavings": "A request whose body completes after expiry, a transaction that began before but reaches its workspace lock after expiry, or a blob upload whose session was removed before admission all fail. Holding session/membership row locks serializes explicit control updates with admitted writes.",
+      "coverageLimit": "Current regressions do not force a real session-row FOR SHARE wait. Recommended independent case: hold that row FOR UPDATE without changing it, wait until the source connection blocks and the database clock passes expiry, then release; expect401 and no durable subset. This is additional coverage, not a reproduced remaining bug."
+    },
+    {
+      "bug": "BUG-033",
+      "assessment": "The new-file edit guard closes the final-create-blob bypass; no alternative ordering bypass identified.",
+      "references": [
+        "services/source/src/candidate.js:58-75",
+        "services/source/src/candidate.js:23-48"
+      ],
+      "reason": "For edit operations the guard rejects any declared file that was absent from the pretransaction manifest but has been created in the candidate. Edit-before-create is independently unavailable, and undeclared new-file structs cannot pass complete update inspection. Create-only content remains the admitted final blob.",
+      "testsRead": [
+        "services/source/test/candidate.test.mjs:50-55",
+        "services/source/test/integration.mjs:194-196"
+      ],
+      "interleavings": "Guard depends on the immutable pretransaction map, so another operation within the same staged batch cannot turn a new identity into an admitted preexisting text identity.",
+      "coverageLimit": "Independent candidate test passed. Builder retains a failing-before/passing-after regression; its artifact hashes were checked, not reexecuted as a mutation."
+    },
+    {
+      "bug": "BUG-040",
+      "assessment": "Docker ownership change covers the observed UID1000 module-read failure; full container launch remains a separate observation.",
+      "references": [
+        "services/source/Dockerfile:1-15"
+      ],
+      "reason": "The final COPY is followed by recursive ownership transfer of /app and /data to node before USER1000:1000. Host source files are mode0600; ownership transfer grants their owner-read bit to the runtime UID, including package metadata, packed local dependencies and source modules.",
+      "testsRead": [
+        "services/source/test/packaging.test.mjs:1-13",
+        "/tmp/arch02-f-image-smoke.txt",
+        "/tmp/arch02-f-image-smoke-fixed.txt"
+      ],
+      "interleavings": "No concurrent-code interleaving applies. Preserved failing smoke identifies permission denied on /app/services/source/package.json; fixed smoke reports UID1000, Node24.22.1 and sharedYjs=true.",
+      "coverageLimit": "Reviewer did not build/run/inspect an image. Fixed smoke proves artifact module imports as reported, not SOURCE_CONFIG_FILE readability, mounted-volume ownership, real startup or gateway/Theia integration."
+    }
+  ],
+  "newFindings": [],
+  "independentChecks": [
+    {
+      "command": "git rev-parse HEAD; git status --short",
+      "cwd": "/workspace/canvas-ide-source-authority",
+      "result": "Exact requested commit and clean worktree before and after review."
+    },
+    {
+      "command": "node --test --test-isolation=none test/*.test.mjs",
+      "cwd": "/workspace/canvas-ide-source-authority/services/source",
+      "exitCode": 0,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 6880.025971,
+      "scope": "Actual Yjs/candidate/temporary filesystem CAS/package identity/page-budget unit tests; no database or containers."
+    },
+    {
+      "command": "SHA256 and byte-size comparison of every handoff artifact",
+      "checked": 24,
+      "matched": 24
+    }
+  ],
+  "sourceManifest": {
+    "path": "/tmp/canvas-arch02-source-fixes-review-39a22f5/source-manifest.json",
+    "sha256": "bc14cddabdddf1e4d3e5253e2c99ad351d7ea29636e775f6f2600c7beb4762ac"
+  },
+  "handoff": {
+    "path": "/tmp/arch02-f-handoff-39a22f5.json",
+    "sha256": "5e688905eea0f88dace39c1f748f2857fcf0f38c16ddfc37b5a977c5f8998126",
+    "artifacts": [
+      {
+        "path": "/tmp/canvas-source-proof-7ZeFgA/source-evidence.json",
+        "sha256": "1dc61f8348bfadbe0a145ca3484569409e717cc63f2392c331eb63fc35d42b6a",
+        "bytes": 311,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/canvas-source-proof-7ZeFgA/runtime-observations.json",
+        "sha256": "720a2b028168e103430ecb555ee795e980a6455930b635fa9a541e2cd46793b4",
+        "bytes": 505,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/canvas-source-proof-7ZeFgA/owned.json",
+        "sha256": "0d877c1260b9df6af63d43c5011d8622af685002b2ea08af10e4ed95d1dc7bca",
+        "bytes": 311,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/canvas-source-proof-7ZeFgA/integration.log",
+        "sha256": "51dcec0d40cdd300131f789d079a59dc49fe9e2946f17a1a88e6465d99550d16",
+        "bytes": 2254,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/canvas-source-proof-7ZeFgA/sql-observations.json",
+        "sha256": "e0a335002ef69a1355f9fb1f76edb8057ca73a611ef049f7e6ef10d4bb415663",
+        "bytes": 50161,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/canvas-source-proof-7ZeFgA/postgres.log",
+        "sha256": "208002c65784ae9f28272702e49d96e052c17955c886455a66d3448b9d1a40c1",
+        "bytes": 3524,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-unit-final.txt",
+        "sha256": "0f6eb9cc12c1b608330681d94b8697023a6cf99d462954f2d1c1dd5ac365afcf",
+        "bytes": 901,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-shared-groups-final.txt",
+        "sha256": "324e538e6f16dfc9ed90281b8ba27017f65131b0dcd3f8e10b1ec4cdf80a19ac",
+        "bytes": 603,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-types-final.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-check-committed.txt",
+        "sha256": "86024bbf99f1583428902a45c0b491bc711ff78b64dfc6facd722eba3c04bd2e",
+        "bytes": 8901,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-check-network-enabled.txt",
+        "sha256": "00872b6cb0901b82bd55958a6849cb196cef1248e50e1e16c0833ca2d8234307",
+        "bytes": 7017,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-docker-committed.txt",
+        "sha256": "ca64fb5568eda73e385fe72bc5cd537f36b928102f70bde7f3bb58a85539eeb1",
+        "bytes": 2098,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-docker-ownership-fixed.txt",
+        "sha256": "b70771472c132aab4ccf3015b08472d4b23c5f466d1cd6482cf6b7f869413159",
+        "bytes": 2189,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-image-smoke.txt",
+        "sha256": "43cdf082b615af2ab9db85dc0386ab31a5e51290527fa9ef228d6e2a7f1b7df0",
+        "bytes": 1027,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-image-smoke-fixed.txt",
+        "sha256": "cb00e16699630f84160241b3cd69f33e937ee4426917e974222d99968b7fef94",
+        "bytes": 74,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-newfile-regression-before.txt",
+        "sha256": "0899a1cb19cc874476bd6b5283432ef3866400e7279ad47273ff749eac36e90d",
+        "bytes": 821,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-newfile-regression-after.txt",
+        "sha256": "e687c8dc9e371c3b685449c900c115cf0156acfe9e7f7048754b05c9968e6359",
+        "bytes": 191,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-bug033-before/candidate.js",
+        "sha256": "eb60ce4ef1068aca2f05f44989afed14844a6f8354a3abbd1e5ca1e8bcf61c5d",
+        "bytes": 9703,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-bug033-before/candidate.test.mjs",
+        "sha256": "f86acf46c3e0750b6a3b45a90433020444d5ecb8005ecbd94b60b628947c90f9",
+        "bytes": 4796,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-bug033-before/manifest.json",
+        "sha256": "6a9b04d030b7561319142f5672072cfbba4d4cafdf4df87608297da8ac8c4a66",
+        "bytes": 610,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-unit-first.txt",
+        "sha256": "baf5196f09824f73deee41d96582070283b90977cb09010914c06be69c9f0282",
+        "bytes": 387,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-candidate-first-detail.txt",
+        "sha256": "78aed8112cb1265d70af0d76ab574217b162b41e5e6834f95a459dc744037ecf",
+        "bytes": 1177,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/arch02-f-unit-corrected.txt",
+        "sha256": "79a8fe9c7fd668f7ab1979ad319e6e1cb74536d3e6355ee3406fb731e21a13d1",
+        "bytes": 720,
+        "matchesHandoff": true
+      },
+      {
+        "path": "/tmp/canvas-arch02-service-draft-review/review.json",
+        "sha256": "62ef34506afc391cf9b53ed0e65f102ebe9fdb5df56ec346cb83fc2bb88fffa3",
+        "bytes": 10317,
+        "matchesHandoff": true
+      }
+    ]
+  },
+  "priorReview": {
+    "path": "/tmp/canvas-arch02-service-draft-review/review.json",
+    "sha256": "62ef34506afc391cf9b53ed0e65f102ebe9fdb5df56ec346cb83fc2bb88fffa3"
+  },
+  "qualityRunnerGuidance": [
+    "A task-owned operation/workspace-scoped AFTER UPDATE source_workspaces trigger can reject the actual transaction after receipt/commit/outbox/head DML. Use a nonce-specific bounded database log marker to prove firing; transactional audit rows or pg_notify roll back with the rejected transaction. Drop trigger/function in finally and verify same-ID recovery.",
+    "An operation-scoped trigger waiting on a task-owned advisory lock can expose the real pre-COMMIT boundary without adding a public fault endpoint or changing main.js. Observe actual backend lock wait; release in finally.",
+    "Classify those as real SQL rejection/pause tests, not disk failure, crash durability or commit-uncertainty tests."
+  ],
+  "limitations": [
+    "No repository, board or source edits. Reports written only beneath /tmp.",
+    "No image pulls, container operations, PostgreSQL integration tests, browser actions or live provider calls.",
+    "No gate approval; V/Q own integrated acceptance.",
+    "All builder runtime observations are reported as builder evidence, not independently reproduced here.",
+    "Projector is still explicitly a supervised singleton; no concurrent takeover/crash fence is inferred.",
+    "Review is scoped to the six requested fixes; it is not a general production-security or complete-service audit."
+  ]
+}

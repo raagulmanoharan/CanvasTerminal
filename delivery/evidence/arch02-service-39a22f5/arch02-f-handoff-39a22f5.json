@@ -1,0 +1,211 @@
+{
+  "candidate": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+  "serviceCommit": "d5ed475d2844416adcf15d24f0d2f5e309b28711",
+  "clean": true,
+  "sourceImage": "sha256:cf2264f08ca477075e5b6c7c4cd7a4e4e3ee387bd0a2f794bcc65032a6f929a9",
+  "checks": [
+    {
+      "command": "node test/run-owned-proof.mjs",
+      "cwd": "services/source",
+      "result": "20/20 passed with actual persistent PostgreSQL18.7, real HTTP/SSE/Hocuspocus/CAS/projector",
+      "proof": "/tmp/canvas-source-proof-7ZeFgA"
+    },
+    {
+      "command": "npm test",
+      "cwd": "services/source",
+      "result": "8/8 passed; same application/test source as final candidate"
+    },
+    {
+      "command": "node --test --test-isolation=none test/runtime.test.mjs",
+      "cwd": "packages/source-runtime",
+      "result": "6/6 passed"
+    },
+    {
+      "command": "../../node_modules/.bin/tsc --noEmit --strict --module NodeNext --moduleResolution NodeNext --target ES2023 test/consumer-types.mts",
+      "cwd": "services/source",
+      "result": "exit0"
+    },
+    {
+      "command": "npm run check",
+      "cwd": ".",
+      "result": "73/73, types, catalog, board and delivery build passed with loopback networking enabled"
+    },
+    {
+      "command": "docker build --secret id=npm_ca,src=/etc/ssl/certs/ca-certificates.crt -f services/source/Dockerfile -t canvas-arch02-source-f:local .",
+      "result": "exit0"
+    },
+    {
+      "command": "docker run --rm --label canvas.source.f.run=f-smoke-39a22f5 canvas-arch02-source-f:local node --input-type=module [same fixed module-import probe as before]",
+      "result": "exit0; actual UID1000, Node24.22.1, single Hocuspocus/shared Yjs constructor"
+    }
+  ],
+  "database": {
+    "settings": {
+      "version": "18.7 (Debian 18.7-1.pgdg12+5)",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "full_page_writes": "on"
+    },
+    "summary": {
+      "commits": 148,
+      "outbox": 148,
+      "head": 148
+    }
+  },
+  "bugs": {
+    "BUG-028": "current role reads survive normal versioned downgrade; revocation epoch remains irreversible for old token",
+    "BUG-029": "blob admission uses workspace/membership/session locks",
+    "BUG-030": "whole retained commit reserves worst-case future head envelope; byte-unit and real near-cap regressions",
+    "BUG-031": "private context bound to server session; expiry/existence rechecked after lock waits with clock_timestamp",
+    "BUG-033": "new-file create+edit rejected; final create blob required; actual failing before regression retained",
+    "BUG-040": "root-owned mode600 files unreadable to UID1000; Docker /app ownership fixed; unchanged before/after smoke retained"
+  },
+  "failures": [
+    {
+      "log": "/tmp/arch02-f-check-committed.txt",
+      "classification": "environment: four delivery server loopback binds denied EPERM without network permission; unchanged code passed network-enabled check"
+    },
+    {
+      "log": "/tmp/arch02-f-image-smoke.txt",
+      "classification": "actual BUG-040, exit1 on image built from d5ed475",
+      "image": "sha256:d2580201e9552d60bb6bbddcd0fb8b506a676930667a703d0857e123a57da26f"
+    },
+    {
+      "log": "/tmp/arch02-f-newfile-regression-before.txt",
+      "classification": "actual BUG-033 regression failed before guard fix; exact prior snapshot reconstructed by inverse guard patch; provenance retained"
+    },
+    {
+      "log": "/tmp/arch02-f-candidate-first-detail.txt",
+      "classification": "test fixture assumption: Yjs UTF8 encoder replaces malformed JS surrogate before the server receives bytes. Corrected to test pre-encode scalar validation; raw CR/BOM server rejection remains tested"
+    }
+  ],
+  "limitations": [
+    "Builder evidence only; V/Q independently qualify integrated candidate.",
+    "Service HTTP/SSE/Hocuspocus tests execute host Node24 code against actual Docker PG18.7 and real filesystem; image smoke checks artifact loading/UID/dependency identity. Parent owns full source-container/gateway/Theia integration.",
+    "No crash/checkpoint, production identity/tenant security or live provider acceptance.",
+    "Private generated source.json/admin.json/postgres.env are excluded from artifacts.",
+    "Owned successful PostgreSQL resources cleaned; no global prune."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-source-proof-7ZeFgA/source-evidence.json",
+      "bytes": 311,
+      "sha256": "1dc61f8348bfadbe0a145ca3484569409e717cc63f2392c331eb63fc35d42b6a"
+    },
+    {
+      "path": "/tmp/canvas-source-proof-7ZeFgA/runtime-observations.json",
+      "bytes": 505,
+      "sha256": "720a2b028168e103430ecb555ee795e980a6455930b635fa9a541e2cd46793b4"
+    },
+    {
+      "path": "/tmp/canvas-source-proof-7ZeFgA/owned.json",
+      "bytes": 311,
+      "sha256": "0d877c1260b9df6af63d43c5011d8622af685002b2ea08af10e4ed95d1dc7bca"
+    },
+    {
+      "path": "/tmp/canvas-source-proof-7ZeFgA/integration.log",
+      "bytes": 2254,
+      "sha256": "51dcec0d40cdd300131f789d079a59dc49fe9e2946f17a1a88e6465d99550d16"
+    },
+    {
+      "path": "/tmp/canvas-source-proof-7ZeFgA/sql-observations.json",
+      "bytes": 50161,
+      "sha256": "e0a335002ef69a1355f9fb1f76edb8057ca73a611ef049f7e6ef10d4bb415663"
+    },
+    {
+      "path": "/tmp/canvas-source-proof-7ZeFgA/postgres.log",
+      "bytes": 3524,
+      "sha256": "208002c65784ae9f28272702e49d96e052c17955c886455a66d3448b9d1a40c1"
+    },
+    {
+      "path": "/tmp/arch02-f-unit-final.txt",
+      "bytes": 901,
+      "sha256": "0f6eb9cc12c1b608330681d94b8697023a6cf99d462954f2d1c1dd5ac365afcf"
+    },
+    {
+      "path": "/tmp/arch02-f-shared-groups-final.txt",
+      "bytes": 603,
+      "sha256": "324e538e6f16dfc9ed90281b8ba27017f65131b0dcd3f8e10b1ec4cdf80a19ac"
+    },
+    {
+      "path": "/tmp/arch02-f-types-final.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/arch02-f-check-committed.txt",
+      "bytes": 8901,
+      "sha256": "86024bbf99f1583428902a45c0b491bc711ff78b64dfc6facd722eba3c04bd2e"
+    },
+    {
+      "path": "/tmp/arch02-f-check-network-enabled.txt",
+      "bytes": 7017,
+      "sha256": "00872b6cb0901b82bd55958a6849cb196cef1248e50e1e16c0833ca2d8234307"
+    },
+    {
+      "path": "/tmp/arch02-f-docker-committed.txt",
+      "bytes": 2098,
+      "sha256": "ca64fb5568eda73e385fe72bc5cd537f36b928102f70bde7f3bb58a85539eeb1"
+    },
+    {
+      "path": "/tmp/arch02-f-docker-ownership-fixed.txt",
+      "bytes": 2189,
+      "sha256": "b70771472c132aab4ccf3015b08472d4b23c5f466d1cd6482cf6b7f869413159"
+    },
+    {
+      "path": "/tmp/arch02-f-image-smoke.txt",
+      "bytes": 1027,
+      "sha256": "43cdf082b615af2ab9db85dc0386ab31a5e51290527fa9ef228d6e2a7f1b7df0"
+    },
+    {
+      "path": "/tmp/arch02-f-image-smoke-fixed.txt",
+      "bytes": 74,
+      "sha256": "cb00e16699630f84160241b3cd69f33e937ee4426917e974222d99968b7fef94"
+    },
+    {
+      "path": "/tmp/arch02-f-newfile-regression-before.txt",
+      "bytes": 821,
+      "sha256": "0899a1cb19cc874476bd6b5283432ef3866400e7279ad47273ff749eac36e90d"
+    },
+    {
+      "path": "/tmp/arch02-f-newfile-regression-after.txt",
+      "bytes": 191,
+      "sha256": "e687c8dc9e371c3b685449c900c115cf0156acfe9e7f7048754b05c9968e6359"
+    },
+    {
+      "path": "/tmp/arch02-f-bug033-before/candidate.js",
+      "bytes": 9703,
+      "sha256": "eb60ce4ef1068aca2f05f44989afed14844a6f8354a3abbd1e5ca1e8bcf61c5d"
+    },
+    {
+      "path": "/tmp/arch02-f-bug033-before/candidate.test.mjs",
+      "bytes": 4796,
+      "sha256": "f86acf46c3e0750b6a3b45a90433020444d5ecb8005ecbd94b60b628947c90f9"
+    },
+    {
+      "path": "/tmp/arch02-f-bug033-before/manifest.json",
+      "bytes": 610,
+      "sha256": "6a9b04d030b7561319142f5672072cfbba4d4cafdf4df87608297da8ac8c4a66"
+    },
+    {
+      "path": "/tmp/arch02-f-unit-first.txt",
+      "bytes": 387,
+      "sha256": "baf5196f09824f73deee41d96582070283b90977cb09010914c06be69c9f0282"
+    },
+    {
+      "path": "/tmp/arch02-f-candidate-first-detail.txt",
+      "bytes": 1177,
+      "sha256": "78aed8112cb1265d70af0d76ab574217b162b41e5e6834f95a459dc744037ecf"
+    },
+    {
+      "path": "/tmp/arch02-f-unit-corrected.txt",
+      "bytes": 720,
+      "sha256": "79a8fe9c7fd668f7ab1979ad319e6e1cb74536d3e6355ee3406fb731e21a13d1"
+    },
+    {
+      "path": "/tmp/canvas-arch02-service-draft-review/review.json",
+      "bytes": 10317,
+      "sha256": "62ef34506afc391cf9b53ed0e65f102ebe9fdb5df56ec346cb83fc2bb88fffa3"
+    }
+  ]
+}

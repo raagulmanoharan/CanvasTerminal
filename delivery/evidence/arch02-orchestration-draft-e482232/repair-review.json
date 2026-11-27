@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "phase": "bounded_repaired_draft_source_review",
+  "recordedAt": "2026-11-27T20:57:54.076165+00:00",
+  "observedBaseCommit": "e4822326cb7e1fcc32cba069bd99b96f918ad85d",
+  "sourceUncommitted": true,
+  "worktree": "/workspace/canvas-ide-source-orchestration",
+  "decision": "no_remaining_material_source_blockers_in_reviewed_repairs",
+  "gateAcceptance": false,
+  "initialReport": {
+    "path": "/tmp/canvas-arch02-orchestration-draft-review/review.json",
+    "sha256": "cb6369d6517e90fc2f9a32758a143e18ae9c30d6930f21f7e30cb0687f64e5ce"
+  },
+  "sourceFiles": [
+    {
+      "path": "scripts/proofs/source-collaboration.mjs",
+      "sha256": "7cc8905a1b9de81290ace1862239c2e9cbb302c3c8a5a46a37d077157b55fa4f",
+      "snapshot": "/tmp/canvas-arch02-orchestration-draft-review/repaired-src/source-collaboration.mjs"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-build.mjs",
+      "sha256": "32d36b03ee51daeadea790a823b2b137e9c918d1372e03732ff3f48a53cc2e74",
+      "snapshot": "/tmp/canvas-arch02-orchestration-draft-review/repaired-src/source-collaboration-build.mjs"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-fixtures.mjs",
+      "sha256": "bcc05c3f04368b0826abcff639c7f243a185ca4cca03c1d020e08247a0bd2229",
+      "snapshot": "/tmp/canvas-arch02-orchestration-draft-review/repaired-src/source-collaboration-fixtures.mjs"
+    },
+    {
+      "path": "proofs/source-collaboration/README.md",
+      "sha256": "3fdc846c74fac4ed5b1e1ef232b1345aa8ef0251c8fd2410aebb440354b4d0cb",
+      "snapshot": "/tmp/canvas-arch02-orchestration-draft-review/repaired-src/README.md"
+    }
+  ],
+  "bugsReviewed": [
+    {
+      "id": "BUG-034",
+      "localId": "ORCHESTRATION-DRAFT-01",
+      "sourceDisposition": "addressed",
+      "detail": "One captured commit drives git archive and manifest. Only tracked allowlisted subtrees/scripts enter staging. Executing build-runner bytes must match that commit. Ignored-file and mixed-checkout inclusion paths are removed.",
+      "runtimeVerification": "pending actual committed-context build evidence"
+    },
+    {
+      "id": "BUG-035",
+      "localId": "ORCHESTRATION-DRAFT-02",
+      "sourceDisposition": "addressed",
+      "detail": "Reconciliation enumerates fixed run names, validates run/proof/role and recorded immutable IDs, discovers previously unrecorded owned resources, marks already-absent recorded objects, includes volume-init, and does not reinterpret Docker listing errors as absence.",
+      "runtimeVerification": "pending actual interrupted-start/removal and exact-label cleanup evidence"
+    },
+    {
+      "id": "BUG-036",
+      "localId": "ORCHESTRATION-DRAFT-03",
+      "sourceDisposition": "addressed",
+      "detail": "imageFor requires a canonical64-character context digest plus role and commit labels. Missing/malformed-hash and wrong-role negative controls reject in the extracted helper fixture; valid metadata retains immutable ID.",
+      "runtimeVerification": "pending actual three-image build/run identity evidence"
+    },
+    {
+      "id": "BUG-037",
+      "localId": "ORCHESTRATION-DRAFT-04",
+      "sourceDisposition": "addressed",
+      "detail": "PostgreSQL starts with private canvas_admin credentials. Launcher creates a separate NOSUPERUSER NOCREATEDB NOCREATEROLE canvas_source owner role and gives its independently generated password to the source process. The password is sent to psql on stdin. Admin credentials are included in log redaction.",
+      "runtimeVerification": "pending actual rol-superuser=false observation and revoked-INSERT failure with no saved receipt"
+    }
+  ],
+  "compatibilityDeltasReviewed": [
+    "Source Dockerfile keeps its existing BuildKit npm_ca contract; generic transformation applies only to Theia/gateway.",
+    "pg_isready now uses TCP127.0.0.1, avoiding the temporary initialization Unix-only server as a readiness signal.",
+    "CANVAS_SOURCE_PROOF_INSTRUMENTATION=1 matches the current actual Theia backend configuration key; controls remain part of the private writer-proof setup.",
+    "README identifies setup-versus-acceptance limits, provider blockage, private credentials, native viewer restriction, supervised projector replacement and retained data cleanup."
+  ],
+  "checksActuallyExecuted": [
+    {
+      "command": "node --check for the three repaired scripts",
+      "exitCode": 0,
+      "scope": "JavaScript syntax only"
+    },
+    {
+      "command": "Pure extracted imageFor/reconcileOwnedResources helper fixture with injected inspect/list/write callbacks",
+      "exitCode": 0,
+      "casesPassed": 9,
+      "scope": "No Docker, actual images/resources, state-file updates, service or database operations",
+      "artifact": "/tmp/canvas-arch02-orchestration-draft-review/repair-helper-checks.json",
+      "sha256": "539515b1a9dd748131eeb50d21102bee07c7318d7af1728b3517bf07c589092e"
+    },
+    {
+      "command": "Byte-compare repaired snapshots against current scripts after review",
+      "result": "All three hashes still match"
+    },
+    {
+      "command": "Earlier unchanged fixture/shared-codec check",
+      "result": "13 create submissions,9 text byte roundtrips,4 opaque fixtures passed; no persistence/server claim"
+    }
+  ],
+  "remainingRequirements": [
+    "Freeze and integrate an exact committed candidate before final revision-bound review.",
+    "Build and inspect actual image IDs, context digests and native modules, then run actual startup and supervised read-only projection checks.",
+    "Independently exercise interrupted ownership/cleanup paths and real non-superuser storage denial; source inspection and helper fixtures do not close those verification gates.",
+    "Use actual source/PostgreSQL/Theia/browser observations and negative controls for ARCH-02; no production security, crash-recovery or provider acceptance is implied."
+  ],
+  "noSourceOrBoardEdits": true,
+  "noContainerOrNetworkOperations": true
+}

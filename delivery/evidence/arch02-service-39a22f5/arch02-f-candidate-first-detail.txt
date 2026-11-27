@@ -1,0 +1,29 @@
+✔ whole-structure validation accepts concurrent plain text deltas (20.484161ms)
+✔ same-value metadata, hidden deleted roots, rich text and undeclared deletions fail (30.061142ms)
+✖ unresolved descendants and unsupported logical formats are rejected (8.696831ms)
+✔ empty admitted files reconstruct an editable text root (4.30157ms)
+✔ CAS rejects corruption under a digest without replacing immutable content (6.894868ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.091362
+
+✖ failing tests:
+
+test at test/candidate.test.mjs:36:1
+✖ unresolved descendants and unsupported logical formats are rejected (8.696831ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-source-authority/services/source/test/candidate.test.mjs:41:146)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }

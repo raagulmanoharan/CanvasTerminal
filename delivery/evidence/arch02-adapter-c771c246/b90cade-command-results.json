@@ -1,0 +1,71 @@
+{
+  "scope": "Independent component checks; no database, Docker or browser",
+  "results": [
+    {
+      "check": "eol-lineage unchanged probe at b90cade",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "734c40",
+        "wall_time_seconds": 0.05279602,
+        "exit_code": 0,
+        "original_token_count": 60,
+        "output": "{\"output\":\"/tmp/canvas-arch02-adapter-draft-review/eol-lineage-after-b90cade.json\",\"blocked\":true,\"sourceSha256\":\"bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6\",\"final\":{\"eol\":\"crlf\",\"eolRevision\":\"R4\",\"lineage\":\"R2\"}}\n"
+      }
+    },
+    {
+      "check": "history-typing unchanged probe at b90cade",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "ae40f1",
+        "wall_time_seconds": 0.060761449,
+        "exit_code": 0,
+        "original_token_count": 151,
+        "output": "{\"output\":\"/tmp/canvas-arch02-adapter-draft-review/history-typing-after-b90cade.json\",\"observations\":[{\"phase\":\"before-dispatch\",\"afterFirst\":{\"undoKinds\":[\"eol\",\"text\"],\"redoKinds\":[],\"eol\":\"crlf\",\"text\":\"B-base\",\"firstError\":{\"code\":\"stale_source\",\"message\":\"Local history changed while waiting; retry the intended action\"}},\"preservedNewerText\":true,\"nextUndoReachedNewText\":true,\"finalText\":\"base\"},{\"phase\":\"after-commit-before-continuation\",\"afterFirst\":{\"undoKinds\":[\"text\"],\"redoKinds\":[],\"eol\":\"lf\",\"text\":\"B-base\"},\"preservedNewerText\":true,\"nextUndoReachedNewText\":true,\"finalText\":\"base\"}]}\n"
+      }
+    },
+    {
+      "check": "replay-identity v2 probe at c771 preserved source",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "3f9406",
+        "wall_time_seconds": 0.048011659,
+        "exit_code": 1,
+        "original_token_count": 195,
+        "output": "{\"output\":\"/tmp/canvas-arch02-adapter-draft-review/replay-identity-before-v2.json\",\"observations\":[{\"name\":\"different-empty-page-head-id\",\"rejected\":false,\"online\":true},{\"name\":\"different-empty-page-head-epoch\",\"rejected\":false,\"online\":true},{\"name\":\"conflicting-snapshot-head-feed-id\",\"rejected\":false},{\"name\":\"conflicting-snapshot-head-feed-manifest\",\"rejected\":false}]}\nnode:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Known source identity conflicts must be rejected across messages\n    at file:///tmp/canvas-arch02-adapter-draft-review/replay-identity-probe-v2.mjs:27:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v24.22.1\n"
+      }
+    },
+    {
+      "check": "same replay-identity v2 probe at b90cade",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "3ab494",
+        "wall_time_seconds": 0.056406224,
+        "exit_code": 0,
+        "original_token_count": 142,
+        "output": "{\"output\":\"/tmp/canvas-arch02-adapter-draft-review/replay-identity-after-b90cade.json\",\"observations\":[{\"name\":\"different-empty-page-head-id\",\"rejected\":true,\"error\":\"Conflicting source revision identity\",\"online\":false},{\"name\":\"different-empty-page-head-epoch\",\"rejected\":true,\"error\":\"Conflicting source revision identity\",\"online\":false},{\"name\":\"conflicting-snapshot-head-feed-id\",\"rejected\":true,\"error\":\"Conflicting source revision identity\"},{\"name\":\"conflicting-snapshot-head-feed-manifest\",\"rejected\":true,\"error\":\"Conflicting known source head identity\"}]}\n"
+      }
+    },
+    {
+      "check": "exact b90cade package library tests",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "0fa703",
+        "wall_time_seconds": 0.248121087,
+        "exit_code": 0,
+        "original_token_count": 0,
+        "output": ""
+      }
+    },
+    {
+      "check": "exact b90cade patch manifest verify against installed libraries",
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "9cd603",
+        "wall_time_seconds": 0.028947687,
+        "exit_code": 0,
+        "original_token_count": 1384,
+        "output": "{\n  \"schemaVersion\": 1,\n  \"files\": [\n    {\n      \"path\": \"@theia/plugin-ext/src/main/browser/main-context.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"021c304ddda1fb2e46818b0ac57b511f2f5e6d907913b7cc636eb10857ab1300\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/src/main/browser/documents-main.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"11ff92b2423f38da3aadbf823068d296cfa705d07b3751a4720ec1b051eec46e\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/src/main/browser/editors-and-documents-main.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"e61eac0ef1e75d7b7f08880a4ad276dbd27b15ff5a29a5ab5a2050eef206fcf3\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/src/plugin/editors-and-documents.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"0773997ae684dd444132a24c9900596008ed288378758ae2c588a90de5d423f4\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/src/plugin/documents.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"9754e81f40ba63f234ced5802ccdaff392620c65d31e27a3e576978df7cffc29\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/main/browser/main-context.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"83f8054ece4595483e5332aec6e6dac1c4b2470f78a3661a917a2cf44288695d\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/main/browser/documents-main.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"a9e17b2feaacbe08738383a082315ab441d7554ef4e192674b538f91c35f343c\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/main/browser/editors-and-documents-main.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"15735c6b55802c8ce8750fb496cb0bf198edd1ddece6973724faecea394024f9\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/plugin/editors-and-documents.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"4aae77b7df50ca706cb35f75fa5eb1d637d4a7f38222a2f5b4826d1cfdf26a38\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/plugin/documents.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"69130710a8d2c25e9950ebc6031617d1c87e388739df54dc7304689d52126218\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/plugin/document-publication.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"b34e33e430c8cbc65a847ea0049a2e0352b450d458c702cddf41ef6e235394c0\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/src/plugin/document-publication.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"bb46782437d426cadc24d7efa3230e1e37a9274e029d52c9a3f822ec9aab9658\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/src/common/plugin-api-rpc.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"b34a115df54870cd361e165ba1dcd70865b8ef2471b0ee4398adc712b2e0ba1e\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/common/plugin-api-rpc.d.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"3aa623f744ca30258fc4cf95c572d9b1bee5223a5a467237b616d05f03d57a15\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/plugin/documents.d.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"1a985e534af3ff91e8ccf52cb19df51064d8d3547126985c5999e33de99c05d5\"\n    },\n    {\n      \"path\": \"@theia/plugin-ext/lib/plugin/editors-and-documents.d.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"441d4f41ff71643b1742ef42f54d1c8b5e732e56e393a8653b901f065783fc26\"\n    },\n    {\n      \"path\": \"@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"b8d1966a0c34fdaa2904ddd2ac91a186d2e7f72498f54b9d1bc9340a5f381ebe\"\n    },\n    {\n      \"path\": \"@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.d.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"f35b40a1fddd87afe7c254954c542505e27861d04c5e465d3c9c324a7d4331d4\"\n    },\n    {\n      \"path\": \"@theia/monaco-editor-core/esm/vs/editor/contrib/format/browser/format.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"d3c0259aa4000fc938f65ae43f76df2449764a53271042375773cfaecfaaa723\"\n    },\n    {\n      \"path\": \"@theia/monaco-editor-core/esm/vs/editor/contrib/format/browser/formattingEdit.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"ae403715427dcab1a2fd8ed53a3be28406d5c1cdc11fffaecf82cfc7e513a945\"\n    },\n    {\n      \"path\": \"@theia/monaco-editor-core/esm/vs/editor/common/services/modelService.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"85a0a2b217fb8c08411cfaaafe9e3d9a5400369460a3d213935106f558656427\"\n    },\n    {\n      \"path\": \"@theia/monaco/src/browser/monaco-text-model-service.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"4fc160cc8cd512168ec92aee16033ad1709c338a517eeacd449e57dde8697eec\"\n    },\n    {\n      \"path\": \"@theia/monaco/lib/browser/monaco-text-model-service.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"19709d754e9b4402fc6f2591f24a1552839ad9083297a00f93264f65cadbda17\"\n    },\n    {\n      \"path\": \"@theia/monaco/lib/browser/monaco-text-model-service.d.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"5c278e68b421850af33bbe8ff3f0d3f8d51ef4f6934a74b9650dbb4b0862d1ca\"\n    },\n    {\n      \"path\": \"@theia/core/src/common/reference.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"aabba76d336b54455743b5de38f1405391719850016ff73f846045f657ed183f\"\n    },\n    {\n      \"path\": \"@theia/core/lib/common/reference.js\",\n      \"state\": \"verified\",\n      \"sha256\": \"5e2d7f3f3d9b2688410ff49e6f4fe75c078aade86fd95d0e987d79459a6ca6fd\"\n    },\n    {\n      \"path\": \"@theia/monaco-editor-core/esm/vs/editor/common/services/model.d.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"770bac5a918301c22129c1d680dd678e3d5341d4c3ff53a7f7311d6e9548662b\"\n    },\n    {\n      \"path\": \"@theia/monaco-editor-core/esm/vs/editor/common/services/modelService.d.ts\",\n      \"state\": \"verified\",\n      \"sha256\": \"b20fdc70795dd41317ac2db2fc98c46233c91370482a1b5e9bac2f14ac4a5993\"\n    }\n  ]\n}\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Exact session-class methods with real shared v2 decoder and deterministic response fixtures; no browser/server",
+  "sourcePath": "/tmp/canvas-arch02-adapter-draft-review/exact-b90cade/packages/theia-source/src/browser/session.js",
+  "sourceSha256": "6fb50757cafc61b72c3a3dba21118245fe28cc667a11afaae2e27b5f804ac396",
+  "knownSnapshot": {
+    "revision": {
+      "id": "known-rev",
+      "scope": {
+        "tenantId": "t",
+        "roomId": "r",
+        "workspaceId": "w"
+      },
+      "sequence": 1,
+      "writerEpoch": 1
+    },
+    "manifestHash": "4c2f0da6943692395e650beeb4f37666c9175dc04feda3a54aec719b71b9ff52"
+  },
+  "observations": [
+    {
+      "name": "different-empty-page-head-id",
+      "rejected": true,
+      "error": "Conflicting source revision identity",
+      "online": false
+    },
+    {
+      "name": "different-empty-page-head-epoch",
+      "rejected": true,
+      "error": "Conflicting source revision identity",
+      "online": false
+    },
+    {
+      "name": "conflicting-snapshot-head-feed-id",
+      "rejected": true,
+      "error": "Conflicting source revision identity"
+    },
+    {
+      "name": "conflicting-snapshot-head-feed-manifest",
+      "rejected": true,
+      "error": "Conflicting known source head identity"
+    }
+  ],
+  "validSameHeadControl": true
+}

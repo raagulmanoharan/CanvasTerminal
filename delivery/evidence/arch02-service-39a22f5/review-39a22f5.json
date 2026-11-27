@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T21:12:02.716833+00:00",
+  "reviewedCommit": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+  "worktree": "/workspace/canvas-ide-source-authority",
+  "sourceUncommitted": false,
+  "worktreeClean": true,
+  "decision": "approve_bounded_component_source_repairs",
+  "gateAcceptance": false,
+  "sourceHashes": [
+    {
+      "path": "services/source/src/cas.js",
+      "sha256": "77d0c3c949602f3f831ef077a219039c6aa52fc981f2fc12ea14c00e7a397dcf"
+    },
+    {
+      "path": "services/source/src/server.js",
+      "sha256": "0e983f99328d155f8dbd52b5b9e235c004cb2dfe0632928ea41a0d05d986d72a"
+    },
+    {
+      "path": "services/source/src/candidate.js",
+      "sha256": "d2cd05ee4d30be66a9a327b9841adae298e92aa3b51fcde6607b6ba2b8eca4f8"
+    },
+    {
+      "path": "services/source/src/main.js",
+      "sha256": "1ddd37dae2399b7f1e950c33f8f49caf2056deb37d173447c6c49b06c02a633d"
+    },
+    {
+      "path": "services/source/src/authority.js",
+      "sha256": "6d87c67f859a7b083a62ab0301d9a5256a5e7a4e7e2a5a0ba5eac9d3e8c54ec9"
+    },
+    {
+      "path": "services/source/src/projector.js",
+      "sha256": "731c0a8209ca3f95207c102bcb111e46684fab24a58038c54c26ce23ba94c199"
+    },
+    {
+      "path": "services/source/src/schema.sql",
+      "sha256": "900eb583463a6aa38f25b599606b40b8f019d614decae7eb20599821173534fb"
+    },
+    {
+      "path": "services/source/src/errors.js",
+      "sha256": "6e86e9b94bf0096a2f0f37c2a38e4ffde3f3555fba3acc378755822935fc6a3c"
+    },
+    {
+      "path": "services/source/Dockerfile",
+      "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+    },
+    {
+      "path": "services/source/test/integration.mjs",
+      "sha256": "d6421440f36adec7a80fae7284f4e59bdd5e6eff1a08d770898f4aa97b4c2d8e"
+    },
+    {
+      "path": "services/source/test/candidate.test.mjs",
+      "sha256": "f86acf46c3e0750b6a3b45a90433020444d5ecb8005ecbd94b60b628947c90f9"
+    },
+    {
+      "path": "services/source/test/page-budget.test.mjs",
+      "sha256": "e71b747cecc56fd6b4356dbb734e7768d825f97dd71e385e3723a65097c82a64"
+    },
+    {
+      "path": "services/source/test/packaging.test.mjs",
+      "sha256": "f89f948a319c14d138a737f121722d8dfdeba32e58750efdbd4b61a6c531f3e6"
+    }
+  ],
+  "initialReport": {
+    "path": "/tmp/canvas-arch02-service-draft-review/review.json",
+    "sha256": "62ef34506afc391cf9b53ed0e65f102ebe9fdb5df56ec346cb83fc2bb88fffa3"
+  },
+  "bugsReviewed": [
+    {
+      "id": "BUG-028",
+      "sourceDisposition": "addressed",
+      "detail": "Session information uses current role/version. A separate trigger-maintained revocation epoch increments on revoke and remains unchanged on restore. Old revoked sessions stay dead; ordinary versioned editor-to-viewer changes keep source reads authorized while writes use current role/version."
+    },
+    {
+      "id": "BUG-029",
+      "sourceDisposition": "addressed",
+      "detail": "Blob admission uses one checked-out transaction, workspace lock, membership FOR SHARE and session FOR SHARE through checked COMMIT; CAS orphan bytes are allowed but no unauthorized workspace reference is admitted."
+    },
+    {
+      "id": "BUG-030",
+      "sourceDisposition": "addressed",
+      "detail": "commitPageBudget reserves a128-character future head ID and MAX_SAFE_INTEGER counter widths. Admission checks the full encoded one-commit envelope including this reserve before SQL persistence."
+    },
+    {
+      "id": "BUG-031",
+      "sourceDisposition": "addressed",
+      "detail": "Private WeakMap claims bind context to server-owned token hash and revocation epoch. authorize rechecks session existence under the write lock and then checks clock_timestamp() in a separate statement after lock waits. Append rechecks again after candidate/CAS work, before inserting source changes."
+    },
+    {
+      "id": "BUG-033",
+      "sourceDisposition": "addressed",
+      "detail": "Edit operations targeting a file newly created in the staged transaction reject before collaborative update application. New file text must be collapsed into its final admitted create blob; original committed snapshot remains unchanged on rejection."
+    },
+    {
+      "id": "BUG-040",
+      "sourceDisposition": "addressed",
+      "detail": "Final source-image layer chowns /app and /data to node before USER1000:1000, including owner-only packed dependency files. Actual UID/container proof remains builder evidence and integrated execution responsibility."
+    }
+  ],
+  "checksActuallyExecuted": [
+    {
+      "command": "node --test --test-isolation=none test/*.test.mjs",
+      "cwd": "/workspace/canvas-ide-source-authority/services/source",
+      "exitCode": 0,
+      "testsPassed": 8,
+      "scope": "Real Yjs/Hocus class identity, candidate validation, local temporary filesystem CAS and encoded page budget; no database/server/browser/Docker execution",
+      "log": "/tmp/canvas-arch02-service-draft-review/service-39a22f5-unit.txt",
+      "sha256": "555a30f973b763e7444bec0107cbe5ae552ef692407224198200160890a44993"
+    },
+    {
+      "command": "git diff --check19b1f81..39a22f5; git status --short; git rev-parse HEAD",
+      "result": "Diff check passed; clean exact39a22f5"
+    },
+    {
+      "command": "SHA256 verification of all24 artifacts named by /tmp/arch02-f-handoff-39a22f5.json",
+      "result": "All24 present and match",
+      "scope": "Artifact integrity, not independent execution",
+      "artifact": "/tmp/canvas-arch02-service-draft-review/service-39a22f5-builder-artifact-integrity.json"
+    }
+  ],
+  "builderEvidenceRead": {
+    "handoff": "/tmp/arch02-f-handoff-39a22f5.json",
+    "sha256": "5e688905eea0f88dace39c1f748f2857fcf0f38c16ddfc37b5a977c5f8998126",
+    "claimedChecks": "20/20 real PostgreSQL/HTTP/SSE/Hocus/CAS/projector and source-image UID smoke; not rerun by reviewer",
+    "independentlyExecuted": false
+  },
+  "remainingBoundaries": [
+    "Actual database lock-order/expiry/downgrade and source-container image behavior still require independent integrated verification; source and unit review alone cannot close ARCH-02.",
+    "No Docker, PostgreSQL, live source HTTP/SSE/Hocus, browser or provider was operated by reviewer.",
+    "Concurrent projector takeover/crash/checkpoint guarantees remain ARCH-03; supervised old-process-dead restriction is preserved.",
+    "No source/board edits or unrelated resources touched."
+  ],
+  "newMaterialFindings": []
+}

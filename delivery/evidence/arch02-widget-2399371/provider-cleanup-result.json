@@ -1,0 +1,48 @@
+{
+  "sourceRevision": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
+  "sourceSha256": "a25931ee50d567e5e060ec0179820629d39f72848ac0c7c05aa9268dd96ad71e",
+  "boundary": "Exact provider override method; real ReferenceCollection/DisposableCollection; parent factory/context fixtures. No browser or actual native control.",
+  "outcomes": [
+    {
+      "name": "canonical rejected",
+      "passed": true,
+      "modelDisposals": 1,
+      "contextDisposals": 1,
+      "notices": [
+        [
+          "widget-open-rejected",
+          {
+            "uri": "file:///workspace/repo/a.ts",
+            "code": "stale_source"
+          }
+        ]
+      ],
+      "error": "stale_source"
+    },
+    {
+      "name": "ordinary disabled",
+      "passed": true,
+      "modelDisposals": 0,
+      "contextDisposals": 0,
+      "notices": [],
+      "error": "stale_source"
+    },
+    {
+      "name": "noncanonical enabled",
+      "passed": true,
+      "modelDisposals": 0,
+      "contextDisposals": 0,
+      "notices": [],
+      "error": "stale_source"
+    },
+    {
+      "name": "canonical success",
+      "passed": true,
+      "modelDisposals": 0,
+      "contextDisposals": 0,
+      "notices": [],
+      "result": "editor"
+    }
+  ],
+  "passed": true
+}

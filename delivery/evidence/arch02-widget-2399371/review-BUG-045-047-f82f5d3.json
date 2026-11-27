@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T22:13:39.934033+00:00",
+  "reviewedFinalComponentCommit": "f82f5d329508fb1d42343a4786cfc0ac85df2637",
+  "decision": "approve_bounded_component_repairs",
+  "gateAcceptance": false,
+  "bugsReviewed": [
+    "BUG-045",
+    "BUG-046",
+    "BUG-047"
+  ],
+  "sourceUncommitted": false,
+  "verifiedAncestry": [
+    {
+      "ancestor": "9bfbd15b567fbebc1379a20016e1264b4f8e4ae8",
+      "exitCode": 0
+    },
+    {
+      "ancestor": "843c39be0a7e6f1fb12334663c62654ff17e257f",
+      "exitCode": 0
+    }
+  ],
+  "componentReports": [
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/review-BUG-045-9bfbd15.json",
+      "sha256": "7935f8417e9031776be6087054f85bc82034a7c6d5c337cb801c8a4e97c39cf1",
+      "reviewedCommit": "9bfbd15b567fbebc1379a20016e1264b4f8e4ae8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/review-BUG-046-843c39b.json",
+      "sha256": "4bea462e1cd06450cc598ce35d8eb0893561fecb56efb1e33f5eb92768746b0b",
+      "reviewedCommit": "843c39be0a7e6f1fb12334663c62654ff17e257f"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/review-BUG-047-f82f5d3.json",
+      "sha256": "1472d936a3009ada0e27a45b514789322cd2ff6ef5aa07d913a79d4dc4071c06",
+      "reviewedCommit": "f82f5d329508fb1d42343a4786cfc0ac85df2637"
+    }
+  ],
+  "independentEvidenceSummary": {
+    "BUG-045": "Four retained probe cases and six exact native-method/reference tests pass; acquired mismatch reference and failed-control cleanup checked. Thirty postimages verified at repair.",
+    "BUG-046": "Nine native-function/model-cancellation/real MessageService controls pass; original failures remain rejected and cancellation resources dispose. Thirty postimages verified at repair. Actual visible UI afterpass remains Q.",
+    "BUG-047": "Unchanged two-route observer probe and three status tests pass; no source operations or revision change. Actual visible badge afterpass remains Q."
+  },
+  "sourceContinuity": "Final status commit contains the prior two repair commits. Model, patch manifest, publication and frontend source bytes are unchanged from formatter candidate843c39b. No broad suite was rerun without a changed boundary.",
+  "initialEvidencePreserved": [
+    "/tmp/canvas-arch02-widget-review-2399371/review-initial-2399371.json",
+    "/tmp/canvas-arch02-widget-review-2399371/widget-acquisition-before.json",
+    "/tmp/canvas-arch02-widget-review-2399371/status-recovery-before.json",
+    "/tmp/canvas-arch02-8a742ec-run3/report.json",
+    "/tmp/canvas-arch02-8a742ec-status-diagnostic.json"
+  ],
+  "limits": [
+    "Not an ARCH-02 gate acceptance or integrated final-candidate approval.",
+    "Actual two-browser widget lifecycle, formatter notification and recovery badge tests remain Q requirements on the final composed candidate.",
+    "No Docker, current Q fixtures, source service, provider credentials, code or delivery board changed."
+  ]
+}

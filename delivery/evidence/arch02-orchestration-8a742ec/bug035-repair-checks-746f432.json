@@ -1,0 +1,77 @@
+[
+  {
+    "case": "name-id-after",
+    "command": [
+      "node",
+      "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-probe.mjs",
+      "/tmp/canvas-arch02-orchestration-closure-8a742ec/after-746f432/source-collaboration.mjs"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "truncated": false,
+    "sourceSha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a",
+    "probeSha256": "780fa4492c44162d1f44a221e1f5929089655e7939e183ee5c3ae031946da1db",
+    "stdoutPath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-after.stdout.json",
+    "stdoutSha256": "ef019f624e8eb670dc702a601d9534dcd40aec86e7b17e39fbabab5f923530f9",
+    "summary": {
+      "rejected": true,
+      "error": "Resource ownership mismatch: arch02-aabbccddee-source",
+      "passed": null,
+      "failed": null
+    }
+  },
+  {
+    "case": "missing-name-before",
+    "command": [
+      "node",
+      "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-probe.mjs",
+      "/tmp/canvas-arch02-orchestration-closure-8a742ec/before/source-collaboration.mjs"
+    ],
+    "exitCode": 1,
+    "signal": null,
+    "truncated": false,
+    "sourceSha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52",
+    "probeSha256": "4a40fcf0096bad9c5745801361457777de9bf7de3e3f6b55df35ca626b415be8",
+    "stdoutPath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-before.stdout.json",
+    "stdoutSha256": "1c94be0199d6d05f791d9de70b0c2be08bb36b983ea28495ac692fb25854c784",
+    "summary": {
+      "rejected": null,
+      "error": null,
+      "passed": 3,
+      "failed": 1
+    }
+  },
+  {
+    "case": "missing-name-after",
+    "command": [
+      "node",
+      "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-probe.mjs",
+      "/tmp/canvas-arch02-orchestration-closure-8a742ec/after-746f432/source-collaboration.mjs"
+    ],
+    "exitCode": 0,
+    "signal": null,
+    "truncated": false,
+    "sourceSha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a",
+    "probeSha256": "4a40fcf0096bad9c5745801361457777de9bf7de3e3f6b55df35ca626b415be8",
+    "stdoutPath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-after.stdout.json",
+    "stdoutSha256": "c2b710502c61c516de0b777c82c6eca3462752932ede92302450b3e29e3590a8",
+    "summary": {
+      "rejected": null,
+      "error": null,
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  {
+    "case": "independent-run-of-authored-tests",
+    "command": [
+      "node",
+      "--test",
+      "scripts/proofs/source-collaboration-ownership.test.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-source-orchestration",
+    "exitCode": 0,
+    "stdoutPath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-authored-tests-independent.stdout.txt",
+    "stdoutSha256": "38a6f187a63ac5d7cdfdde11cd38c2d0b50a1f175f3081f91664a158a24c8f39"
+  }
+]

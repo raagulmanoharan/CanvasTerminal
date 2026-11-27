@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T21:40:57.292866+00:00",
+  "reviewedCommit": "6ab2597296960da24444829b0f38f37ceebedf08",
+  "beforeCommit": "9181e1bb8e8ae23466f3be123213980f83a83c40",
+  "sourceUncommitted": false,
+  "sourceMethod": "Exact git snapshot of tracked package/evidence into /tmp; clean builder worktree at capture. Existing pinned installed libraries reused without editing/repatching source.",
+  "decision": "approve_bounded_component_repairs",
+  "gateAcceptance": false,
+  "scope": "Narrow BUG-043/044 repairs following the exact 9181e1b lifecycle/variant source review. This is not integrated ARCH-02 acceptance.",
+  "priorReview": {
+    "path": "/tmp/canvas-arch02-adapter-review-9181e1b/review-initial-9181e1b.json",
+    "sha256": "29e1a89bca1db249353b2f185403fb50aec247d893f7e6a717f84f9d4b420908",
+    "originalPreserved": true
+  },
+  "bugsReviewed": [
+    {
+      "id": "BUG-043",
+      "sourceDisposition": "addressed",
+      "repair": "Existing-file EOL intents are recorded at encounter time independently of final path survival; unsupported combinations reject before any upload or source submission. Direct pinned URI import enables ordinary Node testing of the actual adapter module without a second URI implementation.",
+      "sourcePath": "packages/theia-source/src/browser/bulk.js",
+      "sourceSha256": "d8363ce663e9b484d0bca74cd21985c0733d0370a4c32995afab094aa81954ec",
+      "independentBefore": {
+        "exitCode": 1,
+        "passingControls": 2,
+        "failingAssertions": 2,
+        "observation": "EOL+delete submitted deletion; EOL+delete+create uploaded bytes and submitted both structural operations."
+      },
+      "independentAfter": {
+        "exitCode": 0,
+        "passingAssertions": 4,
+        "observation": "All three compound scenarios reject unsupported_writer with zero upload/semantic/EOL effects; standalone EOL still delegates successfully to guarded history."
+      },
+      "assertionChange": "None. Same probe fixtures and assertions. A preserved companion changes only report commit metadata to accept the reviewed revision argument; original before script/hash remains unchanged."
+    },
+    {
+      "id": "BUG-044",
+      "sourceDisposition": "addressed",
+      "repair": "Quarantine returns after recording a repeated-rejection event when an original draft already exists; it cannot recapture the reset committed replica over recovery material.",
+      "sourcePath": "packages/theia-source/src/browser/session.js",
+      "sourceSha256": "3ac6c60a0981bca5c15d5ee14f38cfc9fccb54e978024488e03d6cf6e81542e3",
+      "independentBefore": {
+        "exitCode": 1,
+        "passingControls": 1,
+        "failingAssertions": 2,
+        "observation": "Initial genuine unsaved text/op/rejected ID/nonempty local FileHistory captured correctly; later transport rejection and fault replace it with committed text and empty recovery identity/history."
+      },
+      "independentAfter": {
+        "exitCode": 0,
+        "passingAssertions": 3,
+        "observation": "Transport revocation and later fault preserve the exact original draft including unsaved bytes, original operation/rejected identity, nonempty real undo history and timestamp."
+      },
+      "assertionChange": "None; identical repeated-quarantine-probe.mjs, only source/output path arguments change. Its publication dependency is from the captured before revision and verified byte-identical to this candidate."
+    }
+  ],
+  "checksActuallyExecuted": [
+    {
+      "command": "node /tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-probe-revision-aware.mjs /tmp/canvas-arch02-adapter-review-9181e1b/exact-6ab2597/packages/theia-source/src/browser/bulk.js /tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-after-6ab2597.json 6ab2597296960da24444829b0f38f37ceebedf08",
+      "exitCode": 0,
+      "boundary": "Exact class with pinned ResourceEdit/URI/Yjs/shared runtime and instrumented session calls, no real uploads."
+    },
+    {
+      "command": "node /tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-probe.mjs /tmp/canvas-arch02-adapter-review-9181e1b/exact-6ab2597/packages/theia-source/src/browser/session.js /tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-after-6ab2597.json",
+      "exitCode": 0,
+      "boundary": "Exact session and real FileHistory/Yjs, no browser/service/DB."
+    },
+    {
+      "command": "node --test --test-isolation=none test/*.test.mjs",
+      "cwd": "/tmp/canvas-arch02-adapter-review-9181e1b/exact-6ab2597/packages/theia-source",
+      "exitCode": 0,
+      "passed": 33,
+      "failed": 0,
+      "boundary": "Actual Node plugin classes, actual SourceBulkAdapter module, shared runtime, and installed registry hooks with real ReferenceCollection; no native browser widgets."
+    }
+  ],
+  "reusedChecks": {
+    "postimages": 28,
+    "postimageVerificationRunAt": "9181e1bb8e8ae23466f3be123213980f83a83c40",
+    "manifestByteIdentical": true,
+    "postimagesRerun": false,
+    "privateConfigurationCases": 13,
+    "configurationSourcesChangedInRepair": false
+  },
+  "newMaterialFindings": [],
+  "limitations": [
+    "Actual browser/native/plugin lifecycle callbacks, pending-open URI reacquisition, repeated rename/delete, failed reopen, real WorkspaceEdit authority/SQL/projection invariance, native tasks, and all behavioral mutant oracles remain independently required.",
+    "The pending-widget await interval is a source-level qualification risk, not a confirmed product defect; parent and Q plan real pending-open coverage.",
+    "Builder reports a full application build; reviewer did not build/run Docker or the browser stack and does not independently qualify that report.",
+    "No source, board or Q runtime fixture changes. No service/database/provider security, crash recovery or overall ARCH-02 approval."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/review-initial-9181e1b.json",
+      "sha256": "29e1a89bca1db249353b2f185403fb50aec247d893f7e6a717f84f9d4b420908"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/source-manifest-6ab2597.json",
+      "sha256": "e09f42499e6933c95f4ef34b5f5eb31682035dc4122a1799acb2ce8073e1aab1"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-probe.mjs",
+      "sha256": "6478e9e29e6f6e7b169d9c5679fcc0cece57767341aab573372b3e4ef8f9a7a7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-probe-revision-aware.mjs",
+      "sha256": "ac266d485a0ad76dddbd7d89c39770ad985e145f00f8787ebc40b51fcfa1bffc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-before.json",
+      "sha256": "1c198f7eb038e87bc4c16f0d370381c7c91341df284bf85ed48dd5bf619bfac8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/compound-eol-after-6ab2597.json",
+      "sha256": "5a70d0fa8e42423295c390b9722d57d63054349a4f3ae45ad086fc0d73d8f083"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-probe.mjs",
+      "sha256": "dc8f040d0eb0a5d9a01a31d7eb35c55cc0f26eaffae9c52a9775d2da5a11271a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-before.json",
+      "sha256": "8ffa709a9878482caf8fb7d3993af7a724bc302e36ee81ae2228f7d00193985a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/repeated-quarantine-after-6ab2597.json",
+      "sha256": "a869b0a025a0c44d28c48a37e29c8ebf370ada4c0cf67ee4a773c390fc324bc2"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/library-tests-6ab2597.txt",
+      "sha256": "39c323562259982b12f1d541b7812f96c262824ea8fadb9914def56b8397e64c"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/postimages.txt",
+      "sha256": "408d35b7367a270167e8af52274c9c589cb18f011ae7f9290371169db7ef6a35"
+    },
+    {
+      "path": "/tmp/canvas-arch02-adapter-review-9181e1b/variant-config-result.json",
+      "sha256": "b0a657e0a0bec22264f1deb30b81260bbaa616464b489375e0233d69612f9191"
+    }
+  ]
+}

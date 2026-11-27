@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sourceUncommitted": true,
+  "boundary": "Author checks of actual pinned Yjs/Theia classes; no service/browser gate",
+  "bugs": [
+    "BUG-038",
+    "BUG-039",
+    "BUG-042"
+  ],
+  "tests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 23,
+    "failed": 0
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "logSha256": "1fead6e4a0f4e6751314860acc338fd4c6a70e1499e6167f4762e3d937f3361a"
+  },
+  "independentReviewPending": true
+}

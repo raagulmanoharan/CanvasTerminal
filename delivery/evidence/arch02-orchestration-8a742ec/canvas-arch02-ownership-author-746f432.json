@@ -1,0 +1,59 @@
+{
+  "commit": "746f432f94c939143baee6ec88bc47b362052831",
+  "sourceDirty": true,
+  "actor": "L",
+  "boundary": "Root-owned proof orchestration only, helper controls use injected Docker inventory/inspect. No actual Docker cleanup qualification or architecture gate.",
+  "recordedAt": "2026-11-27T22:13:44.587567+00:00",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-ownership-author-tests.txt",
+      "sha256": "3366751d56b48250f38e88bb730009306fb86f083b4b0832766ab62c13af0142",
+      "exitCode": 0,
+      "classification": "Node default test process reported one file-level result; not used for six-assertion qualification"
+    },
+    {
+      "path": "/tmp/canvas-arch02-ownership-author-tests-isolation-none.txt",
+      "sha256": "c8cddcc085512ad9db12ff488d03d0f855096144545eaf9e439d787e7e247737",
+      "exitCode": 0,
+      "classification": "Six helper behavior checks, direct no-isolation runner"
+    },
+    {
+      "path": "/tmp/canvas-arch02-ownership-author-after.json",
+      "sha256": "70cf4f62b28d88e2979984520c0554dc428be2e5396bea76619d0e58f5c80970",
+      "exitCode": 0,
+      "classification": "Unchanged independent name/ID mismatch probe, author execution"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-name-repair-check.txt",
+      "sha256": "ebae75419d307fbfb061ab117ed0817210bbd4255358a2950775c1e5a575d544",
+      "exitCode": 127,
+      "classification": "Missing local dev dependency tsc; stopped before full checks"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-dev-install.txt",
+      "sha256": "0d2acf66e7a31767b693bbbb4a9a4eb95d25725172d2a839f30e03a29d70d480",
+      "exitCode": 1,
+      "classification": "Offline locked npm install: ENOTCACHED"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-dev-install-network.txt",
+      "sha256": "f8af992594d1b09b55b89f858addc9ab23f4a8c8e4450f9c299138311808c9e7",
+      "exitCode": 0,
+      "classification": "Locked npm ci with permitted network and scripts disabled"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-name-repair-check-after.txt",
+      "sha256": "b09d28b64b2bfd6a786453fdb9894ca6d01d5ebf31d3f08a765f7a33007dd61d",
+      "exitCode": 1,
+      "classification": "Loopback server tests denied by sandbox EPERM; nonnetwork checks passed"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-name-repair-check-loopback.txt",
+      "sha256": "bf8f23cc2f131d11a82aa28666206f40cf6d2d6e1423685f1f8bc5db01000c4b",
+      "exitCode": 0,
+      "classification": "Same source, loopback permission supplied: all79 foundation tests, types/catalog/board/build passed"
+    }
+  ],
+  "sourceDirtyAtRecord": false,
+  "sourceIdentity": "Author checks ran on the uncommitted repair bytes subsequently committed unchanged as746f432. Independent review used the clean exact commit."
+}

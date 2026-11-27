@@ -1,0 +1,65 @@
+✔ ordered commit validates its exact committed replica, not optimistic or ahead raw sync (19.854348ms)
+✔ save watermark includes already-received operations and excludes later pending text (1.827553ms)
+✔ empty replay page must match the full installed revision identity (1.947275ms)
+✔ known snapshot head and buffered duplicate commit reject conflicting identities (2.134708ms)
+✔ advertised future heads constrain later pages, epochs and operation receipts (1.025781ms)
+✖ repeated transport rejection preserves the original draft operations and history (3.719223ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.137356
+
+✖ failing tests:
+
+test at packages/theia-source/test/replicas.test.mjs:93:1
+✖ repeated transport rejection preserves the original draft operations and history (3.719223ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      at: 1795815210505,
+      history: {},
+  +   operations: [],
+  -   operations: [
+  -     {
+  -       operationId: 'op-unsaved',
+  -       operations: [
+  -         {
+  -           fileIds: [
+  -             'file-a'
+  -           ],
+  -           kind: 'edit',
+  -           update: 'AQHG8bCBBwBE76HNpQwBCHVuc2F2ZWQtAA=='
+  -         }
+  -       ],
+  -       schemaVersion: 2,
+  -       scope: {
+  -         roomId: 'room',
+  -         tenantId: 'tenant',
+  -         workspaceId: 'workspace'
+  -       }
+  -     }
+  -   ],
+      reason: 'revoked',
+  +   rejected: null,
+  -   rejected: 'op-unsaved',
+      rendered: {
+  +     'file-a': 'base\n'
+  -     'file-a': 'unsaved-base\n'
+      }
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/replicas.test.mjs:102:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

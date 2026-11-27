@@ -1,0 +1,158 @@
+{
+  "commit": "9181e1bb8e8ae23466f3be123213980f83a83c40",
+  "boundary": "Exact backend configuration class and frontend selector method; synthetic private environment/app response fixtures; no server or browser started.",
+  "backendSourceSha256": "f3e1f3e91c2748b1bd0e32fc287bd50e3f7f40b4c1e48faced982cffabdfe485",
+  "sessionSourceSha256": "1007f74ba0215cb25eeacdee750fe16fef84a22c4886f3a05f7c4a6f32a33960",
+  "outcomes": [
+    {
+      "name": "default disabled",
+      "configuration": {
+        "enabled": false,
+        "root": "/workspace/repo",
+        "proofInstrumentation": false,
+        "proofVariant": "none"
+      },
+      "active": [],
+      "passed": true
+    },
+    {
+      "name": "collaborative default",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": false,
+        "proofVariant": "none"
+      },
+      "active": [],
+      "passed": true
+    },
+    {
+      "name": "armed without variant remains none",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "none"
+      },
+      "active": [],
+      "passed": true
+    },
+    {
+      "name": "unarmed mutant rejects",
+      "error": "Invalid or unarmed source proof variant",
+      "active": [],
+      "passed": true
+    },
+    {
+      "name": "unknown mutant rejects",
+      "error": "Invalid or unarmed source proof variant",
+      "active": [],
+      "passed": true
+    },
+    {
+      "name": "armed native-immediate",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "native-immediate"
+      },
+      "active": [
+        "native-immediate"
+      ],
+      "passed": true
+    },
+    {
+      "name": "armed plugin-per-file",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "plugin-per-file"
+      },
+      "active": [
+        "plugin-per-file"
+      ],
+      "passed": true
+    },
+    {
+      "name": "armed saved-clean",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "saved-clean"
+      },
+      "active": [
+        "saved-clean"
+      ],
+      "passed": true
+    },
+    {
+      "name": "armed whole-file-overwrite",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "whole-file-overwrite"
+      },
+      "active": [
+        "whole-file-overwrite"
+      ],
+      "passed": true
+    },
+    {
+      "name": "armed partial-bulk",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "partial-bulk"
+      },
+      "active": [
+        "partial-bulk"
+      ],
+      "passed": true
+    },
+    {
+      "name": "armed wrong-crlf-offset",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "wrong-crlf-offset"
+      },
+      "active": [
+        "wrong-crlf-offset"
+      ],
+      "passed": true
+    },
+    {
+      "name": "armed global-undo",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "global-undo"
+      },
+      "active": [
+        "global-undo"
+      ],
+      "passed": true
+    },
+    {
+      "name": "armed premature-save",
+      "configuration": {
+        "enabled": true,
+        "root": "/workspace/repo",
+        "proofInstrumentation": true,
+        "proofVariant": "premature-save"
+      },
+      "active": [
+        "premature-save"
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true
+}

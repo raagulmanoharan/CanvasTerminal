@@ -1,0 +1,97 @@
+✖ real patched plugin mirrors are both installed before first callback (2.101736ms)
+✔ same oracle detects stock per-file RPC mixed revision (1.306745ms)
+✖ invalid second model rejects before installing the first (0.712346ms)
+✖ invalid lifecycle state cannot leave an earlier document change installed (0.277119ms)
+✔ older save barrier preserves newer plugin dirty state; stock path is a negative control (0.267814ms)
+✔ CRLF view positions map to logical UTF-16 indexes with astral Unicode (0.242827ms)
+✔ reverse edits refer to one pre-event state and reject overlap/lone CR (0.118019ms)
+✔ replica display delta never splits surrogate pairs (0.145179ms)
+✔ canonical root is a path boundary, not a prefix (0.130407ms)
+✔ source-scoped disposed reference cannot remove a later model at reused URI (0.41667ms)
+✔ same reused-key oracle detects stock reference disposal behavior (0.174554ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 8
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 241.240557
+
+✖ failing tests:
+
+test at packages/theia-source/test/plugin-publication.test.mjs:21:1
+✖ real patched plugin mirrors are both installed before first callback (2.101736ms)
+  Error: Invalid argument
+      at DocumentDataExt.validatePosition (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:193:19)
+      at DocumentDataExt.offsetAt (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:255:25)
+      at Object.offsetAt (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:88:45)
+      at applyDocumentPublication (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-publication.js:47:37)
+      at DocumentsExtImpl.$acceptDocumentBatch (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/documents.js:33:9)
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-publication.test.mjs:24:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at packages/theia-source/test/plugin-publication.test.mjs:33:1
+✖ invalid second model rejects before installing the first (0.712346ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /version/. Input:
+  
+  'Error: Invalid argument'
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-publication.test.mjs:35:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Invalid argument
+        at DocumentDataExt.validatePosition (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:193:19)
+        at DocumentDataExt.offsetAt (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:255:25)
+        at Object.offsetAt (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:88:45)
+        at applyDocumentPublication (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-publication.js:47:37)
+        at DocumentsExtImpl.$acceptDocumentBatch (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/documents.js:33:9)
+        at file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-publication.test.mjs:35:35
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-publication.test.mjs:35:10)
+        at Test.runInAsyncScope (node:async_hooks:227:14),
+    expected: /version/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/plugin-publication.test.mjs:38:1
+✖ invalid lifecycle state cannot leave an earlier document change installed (0.277119ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /editor/. Input:
+  
+  'Error: Invalid argument'
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-publication.test.mjs:40:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Invalid argument
+        at DocumentDataExt.validatePosition (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:193:19)
+        at DocumentDataExt.offsetAt (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:255:25)
+        at Object.offsetAt (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-data.js:88:45)
+        at applyDocumentPublication (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-publication.js:47:37)
+        at DocumentsExtImpl.$acceptDocumentBatch (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/documents.js:33:9)
+        at file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-publication.test.mjs:40:35
+        at getActual (node:assert:611:5)
+        at strict.throws (node:assert:759:24)
+        at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-publication.test.mjs:40:10)
+        at Test.runInAsyncScope (node:async_hooks:227:14),
+    expected: /editor/,
+    operator: 'throws',
+    diff: 'simple'
+  }

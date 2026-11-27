@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "testedCommit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+  "runId": "arch02-84166c3ad5",
+  "result": "failed",
+  "exitCode": 1,
+  "classification": "verifier_dependency_prerequisite",
+  "error": "ERR_MODULE_NOT_FOUND: yjs",
+  "boundary": "Stopped during verifier module loading before any browser, Docker or database operation. No product behavior tested.",
+  "architectureProofsVerified": [],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run1.log",
+      "sha256": "7eac3b7f500d09309ea15c7d10258418130801bce1222148a98c972295fa84ec"
+    },
+    {
+      "path": "/tmp/canvas-arch02-independent-0ecec03-run1.mjs",
+      "sha256": "a17223eb50f17bb6c743bf17d1c18de45e394e235f4357fda9f78118b4757e3d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-verifier-runtime-install.txt",
+      "sha256": "c23cf45f14557558364b735c9c972b5175da51f3085bbff4da0c1f99eeddaa52"
+    },
+    {
+      "path": "/tmp/canvas-arch02-verifier-runtime-install-network.txt",
+      "sha256": "d281d66650c10ee7951d9ac8475fe42d90b33bd6b427e7c173120503fc05505a"
+    }
+  ],
+  "correction": "Exact committed shared-codec package and contract archive under /tmp; npm ci with lockfile and --ignore-scripts. Offline attempt failed ENOTCACHED and is retained; network install succeeded. No repository or product source changes."
+}

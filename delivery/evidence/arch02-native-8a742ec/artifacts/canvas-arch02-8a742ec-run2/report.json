@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-03",
+    "A02-04",
+    "A02-05",
+    "A02-06"
+  ],
+  "omittedPreparedGroups": [
+    "A02-02",
+    "A02-07",
+    "A02-08",
+    "A02-10",
+    "A02-11",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "startedAt": "2026-11-27T21:53:49.553Z",
+  "sourceDirty": false,
+  "result": "failed",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-ca93367e1d",
+  "origin": "http://arch02-ca93367e1d.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:d0a28606dee3e7b130a5a32ce3b4dba5c40d350fbd48f094ab93aaac6d8b05ad",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:72f450c70f1acc4f37c2be5a641b08c024d791a56bb7cf43a109a299b2e593e0",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:64e0ed291e56ffd16d0a21288d379e94f32d27292fa90a00a754c7e55546c0d8",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    }
+  },
+  "sourceContextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993",
+  "runnerSha256": "9c48dd12131042a7148e173f61f553cfb4dd2b04f1dddc888b95cd416b9609b9",
+  "checks": [
+    {
+      "id": "A02-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-27T21:53:49.896Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "fd1ca2bc93464d0e8672cee48c27bf06595040a12147bc1ef0894b7fbf5be1fa",
+            "image": "sha256:d0a28606dee3e7b130a5a32ce3b4dba5c40d350fbd48f094ab93aaac6d8b05ad",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-ca93367e1d-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-ca93367e1d-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-ca93367e1d-internal"
+            ]
+          },
+          "theia": {
+            "id": "b2564b3fd1705502401e970a30554540829e2bae42069943e0a07378eb56d15f",
+            "image": "sha256:72f450c70f1acc4f37c2be5a641b08c024d791a56bb7cf43a109a299b2e593e0",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-ca93367e1d-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-ca93367e1d-internal"
+            ]
+          },
+          "gateway": {
+            "id": "497720c151165dfc7c97824ea267671df00aa18a964d0bbce8d0d9d477e87e63",
+            "image": "sha256:64e0ed291e56ffd16d0a21288d379e94f32d27292fa90a00a754c7e55546c0d8",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-ca93367e1d-edge",
+              "arch02-ca93367e1d-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "committedEvidenceArtifacts": 1649
+      },
+      "finishedAt": "2026-11-27T21:53:53.776Z"
+    },
+    {
+      "id": "A02-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-27T21:53:53.776Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          91862,
+          92012
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "mode": "explicit-revision-checkpoint-rebootstrap",
+        "revision": {
+          "id": "d37ee2be-1019-4921-a84e-c224e21361f5",
+          "scope": {
+            "tenantId": "t-arch02-ca93367e1d",
+            "roomId": "r-arch02-ca93367e1d",
+            "workspaceId": "w-arch02-ca93367e1d"
+          },
+          "sequence": 7,
+          "writerEpoch": 1
+        },
+        "manifestHash": "f177bfbf24bf2d8732c75f500a40eb01669279b944055c9bd65411b0bdb30cb8",
+        "originalFixtureVerification": "/tmp/canvas-arch02-8a742ec-run1/report.json"
+      },
+      "finishedAt": "2026-11-27T21:54:04.386Z"
+    },
+    {
+      "id": "A02-03",
+      "title": "Real save barrier cannot clear a later unsaved edit",
+      "startedAt": "2026-11-27T21:54:04.387Z",
+      "result": "passed",
+      "observation": {
+        "gate": {
+          "fileId": "fixture-3",
+          "operationIds": [
+            "op-ed39ceb7-dfa7-4cce-9655-aeffe2be5666"
+          ],
+          "watermark": 1,
+          "revision": {
+            "id": "1b70e108-b155-4bbf-b07d-335783ccfb88",
+            "scope": {
+              "tenantId": "t-arch02-ca93367e1d",
+              "roomId": "r-arch02-ca93367e1d",
+              "workspaceId": "w-arch02-ca93367e1d"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          }
+        },
+        "laterOperationId": "op-9d665680-9180-4e30-93ea-eb1d03bf6161",
+        "pluginDirtyAtOlderSave": true
+      },
+      "finishedAt": "2026-11-27T21:54:07.335Z"
+    },
+    {
+      "id": "A02-04",
+      "title": "Actual curated formatter stale/failure boundaries",
+      "startedAt": "2026-11-27T21:54:07.336Z",
+      "result": "failed",
+      "error": {
+        "name": "Error",
+        "message": "locator.waitFor: Error: strict mode violation: locator('.quick-input-widget').getByText('Format Document', { exact: true }) resolved to 2 elements:\n    1) <span class=\"highlight\">Format Document</span> aka getByRole('option', { name: 'Format Document', exact: true }).locator('a')\n    2) <span class=\"highlight\">Format Document</span> aka getByRole('option', { name: 'Canvas Source Proof: Format' }).locator('a')\n\nCall log:\n\u001b[2m  - waiting for locator('.quick-input-widget').getByText('Format Document', { exact: true }) to be visible\u001b[22m\n"
+      },
+      "finishedAt": "2026-11-27T21:54:07.600Z"
+    }
+  ],
+  "browserErrors": [],
+  "networkOperations": [
+    {
+      "principal": "alice",
+      "operationId": "op-ed39ceb7-dfa7-4cce-9655-aeffe2be5666",
+      "digest": "137152d43ba8799e3f78a0494358f704174bb23e6f6fb0cbec81db4856eaf695",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795816444435
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-9d665680-9180-4e30-93ea-eb1d03bf6161",
+      "digest": "e41973264e9174ee4772f0b4bbbb7f059af670d8a139cdcc2e813cc87fcae22d",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795816444704
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-fc2876d8-5a6e-4c69-a1e0-d36aaf4a6ef6",
+      "digest": "613b768037aadd5361aeadfc33b5dc5e5fe5de52f50925865050a97e22f4e948",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795816447375
+    }
+  ],
+  "remainingGroups": [
+    "A02-06 successful lifecycle callback batch and later native widget-open interval",
+    "A02-09",
+    "A02-12",
+    "A02-13",
+    "all actual negative-control executions"
+  ],
+  "boundary": "Real integrated local core writer checks, if executed. This partial runner cannot qualify ARCH-02; no ARCH-03, hosted identity, provider or release claim.",
+  "continuation": {
+    "checkpointSha256": "9fb17e69efc558c843be6298769dde3172d18612c7b34ad7fc2e2c222b975c30",
+    "previousReport": "/tmp/canvas-arch02-8a742ec-run1/report.json",
+    "expectedRevision": {
+      "id": "d37ee2be-1019-4921-a84e-c224e21361f5",
+      "scope": {
+        "roomId": "r-arch02-ca93367e1d",
+        "tenantId": "t-arch02-ca93367e1d",
+        "workspaceId": "w-arch02-ca93367e1d"
+      },
+      "sequence": 7,
+      "writerEpoch": 1
+    },
+    "evidence": [
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1/report.json",
+        "sha256": "5f6b3f5953238d8df1c92881187b9e8748262374177d82dc300942bdf7c3ac92"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1/failure-database.json",
+        "sha256": "4e3e217621750985320fe5ee2d7d982f0cba9d81c3298fc50a73794945c634ed"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1/failure-alice-native.json",
+        "sha256": "5e5d8e840530b9a8427d22bd8ab4669d266e63afbb6af84faea5f2f71bc37f0b"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1/failure-alice.png",
+        "sha256": "e46d41a40eb61529971fb2b1511e0c97ae6f7606f1a35d52856d1ef126e29f9a"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1.log",
+        "sha256": "5d2e8d4541728fde52fb13dc94ba0da3439e93e5b06696ae42fab57cf1d7285e"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic.json",
+        "sha256": "9c30ac2cb2aad5efd592cc29260205f2d1c5d534c677a70951a1336a52be7125"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic2.json",
+        "sha256": "382319a8431aeead5d1c3bc8b02b44e4d36c13b6f3107cd6b64359cdf41b6057"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic3.json",
+        "sha256": "f808bf37a7a51abd00af04f92393d2f8951bd2d9a2141ba2820c709c794ea86b"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-open-diagnostic4.json",
+        "sha256": "77900efb9f20573cce4c3a057f559768f59eb5fdd31ee1c4c25db732828c4946"
+      },
+      {
+        "path": "/tmp/canvas-arch02-open-diagnostic4.mjs",
+        "sha256": "2e3e3ac97358088da9414465bc9a0c765441d77dd76d4c4804c691bcbf39cd08"
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run1-classification.json",
+        "sha256": "0d05e444e327c133645401fd4ca477a8e06f6ededdb5f6ed1927bfa28b896ea3"
+      }
+    ],
+    "reason": "Lead explicitly authorized A02-03 through A02-06 continuation in fresh browsers from unchanged revision 7/manifest after retained read-only opening diagnostics. No full gate claim."
+  },
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  },
+  "failure": {
+    "name": "Error",
+    "message": "locator.waitFor: Error: strict mode violation: locator('.quick-input-widget').getByText('Format Document', { exact: true }) resolved to 2 elements:\n    1) <span class=\"highlight\">Format Document</span> aka getByRole('option', { name: 'Format Document', exact: true }).locator('a')\n    2) <span class=\"highlight\">Format Document</span> aka getByRole('option', { name: 'Canvas Source Proof: Format' }).locator('a')\n\nCall log:\n\u001b[2m  - waiting for locator('.quick-input-widget').getByText('Format Document', { exact: true }) to be visible\u001b[22m\n",
+    "stack": "locator.waitFor: Error: strict mode violation: locator('.quick-input-widget').getByText('Format Document', { exact: true }) resolved to 2 elements:\n    1) <span class=\"highlight\">Format Document</span> aka getByRole('option', { name: 'Format Document', exact: true }).locator('a')\n    2) <span class=\"highlight\">Format Document</span> aka getByRole('option', { name: 'Canvas Source Proof: Format' }).locator('a')\n\nCall log:\n\u001b[2m  - waiting for locator('.quick-input-widget').getByText('Format Document', { exact: true }) to be visible\u001b[22m\n\n    at palette (/tmp/canvas-arch02-independent-8a742ec-run2.mjs:208:86)\n    at async file:///tmp/canvas-arch02-independent-8a742ec-run2.mjs:432:125\n    at async check (/tmp/canvas-arch02-independent-8a742ec-run2.mjs:105:29)\n    at async file:///tmp/canvas-arch02-independent-8a742ec-run2.mjs:429:3"
+  },
+  "detectedDefect": false,
+  "finalCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "sourceDirtyAfter": false,
+  "finishedAt": "2026-11-27T21:54:07.987Z"
+}

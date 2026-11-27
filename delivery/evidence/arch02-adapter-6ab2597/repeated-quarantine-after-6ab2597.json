@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "sourcePath": "/tmp/canvas-arch02-adapter-review-9181e1b/exact-6ab2597/packages/theia-source/src/browser/session.js",
+  "sourceSha256": "3ac6c60a0981bca5c15d5ee14f38cfc9fccb54e978024488e03d6cf6e81542e3",
+  "boundary": "Exact session, publication and FileHistory classes with pinned real Yjs; no browser/service/DB; no model binding is opened, so only the retained draft preserves the unsaved replica text.",
+  "baseline": {
+    "retainedText": "UNSAVED-base\n",
+    "operationIds": [
+      "op-retained-original"
+    ],
+    "rejected": "op-retained-original",
+    "history": {
+      "file-a": {
+        "undo": [
+          {
+            "kind": "text"
+          }
+        ],
+        "redo": [],
+        "lineage": "rev-0",
+        "busy": false
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "first quarantine retains genuine unsaved text, operation and nonempty local undo",
+      "passed": true
+    },
+    {
+      "name": "later transport revocation preserves exact original exported draft",
+      "passed": true,
+      "actual": {
+        "reason": "revoked",
+        "rejected": "op-retained-original",
+        "rendered": {
+          "file-a": "UNSAVED-base\n"
+        },
+        "operations": [
+          {
+            "schemaVersion": 2,
+            "scope": {
+              "tenantId": "tenant",
+              "roomId": "room",
+              "workspaceId": "workspace"
+            },
+            "operationId": "op-retained-original",
+            "operations": [
+              {
+                "kind": "edit",
+                "fileIds": [
+                  "file-a"
+                ],
+                "update": "AQH85eOuDgBEsejAjQsBCFVOU0FWRUQtAA=="
+              }
+            ]
+          }
+        ],
+        "history": {
+          "file-a": {
+            "undo": [
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "rev-0",
+            "busy": false
+          }
+        },
+        "at": 1795815600601
+      }
+    },
+    {
+      "name": "later fault preserves exact original exported draft",
+      "passed": true,
+      "actual": {
+        "reason": "revoked",
+        "rejected": "op-retained-original",
+        "rendered": {
+          "file-a": "UNSAVED-base\n"
+        },
+        "operations": [
+          {
+            "schemaVersion": 2,
+            "scope": {
+              "tenantId": "tenant",
+              "roomId": "room",
+              "workspaceId": "workspace"
+            },
+            "operationId": "op-retained-original",
+            "operations": [
+              {
+                "kind": "edit",
+                "fileIds": [
+                  "file-a"
+                ],
+                "update": "AQH85eOuDgBEsejAjQsBCFVOU0FWRUQtAA=="
+              }
+            ]
+          }
+        ],
+        "history": {
+          "file-a": {
+            "undo": [
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "rev-0",
+            "busy": false
+          }
+        },
+        "at": 1795815600601
+      }
+    }
+  ],
+  "passed": true
+}

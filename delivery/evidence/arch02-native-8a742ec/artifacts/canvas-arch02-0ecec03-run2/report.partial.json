@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03",
+    "A02-04",
+    "A02-05",
+    "A02-06"
+  ],
+  "omittedPreparedGroups": [
+    "A02-07",
+    "A02-08",
+    "A02-10",
+    "A02-11",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "startedAt": "2026-11-27T21:31:41.985Z",
+  "sourceDirty": false,
+  "result": "running",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-84166c3ad5",
+  "origin": "http://arch02-84166c3ad5.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c8958292dc8670955bb6094b0a3e2c53b7d261021af506d9f5d5c71366e99a82",
+      "commit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+      "contextSha256": "3a835989a0be33061dbb6cd7e46be954d1f2e13571fc38dc2d05b67cf07a6058"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:50ef3d14066724c301fa7145a45ed89bb9a886221ad2b44bcc82431ba89e74cc",
+      "commit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+      "contextSha256": "3a835989a0be33061dbb6cd7e46be954d1f2e13571fc38dc2d05b67cf07a6058"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:5e1c688ce301d6097f5f29e9c7c337cc21c07e89340fe8b33fc1c40a628b98a3",
+      "commit": "0ecec038c16f53d426cb9f65a9bd29bc16c758e4",
+      "contextSha256": "3a835989a0be33061dbb6cd7e46be954d1f2e13571fc38dc2d05b67cf07a6058"
+    }
+  },
+  "sourceContextSha256": "3a835989a0be33061dbb6cd7e46be954d1f2e13571fc38dc2d05b67cf07a6058",
+  "runnerSha256": "a1212478bd766170e03c6cde05cc533782c11c738e4f761fe72c08d4e494ba0d",
+  "checks": [
+    {
+      "id": "A02-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-27T21:31:42.351Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "01175fde4ca6328bbeff7c3b05631f1e44c4d36188fc1cea4a00ae9cf66a2c4d",
+            "image": "sha256:c8958292dc8670955bb6094b0a3e2c53b7d261021af506d9f5d5c71366e99a82",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-84166c3ad5-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-84166c3ad5-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-84166c3ad5-internal"
+            ]
+          },
+          "theia": {
+            "id": "7570a43c5841a9e6adfd07ca147417d994ceda92bf0558a0c87fc8d9c788de16",
+            "image": "sha256:50ef3d14066724c301fa7145a45ed89bb9a886221ad2b44bcc82431ba89e74cc",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-84166c3ad5-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-84166c3ad5-internal"
+            ]
+          },
+          "gateway": {
+            "id": "31097c1ad8e33b49e10adb67f8f871c24e29279f793cd7b7d218f35f1fc1902c",
+            "image": "sha256:5e1c688ce301d6097f5f29e9c7c337cc21c07e89340fe8b33fc1c40a628b98a3",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-84166c3ad5-edge",
+              "arch02-84166c3ad5-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "committedEvidenceArtifacts": 1511
+      },
+      "finishedAt": "2026-11-27T21:31:46.287Z"
+    },
+    {
+      "id": "A02-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-27T21:31:46.288Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          72288,
+          72456
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "fixtures": 13,
+        "revision": {
+          "id": "ea304681-408f-4e21-90d9-cb160e70175a",
+          "scope": {
+            "tenantId": "t-arch02-84166c3ad5",
+            "roomId": "r-arch02-84166c3ad5",
+            "workspaceId": "w-arch02-84166c3ad5"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        }
+      },
+      "finishedAt": "2026-11-27T21:31:58.673Z"
+    }
+  ],
+  "browserErrors": [],
+  "networkOperations": [],
+  "remainingGroups": [
+    "A02-06 successful lifecycle callback batch",
+    "A02-08 concurrent typing during pending text undo receipt",
+    "A02-09",
+    "A02-10 separate native task execution",
+    "A02-12",
+    "A02-13",
+    "all actual negative-control executions"
+  ],
+  "boundary": "Real integrated local core writer checks, if executed. This partial runner cannot qualify ARCH-02; no ARCH-03, hosted identity, provider or release claim.",
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  }
+}

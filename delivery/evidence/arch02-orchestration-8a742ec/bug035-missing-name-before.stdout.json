@@ -1,0 +1,185 @@
+{
+  "sourcePath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/before/source-collaboration.mjs",
+  "sourceSha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52",
+  "scope": "Pure actual helper bodies with injected inspect/list/write callbacks only; no Docker or state-file operations",
+  "cases": [
+    {
+      "name": "missing fixed name with retained live ID",
+      "expectedResult": "reject",
+      "passed": false,
+      "error": null,
+      "writeCallbacks": 1,
+      "entry": {
+        "name": "arch02-aabbccddee-source",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "removedAt": "2026-11-27T22:14:36.427Z"
+      },
+      "calls": [
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--format",
+            "{{.Names}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "network",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "volume",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unchanged exact name and ID",
+      "expectedResult": "valid",
+      "passed": true,
+      "error": null,
+      "writeCallbacks": 1,
+      "entry": {
+        "name": "arch02-aabbccddee-source",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--format",
+            "{{.Names}}"
+          ]
+        },
+        {
+          "op": "inspect",
+          "kind": "container",
+          "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "op": "list",
+          "kind": "network",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "volume",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "both fixed name and ID absent",
+      "expectedResult": "absent",
+      "passed": true,
+      "error": null,
+      "writeCallbacks": 1,
+      "entry": {
+        "name": "arch02-aabbccddee-source",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "removedAt": "2026-11-27T22:14:36.428Z"
+      },
+      "calls": [
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--format",
+            "{{.Names}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "network",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "volume",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recover exact unrecorded object",
+      "expectedResult": "valid",
+      "passed": true,
+      "error": null,
+      "writeCallbacks": 1,
+      "entry": {
+        "name": "arch02-aabbccddee-source",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--format",
+            "{{.Names}}"
+          ]
+        },
+        {
+          "op": "inspect",
+          "kind": "container",
+          "key": "arch02-aabbccddee-source"
+        },
+        {
+          "op": "list",
+          "kind": "network",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "volume",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": 3,
+  "failed": 1
+}

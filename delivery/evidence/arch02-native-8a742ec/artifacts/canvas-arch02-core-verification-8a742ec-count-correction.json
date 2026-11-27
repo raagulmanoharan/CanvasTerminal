@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "append_only_metadata_correction",
+  "target": {
+    "path": "/tmp/canvas-arch02-core-verification-8a742ec.json",
+    "sha256": "44df5d9181c06fbc1f9cac10e518866a3e5f6b745c9de327cc87d4db61c37804"
+  },
+  "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "corrections": [
+    {
+      "jsonPointer": "/verifiedGroups/0/detail",
+      "replaceCount": {
+        "from": 1511,
+        "to": 1649
+      }
+    },
+    {
+      "jsonPointer": "/regressions/0/committedArtifacts",
+      "from": 1511,
+      "to": 1649
+    }
+  ],
+  "reason": "Aggregate text copied the earlier 0ece baseline count. All three immutable 8a raw preflight observations report1649; raw reports and immutable dossiers are unchanged.",
+  "supportingEvidence": [
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1/report.json",
+      "sha256": "5f6b3f5953238d8df1c92881187b9e8748262374177d82dc300942bdf7c3ac92",
+      "count": 1649
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run2/report.json",
+      "sha256": "614ee3d3481bfa521d10353661dcbbfce19684fe12f7b2fb8578b7f3121db141",
+      "count": 1649
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run3/report.json",
+      "sha256": "ee76e6987c7680ea251931044012e153a83f44744c3c836ce06079bd4aafd3b4",
+      "count": 1649
+    }
+  ],
+  "changedTestOutcomes": false,
+  "architectureProofsVerified": []
+}

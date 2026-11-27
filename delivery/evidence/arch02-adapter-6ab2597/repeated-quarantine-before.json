@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "sourcePath": "/tmp/canvas-arch02-adapter-review-9181e1b/exact/packages/theia-source/src/browser/session.js",
+  "sourceSha256": "1007f74ba0215cb25eeacdee750fe16fef84a22c4886f3a05f7c4a6f32a33960",
+  "boundary": "Exact session, publication and FileHistory classes with pinned real Yjs; no browser/service/DB; no model binding is opened, so only the retained draft preserves the unsaved replica text.",
+  "baseline": {
+    "retainedText": "UNSAVED-base\n",
+    "operationIds": [
+      "op-retained-original"
+    ],
+    "rejected": "op-retained-original",
+    "history": {
+      "file-a": {
+        "undo": [
+          {
+            "kind": "text"
+          }
+        ],
+        "redo": [],
+        "lineage": "rev-0",
+        "busy": false
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "first quarantine retains genuine unsaved text, operation and nonempty local undo",
+      "passed": true
+    },
+    {
+      "name": "later transport revocation preserves exact original exported draft",
+      "passed": false,
+      "actual": {
+        "reason": "revoked",
+        "rejected": null,
+        "rendered": {
+          "file-a": "base\n"
+        },
+        "operations": [],
+        "history": {},
+        "at": 1795815458533
+      }
+    },
+    {
+      "name": "later fault preserves exact original exported draft",
+      "passed": false,
+      "actual": {
+        "reason": "later publication failure",
+        "rejected": null,
+        "rendered": {
+          "file-a": "base\n"
+        },
+        "operations": [],
+        "history": {},
+        "at": 1795815458534
+      }
+    }
+  ],
+  "passed": false
+}

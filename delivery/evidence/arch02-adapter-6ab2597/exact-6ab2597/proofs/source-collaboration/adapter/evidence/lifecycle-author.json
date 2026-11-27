@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "sourceUncommitted": true,
+  "boundary": "Exact installed reference hooks plus real-class checks and actual Theia build; no shared-service browser claim",
+  "classification": "Closes source-review implementation gaps, not a reproduced live lifecycle bug",
+  "tests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 28,
+    "failed": 0
+  },
+  "build": {
+    "exitCode": 0,
+    "logSha256": "3057ebbbdf18989bc7c27d1ae044b26734477ce9e59b4947219100f2f08b4018",
+    "patchManifestSha256": "8161f64288c1c8f658ddad79dec1adc781f7453f27f8bbc99ea90e63e43d8479"
+  },
+  "pending": [
+    "Actual browser pending-open/rename/delete/reopen and lifecycle atomicity checks",
+    "Actual native task execution and writer-boundary controls",
+    "Actual compound EOL WorkspaceEdit rejection with unchanged authority",
+    "All independent browser mutants"
+  ]
+}

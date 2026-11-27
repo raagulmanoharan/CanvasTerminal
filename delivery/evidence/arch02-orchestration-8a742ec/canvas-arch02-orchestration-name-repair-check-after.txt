@@ -1,0 +1,169 @@
+
+> canvas-ide@0.1.0 check
+> npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build
+
+
+> canvas-ide@0.1.0 board:validate
+> node scripts/board.mjs validate
+
+Board valid: 52 cards, 10 gates. Evidence digests verified. This is delivery-policy validation, not product acceptance.
+
+> canvas-ide@0.1.0 eval:catalog
+> node evals/validate-catalog.mjs
+
+{
+  "valid": true,
+  "scope": "catalog_structure_only",
+  "scenarioCount": 38,
+  "productScenariosVerified": [],
+  "errors": []
+}
+
+> canvas-ide@0.1.0 typecheck:contracts
+> tsc -p packages/contracts/tsconfig.json
+
+
+> canvas-ide@0.1.0 test
+> node --test --test-isolation=none tests/*.test.mjs tests/contracts/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs scripts/proofs/*.test.mjs
+
+✖ serves the configured board unchanged with no-store and defensive headers (5.811061ms)
+✖ only allowlisted static assets are served; traversal cannot reveal repository files (4.231725ms)
+✖ mutation methods are rejected and leave canonical bytes unchanged (0.517843ms)
+✖ missing or malformed board returns an unavailable state without path disclosure (0.429439ms)
+✔ server options require valid ports and an explicit board path (0.331631ms)
+✔ versioned catalog covers all 8 architecture and 30 platform definitions without execution claims (1.253404ms)
+✔ missing and duplicate scenarios are rejected (1.871268ms)
+✔ definitions cannot masquerade as passed execution evidence (2.337452ms)
+✔ negative controls and independent evidence requirements cannot be removed (0.798266ms)
+✔ live runtime and provider requirements cannot silently disappear (1.243699ms)
+✔ malformed catalog data is rejected without throwing (3.058501ms)
+✔ known-good reference passes the independent fixture oracle (58.96814ms)
+✔ task baseline preserves JSON but is correctly rejected for absent CSV behavior (1.373305ms)
+✔ oracle rejects a candidate that bypasses export authorization (0.722502ms)
+✔ oracle rejects a candidate that ignores filters (60.760479ms)
+✔ oracle rejects malformed escaping (129.094763ms)
+✔ oracle rejects eager buffering even when returned CSV bytes are otherwise correct (27.489822ms)
+✔ valid quoted header fields remain acceptable under the task contract (51.12613ms)
+✔ valid streaming can split the header across chunks before reading records (62.898209ms)
+✔ oracle rejects imposing read permission on a user authorized to export (39.848257ms)
+✔ oracle rejects consuming records between partial header chunks (46.125894ms)
+✔ independent parser accepts quoted newlines and rejects ambiguous malformed CSV (0.394476ms)
+✔ health is available without authentication (0.157128ms)
+✔ listing requires authentication and read permission (0.067272ms)
+✔ listing retains filtering, ordering, and pagination (0.107493ms)
+✔ query validation and unknown routes return explicit errors (0.081643ms)
+✔ a signal-terminated build tool cannot become success, and its output is flushed (18.314345ms)
+✔ spawn failure is non-success and an ordinary success retains its exit code (5.946186ms)
+✔ refuses a renamed recorded ID when another object occupies its fixed name (0.713669ms)
+✔ refuses a renamed recorded ID even when the fixed name is absent (0.325362ms)
+✔ recovers an exact owned fixed-name object after its state entry was lost (0.277369ms)
+✔ accepts an unchanged exact name, ID and ownership tuple (0.14545ms)
+✔ recognizes a removed object only when both fixed name and recorded ID are absent (0.122435ms)
+✔ refuses replacement objects and foreign labels without persisting state (0.343349ms)
+✔ a request cannot inherit a workspace from current browser focus (0.154042ms)
+✔ cross-workspace context can retain provenance within a room without retargeting execution (0.054823ms)
+✔ viewer access never grants execution, mutation or approval; editor cannot manage secrets (0.066621ms)
+✔ logical paths reject traversal, platform ambiguity, control characters and Git internals (0.44329ms)
+✔ run completion or unknown outcome cannot trigger automatic re-execution (0.093952ms)
+✔ canonical board has complete references and an honest initial release state (4.602756ms)
+✔ valid independently reviewed integrated increment is accepted (0.243628ms)
+✔ does not mutate the source board when transitioning (0.222997ms)
+✔ rejects stale concurrent board updates (0.074903ms)
+✔ only the lead can change canonical delivery state (0.05918ms)
+✔ cannot skip review and verification (0.062915ms)
+✔ unverified prerequisites block dependent work (0.100732ms)
+✔ reports missing references (0.086371ms)
+✔ unbounded assignments cannot become active work (0.050917ms)
+✔ reports dependency cycles (0.114012ms)
+✔ rejects self review and verification (0.076976ms)
+✔ rejects completion without review and verifier evidence (0.098599ms)
+✔ cannot attach another cards evidence (0.091509ms)
+✔ requires exact integrated-revision acceptance evidence (0.103476ms)
+✔ different reviewed and verified revisions invalidate approval (0.057737ms)
+✔ dirty source cannot qualify as committed evidence (0.061032ms)
+✔ mocked provider cannot satisfy a live boundary (0.085259ms)
+✔ failed acceptance cannot be retried away in evidence (0.125019ms)
+✔ blocked state preserves the workflow position and requires a next action (0.116146ms)
+✔ work-in-progress limits are enforced (0.052239ms)
+✔ an open critical defect stops new implementation (0.084799ms)
+✔ a gate cannot pass merely because it has a label (0.104067ms)
+✔ rejects unsafe evidence artifact paths (0.141454ms)
+✔ evidence artifacts are checked for existence, corruption and symlink escape (3.462573ms)
+✔ invalid top-level data gives useful errors instead of crashing (0.063486ms)
+✔ status summary distinguishes blocked cards from completed ones (0.108845ms)
+✔ BUG-002: any discarded bytes are reported, including a chunk crossing the limit (0.148265ms)
+✔ BUG-009: output directory symlinks cannot redirect evidence outside the repository (1.728953ms)
+✔ positive control: a consistent reviewed, verified, integrated increment remains valid (0.189506ms)
+✔ BUG-002: passed evidence cannot contain a nonzero exit code (0.166762ms)
+✔ BUG-002: truncated output cannot qualify as complete passing evidence (0.156797ms)
+✔ BUG-003: an unclassified same-revision failure cannot be retried away (0.148514ms)
+✔ BUG-003: omitting a known failed record from attachments cannot hide it (0.076015ms)
+✔ BUG-004: mock acceptance plus an unrelated live heartbeat does not satisfy live acceptance (0.148104ms)
+✔ BUG-005: arbitrary unreviewed integrated source cannot reuse approvals from another revision (0.157108ms)
+✔ BUG-006: critical bug closure requires registered independent verification tied to fix evidence (0.133382ms)
+✔ BUG-007: omitted or empty gate checks cannot pass vacuously (0.234845ms)
+✔ BUG-003: a failed run remains visible after independent classified verification (0.120692ms)
+✔ BUG-006: fix-matching independent bug verification is accepted, stale proof is not (0.135114ms)
+✔ a duplicate bug cannot discard severity or its blocked dependency (0.078539ms)
+ℹ tests 79
+ℹ suites 0
+ℹ pass 75
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 614.387774
+
+✖ failing tests:
+
+test at apps/delivery/server.test.mjs:35:1
+✖ serves the configured board unchanged with no-store and defensive headers (5.811061ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at apps/delivery/server.test.mjs:49:1
+✖ only allowlisted static assets are served; traversal cannot reveal repository files (4.231725ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at apps/delivery/server.test.mjs:62:1
+✖ mutation methods are rejected and leave canonical bytes unchanged (0.517843ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+test at apps/delivery/server.test.mjs:74:1
+✖ missing or malformed board returns an unavailable state without path disclosure (0.429439ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }

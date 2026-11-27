@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "role": "V",
+  "reviewer": "/root/architecture_review",
+  "recordedAt": "2026-11-27T22:07:06.081888+00:00",
+  "reviewedCommit": "9bfbd15b567fbebc1379a20016e1264b4f8e4ae8",
+  "beforeCommit": "2399371adcb3304bf8c0b208ed4e34d0158aade2",
+  "sourceUncommitted": false,
+  "decision": "approve_bounded_BUG-045_repair",
+  "gateAcceptance": false,
+  "bugId": "BUG-045",
+  "sourceDisposition": "addressed",
+  "repair": "The actual beforeWidgetInit hook returns a validator closure bound to the original wrapper/native model. After awaiting the second reference, native init calls the closure synchronously, checks wrapper identity plus current path/disposal, and disposes the newly acquired reference before rethrowing on rejection. Existing static-create and provider cleanup remain.",
+  "checksActuallyExecuted": [
+    {
+      "command": "node /tmp/canvas-arch02-widget-review-2399371/widget-acquisition-probe-revision-aware.mjs /tmp/canvas-arch02-widget-review-2399371/installed-monaco-editor-9bfbd15.js /tmp/canvas-arch02-widget-review-2399371/exact-9bfbd15/packages/theia-source/src/browser/model.js /tmp/canvas-arch02-widget-review-2399371/widget-acquisition-after-9bfbd15.json 9bfbd15b567fbebc1379a20016e1264b4f8e4ae8",
+      "exitCode": 0,
+      "passed": 4,
+      "assertionsChanged": false,
+      "harnessChange": "Report revision argument only; original script preserved."
+    },
+    {
+      "command": "node --test --test-isolation=none test/widget-acquisition.test.mjs",
+      "cwd": "/tmp/canvas-arch02-widget-review-2399371/exact-9bfbd15/packages/theia-source",
+      "exitCode": 0,
+      "passed": 6,
+      "boundary": "Exact native methods/guards and real reference/disposable classes; minimal control/model fixtures. Includes mismatch with still-live original and ordinary-mode behavior; failed acquired references released once."
+    },
+    {
+      "command": "node patches/apply.mjs --node-modules=/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules --verify",
+      "exitCode": 0,
+      "verifiedPostimages": 30,
+      "readOnly": true
+    }
+  ],
+  "reusedEvidence": "The previous 33-test suite and four provider cleanup controls are retained; this repair does not change provider cleanup. Builder reports 39 tests and full application build, not reviewer-executed here.",
+  "limitations": [
+    "Actual browser pending-widget races and native DOM/control cleanup remain unqualified.",
+    "BUG-046 visible formatter and BUG-047 badge repairs will be reviewed separately; no combined architecture acceptance.",
+    "No Docker, source mutation, board changes or Q fixture operations."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/review-initial-2399371.json",
+      "sha256": "3ae7fb44a5b6163d5bbdc02302d38b00378b5f5c00aca85e77568a777c7e1203"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/bug045-canonical-mapping.json",
+      "sha256": "67c4bb0c5f7296c94c223360199c13ca812b6a54fea900c6eb02f9bce0663be8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/source-manifest-9bfbd15.json",
+      "sha256": "f160f8625d5cd2d76ad9d1e5f89d030bd9c8a0ab6a922d99e1f253f42fb5e24e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/widget-acquisition-probe.mjs",
+      "sha256": "f8212804f3e3d4dec4af8e4210f30c5ab90d27254bf015bfad42b11402125358"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/widget-acquisition-probe-revision-aware.mjs",
+      "sha256": "25d6259b5d7a37bf5ed695896723bcc32c6b5f570ece23c49c4e8be5ba598058"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/widget-acquisition-before.json",
+      "sha256": "415fc11e183488068589e7b83e6ada2ae146c2e29a9ce11a4cf0589e58f9541c"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/widget-acquisition-after-9bfbd15.json",
+      "sha256": "b4500ab6fad2a933aec77937d6a58f4e371c5f803a7f8ec535bfa83b44bba8c5"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/widget-tests-9bfbd15.txt",
+      "sha256": "306ce7886b2fcf9e2b971ba1b9776996bdd606bc46436964494632442de648bc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/postimages-9bfbd15.txt",
+      "sha256": "fce117a47e95b673b9cb0d4607d900abe6b4d5d15ae8fab0e43804b23b00489a"
+    }
+  ]
+}

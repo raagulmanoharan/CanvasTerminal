@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "runId": "arch02-ca93367e1d",
+  "result": "failed",
+  "scope": "Partial core acceptance only; first confirmed product failure stops dependent cases",
+  "sourceDirtyAfter": false,
+  "finalCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:d0a28606dee3e7b130a5a32ce3b4dba5c40d350fbd48f094ab93aaac6d8b05ad",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:72f450c70f1acc4f37c2be5a641b08c024d791a56bb7cf43a109a299b2e593e0",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:64e0ed291e56ffd16d0a21288d379e94f32d27292fa90a00a754c7e55546c0d8",
+      "commit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+      "contextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993"
+    }
+  },
+  "sourceContextSha256": "a649c487d3ca90e69cf3bca6505ce194fb50003f98287fee83e6a8f4c3ec5993",
+  "verifiedGroups": [
+    {
+      "id": "A02-00",
+      "result": "passed",
+      "detail": "Exact frozen source/images/context; owned loopback/private topology; read-only canonical mount; PostgreSQL durable settings; 1511 committed evidence artifact digests"
+    },
+    {
+      "id": "A02-01",
+      "result": "passed",
+      "detail": "Two separately launched authenticated Chromium contexts; actual native runtime identity; 13 independent byte fixtures; source/SQL/blob/projector equality"
+    },
+    {
+      "id": "A02-02",
+      "result": "passed",
+      "detail": "Real x/Backspace keys plus interleaved native Unicode paste on LF/CRLF files, both intentions preserved and actual receipts/bytes checked"
+    },
+    {
+      "id": "A02-03",
+      "result": "passed",
+      "detail": "Actual Ctrl+S after completed receipts reached the real barrier; an older Saved callback and native model stayed dirty while a later operation lacked a receipt"
+    },
+    {
+      "id": "A02-04",
+      "result": "failed",
+      "bug": "BUG-046"
+    },
+    {
+      "id": "A02-05",
+      "result": "not_run"
+    },
+    {
+      "id": "A02-06",
+      "result": "not_run"
+    }
+  ],
+  "additionalConfirmedBug": "BUG-047",
+  "bugsQualifiedClosed": [],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "excluded": [
+    "Full lifecycle and later native widget acquisition interval",
+    "Undo/EOL stress and draft/offline dependency recovery",
+    "Direct writer/task denial and actual variants",
+    "Full auth/revocation/storage rejection matrix",
+    "ARCH-03 crash recovery/fencing",
+    "Production identity/tenant isolation/provider lifecycle"
+  ],
+  "regressions": [
+    {
+      "id": "BUG-041",
+      "boundary": "Committed evidence portability only",
+      "result": "passed",
+      "committedArtifacts": 1511
+    }
+  ],
+  "dossiers": [
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run1-dossier.json",
+      "sha256": "efad61d9a444765b32be8dff3bd55f46e3ffe6876fde31846eb134c49f27465c",
+      "bytes": 11146
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run2-dossier.json",
+      "sha256": "38c23a929ea0b2e27fe5fbccd2f7a322b5ea9f2f24386f8506797b2747ed9530",
+      "bytes": 8165
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-run3-dossier.json",
+      "sha256": "66da6931ac4fc75939bcbc154ba9ab6be9969a4fb4ee73fb864702ff380ea526",
+      "bytes": 7837
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-status-dossier.json",
+      "sha256": "5b465e63e166c85ce9d9345ac51f9d853b936101c8aa08575765c37aa7d30779",
+      "bytes": 3889
+    }
+  ],
+  "priorVerifierFailures": [
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run1-classification.json",
+      "sha256": "2b375cfc80226296e715343b0ffe32a1451a1f02754aa5cbbc56eec52c58f9c4",
+      "bytes": 1361
+    },
+    {
+      "path": "/tmp/canvas-arch02-0ecec03-run2-classification.json",
+      "sha256": "e6a25fe1b293b01763d17da26d861529a69685e8517fd5406325b3800348a87b",
+      "bytes": 11989
+    }
+  ],
+  "resourceDisposition": {
+    "qBrowsers": "closed",
+    "sourceHead": 12,
+    "retained": "Root-owned exact fixture resources remain intact until lead cleanup",
+    "release": "Q releases fixture after this manifest; no further operations planned on it"
+  },
+  "next": "Repair BUG-045/046/047, independently review exact candidate, run unchanged failed oracles before completing remaining acceptance."
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T22:11:21.068608+00:00",
+  "reviewedCommit": "843c39be0a7e6f1fb12334663c62654ff17e257f",
+  "beforeSourceCommit": "9bfbd15b567fbebc1379a20016e1264b4f8e4ae8",
+  "originalRuntimeFailureCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+  "sourceUncommitted": false,
+  "decision": "approve_bounded_BUG-046_component_repair",
+  "gateAcceptance": false,
+  "bugId": "BUG-046",
+  "sourceDisposition": "addressed",
+  "runtimeUiDisposition": "awaiting Q actual native-browser visible-message verification",
+  "repair": "The native canonical formatting branch wraps begin, real provider await, response hook, minimal-edit computation, cancellation and apply in one try/report/rethrow/finally. SourceBinding wires reportFormat to the injected MessageService.error and a writer-rejected event. It does not wait for notification dismissal and preserves the original rejection. Cancellation resources are disposed even if beginFormat throws. Noncanonical body is unchanged stock logic.",
+  "checksActuallyExecuted": [
+    {
+      "command": "node --test --test-isolation=none test/formatter-rejection.test.mjs",
+      "cwd": "/tmp/canvas-arch02-widget-review-2399371/exact-843c39b/packages/theia-source",
+      "exitCode": 0,
+      "passed": 9,
+      "failed": 0,
+      "boundary": "Exact installed native formatter function and real model cancellation class/MessageService, controlled provider/model/message client. No browser notification widget or actual editor-state cancellation constructor exercised."
+    },
+    {
+      "command": "node patches/apply.mjs --node-modules=/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules --verify",
+      "cwd": "/tmp/canvas-arch02-widget-review-2399371/exact-843c39b/packages/theia-source",
+      "exitCode": 0,
+      "verifiedPostimages": 30,
+      "readOnly": true
+    }
+  ],
+  "verifiedBehaviors": [
+    "Begin/provider/response/worker/cancellation/apply/string rejection each reaches the real MessageService client once and remains rejected.",
+    "No failed case reaches semantic apply success; cancellation subscription is disposed once.",
+    "The message client deliberately never resolves dismissal; the formatter rejection still completes.",
+    "Canonical success and empty response remain true and false respectively without an error; ordinary cancellation/provider failure follow stock behavior."
+  ],
+  "beforeEvidence": {
+    "builderComponent": {
+      "executedByReviewer": false,
+      "passed": 2,
+      "failed": 7,
+      "assertionsUnchangedAccordingToBuilder": true
+    },
+    "qRuntime": {
+      "executedByReviewer": false,
+      "readByReviewer": true,
+      "observed": "Q actual TS provider returned 14 edits, peer commit reached revision 12, release caused stale_source pageerror, but visible-message check timed out after 30 seconds.",
+      "sourceEffects": "No formatter-committed observation; no claim of a successful runtime repair."
+    },
+    "artifactIntegrity": [
+      {
+        "path": "/tmp/canvas-arch02-widget-review-2399371/exact-843c39b/proofs/source-collaboration/adapter/evidence/BUG-046-component-before.tap",
+        "sha256": "a2ac52d10e6cc4fdb0fbf744be6187495fe45608210d302582018e3e494cc75d",
+        "matchesRecordedHash": true
+      },
+      {
+        "path": "/tmp/canvas-arch02-widget-review-2399371/exact-843c39b/proofs/source-collaboration/adapter/evidence/BUG-046-component-after.tap",
+        "sha256": "42ab2fdc52af6f6c08c823df8619027401ab9c905650d88227030837f0635a20",
+        "matchesRecordedHash": true
+      },
+      {
+        "path": "/tmp/canvas-arch02-8a742ec-run3/report.json",
+        "sha256": "ee76e6987c7680ea251931044012e153a83f44744c3c836ce06079bd4aafd3b4",
+        "matchesRecordedHash": true
+      }
+    ]
+  },
+  "newMaterialFindings": [],
+  "limitations": [
+    "Actual Q native Format Document stale/failure UI and source invariance remain required before BUG-046 runtime closure.",
+    "Builder reports 48 packed tests and full app build; independent review runs only the nine changed formatter controls plus the 30 postimages.",
+    "No Docker, Q fixture, source service, board or live provider operations. ARCH-02 not accepted."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/source-manifest-843c39b.json",
+      "sha256": "5109c65ae622338d72599e1c0537e513439941f36bf52a149798dfced2fae808"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/installed-format-before.js",
+      "sha256": "d3c0259aa4000fc938f65ae43f76df2449764a53271042375773cfaecfaaa723"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/installed-format-843c39b.js",
+      "sha256": "7e0fa7cefd9c901d84491933dab94eae237aefad84f065d46b1b9ffb30d67cf1"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/formatter-tests-843c39b.txt",
+      "sha256": "16c45301356760afeb9ca533e0a7c30b529709d20fde93b816faa232fce3df65"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/postimages-843c39b.txt",
+      "sha256": "df3c87a991617ed21854f69e27c62318cc4fcb9ba617c6c0e6eb220c57cfbcba"
+    }
+  ]
+}

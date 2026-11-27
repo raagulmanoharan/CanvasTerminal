@@ -1,0 +1,33 @@
+✔ local forward EOL continuation cannot overwrite a later foreign replay break (4.117976ms)
+✔ local inverse continuation cannot advance a guard across a later foreign replay (0.448919ms)
+✔ successive local EOL undo and redo still follow their guarded lineage (0.445012ms)
+✔ per-file local text history excludes remote edits and retains semantic barriers (1.116058ms)
+✔ typing during an EOL inverse removes the operated entry and retains newer text history (0.905799ms)
+✔ typing during a redo stays above the completed EOL intent (0.449279ms)
+✔ a changed history top while flush awaits is rejected before applying an inverse (0.481158ms)
+✔ real patched plugin mirrors are both installed before first callback (2.106065ms)
+✔ same oracle detects stock per-file RPC mixed revision (0.325902ms)
+✔ invalid second model rejects before installing the first (0.402719ms)
+✔ invalid lifecycle state cannot leave an earlier document change installed (0.216627ms)
+✔ older save barrier preserves newer plugin dirty state; stock path is a negative control (0.252612ms)
+✔ private per-file variant actually publishes mixed real plugin mirrors (1.102046ms)
+✔ private saved-clean variant invokes the actual stock dirty-clearing RPC (0.487667ms)
+✔ CRLF view positions map to logical UTF-16 indexes with astral Unicode (0.260744ms)
+✔ reverse edits refer to one pre-event state and reject overlap/lone CR (0.091949ms)
+✔ replica display delta never splits surrogate pairs (0.106952ms)
+✔ canonical root is a path boundary, not a prefix (0.096856ms)
+✔ source-scoped disposed reference cannot remove a later model at reused URI (0.318882ms)
+✔ same reused-key oracle detects stock reference disposal behavior (0.092119ms)
+✔ ordered commit validates its exact committed replica, not optimistic or ahead raw sync (11.398273ms)
+✔ save watermark includes already-received operations and excludes later pending text (6.876938ms)
+✔ empty replay page must match the full installed revision identity (1.39505ms)
+✔ known snapshot head and buffered duplicate commit reject conflicting identities (1.717607ms)
+✔ advertised future heads constrain later pages, epochs and operation receipts (1.048095ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.616498

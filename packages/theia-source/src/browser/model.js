@@ -2,7 +2,7 @@ import * as Y from 'yjs';
 import * as monaco from '@theia/monaco-editor-core';
 import { MonacoEditorModel } from '@theia/monaco/lib/browser/monaco-editor-model';
 import { Emitter } from '@theia/core/lib/common/event';
-import { SourceProtocolError, renderText } from '@canvas/source-runtime';
+import { SourceProtocolError, renderText, normalizeInsertedText } from '@canvas/source-runtime';
 import { lfOffset, lfPosition, logicalChanges, contiguousChange } from '../common/positions.js';
 
 export function sourceResource(resource, session, file) {
@@ -51,6 +51,11 @@ export class SourceEditorModel extends MonacoEditorModel {
   }
   async save(options) {
     if (!this.binding) throw new Error('Source model is not bound');
+    if (this.session.isVariant('premature-save')) {
+      // Deliberately wrong: native saved notification before durable receipt.
+      this.binding.lastSaveBarrier = this.session.pending.filter(record => record.fileIds.includes(this.fileId)).map(record => record.request.operationId);
+      this.setDirty(false); this.fireDidSaveModel(); await this.session.publication.settled(); return;
+    }
     // Each save has its own barrier. New typing does not cancel an older durable receipt.
     await this.session.flush();
     const token = this.cancelSave();
@@ -94,7 +99,9 @@ export class SourceBinding {
   report(error) { this.messages?.error(error.message); this.session.notify('writer-rejected', { code: error.code ?? 'unsupported_writer', fileId: this.fileId }); }
   localChange(event) {
     if (event.isEolChange) throw new SourceProtocolError('Use the explicit source EOL command', 'unsupported_writer');
-    const edits = logicalChanges(this.logical, event.changes);
+    let edits = logicalChanges(this.logical, event.changes);
+    if (this.session.isVariant('wrong-crlf-offset')) edits = event.changes.map(change => ({ start: change.rangeOffset, end: change.rangeOffset + change.rangeLength, text: normalizeInsertedText(change.text) })).sort((a, b) => b.start - a.start);
+    if (this.session.isVariant('whole-file-overwrite')) edits = [{ start: 0, end: this.session.getText(this.fileId).length, text: normalizeInsertedText(this.model.textEditorModel.getValue()) }];
     this.session.localText(this.fileId, edits);
     this.logical = this.session.getText(this.fileId).toString();
   }

@@ -14,8 +14,13 @@ export class SourceBulkAdapter {
     const uri = monaco.Uri.file(`/workspace/repo/${file.path}`);
     return this.apply(edits.map(edit => new ResourceTextEdit(uri, edit)), {}, new Map([[fileId, expectedVersion]]));
   }
-  async apply(input, options = {}, expectedVersions) {
+  async apply(input, options = {}, expectedVersions, partialStep = false) {
     const edits = Array.isArray(input) ? input : ResourceEdit.convert(input);
+    if (this.session.isVariant('partial-bulk') && !partialStep && edits.length > 1) {
+      // Deliberately wrong: committed prefixes survive a later validation failure.
+      let result; for (const edit of edits) result = await this.apply([edit], options, expectedVersions, true);
+      return result;
+    }
     if (options.showPreview || edits.some(edit => edit.metadata?.needsConfirmation)) throw unsupported('Source preview/confirmation edits are unsupported');
     if (!edits.length) return { isApplied: true, ariaSummary: 'No source changes' };
     if (edits.some(edit => !this.resources(edit).length || this.resources(edit).some(uri => canonicalPath(uri) === undefined || canonicalPath(uri) === ''))) throw unsupported('Mixed source/resource batches are unsupported');

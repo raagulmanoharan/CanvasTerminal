@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 79,
+  "revision": 80,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T23:41:28.787211+00:00",
+    "updatedAt": "2026-11-27T23:53:43.687740+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted. Repaired source passes native formatting, atomic text and structural state checks, but Undo exposed a native view-range error. Independent acceptance remains incomplete; live provider tests stay deferred.",
+    "summary": "Six foundation/proof increments accepted. Native Undo repair passes independent component regressions; proof-runner import defect is closed. Full integrated source acceptance and live provider acceptance remain pending.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -516,7 +516,9 @@
         "EV-ARCH02-build-658a7df",
         "EV-ARCH02-composition-658a7df",
         "EV-BUG-052-native-initial-658a7df",
-        "EV-ARCH02-native-core-658a7df"
+        "EV-ARCH02-native-core-658a7df",
+        "EV-BUG-052-independent-component-1f6a65f",
+        "EV-BUG-053-independent-runner-97da066"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -551,7 +553,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Repair BUG-052 native visible-range update ordering after renamed-file Undo, retaining exact before timing/state. Preserve bounded actual049/050 after observations without claiming complete A02-06 or gate acceptance.",
+      "nextAction": "Finish exact combined source/wiring review and fresh image build, then rerun all17 native groups with immediate post-Undo checkpoint,9 actual controls and2 scratch regressions. No dependent architecture implementation yet.",
       "contributors": [
         "F",
         "I"
@@ -4020,7 +4022,7 @@
       "title": "Native Undo after rename reads a stale visible line range",
       "owner": "I",
       "severity": "S2",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
       "sourceUncommitted": false,
       "environment": "Real pinned Theia/Monaco in two Chromium browsers with PostgreSQL source authority; captured native Undo shrinks three lines to two.",
@@ -4028,7 +4030,7 @@
         "After supported standalone rename and native typing, invoke native Undo op-81cbf068-245a-4244-8d80-08c682da33ae, committed sequence17. Observe subsequent TextEditorPropertiesMain visible-range callback."
       ],
       "expected": "Native Undo updates model and view state in consistent order; view/property observers never read a line beyond the current model.",
-      "observed": "Unhandled Illegal value for lineNumber from TextModel.getLineMaxColumn through ViewModel.getVisibleRanges and TextEditorPropertiesMain.readFromEditor/updateProperties at1795822479194. Error follows undo and predates later structural batch by4.4s. The later accumulated-error assertion labels the broad window BUG-050; actual trigger classification is separate BUG-052. Root cause under review.",
+      "observed": "Unhandled Illegal value for lineNumber from TextModel.getLineMaxColumn through ViewModel.getVisibleRanges and TextEditorPropertiesMain.readFromEditor/updateProperties at1795822479194. Error follows undo and predates later structural batch by4.4s. The later accumulated-error assertion labels the broad window BUG-050; actual trigger classification is separate BUG-052. Root cause under review. Independent real native reproduction confirms deferred fast content events leave a3-line projection over a2-line model until publication ends; immediate selection restoration triggers the invalid read. Candidate defers selection restoration until internal projections update.",
       "failureArtifacts": [
         "delivery/evidence/arch02-bug052-initial-658a7df/archive-index.json",
         "delivery/evidence/arch02-bug052-initial-658a7df/tmp/canvas-arch02-658a7df-normal-execution.json",
@@ -4037,14 +4039,50 @@
       ],
       "evidence": [
         "EV-BUG-052-native-initial-658a7df",
-        "EV-ARCH02-native-core-658a7df"
+        "EV-ARCH02-native-core-658a7df",
+        "EV-BUG-052-independent-component-1f6a65f"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-052",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "1f6a65fa830edb388c30449d46fd6fe1087ef262"
+    },
+    {
+      "id": "BUG-053",
+      "title": "Native view proof runner cannot launch with default Playwright CommonJS entry",
+      "owner": "I",
+      "severity": "S3",
+      "status": "closed",
+      "affectedCommit": "1f6a65fa830edb388c30449d46fd6fe1087ef262",
+      "sourceUncommitted": false,
+      "environment": "Frozen standalone browser component runner with real pinned Playwright1.62.1 and default Node module resolution.",
+      "reproductionSteps": [
+        "Invoke frozen1f6 check-native-view.mjs without --playwright override; requireRoot.resolve selects index.js."
+      ],
+      "expected": "The documented default invocation loads Chromium for either CommonJS or ESM package entry and runs the same native assertions.",
+      "observed": "Dynamic import of CommonJS index.js exposes chromium under default, while the runner destructures a nonexistent namedchromium. Actual unchanged command exits1 at chromium.launch before browser cases.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-bug053-runner-97da066/archive-index.json",
+        "delivery/evidence/arch02-bug053-runner-97da066/tmp/canvas-arch02-bug053-independent/artifact-manifest.json",
+        "delivery/evidence/arch02-bug053-runner-97da066/tmp/canvas-arch02-bug053-independent/review.json"
+      ],
+      "evidence": [
+        "EV-BUG-053-independent-runner-97da066"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-053",
+      "fixCommit": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
+      "verification": {
+        "actor": "V",
+        "result": "passed",
+        "commit": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
+        "evidenceId": "EV-BUG-053-independent-runner-97da066"
+      }
     }
   ],
   "evidence": [
@@ -15367,6 +15405,74 @@
           "sha256": "79959291b848462e594ca1e83aaf6f334ff9503ab0d57c4d374895c967097318"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-BUG-052-independent-component-1f6a65f",
+      "bugId": "BUG-052",
+      "kind": "review",
+      "commit": "1f6a65fa830edb388c30449d46fd6fe1087ef262",
+      "checks": [
+        "regression:BUG-052"
+      ],
+      "command": "Unchanged isolated real UndoManager/StandaloneEditor before-after regression and six same native view controls",
+      "environment": "Independent UndoManager before1pass/1fail after2pass; identical six-case controls before1pass/5fail after6pass. Raw content now releases before restored selections; disposed/rebound controls untouched. Controlled session/wrapper; no integrated source app afterpass. Original EPERM environment attempt preserved separately.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-bug052-component-1f6a65f/archive-index.json",
+          "sha256": "858072314e5296e8f61e6287bc8eefd27f95cdb9b40e24721b94b0880f51a86a"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug052-component-1f6a65f/tmp/canvas-arch02-bug052-independent/artifact-manifest.json",
+          "sha256": "71cabd2ee33bdcf5c5a5e6e70a31ec5f6092dd2378bfda5bd4cef1ddcc92421b"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug052-component-1f6a65f/tmp/canvas-arch02-bug052-independent/review.json",
+          "sha256": "3a68db222aa4b9d4c6c3b63beaa1ff1ff605fe4c0f11f4abdba87a6c344b7349"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-BUG-053-independent-runner-97da066",
+      "bugId": "BUG-053",
+      "kind": "verification",
+      "commit": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
+      "checks": [
+        "regression:BUG-053"
+      ],
+      "command": "Actual default Playwright CJS resolution before/after, plus explicit ESM compatibility invocation",
+      "environment": "Exact prior1f6 default runner exits1 before browser launch because namedchromium is undefined. Repaired97 default selects same real CJS entry and runs6/6 exit0; explicit ESM also6/6. Product model unchanged. This closes the runner module-loading boundary only.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-bug053-runner-97da066/archive-index.json",
+          "sha256": "403d69159b6aef0b2b2c7aa7e94697953055783fdec41d4fa225e9544c1ea90b"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug053-runner-97da066/tmp/canvas-arch02-bug053-independent/artifact-manifest.json",
+          "sha256": "6945f020e72e9bd8e1f9ac7810e81f5102a62df0f2163c51fedc388ea7cfe8e2"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug053-runner-97da066/tmp/canvas-arch02-bug053-independent/review.json",
+          "sha256": "af39125eca9c20dff1dadfe68803b91e1ddbf18ee3dbec5636fdf8b0db38aef1"
+        }
+      ]
     }
   ],
   "history": [
@@ -15874,6 +15980,13 @@
       "action": "native_before_dossier_preserved",
       "cardId": "ARCH-02",
       "reason": "Preserve full658 failure/timing evidence and bounded earlier-repair observations. Q releases unchangedhead21; root captures final logs and removes exact owned fixture data. Source/images stay frozen for reproduction; no gate advances."
+    },
+    {
+      "at": "2026-11-27T23:53:43.687740+00:00",
+      "actor": "L",
+      "action": "native_view_and_runner_reviews_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Record independently reviewed BUG-052 native view ordering repair awaiting integrated afterpass. Log/close separate BUG-053 default module-loader defect with real before/after invocation evidence. No gate advances."
     }
   ]
 }

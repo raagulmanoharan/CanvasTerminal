@@ -150,16 +150,23 @@ export class SourceBinding {
       this.model.textEditorModel.setEOL(file.eol === 'crlf' ? 1 : 0);
       this.model.resourceVersion = file.version;
       this.refreshDirty();
-      for (const { editor, selections: saved } of selections) {
-        const restored = saved.map(value => {
-          const anchor = Y.createAbsolutePositionFromRelativePosition(value.anchor, this.session.doc);
-          const head = Y.createAbsolutePositionFromRelativePosition(value.head, this.session.doc);
-          if (!anchor || !head) return undefined;
-          const a = lfPosition(logical, anchor.index), h = lfPosition(logical, head.index);
-          return new monaco.Selection(a.lineNumber, a.column, h.lineNumber, h.column);
-        }).filter(Boolean);
-        if (restored.length) editor.setSelections(restored);
-      }
+      // TextModel content is installed before its deferred view projections update.
+      // Native cursor/property reads must wait for every model's content release.
+      this.session.publication.deferNotification(() => {
+        if (this.disposed || this.model.textEditorModel.isDisposed()) return;
+        const current = this.session.getText(this.fileId).toString();
+        for (const { editor, selections: saved } of selections) {
+          if (editor.getModel() !== this.model.textEditorModel) continue;
+          const restored = saved.map(value => {
+            const anchor = Y.createAbsolutePositionFromRelativePosition(value.anchor, this.session.doc);
+            const head = Y.createAbsolutePositionFromRelativePosition(value.head, this.session.doc);
+            if (!anchor || !head) return undefined;
+            const a = lfPosition(current, anchor.index), h = lfPosition(current, head.index);
+            return new monaco.Selection(a.lineNumber, a.column, h.lineNumber, h.column);
+          }).filter(Boolean);
+          if (restored.length) editor.setSelections(restored);
+        }
+      });
     } finally { this.applying = false; }
   }
   refreshDirty() { this.model.setDirty(this.session.dirty(this.fileId)); this.model.resource.notifyReadOnly(); }

@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-052",
+  "severity": "S2",
+  "owner": "I",
+  "testedCommit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+  "runId": "arch02-4495a77368",
+  "sourceContextSha256": "32819bb79950666d4ed662c21ba871907e855f9f60e86dea51e2c90b293aaf01",
+  "runnerSha256": "2c14868345fd9548198caa33b3f314f03d116e51bfe1440b68ec731c3c207537",
+  "actualExitCode": 1,
+  "failedGroup": "A02-06",
+  "classification": "confirmed_native_error",
+  "reportedAssertion": {
+    "name": "AssertionError",
+    "message": "BUG-050: supported native lifecycle batch produced an unhandled browser/plugin error\n\n1 !== 0\n",
+    "stack": "AssertionError [ERR_ASSERTION]: BUG-050: supported native lifecycle batch produced an unhandled browser/plugin error\n\n1 !== 0\n\n    at file:///tmp/canvas-arch02-independent-658a7df.mjs:659:12\n    at async check (file:///tmp/canvas-arch02-independent-658a7df.mjs:108:29)\n    at async file:///tmp/canvas-arch02-independent-658a7df.mjs:629:3"
+  },
+  "initialDescriptionCorrection": "The final assertion is after the structural batch but accumulates the entire group error window. The captured native error was received during the earlier post-rename undo, before structural setup/batch submission. It must not be attributed to structural publication merely from the assertion label.",
+  "timingBoundary": "Pageerror and network-operation at fields are host callback receipt times; source session/publication at fields are browser Date.now observations. Do not infer submillisecond callback order or a precise rendering seam from cross-clock subtraction. Runner sequence and the multi-second gap establish the error precedes the later batch; exact native root cause remains under review.",
+  "exactError": {
+    "principal": "alice",
+    "at": 1795822479194,
+    "group": "A02-06",
+    "message": "Illegal value for lineNumber\n\nError: Illegal value for lineNumber",
+    "stack": "Error: Illegal value for lineNumber\n\nError: Illegal value for lineNumber\n    at TextModel2.getLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:167944:19)\n    at IdentityModelLineProjection.getViewLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:428468:24)\n    at ViewModelLinesFromProjectedModel.getViewLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:429372:71)\n    at ViewModel.getLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430525:30)\n    at ViewModel.getCompletelyVisibleViewRange (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430434:118)\n    at ViewModel.getVisibleRanges (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430392:41)\n    at StandaloneEditor2.getVisibleRanges (http://arch02-4495a77368.ide.localhost:4342/bundle.js:431516:44)\n    at TextEditorPropertiesMain.getVisibleRangesFromEditor (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680806:41)\n    at TextEditorPropertiesMain.readFromEditor (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680717:59)\n    at TextEditorMain.updateProperties (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680440:55)\n    at TextModel2.getLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:167944:19)\n    at IdentityModelLineProjection.getViewLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:428468:24)\n    at ViewModelLinesFromProjectedModel.getViewLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:429372:71)\n    at ViewModel.getLineMaxColumn (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430525:30)\n    at ViewModel.getCompletelyVisibleViewRange (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430434:118)\n    at ViewModel.getVisibleRanges (http://arch02-4495a77368.ide.localhost:4342/bundle.js:430392:41)\n    at StandaloneEditor2.getVisibleRanges (http://arch02-4495a77368.ide.localhost:4342/bundle.js:431516:44)\n    at TextEditorPropertiesMain.getVisibleRangesFromEditor (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680806:41)\n    at TextEditorPropertiesMain.readFromEditor (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680717:59)\n    at TextEditorMain.updateProperties (http://arch02-4495a77368.ide.localhost:4342/bundle.js:680440:55)\n    at http://arch02-4495a77368.ide.localhost:4342/bundle.js:90940:23"
+  },
+  "originalFixObservations": {
+    "renameIdentityPreserved": {
+      "alice": {
+        "fileId": "file-46f98872-34be-4981-9a07-d7269b62f641",
+        "sameYText": true,
+        "sameDocument": true,
+        "sameHistory": true,
+        "text": "single base\nlocal history ed19d9ded160\n"
+      },
+      "bob": {
+        "fileId": "file-46f98872-34be-4981-9a07-d7269b62f641",
+        "sameYText": true,
+        "sameDocument": true,
+        "sameHistory": true,
+        "text": "single base\nlocal history ed19d9ded160\n"
+      }
+    },
+    "immediateRenameErrors": [],
+    "oldDisposedOrUnknownDocumentErrors": [],
+    "BUG049": {
+      "batchCommitted": true,
+      "sourceHead": 21,
+      "clients": {
+        "alice": {
+          "pending": [],
+          "draft": null,
+          "fault": null,
+          "deletedFileBindingPresent": false
+        },
+        "bob": {
+          "pending": [],
+          "draft": null,
+          "fault": null,
+          "deletedFileBindingPresent": false
+        }
+      }
+    },
+    "BUG051": "not_reached"
+  },
+  "undo": {
+    "operationId": "op-81cbf068-245a-4244-8d80-08c682da33ae",
+    "fileId": "file-46f98872-34be-4981-9a07-d7269b62f641",
+    "path": "qa-single-renamed-ed19d9ded160.txt",
+    "sourceReceipt": {
+      "revision": {
+        "id": "f584b3e0-532d-4d12-bb29-356a132f2827",
+        "scope": {
+          "roomId": "r-arch02-4495a77368",
+          "tenantId": "t-arch02-4495a77368",
+          "workspaceId": "w-arch02-4495a77368"
+        },
+        "sequence": 17,
+        "writerEpoch": 1
+      },
+      "durability": "committed",
+      "operationId": "op-81cbf068-245a-4244-8d80-08c682da33ae"
+    },
+    "beforeText": "single base\nlocal history ed19d9ded160\n",
+    "beforeLogicalLineCount": 3,
+    "afterText": "single base\n",
+    "afterLogicalLineCount": 2,
+    "afterBytesBoundary": "Final actual mounted bytes equal the same blob recorded at undo sequence17; no later edit to this FileId.",
+    "request": {
+      "path": "/tmp/canvas-arch02-658a7df-normal/source-append-request-15.json",
+      "sha256": "5fc146235a36e27ed11599904ead761ae11ea63910cb0b7f0e579bdf516dc08b"
+    },
+    "response": {
+      "path": "/tmp/canvas-arch02-658a7df-normal/source-append-response-alice-15.json",
+      "sha256": "f390b2adf7603f2845bba128f40c94cb84479defd74c169f803394a58ed202ed"
+    },
+    "networkObservation": {
+      "principal": "alice",
+      "operationId": "op-81cbf068-245a-4244-8d80-08c682da33ae",
+      "digest": "5fc146235a36e27ed11599904ead761ae11ea63910cb0b7f0e579bdf516dc08b",
+      "artifactPath": "source-append-request-15.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-46f98872-34be-4981-9a07-d7269b62f641"
+      ],
+      "at": 1795822479196
+    },
+    "nativeEvents": [
+      {
+        "kind": "pending",
+        "at": 1795822479085,
+        "operationId": "op-81cbf068-245a-4244-8d80-08c682da33ae"
+      },
+      {
+        "kind": "commit",
+        "at": 1795822479133,
+        "sequence": 17,
+        "operationId": "op-81cbf068-245a-4244-8d80-08c682da33ae"
+      }
+    ],
+    "publication": [
+      {
+        "id": "local-history:op-81cbf068-245a-4244-8d80-08c682da33ae",
+        "models": 1,
+        "at": 1795822479093
+      },
+      {
+        "id": "f584b3e0-532d-4d12-bb29-356a132f2827",
+        "models": 4,
+        "at": 1795822479125
+      }
+    ]
+  },
+  "laterStructuralBatch": {
+    "operationId": "op-ead470e4-75ac-4329-baa9-c3a08a6d31f9",
+    "request": {
+      "path": "/tmp/canvas-arch02-658a7df-normal/source-append-request-19.json",
+      "sha256": "12ddc6d09765a0d60883ceeea352156f85f537c34a8060ae66bee7303711d55b"
+    },
+    "response": {
+      "path": "/tmp/canvas-arch02-658a7df-normal/source-append-response-alice-19.json",
+      "sha256": "141a395876fe9bd02e0a5b3f9b0358578bc463d2c8040a8ce68ae300007bc16b"
+    },
+    "networkObservation": {
+      "principal": "alice",
+      "operationId": "op-ead470e4-75ac-4329-baa9-c3a08a6d31f9",
+      "digest": "12ddc6d09765a0d60883ceeea352156f85f537c34a8060ae66bee7303711d55b",
+      "artifactPath": "source-append-request-19.json",
+      "kinds": [
+        "edit",
+        "rename",
+        "delete",
+        "create"
+      ],
+      "fileIds": [
+        "file-97f7870e-54a7-405b-871f-89ce947ac6ad",
+        "file-26c4c472-8722-461e-82aa-11587bae1dd0",
+        "file-807baff6-2368-472d-b2cc-46c18831fd4d",
+        "file-17c9015e-b592-4692-b625-4c4e182c3ebd"
+      ],
+      "at": 1795822483631
+    },
+    "nativeEvents": [
+      {
+        "kind": "model-renamed",
+        "at": 1795822478647,
+        "fileId": "file-46f98872-34be-4981-9a07-d7269b62f641",
+        "path": "qa-single-renamed-ed19d9ded160.txt",
+        "generation": 1
+      },
+      {
+        "kind": "pending",
+        "at": 1795822483623,
+        "operationId": "op-ead470e4-75ac-4329-baa9-c3a08a6d31f9"
+      },
+      {
+        "kind": "model-deleted",
+        "at": 1795822483675,
+        "fileId": "file-807baff6-2368-472d-b2cc-46c18831fd4d",
+        "path": "qa-delete-ed19d9ded160.txt"
+      },
+      {
+        "kind": "model-renamed",
+        "at": 1795822483680,
+        "fileId": "file-26c4c472-8722-461e-82aa-11587bae1dd0",
+        "path": "qa-renamed-ed19d9ded160.txt",
+        "generation": 1
+      },
+      {
+        "kind": "commit",
+        "at": 1795822483774,
+        "sequence": 21,
+        "operationId": "op-ead470e4-75ac-4329-baa9-c3a08a6d31f9"
+      }
+    ],
+    "boundedAssertionsReached": "One durable revision; both clients pending empty/draft null/fault null; exact source/SQL/projector/mount equality; native/plugin complete lifecycle tuple assertions and file-operation callbacks passed before accumulated-error check. No full A02-06 pass."
+  },
+  "captureLimits": [
+    "Full pageerror stack and handler timestamp retained. Native view-projection/viewport line counts at the exact failing callback were not instrumented.",
+    "Standalone rename Object.is/history observations and actual native undo/source outcomes are retained. The per-file native/plugin observer buffers were armed for the later structural batch, not for the earlier undo; their complete tuples do not prove the undo callback path was atomic.",
+    "No targeted reproduction, retry, later group, mutant, scratch or provider run performed."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/report.json",
+      "sha256": "88ea87fb7a0a8f1e7cdaeb7ab525d66588020f509d8a728d335a05226243a27d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/single-rename-identity-before.json",
+      "sha256": "2f908ee65ead884d5aa568750487e134869d767a5d2e616e8e7bc72dacb5f69f"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/single-rename-identity-after.json",
+      "sha256": "3d8fcfa230a116f8f84fe57feb682ca9e256461ddb78a9f13127bd17ab3a9bfc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/single-rename-history-consistency.json",
+      "sha256": "06d2d3bc88a40b1cd08b7909a57a5941612699001913816ee4f56562e3cb3c41"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/lifecycle-before.json",
+      "sha256": "c8e5873ad25e7ecdc35e16cbd0fb646791f09aedc95a34ec161afecdf5dd650a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/lifecycle-batch-result.json",
+      "sha256": "660d36fc46826357e2718ca44c2f930d1dae25bdd11d1c93884007ec21d471fb"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/lifecycle-batch-consistency.json",
+      "sha256": "913fd7a35a69ba8d3bdda2ecdbc028cfbd3c751868e85fbb686b5d269f00a99b"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-alice-native.json",
+      "sha256": "54135ec3d55b9cee91a3ad6e5c8536ad7c646ba0c90ddd63c21fd44d91dae61c"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-bob-native.json",
+      "sha256": "c2e199356e8c5a5906476c78584c0904f15c093e9ff74fab7261be7f1890c006"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-alice-draft.json",
+      "sha256": "8aaad4efbc316977c7d5fbc55a70dab2764f0d60b4776a6fa983f30278e90643"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-bob-draft.json",
+      "sha256": "8aaad4efbc316977c7d5fbc55a70dab2764f0d60b4776a6fa983f30278e90643"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-alice-native-callbacks.json",
+      "sha256": "d01b36a988bd31de58fb6c50bd88451f27515bd828d976003ee7ab4ac091cdb0"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-bob-native-callbacks.json",
+      "sha256": "bb732918da3fe853e9a2e14e54d9bbacd9755105ca84b1fb128a343313173626"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-alice-plugin-q_ed19d9ded160_alice_lifecycle.json",
+      "sha256": "e380cd0a1cc9ff075f33062769066685b268e47a68161cccb93cde12eff22687"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-bob-plugin-q_ed19d9ded160_bob_lifecycle.json",
+      "sha256": "07a9b6e4274e8b1519b2fdebc27e015350761d0d3dbe670173ea07a2f3f8feb9"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-normal/failure-database.json",
+      "sha256": "8467d3fb20bbb18c1422f24feb371b970875c572434543a83cbe7ac44d6b9e6a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-source-state/snapshot-wire.json",
+      "sha256": "364f735dbbc911a5df16513f74df1d5d811aa2d8b2a1eec79cf51e8c4bcb7f6e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-source-state/commit-page-0.json",
+      "sha256": "0935a355b7a74a0f1ece86de6082577346c04a36ca34f51e159d99f1aab4ea61"
+    },
+    {
+      "path": "/tmp/canvas-arch02-658a7df-source-state/projection-wire.json",
+      "sha256": "38c82b5538a9fe21f0b2ca598666e2f197f2fa2ae7d30983745b483f2827c575"
+    }
+  ]
+}

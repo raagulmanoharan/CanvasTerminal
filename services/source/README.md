@@ -1,0 +1,11 @@
+# Source authority — ARCH-02 local proof
+
+The shared runtime is `@canvas/source-runtime`, `packages/source-runtime/index.js` and `index.d.ts`. Import it rather than duplicating wire validators, Y.Doc layout or LF/byte rules. Public TypeScript shapes remain in `packages/contracts/src/source-v2.ts`.
+
+Transport is locked by `docs/proofs/ARCH-02-runtime-packet.md`: port8080 inside the private service container; workspace-scoped `/api/v1/workspaces/:id/source/{snapshot,append,commits,events,projection,blobs}`; SSE `commit` contains a SourceWireCommitV2 and `source-error` contains SourceErrorV2 then closes. JSON uses SourceResultV2. `/source-sync` is the read-only Hocuspocus mirror, not append or durable save. The gateway forwards source routes unchanged.
+
+Proof authentication cookie: `canvas_source_proof`, host-only, HttpOnly, SameSite=Strict, Path=/. POST `/__source-proof/session` accepts exactly `{principal,proofKey}`. GET returns `SourceResultV2<{userId,scope,role,membershipVersion}>` (no credential or principal field). `decodeResult(body, decodeSessionInfo)` parses that informational response; it cannot be submitted back as authority. Principals alice/bob/vera have owner/editor/viewer roles in sharedScope. Exact Origin is required for mutations and WebSocket upgrades. Existing subscriptions are revalidated and closed on expiry/revocation.
+
+Planned launch: `node services/source/src/main.js`, configured only by an ignored private JSON file at `SOURCE_CONFIG_FILE`: `{runId,listenHost,port,allowedOrigin,database:{host,port,database,user,password},casDirectory,projectionDirectory,proofKey,sharedScope,deniedScope}`. `listenHost` defaults to `0.0.0.0` inside the private container; do not publish it on a public interface. `/health` returns only `{runId,ready}` with200/503. Credentials/proof keys must never appear in command arguments, tracked config or retained logs. This first shared-codec checkpoint does not yet implement the service or qualify PostgreSQL/source behavior.
+
+Bounds are exported as LIMITS. The encoded whole commit and enclosing one-item page must fit8MiB before admission: an8MiB uploaded text blob can therefore be too large for a source create. Blob admission is not source admission. Checkpoint remains explicitly unsupported until ARCH-03. Production identity, provider acceptance and crash recovery are separate gates.

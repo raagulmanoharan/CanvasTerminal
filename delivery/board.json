@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 26,
+  "revision": 27,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T18:31:13.336295Z",
+    "updatedAt": "2026-11-27T18:35:34.372876Z",
     "releaseState": "not_ready",
     "summary": "Four foundation increments accepted. Real Theia routing proof is running; packaging and native handshake defects are under repair. Live provider acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -810,10 +810,12 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Supported diagnostics, search, formatting and refactors use the collaborative source boundary.",
-        "Language services consume coherent projected revisions and expose lag."
+        "Language services consume coherent projected revisions and expose lag.",
+        "Resolve BUG-021 completion coordinates/result conversion or explicitly reject the unsupported public command with an independently reviewed support matrix; native UI completion remains required."
       ],
       "requiredChecks": [
-        "acceptance:CID-202"
+        "acceptance:CID-202",
+        "regression:BUG-021"
       ],
       "liveRequirements": [],
       "scope": [],
@@ -2830,6 +2832,37 @@
       "regressionScenario": "regression:BUG-020",
       "fixCommit": null,
       "verification": null
+    },
+    {
+      "id": "BUG-021",
+      "title": "Theia public completion command has position and result-shape compatibility gaps",
+      "severity": "S2",
+      "owner": "I",
+      "status": "open",
+      "affectedCommit": "da6738cce5f789a22168a48c23fcdc28f1cccd1f",
+      "sourceUncommitted": true,
+      "environment": "Published Theia1.77.0 source; actual TypeScript extension1.108.2 / TypeScript5.9.3 proof report",
+      "reproductionSteps": [
+        "Invoke vscode.executeCompletionItemProvider with a standard zero-based Position at identity. in the fixture.",
+        "Inspect the complete raw result and compare the public VS Code CompletionList contract; independently exercise actual semantic UI completion."
+      ],
+      "expected": "Public command converts coordinates and returns a compatible VS Code completion result, or is explicitly unsupported.",
+      "observed": "Proof instrumentation recorded empty .items. Source inspection shows missing coordinate conversion and raw Monaco suggestions output; empty .items alone does not establish that the real language service has no suggestions.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-arch01-first-language-warming.json",
+        "delivery/evidence/canvas-arch01-completion-api-review.json",
+        "delivery/evidence/canvas-arch01-completion-scope-review.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "CID-202"
+      ],
+      "regressionScenario": "regression:BUG-021",
+      "fixCommit": null,
+      "verification": null,
+      "workaround": "ARCH-01 must independently test real semantic UI completion with lexical suggestions disabled. Public completion-command probe remains failed/unsupported, not qualified by this workaround.",
+      "reviewDate": "2026-12-04",
+      "resolutionDeadline": "Before CID-202/G2 acceptance; full conversion or independently reviewed explicit unsupported-command behavior."
     }
   ],
   "evidence": [

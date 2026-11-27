@@ -1,0 +1,294 @@
+{
+  "inspectedAt": "2026-11-27",
+  "method": "Read-only exact published source inspection; no proof-container operations or runtime reproduction by this investigator.",
+  "runtimeAcceptance": "not_run",
+  "sourcePackages": [
+    {
+      "name": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "filename": "theia-plugin-ext-1.77.0.tgz",
+      "integrity": "sha512-kYnzXlXaHk8TioLzJCGLUjkSRuN0jOj5+Dc36zcD9PtoBCET/OFBqMTeJ6oYPjWHtXhUoX3dk6Fy7pDKBfEIWw==",
+      "computedIntegrity": "sha512-kYnzXlXaHk8TioLzJCGLUjkSRuN0jOj5+Dc36zcD9PtoBCET/OFBqMTeJ6oYPjWHtXhUoX3dk6Fy7pDKBfEIWw==",
+      "shasum": "5d9be754f48d3de1b075f16ec0a3fb66d2d9c6e8",
+      "gitHead": "9c6d81590b559ee8a78a7808203674f3127411f1"
+    },
+    {
+      "name": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "filename": "theia-monaco-editor-core-1.108.201.tgz",
+      "integrity": "sha512-svIRZuZTqzNontpe6n9f8RPRBtPaOyuB1btpMJ2tcNodjTuTgs2OB/FIhRp5WF17v7negIbA9WzroXt+uzSGng==",
+      "computedIntegrity": "sha512-svIRZuZTqzNontpe6n9f8RPRBtPaOyuB1btpMJ2tcNodjTuTgs2OB/FIhRp5WF17v7negIbA9WzroXt+uzSGng==",
+      "shasum": "5ed239dc8fa81f902d923827ff975e021fa1ca53",
+      "gitHead": null
+    },
+    {
+      "name": "@theia/plugin-ext-vscode",
+      "version": "1.77.0",
+      "filename": "theia-plugin-ext-vscode-1.77.0.tgz",
+      "integrity": "sha512-RKPGP7tRl8BYD8gB2w2/n7OKbN17z+FNCuGY4tesAnyU8iHDvz3MNZYA/A3x5P+tOYwOJYrSW10bOhDvR3I29A==",
+      "computedIntegrity": "sha512-RKPGP7tRl8BYD8gB2w2/n7OKbN17z+FNCuGY4tesAnyU8iHDvz3MNZYA/A3x5P+tOYwOJYrSW10bOhDvR3I29A==",
+      "shasum": "38962349e62db9fafaf0de690b8310da6fb48126",
+      "gitHead": "9c6d81590b559ee8a78a7808203674f3127411f1"
+    },
+    {
+      "name": "@theia/terminal",
+      "version": "1.77.0",
+      "filename": "theia-terminal-1.77.0.tgz",
+      "integrity": "sha512-yZ1mQhHZ/iGTjvzFQpzRDxySJjlc+1zdXXckr6sdbj6tCuOG9v0SLffd4z26rH2oFpeOJjxNaJHW1Jm93P1JCA==",
+      "computedIntegrity": "sha512-yZ1mQhHZ/iGTjvzFQpzRDxySJjlc+1zdXXckr6sdbj6tCuOG9v0SLffd4z26rH2oFpeOJjxNaJHW1Jm93P1JCA==",
+      "shasum": "5dabcff3c5e0630f3dfa814be88f0505c56fa2ff",
+      "gitHead": "9c6d81590b559ee8a78a7808203674f3127411f1"
+    }
+  ],
+  "completion": {
+    "finding": "The public completion command bypasses the KnownCommands conversions applied to hover/definition, maps zero-based VS Code Position to one-based Monaco fields without adding one, and returns the raw Monaco CompletionList shape.",
+    "positionEvidence": "KnownCommands has no vscode.executeCompletionItemProvider mapping. CommandRegistry forwards unmapped arguments unchanged. The wrapper uses position.line/character directly; core validatePosition expects lineNumber/column and may clamp incorrect coordinates. Standard fromPosition uses +1.",
+    "outputEvidence": "Core command returns {incomplete,suggestions}. The public wrapper returns it without VS Code CompletionList conversion. Proof instrumentation reads result.items, which therefore cannot establish that the underlying language provider returned zero suggestions.",
+    "classification": "Source-level public API compatibility mismatches; observed empty proof report alone does not distinguish shifted position, raw result shape, or actual provider emptiness. Real runtime reproduction/negative control remains with builder and verifier.",
+    "correctCaller": "Keep standard zero-based new vscode.Position(use, 9). Do not pass deliberately one-based coordinates into the public API to make acceptance pass.",
+    "narrowNextStep": "Retain raw result keys and raw suggestion labels as explicitly labeled diagnostics; verify actual editor Ctrl+Space/triggerSuggest completion with the cursor after identity. in each workspace. Successful UI completion can prove the editor/language routing boundary while the public executeCompletion API remains a separately tracked incompatibility.",
+    "properFixBoundary": "Repair the public command adapter position conversion and full CompletionList/item conversion (including ranges, enum values, snippets/text edits, and isIncomplete). Merely renaming suggestions to items is insufficient for claiming full VS Code API compatibility.",
+    "sources": [
+      {
+        "extractedSourcePath": "theia-plugin-ext/package/src/plugin/command-registry.ts",
+        "sha256": "e2bbfbc41403dc37b6c82c9d0fcbcce8e584a4aeabf8825153867f4ea9636268",
+        "meaning": "Unmapped commands forward their arguments and results unchanged.",
+        "snippets": [
+          {
+            "startLine": 105,
+            "endLine": 125,
+            "text": "    executeCommand<T>(id: string, ...args: any[]): PromiseLike<T | undefined> {\n        if (this.handlers.has(id)) {\n            return this.executeLocalCommand(id, ...args);\n        } else if (KnownCommands.mapped(id)) {\n            // Using the KnownCommand exclusions, convert the commands manually\n            return KnownCommands.map(id, args, (mappedId: string, mappedArgs: any[] | undefined, mappedResult: KnownCommands.ConversionFunction) => {\n                const mr: KnownCommands.ConversionFunction = mappedResult;\n                return this.proxy.$executeCommand(mappedId, ...mappedArgs || []).then((result: any) => {\n                    if (!result) {\n                        return undefined;\n                    }\n                    if (!mr) {\n                        return result;\n                    }\n                    return mr(result);\n                });\n            }\n            );\n        } else {\n            return this.proxy.$executeCommand(id, ...args);\n        }"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/plugin-ext/src/plugin/command-registry.ts"
+      },
+      {
+        "extractedSourcePath": "theia-plugin-ext/package/src/plugin/known-commands.ts",
+        "sha256": "b1a4691afd000e70d56be303f2c4e7a891c1b75249837177ecbcc8fbfd0bb518",
+        "meaning": "Hover/definition mappings exist; completion mapping absent.",
+        "snippets": [
+          {
+            "startLine": 289,
+            "endLine": 306,
+            "text": "    // vscode-'executeXXX'-like commands\n    mappings['vscode.executeReferenceProvider'] = ['vscode.executeReferenceProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeImplementationProvider'] = ['vscode.executeImplementationProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeDefinitionProvider'] = ['vscode.executeDefinitionProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeDeclarationProvider'] = ['vscode.executeDeclarationProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeTypeDefinitionProvider'] = ['vscode.executeTypeDefinitionProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeHoverProvider'] = ['vscode.executeHoverProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeDocumentHighlights'] = ['vscode.executeDocumentHighlights', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeFormatDocumentProvider'] = ['vscode.executeFormatDocumentProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeFormatRangeProvider'] = ['vscode.executeFormatRangeProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeFormatOnTypeProvider'] = ['vscode.executeFormatOnTypeProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.executeCodeActionProvider'] = ['vscode.executeCodeActionProvider', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.prepareCallHierarchy'] = ['vscode.prepareCallHierarchy', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.provideIncomingCalls'] = ['vscode.provideIncomingCalls', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.provideOutgoingCalls'] = ['vscode.provideOutgoingCalls', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.prepareTypeHierarchy'] = ['vscode.prepareTypeHierarchy', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.provideSupertypes'] = ['vscode.provideSupertypes', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];\n    mappings['vscode.provideSubtypes'] = ['vscode.provideSubtypes', CONVERT_VSCODE_TO_MONACO, CONVERT_MONACO_TO_VSCODE];"
+          },
+          {
+            "startLine": 322,
+            "endLine": 333,
+            "text": "    // eslint-disable-next-line @typescript-eslint/no-explicit-any\n    export function map<T>(id: string, args: any[] | undefined, toDo: (mappedId: string, mappedArgs: any[] | undefined, mappedResult: ConversionFunction | undefined) => T): T {\n        if (mappings[id]) {\n            return toDo(mappings[id][0], mappings[id][1](args), mappings[id][2] ? (result => mappings[id][2]!(result)) : undefined);\n        } else {\n            return toDo(id, args, undefined);\n        }\n    }\n\n    export function mapped(id: string): boolean {\n        return !!mappings[id];\n    }"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/plugin-ext/src/plugin/known-commands.ts"
+      },
+      {
+        "extractedSourcePath": "theia-plugin-ext/package/src/plugin/type-converters.ts",
+        "sha256": "6424444520668630ee8825e14ae27b7c5bf9e05283cd61e907c9d9c177a3365c",
+        "meaning": "Canonical VS Code/Monaco position conversion adds/subtracts one.",
+        "snippets": [
+          {
+            "startLine": 137,
+            "endLine": 152,
+            "text": "export function fromPosition(position: types.Position | theia.Position): Position;\nexport function fromPosition(position: types.Position | theia.Position | undefined): Position | undefined;\nexport function fromPosition(position: types.Position | theia.Position | undefined): Position | undefined {\n    if (!position) {\n        return undefined;\n    }\n    return { lineNumber: position.line + 1, column: position.character + 1 };\n}\n\nexport function toPosition(position: Position): types.Position;\nexport function toPosition(position: Position | undefined): types.Position | undefined;\nexport function toPosition(position: Position | undefined): types.Position | undefined {\n    if (!position) {\n        return undefined;\n    }\n    return new types.Position(position.lineNumber - 1, position.column - 1);"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/plugin-ext/src/plugin/type-converters.ts"
+      },
+      {
+        "extractedSourcePath": "theia-plugin-ext-vscode/package/src/browser/plugin-vscode-commands-contribution.ts",
+        "sha256": "4dc59b38c408ddc469dcbcb1d620547e0e22901399e0f6119be70badb03a733c",
+        "meaning": "Public completion wrapper omits +1 and returns underlying result directly.",
+        "snippets": [
+          {
+            "startLine": 969,
+            "endLine": 983,
+            "text": "        commands.registerCommand(\n            {\n                id: 'vscode.executeCompletionItemProvider'\n            },\n            {\n                execute: ((resource: URI, position: PluginPosition, triggerCharacter?: string, itemResolveCount?: number) =>\n                    commands.executeCommand<CompletionList[]>(\n                        '_executeCompletionItemProvider',\n                        monaco.Uri.from(resource),\n                        { lineNumber: position.line, column: position.character },\n                        triggerCharacter,\n                        itemResolveCount\n                    )\n                )\n            }"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/plugin-ext-vscode/src/browser/plugin-vscode-commands-contribution.ts"
+      },
+      {
+        "extractedSourcePath": "theia-monaco-editor-core/package/esm/vs/editor/contrib/suggest/browser/suggest.js",
+        "sha256": "4f731a0bf355ef49404eae3453773f1dc82b86fc5f19db36a8b01c041e69ced7",
+        "meaning": "Core validates Monaco position and returns incomplete/suggestions.",
+        "snippets": [
+          {
+            "startLine": 289,
+            "endLine": 315,
+            "text": "CommandsRegistry.registerCommand('_executeCompletionItemProvider', async (accessor, ...args) => {\n    const [uri, position, triggerCharacter, maxItemsToResolve] = args;\n    assertType(URI.isUri(uri));\n    assertType(Position.isIPosition(position));\n    assertType(typeof triggerCharacter === 'string' || !triggerCharacter);\n    assertType(typeof maxItemsToResolve === 'number' || !maxItemsToResolve);\n    const { completionProvider } = accessor.get(ILanguageFeaturesService);\n    const ref = await accessor.get(ITextModelService).createModelReference(uri);\n    try {\n        const result = {\n            incomplete: false,\n            suggestions: []\n        };\n        const resolving = [];\n        const actualPosition = ref.object.textEditorModel.validatePosition(position);\n        const completions = await provideSuggestionItems(completionProvider, ref.object.textEditorModel, actualPosition, undefined, { triggerCharacter: triggerCharacter ?? undefined, triggerKind: triggerCharacter ? 1 /* languages.CompletionTriggerKind.TriggerCharacter */ : 0 /* languages.CompletionTriggerKind.Invoke */ });\n        for (const item of completions.items) {\n            if (resolving.length < (maxItemsToResolve ?? 0)) {\n                resolving.push(item.resolve(CancellationToken.None));\n            }\n            result.incomplete = result.incomplete || item.container.incomplete;\n            result.suggestions.push(item.completion);\n        }\n        try {\n            await Promise.all(resolving);\n            return result;\n        }"
+          }
+        ]
+      }
+    ]
+  },
+  "terminalReadiness": {
+    "finding": "sendText waits only for terminal creation/id. Before TerminalWidget.connectTerminalProcess initializes waitForConnection, sendText silently has no effect. The public processId promise resolves through the later opened event, after that deferred has been initialized.",
+    "correctInvocation": "const terminal = vscode.window.createTerminal({ name, cwd }); terminal.show(); const pid = await boundedTimeout(terminal.processId); requirePositiveInteger(pid); terminal.sendText(command, true); Then observe real command output/process/artifact. onDidOpenTerminal is a creation event and is not the process-ready boundary in this version.",
+    "runtimeQualifier": "This ordering establishes a source-supported readiness barrier; it does not prove the builder failure was caused by this race until actual PTY execution is observed. Preserve the failed immediate-send evidence and compare with the awaited invocation.",
+    "sources": [
+      {
+        "extractedSourcePath": "theia-plugin-ext/package/src/plugin/terminal-ext.ts",
+        "sha256": "3384720877053bf6f59ca3246e1df8882a8baff0fa3230c09da27467402a8b6a",
+        "meaning": "id/open event resolves at creation; processId resolves separately; sendText waits id only.",
+        "snippets": [
+          {
+            "startLine": 233,
+            "endLine": 239,
+            "text": "    $terminalCreated(id: string, name: string): void {\n        const terminal = this.obtainTerminal(id, name);\n        terminal.id.resolve(id);\n        const apiObject = this.getApiObject(id);\n        if (apiObject) {\n            this.onDidOpenTerminalEmitter.fire(apiObject);\n        }"
+          },
+          {
+            "startLine": 249,
+            "endLine": 254,
+            "text": "    $terminalOpened(id: string, processId: number, terminalId: number, cols: number, rows: number): void {\n        const terminal = this._terminals.get(id);\n        if (terminal) {\n            // resolve for existing clients\n            terminal.deferredProcessId.resolve(processId);\n            // install new if terminal is reconnected"
+          },
+          {
+            "startLine": 524,
+            "endLine": 527,
+            "text": "    deferredProcessId = new Deferred<number>();\n\n    get processId(): Thenable<number> {\n        return this.deferredProcessId.promise;"
+          },
+          {
+            "startLine": 541,
+            "endLine": 547,
+            "text": "    sendText(text: string, shouldExecute: boolean = true): void {\n        this.id.promise.then(id => this.proxy.$sendText(id, text, shouldExecute));\n    }\n\n    show(preserveFocus?: boolean): void {\n        this.id.promise.then(id => this.proxy.$show(id, preserveFocus));\n    }"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/plugin-ext/src/plugin/terminal-ext.ts"
+      },
+      {
+        "extractedSourcePath": "theia-plugin-ext/package/src/main/browser/terminal-main.ts",
+        "sha256": "f84cad257487d3574f5bf06ffcfabaaeec29ea7e96b8b17ca3ac045f5ff954e4",
+        "meaning": "Process-open callback forwards PID; start is unawaited; sendText delegates to widget.",
+        "snippets": [
+          {
+            "startLine": 121,
+            "endLine": 127,
+            "text": "        const updateProcessId = () => terminal.processId.then(\n            processId => this.extProxy.$terminalOpened(terminal.id, processId, terminal.terminalId, terminal.dimensions.cols, terminal.dimensions.rows),\n            () => {/* no-op */ }\n        );\n        updateProcessId();\n        this.toDispose.push(terminal.onDidOpen(() => updateProcessId()));\n        this.toDispose.push(terminal.onTerminalDidClose(term => this.extProxy.$terminalClosed(term.id, term.exitStatus)));"
+          },
+          {
+            "startLine": 177,
+            "endLine": 181,
+            "text": "        if (options.message) {\n            terminal.writeLine(options.message);\n        }\n        terminal.start();\n        return terminal.id;"
+          },
+          {
+            "startLine": 201,
+            "endLine": 208,
+            "text": "    $sendText(id: string, text: string, shouldExecute?: boolean): void {\n        const terminal = this.terminals.getById(id);\n        if (terminal) {\n            text = text.replace(/\\r?\\n/g, '\\r');\n            if (shouldExecute && text.charAt(text.length - 1) !== '\\r') {\n                text += '\\r';\n            }\n            terminal.sendText(text);"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/plugin-ext/src/main/browser/terminal-main.ts"
+      },
+      {
+        "extractedSourcePath": "theia-terminal/package/src/browser/terminal-widget-impl.ts",
+        "sha256": "77864c4d3911b0f6a4a8ca795ce7bd23b341310417ce2fb5c96498786b2690af",
+        "meaning": "connect initializes deferred before opened event; sendText only queues if deferred exists.",
+        "snippets": [
+          {
+            "startLine": 827,
+            "endLine": 837,
+            "text": "    async start(id?: number): Promise<number> {\n        this._terminalId = typeof id !== 'number' ? await this.createTerminal() : await this.attachTerminal(id);\n        this.resizeTerminalProcess();\n        this.connectTerminalProcess();\n        if (IBaseTerminalServer.validateId(this.terminalId)) {\n            this.onDidOpenEmitter.fire(undefined);\n            await this.shellTerminalServer.onAttachAttempted(this._terminalId);\n            return this.terminalId;\n        }\n        this.onDidOpenFailureEmitter.fire(undefined);\n        throw new Error('Failed to start terminal' + (id ? ` for id: ${id}.` : '.'));"
+          },
+          {
+            "startLine": 953,
+            "endLine": 960,
+            "text": "        this.toDisposeOnConnect.dispose();\n        this.toDispose.push(this.toDisposeOnConnect);\n        this.connectionClosed = false;\n        this.waitingForConnectionCloseToDispose = false;\n        const waitForConnection = this.waitForConnection = new Deferred<Channel>();\n        this.connectionProvider.listen(\n            `${terminalsPath}/${this.terminalId}`,\n            (_path, connection) => {"
+          },
+          {
+            "startLine": 984,
+            "endLine": 987,
+            "text": "                if (waitForConnection) {\n                    waitForConnection.resolve(connection);\n                }\n            }, false);"
+          },
+          {
+            "startLine": 1067,
+            "endLine": 1072,
+            "text": "    sendText(text: string): void {\n        if (this.waitForConnection) {\n            this.waitForConnection.promise.then(connection =>\n                connection.getWriteBuffer().writeString(text).commit()\n            );\n        }"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/terminal/src/browser/terminal-widget-impl.ts"
+      }
+    ]
+  },
+  "terminalDeparture": {
+    "finding": "Backend terminal services are singleton and RPC close removes the client registration. Terminal channel close disposes output subscriptions/buffer without an explicit process kill. Explicit widget disposal can call server.close and kill the PTY; storeState disables closeOnDispose and stores terminalId for reattachment.",
+    "defaults": {
+      "terminal.integrated.enablePersistentSessions": true,
+      "terminal.integrated.confirmOnExit": "never"
+    },
+    "proofBoundary": "Close/navigate the actual browser surface, not terminal.dispose/close. Observe PID plus process start identity and continued output from backend before/during/after departure; reconnect must attach the same process, without executing the launch command again. Real browser/layout shutdown, retention and process continuation are not proven by source alone.",
+    "sources": [
+      {
+        "extractedSourcePath": "theia-terminal/package/src/node/terminal-backend-module.ts",
+        "sha256": "0b882510422b3060b0ffce0b9abe37aae542996644a8d092a86bc8deff92ae69",
+        "meaning": "Singleton terminal server; disconnect removes only client registration.",
+        "snippets": [
+          {
+            "startLine": 40,
+            "endLine": 55,
+            "text": "    const dispatchingClient = new DispatchingBaseTerminalClient();\n    bind<IBaseTerminalServer>(identifier).to(constructor).inSingletonScope().onActivation((context, terminalServer) => {\n        terminalServer.setClient(dispatchingClient);\n        dispatchingClient.push(context.container.get(TerminalWatcher).getTerminalClient());\n        terminalServer.setClient = () => {\n            throw new Error('use TerminalWatcher');\n        };\n        return terminalServer;\n    });\n    bind(ConnectionHandler).toDynamicValue(ctx =>\n        new RpcConnectionHandler<IBaseTerminalClient>(path, client => {\n            const disposable = dispatchingClient.push(client);\n            client.onDidCloseConnection(() => disposable.dispose());\n            return ctx.container.get(identifier);\n        })\n    ).inSingletonScope();"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/terminal/src/node/terminal-backend-module.ts"
+      },
+      {
+        "extractedSourcePath": "theia-terminal/package/src/node/terminal-backend-contribution.ts",
+        "sha256": "3d7e2441c5424bf07d38528fa4cdb845c93844e365854367b4f4969ec02aac77",
+        "meaning": "Channel close cleans subscriptions/buffer; no kill call here.",
+        "snippets": [
+          {
+            "startLine": 53,
+            "endLine": 61,
+            "text": "                const toDisposeOnProcessClose = termProcess.onClose(() => {\n                    buffer.flush();\n                    channel.close();\n                });\n                channel.onClose(() => {\n                    toDisposeOnProcessClose.dispose();\n                    buffer.dispose();\n                    output.dispose();\n                });"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/terminal/src/node/terminal-backend-contribution.ts"
+      },
+      {
+        "extractedSourcePath": "theia-terminal/package/src/node/base-terminal-server.ts",
+        "sha256": "2a5d73b3505ed0c5c0b9faf8df0c6205ac3cb140499ab0eeb4e895ad9509d8bd",
+        "meaning": "Explicit close kills terminal process; server dispose is no-op.",
+        "snippets": [
+          {
+            "startLine": 102,
+            "endLine": 116,
+            "text": "    async close(id: number): Promise<void> {\n        const term = this.processManager.get(id);\n\n        if (term instanceof TerminalProcess) {\n            term.kill();\n        }\n    }\n\n    async getDefaultShell(): Promise<string> {\n        return ShellProcess.getShellExecutablePath();\n    }\n\n    dispose(): void {\n        // noop\n    }"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/terminal/src/node/base-terminal-server.ts"
+      },
+      {
+        "extractedSourcePath": "theia-terminal/package/src/browser/terminal-widget-impl.ts",
+        "sha256": "77864c4d3911b0f6a4a8ca795ce7bd23b341310417ce2fb5c96498786b2690af",
+        "meaning": "Store state preserves process identity; explicit disposal can kill.",
+        "snippets": [
+          {
+            "startLine": 797,
+            "endLine": 802,
+            "text": "    storeState(): object {\n        this.closeOnDispose = false;\n        if (this.transient || this.options.isPseudoTerminal) {\n            return {};\n        }\n        return { terminalId: this.terminalId, titleLabel: this.title.label, hasUserTitle: this.hasUserTitle, shellName: this._shellName };"
+          },
+          {
+            "startLine": 811,
+            "endLine": 819,
+            "text": "        if (this.restored === false) {\n            const state = oldState as { terminalId: number, titleLabel: string, hasUserTitle?: boolean, shellName?: string };\n            /* This is a workaround to issue #879 */\n            this.restored = true;\n            this.title.label = state.titleLabel;\n            this.hasUserTitle = state.hasUserTitle ?? false;\n            this._shellName = state.shellName;\n            this.start(state.terminalId);\n        }"
+          },
+          {
+            "startLine": 1120,
+            "endLine": 1127,
+            "text": "    override dispose(): void {\n        if (this.closeOnDispose === true && typeof this.terminalId === 'number' && !this.exitStatus?.code) {\n            // Close the backend terminal only when explicitly closing the terminal\n            // a refresh for example won't close it.\n            this.shellTerminalServer.close(this.terminalId);\n            // Exit status is set when terminal is closed by user or by process, so most likely an extension closed it.\n            this.exitStatus = { code: undefined, reason: TerminalExitReason.Extension };\n        }"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/terminal/src/browser/terminal-widget-impl.ts"
+      },
+      {
+        "extractedSourcePath": "theia-terminal/package/src/common/terminal-preferences.ts",
+        "sha256": "64fb8a0e8199d9851254b65f635fb9e8f61a293ca0a06fdaaacce8d7b06d0772",
+        "meaning": "Published persistence and exit-confirmation defaults.",
+        "snippets": [
+          {
+            "startLine": 359,
+            "endLine": 374,
+            "text": "        'terminal.integrated.confirmOnExit': {\n            type: 'string',\n            description: nls.localizeByDefault('Controls whether to confirm when the window closes if there are active terminal sessions. Background terminals like those launched by some extensions will not trigger the confirmation.'),\n            enum: ['never', 'always', 'hasChildProcesses'],\n            enumDescriptions: [\n                nls.localizeByDefault('Never confirm.'),\n                nls.localizeByDefault('Always confirm if there are terminals.'),\n                nls.localizeByDefault('Confirm if there are any terminals that have child processes.'),\n            ],\n            default: 'never'\n        },\n        'terminal.integrated.enablePersistentSessions': {\n            type: 'boolean',\n            description: nls.localizeByDefault('Persist terminal sessions/history for the workspace across window reloads.'),\n            default: true\n        },"
+          }
+        ],
+        "upstreamUrl": "https://github.com/eclipse-theia/theia/blob/9c6d81590b559ee8a78a7808203674f3127411f1/packages/terminal/src/common/terminal-preferences.ts"
+      }
+    ]
+  }
+}

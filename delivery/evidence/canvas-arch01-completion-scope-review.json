@@ -1,0 +1,16 @@
+{
+  "reviewer": "V",
+  "reviewerAgent": "/root/architecture_review",
+  "decision": "Native UI semantic completion may satisfy ARCH-01 routing; public completion command remains unsupported and is not passed.",
+  "conditions": [
+    "Independent actual UI completion in both workspaces with word-based suggestions and snippets disabled.",
+    "Retain real TypeScript extension activation and runtime identity.",
+    "Assert alphaOnly versus betaOnly under alternating focus.",
+    "Preserve public-command failure; resolve API behavior or explicitly qualify unsupported surface before CID-202/G2 acceptance."
+  ],
+  "runtimeVerification": "not_run",
+  "scopeExclusions": [
+    "Full VS Code API compatibility",
+    "ARCH-07 production security"
+  ]
+}

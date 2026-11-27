@@ -1,0 +1,76 @@
+✔ independent: each configured scope coordinate guards native HTTP and both upgrade routes (35.785636ms)
+✔ independent: viewer denial covers native assets and commands while source reads stay reachable (5.980602ms)
+✖ independent: editor downgrade closes native HTTP and WS but leaves source WS alive across two polls (1004.197225ms)
+✔ independent: native and source credentials remain distinct on actual forwarded requests (5.134783ms)
+✔ independent: a stale owner HTTP admission cannot revive after a newer viewer check (1103.500169ms)
+✖ independent: revocation closes both upgrade routes and native HTTP (1002.651249ms)
+✖ independent: introspection has an absolute deadline even while an incomplete body trickles (3606.363536ms)
+✖ independent: Set-Cookie Domain attributes with legal whitespace never cross the proxy (7.008005ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 4
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6847.162829
+
+✖ failing tests:
+
+test at ../../tmp/canvas-arch02-gateway-independent.test.mjs:132:1
+✖ independent: editor downgrade closes native HTTP and WS but leaves source WS alive across two polls (1004.197225ms)
+  Error: aborted
+      at Socket.socketCloseListener (node:_http_client:734:19)
+      at Socket.emit (node:events:526:24)
+      at TCP.<anonymous> (node:net:362:12) {
+    code: 'ECONNRESET'
+  }
+
+test at ../../tmp/canvas-arch02-gateway-independent.test.mjs:167:1
+✖ independent: revocation closes both upgrade routes and native HTTP (1002.651249ms)
+  Error: aborted
+      at Socket.socketCloseListener (node:_http_client:734:19)
+      at Socket.emit (node:events:526:24)
+      at TCP.<anonymous> (node:net:362:12) {
+    code: 'ECONNRESET'
+  }
+
+test at ../../tmp/canvas-arch02-gateway-independent.test.mjs:175:1
+✖ independent: introspection has an absolute deadline even while an incomplete body trickles (3606.363536ms)
+  AssertionError [ERR_ASSERTION]: native access must fail closed by the claimed poll + absolute timeout bound
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-gateway-independent.test.mjs:183:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../../tmp/canvas-arch02-gateway-independent.test.mjs:187:1
+✖ independent: Set-Cookie Domain attributes with legal whitespace never cross the proxy (7.008005ms)
+  AssertionError [ERR_ASSERTION]: only host-only destination cookies may be returned
+  + actual - expected
+  
+  + [
+  +   'theia-connection-token=wide-fixture; Domain =shared.ide.localhost; Path=/',
+  +   'canvas_source_proof=wide-fixture; Domain =shared.ide.localhost; Path=/'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-gateway-independent.test.mjs:195:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

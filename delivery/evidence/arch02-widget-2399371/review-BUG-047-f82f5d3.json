@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T22:13:39.933711+00:00",
+  "reviewedCommit": "f82f5d329508fb1d42343a4786cfc0ac85df2637",
+  "sourceUncommitted": false,
+  "decision": "approve_bounded_BUG-047_component_repair",
+  "gateAcceptance": false,
+  "bugId": "BUG-047",
+  "sourceDisposition": "addressed",
+  "runtimeBadgeDisposition": "awaiting Q actual browser badge recovery verification",
+  "repair": "markOnline sets the existing online state and emits one connected status transition. It is invoked from successful authentication and completed validated replay, so explicit reauthentication cannot hide the later transition and empty replay pages recover observers. Stable polls do not emit duplicate transitions. The existing frontend subscribes to all status events and reads status.online.",
+  "sourceSha256": "d911530942cab7a7ca42a97ce7b0fb090ba671aa80831dbae16e1a7a62e711f6",
+  "checksActuallyExecuted": [
+    {
+      "command": "node /tmp/canvas-arch02-widget-review-2399371/status-recovery-probe.mjs /tmp/canvas-arch02-widget-review-2399371/exact-f82f5d3/packages/theia-source/src/browser/session.js /tmp/canvas-arch02-widget-review-2399371/status-recovery-after-f82f5d3.json",
+      "exitCode": 0,
+      "passed": 2,
+      "assertionsChanged": false,
+      "beforeExitCode": 1,
+      "observations": "Both replay-only and authenticate\u2192reconcile routes notify false then true; revision and pending operations remain unchanged."
+    },
+    {
+      "command": "node --test --test-isolation=none test/connection-status.test.mjs",
+      "cwd": "/tmp/canvas-arch02-widget-review-2399371/exact-f82f5d3/packages/theia-source",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "boundary": "Actual session/publication classes, controlled empty replay replies and subscriber observations; includes stable poll deduplication and failures while offline."
+    }
+  ],
+  "originalFailurePreserved": true,
+  "builderAndQEvidenceIntegrity": [
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/exact-f82f5d3/proofs/source-collaboration/adapter/evidence/BUG-047-component-before.tap",
+      "sha256": "c8b63103c05313a0157627dfcccf0d007950ef0f78f04ec08f1e0dfdbd4c0fdd",
+      "matchesRecordedHash": true
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/exact-f82f5d3/proofs/source-collaboration/adapter/evidence/BUG-047-component-after.tap",
+      "sha256": "ade9479252873577b3f8e9386d147cdfb0f8bcda81e67cd3350cd068620f42f8",
+      "matchesRecordedHash": true
+    },
+    {
+      "path": "/tmp/canvas-arch02-8a742ec-status-diagnostic.json",
+      "sha256": "cc6f435a556e7ba1cee68832a2763b66f5024e470af50f51c5b6927eec66de9f",
+      "matchesRecordedHash": true
+    }
+  ],
+  "newMaterialFindings": [],
+  "limitations": [
+    "Subscriber notification success is not independently observed browser badge success; Q owns that afterpass.",
+    "The repair preserves existing semantics that successful authenticate can set online before a following replay; no broader connectivity-state protocol change is claimed.",
+    "Builder full51-test/build reports are separate. Reviewer ran changed status controls and retained earlier widget/formatter qualification; no Docker, Q fixture, service or board operations."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/source-manifest-f82f5d3.json",
+      "sha256": "dee67e8a894878cb0bb0d7fc3825d78447bf4bf2905ce56d798d276a54b2a83a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/status-recovery-probe.mjs",
+      "sha256": "467839198dd2b4e97256278358c80cb0181309fa85145062c7960ab9eef0c3e0"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/status-recovery-before.json",
+      "sha256": "1ab12ed91a3903f3e6a9721d3b7a488d8c766c0140784f81659b6b9aa853f3eb"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/status-recovery-after-f82f5d3.json",
+      "sha256": "f75f4851f319a796030ec3b3e99c6944500c02b54d2d2c73e0a3760e8db7e1e7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-review-2399371/status-tests-f82f5d3.txt",
+      "sha256": "86ed0bc92b72648ea3505a2f07755463d788050315ede47e0bf44766bb256fd2"
+    }
+  ]
+}

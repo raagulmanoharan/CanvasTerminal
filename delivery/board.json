@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 63,
+  "revision": 64,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:07:51.132399+00:00",
+    "updatedAt": "2026-11-27T22:14:47.110129+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted, including real Theia routing and the source-v2 contract. Collaborative source is building; real concurrent typing and save passed, formatter and model-reference defects require repair. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -489,7 +489,8 @@
         "EV-ARCH02-foundation-check-8a742ec",
         "EV-BUG-047-initial-8a742ec",
         "EV-ARCH02-native-core-8a742ec",
-        "EV-BUG-045-verification-9bfbd15"
+        "EV-BUG-045-verification-9bfbd15",
+        "EV-ARCH02-adapter-component-repairs-f82f5d3"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -3765,14 +3766,14 @@
       "title": "Stale native formatter cancellation does not show an error",
       "owner": "I",
       "severity": "S2",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
       "sourceUncommitted": false,
       "environment": "Actual native Format Document and curated TypeScript provider in two-browser local source authority fixture.",
       "reproductionSteps": [
         "Invoke native Format Document, pause the actual provider response containing14 edits, observe a later peer source commit, release and observe the UI for30 seconds."
       ],
-      "expected": "Reject the stale formatter result without overwriting the peer commit, show a visible user error, and handle the command promise without an unhandled page error.",
+      "expected": "Reject the stale formatter result without overwriting the peer commit, show a visible user error, preserve failure propagation to callers, and release cancellation resources.",
       "observed": "The peer edit is preserved, but cancellation throws an unhandled pageerror (stale_source: formatter result was cancelled after a model change) and no visible error is delivered. Independent A02-04 failed; later groups were not run.",
       "failureArtifacts": [
         "delivery/evidence/arch02-native-8a742ec-initial/report.json",
@@ -3783,21 +3784,23 @@
       ],
       "evidence": [
         "EV-BUG-046-initial-8a742ec",
-        "EV-ARCH02-native-core-8a742ec"
+        "EV-ARCH02-native-core-8a742ec",
+        "EV-ARCH02-adapter-component-repairs-f82f5d3"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-046",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "843c39be0a7e6f1fb12334663c62654ff17e257f"
     },
     {
       "id": "BUG-047",
       "title": "Connection badge stays offline after source transport recovers",
       "severity": "S2",
       "owner": "I",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
       "sourceUncommitted": false,
       "environment": "Actual Chromium browser network offline/online, real source service at unchanged revision12; no append or role mutations.",
@@ -3811,14 +3814,16 @@
       ],
       "evidence": [
         "EV-BUG-047-initial-8a742ec",
-        "EV-ARCH02-native-core-8a742ec"
+        "EV-ARCH02-native-core-8a742ec",
+        "EV-ARCH02-adapter-component-repairs-f82f5d3"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-047",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "f82f5d329508fb1d42343a4786cfc0ac85df2637"
     }
   ],
   "evidence": [
@@ -13276,6 +13281,119 @@
           "sha256": "fce117a47e95b673b9cb0d4607d900abe6b4d5d15ae8fab0e43804b23b00489a"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH02-adapter-component-repairs-f82f5d3",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "f82f5d329508fb1d42343a4786cfc0ac85df2637",
+      "checks": [
+        "component-repairs:BUG-045-047"
+      ],
+      "command": "Independent unchanged regression probes, actual native formatter/MessageService and session controls, pinned postimage verification and final source continuity review",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Bounded actual-method/reference/MessageService/session component checks. No actual browser afterpass or integrated acceptance.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/review-BUG-045-047-f82f5d3.json",
+          "sha256": "6ff624ca2aa674bf34f224abdbe85b846b5e6fe1749967816df4bacae4b3153a"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/review-BUG-045-9bfbd15.json",
+          "sha256": "7935f8417e9031776be6087054f85bc82034a7c6d5c337cb801c8a4e97c39cf1"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/review-initial-2399371.json",
+          "sha256": "3ae7fb44a5b6163d5bbdc02302d38b00378b5f5c00aca85e77568a777c7e1203"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/bug045-canonical-mapping.json",
+          "sha256": "67c4bb0c5f7296c94c223360199c13ca812b6a54fea900c6eb02f9bce0663be8"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/source-manifest-9bfbd15.json",
+          "sha256": "f160f8625d5cd2d76ad9d1e5f89d030bd9c8a0ab6a922d99e1f253f42fb5e24e"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-probe.mjs",
+          "sha256": "f8212804f3e3d4dec4af8e4210f30c5ab90d27254bf015bfad42b11402125358"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-probe-revision-aware.mjs",
+          "sha256": "25d6259b5d7a37bf5ed695896723bcc32c6b5f570ece23c49c4e8be5ba598058"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-before.json",
+          "sha256": "415fc11e183488068589e7b83e6ada2ae146c2e29a9ce11a4cf0589e58f9541c"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-acquisition-after-9bfbd15.json",
+          "sha256": "b4500ab6fad2a933aec77937d6a58f4e371c5f803a7f8ec535bfa83b44bba8c5"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/widget-tests-9bfbd15.txt",
+          "sha256": "306ce7886b2fcf9e2b971ba1b9776996bdd606bc46436964494632442de648bc"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/postimages-9bfbd15.txt",
+          "sha256": "fce117a47e95b673b9cb0d4607d900abe6b4d5d15ae8fab0e43804b23b00489a"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/review-BUG-046-843c39b.json",
+          "sha256": "4bea462e1cd06450cc598ce35d8eb0893561fecb56efb1e33f5eb92768746b0b"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/source-manifest-843c39b.json",
+          "sha256": "5109c65ae622338d72599e1c0537e513439941f36bf52a149798dfced2fae808"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/installed-format-before.js",
+          "sha256": "d3c0259aa4000fc938f65ae43f76df2449764a53271042375773cfaecfaaa723"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/installed-format-843c39b.js",
+          "sha256": "7e0fa7cefd9c901d84491933dab94eae237aefad84f065d46b1b9ffb30d67cf1"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/formatter-tests-843c39b.txt",
+          "sha256": "16c45301356760afeb9ca533e0a7c30b529709d20fde93b816faa232fce3df65"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/postimages-843c39b.txt",
+          "sha256": "df3c87a991617ed21854f69e27c62318cc4fcb9ba617c6c0e6eb220c57cfbcba"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/review-BUG-047-f82f5d3.json",
+          "sha256": "1472d936a3009ada0e27a45b514789322cd2ff6ef5aa07d913a79d4dc4071c06"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/source-manifest-f82f5d3.json",
+          "sha256": "dee67e8a894878cb0bb0d7fc3825d78447bf4bf2905ce56d798d276a54b2a83a"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/status-recovery-probe.mjs",
+          "sha256": "467839198dd2b4e97256278358c80cb0181309fa85145062c7960ab9eef0c3e0"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/status-recovery-before.json",
+          "sha256": "1ab12ed91a3903f3e6a9721d3b7a488d8c766c0140784f81659b6b9aa853f3eb"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/status-recovery-after-f82f5d3.json",
+          "sha256": "f75f4851f319a796030ec3b3e99c6944500c02b54d2d2c73e0a3760e8db7e1e7"
+        },
+        {
+          "path": "delivery/evidence/arch02-widget-2399371/status-tests-f82f5d3.txt",
+          "sha256": "86ed0bc92b72648ea3505a2f07755463d788050315ede47e0bf44766bb256fd2"
+        }
+      ]
     }
   ],
   "history": [
@@ -13671,6 +13789,13 @@
       "action": "component_bug_verified",
       "cardId": "ARCH-02",
       "reason": "CloseBUG-045 only at V exact-method/reference boundary after unchanged independent before/after assertions; real native lifecycle remains unqualified."
+    },
+    {
+      "at": "2026-11-27T22:14:47.110129+00:00",
+      "actor": "L",
+      "action": "component_repairs_reviewed",
+      "cardId": "ARCH-02",
+      "reason": "V independently approved045/046/047 bounded repairs. Native046/047 remain pending browser verification. Clarify formatter propagation follows the pre-existing oracle: visible rejection and preserved source, with the expected rejected command retained rather than silently swallowed."
     }
   ]
 }

@@ -33,7 +33,7 @@ export class SourceLifecycle {
             if (collision.dirty) throw new SourceProtocolError('A retained draft occupies the renamed path', 'stale_source');
             plan.collision = collision;
           }
-        } else plan.retainDraft = this.session.pending.some(record => record.fileIds.includes(plan.id));
+        }
         plans.push(plan);
       }
       return selections => {
@@ -42,7 +42,9 @@ export class SourceLifecycle {
         try {
           for (const plan of plans) {
             if (plan.next) this.install(plan, selections);
-            else if (plan.retainDraft) this.session.publication.afterSettled(() => this.session.quarantine(new SourceProtocolError('The peer deleted a file with local pending work; draft retained', 'stale_source')));
+            // applyCommit retires this receipt before installation. Read remaining work now:
+            // preparation can overlap both the committing record and later local typing.
+            else if (this.session.pending.some(record => record.fileIds.includes(plan.id))) this.session.publication.afterSettled(() => this.session.quarantine(new SourceProtocolError('A committed deletion affected a file with local pending work; draft retained', 'stale_source')));
             else this.remove(plan);
           }
         } catch (error) { reservation.release(); throw error; }

@@ -1,0 +1,41 @@
+{
+  "testedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+  "runId": "arch02-f15e0c043e",
+  "bug": "BUG-049",
+  "operationId": "op-c6299d7e-e697-49f2-9b26-e87cba9a011e",
+  "request": {
+    "path": "/tmp/canvas-arch02-366910d-normal/source-append-request-19.json",
+    "sha256": "8880a2d459263ed6f98a4a1f607829ba71b6d4ae97570bde5081c61dc8a88ef4"
+  },
+  "response": {
+    "path": "/tmp/canvas-arch02-366910d-normal/source-append-response-alice-19.json",
+    "sha256": "0faa24e04a5d2f7de186bdc276e1a6c0abd689c46503fb13509e983355a87ce2"
+  },
+  "exportedDraft": {
+    "path": "/tmp/canvas-arch02-366910d-normal/failure-alice-draft.json",
+    "sha256": "59cd50fb1704186128ff08334b69171d2edc735e1c8183367b09c77f07386406"
+  },
+  "aliceNative": {
+    "path": "/tmp/canvas-arch02-366910d-normal/failure-alice-native.json",
+    "sha256": "f8823e934a14298bdf5b2194e3d27aad09f79b70dbc89c1126b39bf24d307967"
+  },
+  "bobNative": {
+    "path": "/tmp/canvas-arch02-366910d-normal/failure-bob-native.json",
+    "sha256": "452e12de9c4b292581cc98fb0f0fc3dd87c97c402e893ef7f3550a26ebb7427b"
+  },
+  "authorityDatabase": {
+    "path": "/tmp/canvas-arch02-366910d-normal/failure-database.json",
+    "sha256": "ee0c6dcd274e35de7ba49338739350ce9e1d5d77c96620ba1f8ecb773294e943"
+  },
+  "lastCompletedConsistency": {
+    "path": "/tmp/canvas-arch02-366910d-normal/single-rename-history-consistency.json",
+    "sha256": "101174f2119debe06196e3fc72474fe003589a91bf2eaa9260ad243a4b3f840f"
+  },
+  "commandExecution": {
+    "path": "/tmp/canvas-arch02-366910d-normal-execution.json",
+    "sha256": "e46a64c10d81007a12f38fa09c44faa9f4eefd213f8cb8fa305571f2e8747f8b"
+  },
+  "sourceHistoryFacts": "Standalone rename was followed by actual native undo and exact source/projection equality; runner proceeded into supported lifecycle batch only after its Object.is text/doc/history and describe() assertions passed. Per-identity tuples were not separately persisted before the later group failure; no completed group06 pass is claimed.",
+  "callbackLimit": "Group06 plugin/native callbacks had not yet been requested when clean() failed; their snapshots were not in the generic failure catch. Full group05 callback snapshots are retained and passed. Do not infer group06 callback atomicity.",
+  "architecturalProofsVerified": []
+}

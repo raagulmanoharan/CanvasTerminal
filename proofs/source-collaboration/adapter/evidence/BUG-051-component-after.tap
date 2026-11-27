@@ -1,0 +1,21 @@
+✔ peer deletion quarantines pending text even when no native binding exists (13.06576ms)
+✔ restored pending update retains deleted-file text before and after actual rejection recovery (3.501941ms)
+✔ acknowledged or discarded operations do not broadly export historical deleted roots (2.803655ms)
+✔ durable pending rendering survives a deleted-file snapshot, rejection and second restore (3.070469ms)
+✔ legacy store with unavailable historic base retains operations and explicitly reports missing rendering (3.637515ms)
+✔ private pending rendering rejects unrelated IDs and preserves an explicit empty string (5.054967ms)
+✔ committed deletion uses current remaining work: own-delete (4.656235ms)
+✔ committed deletion uses current remaining work: peer-clean (3.102217ms)
+✔ committed deletion uses current remaining work: peer-pending (5.152124ms)
+✔ committed deletion uses current remaining work: own-later-pending (1.897477ms)
+✔ committed deletion uses current remaining work: own-unrelated-pending (1.37039ms)
+✔ committed deletion uses current remaining work: peer-during-reservation (1.835112ms)
+✔ committed deletion uses current remaining work: peer-after-prepare (2.000773ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.150417

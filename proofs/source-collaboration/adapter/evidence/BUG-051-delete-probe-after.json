@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "snapshotRoot": "/tmp/canvas-BUG-051-author-after",
+  "boundary": "Exact evaluated SourceLifecycle class body (constructor/prepare/remove), actual SourceWorkspaceSession.applyCommit/publication/history and pinned Yjs over Q captured commit history/request. Native model/widget/reservation interfaces are controlled fixtures; rename install is forbidden in this probe. No browser/HTTP/DB operations or callback atomicity claim.",
+  "capturedOperationId": "op-c6299d7e-e697-49f2-9b26-e87cba9a011e",
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "name": "own committed delete retires its record and removes native model",
+      "observation": {
+        "sequence": 21,
+        "draft": false,
+        "pending": [],
+        "retainedOperations": [],
+        "retainedDeletedText": null,
+        "removed": 1,
+        "widgetRemoved": 1,
+        "released": 1,
+        "ownReceiptObserved": true
+      },
+      "result": "passed"
+    },
+    {
+      "name": "peer delete without local work removes native model",
+      "observation": {
+        "sequence": 21,
+        "draft": false,
+        "pending": [],
+        "retainedOperations": [],
+        "retainedDeletedText": null,
+        "removed": 1,
+        "widgetRemoved": 1,
+        "released": 1,
+        "ownReceiptObserved": true
+      },
+      "result": "passed"
+    },
+    {
+      "name": "peer delete retains preexisting uncommitted local text",
+      "observation": {
+        "sequence": 21,
+        "draft": true,
+        "pending": [],
+        "retainedOperations": [
+          "op-03b58b40-9c6c-4692-8b5c-d69784bffda2"
+        ],
+        "retainedDeletedText": "uncommitted-local\ndelete base\n",
+        "removed": 0,
+        "widgetRemoved": 0,
+        "released": 1,
+        "ownReceiptObserved": true
+      },
+      "result": "passed"
+    },
+    {
+      "name": "own delete retains separate later local text",
+      "observation": {
+        "sequence": 21,
+        "draft": true,
+        "pending": [],
+        "retainedOperations": [
+          "op-256ae877-bbd7-420d-85f5-60eb3c3aa162"
+        ],
+        "retainedDeletedText": "uncommitted-local\ndelete base\n",
+        "removed": 0,
+        "widgetRemoved": 0,
+        "released": 1,
+        "ownReceiptObserved": true
+      },
+      "result": "passed"
+    },
+    {
+      "name": "peer delete retains local text added after lifecycle preparation",
+      "observation": {
+        "sequence": 21,
+        "draft": true,
+        "pending": [],
+        "retainedOperations": [
+          "op-5cbb9dfe-8ad3-4700-bf3d-2a388976a963"
+        ],
+        "retainedDeletedText": "uncommitted-local\ndelete base\n",
+        "removed": 0,
+        "widgetRemoved": 0,
+        "released": 1,
+        "ownReceiptObserved": true
+      },
+      "result": "passed"
+    },
+    {
+      "name": "own delete retains local text added during reservation wait",
+      "observation": {
+        "sequence": 21,
+        "draft": true,
+        "pending": [],
+        "retainedOperations": [
+          "op-77f21b7b-63fb-418a-a658-4e61c8bbe7c4"
+        ],
+        "retainedDeletedText": "uncommitted-local\ndelete base\n",
+        "removed": 0,
+        "widgetRemoved": 0,
+        "released": 1,
+        "ownReceiptObserved": true
+      },
+      "result": "passed"
+    }
+  ]
+}

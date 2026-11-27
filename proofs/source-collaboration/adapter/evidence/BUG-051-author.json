@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-051",
+  "author": "I",
+  "beforeCommit": "8fc542685bfb9d85fdb41bf5b1f3f76cc025a724",
+  "candidateSourceUncommitted": true,
+  "boundary": "Actual session/replay/publication/Yjs and extracted lifecycle class; no native model binding. Persistence and transport are controlled inputs. This does not prove browser IndexedDB durability, tab departure, or native reload reachability.",
+  "before": {
+    "passed": 1,
+    "failed": 2,
+    "exitCode": 1,
+    "note": "Bootstrap existing restoration block was mechanically extracted to restorePending before these tests; behavior unchanged. Original committed preimage and extracted version hashes retained."
+  },
+  "after": {
+    "newRecoveryTests": 6,
+    "priorLifecycleTests": 7,
+    "passed": 13,
+    "failed": 0,
+    "exitCode": 0,
+    "closedBindingReviewerProbe": {
+      "passed": 2,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "originalDeleteReviewerProbe": {
+      "passed": 6,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "packed": {
+      "passed": 85,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build --prefix apps/theia",
+      "exitCode": 0
+    }
+  },
+  "compatibility": "Private schemaVersion2 PendingStore record gains optional pendingRendered. Exact operations are unchanged. Legacy absent renderings use existing CRDT bases; missing rendering/base remains explicit as unavailableFileIds with original operations preserved.",
+  "hashes": {
+    ".local/BUG-051-before/session.js": "f1fd7afa1437997ee1f8664425a6e826cb1ef01dc25e990abb8bd653e15cf691",
+    ".local/BUG-051-before/lifecycle.js": "92af1dea395ba5dbf36b0e9367cb414e9b2a4cccb441236b2e589fc45feaca15",
+    ".local/BUG-051-before/session-with-restore-extraction.js": "23baf286c44e48399ea9db02ee2e44c99defcbd61c5d5b8913a97cfdd151ada5",
+    "packages/theia-source/src/browser/session.js": "50c7fcbd9c2195b01bc1e0149e8d51732cf19c722db2dea464403fc526f71f1f",
+    "packages/theia-source/src/browser/lifecycle.js": "966d6764905ef0132a260b8e3bfcbba70974b4ebf6dcda725d58974d0c086efd",
+    "packages/theia-source/test/draft-recovery.test.mjs": "e77cae085fe575acd7b5b8f1d6486b714202d7ffb6d74bb4862b6410d435c27f"
+  },
+  "artifacts": {
+    "BUG-051-component-before.tap": "89014910e95898446ed6c761d63a9fa7d8d5179e250c948aa9f810c200970c1a",
+    "BUG-051-component-after.tap": "3186edf69e6430240c79c27ae7e19846007289f080af4acb0623ebb5b5b02cd7",
+    "BUG-051-packed-after.tap": "c5554851d56e37cec9ac812d8c606360ed4aff5349392c4bb0b04dc3efeaedac",
+    "BUG-051-reviewer-before.json": "d295f755508aaaf1020a84bfed91719d37501231e4b8890ba43c1ba9ecb1efbc",
+    "BUG-051-reviewer-probe-after.json": "ade36a7f485e4c8b194892d2dc8a880cd81757654b9b2b3ec53a3d536a443e8c",
+    "BUG-051-delete-probe-after.json": "e44539296b2d51d54a07f5cbae0765bbf34305ecc2ab811bd261f3a99f1715ad"
+  }
+}

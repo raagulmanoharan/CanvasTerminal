@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T22:37:05.938384+00:00",
+  "reviewedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "sourceUncommitted": false,
+  "bug": "BUG-048",
+  "severity": "S1",
+  "decision": "request_changes",
+  "gateAcceptance": false,
+  "summary": "The semantic bulk encoder emits historical document deletions in an otherwise plain-text formatter update. Strict source admission correctly rejects the included manifest metadata deletion targets. Repair belongs at the semantic update encoder; no guard relaxation is justified.",
+  "rootCause": {
+    "adapter": {
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "lines": [
+        31,
+        32,
+        80,
+        93,
+        104
+      ],
+      "detail": "cloneSourceDoc preserves committed history. encodeStateAsUpdate(candidate, vector) filters new structs by state vector but still includes the cumulative document delete set."
+    },
+    "library": {
+      "version": "yjs13.6.33",
+      "path": "yjs/src/utils/encoding.js",
+      "lines": [
+        504,
+        506,
+        555
+      ],
+      "detail": "writeStateAsUpdate calls writeDeleteSet(createDeleteSetFromStructStore(doc.store)); state vectors do not remove historical deletion intervals."
+    },
+    "admission": {
+      "path": "services/source/src/candidate.js",
+      "lines": [
+        16,
+        40,
+        44
+      ],
+      "detail": "Every deletion resolves to a declared plain-text Item. An old manifest ContentAny with parentSub file ID is forbidden even if already deleted. The new content structs are plain text; their historical deletion envelope causes rejection."
+    },
+    "boundedPositiveControl": {
+      "path": "yjs/src/utils/Transaction.js",
+      "lines": [
+        130,
+        136
+      ],
+      "detail": "An actual transaction update contains its own deleteSet. Capturing the whitespace transaction succeeds on the same historical base without weakening admission."
+    }
+  },
+  "independentObservations": [
+    {
+      "kind": "exact-class local probe",
+      "command": "node /tmp/canvas-arch02-bug048-review/encoder-probe.mjs /tmp/canvas-arch02-bug048-review/before /tmp/canvas-arch02-bug048-review/encoder-before.json",
+      "exitCode": 1,
+      "passed": 6,
+      "failed": 1,
+      "observed": "Actual SourceBulkAdapter.apply accepts whitespace insertion before metadata history, fails after one committed manifest replacement. Outgoing update has ContentString plus a DS reference to manifest ContentAny. Same-history transaction-local insertion passes. Four malicious metadata/hidden-root/rich-text/undeclared-delete controls reject.",
+      "boundary": "Exact frozen adapter/admission methods and real pinned Yjs/ResourceTextEdit/URI; controlled in-memory session fixture. Not HTTP/PostgreSQL/native browser."
+    },
+    {
+      "kind": "captured native request offline replay",
+      "command": "node /tmp/canvas-arch02-bug048-review/captured-wire-probe.mjs",
+      "exitCode": 0,
+      "operationId": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+      "baseSequence": 11,
+      "newContentStructs": 7,
+      "deletionTargets": 24,
+      "manifestDeletionTargets": 23,
+      "observed": "Exact separate Q-captured request reproduces the exact server invalid_source_update message using frozen admission code; manifest deletion targets are already deleted. This confirms the same encoder cause on actual native bytes.",
+      "boundary": "Only offline replay performed by this reviewer. Q executed the native reproduction."
+    }
+  ],
+  "originalFailureProvenance": {
+    "operationId": "op-65bbb61d-c44d-4daa-a69f-c90fc53d6325",
+    "capturedRawRequest": false,
+    "summaryDigest": "cdfec13f2f6b91f18888b8005ba155977cc0fa70e4086713407501dd4391c16b",
+    "limitation": "Original run2 retained summary request digest, failure state and draft status, but not its raw body/rendered draft. The later captured op-f75e is a separate actual reproduction, not recovered original bytes."
+  },
+  "requiredRepair": [
+    "Capture only the one staged semantic transaction update with a private origin identity; retain one atomic update for a multi-file batch.",
+    "Handle a no-op group without falling back to document encodeStateAsUpdate and without emitting a historical deletion envelope. Preserve preflight/no-prefix behavior.",
+    "Do not relax forbidden metadata/root/nested/rich-text/unresolved-dependency/undeclared-file or deletion guards, and do not blindly strip arbitrary delete sets.",
+    "Run unchanged actual-class before assertions against frozen repair, add historical-base deletion/replacement and no-op/multi-file coverage, and preserve malicious negative controls.",
+    "Repeat real native stable formatter success/save and subsequent ARCH-02 acceptance on the composed repaired candidate. Earlier BUG-046 visible rejection and MRU verifier correction are separate and remain retained."
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/report.json",
+      "bytes": 10246,
+      "sha256": "31071fe9682592e70084da5cb26c8ca5e5078eaa68209987817c95e2c465acfa"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2/failure-alice-native.json",
+      "bytes": 14526,
+      "sha256": "1f96bc12d3c18f1e529d281f16dc83aa9b8d49f83385f97b093286391d7d2ae4"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/request-0.json",
+      "bytes": 621,
+      "sha256": "977efe0ac30f966be8df0ed4d72404e339e91403c20bb7143dd487ce9b9c2ae4"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/response-0.json",
+      "bytes": 123,
+      "sha256": "efeedad2271e51eacc6bce91e5be961425c5f6d033bab0a2199d1f48620178dc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/report.json",
+      "bytes": 3974,
+      "sha256": "f461da56ca17e73155ca436eae2cc3992228926e0b8453c8e1e613570bd07ece"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/exported-draft.json",
+      "bytes": 2189,
+      "sha256": "ce730e5b0d650ed45c2c363d31dd9b6ec64cf5b3029677de0387f6ac43f58614"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-source-state/snapshot-wire.json",
+      "bytes": 15583,
+      "sha256": "4694ef61e296420709df7c156f9c310e4e600bc172e7971bfeabe5176e2d9be5"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/encoder-probe.mjs",
+      "bytes": 5874,
+      "sha256": "631b430850307373983a0fdd27a2945a0fb44a1f1386e13cbbb2ad36f3b41e3d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/encoder-before.json",
+      "bytes": 3145,
+      "sha256": "b68d733b5b235432bf2f4c25834a4fd8674491c500088b37de5d02c1e6888dc2"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/before-source-manifest.json",
+      "bytes": 879,
+      "sha256": "d5b419c4de92eb97c8736ffa3aefd07cf6b3cf8de40d35ecebc5baaa10675acc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/captured-wire-probe.mjs",
+      "bytes": 3010,
+      "sha256": "f11aaf79e6cc1002c29db7edda53a9b84e1949c69ab14926d0cf883321e7bc45"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/captured-wire-before.json",
+      "bytes": 6830,
+      "sha256": "d64c48be9a25bc35efa4745a80db4d361ba7259f3e27ac05c157e6386d6dc95d"
+    }
+  ],
+  "libraryEvidence": [
+    {
+      "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/yjs/src/utils/encoding.js",
+      "bytes": 24204,
+      "sha256": "d70278b94e74049c0a699d44275629aea1cf3b4c14596f0e872ae1d793cc1497"
+    },
+    {
+      "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/yjs/src/utils/Transaction.js",
+      "bytes": 15556,
+      "sha256": "1afd2e9a1bcab83b2f65b45817bbbd32a8f004c1bbe3f7df8a50245bd65024ba"
+    },
+    {
+      "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@canvas/source-runtime/index.js",
+      "bytes": 17769,
+      "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5"
+    }
+  ],
+  "nodeVersion": "v24.22.1",
+  "limitations": [
+    "No source, board, Q fixtures or Docker resources modified. Temporary snapshots/probes/reports only.",
+    "No source authority, database, browser, production security, provider or architecture gate is qualified by offline reproduction.",
+    "The preceding source-composition review remains an honest source-continuity result; this newly observed runtime defect blocks acceptance."
+  ]
+}

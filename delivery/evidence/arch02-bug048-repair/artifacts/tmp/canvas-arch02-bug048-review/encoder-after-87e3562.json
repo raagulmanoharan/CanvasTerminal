@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "scenario": "BUG-048 local exact-class encoder/admission probe",
+  "snapshot": "/tmp/canvas-arch02-bug048-review/after-87e3562",
+  "yjsVersion": "13.6.33",
+  "boundary": "Actual SourceBulkAdapter.apply and source applyTextUpdate with pinned Yjs/ResourceTextEdit/URI; controlled local session and in-memory document fixtures. Not exact captured browser wire, HTTP, PostgreSQL, Docker or a native browser reproduction.",
+  "results": [
+    {
+      "name": "actual bulk whitespace edit after metadata history=false",
+      "result": "passed",
+      "observation": {
+        "wire": {
+          "structs": [
+            {
+              "type": "Item",
+              "content": "ContentString",
+              "parent": null,
+              "parentSub": null
+            }
+          ],
+          "deletions": []
+        }
+      }
+    },
+    {
+      "name": "actual bulk whitespace edit after metadata history=true",
+      "result": "passed",
+      "observation": {
+        "wire": {
+          "structs": [
+            {
+              "type": "Item",
+              "content": "ContentString",
+              "parent": null,
+              "parentSub": null
+            }
+          ],
+          "deletions": []
+        }
+      }
+    },
+    {
+      "name": "transaction-local whitespace update accepts the same historical base",
+      "result": "passed",
+      "observation": {
+        "wire": {
+          "structs": [
+            {
+              "type": "Item",
+              "content": "ContentString",
+              "parent": null,
+              "parentSub": null
+            }
+          ],
+          "deletions": []
+        }
+      }
+    },
+    {
+      "name": "strict guard rejects same-value manifest metadata",
+      "result": "passed",
+      "observation": {
+        "error": {
+          "code": "invalid_source_update",
+          "message": "Only plain text structures are writable"
+        }
+      }
+    },
+    {
+      "name": "strict guard rejects hidden deleted rogue root",
+      "result": "passed",
+      "observation": {
+        "error": {
+          "code": "invalid_source_update",
+          "message": "Forbidden collaborative root"
+        }
+      }
+    },
+    {
+      "name": "strict guard rejects rich text format",
+      "result": "passed",
+      "observation": {
+        "error": {
+          "code": "invalid_source_update",
+          "message": "Only plain text structures are writable"
+        }
+      }
+    },
+    {
+      "name": "strict guard rejects undeclared file deletion",
+      "result": "passed",
+      "observation": {
+        "error": {
+          "code": "invalid_source_update",
+          "message": "Update writes an undeclared or structural type"
+        }
+      }
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}

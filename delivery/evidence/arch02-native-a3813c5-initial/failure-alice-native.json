@@ -1,0 +1,543 @@
+{
+  "enabled": true,
+  "initialized": true,
+  "online": true,
+  "scope": {
+    "tenantId": "t-arch02-80f25828d7",
+    "roomId": "r-arch02-80f25828d7",
+    "workspaceId": "w-arch02-80f25828d7"
+  },
+  "role": "owner",
+  "revision": {
+    "id": "e6f6e0df-950b-4392-ab90-0f4f2b3fc7b8",
+    "scope": {
+      "tenantId": "t-arch02-80f25828d7",
+      "roomId": "r-arch02-80f25828d7",
+      "workspaceId": "w-arch02-80f25828d7"
+    },
+    "sequence": 11,
+    "writerEpoch": 1
+  },
+  "pending": [],
+  "draft": {
+    "reason": "invalid_source_update",
+    "files": [
+      "fixture-1",
+      "fixture-8",
+      "fixture-6",
+      "fixture-7",
+      "fixture-9",
+      "fixture-4",
+      "fixture-5",
+      "fixture-3",
+      "fixture-2"
+    ]
+  },
+  "fault": null,
+  "files": [
+    {
+      "id": "fixture-1",
+      "path": "README.md",
+      "version": 1,
+      "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+      "bytes": 101,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "lf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-8",
+      "path": "bom-only.txt",
+      "version": 1,
+      "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "bytes": 3,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": true
+    },
+    {
+      "id": "fixture-6",
+      "path": "empty-crlf.txt",
+      "version": 1,
+      "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-11",
+      "path": "lone-cr.txt",
+      "version": 1,
+      "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+      "bytes": 7,
+      "encoding": "binary",
+      "executable": false
+    },
+    {
+      "id": "fixture-10",
+      "path": "mixed.txt",
+      "version": 1,
+      "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+      "bytes": 9,
+      "encoding": "binary",
+      "executable": false
+    },
+    {
+      "id": "fixture-7",
+      "path": "no-newline-crlf.txt",
+      "version": 1,
+      "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+      "bytes": 5,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-12",
+      "path": "repeated-bom.txt",
+      "version": 1,
+      "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+      "bytes": 10,
+      "encoding": "binary",
+      "executable": false
+    },
+    {
+      "id": "fixture-13",
+      "path": "sample.bin",
+      "version": 1,
+      "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+      "bytes": 4,
+      "encoding": "binary",
+      "executable": false
+    },
+    {
+      "id": "fixture-9",
+      "path": "src/bom.ts",
+      "version": 1,
+      "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+      "bytes": 30,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": true
+    },
+    {
+      "id": "fixture-4",
+      "path": "src/consumer.ts",
+      "version": 1,
+      "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+      "bytes": 77,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "lf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-5",
+      "path": "src/crlf.ts",
+      "version": 3,
+      "blob": "f599efe69e354419e85d93a5aa9dfca2d899a4ee11551df90edec11f816ed944",
+      "bytes": 143,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-3",
+      "path": "src/identity.ts",
+      "version": 9,
+      "blob": "4d96267e65cc42c9ff7a2e49f304e2482fcde190f519e13a37700674af62b44d",
+      "bytes": 265,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "lf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-2",
+      "path": "tsconfig.json",
+      "version": 1,
+      "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+      "bytes": 168,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "lf",
+      "eolRevision": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+      "utf8Bom": false
+    }
+  ],
+  "models": [
+    {
+      "fileId": "fixture-3",
+      "uri": "file:///workspace/repo/src/identity.ts",
+      "modelId": "$model2",
+      "text": "// Q_B_58f7de16489e 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_58f7de16489e 👩🏽‍💻 café\n// before_save_58f7de16489e\n// after_barrier_58f7de16489e\nexport const qFormat_58f7de16489e={one:1,two:2};\n// formatter_peer_58f7de16489e\n",
+      "eol": "\n",
+      "dirty": true,
+      "version": 1,
+      "history": {
+        "undo": [],
+        "redo": [],
+        "lineage": "efc8dce5-6115-4d7a-aacb-5755a77825a1",
+        "busy": false
+      }
+    }
+  ],
+  "runtimeIdentity": {
+    "sharedDocConstructor": true,
+    "sharedTextConstructor": true,
+    "applicationReplicasUseSharedConstructor": true,
+    "replicasAreDistinct": true,
+    "sameMonacoRegistry": true,
+    "uniqueCanonicalUris": true,
+    "everyBoundModelInNativeRegistry": true,
+    "canonicalUris": [
+      "file:///workspace/repo/src/identity.ts"
+    ],
+    "nativeEditors": [
+      {
+        "editorId": "vs.editor.ICodeEditor:1",
+        "modelId": "$model2",
+        "uri": "file:///workspace/repo/src/identity.ts"
+      },
+      {
+        "editorId": "vs.editor.ICodeEditor:2",
+        "modelId": "$model3",
+        "uri": "breakpointinput:vs.editor.ICodeEditor%3A1"
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "connected",
+      "at": 1795818606308
+    },
+    {
+      "kind": "ready",
+      "at": 1795818606561
+    },
+    {
+      "kind": "formatter-request",
+      "at": 1795818614939,
+      "id": "format-50c7fa05-36b2-40d7-a9ed-9344efc12b84",
+      "fileId": "fixture-3",
+      "fileVersion": 9,
+      "modelVersion": 1,
+      "provider": "vscode.typescript-language-features"
+    },
+    {
+      "kind": "formatter-response",
+      "at": 1795818614964,
+      "id": "format-50c7fa05-36b2-40d7-a9ed-9344efc12b84",
+      "fileId": "fixture-3",
+      "fileVersion": 9,
+      "modelVersion": 1,
+      "provider": "vscode.typescript-language-features",
+      "edits": 7
+    },
+    {
+      "kind": "writer-rejected",
+      "at": 1795818614967,
+      "code": "unsupported_writer",
+      "fileId": "fixture-3"
+    },
+    {
+      "kind": "formatter-request",
+      "at": 1795818615221,
+      "id": "format-5285d6a8-d769-4a36-aabd-3be641052f6a",
+      "fileId": "fixture-3",
+      "fileVersion": 9,
+      "modelVersion": 1,
+      "provider": "vscode.typescript-language-features"
+    },
+    {
+      "kind": "formatter-response",
+      "at": 1795818615236,
+      "id": "format-5285d6a8-d769-4a36-aabd-3be641052f6a",
+      "fileId": "fixture-3",
+      "fileVersion": 9,
+      "modelVersion": 1,
+      "provider": "vscode.typescript-language-features",
+      "edits": 7
+    },
+    {
+      "kind": "pending",
+      "at": 1795818615246,
+      "operationId": "op-65bbb61d-c44d-4daa-a69f-c90fc53d6325"
+    },
+    {
+      "kind": "status",
+      "at": 1795818615248
+    },
+    {
+      "kind": "status",
+      "at": 1795818615264
+    },
+    {
+      "kind": "draft-retained",
+      "at": 1795818615264
+    },
+    {
+      "kind": "writer-rejected",
+      "at": 1795818615267,
+      "code": "invalid_source_update",
+      "fileId": "fixture-3"
+    }
+  ],
+  "publication": [],
+  "proofControls": {
+    "entries": [
+      {
+        "id": "gate-66bd9505-a1b9-413f-8a19-369a39712f6b",
+        "kind": "formatter-response",
+        "fileId": "fixture-3",
+        "mode": "fail",
+        "state": "failed",
+        "payload": {
+          "id": "format-50c7fa05-36b2-40d7-a9ed-9344efc12b84",
+          "fileId": "fixture-3",
+          "fileVersion": 9,
+          "modelVersion": 1,
+          "provider": "vscode.typescript-language-features",
+          "edits": [
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 34,
+                "endLineNumber": 6,
+                "endColumn": 34
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 35,
+                "endLineNumber": 6,
+                "endColumn": 35
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 36,
+                "endLineNumber": 6,
+                "endColumn": 36
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 40,
+                "endLineNumber": 6,
+                "endColumn": 40
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 42,
+                "endLineNumber": 6,
+                "endColumn": 42
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 46,
+                "endLineNumber": 6,
+                "endColumn": 46
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 47,
+                "endLineNumber": 6,
+                "endColumn": 47
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      {
+        "id": "gate-66bd9505-a1b9-413f-8a19-369a39712f6b",
+        "kind": "formatter-response",
+        "event": "reached",
+        "at": 1795818614964,
+        "payload": {
+          "id": "format-50c7fa05-36b2-40d7-a9ed-9344efc12b84",
+          "fileId": "fixture-3",
+          "fileVersion": 9,
+          "modelVersion": 1,
+          "provider": "vscode.typescript-language-features",
+          "edits": [
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 34,
+                "endLineNumber": 6,
+                "endColumn": 34
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 35,
+                "endLineNumber": 6,
+                "endColumn": 35
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 36,
+                "endLineNumber": 6,
+                "endColumn": 36
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 40,
+                "endLineNumber": 6,
+                "endColumn": 40
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 42,
+                "endLineNumber": 6,
+                "endColumn": 42
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 46,
+                "endLineNumber": 6,
+                "endColumn": 46
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 47,
+                "endLineNumber": 6,
+                "endColumn": 47
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gate-66bd9505-a1b9-413f-8a19-369a39712f6b",
+        "kind": "formatter-response",
+        "event": "failed",
+        "at": 1795818614964,
+        "payload": {
+          "id": "format-50c7fa05-36b2-40d7-a9ed-9344efc12b84",
+          "fileId": "fixture-3",
+          "fileVersion": 9,
+          "modelVersion": 1,
+          "provider": "vscode.typescript-language-features",
+          "edits": [
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 34,
+                "endLineNumber": 6,
+                "endColumn": 34
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 35,
+                "endLineNumber": 6,
+                "endColumn": 35
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 36,
+                "endLineNumber": 6,
+                "endColumn": 36
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 40,
+                "endLineNumber": 6,
+                "endColumn": 40
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 42,
+                "endLineNumber": 6,
+                "endColumn": 42
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 46,
+                "endLineNumber": 6,
+                "endColumn": 46
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 47,
+                "endLineNumber": 6,
+                "endColumn": 47
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

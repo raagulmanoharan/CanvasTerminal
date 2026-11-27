@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "testedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "runId": "arch02-80f25828d7",
+  "sourceDirtyBefore": false,
+  "sourceDirtyAfter": false,
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:7400846c07df6644250ef9a14a5d59b25e2f72a4096379eb1868099b7d762637",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:2b859617ecead94eee31298bce7aae2b725ba67b1cc2499e75f18d6cd4a72950",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:50dbcab80cfdbb9879a6be7d736e717ded749071e0b0a26e9d69aeeeb91ae3eb",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    }
+  },
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "safeEvidencePolicy": "Only own public fixtures, native observations, exact source submission/response bodies, sanitized scoped logs, and runner/diagnostic files. No private config, state, browser cookie/storage-state export, or credential headers.",
+  "result": "partial_failed",
+  "dossiers": [
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1-dossier.json",
+      "sha256": "34c321fe1cf102f4d71af718f7bf5bbc19a990204567d90bcb4ef29a55da3e34"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run2-dossier.json",
+      "sha256": "a6bf251d0a6379a9b962845349d3d80a88055daa6be874a0df742423bde3ef14"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-BUG048-reproduction-dossier.json",
+      "sha256": "f2c8a6bc26a16adb0a5f1bbb7111a4a0f648d1556765d8dcd3eac1b89355c9ed"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-source-state-dossier.json",
+      "sha256": "20b3fcb4180a937f63b5d7ed29832dac60d7ab0ca221f093e676df218a3baade"
+    }
+  ],
+  "verifiedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03"
+  ],
+  "failedGroup": "A02-04",
+  "unattemptedGroups": [
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "committedEvidenceArtifacts": 1996,
+  "bugFindings": [
+    {
+      "id": "BUG-046",
+      "boundary": "Actual native stale and injected provider-result error notifications both passed; A02-04 overall failed at supported stable formatting."
+    },
+    {
+      "id": "BUG-048",
+      "result": "confirmed",
+      "severity": "S1",
+      "originalWireUnavailable": true,
+      "newNativeReproductionExactWireCaptured": true
+    },
+    {
+      "id": "BUG-037",
+      "result": "partial",
+      "boundary": "Actual application role nonsuperuser check passed; revoked INSERT runtime case was not reached."
+    },
+    {
+      "id": "BUG-045",
+      "result": "not_run"
+    },
+    {
+      "id": "BUG-047",
+      "result": "not_run"
+    }
+  ],
+  "resourceDisposition": "All Q acceptance/diagnostic browser processes have been closed; root may clean exact run after explicit handoff. No cleanup performed by this packager.",
+  "remaining": [
+    "Repair and independently qualify BUG-048",
+    "Run remaining native groups on frozen repaired candidate",
+    "Run required actual private variants",
+    "Run same-image ownership/interrupted-resource scratch cases"
+  ],
+  "originalArtifactPolicy": "Immutable prior 0ece/8a and a381 raw outcomes retained; no failed attempt relabeled passed."
+}

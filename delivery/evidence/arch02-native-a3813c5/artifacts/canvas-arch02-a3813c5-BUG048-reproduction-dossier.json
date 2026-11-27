@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "testedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "runId": "arch02-80f25828d7",
+  "sourceDirtyBefore": false,
+  "sourceDirtyAfter": false,
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:7400846c07df6644250ef9a14a5d59b25e2f72a4096379eb1868099b7d762637",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:2b859617ecead94eee31298bce7aae2b725ba67b1cc2499e75f18d6cd4a72950",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:50dbcab80cfdbb9879a6be7d736e717ded749071e0b0a26e9d69aeeeb91ae3eb",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    }
+  },
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "safeEvidencePolicy": "Only own public fixtures, native observations, exact source submission/response bodies, sanitized scoped logs, and runner/diagnostic files. No private config, state, browser cookie/storage-state export, or credential headers.",
+  "kind": "authorized_targeted_diagnostic_reproduction",
+  "result": "confirmed_product_defect",
+  "diagnosticExitCode": 0,
+  "acceptancePassed": false,
+  "bug": "BUG-048",
+  "newOperationId": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+  "originalWireRecovered": false,
+  "sourceHeadUnchanged": 11,
+  "exactCapturedEvidence": {
+    "request": "/tmp/canvas-arch02-BUG048-reproduction/request-0.json",
+    "response": "/tmp/canvas-arch02-BUG048-reproduction/response-0.json",
+    "renderedDraftAndOperations": "/tmp/canvas-arch02-BUG048-reproduction/exported-draft.json"
+  },
+  "boundary": "New actual native stable Format Document on verified unchanged head 11. It confirms the product failure and supplies actual captured bytes; no dependent acceptance advanced.",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction.mjs",
+      "bytes": 52362,
+      "sha256": "caa1f114ffab2d165d5c0128a8e3448a320da3e3fba27c5a84b8d561e9d35672"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction.log",
+      "bytes": 102,
+      "sha256": "20e148f0bf4eaa2c8c5fb7054e57b967ca19aa28f6a8c3c5ae993d7187eaa51a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/collection.json",
+      "bytes": 941,
+      "sha256": "09b97b40a299e248cdb72a2959655ff85f2b3b1fd5db211e999f0b397f186c56"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/gateway.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/gateway.stdout.log",
+      "bytes": 109,
+      "sha256": "a3c1cccc53e67d284896a8e78f87ff60831a9e30bc3c9a65a46ac3ec9e471633"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/postgres.stderr.log",
+      "bytes": 1959,
+      "sha256": "f3faa10d1f5b32dae9004a13677f9db6f6dbd0f9dc5b00c04287798a64cc4ebf"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/postgres.stdout.log",
+      "bytes": 3892,
+      "sha256": "08fdb6696598f9734cc0397c3148d8703ca19241de3d23c9529af34f0817820a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/source.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/source.stdout.log",
+      "bytes": 100,
+      "sha256": "d74ff5d889a85ef78da65f49473d03dbe69363de5c2528828eedb32ad674faf2"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/theia.stderr.log",
+      "bytes": 5871,
+      "sha256": "0178652069bbf6fe2ba9b94f9d3cb4eba4dc61a646d6689ebde09ecb6ea78dd2"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/container-logs/theia.stdout.log",
+      "bytes": 51062,
+      "sha256": "fee1ee43b0f1a8e583784dbab760a2305d9091afa4a9106066a5afcd3854a98e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/database-after.json",
+      "bytes": 11421,
+      "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/exported-draft.json",
+      "bytes": 2189,
+      "sha256": "ce730e5b0d650ed45c2c363d31dd9b6ec64cf5b3029677de0387f6ac43f58614"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/final-alice-draft.json",
+      "bytes": 2189,
+      "sha256": "ce730e5b0d650ed45c2c363d31dd9b6ec64cf5b3029677de0387f6ac43f58614"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/native-format-outcome.png",
+      "bytes": 58458,
+      "sha256": "b28b2c88c26fd5d9efba66e5fa71e895ac88f705ecac229bdd5864eb6df1fdfc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/native-state.json",
+      "bytes": 7460,
+      "sha256": "ee2b381ea9f261ff83afb8e9863ca2cda7e11323fa010e57c3788a23d3a5c16b"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/network-operations.ndjson",
+      "bytes": 214,
+      "sha256": "df639a82d0117429ce442d99716acc1dbbec03e736d5cdccfbc6f2f42c2de22a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/report.json",
+      "bytes": 3974,
+      "sha256": "f461da56ca17e73155ca436eae2cc3992228926e0b8453c8e1e613570bd07ece"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/request-0.json",
+      "bytes": 621,
+      "sha256": "977efe0ac30f966be8df0ed4d72404e339e91403c20bb7143dd487ce9b9c2ae4"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/response-0.json",
+      "bytes": 123,
+      "sha256": "efeedad2271e51eacc6bce91e5be961425c5f6d033bab0a2199d1f48620178dc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG048-reproduction/runner.mjs",
+      "bytes": 52362,
+      "sha256": "caa1f114ffab2d165d5c0128a8e3448a320da3e3fba27c5a84b8d561e9d35672"
+    }
+  ]
+}

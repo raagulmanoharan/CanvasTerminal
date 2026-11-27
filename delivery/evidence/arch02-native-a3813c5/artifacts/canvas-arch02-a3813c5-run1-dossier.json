@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "verifier": "Q",
+  "testedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+  "runId": "arch02-80f25828d7",
+  "sourceDirtyBefore": false,
+  "sourceDirtyAfter": false,
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:7400846c07df6644250ef9a14a5d59b25e2f72a4096379eb1868099b7d762637",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:2b859617ecead94eee31298bce7aae2b725ba67b1cc2499e75f18d6cd4a72950",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:50dbcab80cfdbb9879a6be7d736e717ded749071e0b0a26e9d69aeeeb91ae3eb",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "contextSha256": "14c32ace630942822e02cba5de1b7f54286404a647a30c7a9cb1332a938dc300"
+    }
+  },
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "safeEvidencePolicy": "Only own public fixtures, native observations, exact source submission/response bodies, sanitized scoped logs, and runner/diagnostic files. No private config, state, browser cookie/storage-state export, or credential headers.",
+  "kind": "acceptance_attempt",
+  "result": "failed",
+  "actualExitCode": 1,
+  "classification": "verifier_error",
+  "failure": "Recently-used command accessible name gains a suffix; exact full-label selector misses an existing native option.",
+  "passingGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03"
+  ],
+  "partialGroup": {
+    "id": "A02-04",
+    "passedSubcase": "Actual stale curated formatter result was visibly rejected, peer source retained and no formatting commit.",
+    "remaining": [
+      "Injected formatter failure",
+      "Stable formatter success"
+    ]
+  },
+  "boundedBugEvidence": {
+    "id": "BUG-046",
+    "result": "stale-error-display-afterpass-only"
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-independent-a3813c5-run1.mjs",
+      "bytes": 107953,
+      "sha256": "5c0d40643a606a8f7946f3c5204f4ae19d6eb57babc7212155b70535421fda5e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1.log",
+      "bytes": 615,
+      "sha256": "753556d0e06409b49939a4008cbab8e2450595f4d8e1f90c66c5aa917341d602"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/application-database-role.json",
+      "bytes": 292,
+      "sha256": "a6876f9a961164640d62f600e717e20cff3eb068dcb27c4e0c8f5e974100048e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/bootstrap-consistency.json",
+      "bytes": 9914,
+      "sha256": "6431f4aa7633cad16691993ed78efa6a4a34ff5be2209d261aaf65fcc96450e8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/concurrent-crlf.ts-consistency.json",
+      "bytes": 13932,
+      "sha256": "2d2d145a33eea8cd36c0da2308acca86213e7f4327f79c2e75a9ea3fb4f5d1e5"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/concurrent-identity.ts-consistency.json",
+      "bytes": 12592,
+      "sha256": "1b465992ccc96815936c03e6bdd0c7a6ea9078d8939a35e8abe7b2bda7e30650"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/collection.json",
+      "bytes": 941,
+      "sha256": "09b97b40a299e248cdb72a2959655ff85f2b3b1fd5db211e999f0b397f186c56"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/gateway.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/gateway.stdout.log",
+      "bytes": 109,
+      "sha256": "a3c1cccc53e67d284896a8e78f87ff60831a9e30bc3c9a65a46ac3ec9e471633"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/postgres.stderr.log",
+      "bytes": 1520,
+      "sha256": "6e0f1d2515699feef0c0882514e05beb47e20da8cd80304cbab8e90141ced207"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/postgres.stdout.log",
+      "bytes": 3892,
+      "sha256": "08fdb6696598f9734cc0397c3148d8703ca19241de3d23c9529af34f0817820a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/source.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/source.stdout.log",
+      "bytes": 100,
+      "sha256": "d74ff5d889a85ef78da65f49473d03dbe69363de5c2528828eedb32ad674faf2"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/theia.stderr.log",
+      "bytes": 2721,
+      "sha256": "767580a4a938f43d2dc6180f11d4019e9534c2cd282e25caa36bde72ab677293"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/container-logs/theia.stdout.log",
+      "bytes": 18389,
+      "sha256": "b9b7f503968d6c2ca4fe59339714003ec7d910e1f3f22f5ed5f531451f15adf7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/failure-alice-native.json",
+      "bytes": 21970,
+      "sha256": "eaea045b2cef30d6c5c149a381f56a36ae82da236d81e4d339a10b7d54f6b064"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/failure-alice.png",
+      "bytes": 65863,
+      "sha256": "0ccb0bab35c84f68e617becab41d5d927d939514179e4b15190eb2d92c99a099"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/failure-bob-native.json",
+      "bytes": 10538,
+      "sha256": "d481d883f481e97e2f8e82e88fb87c616f750c7960f040eb02aeb7e82f393581"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/failure-bob.png",
+      "bytes": 57386,
+      "sha256": "cfd4c991af837fd90e55682a6aefcf811a0def0bfaaa4dcdefb6c2422aad1b6f"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/failure-database.json",
+      "bytes": 11421,
+      "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/network-operations.ndjson",
+      "bytes": 2134,
+      "sha256": "b4f35f888767ce070c2fca4970dd9920c721ce8f84a3513b52c1da51ad35a763"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/q_58f7de16489e_alice_save.json",
+      "bytes": 18121,
+      "sha256": "156b1628086b29e7405e8a82a9330fc9cf8a4291d4f75755cc3eafbb1dbfeddb"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/report.json",
+      "bytes": 13456,
+      "sha256": "4d5c5a0b178cdfd1a5336d9b8b251785ee891027a40fdd6deac16e05c9812c6a"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/report.partial.json",
+      "bytes": 12604,
+      "sha256": "aeb48844ad461b96e6e312b6e547c196ff835b6dae3424e1dc9318cb9f17e9fe"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/runner.mjs",
+      "bytes": 107953,
+      "sha256": "5c0d40643a606a8f7946f3c5204f4ae19d6eb57babc7212155b70535421fda5e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/save-barrier-consistency.json",
+      "bytes": 15270,
+      "sha256": "b3d69295fefc76e787f87b5c7702a04163ba4580c4f7a51788b1c98e0aaaf86c"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/single-keystroke-consistency.json",
+      "bytes": 10583,
+      "sha256": "654735b84bbd135a5454dead2f107c9cd142aa5b9c1d8750ff5d15c8529fc28e"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/single-keystroke-undo-input-consistency.json",
+      "bytes": 11252,
+      "sha256": "32bcd603195187a812f843ff898165df2a70aae918b1520b7118898d2a96da94"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1/topology.json",
+      "bytes": 1705,
+      "sha256": "9c789d894476b3f618987e00146585bd4a1df57bc44ef4556ba0b7e46c5648f8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-run1-classification.json",
+      "bytes": 1884,
+      "sha256": "5720217adb553b71f981f52f3de9aa92c4b1f44c17c7fe1e53ab7d1e9b860013"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic.mjs",
+      "bytes": 50077,
+      "sha256": "59af67f3404c99996577c5f67ac4eed01cb66f4b7a5a5b043e1fbc48d8481527"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic.log",
+      "bytes": 3960,
+      "sha256": "588675229b70751befa4d9e179390dc853e57eecaa977bda422afb6b5f519ccd"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/actual-label-elements.json",
+      "bytes": 407,
+      "sha256": "00dc0ff42541fe5f4f431fa0bd8e6e934b16e42cd6dad36813d0a35bb5a66fc2"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/checkpoint-database.json",
+      "bytes": 11421,
+      "sha256": "52ed1095cc651a57c6571c5eb542421e1f225a1f4b58abad2a7903703b8dbee5"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/first-picker.json",
+      "bytes": 1902,
+      "sha256": "fbeab76859f88f5baef39876811e11318f8f3926bccd8ff895391b875be2bb5d"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/format-picker.json",
+      "bytes": 3897,
+      "sha256": "a99e8096df6187c165247b9c20efe39273d0cc09e5a381b4d8c5930116827e99"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/recent-picker.json",
+      "bytes": 1954,
+      "sha256": "6c24fad38b7719851666f49cfe934217e882a1323d59bc9d313120feb1448fbb"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/recent-picker.png",
+      "bytes": 65523,
+      "sha256": "11b32afa8c28fa4ed79b652b19296536dc6fd85fae6878cacd65d9468c0efd11"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/report.json",
+      "bytes": 6944,
+      "sha256": "b80d61632cc3c827c5a90d114c6aabd0ba235ccd2af447e229349e3d253838e7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-picker-diagnostic/runner.mjs",
+      "bytes": 50077,
+      "sha256": "59af67f3404c99996577c5f67ac4eed01cb66f4b7a5a5b043e1fbc48d8481527"
+    },
+    {
+      "path": "/tmp/canvas-arch02-a3813c5-checkpoint11.json",
+      "bytes": 17274,
+      "sha256": "c987276a1bbd7e6fc2eecf22a40be4fc45ab51a1e2cc2e22cee7f362fae12b5a"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Evidence hashes identify captured bytes; checkout must not normalize line endings.
+delivery/evidence/** -text
+# Native terminal captures intentionally retain prompt spaces and final blank lines.
+delivery/evidence/arch01-3cc2548/candidate-3/terminal-output-a.txt -whitespace
+delivery/evidence/arch01-3cc2548/candidate-3/terminal-output-b.txt -whitespace
+delivery/evidence/arch01-3cc2548/run2-diagnosis/canvas-arch01-terminal-key-output.txt -whitespace

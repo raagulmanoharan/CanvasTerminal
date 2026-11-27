@@ -1,0 +1,48 @@
+# Delivery operating system
+
+The canonical board is `delivery/board.json`. The delivery dashboard is a read-only view, not the IDE product and not an external issue tracker.
+
+## Run locally
+
+Use Node 24 (the tested version is in `.nvmrc`). `npm ci --ignore-scripts` installs the dependency-free delivery package. `npm run check` validates policy, runs behavior tests, and builds the dashboard. `npm run dev` starts the read-only server on port 4310. The board API reads the source JSON on each request.
+
+## Progression
+
+Backlog → Ready → Building → Review → Verification → Ready to merge → Done. Blocked is an orthogonal flag with an owner, reason, next action, and timestamp. Only the lead updates canonical state. The CLI uses a lock and expected board revision to reject concurrent stale updates.
+
+```
+node scripts/board.mjs status
+node scripts/board.mjs validate
+node scripts/board.mjs transition CID-001 review --actor L --revision 1 --reason 'Builder checks complete; independent review requested'
+```
+
+This is a trusted-repository workflow policy, not authentication against a malicious local user. Source control and independent review protect the delivery ledger; the future product has separate server-enforced authorization.
+
+## Evidence
+
+Record checks against committed source. The recorder redacts known secret environment values from output, captures the command and exit code, hashes its artifact, and refuses to qualify dirty source as committed evidence. Evidence output can be written while board metadata is changing; product source cannot change underneath it.
+
+```
+node scripts/record-check.mjs --id EV-unique --card CID-001 --actor Q --kind verification --check delivery_policy -- node --test --test-isolation=none tests/delivery-policy.test.mjs
+```
+
+The lead attaches the resulting record to the board only after checking its applicability. A code-review record must identify the independent reviewer, reviewed commit, actual findings, and a hashed report. Screenshots do not prove authorization or durability. Live requirements need explicit live evidence, not mocks.
+
+Evidence is historical and bound to revisions. A later change invalidates affected approval; unrelated documentation or board metadata need proportionate revalidation. Bugs are observed defects, risks are unproved assumptions, and missing prerequisites are blockers. Keep all original failures and reruns.
+
+## Initial scope
+
+CID-001 builds delivery governance. CID-002 audits dependencies and compatibility. CID-003 verifies the acceptance fixture, not the product. CID-004 freezes interfaces only after those increments are independently accepted. ARCH-01 through ARCH-08 then establish the architecture. G0 remains blocked until every required proof is observed.
+
+The user chose to keep live E2B, Claude and Codex acceptance blocked until credentials are separately configured. Do not seek or infer those credentials; do not use unrelated project secrets. Continue local proofs without calling them live acceptance.
+
+## Bugs and release decisions
+
+- S0: halt new implementation and merges; integrity, cross-tenant access, unauthorized or destructive duplicate execution.
+- S1: block the affected dependency chain and external release.
+- S2/S3: explicit owner, workaround and review date for any deferral.
+- Closure requires a fix revision, regression evidence and independent verification.
+- Critical tests cannot be quarantined to pass a release gate.
+- Feature Done and release Ready are separate decisions.
+
+Seven logical roles are L lead, F foundation, I IDE/collaboration, R runtime, W workflows, Q verification and V review. Four builder packets may be active; review and verification queues each have a limit of two. One integration candidate is qualified at a time.

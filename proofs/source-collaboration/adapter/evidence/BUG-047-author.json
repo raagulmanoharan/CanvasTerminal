@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "bugId": "BUG-047",
+  "baseCommit": "843c39be0a7e6f1fb12334663c62654ff17e257f",
+  "sourceUncommitted": true,
+  "boundary": "Actual SourceWorkspaceSession/SourcePublication with controlled requests and observed state listeners; visible browser badge remains Q verification.",
+  "source": {
+    "path": "packages/theia-source/src/browser/session.js",
+    "sha256": "d911530942cab7a7ca42a97ce7b0fb090ba671aa80831dbae16e1a7a62e711f6"
+  },
+  "originalRuntimeFailure": {
+    "path": "/tmp/canvas-arch02-8a742ec-status-diagnostic.json",
+    "sha256": "cc6f435a556e7ba1cee68832a2763b66f5024e470af50f51c5b6927eec66de9f",
+    "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+    "result": "Browser restored network and source snapshot200 at unchanged revision12, but badge stayed offline through30 observations/6s; zero appends. Original Q artifacts untouched."
+  },
+  "componentRegression": {
+    "command": "node --test --test-isolation=none packages/theia-source/test/connection-status.test.mjs",
+    "before": {
+      "passed": 1,
+      "failed": 2,
+      "sha256": "c8b63103c05313a0157627dfcccf0d007950ef0f78f04ec08f1e0dfdbd4c0fdd"
+    },
+    "after": {
+      "passed": 3,
+      "failed": 0,
+      "sha256": "ade9479252873577b3f8e9386d147cdfb0f8bcda81e67cd3350cd068620f42f8"
+    },
+    "assertionsUnchanged": true
+  },
+  "independentProbeRerun": {
+    "command": "node /tmp/canvas-arch02-widget-review-2399371/status-recovery-probe.mjs packages/theia-source/src/browser/session.js .local/BUG-047-author-after.json",
+    "exitCode": 0,
+    "assertionsUnchanged": true,
+    "passed": 2
+  },
+  "packedTests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 51,
+    "failed": 0,
+    "sha256": "7747f3018eac85d722bf8971a94b3a70bcaf6d8447abd9d0aa232f52608d028a"
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "logSha256": "0d1be3dc66b5667933dff2e436847aafaef22605f9deb86f0668f96bf9ceb8e2"
+  },
+  "independentReviewPending": true
+}

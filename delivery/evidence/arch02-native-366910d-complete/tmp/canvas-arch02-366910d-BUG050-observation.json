@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+  "runId": "arch02-f15e0c043e",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:96f43d53bc768397b7148f6f10c3d7da729376b6a92adbc0ff31510109819fce",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:6fafc069595f12dfd85899237cdbe05c57e303d03bbf0fb15ec92eccf2427023",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:c7fa3efff5b19d4df78d36c600f4ccce074a9bf2bbeae766b6f7a66007f9e7b9",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    }
+  },
+  "sourceContextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3",
+  "runnerSha256": "435b2abd6d8d680ba1716adecf95e0034aeac4699faf1720a1c427332d67b0ff",
+  "sourceDirty": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "result": "observed_native_errors",
+  "bug": "BUG-050",
+  "severity": "S2",
+  "groupWindow": {
+    "id": "A02-06",
+    "title": "Real lifecycle batches and native widget construction remain atomic",
+    "startedAt": "2026-11-27T22:56:47.240Z",
+    "result": "failed",
+    "error": {
+      "name": "Error",
+      "message": "Timed out: alice durable queue clear and caught up to independently read head"
+    },
+    "finishedAt": "2026-11-27T22:57:22.799Z"
+  },
+  "orderedBrowserErrors": [
+    {
+      "index": 2,
+      "principal": "alice",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 3,
+      "principal": "alice",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 4,
+      "principal": "alice",
+      "message": "unknown document: file:///workspace/repo/qa-single-renamed-248817616cf3.txt"
+    },
+    {
+      "index": 5,
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 6,
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 7,
+      "principal": "bob",
+      "message": "unknown document: file:///workspace/repo/qa-single-renamed-248817616cf3.txt"
+    },
+    {
+      "index": 8,
+      "principal": "alice",
+      "message": "Illegal value for lineNumber\n\nError: Illegal value for lineNumber"
+    },
+    {
+      "index": 9,
+      "principal": "alice",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 10,
+      "principal": "alice",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 11,
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 12,
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 13,
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 14,
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "index": 15,
+      "principal": "alice",
+      "message": "unknown document: file:///workspace/repo/qa-renamed-248817616cf3.txt"
+    },
+    {
+      "index": 16,
+      "principal": "bob",
+      "message": "unknown document: file:///workspace/repo/qa-renamed-248817616cf3.txt"
+    }
+  ],
+  "timestampedRenameEvents": [
+    {
+      "kind": "model-renamed",
+      "at": 1795820207847,
+      "fileId": "file-e106e118-a1b4-4d12-b3b9-1292cff9e065",
+      "path": "qa-single-renamed-248817616cf3.txt",
+      "generation": 1
+    },
+    {
+      "kind": "model-renamed",
+      "at": 1795820212580,
+      "fileId": "file-bd99a624-3703-4ad4-9d8c-85bfc88f0a03",
+      "path": "qa-renamed-248817616cf3.txt",
+      "generation": 1
+    }
+  ],
+  "timestampedSourceRequests": [
+    {
+      "principal": "alice",
+      "operationId": "op-ec68d59a-f715-4722-bd67-0dda3e6d3842",
+      "digest": "9fe2c6a943b595300417b8a6cb59b4ba7b8d5cc3adfc6dbfb180185b482ca15e",
+      "artifactPath": "source-append-request-14.json",
+      "kinds": [
+        "rename"
+      ],
+      "fileIds": [
+        "file-e106e118-a1b4-4d12-b3b9-1292cff9e065"
+      ],
+      "at": 1795820207813
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-c6299d7e-e697-49f2-9b26-e87cba9a011e",
+      "digest": "8880a2d459263ed6f98a4a1f607829ba71b6d4ae97570bde5081c61dc8a88ef4",
+      "artifactPath": "source-append-request-19.json",
+      "kinds": [
+        "edit",
+        "rename",
+        "delete",
+        "create"
+      ],
+      "fileIds": [
+        "file-fb95a98e-baac-4c62-a6b6-577b3650d8a2",
+        "file-bd99a624-3703-4ad4-9d8c-85bfc88f0a03",
+        "file-9ba1ed05-3671-4835-beea-27ba9a9f3878",
+        "file-109f5919-a7e4-4ef3-ab95-395551c6463f"
+      ],
+      "at": 1795820212547
+    }
+  ],
+  "exactTimingLimit": "Original pageerror callback captured order/message/principal, not a per-error timestamp or full stack. The retained Theia log timestamps the Illegal value for lineNumber stack. Do not assign inferred exact times to other errors. A separately authorized reproduction will capture full stacks and event timestamps.",
+  "causality": "Not asserted to share BUG-049 cause. Successful final URI/text and prelude assertions do not make these errors harmless.",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-366910d-normal/report.json",
+      "sha256": "f6376bd121bf32263635f093aed05d5778129292c9663addb1a1bf687ae6fab4",
+      "bytes": 20964
+    },
+    {
+      "path": "/tmp/canvas-arch02-366910d-normal/failure-alice-native.json",
+      "sha256": "f8823e934a14298bdf5b2194e3d27aad09f79b70dbc89c1126b39bf24d307967",
+      "bytes": 42099
+    },
+    {
+      "path": "/tmp/canvas-arch02-366910d-normal/failure-bob-native.json",
+      "sha256": "452e12de9c4b292581cc98fb0f0fc3dd87c97c402e893ef7f3550a26ebb7427b",
+      "bytes": 18356
+    },
+    {
+      "path": "/tmp/canvas-arch02-366910d-normal/single-rename-history-consistency.json",
+      "sha256": "101174f2119debe06196e3fc72474fe003589a91bf2eaa9260ad243a4b3f840f",
+      "bytes": 21363
+    },
+    {
+      "path": "/tmp/canvas-arch02-366910d-normal/container-logs/theia.stderr.log",
+      "sha256": "a482caaf9d57784529a163c245583ee53c43e2b153b92cc527a6af3ce30d299a",
+      "bytes": 4258
+    }
+  ]
+}

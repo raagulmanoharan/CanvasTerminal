@@ -1,0 +1,989 @@
+✖ deferred native removal reads the real old model and final registry before physical disposal (10.795945ms)
+✖ same-URI replacement clears old decorations before adding the real new model (2.291443ms)
+✖ reentrant and repeated disposal retires a scoped model exactly once (37.545536ms)
+✖ throwing removal observer and action still drain all native disposal tails synchronously (1.486096ms)
+✔ ordinary native disposal retains its immediate live-model notification contract (0.761491ms)
+✖ a failed physical tail cannot strand another model or the lifecycle scope (0.706047ms)
+✖ nested lifecycle start is rejected without adding a pause or leaking disposal work (0.46985ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 1
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190.051227
+
+✖ failing tests:
+
+test at packages/theia-source/test/native-disposal.test.mjs:41:1
+✖ deferred native removal reads the real old model and final registry before physical disposal (10.795945ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.deltaDecorations (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:1320:14)
+  +       at FunctionDisposable._fn (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:124:24)
+  +       at FunctionDisposable.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:292:14)
+  +       at dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:241:23)
+  +       at DisposableStore.clear (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:344:13)
+  +       at DisposableStore.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:328:14)
+  +       at MarkerDecorations.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:421:21)
+  +       at MarkerDecorationsService._onModelRemoved (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:88:31)
+  +       at PauseableEmitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22),
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.getValue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:588:14)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:46:62)
+  +       at PauseableEmitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at PauseableEmitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at PauseableEmitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at PauseableEmitter.resume (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:1079:27)
+  +       at file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/modelService.js:354:40
+  +       at SourcePublication.install (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/src/browser/publication.js:31:23)
+  +       at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:47:19),
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.validateRange (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:845:14)
+  +       at MarkerDecorations._createDecorationRange (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:171:21)
+  +       at file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:138:29
+  +       at Array.map (<anonymous>)
+  +       at MarkerDecorations.update (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:136:38)
+  +       at MarkerDecorationsService._updateDecorations (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:108:31)
+  +       at file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:76:22
+  +       at Array.forEach (<anonymous>)
+  +       at MarkerDecorationsService._handleMarkerChange (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:73:26)
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:51:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/native-disposal.test.mjs:58:1
+✖ same-URI replacement clears old decorations before adding the real new model (2.291443ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.deltaDecorations (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:1320:14)
+  +       at FunctionDisposable._fn (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:124:24)
+  +       at FunctionDisposable.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:292:14)
+  +       at dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:241:23)
+  +       at DisposableStore.clear (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:344:13)
+  +       at DisposableStore.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:328:14)
+  +       at MarkerDecorations.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:421:21)
+  +       at MarkerDecorationsService._onModelRemoved (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:88:31)
+  +       at PauseableEmitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:63:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/native-disposal.test.mjs:71:1
+✖ reentrant and repeated disposal retires a scoped model exactly once (37.545536ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   RangeError: Maximum call stack size exceeded
+  +       at Array.push (<anonymous>)
+  +       at ErrorHandler.unexpectedErrorHandler (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:20:45)
+  +       at ErrorHandler.onUnexpectedError (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/errors.js:42:14)
+  +       at onUnexpectedError (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/errors.js:80:22)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:942:13)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.deltaDecorations (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:1320:14)
+  +       at FunctionDisposable._fn (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:124:24)
+  +       at FunctionDisposable.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:292:14)
+  +       at dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:241:23)
+  +       at DisposableStore.clear (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:344:13)
+  +       at DisposableStore.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:328:14)
+  +       at MarkerDecorations.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:421:21)
+  +       at MarkerDecorationsService._onModelRemoved (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:88:31)
+  +       at PauseableEmitter._deliver (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:80:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/native-disposal.test.mjs:84:1
+✖ throwing removal observer and action still drain all native disposal tails synchronously (1.486096ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 2
+  
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:91:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/native-disposal.test.mjs:110:1
+✖ a failed physical tail cannot strand another model or the lifecycle scope (0.706047ms)
+  TypeError: Cannot read properties of undefined (reading 'bind')
+      at TestContext.<anonymous> (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/packages/theia-source/test/native-disposal.test.mjs:114:50)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at packages/theia-source/test/native-disposal.test.mjs:123:1
+✖ nested lifecycle start is rejected without adding a pause or leaking disposal work (0.46985ms)
+  BugIndicatingError: Model is disposed!
+      at TextModel._assertNotDisposed (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+      at TextModel.deltaDecorations (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:1320:14)
+      at FunctionDisposable._fn (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:124:24)
+      at FunctionDisposable.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:292:14)
+      at dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:241:23)
+      at DisposableStore.clear (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:344:13)
+      at DisposableStore.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:328:14)
+      at MarkerDecorations.dispose (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:421:21)
+      at file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:42:56
+      at ResourceMap.forEach (file:///tmp/canvas-arch02-bug050-independent-8fc5426/before/node_modules/@theia/monaco-editor-core/esm/vs/base/common/map.js:81:13)

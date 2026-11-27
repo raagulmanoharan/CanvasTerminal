@@ -1,0 +1,665 @@
+{
+  "schemaVersion": 1,
+  "scenario": "ARCH-02",
+  "verifier": "Q",
+  "stage": "core",
+  "testedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+  "variant": "none",
+  "selectedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03",
+    "A02-04",
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "omittedPreparedGroups": [],
+  "startedAt": "2026-11-27T22:56:00.641Z",
+  "sourceDirty": false,
+  "result": "running",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "runId": "arch02-f15e0c043e",
+  "origin": "http://arch02-f15e0c043e.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:96f43d53bc768397b7148f6f10c3d7da729376b6a92adbc0ff31510109819fce",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:6fafc069595f12dfd85899237cdbe05c57e303d03bbf0fb15ec92eccf2427023",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:c7fa3efff5b19d4df78d36c600f4ccce074a9bf2bbeae766b6f7a66007f9e7b9",
+      "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+      "contextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3"
+    }
+  },
+  "sourceContextSha256": "86201d38b4e0bfe4018e7fff961e49469dad4912347d493d9c17ba8e7e1651f3",
+  "runnerSha256": "435b2abd6d8d680ba1716adecf95e0034aeac4699faf1720a1c427332d67b0ff",
+  "checks": [
+    {
+      "id": "A02-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-27T22:56:01.083Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "55ec6e3471194bc73a83732d87b85061ba6a416d553f9e34f4946415df1b3302",
+            "image": "sha256:96f43d53bc768397b7148f6f10c3d7da729376b6a92adbc0ff31510109819fce",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-f15e0c043e-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-f15e0c043e-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-f15e0c043e-internal"
+            ]
+          },
+          "theia": {
+            "id": "9c500cf07d898cde4ea397c8083a00aa1c621971d40e71bd2cc268e87e46dc54",
+            "image": "sha256:6fafc069595f12dfd85899237cdbe05c57e303d03bbf0fb15ec92eccf2427023",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-f15e0c043e-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-f15e0c043e-internal"
+            ]
+          },
+          "gateway": {
+            "id": "2cbc45592660c7a4dd8b49efcb36ecd35479879c37a548b0c743e663089dd2fb",
+            "image": "sha256:c7fa3efff5b19d4df78d36c600f4ccce074a9bf2bbeae766b6f7a66007f9e7b9",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-f15e0c043e-edge",
+              "arch02-f15e0c043e-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "applicationRole": {
+          "role": {
+            "currentUser": "canvas_source",
+            "sessionUser": "canvas_source",
+            "rolsuper": false,
+            "rolcreatedb": false,
+            "rolcreaterole": false
+          },
+          "authority": [
+            {
+              "user": "canvas_source",
+              "applicationName": "canvas-source-arch02-f15e0c043e"
+            }
+          ]
+        },
+        "committedEvidenceArtifacts": 2152
+      },
+      "finishedAt": "2026-11-27T22:56:06.548Z"
+    },
+    {
+      "id": "A02-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-27T22:56:06.549Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          129069,
+          129218
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "fixtures": 13,
+        "revision": {
+          "id": "801efe1f-b066-49cc-befa-030e9ee1cb2f",
+          "scope": {
+            "tenantId": "t-arch02-f15e0c043e",
+            "roomId": "r-arch02-f15e0c043e",
+            "workspaceId": "w-arch02-f15e0c043e"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        }
+      },
+      "finishedAt": "2026-11-27T22:56:24.632Z"
+    },
+    {
+      "id": "A02-02",
+      "title": "Actual interleaved Unicode editor deltas preserve both people",
+      "startedAt": "2026-11-27T22:56:24.634Z",
+      "result": "passed",
+      "observation": [
+        {
+          "path": "src/identity.ts",
+          "heldOperationId": "op-d69fdd4d-20d5-4aac-9a87-96b993250920",
+          "revision": {
+            "id": "7fe697d8-cb29-4e2b-88b8-afca4935e84c",
+            "scope": {
+              "tenantId": "t-arch02-f15e0c043e",
+              "roomId": "r-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "peerMarkersPreserved": true
+        },
+        {
+          "path": "src/crlf.ts",
+          "heldOperationId": "op-1d0466d6-83c3-4c61-8318-8a457a5f227d",
+          "revision": {
+            "id": "df7ecd45-9f1d-4ddd-b1c5-2a65253962e0",
+            "scope": {
+              "tenantId": "t-arch02-f15e0c043e",
+              "roomId": "r-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 7,
+            "writerEpoch": 1
+          },
+          "peerMarkersPreserved": true
+        }
+      ],
+      "finishedAt": "2026-11-27T22:56:36.705Z"
+    },
+    {
+      "id": "A02-03",
+      "title": "Real save barrier cannot clear a later unsaved edit",
+      "startedAt": "2026-11-27T22:56:36.706Z",
+      "result": "passed",
+      "observation": {
+        "gate": {
+          "fileId": "fixture-3",
+          "operationIds": [
+            "op-3f75f7eb-f8fe-457e-abc9-5c36b2887bb4",
+            "op-fc18b9b1-05c5-4906-9e50-d8a5bb5826b3",
+            "op-d69fdd4d-20d5-4aac-9a87-96b993250920",
+            "op-862dd4ef-51bf-4452-8fa6-e8e07000e4d8"
+          ],
+          "watermark": 5,
+          "revision": {
+            "id": "110ae8b8-eef8-46ab-a2d5-fb86eba61e35",
+            "scope": {
+              "tenantId": "t-arch02-f15e0c043e",
+              "roomId": "r-arch02-f15e0c043e",
+              "workspaceId": "w-arch02-f15e0c043e"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          }
+        },
+        "laterOperationId": "op-31a222a6-ad8b-4737-8061-27f595942c92",
+        "pluginDirtyAtOlderSave": true
+      },
+      "finishedAt": "2026-11-27T22:56:39.538Z"
+    },
+    {
+      "id": "A02-04",
+      "title": "Actual curated formatter stale/failure boundaries",
+      "startedAt": "2026-11-27T22:56:39.538Z",
+      "result": "passed",
+      "observation": {
+        "provider": "vscode.typescript-language-features",
+        "staleResultProducedNoCommit": true,
+        "providerResultFailureProducedNoCommit": true,
+        "continuedPriorStaleSubcase": null
+      },
+      "finishedAt": "2026-11-27T22:56:44.189Z"
+    },
+    {
+      "id": "A02-05",
+      "title": "Native and plugin callbacks see an entire two-file commit",
+      "startedAt": "2026-11-27T22:56:44.189Z",
+      "result": "passed",
+      "observation": {
+        "oneSourceRevision": true,
+        "callbackCounts": {
+          "alice": {
+            "plugin": 6,
+            "nonemptyPerFile": [
+              "src/identity.ts",
+              "src/consumer.ts"
+            ],
+            "native": 2,
+            "nativeCallbackVersionsAvailable": true
+          },
+          "bob": {
+            "plugin": 2,
+            "nonemptyPerFile": [
+              "src/identity.ts",
+              "src/consumer.ts"
+            ],
+            "native": 2,
+            "nativeCallbackVersionsAvailable": true
+          }
+        }
+      },
+      "finishedAt": "2026-11-27T22:56:47.240Z"
+    },
+    {
+      "id": "A02-06",
+      "title": "Real lifecycle batches and native widget construction remain atomic",
+      "startedAt": "2026-11-27T22:56:47.240Z",
+      "result": "failed",
+      "error": {
+        "name": "Error",
+        "message": "Timed out: alice durable queue clear and caught up to independently read head"
+      },
+      "finishedAt": "2026-11-27T22:57:22.799Z"
+    }
+  ],
+  "browserErrors": [
+    {
+      "principal": "alice",
+      "message": "stale_source: formatter result was cancelled after a model change"
+    },
+    {
+      "principal": "alice",
+      "message": "Proof-injected formatter-response failure after the genuine native operation"
+    },
+    {
+      "principal": "alice",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "alice",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "alice",
+      "message": "unknown document: file:///workspace/repo/qa-single-renamed-248817616cf3.txt"
+    },
+    {
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "bob",
+      "message": "unknown document: file:///workspace/repo/qa-single-renamed-248817616cf3.txt"
+    },
+    {
+      "principal": "alice",
+      "message": "Illegal value for lineNumber\n\nError: Illegal value for lineNumber"
+    },
+    {
+      "principal": "alice",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "alice",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "bob",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "alice",
+      "message": "unknown document: file:///workspace/repo/qa-renamed-248817616cf3.txt"
+    },
+    {
+      "principal": "bob",
+      "message": "unknown document: file:///workspace/repo/qa-renamed-248817616cf3.txt"
+    }
+  ],
+  "networkOperations": [
+    {
+      "principal": "alice",
+      "operationId": "op-3f75f7eb-f8fe-457e-abc9-5c36b2887bb4",
+      "digest": "1abc9f7dce832fdad00a5efc3735862e535801ee83f9cebef9aff07b707c75de",
+      "artifactPath": "source-append-request-0.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820184783
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-fc18b9b1-05c5-4906-9e50-d8a5bb5826b3",
+      "digest": "db5bf31323ce36cf4cdedbc127587f971204d60f76508a97ec4bebef192905af",
+      "artifactPath": "source-append-request-1.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820187824
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-d69fdd4d-20d5-4aac-9a87-96b993250920",
+      "digest": "e1cc0314bee67f5b90c7bedf847e6810dbfe0451bd2096cda05c26f05ca30f7f",
+      "artifactPath": "source-append-request-2.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820190575
+    },
+    {
+      "principal": "bob",
+      "operationId": "op-e1f2da35-57c5-459a-83c0-7132e3fe5ff6",
+      "digest": "dddf7ad91b41ef90ea1596b77d350b55bcedd6c1e49eeaa55efffd9331876e44",
+      "artifactPath": "source-append-request-3.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820190648
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-1d0466d6-83c3-4c61-8318-8a457a5f227d",
+      "digest": "2ce4df9d48a84c92bbcca6290656ad6f2be48da8a4a4d004889e6c88e06512a0",
+      "artifactPath": "source-append-request-4.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-5"
+      ],
+      "at": 1795820193841
+    },
+    {
+      "principal": "bob",
+      "operationId": "op-1ac29850-dccf-404e-953c-5a35f6db4cce",
+      "digest": "f2466dc8e7f0f829e6a0267e28deb96229f28e4b31ea7e740a0452289cb73ba5",
+      "artifactPath": "source-append-request-5.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-5"
+      ],
+      "at": 1795820193891
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-862dd4ef-51bf-4452-8fa6-e8e07000e4d8",
+      "digest": "4bfae817146ef238aeafdaebadb8680f66e2795a6a0b63ba3c04f82af1de65cd",
+      "artifactPath": "source-append-request-6.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820196844
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-31a222a6-ad8b-4737-8061-27f595942c92",
+      "digest": "a7a3b5f0d72fc0d62999ba77e4898dc8967bb1a30cc803df63bb4a8a8e362c34",
+      "artifactPath": "source-append-request-7.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820197094
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-8feadb19-4cd3-4837-8aec-d669b283f459",
+      "digest": "e9497e99507f84e841b02b39026bf37ce1a7925bbdeb50b7903e6dd69ea1a0da",
+      "artifactPath": "source-append-request-8.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820199595
+    },
+    {
+      "principal": "bob",
+      "operationId": "op-faa6cdb6-17ff-423e-b2a2-1a7012e2f2fa",
+      "digest": "2dce50865d33b02f2a97175b9ada6caaf92aca4390d27899739b5aafbe2f546d",
+      "artifactPath": "source-append-request-9.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820200242
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-9a28f112-f0f0-40ea-872c-b72487a38211",
+      "digest": "768e16296115c0bbdcf4f7f4c3a7b7c07b5b8ad402f9bfaa717cd250ef7bc8c4",
+      "artifactPath": "source-append-request-10.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3"
+      ],
+      "at": 1795820201793
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-7e330c3a-6ac5-4719-b0dc-430ab9c9706d",
+      "digest": "86a92c395d7907e15997fd72cf16b448de7edf3cde13091b5f6ad8cc8f54852e",
+      "artifactPath": "source-append-request-11.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "fixture-3",
+        "fixture-4"
+      ],
+      "at": 1795820204702
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-dd249ecd-5621-44cc-9d63-2b1f4c505da0",
+      "digest": "936c21c83349311536c0da10aeb694594a58f98761b8d800e75b594011c4889b",
+      "artifactPath": "source-append-request-12.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-e106e118-a1b4-4d12-b3b9-1292cff9e065"
+      ],
+      "at": 1795820207262
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-f65fa23a-ae63-42e4-b8d3-07672e8478e8",
+      "digest": "490e82dcb280961aa122551201fcc1462487b838ac1d5333d3721c8b5ef3092e",
+      "artifactPath": "source-append-request-13.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-e106e118-a1b4-4d12-b3b9-1292cff9e065"
+      ],
+      "at": 1795820207527
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-ec68d59a-f715-4722-bd67-0dda3e6d3842",
+      "digest": "9fe2c6a943b595300417b8a6cb59b4ba7b8d5cc3adfc6dbfb180185b482ca15e",
+      "artifactPath": "source-append-request-14.json",
+      "kinds": [
+        "rename"
+      ],
+      "fileIds": [
+        "file-e106e118-a1b4-4d12-b3b9-1292cff9e065"
+      ],
+      "at": 1795820207813
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-545a0bae-43d7-43ab-a66b-e6921e763b59",
+      "digest": "57a95428cfd1e024f5e1bf1bfc29a1d63d37b316b4934cc4152a06773f4996c4",
+      "artifactPath": "source-append-request-15.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-e106e118-a1b4-4d12-b3b9-1292cff9e065"
+      ],
+      "at": 1795820208364
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-470ef5b5-6c15-4eac-9aaa-dc0307e4af0a",
+      "digest": "3a04f141a2fffd0ac5145539bfb0eac506c1b4045fa9945a0fde923e0e77cc7b",
+      "artifactPath": "source-append-request-16.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-bd99a624-3703-4ad4-9d8c-85bfc88f0a03"
+      ],
+      "at": 1795820210960
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-9814b1e5-a358-4cfc-b0e4-fd37a4c73c16",
+      "digest": "29866c712095cd7fe0034ddd8a2b3a23fde08fd13d5f6c021e09cd2b7cd76368",
+      "artifactPath": "source-append-request-17.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-9ba1ed05-3671-4835-beea-27ba9a9f3878"
+      ],
+      "at": 1795820211046
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-649373ef-2590-48d1-b94c-287b49428872",
+      "digest": "471ad25ecb1da4ecbd34ba7becce3cc39a37a6fe4ec999e4383232eabce9420d",
+      "artifactPath": "source-append-request-18.json",
+      "kinds": [
+        "create"
+      ],
+      "fileIds": [
+        "file-fb95a98e-baac-4c62-a6b6-577b3650d8a2"
+      ],
+      "at": 1795820211150
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-c6299d7e-e697-49f2-9b26-e87cba9a011e",
+      "digest": "8880a2d459263ed6f98a4a1f607829ba71b6d4ae97570bde5081c61dc8a88ef4",
+      "artifactPath": "source-append-request-19.json",
+      "kinds": [
+        "edit",
+        "rename",
+        "delete",
+        "create"
+      ],
+      "fileIds": [
+        "file-fb95a98e-baac-4c62-a6b6-577b3650d8a2",
+        "file-bd99a624-3703-4ad4-9d8c-85bfc88f0a03",
+        "file-9ba1ed05-3671-4835-beea-27ba9a9f3878",
+        "file-109f5919-a7e4-4ef3-ab95-395551c6463f"
+      ],
+      "at": 1795820212547
+    }
+  ],
+  "remainingGroups": [
+    "all actual negative-control executions",
+    "same-image scratch ownership/interruption regressions"
+  ],
+  "boundary": "Real integrated local core writer checks, if executed. This partial runner cannot qualify ARCH-02; no ARCH-03, hosted identity, provider or release claim.",
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-verifier-runtime-0ecec03/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  }
+}

@@ -1,0 +1,496 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.theia.session
+#1 transferring dockerfile: 2.90kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.22.1-bookworm@sha256:d862bb5d082c5ae0210ac07e8c0344cb8cf7bef6d78e9b8c50c179da923108ea
+#2 DONE 0.0s
+
+#3 [stage-0 1/5] FROM docker.io/library/node:24.22.1-bookworm@sha256:d862bb5d082c5ae0210ac07e8c0344cb8cf7bef6d78e9b8c50c179da923108ea
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 984.27kB 0.0s done
+#4 DONE 0.0s
+
+#5 [stage-0 2/5] WORKDIR /opt/canvas
+#5 CACHED
+
+#6 [stage-0 3/5] COPY . /opt/canvas
+#6 DONE 8.6s
+
+#7 [stage-0 4/5] RUN --mount=type=secret,id=proxy_ca,required=true --mount=type=secret,id=combined_ca,required=true NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'apt-get update  && apt-get install -y --no-install-recommends python3 make g++ pkg-config libsecret-1-dev libx11-dev libxkbfile-dev  && ln -s apps/theia /opt/canvas/theia  && ln -s proofs/workspace-routing /opt/canvas/proof  && cd /opt/canvas/apps/theia  && npm ci --strict-ssl=true --no-audit --no-fund  && npm run rebuild  && npm run build  && python3 /opt/canvas/proof/fetch-extensions.py /opt/canvas/plugins  && cp -R /opt/canvas/proof/proof-extension /opt/canvas/plugins/canvas-ide.workspace-routing-proof  && cp -R /opt/canvas/proofs/source-collaboration/adapter/proof-extension /opt/canvas/plugins/canvas-ide.source-collaboration-proof  && chmod -R a+rX /opt/canvas  && mkdir -p /workspace/repo  && chown -R node:node /workspace /home/node  && rm -rf /var/lib/apt/lists/* /tmp/canvas-npm-cache'
+#7 4.477 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#7 5.041 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#7 5.290 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#7 6.361 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#7 8.365 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#7 8.750 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [383 kB]
+#7 9.064 Fetched 9422 kB in 5s (1748 kB/s)
+#7 9.064 Reading package lists...
+#7 9.389 Reading package lists...
+#7 9.745 Building dependency tree...
+#7 9.819 Reading state information...
+#7 9.890 python3 is already the newest version (3.11.2-1+b1).
+#7 9.890 python3 set to manually installed.
+#7 9.890 make is already the newest version (4.3-4.1).
+#7 9.890 g++ is already the newest version (4:12.2.0-3).
+#7 9.890 pkg-config is already the newest version (1.8.1-1).
+#7 9.890 pkg-config set to manually installed.
+#7 9.890 libx11-dev is already the newest version (2:1.8.4-2+deb12u2).
+#7 9.890 libx11-dev set to manually installed.
+#7 9.890 The following additional packages will be installed:
+#7 9.890   gir1.2-secret-1 libgcrypt20-dev libgpg-error-dev libsecret-1-0
+#7 9.890   libsecret-common libxkbfile1
+#7 9.890 Suggested packages:
+#7 9.890   libgcrypt20-doc
+#7 9.943 The following NEW packages will be installed:
+#7 9.943   gir1.2-secret-1 libgcrypt20-dev libgpg-error-dev libsecret-1-0
+#7 9.944   libsecret-1-dev libsecret-common libxkbfile-dev libxkbfile1
+#7 10.26 0 upgraded, 8 newly installed, 0 to remove and 32 not upgraded.
+#7 10.26 Need to get 1347 kB of archives.
+#7 10.26 After this operation, 8057 kB of additional disk space will be used.
+#7 10.26 Get:1 http://deb.debian.org/debian bookworm/main amd64 libsecret-common all 0.20.5-3 [28.5 kB]
+#7 10.94 Get:2 http://deb.debian.org/debian bookworm/main amd64 libsecret-1-0 amd64 0.20.5-3 [115 kB]
+#7 11.45 Get:3 http://deb.debian.org/debian bookworm/main amd64 gir1.2-secret-1 amd64 0.20.5-3 [13.5 kB]
+#7 11.67 Get:4 http://deb.debian.org/debian bookworm/main amd64 libgpg-error-dev amd64 1.46-1 [133 kB]
+#7 12.16 Get:5 http://deb.debian.org/debian bookworm/main amd64 libgcrypt20-dev amd64 1.10.1-3+deb12u1 [752 kB]
+#7 12.47 Get:6 http://deb.debian.org/debian bookworm/main amd64 libsecret-1-dev amd64 0.20.5-3 [144 kB]
+#7 13.39 Get:7 http://deb.debian.org/debian bookworm/main amd64 libxkbfile1 amd64 1:1.1.0-1 [75.2 kB]
+#7 13.77 Get:8 http://deb.debian.org/debian bookworm/main amd64 libxkbfile-dev amd64 1:1.1.0-1 [86.2 kB]
+#7 13.92 debconf: delaying package configuration, since apt-utils is not installed
+#7 13.94 Fetched 1347 kB in 4s (350 kB/s)
+#7 13.95 Selecting previously unselected package libsecret-common.
+#7 13.95 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 23259 files and directories currently installed.)
+#7 13.97 Preparing to unpack .../0-libsecret-common_0.20.5-3_all.deb ...
+#7 13.97 Unpacking libsecret-common (0.20.5-3) ...
+#7 13.99 Selecting previously unselected package libsecret-1-0:amd64.
+#7 13.99 Preparing to unpack .../1-libsecret-1-0_0.20.5-3_amd64.deb ...
+#7 13.99 Unpacking libsecret-1-0:amd64 (0.20.5-3) ...
+#7 14.01 Selecting previously unselected package gir1.2-secret-1:amd64.
+#7 14.01 Preparing to unpack .../2-gir1.2-secret-1_0.20.5-3_amd64.deb ...
+#7 14.01 Unpacking gir1.2-secret-1:amd64 (0.20.5-3) ...
+#7 14.02 Selecting previously unselected package libgpg-error-dev.
+#7 14.02 Preparing to unpack .../3-libgpg-error-dev_1.46-1_amd64.deb ...
+#7 14.02 Unpacking libgpg-error-dev (1.46-1) ...
+#7 14.04 Selecting previously unselected package libgcrypt20-dev.
+#7 14.04 Preparing to unpack .../4-libgcrypt20-dev_1.10.1-3+deb12u1_amd64.deb ...
+#7 14.04 Unpacking libgcrypt20-dev (1.10.1-3+deb12u1) ...
+#7 14.09 Selecting previously unselected package libsecret-1-dev:amd64.
+#7 14.09 Preparing to unpack .../5-libsecret-1-dev_0.20.5-3_amd64.deb ...
+#7 14.09 Unpacking libsecret-1-dev:amd64 (0.20.5-3) ...
+#7 14.12 Selecting previously unselected package libxkbfile1:amd64.
+#7 14.12 Preparing to unpack .../6-libxkbfile1_1%3a1.1.0-1_amd64.deb ...
+#7 14.12 Unpacking libxkbfile1:amd64 (1:1.1.0-1) ...
+#7 14.14 Selecting previously unselected package libxkbfile-dev:amd64.
+#7 14.14 Preparing to unpack .../7-libxkbfile-dev_1%3a1.1.0-1_amd64.deb ...
+#7 14.14 Unpacking libxkbfile-dev:amd64 (1:1.1.0-1) ...
+#7 14.16 Setting up libgpg-error-dev (1.46-1) ...
+#7 14.16 Setting up libxkbfile1:amd64 (1:1.1.0-1) ...
+#7 14.16 Setting up libsecret-common (0.20.5-3) ...
+#7 14.16 Setting up libxkbfile-dev:amd64 (1:1.1.0-1) ...
+#7 14.16 Setting up libsecret-1-0:amd64 (0.20.5-3) ...
+#7 14.16 Setting up gir1.2-secret-1:amd64 (0.20.5-3) ...
+#7 14.16 Setting up libgcrypt20-dev (1.10.1-3+deb12u1) ...
+#7 14.17 Setting up libsecret-1-dev:amd64 (0.20.5-3) ...
+#7 14.17 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#7 14.36 npm warn Unknown env config "nodedir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#7 15.37 npm warn gitignore-fallback No .npmignore file found, using .gitignore for file exclusion. Consider creating a .npmignore file to explicitly control published files.
+#7 15.60 npm warn deprecated xterm-addon-fit@0.8.0: This package is now deprecated. Move to @xterm/addon-fit instead.
+#7 15.61 npm warn deprecated xterm-addon-search@0.13.0: This package is now deprecated. Move to @xterm/addon-search instead.
+#7 15.63 npm warn deprecated xterm-addon-webgl@0.16.0: This package is now deprecated. Move to @xterm/addon-webgl instead.
+#7 15.71 npm warn deprecated whatwg-encoding@2.0.0: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+#7 15.80 npm warn deprecated xterm@5.3.0: This package is now deprecated. Move to @xterm/xterm instead.
+#7 16.79 npm warn deprecated prebuild-install@7.1.3: No longer maintained. Please contact the author of the relevant native addon; alternatives are available.
+#7 17.11 npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.
+#7 17.11 npm warn deprecated nano@10.1.4: nano@10 is now deprecated. Please visit https://www.npmjs.com/package/nano for the latest version
+#7 17.68 npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+#7 17.85 npm warn deprecated glob@8.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#7 17.93 npm warn deprecated fstream@1.0.12: This package is no longer supported.
+#7 18.56 npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+#7 21.51 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#7 21.56 npm warn deprecated rimraf@2.6.3: Rimraf versions prior to v4 are no longer supported
+#7 21.57 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#7 21.62 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#7 21.75 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#7 21.76 npm warn deprecated uuid@7.0.3: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#7 21.87 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#7 21.88 npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+#7 21.89 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#7 22.11 npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+#7 28.14 
+#7 28.14 > canvas-theia-architecture-proof@0.1.0 postinstall
+#7 28.14 > theia-patch && node ../../packages/theia-source/patches/apply.mjs --node-modules=node_modules
+#7 28.14 
+#7 28.16 patch-package = /opt/canvas/apps/theia/node_modules/patch-package/dist/index.js
+#7 28.16 patchesdir = node_modules/@theia/cli/patches
+#7 28.23 patch-package 8.0.1
+#7 28.23 Applying patches...
+#7 28.30 @lumino/widgets@2.7.5 ✔
+#7 28.30 opfs-worker@1.3.1 ✔
+#7 28.34 {
+#7 28.34   "schemaVersion": 1,
+#7 28.34   "files": [
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/src/main/browser/main-context.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "021c304ddda1fb2e46818b0ac57b511f2f5e6d907913b7cc636eb10857ab1300"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/src/main/browser/documents-main.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "11ff92b2423f38da3aadbf823068d296cfa705d07b3751a4720ec1b051eec46e"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/src/main/browser/editors-and-documents-main.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "e61eac0ef1e75d7b7f08880a4ad276dbd27b15ff5a29a5ab5a2050eef206fcf3"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/src/plugin/editors-and-documents.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "0773997ae684dd444132a24c9900596008ed288378758ae2c588a90de5d423f4"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/src/plugin/documents.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "9754e81f40ba63f234ced5802ccdaff392620c65d31e27a3e576978df7cffc29"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/main/browser/main-context.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "83f8054ece4595483e5332aec6e6dac1c4b2470f78a3661a917a2cf44288695d"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/main/browser/documents-main.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "a9e17b2feaacbe08738383a082315ab441d7554ef4e192674b538f91c35f343c"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/main/browser/editors-and-documents-main.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "15735c6b55802c8ce8750fb496cb0bf198edd1ddece6973724faecea394024f9"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/plugin/editors-and-documents.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "4aae77b7df50ca706cb35f75fa5eb1d637d4a7f38222a2f5b4826d1cfdf26a38"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/plugin/documents.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "69130710a8d2c25e9950ebc6031617d1c87e388739df54dc7304689d52126218"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/plugin/document-publication.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "b34e33e430c8cbc65a847ea0049a2e0352b450d458c702cddf41ef6e235394c0"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/src/plugin/document-publication.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "bb46782437d426cadc24d7efa3230e1e37a9274e029d52c9a3f822ec9aab9658"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/src/common/plugin-api-rpc.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "b34a115df54870cd361e165ba1dcd70865b8ef2471b0ee4398adc712b2e0ba1e"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/common/plugin-api-rpc.d.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "3aa623f744ca30258fc4cf95c572d9b1bee5223a5a467237b616d05f03d57a15"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/plugin/documents.d.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "1a985e534af3ff91e8ccf52cb19df51064d8d3547126985c5999e33de99c05d5"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/plugin-ext/lib/plugin/editors-and-documents.d.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "441d4f41ff71643b1742ef42f54d1c8b5e732e56e393a8653b901f065783fc26"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "b8d1966a0c34fdaa2904ddd2ac91a186d2e7f72498f54b9d1bc9340a5f381ebe"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.d.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "f35b40a1fddd87afe7c254954c542505e27861d04c5e465d3c9c324a7d4331d4"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco-editor-core/esm/vs/editor/contrib/format/browser/format.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "7e0fa7cefd9c901d84491933dab94eae237aefad84f065d46b1b9ffb30d67cf1"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco-editor-core/esm/vs/editor/contrib/format/browser/formattingEdit.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "ae403715427dcab1a2fd8ed53a3be28406d5c1cdc11fffaecf82cfc7e513a945"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco-editor-core/esm/vs/editor/common/services/modelService.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "85a0a2b217fb8c08411cfaaafe9e3d9a5400369460a3d213935106f558656427"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco/src/browser/monaco-text-model-service.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "b9071c522342fb9d32139532bf6dc5a69212f19746870f2772e4b6dfb76f7d83"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco/lib/browser/monaco-text-model-service.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "ed357213f0c54b0132e14ab314e752f5af57e78098c8095c0763eddf89102640"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco/src/browser/monaco-editor.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "60b2376712eef38c1fe8736106fe6440ee351260ff513b5d25d66afd692671a4"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco/lib/browser/monaco-editor.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "3546049495b667bcba66c7c0e4712d865025a7a4647c4a20ec597476a0f38528"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco/lib/browser/monaco-text-model-service.d.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "054e8dfe0faf0be7e86523d592f34d9d9873b5b932b0ea1fff5fa9f457dc7b8f"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/core/src/common/reference.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "aabba76d336b54455743b5de38f1405391719850016ff73f846045f657ed183f"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/core/lib/common/reference.js",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "5e2d7f3f3d9b2688410ff49e6f4fe75c078aade86fd95d0e987d79459a6ca6fd"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco-editor-core/esm/vs/editor/common/services/model.d.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "770bac5a918301c22129c1d680dd678e3d5341d4c3ff53a7f7311d6e9548662b"
+#7 28.34     },
+#7 28.34     {
+#7 28.34       "path": "@theia/monaco-editor-core/esm/vs/editor/common/services/modelService.d.ts",
+#7 28.34       "state": "applied",
+#7 28.34       "sha256": "b20fdc70795dd41317ac2db2fc98c46233c91370482a1b5e9bac2f14ac4a5993"
+#7 28.34     }
+#7 28.34   ]
+#7 28.34 }
+#7 28.37 
+#7 28.37 added 896 packages in 14s
+#7 28.38 npm warn install-scripts 8 packages have install scripts not yet covered by allowScripts:
+#7 28.38 npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+#7 28.38 npm warn install-scripts   @theia/ffmpeg@1.77.0 (install: node-gyp rebuild)
+#7 28.38 npm warn install-scripts   drivelist@12.0.2 (install: prebuild-install --runtime napi || node-gyp rebuild)
+#7 28.38 npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+#7 28.38 npm warn install-scripts   keytar@7.9.0 (install: prebuild-install || npm run build)
+#7 28.38 npm warn install-scripts   msgpackr-extract@3.0.7 (install: node-gyp-build-optional-packages)
+#7 28.38 npm warn install-scripts   node-pty@1.2.0-beta.12 (install: node scripts/prebuild.js || node-gyp rebuild; postinstall: node scripts/post-install.js)
+#7 28.38 npm warn install-scripts   puppeteer@25.1.0 (postinstall: node install.mjs)
+#7 28.38 npm warn install-scripts
+#7 28.38 npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+#7 28.38 npm notice
+#7 28.38 npm notice New major version of npm available! 11.19.1 -> 12.2.3
+#7 28.38 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#7 28.38 npm notice To update run: npm install -g npm@12.2.3
+#7 28.38 npm notice
+#7 28.45 npm warn Unknown env config "nodedir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#7 28.46 
+#7 28.46 > canvas-theia-architecture-proof@0.1.0 rebuild
+#7 28.46 > theia rebuild:browser
+#7 28.46 
+#7 28.76 native node modules are already rebuilt for browser
+#7 28.82 npm warn Unknown env config "nodedir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+#7 28.83 
+#7 28.83 > canvas-theia-architecture-proof@0.1.0 prebuild
+#7 28.83 > node ../../packages/theia-source/patches/apply.mjs --node-modules=node_modules --verify
+#7 28.83 
+#7 28.86 {
+#7 28.86   "schemaVersion": 1,
+#7 28.86   "files": [
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/src/main/browser/main-context.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "021c304ddda1fb2e46818b0ac57b511f2f5e6d907913b7cc636eb10857ab1300"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/src/main/browser/documents-main.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "11ff92b2423f38da3aadbf823068d296cfa705d07b3751a4720ec1b051eec46e"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/src/main/browser/editors-and-documents-main.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "e61eac0ef1e75d7b7f08880a4ad276dbd27b15ff5a29a5ab5a2050eef206fcf3"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/src/plugin/editors-and-documents.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "0773997ae684dd444132a24c9900596008ed288378758ae2c588a90de5d423f4"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/src/plugin/documents.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "9754e81f40ba63f234ced5802ccdaff392620c65d31e27a3e576978df7cffc29"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/main/browser/main-context.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "83f8054ece4595483e5332aec6e6dac1c4b2470f78a3661a917a2cf44288695d"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/main/browser/documents-main.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "a9e17b2feaacbe08738383a082315ab441d7554ef4e192674b538f91c35f343c"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/main/browser/editors-and-documents-main.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "15735c6b55802c8ce8750fb496cb0bf198edd1ddece6973724faecea394024f9"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/plugin/editors-and-documents.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "4aae77b7df50ca706cb35f75fa5eb1d637d4a7f38222a2f5b4826d1cfdf26a38"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/plugin/documents.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "69130710a8d2c25e9950ebc6031617d1c87e388739df54dc7304689d52126218"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/plugin/document-publication.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "b34e33e430c8cbc65a847ea0049a2e0352b450d458c702cddf41ef6e235394c0"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/src/plugin/document-publication.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "bb46782437d426cadc24d7efa3230e1e37a9274e029d52c9a3f822ec9aab9658"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/src/common/plugin-api-rpc.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "b34a115df54870cd361e165ba1dcd70865b8ef2471b0ee4398adc712b2e0ba1e"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/common/plugin-api-rpc.d.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "3aa623f744ca30258fc4cf95c572d9b1bee5223a5a467237b616d05f03d57a15"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/plugin/documents.d.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "1a985e534af3ff91e8ccf52cb19df51064d8d3547126985c5999e33de99c05d5"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/plugin-ext/lib/plugin/editors-and-documents.d.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "441d4f41ff71643b1742ef42f54d1c8b5e732e56e393a8653b901f065783fc26"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "b8d1966a0c34fdaa2904ddd2ac91a186d2e7f72498f54b9d1bc9340a5f381ebe"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.d.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "f35b40a1fddd87afe7c254954c542505e27861d04c5e465d3c9c324a7d4331d4"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco-editor-core/esm/vs/editor/contrib/format/browser/format.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "7e0fa7cefd9c901d84491933dab94eae237aefad84f065d46b1b9ffb30d67cf1"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco-editor-core/esm/vs/editor/contrib/format/browser/formattingEdit.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "ae403715427dcab1a2fd8ed53a3be28406d5c1cdc11fffaecf82cfc7e513a945"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco-editor-core/esm/vs/editor/common/services/modelService.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "85a0a2b217fb8c08411cfaaafe9e3d9a5400369460a3d213935106f558656427"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco/src/browser/monaco-text-model-service.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "b9071c522342fb9d32139532bf6dc5a69212f19746870f2772e4b6dfb76f7d83"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco/lib/browser/monaco-text-model-service.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "ed357213f0c54b0132e14ab314e752f5af57e78098c8095c0763eddf89102640"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco/src/browser/monaco-editor.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "60b2376712eef38c1fe8736106fe6440ee351260ff513b5d25d66afd692671a4"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco/lib/browser/monaco-editor.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "3546049495b667bcba66c7c0e4712d865025a7a4647c4a20ec597476a0f38528"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco/lib/browser/monaco-text-model-service.d.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "054e8dfe0faf0be7e86523d592f34d9d9873b5b932b0ea1fff5fa9f457dc7b8f"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/core/src/common/reference.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "aabba76d336b54455743b5de38f1405391719850016ff73f846045f657ed183f"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/core/lib/common/reference.js",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "5e2d7f3f3d9b2688410ff49e6f4fe75c078aade86fd95d0e987d79459a6ca6fd"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco-editor-core/esm/vs/editor/common/services/model.d.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "770bac5a918301c22129c1d680dd678e3d5341d4c3ff53a7f7311d6e9548662b"
+#7 28.86     },
+#7 28.86     {
+#7 28.86       "path": "@theia/monaco-editor-core/esm/vs/editor/common/services/modelService.d.ts",
+#7 28.86       "state": "verified",
+#7 28.86       "sha256": "b20fdc70795dd41317ac2db2fc98c46233c91370482a1b5e9bac2f14ac4a5993"
+#7 28.86     }
+#7 28.86   ]
+#7 28.86 }
+#7 28.86 
+#7 28.86 > canvas-theia-architecture-proof@0.1.0 build
+#7 28.86 > theia build --app-target=browser --mode development
+#7 28.86 
+#7 29.32 Could not resolve optional peer dependency '@theia/electron'. Skipping...
+#7 29.48 [build/browser] Build started
+#7 29.48 
+#7 32.46 [build/browser] Finished with 0 errors in 2980ms.
+#7 32.46 
+#7 35.48 [build/node] Build started
+#7 35.48 
+#7 36.28 [build/node] Finished with 0 errors in 807ms.
+#7 36.28 
+#7 46.27 {"id": "vscode.typescript-language-features", "version": "1.108.2", "sha256": "616bdc301fd96b060081f5d9c303b39ee032dbd00b89b55c212dffe3e68807a9"}
+#7 46.27 {"id": "vscode.typescript", "version": "1.108.2", "sha256": "efae51165edddf8bbd2269d4daee0fded26f0d49b4670fa7526a4cbff913f1f6"}
+#7 DONE 46.5s
+
+#8 [stage-0 5/5] WORKDIR /opt/canvas/apps/theia
+#8 DONE 4.6s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 4.1s done
+#9 writing image sha256:6fafc069595f12dfd85899237cdbe05c57e303d03bbf0fb15ec92eccf2427023 done
+#9 naming to docker.io/library/canvas-arch02-theia:local done
+#9 DONE 4.1s

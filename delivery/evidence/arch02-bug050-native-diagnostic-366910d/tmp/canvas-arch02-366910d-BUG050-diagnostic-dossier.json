@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+  "runId": "arch02-f15e0c043e",
+  "result": "confirmed_native_error_reproduction",
+  "bug": "BUG-050",
+  "severity": "S2",
+  "diagnosticExitCode": 0,
+  "productAcceptancePassed": false,
+  "newTaskFile": {
+    "fileId": "file-c5571f51-2ce7-4bdc-9756-bcbe3c7e6c6a",
+    "oldPath": "qa-bug050-c702a2f6143f.txt",
+    "newPath": "qa-bug050-renamed-c702a2f6143f.txt"
+  },
+  "sourceHistory": {
+    "initialHead": 21,
+    "beforeRenameHead": 23,
+    "afterRenameHead": 24
+  },
+  "observedErrors": [
+    {
+      "principal": "alice",
+      "at": 1795820943696,
+      "phase": "automatic-reopen-observation",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "alice",
+      "at": 1795820943698,
+      "phase": "automatic-reopen-observation",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "alice",
+      "at": 1795820943750,
+      "phase": "automatic-reopen-observation",
+      "message": "unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt"
+    },
+    {
+      "principal": "bob",
+      "at": 1795820943814,
+      "phase": "automatic-reopen-observation",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "bob",
+      "at": 1795820943815,
+      "phase": "automatic-reopen-observation",
+      "message": "Model is disposed!\n\nError: Model is disposed!"
+    },
+    {
+      "principal": "bob",
+      "at": 1795820943871,
+      "phase": "automatic-reopen-observation",
+      "message": "unknown document: file:///workspace/repo/qa-bug050-renamed-c702a2f6143f.txt"
+    }
+  ],
+  "sourceUncommitted": false,
+  "boundary": "Exactly one separately authorized native rename on a new task-only file after immutable original head21 evidence capture. Three actual setup/rename commits advanced source to24; no manual reopen, undo, original-state reset or dependent acceptance advancement. Full stacks, actual receipts, before/after source/native/plugin state and callback buffers retained.",
+  "originalArtifactPolicy": "Original normal attempt and head21 dossiers remain byte-for-byte unchanged.",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/after-alice.png",
+      "sha256": "56739bd9c6a6827ce004d2cfab6c79fb9bc6010e920e6269d2de5a159082077a",
+      "bytes": 34930
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/after-bob.png",
+      "sha256": "9d20ed8cc2d6f42db1780db01e762f62e8a2a894a75a4cc7dd2837b6acc4ff4d",
+      "bytes": 35042
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/after-rename-alice.json",
+      "sha256": "512f0a36a34341f2254db16949229f5f97a3dfd962f5133e7aa37a776c1984ca",
+      "bytes": 11427
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/after-rename-authority.json",
+      "sha256": "d0b0e7d8447f8300743bbfc84ef90ecdf1a7066fd77be8e6cd790737f73933b2",
+      "bytes": 21633
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/after-rename-bob.json",
+      "sha256": "de3a5e2ab0e453f6e143aa2950ea5bcce44e05434f44164a72ed6cdae4897db1",
+      "bytes": 10518
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/after-rename-source-wire.json",
+      "sha256": "4240aaffc85d2d6388a4133d9b765204edbde0fb36627d71fb271d34fdad1122",
+      "bytes": 30037
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/before-rename-alice.json",
+      "sha256": "380c9e705eac06a4b9bb38b2758e25ac1ada2132d1072efe233f1073c2380da2",
+      "bytes": 10597
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/before-rename-authority.json",
+      "sha256": "c818b371bad3faf4ec07810fa7c6750aac056ed907838ccaa55e6cca1aff90b9",
+      "bytes": 20992
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/before-rename-bob.json",
+      "sha256": "d089f556724ba5761424c11750b5b147cca00cec0ffbed3938c001ebc8aaacb8",
+      "bytes": 9968
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/before-rename-source-wire.json",
+      "sha256": "fdb8f97008380532c4e9728a1bf70c39a95846e80c9e41b18cebef78e352a53b",
+      "bytes": 29253
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/collection.json",
+      "sha256": "59be7e42c41c3b54c5d08b4ee48c7bae9aa447f90b89889c1c14d8a89bc9c0f9",
+      "bytes": 941
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/gateway.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/gateway.stdout.log",
+      "sha256": "e24a1b867d8506ebefdca2fc7d215b4f4cb5c6808a34669f826d7820c2083d60",
+      "bytes": 109
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/postgres.stderr.log",
+      "sha256": "bd91250e817cfa73cbb98a88e4a0afd873be116b26e9b1cede3e25c710909131",
+      "bytes": 2397
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/postgres.stdout.log",
+      "sha256": "ed32c4e8effd38601b3c9a0ef2d72890300bfdf9bfdf85bd97d6ff5a53d3a8f0",
+      "bytes": 3892
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/source.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/source.stdout.log",
+      "sha256": "4c14c4af7701af11a8e54cd81a9911d94465c4130bb733b90566ff79f3271336",
+      "bytes": 100
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/theia.stderr.log",
+      "sha256": "26976e134eebd25427c431617e1a4c1b21632cb394b95875cf1b4d9e3443513d",
+      "bytes": 6170
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/container-logs/theia.stdout.log",
+      "sha256": "7aba687f78b1bae1c77511d5252866de7280d39311b5fb703fe028821bd9fb7f",
+      "bytes": 34723
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/final-draft-alice.json",
+      "sha256": "4b423c84926910b010a0eec0fa3349af04c31372cc8845cb30dca01d25696979",
+      "bytes": 1530
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/final-draft-bob.json",
+      "sha256": "4b423c84926910b010a0eec0fa3349af04c31372cc8845cb30dca01d25696979",
+      "bytes": 1530
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/initial-authority.json",
+      "sha256": "ee0c6dcd274e35de7ba49338739350ce9e1d5d77c96620ba1f8ecb773294e943",
+      "bytes": 19335
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/native-callbacks-alice.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/native-callbacks-bob.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/native-samples.json",
+      "sha256": "9bed3a089da2abb1ec6ddf908d5fe5985c76bd2f31fce35878520290ffb5ef12",
+      "bytes": 39840
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/network-operations.ndjson",
+      "sha256": "d811a71a295a74a072f83a979c083f27244e3e082fcff5117abd624ffaaf2dd0",
+      "bytes": 880
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/plugin-callbacks-alice.json",
+      "sha256": "c0b6f1cbb2c2b50d49d11cdee32ce04d5ac3ecfd673d20daa7af418e1eac3cba",
+      "bytes": 16271
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/plugin-callbacks-bob.json",
+      "sha256": "864d21f150579074f211025a7e89e759ee7c3326239ddb4ed10494f2677db75d",
+      "bytes": 14566
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/report.json",
+      "sha256": "01674d97e6c4676d8382288e383bbb4108dbbe7b4143175b07800c2f4f9972b7",
+      "bytes": 29087
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/responses-alice.json",
+      "sha256": "7f18d03340564d5fbdf447c462608c73418b1102cfffade1993a232a5e2926bc",
+      "bytes": 1992
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/responses-bob.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/runner.mjs",
+      "sha256": "87400d07a7bd66a63233277d190976776c5abb802ec606e4bece12de35769f56",
+      "bytes": 57892
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-request-0.json",
+      "sha256": "c209a9a6b4ce83f2c3ca9e2bb80a8132ccf6991535172348dc1e867d1d84cf0d",
+      "bytes": 429
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-request-1.json",
+      "sha256": "72a7c21c07ca78cc227ad97c44ee28f6dd6f24bcba4ee8615e6f4d9c96a92244",
+      "bytes": 344
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-request-2.json",
+      "sha256": "67a17ceafbe2918d439a6d9e0f4abfbc35265eb3f6d0530509ccf984055f81ff",
+      "bytes": 428
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-response-alice-0.json",
+      "sha256": "752a0d31b8b60f925538114325ded32fdd8bd532efcd5c6051948c45c75a69bb",
+      "bytes": 299
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-response-alice-1.json",
+      "sha256": "5d9ba3772b2d59edf049dfb9b02280521644556e7f297146f627bacce14a98cb",
+      "bytes": 299
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/source-append-response-alice-2.json",
+      "sha256": "6161a993d6583407c06b118a8e7d43ba272ed648cecce7782e3229bb47c8f5b7",
+      "bytes": 299
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic/timeline.json",
+      "sha256": "ce42e96bcd33198e93d531ed42b9b5080b75549295de924d96aa522fa3560293",
+      "bytes": 12862
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-diagnostic.mjs",
+      "sha256": "87400d07a7bd66a63233277d190976776c5abb802ec606e4bece12de35769f56",
+      "bytes": 57892
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-execution.json",
+      "sha256": "5343cfaf1f4da4e3553bbb01de8db3728d5e2a0478ba2cee85d20aad0636d7e7",
+      "bytes": 1419
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-execution.json.stdout.log",
+      "sha256": "2b2d7934df5693b92d831b0e418e9e9227bd795fc206a0a4ef50b2dbaad46475",
+      "bytes": 825
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG050-rename-execution.json.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": []
+}

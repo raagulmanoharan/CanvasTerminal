@@ -1,0 +1,16 @@
+{
+  "name": "workspace-routing-proof",
+  "publisher": "canvas-ide",
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "main": "./extension.cjs",
+  "activationEvents": ["onCommand:canvasProof.language", "onCommand:canvasProof.terminal", "onCommand:canvasProof.command"],
+  "contributes": {
+    "commands": [
+      { "command": "canvasProof.language", "title": "Canvas Proof: Inspect Real TypeScript" },
+      { "command": "canvasProof.terminal", "title": "Canvas Proof: Start Workspace Process" },
+      { "command": "canvasProof.command", "title": "Canvas Proof: Run Workspace Command" }
+    ]
+  }
+}

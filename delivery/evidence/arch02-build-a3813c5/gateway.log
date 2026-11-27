@@ -1,0 +1,49 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.gateway.session
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile.gateway.session
+#1 transferring dockerfile: 1.30kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/8] FROM docker.io/library/node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 966B done
+#5 DONE 0.0s
+
+#6 [stage-0 3/8] COPY packages/contracts /opt/canvas/packages/contracts
+#6 CACHED
+
+#7 [stage-0 5/8] RUN --mount=type=secret,id=proxy_ca,required=true --mount=type=secret,id=combined_ca,required=true NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'npm ci --ignore-scripts --no-audit --no-fund --strict-ssl=true'
+#7 CACHED
+
+#8 [stage-0 6/8] COPY packages/source-runtime/index.js ./
+#8 CACHED
+
+#9 [stage-0 2/8] WORKDIR /opt/canvas/packages/source-runtime
+#9 CACHED
+
+#10 [stage-0 7/8] COPY --chmod=0444 proofs/source-collaboration/gateway/gateway.mjs /opt/canvas/proofs/source-collaboration/gateway/gateway.mjs
+#10 CACHED
+
+#11 [stage-0 4/8] COPY packages/source-runtime/package.json packages/source-runtime/package-lock.json ./
+#11 CACHED
+
+#12 [stage-0 8/8] RUN --mount=type=secret,id=proxy_ca,required=true --mount=type=secret,id=combined_ca,required=true NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'chmod -R a+rX /opt/canvas'
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 writing image sha256:50dbcab80cfdbb9879a6be7d736e717ded749071e0b0a26e9d69aeeeb91ae3eb done
+#13 naming to docker.io/library/canvas-arch02-gateway:local done
+#13 DONE 0.0s

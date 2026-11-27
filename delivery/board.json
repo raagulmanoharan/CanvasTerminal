@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 67,
+  "revision": 68,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:34:08.814437+00:00",
+    "updatedAt": "2026-11-27T22:36:35.356181+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted. Real concurrent editing and save passed; formatter error reporting is repaired, while stable formatter update admission now blocks the collaboration proof. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -495,7 +495,9 @@
         "EV-BUG-035-name-id-initial-8a742ec",
         "EV-ARCH02-orchestration-component-746f432",
         "EV-ARCH02-orchestration-author-746f432",
-        "EV-BUG-048-native-initial-a3813c5"
+        "EV-BUG-048-native-initial-a3813c5",
+        "EV-arch02-build-a3813c5",
+        "EV-ARCH02-foundation-check-a3813c5"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -13685,6 +13687,92 @@
           "sha256": "2d8c7994a46797eed1dc112a401d732bb07bd907f3383ecddc67f784129dcb1f"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-arch02-build-a3813c5",
+      "checks": [
+        "build:ARCH-02"
+      ],
+      "command": "node scripts/proofs/source-collaboration-build.mjs .local/arch02-build-a3813c5",
+      "environment": "Docker BuildKit/Linux amd64; exact clean Git archive, three immutable images, TLS trust mounts. Build only, later native formatter acceptance failed.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/result.json",
+          "sha256": "46c183476f144d791dfaa8a2b2fae14a71f84f0793ecaee899dc321222eab761"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/source-manifest.json",
+          "sha256": "894463e6f30e9cac52491ff927449f4695ec92a3aac0a04a6dd58663342ba17e"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/source.log",
+          "sha256": "622e9050a8719141cd2a9ef89e10fe4fc6eccc1931c696a3f84dce8b77aa2668"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/theia.log",
+          "sha256": "55c6742821b54bf3d2a2849a298f9c189723818ec4b9a8446d67c1e06ac8b8c6"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/gateway.log",
+          "sha256": "9c1c9afebaa4f524ee4d3ebb1008f29bfb0f4b9da979803c0fdce4a7952a4bde"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/Dockerfile.source.used",
+          "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/Dockerfile.source.ignore.used",
+          "sha256": "8843559f22f679383f61934fadf09bb48220377fe9b78082788bb1d7da741f57"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/Dockerfile.theia.used",
+          "sha256": "cb7b490e74739d47a12f8ad8bc50b068de489ae00cfe7431aec6ec146c2d9744"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/Dockerfile.theia.ignore.used",
+          "sha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/Dockerfile.gateway.used",
+          "sha256": "0c5d331a609a5d304d9138bef50c7d712961a8e127f9acee6a3516ad418f1264"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-ARCH02-foundation-check-a3813c5",
+      "checks": [
+        "foundation:ARCH-02"
+      ],
+      "command": "npm run check",
+      "environment": "Node24.22.1;79 foundation tests, contract types, board artifact hashes, eval catalog and delivery build. No native collaboration acceptance.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-a3813c5/foundation-check.txt",
+          "sha256": "56760ab08ce7610b13a626bbde7eebb18dd9b45967bc1811bc4d0660926fccc7"
+        }
+      ]
     }
   ],
   "history": [
@@ -14108,6 +14196,13 @@
       "action": "native_bug_recorded",
       "cardId": "ARCH-02",
       "reason": "Record supported native formatter failureBUG-048 and exact original evidence limits; retain repaired error-display observations and stop dependent groups. No gate advancement."
+    },
+    {
+      "at": "2026-11-27T22:36:35.356181+00:00",
+      "actor": "L",
+      "action": "check_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Retain exacta3813c5 three-image build and foundation pass independently of subsequent supported formatter failureBUG-048. No architecture gate advancement."
     }
   ]
 }

@@ -19,6 +19,7 @@ async function fixture() {
   const session = new SourceWorkspaceSession(new SourcePublication());
   session.context = { userId: 'alice', scope, role: 'owner', membershipVersion: 1 };
   session.revision = { id: 'rev-0', scope, sequence: 0, writerEpoch: 1 }; session.initialized = true; session.online = true;
+  session.observeRevision(session.revision);
   session.files.set(file.id, file);
   Y.applyUpdate(session.committed, Y.encodeStateAsUpdate(authority));
   Y.applyUpdate(session.doc, Y.encodeStateAsUpdate(authority));
@@ -54,4 +55,38 @@ test('save watermark includes already-received operations and excludes later pen
   assert.deepEqual(await barrier, ['op-first']);
   assert.equal(session.dirty(file.id), true);
   assert.deepEqual(session.pending.map(record => record.request.operationId), ['op-later']);
+});
+test('empty replay page must match the full installed revision identity', async () => {
+  const { session } = await fixture(); session.base = '/unused';
+  session.request = async () => ({ scope, afterSequence: 0, throughSequence: 0, headRevision: { ...session.revision, id: 'wrong-id' }, commits: [] });
+  await assert.rejects(session.reconcile(), /identity/);
+  session.request = async () => ({ scope, afterSequence: 0, throughSequence: 0, headRevision: { ...session.revision, writerEpoch: 2 }, commits: [] });
+  await assert.rejects(session.reconcile(), /identity/);
+  session.request = async () => ({ scope, afterSequence: 0, throughSequence: 0, headRevision: session.revision, commits: [] });
+  await session.reconcile();
+});
+test('known snapshot head and buffered duplicate commit reject conflicting identities', async () => {
+  const { authority, session } = await fixture();
+  const files = readManifest(authority), hash = await manifestHash(scope, files);
+  session.heads.set(0, { revision: session.revision, manifestHash: hash });
+  const commit = { schemaVersion: 2, receipt: { operationId: 'op-genesis', revision: session.revision, durability: 'committed' }, update: Y.encodeStateAsUpdate(authority), files, manifestHash: hash };
+  await session.checkKnown(commit);
+  await assert.rejects(session.checkKnown({ ...commit, manifestHash: '0'.repeat(64) }), /identity/);
+  await assert.rejects(session.checkKnown({ ...commit, receipt: { ...commit.receipt, revision: { ...session.revision, writerEpoch: 2 } } }), /identity/);
+  const future = { ...commit, receipt: { ...commit.receipt, operationId: 'op-future', revision: { ...session.revision, id: 'rev-1', sequence: 1 } } };
+  await session.observeFeed(future);
+  await assert.rejects(session.observeFeed({ ...future, update: new Uint8Array([0, 0]) }), /commit identity/);
+});
+test('advertised future heads constrain later pages, epochs and operation receipts', async () => {
+  const { session } = await fixture();
+  const future = { id: 'rev-10', scope, sequence: 10, writerEpoch: 2 };
+  session.observeRevision(future);
+  assert.throws(() => session.observeRevision({ ...future, id: 'conflict' }), /identity/);
+  assert.throws(() => session.observeRevision({ ...future, sequence: 11 }), /reused/);
+  assert.throws(() => session.observeRevision({ ...future, id: 'rev-11', sequence: 11, writerEpoch: 1 }), /epoch decreased/);
+  assert.throws(() => session.observeRevision({ ...future, id: 'rev-9', sequence: 9, writerEpoch: 3 }), /epoch decreased/);
+  const receipt = { operationId: 'op-ten', revision: future, durability: 'committed' };
+  session.observeReceipt(receipt); session.observeReceipt(receipt);
+  assert.throws(() => session.observeReceipt({ ...receipt, operationId: 'other-op' }), /operation identities/);
+  assert.throws(() => session.observeReceipt({ ...receipt, revision: { ...future, id: 'rev-11', sequence: 11 } }), /receipt identity/);
 });

@@ -12,6 +12,9 @@ import { PendingStore } from './pending-store.js';
 import { FileHistory } from './history.js';
 import { SourceProofControls } from './proof-controls.js';
 
+const sameRevision = (a, b) => Boolean(a && b && a.id === b.id && a.sequence === b.sequence && a.writerEpoch === b.writerEpoch && sameScope(a.scope, b.scope));
+const sameReceipt = (a, b) => a.operationId === b.operationId && a.durability === b.durability && sameRevision(a.revision, b.revision);
+
 export class SourceWorkspaceSession {
   constructor(publication) {
     if (Y.Doc !== SharedY.Doc || Y.Text !== SharedY.Text) throw new Error('Multiple Yjs constructor identities in source adapter');
@@ -19,7 +22,8 @@ export class SourceWorkspaceSession {
     this.enabled = true; this.online = false; this.initialized = false;
     this.committed = createSourceDoc(); this.doc = createSourceDoc();
     this.files = new Map(); this.bindings = new Map(); this.histories = new Map();
-    this.pending = []; this.receipts = new Map(); this.known = new Map(); this.buffered = new Map(); this.issued = new Map(); this.savedWatermarks = new Map();
+    this.pending = []; this.receipts = new Map(); this.known = new Map(); this.heads = new Map(); this.buffered = new Map(); this.issued = new Map(); this.savedWatermarks = new Map();
+    this.revisionIdentities = new Map(); this.revisionSequences = new Map(); this.observedOperations = new Map(); this.revisionOperations = new Map(); this.observedSignatures = new Map();
     this.listeners = new Set(); this.ordinal = 0; this.sequence = 0;
     this.persistTail = Promise.resolve(); this.reconcileTail = Promise.resolve();
     this.events = []; this.localOrigin = { kind: 'canvas-local-text' };
@@ -68,6 +72,8 @@ export class SourceWorkspaceSession {
     Y.applyUpdate(this.committed, snapshot.update, 'snapshot');
     Y.applyUpdate(this.doc, snapshot.update, 'snapshot');
     this.revision = snapshot.revision; this.sequence = snapshot.revision.sequence;
+    this.observeRevision(snapshot.revision);
+    this.heads.set(this.sequence, { revision: snapshot.revision, manifestHash: snapshot.manifestHash });
     this.files = new Map(snapshot.files.map(file => [file.id, file]));
     await this.reconcile();
     const stored = await this.store.read();
@@ -91,7 +97,7 @@ export class SourceWorkspaceSession {
     this.subscription?.close();
     this.subscription = new EventSource(`${this.base}/events`, { withCredentials: true });
     this.subscription.addEventListener('commit', event => {
-      try { const commit = decodeCommit(JSON.parse(event.data)); this.buffered.set(commit.receipt.revision.sequence, commit); this.reconcile().catch(error => this.transportFailure(error)); }
+      try { const commit = decodeCommit(JSON.parse(event.data)); this.observeFeed(commit).then(() => this.reconcile().catch(error => this.transportFailure(error))).catch(error => this.fault(error, 'commit-feed')); }
       catch (error) { this.fault(error, 'commit-feed'); }
     });
     this.subscription.addEventListener('source-error', event => {
@@ -101,6 +107,13 @@ export class SourceWorkspaceSession {
     });
     this.subscription.onerror = () => { this.online = false; this.notify('disconnected'); };
   }
+  async observeFeed(commit) {
+    await this.checkKnown(commit);
+    const sequence = commit.receipt.revision.sequence;
+    const existing = this.buffered.get(sequence);
+    if (existing && await this.signature(existing) !== await this.signature(commit)) throw new Error('Conflicting buffered source commit identity');
+    this.buffered.set(sequence, commit);
+  }
   reconcile() {
     const run = this.reconcileTail.then(async () => {
       if (!this.base || !this.revision || this.failure) return;
@@ -108,9 +121,11 @@ export class SourceWorkspaceSession {
       while (more) {
         const page = await this.request(`${this.base}/commits?afterSequence=${this.sequence}`, decodeCommitPage);
         if (!sameScope(page.scope, this.context.scope) || page.afterSequence !== this.sequence) throw new Error('Source replay cursor mismatch');
+        this.observeRevision(page.headRevision);
         for (const commit of page.commits) await this.applyCommit(commit);
         if (page.throughSequence !== this.sequence) throw new Error('Noncontiguous source page');
         if (!page.commits.length && page.headRevision.sequence !== this.sequence) throw new Error('Source replay skipped a gap');
+        if (page.headRevision.sequence === this.sequence && !sameRevision(page.headRevision, this.revision)) throw new Error('Source replay head identity mismatch');
         more = this.sequence < page.headRevision.sequence;
       }
       for (const [sequence, commit] of this.buffered) {
@@ -138,10 +153,38 @@ export class SourceWorkspaceSession {
     } finally { candidate.destroy(); }
   }
   async signature(commit) { return `${JSON.stringify(commit.receipt)}:${commit.manifestHash}:${await sha256(commit.update)}`; }
+  observeRevision(revision) {
+    if (!sameScope(revision.scope, this.context.scope)) throw new Error('Source revision scope mismatch');
+    const known = this.revisionIdentities.get(revision.sequence);
+    if (known && !sameRevision(known, revision)) throw new Error('Conflicting source revision identity');
+    const sequence = this.revisionSequences.get(revision.id);
+    if (sequence !== undefined && sequence !== revision.sequence) throw new Error('Source revision ID reused at another sequence');
+    for (const other of this.revisionIdentities.values()) {
+      if ((other.sequence < revision.sequence && other.writerEpoch > revision.writerEpoch) || (other.sequence > revision.sequence && other.writerEpoch < revision.writerEpoch)) throw new Error('Source writer epoch decreased across revisions');
+    }
+    this.revisionIdentities.set(revision.sequence, revision); this.revisionSequences.set(revision.id, revision.sequence);
+  }
+  observeReceipt(receipt) {
+    this.observeRevision(receipt.revision);
+    const prior = this.observedOperations.get(receipt.operationId);
+    if (prior && !sameReceipt(prior, receipt)) throw new Error('Conflicting source operation receipt identity');
+    const operation = this.revisionOperations.get(receipt.revision.sequence);
+    if (operation !== undefined && operation !== receipt.operationId) throw new Error('Source revision has conflicting operation identities');
+    this.observedOperations.set(receipt.operationId, receipt); this.revisionOperations.set(receipt.revision.sequence, receipt.operationId);
+  }
   async checkKnown(commit) {
     if (!sameScope(commit.receipt.revision.scope, this.context.scope)) throw new Error('Source receipt scope mismatch');
+    this.observeReceipt(commit.receipt);
+    const signature = await this.signature(commit);
+    const observed = this.observedSignatures.get(commit.receipt.revision.sequence);
+    if (observed && observed !== signature) throw new Error('Conflicting observed source commit identity');
+    this.observedSignatures.set(commit.receipt.revision.sequence, signature);
     const known = this.known.get(commit.receipt.revision.sequence);
-    if (known && known !== await this.signature(commit)) throw new Error('Conflicting committed source identity');
+    if (known && known !== signature) throw new Error('Conflicting committed source identity');
+    const head = this.heads.get(commit.receipt.revision.sequence);
+    if (head && (!sameRevision(head.revision, commit.receipt.revision) || head.manifestHash !== commit.manifestHash)) throw new Error('Conflicting known source head identity');
+    const receipt = this.receipts.get(commit.receipt.operationId);
+    if (receipt && !sameReceipt(receipt, commit.receipt)) throw new Error('Conflicting source receipt identity');
   }
   async applyCommit(commit) {
     await this.checkKnown(commit);
@@ -149,7 +192,7 @@ export class SourceWorkspaceSession {
     if (revision.sequence <= this.sequence) return;
     if (revision.sequence !== this.sequence + 1) throw new Error('Source sequence gap');
     const prior = this.receipts.get(commit.receipt.operationId);
-    if (prior && prior.revision.id !== revision.id) throw new Error('Operation appeared at multiple source revisions');
+    if (prior && !sameReceipt(prior, commit.receipt)) throw new Error('Operation appeared at multiple source revisions');
     await this.validateState(revision.scope, commit.files, commit.manifestHash, commit.update, this.committed);
     const before = this.files;
     const next = new Map(commit.files.map(file => [file.id, file]));
@@ -172,6 +215,7 @@ export class SourceWorkspaceSession {
       this.logicalFileEvents?.(before, next);
     });
     this.known.set(revision.sequence, await this.signature(commit));
+    this.heads.set(revision.sequence, { revision, manifestHash: commit.manifestHash });
     await this.persist();
     this.notify('commit', { sequence: revision.sequence, operationId: commit.receipt.operationId });
   }
@@ -239,6 +283,9 @@ export class SourceWorkspaceSession {
         try {
           const receipt = await this.request(`${this.base}/append`, decodeSaved, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(encodeSubmission(record.request)) });
           if (receipt.operationId !== record.request.operationId || !sameScope(receipt.revision.scope, this.context.scope)) throw new Error('Append receipt identity mismatch');
+          this.observeReceipt(receipt);
+          const prior = this.receipts.get(receipt.operationId);
+          if (prior && !sameReceipt(prior, receipt)) throw new Error('Append/replay receipt identity mismatch');
           this.receipts.set(receipt.operationId, receipt); record.resolve(receipt);
           await this.reconcile();
           if (this.sequence < receipt.revision.sequence) throw new Error('Receipt absent from durable replay');

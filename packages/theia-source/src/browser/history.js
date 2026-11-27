@@ -29,8 +29,10 @@ export class FileHistory {
       this.undo.push(entry); this.redo = [];
       try {
         const receipt = await this.session.setEol(this.fileId, eol, file.eolRevision, id => this.owned.add(id));
+        await this.session.proofControls?.reached('eol-receipt', { fileId: this.fileId, action: 'change', receipt });
         entry.afterLineage = receipt.revision.id; entry.guard = receipt.revision.id; entry.pending = false;
-        this.lineage = entry.afterLineage;
+        // Replay may have installed a later peer EOL before this await resumes.
+        if (this.session.files.get(this.fileId)?.eolRevision === receipt.revision.id) this.lineage = entry.afterLineage;
       } catch (error) {
         // Never represent a rejected intent as an undoable successful conversion.
         entry.kind = 'barrier'; entry.reason = 'Rejected EOL intent retained; review source before continuing'; throw error;
@@ -47,18 +49,29 @@ export class FileHistory {
     this.busy = true; this.manager.stopCapturing();
     try {
       await this.session.flush(); this.session.assertWritable(this.fileId);
+      if (from !== (direction === 'undo' ? this.undo : this.redo) || from.at(-1) !== entry) throw new SourceProtocolError('Local history changed while waiting; retry the intended action', 'stale_source');
+      const insertionIndex = to.length;
+      const finish = () => {
+        const index = from.indexOf(entry);
+        if (index < 0) throw new Error('Operated history entry disappeared');
+        from.splice(index, 1);
+        // A later local edit may invalidate redo. Never resurrect that old array.
+        if (to === (direction === 'undo' ? this.redo : this.undo)) to.splice(Math.min(insertionIndex, to.length), 0, entry);
+      };
       if (entry.kind === 'eol') {
         const expectedLineage = direction === 'undo' ? entry.afterLineage : entry.beforeLineage;
         if (this.lineage !== expectedLineage) throw new SourceProtocolError('A peer EOL operation blocks this history action', 'stale_source');
         const receipt = await this.session.setEol(this.fileId, direction === 'undo' ? entry.before : entry.after, entry.guard, id => this.owned.add(id));
-        this.lineage = direction === 'undo' ? entry.beforeLineage : entry.afterLineage;
+        await this.session.proofControls?.reached('eol-receipt', { fileId: this.fileId, action: direction, receipt });
+        const stillOwnHead = this.session.files.get(this.fileId)?.eolRevision === receipt.revision.id;
+        if (stillOwnHead) this.lineage = direction === 'undo' ? entry.beforeLineage : entry.afterLineage;
         entry.guard = receipt.revision.id;
-        from.pop(); to.push(entry);
+        finish();
         // Only a proved local inverse/redo may advance an adjacent guard.
         const nextUndo = [...this.undo].reverse().find(value => value.kind === 'eol' || value.kind === 'barrier');
         const nextRedo = [...this.redo].reverse().find(value => value.kind === 'eol' || value.kind === 'barrier');
-        if (nextUndo?.kind === 'eol' && nextUndo.afterLineage === this.lineage) nextUndo.guard = receipt.revision.id;
-        if (nextRedo?.kind === 'eol' && nextRedo.beforeLineage === this.lineage) nextRedo.guard = receipt.revision.id;
+        if (stillOwnHead && nextUndo?.kind === 'eol' && nextUndo.afterLineage === this.lineage) nextUndo.guard = receipt.revision.id;
+        if (stillOwnHead && nextRedo?.kind === 'eol' && nextRedo.beforeLineage === this.lineage) nextRedo.guard = receipt.revision.id;
       } else {
         const bindings = [...(this.session.bindings.get(this.fileId) ?? [])];
         const selections = new Map(bindings.map(binding => [binding, binding.selectionState()]));
@@ -70,7 +83,7 @@ export class FileHistory {
         this.session.publication.install(`local-history:${record.request.operationId}`, bindings.map(binding => binding.model.textEditorModel), () => bindings.forEach(binding => binding.install(selections.get(binding))));
         await record.promise;
         // Dispatcher position changes only after the exact durable receipt.
-        from.pop(); to.push(entry);
+        finish();
       }
     } finally { this.busy = false; }
   }

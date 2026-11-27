@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "cardId": "CID-004",
+  "verifier": "Q",
+  "testedCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+  "verifiedAt": "2026-11-27T17:42:28.092696+00:00",
+  "result": "passed",
+  "scope": "Independent verification of BUG-014..016 repairs and bounded CID-004 definitions/helpers; no runtime acceptance.",
+  "sourceDirty": false,
+  "worktreeDirty": true,
+  "gitStatusAtCompletion": [
+    "?? delivery/evidence/EV-CID004-integration-d3d14bb.json",
+    "?? delivery/evidence/EV-CID004-integration-d3d14bb.txt"
+  ],
+  "dirtyFlagExplanation": "Tracked source equals the frozen candidate. Any listed untracked delivery/evidence files are concurrent attestations only.",
+  "environment": {
+    "node": "v24.22.1",
+    "npm": "11.9.0",
+    "typescript": "5.9.3",
+    "networkPermission": "Supported additional network permission for integrated local server/child tests; no provider or sandbox calls."
+  },
+  "checks": [
+    {
+      "command": "npm run typecheck:contracts",
+      "exitCode": 0,
+      "result": "passed",
+      "transcript": "/tmp/canvas-contract-final-typecheck.txt",
+      "coverage": "Original identity assertions plus repaired positive transaction/unknown-launch examples and negative empty-transaction/missing-attempt examples."
+    },
+    {
+      "command": "node --test --test-isolation=none --test-reporter=tap tests/contracts/boundaries.test.mjs",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "transcript": "/tmp/canvas-contract-final-focused.txt"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": {
+        "total": 71,
+        "passed": 71,
+        "failed": 0,
+        "skipped": 0
+      },
+      "includes": [
+        "Board/evidence validation",
+        "38-definition catalog validation",
+        "Contract typecheck",
+        "Integrated foundation tests",
+        "Delivery dashboard build"
+      ],
+      "transcript": "/tmp/canvas-contract-final-check.txt"
+    },
+    {
+      "command": "node --input-type=module (independent inline relativePath control-code sweep)",
+      "exitCode": 0,
+      "result": "passed",
+      "controlsRejected": 65,
+      "c1ControlsRejected": 32,
+      "positivePathsAccepted": 3,
+      "transcript": "/tmp/canvas-contract-final-controls.txt"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc -p /tmp/canvas-contract-independent-tsconfig.json",
+      "exitCode": 0,
+      "result": "passed",
+      "coverage": "Independent shape examples cover multi-file edit plus all six SourceOperation variants, unknown native launch without a session, preallocated native launch, and four expected type errors. Compile-time representability only; the examples do not execute transactions.",
+      "transcript": "/tmp/canvas-contract-independent-types.txt"
+    },
+    {
+      "command": "Read-only protocol/interface review of repaired diff",
+      "result": "passed",
+      "coverage": "One workspace Y.Doc commit envelope; logical-request hashing and receipt lookup before stale epoch/version/expiry checks after current authorization; RunService preallocation; explicit provider capability flags."
+    }
+  ],
+  "bugsVerified": [
+    {
+      "bugId": "BUG-014",
+      "regressionScenario": "regression:BUG-014",
+      "verifier": "Q",
+      "verifiedCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "result": "passed",
+      "evidence": [
+        "npm run typecheck:contracts",
+        "Independent multi-file/all-six-operation type fixture"
+      ],
+      "observation": "SourceTransaction accepts a nonempty ordered operation tuple, including a multi-file text edit and explicit create/rename/delete/mode/binary operations. Empty transactions and zero-file edits remain type errors. Docs specify one workspace Y.Doc, one authoritative commit update/envelope, pre-transaction structural checks, and all-or-nothing publication. This proves representability and stated protocol, not storage atomicity."
+    },
+    {
+      "bugId": "BUG-015",
+      "regressionScenario": "regression:BUG-015",
+      "verifier": "Q",
+      "verifiedCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "result": "passed",
+      "evidence": [
+        "npm run typecheck:contracts",
+        "Independent unknown-launch/preallocated-ID type fixture"
+      ],
+      "observation": "RunService defines durable attempt allocation before native launch. ProviderAdapter.start requires attemptId and ProviderLaunchOutcome preserves it for started/unknown results with nullable session on unknown. Missing launch/result attempt IDs remain type errors. Explicit capability flags and inspection-only reconciliation match the documentation. This proves interface shape, not actual native recovery."
+    },
+    {
+      "bugId": "BUG-016",
+      "regressionScenario": "regression:BUG-016",
+      "verifier": "Q",
+      "verifiedCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "result": "passed",
+      "evidence": [
+        "Focused logical-path regression test",
+        "Independent sweep of all 65 C0/C1 control code points"
+      ],
+      "observation": "The Unicode Cc guard rejects U+0085 and U+009F and all other C0/C1 controls; three ordinary/Unicode NFC path controls remain accepted. Host filesystem containment is outside this pure-helper check."
+    }
+  ],
+  "priorVerificationDisposition": {
+    "path": "/tmp/canvas-contract-verification.json",
+    "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be",
+    "testedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+    "preservedUnmodified": true,
+    "disposition": "Retained only as evidence that the original limited helper/type examples passed. Its no-blocking-contradiction/packet-approval conclusion was incomplete and is superseded by the independent BUG-014..016 findings and this repaired-candidate verification. It must not be used as gate approval."
+  },
+  "originalFailurePreservation": {
+    "record": "delivery/evidence/EV-CID004-contract-gap-before.json",
+    "commit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+    "result": "failed",
+    "exitCode": 2,
+    "sourceDirty": true,
+    "meaning": "New positive type examples against the original contract failed as expected; their untracked fixture status is explicitly recorded. Original failure artifact digest rechecked."
+  },
+  "unexpectedFailuresThisVerification": [],
+  "productScenariosVerified": [],
+  "liveGatesPassed": [],
+  "limitations": [
+    "Feature approval is for the repaired contract/helper scope only. No server, durable source commit, native launch, recovery, authorization or isolation implementation has been accepted.",
+    "Strict TypeScript examples establish representability and rejection of specified shapes; runtime validation and concurrency behavior require their architecture proofs.",
+    "Browser not rerun because the UI is unchanged and the assignment excluded it.",
+    "Focused tests overlap the 71 integrated tests; counts are not additive acceptance coverage.",
+    "No source, canonical board or external service was changed by Q; reports and independent cases were written only under /tmp."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-contract-final-typecheck.txt",
+      "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073",
+      "bytes": 83
+    },
+    {
+      "path": "/tmp/canvas-contract-final-focused.txt",
+      "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2",
+      "bytes": 1271
+    },
+    {
+      "path": "/tmp/canvas-contract-final-check.txt",
+      "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914",
+      "bytes": 6802
+    },
+    {
+      "path": "/tmp/canvas-contract-final-controls.txt",
+      "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256",
+      "bytes": 186
+    },
+    {
+      "path": "/tmp/canvas-contract-independent-typecases.ts",
+      "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8",
+      "bytes": 2131
+    },
+    {
+      "path": "/tmp/canvas-contract-independent-tsconfig.json",
+      "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7",
+      "bytes": 241
+    },
+    {
+      "path": "/tmp/canvas-contract-independent-types.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/canvas-contract-verification.json",
+      "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be",
+      "bytes": 6826
+    },
+    {
+      "path": "/workspace/canvas-ide/delivery/evidence/EV-CID004-contract-gap-before.json",
+      "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053",
+      "bytes": 806
+    },
+    {
+      "path": "/workspace/canvas-ide/delivery/evidence/EV-CID004-contract-gap-before.txt",
+      "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f",
+      "bytes": 540
+    }
+  ]
+}

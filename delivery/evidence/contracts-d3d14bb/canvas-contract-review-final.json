@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "reportType": "independent_contract_review",
+  "reviewerRole": "V",
+  "reviewerAgent": "/root/architecture_review",
+  "cardId": "CID-004",
+  "reviewedCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+  "headAfterReview": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+  "sourceDirty": false,
+  "createdAt": "2026-11-27T17:41:57.996755+00:00",
+  "disposition": "approved",
+  "findings": [],
+  "scope": "Bounded re-review of BUG-014 through BUG-016 and associated source transaction, idempotency, native launch and path contracts; interfaces/specification and local checks only.",
+  "priorReview": {
+    "path": "/tmp/canvas-contract-review-initial.json",
+    "sha256": "878388d2188fc5adde8245d20a4bfbef83a6d7eae390ae1c2ca8191f2e5c1735",
+    "reviewedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+    "disposition": "request_changes"
+  },
+  "bugsReviewed": [
+    {
+      "id": "BUG-014",
+      "disposition": "review_approved",
+      "assessment": "Nonempty ordered SourceTransaction now represents CRDT edits and create/rename/delete/mode/binary operations. One workspace Y.Doc and one authoritative commit envelope define atomic publication. Ordinary CRDT edits do not require exact file versions; structural preconditions use pre-transaction state and validate the final manifest. Authenticated logical-operation receipt lookup precedes new-operation fencing, review expiry and version checks; server fencing is excluded from the stable request hash.",
+      "evidence": "Source/document review, positive edit-plus-rename type example, negative empty-transaction type example; no durable transaction executed."
+    },
+    {
+      "id": "BUG-015",
+      "disposition": "review_approved",
+      "assessment": "RunService persists attempt identity and intent before native launch. ProviderAdapter.start requires a preallocated AttemptId and returns started or unknown with the same durable identity and a nullable native session for unknown. Explicit inspect/cancel/approvals/resume capabilities are present. Reconciliation remains inspection of existing native state, without new launch or prompt as a probe.",
+      "evidence": "Source/document review, positive unknown-without-session type example, negative native-start-without-attempt type example; no provider lifecycle executed."
+    },
+    {
+      "id": "BUG-016",
+      "disposition": "review_approved",
+      "assessment": "relativePath now rejects Unicode Cc characters, including the reproduced U+0085 and U+009F cases. Both are in the executable negative cases; valid NFC Unicode paths remain accepted.",
+      "evidence": "Executed local boundary test and inspected regex change; no host containment or tenant security implied."
+    }
+  ],
+  "checks": [
+    {
+      "command": "git rev-parse HEAD\ngit status --short --branch\ngit diff 473ec891971a6c2466b6905d680dcf5455bf908e..d3d14bb10833f121382f5295e25aacc94b002d3a -- docs/architecture-contracts.md packages/contracts/src/index.ts packages/contracts/type-tests/identities.ts tests/contracts/boundaries.test.mjs",
+      "result": "completed",
+      "exitCode": 0,
+      "toolOutputChunk": "9384bd",
+      "observation": "Exact frozen candidate initially clean; repaired interface/document changes inspected."
+    },
+    {
+      "command": "npm run typecheck:contracts\nnode --test --test-isolation=none tests/contracts/boundaries.test.mjs",
+      "result": "passed",
+      "exitCode": 0,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "toolOutputChunk": "d7c5f6",
+      "environment": {
+        "node": "v24.22.1",
+        "typescript": "5.9.3"
+      },
+      "boundary": "Local TypeScript compiler including positive and expected-error type examples; pure local scope/role/path/lifecycle helper tests."
+    },
+    {
+      "command": "Read packages/contracts/type-tests/transactions.ts and inspect final commit file inventory",
+      "result": "completed",
+      "exitCode": 0,
+      "toolOutputChunk": "e35f88",
+      "observation": "New transaction and unknown-launch type examples are included by the existing tsconfig glob; root check script invokes the contract typecheck."
+    }
+  ],
+  "reviewedFileHashes": {
+    "docs/architecture-contracts.md": "8efb1e64dc03a1cc12cee12757f8a5f579d2700dbdb9b2678100e2390bb61e2c",
+    "packages/contracts/src/index.ts": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+    "packages/contracts/tsconfig.json": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+    "packages/contracts/type-tests/identities.ts": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+    "packages/contracts/type-tests/transactions.ts": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+    "tests/contracts/boundaries.test.mjs": "f1e1dbe91a54df01c64b00ad111a54ec655fab2630ec88d15df06b1d662b09b8",
+    "package.json": "55faf3c23eadd77ebd8f4d5a8cf4786a3425d2ac39eba181036b8d52a86f97bd"
+  },
+  "acceptedContractBoundaries": [
+    "Source, execution, context, provider session and attempt identities remain distinct branded types.",
+    "All adapters receive explicit authorized context/scope/target identities; brands and equality helpers are not server authentication.",
+    "Cross-workspace context within one room retains source provenance and requires independent source-read and target-run authorization; cross-room/tenant context remains rejected in v1.",
+    "Native provider harnesses supply lifecycle behavior; the platform controller adds durable identity, events, approval routing and reconciliation without a new agent reasoning loop.",
+    "Terminal generation/lease fencing, source writer mediation and Theia routing remain explicit architecture proof requirements."
+  ],
+  "limitations": [
+    "Approval is for the specification/interface increment, not an implementation of transactions, collaboration or providers.",
+    "Independent Q verification and lead-owned evidence attachment, bug closure and card advancement are separate.",
+    "ARCH-01 must still build real Theia backends; ARCH-02 must prove every supported source writer and commit-wide publication; ARCH-03 must prove persistence/recovery; ARCH-04 must prove patch concurrency and retry behavior.",
+    "No actual source commit, CRDT integration, atomic patch acceptance, server authorization, terminal capture, runtime isolation or headless provider lifecycle was executed by these tests.",
+    "Live E2B/Claude/Codex acceptance remains deferred; G0 and product acceptance remain unverified.",
+    "No source or board edits performed by reviewer."
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "cardId": "CID-004",
+  "verifier": "Q",
+  "testedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+  "verifiedAt": "2026-11-27T17:35:40.816670+00:00",
+  "result": "passed",
+  "scope": "Independent contract-definition, pure-helper, and integrated foundation verification. No runtime implementation acceptance.",
+  "sourceDirty": false,
+  "worktreeDirty": true,
+  "gitStatusAtCompletion": [
+    "?? delivery/evidence/EV-CID004-integration-473ec89.json",
+    "?? delivery/evidence/EV-CID004-integration-473ec89.txt"
+  ],
+  "dirtyFlagExplanation": "All tracked source is identical to the frozen commit. Any listed untracked delivery/evidence files are concurrent attestation artifacts only.",
+  "environment": {
+    "node": "v24.22.1",
+    "npm": "11.9.0",
+    "typescript": "5.9.3",
+    "networkPermission": "Supported additional network permission used for integrated local server/child operations. No provider/sandbox calls."
+  },
+  "checks": [
+    {
+      "command": "npm run typecheck:contracts",
+      "exitCode": 0,
+      "result": "passed",
+      "assertions": [
+        "Strict TypeScript no-emit compilation",
+        "Expected-error identity separation and required adapter input examples compile as intended"
+      ],
+      "transcript": "/tmp/canvas-contract-typecheck.txt"
+    },
+    {
+      "command": "node --test --test-isolation=none --test-reporter=tap tests/contracts/boundaries.test.mjs",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "transcript": "/tmp/canvas-contract-focused.txt"
+    },
+    {
+      "command": "npm run check",
+      "exitCode": 0,
+      "result": "passed",
+      "tests": {
+        "total": 71,
+        "passed": 71,
+        "failed": 0,
+        "skipped": 0
+      },
+      "includes": [
+        "Board and evidence digest validation: 51 cards, 10 gates",
+        "Catalog validation: 38 definitions, no product scenarios verified",
+        "Contract typecheck",
+        "Integrated local tests",
+        "Delivery dashboard build"
+      ],
+      "transcript": "/tmp/canvas-contract-check.txt",
+      "note": "Focused five helper tests are included in the 71 total; these are not additive coverage counts."
+    },
+    {
+      "command": "Independent read-only comparison of docs/architecture-contracts.md against exported interfaces and helper behavior",
+      "result": "passed",
+      "findings": []
+    }
+  ],
+  "reviewedBoundaries": [
+    {
+      "area": "Identity and scope",
+      "observation": "Distinct branded source, execution, context, provider-session and attempt identities; explicit scope/target; same-room context provenance remains distinct from same-workspace authority. Types do not authenticate wire input."
+    },
+    {
+      "area": "Durability",
+      "observation": "SavedAcknowledgment only denotes committed source; checkpoint contract denotes a published immutable manifest. Transaction, fencing and outbox requirements are documented as implementation obligations, not as behavior proved by helpers."
+    },
+    {
+      "area": "Patch acceptance",
+      "observation": "Immutable proposal identity/hash, review versions/destination occupancy, explicit review ID and mutation idempotency align with all-or-nothing acceptance requirements. Concurrency/storage enforcement remains a later proof."
+    },
+    {
+      "area": "Lifecycle",
+      "observation": "Ordinary transitions preserve terminal/unknown outcomes; explicit reconciliation reports an inspected outcome without authorizing automatic restart. Runtime target, provider session and attempt remain separate."
+    },
+    {
+      "area": "Authorization and paths",
+      "observation": "Capability defaults align with owner/editor/viewer documentation. Pure scope/path checks are expressly insufficient for membership lookup, ownership restrictions, nested-ID resolution, revocation and filesystem containment."
+    }
+  ],
+  "blockingContractContradictions": [],
+  "productScenariosVerified": [],
+  "liveGatesPassed": [],
+  "unexpectedFailures": [],
+  "notRun": [
+    "Browser rerun: delivery UI unchanged and omitted as assigned",
+    "Theia install, routing or writer compatibility",
+    "Persistence, crash, patch-concurrency or authorization integration",
+    "Provider-native capability/lifecycle calls",
+    "E2B, tenant isolation, preview security, capacity or beta acceptance"
+  ],
+  "limitations": [
+    "This approves the bounded CID-004 contract packet, not any production server or runtime behavior.",
+    "Types and current helper tests do not perform network schema validation, server membership checks, native filesystem containment or durable transactions.",
+    "Future adapters must satisfy the documented protocols through ARCH-01..08; their existence is not implied by interface compilation.",
+    "No source, canonical board, external service or live gate was changed by this verifier."
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-contract-typecheck.txt",
+      "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073",
+      "bytes": 83
+    },
+    {
+      "path": "/tmp/canvas-contract-focused.txt",
+      "sha256": "4406899e6a24297905dfd9dfe453bd6a3f2c50fa5c20ec0fe7eb722f40305bcb",
+      "bytes": 1271
+    },
+    {
+      "path": "/tmp/canvas-contract-check.txt",
+      "sha256": "6953fc87fda14008a50dd197217d7e34760545e21f0e940be8dd6085a7de69c2",
+      "bytes": 6803
+    }
+  ],
+  "reviewedFiles": [
+    {
+      "path": "/workspace/canvas-ide/docs/architecture-contracts.md",
+      "sha256": "0a15e09588c9ca3ca31ef27b9936b8d34afbe8cb1179090f4f7e95449c3c3bc1",
+      "bytes": 15371
+    },
+    {
+      "path": "/workspace/canvas-ide/packages/contracts/src/index.ts",
+      "sha256": "fb2262bce29b9f791833c3e42ff22d8eaa43e1209f0da1a302f16fc98db2f252",
+      "bytes": 12836
+    },
+    {
+      "path": "/workspace/canvas-ide/packages/contracts/type-tests/identities.ts",
+      "sha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "bytes": 1360
+    },
+    {
+      "path": "/workspace/canvas-ide/packages/contracts/tsconfig.json",
+      "sha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+      "bytes": 291
+    },
+    {
+      "path": "/workspace/canvas-ide/tests/contracts/boundaries.test.mjs",
+      "sha256": "68fb0bafab88f9e5dc4c834d074d7e87bbedabfe3a896a504e9612333d169a2d",
+      "bytes": 2924
+    },
+    {
+      "path": "/workspace/canvas-ide/package.json",
+      "sha256": "55faf3c23eadd77ebd8f4d5a8cf4786a3425d2ac39eba181036b8d52a86f97bd",
+      "bytes": 958
+    },
+    {
+      "path": "/workspace/canvas-ide/package-lock.json",
+      "sha256": "0f832f18b1a75e33237aa53aa71faedbe7d2a28679d4a095884d86fa104daad4",
+      "bytes": 2269
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+
+> canvas-ide@0.1.0 check
+> npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build
+
+
+> canvas-ide@0.1.0 board:validate
+> node scripts/board.mjs validate
+
+Board valid: 51 cards, 10 gates. Evidence digests verified. This is delivery-policy validation, not product acceptance.
+
+> canvas-ide@0.1.0 eval:catalog
+> node evals/validate-catalog.mjs
+
+{
+  "valid": true,
+  "scope": "catalog_structure_only",
+  "scenarioCount": 38,
+  "productScenariosVerified": [],
+  "errors": []
+}
+
+> canvas-ide@0.1.0 typecheck:contracts
+> tsc -p packages/contracts/tsconfig.json
+
+
+> canvas-ide@0.1.0 test
+> node --test --test-isolation=none tests/*.test.mjs tests/contracts/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs
+
+✔ serves the configured board unchanged with no-store and defensive headers (14.651564ms)
+✔ only allowlisted static assets are served; traversal cannot reveal repository files (7.405869ms)
+✔ mutation methods are rejected and leave canonical bytes unchanged (3.016958ms)
+✔ missing or malformed board returns an unavailable state without path disclosure (3.545225ms)
+✔ server options require valid ports and an explicit board path (0.339543ms)
+✔ versioned catalog covers all 8 architecture and 30 platform definitions without execution claims (1.22508ms)
+✔ missing and duplicate scenarios are rejected (1.16467ms)
+✔ definitions cannot masquerade as passed execution evidence (1.809164ms)
+✔ negative controls and independent evidence requirements cannot be removed (0.801171ms)
+✔ live runtime and provider requirements cannot silently disappear (0.938598ms)
+✔ malformed catalog data is rejected without throwing (1.632756ms)
+✔ known-good reference passes the independent fixture oracle (46.273306ms)
+✔ task baseline preserves JSON but is correctly rejected for absent CSV behavior (1.247936ms)
+✔ oracle rejects a candidate that bypasses export authorization (0.834641ms)
+✔ oracle rejects a candidate that ignores filters (35.824941ms)
+✔ oracle rejects malformed escaping (58.510142ms)
+✔ oracle rejects eager buffering even when returned CSV bytes are otherwise correct (36.911693ms)
+✔ valid quoted header fields remain acceptable under the task contract (76.766332ms)
+✔ valid streaming can split the header across chunks before reading records (47.77216ms)
+✔ oracle rejects imposing read permission on a user authorized to export (58.351473ms)
+✔ oracle rejects consuming records between partial header chunks (57.397481ms)
+✔ independent parser accepts quoted newlines and rejects ambiguous malformed CSV (0.3773ms)
+✔ health is available without authentication (0.126731ms)
+✔ listing requires authentication and read permission (0.057587ms)
+✔ listing retains filtering, ordering, and pagination (0.100101ms)
+✔ query validation and unknown routes return explicit errors (0.070156ms)
+✔ a request cannot inherit a workspace from current browser focus (0.336087ms)
+✔ cross-workspace context can retain provenance within a room without retargeting execution (0.061874ms)
+✔ viewer access never grants execution, mutation or approval; editor cannot manage secrets (0.06627ms)
+✔ logical paths reject traversal, platform ambiguity, control characters and Git internals (0.490261ms)
+✔ run completion or unknown outcome cannot trigger automatic re-execution (0.150166ms)
+✔ canonical board has complete references and an honest initial release state (12.149975ms)
+✔ valid independently reviewed integrated increment is accepted (0.303458ms)
+✔ does not mutate the source board when transitioning (0.329898ms)
+✔ rejects stale concurrent board updates (0.095675ms)
+✔ only the lead can change canonical delivery state (0.049314ms)
+✔ cannot skip review and verification (0.100031ms)
+✔ unverified prerequisites block dependent work (0.107713ms)
+✔ reports missing references (0.049184ms)
+✔ unbounded assignments cannot become active work (0.040551ms)
+✔ reports dependency cycles (0.075204ms)
+✔ rejects self review and verification (0.074563ms)
+✔ rejects completion without review and verifier evidence (0.267905ms)
+✔ cannot attach another cards evidence (0.15913ms)
+✔ requires exact integrated-revision acceptance evidence (0.152881ms)
+✔ different reviewed and verified revisions invalidate approval (0.090346ms)
+✔ dirty source cannot qualify as committed evidence (0.077236ms)
+✔ mocked provider cannot satisfy a live boundary (0.134433ms)
+✔ failed acceptance cannot be retried away in evidence (0.132009ms)
+✔ blocked state preserves the workflow position and requires a next action (0.136396ms)
+✔ work-in-progress limits are enforced (0.059159ms)
+✔ an open critical defect stops new implementation (0.086531ms)
+✔ a gate cannot pass merely because it has a label (0.132541ms)
+✔ rejects unsafe evidence artifact paths (0.136786ms)
+✔ evidence artifacts are checked for existence, corruption and symlink escape (2.796615ms)
+✔ invalid top-level data gives useful errors instead of crashing (0.076776ms)
+✔ status summary distinguishes blocked cards from completed ones (0.180963ms)
+✔ BUG-002: any discarded bytes are reported, including a chunk crossing the limit (0.202536ms)
+✔ BUG-009: output directory symlinks cannot redirect evidence outside the repository (1.473135ms)
+✔ positive control: a consistent reviewed, verified, integrated increment remains valid (0.280224ms)
+✔ BUG-002: passed evidence cannot contain a nonzero exit code (0.174904ms)
+✔ BUG-002: truncated output cannot qualify as complete passing evidence (0.138149ms)
+✔ BUG-003: an unclassified same-revision failure cannot be retried away (0.180703ms)
+✔ BUG-003: omitting a known failed record from attachments cannot hide it (0.081773ms)
+✔ BUG-004: mock acceptance plus an unrelated live heartbeat does not satisfy live acceptance (0.15237ms)
+✔ BUG-005: arbitrary unreviewed integrated source cannot reuse approvals from another revision (0.173111ms)
+✔ BUG-006: critical bug closure requires registered independent verification tied to fix evidence (0.147523ms)
+✔ BUG-007: omitted or empty gate checks cannot pass vacuously (0.273033ms)
+✔ BUG-003: a failed run remains visible after independent classified verification (0.191389ms)
+✔ BUG-006: fix-matching independent bug verification is accepted, stale proof is not (0.143998ms)
+✔ a duplicate bug cannot discard severity or its blocked dependency (0.091278ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 554.291205
+
+> canvas-ide@0.1.0 build
+> node scripts/build.mjs
+
+Delivery UI built in dist/delivery. This is the delivery dashboard, not the IDE product build.

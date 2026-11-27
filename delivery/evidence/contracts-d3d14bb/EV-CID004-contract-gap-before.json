@@ -1,0 +1,30 @@
+{
+  "id": "EV-CID004-contract-gap-before",
+  "cardId": "CID-004",
+  "actor": "F",
+  "kind": "check",
+  "commit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+  "checks": [
+    "acceptance:CID-004"
+  ],
+  "command": "\"npm\" \"run\" \"typecheck:contracts\"",
+  "result": "failed",
+  "exitCode": 2,
+  "signal": null,
+  "boundary": "local",
+  "liveBoundaries": [],
+  "environment": "linux/x64; Node v24.22.1",
+  "sourceDirty": true,
+  "sourceChanges": [
+    "?? packages/contracts/type-tests/transactions.ts"
+  ],
+  "startedAt": "2026-11-27T17:37:45.500Z",
+  "finishedAt": "2026-11-27T17:37:46.155Z",
+  "truncated": false,
+  "artifacts": [
+    {
+      "path": "delivery/evidence/EV-CID004-contract-gap-before.txt",
+      "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+    }
+  ]
+}

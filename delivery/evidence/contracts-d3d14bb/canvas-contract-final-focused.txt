@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a request cannot inherit a workspace from current browser focus
+ok 1 - a request cannot inherit a workspace from current browser focus
+  ---
+  duration_ms: 1.090698
+  type: 'test'
+  ...
+# Subtest: cross-workspace context can retain provenance within a room without retargeting execution
+ok 2 - cross-workspace context can retain provenance within a room without retargeting execution
+  ---
+  duration_ms: 0.190158
+  type: 'test'
+  ...
+# Subtest: viewer access never grants execution, mutation or approval; editor cannot manage secrets
+ok 3 - viewer access never grants execution, mutation or approval; editor cannot manage secrets
+  ---
+  duration_ms: 0.148925
+  type: 'test'
+  ...
+# Subtest: logical paths reject traversal, platform ambiguity, control characters and Git internals
+ok 4 - logical paths reject traversal, platform ambiguity, control characters and Git internals
+  ---
+  duration_ms: 0.560888
+  type: 'test'
+  ...
+# Subtest: run completion or unknown outcome cannot trigger automatic re-execution
+ok 5 - run completion or unknown outcome cannot trigger automatic re-execution
+  ---
+  duration_ms: 0.194204
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 81.598444

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 16,
+  "revision": 22,
   "metadata": {
-    "title": "Canvas IDE \u00b7 Delivery",
+    "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T17:28:01.013Z",
+    "updatedAt": "2026-11-27T17:43:30.564Z",
     "releaseState": "not_ready",
-    "summary": "Three foundation increments accepted with independent review and verification. Local architecture work is next; live E2B/Claude/Codex acceptance remains deferred by the user.",
+    "summary": "Four foundation increments accepted. Real Theia workspace routing proof is next; live E2B/Claude/Codex acceptance remains deferred by the user.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -86,61 +86,61 @@
     {
       "id": "S0",
       "title": "Foundation and architecture proofs",
-      "weeks": "1\u20132",
+      "weeks": "1–2",
       "gateId": "G0"
     },
     {
       "id": "S1",
       "title": "Private rooms and shared canvas",
-      "weeks": "3\u20134",
+      "weeks": "3–4",
       "gateId": "G1"
     },
     {
       "id": "S2",
       "title": "Durable collaborative IDE",
-      "weeks": "5\u20136",
+      "weeks": "5–6",
       "gateId": "G2"
     },
     {
       "id": "S3",
       "title": "Controlled execution",
-      "weeks": "7\u20138",
+      "weeks": "7–8",
       "gateId": "G3"
     },
     {
       "id": "S4",
       "title": "Agents and explicit context",
-      "weeks": "9\u201310",
+      "weeks": "9–10",
       "gateId": "G4"
     },
     {
       "id": "S5",
       "title": "Reviewed contributions",
-      "weeks": "11\u201312",
+      "weeks": "11–12",
       "gateId": "G5"
     },
     {
       "id": "S6",
       "title": "Integrated feature delivery",
-      "weeks": "13\u201314",
+      "weeks": "13–14",
       "gateId": "G6"
     },
     {
       "id": "S7",
       "title": "Qualification",
-      "weeks": "15\u201316",
+      "weeks": "15–16",
       "gateId": "G7"
     },
     {
       "id": "S8",
       "title": "Pilot onboarding",
-      "weeks": "17\u201318",
+      "weeks": "17–18",
       "gateId": "G8"
     },
     {
       "id": "S9",
       "title": "Pilot outcomes",
-      "weeks": "19\u201320",
+      "weeks": "19–20",
       "gateId": "G9"
     }
   ],
@@ -304,11 +304,16 @@
         "CID-002",
         "CID-003"
       ],
-      "status": "building",
+      "status": "done",
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
-      "evidence": [],
+      "evidence": [
+        "EV-CID004-review-d3d14bb",
+        "EV-CID004-verification-d3d14bb",
+        "EV-CID004-integration-d3d14bb",
+        "EV-CID004-contract-gap-before"
+      ],
       "type": "feature",
       "description": "Specify distinct source, execution, context, provider-session and attempt identities.",
       "priority": "P0",
@@ -328,10 +333,20 @@
         "package-lock.json"
       ],
       "blocked": null,
-      "review": null,
-      "verification": null,
-      "integratedCommit": null,
-      "nextAction": "Complete proof and attach independent evidence."
+      "review": {
+        "actor": "V",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "decision": "approved",
+        "evidenceId": "EV-CID004-review-d3d14bb"
+      },
+      "verification": {
+        "actor": "Q",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "result": "passed",
+        "evidenceId": "EV-CID004-verification-d3d14bb"
+      },
+      "integratedCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "nextAction": "Contract v1 accepted; implement architecture proofs against these boundaries."
     },
     {
       "id": "ARCH-01",
@@ -341,7 +356,7 @@
       "dependsOn": [
         "CID-004"
       ],
-      "status": "backlog",
+      "status": "building",
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
@@ -357,7 +372,12 @@
         "acceptance:ARCH-01"
       ],
       "liveRequirements": [],
-      "scope": [],
+      "scope": [
+        "apps/theia",
+        "proofs/workspace-routing",
+        "scripts/proofs",
+        "docs/proofs/ARCH-01.md"
+      ],
       "blocked": null,
       "review": null,
       "verification": null,
@@ -2607,7 +2627,7 @@
       "title": "Source contract cannot represent an atomic structural batch",
       "severity": "S1",
       "owner": "F",
-      "status": "fixing",
+      "status": "closed",
       "affectedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
       "sourceUncommitted": false,
       "environment": "Independent contract review; TypeScript5.9.3 / Node24.22.1",
@@ -2620,20 +2640,27 @@
         "delivery/evidence/EV-CID004-contract-gap-before.txt",
         "delivery/evidence/contract-review-initial-473ec89.json"
       ],
-      "evidence": [],
+      "evidence": [
+        "EV-BUG-014-verification-d3d14bb"
+      ],
       "blocks": [
         "CID-004"
       ],
       "regressionScenario": "regression:BUG-014",
-      "fixCommit": null,
-      "verification": null
+      "fixCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "verification": {
+        "actor": "Q",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "result": "passed",
+        "evidenceId": "EV-BUG-014-verification-d3d14bb"
+      }
     },
     {
       "id": "BUG-015",
       "title": "Unknown native launch loses durable attempt receipt",
       "severity": "S1",
       "owner": "F",
-      "status": "fixing",
+      "status": "closed",
       "affectedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
       "sourceUncommitted": false,
       "environment": "Independent contract review; TypeScript5.9.3 / Node24.22.1",
@@ -2646,20 +2673,27 @@
         "delivery/evidence/EV-CID004-contract-gap-before.txt",
         "delivery/evidence/contract-review-initial-473ec89.json"
       ],
-      "evidence": [],
+      "evidence": [
+        "EV-BUG-015-verification-d3d14bb"
+      ],
       "blocks": [
         "CID-004"
       ],
       "regressionScenario": "regression:BUG-015",
-      "fixCommit": null,
-      "verification": null
+      "fixCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "verification": {
+        "actor": "Q",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "result": "passed",
+        "evidenceId": "EV-BUG-015-verification-d3d14bb"
+      }
     },
     {
       "id": "BUG-016",
       "title": "Logical path guard accepts C1 control characters",
       "severity": "S2",
       "owner": "F",
-      "status": "fixing",
+      "status": "closed",
       "affectedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
       "sourceUncommitted": false,
       "environment": "Independent contract review; TypeScript5.9.3 / Node24.22.1",
@@ -2671,13 +2705,20 @@
       "failureArtifacts": [
         "delivery/evidence/contract-review-initial-473ec89.json"
       ],
-      "evidence": [],
+      "evidence": [
+        "EV-BUG-016-verification-d3d14bb"
+      ],
       "blocks": [
         "CID-004"
       ],
       "regressionScenario": "regression:BUG-016",
-      "fixCommit": null,
-      "verification": null
+      "fixCommit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "verification": {
+        "actor": "Q",
+        "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+        "result": "passed",
+        "evidenceId": "EV-BUG-016-verification-d3d14bb"
+      }
     }
   ],
   "evidence": [
@@ -3835,6 +3876,418 @@
           "sha256": "2426519e492b099dd3b10d6710b190a7e4157520edbe6492040b6cd3119c629d"
         }
       ]
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "acceptance:CID-004"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-CID004-review-d3d14bb",
+      "kind": "review",
+      "actor": "V"
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "acceptance:CID-004"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-CID004-verification-d3d14bb",
+      "kind": "verification",
+      "actor": "Q"
+    },
+    {
+      "id": "EV-CID004-integration-d3d14bb",
+      "cardId": "CID-004",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "acceptance:CID-004"
+      ],
+      "command": "\"npm\" \"run\" \"check\"",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "linux/x64; Node v24.22.1",
+      "sourceDirty": false,
+      "sourceChanges": [],
+      "startedAt": "2026-11-27T17:41:03.949Z",
+      "finishedAt": "2026-11-27T17:41:05.653Z",
+      "truncated": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID004-integration-d3d14bb.txt",
+          "sha256": "772c3839b48231f021f5e70c45517d62ca2b696188d237c3a66d723995e7e68c"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID004-contract-gap-before",
+      "cardId": "CID-004",
+      "actor": "F",
+      "kind": "check",
+      "commit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+      "checks": [
+        "acceptance:CID-004"
+      ],
+      "command": "\"npm\" \"run\" \"typecheck:contracts\"",
+      "result": "failed",
+      "exitCode": 2,
+      "signal": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "linux/x64; Node v24.22.1",
+      "sourceDirty": true,
+      "sourceChanges": [
+        "?? packages/contracts/type-tests/transactions.ts"
+      ],
+      "startedAt": "2026-11-27T17:37:45.500Z",
+      "finishedAt": "2026-11-27T17:37:46.155Z",
+      "truncated": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "resolution": {
+        "classification": "fixed",
+        "actor": "Q",
+        "reason": "Explicit transaction and ambiguous-launch shapes now compile; independent type fixtures and review confirm protocol repairs. Original failed evidence retained.",
+        "evidenceId": "EV-CID004-verification-d3d14bb"
+      }
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "regression:BUG-014"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-BUG-014-verification-d3d14bb",
+      "bugId": "BUG-014",
+      "kind": "verification",
+      "actor": "Q"
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "regression:BUG-015"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-BUG-015-verification-d3d14bb",
+      "bugId": "BUG-015",
+      "kind": "verification",
+      "actor": "Q"
+    },
+    {
+      "cardId": "CID-004",
+      "commit": "d3d14bb10833f121382f5295e25aacc94b002d3a",
+      "checks": [
+        "regression:BUG-016"
+      ],
+      "command": "Independent contract review; TypeScript checks, focused and integrated Node tests; exact commands in reports",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; contract/fixture verification only",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification-final.json",
+          "sha256": "a55b3f7c6ef7f85ccd194a4c6db48f7f2da50ebb704fd719431cd0660f454466"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-review-final.json",
+          "sha256": "282ec0e93c2ec41a09cd05b1f81d8d24c76a478242029946634022675c460301"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-typecheck.txt",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-focused.txt",
+          "sha256": "0b9ca45e0ff8c9154486969b92c344f0cae7a8965fcfe658f31e890ca18bdca2"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-check.txt",
+          "sha256": "6a261a142b03313c1bcead4cc33f2c5e5785cdafc5a005c7037b82659a2b4914"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-final-controls.txt",
+          "sha256": "0454d357ce8dfead2b4678c599c5199678f8754c38aa3222a4065d751d743256"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-typecases.ts",
+          "sha256": "52b2b197488352aebeafca2dc26f70e79d8aa9c97747ce0cea9d3d72e2c83ad8"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-tsconfig.json",
+          "sha256": "c41b9bb225777d35859afb8fed4ad4dc7f430d30a65517808d2065431a063ec7"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-independent-types.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/canvas-contract-verification.json",
+          "sha256": "4483d3fcd776e47add226187134de66133986e6716eea88b05ec7a42c23ee7be"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.json",
+          "sha256": "a2f3d76bc69508b5a0c494cba9dd2714ddbec91dc24af7411fa730f8291b1053"
+        },
+        {
+          "path": "delivery/evidence/contracts-d3d14bb/EV-CID004-contract-gap-before.txt",
+          "sha256": "d8e45b970b0d539f7a153f8d6156517589b952aa66a1659a58e79a5770c8835f"
+        }
+      ],
+      "id": "EV-BUG-016-verification-d3d14bb",
+      "bugId": "BUG-016",
+      "kind": "verification",
+      "actor": "Q"
     }
   ],
   "history": [
@@ -3961,6 +4414,54 @@
       "from": "ready",
       "to": "building",
       "reason": "Lead implements versioned source/runtime interfaces; V reviews and Q verifies."
+    },
+    {
+      "at": "2026-11-27T17:43:30.553Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "building",
+      "to": "review",
+      "reason": "Exact d3d14bb contract candidate approved and independently verified; failed type-representability regression explicitly resolved."
+    },
+    {
+      "at": "2026-11-27T17:43:30.558Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "review",
+      "to": "verification",
+      "reason": "Exact d3d14bb contract candidate approved and independently verified; failed type-representability regression explicitly resolved."
+    },
+    {
+      "at": "2026-11-27T17:43:30.559Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "verification",
+      "to": "ready_to_merge",
+      "reason": "Exact d3d14bb contract candidate approved and independently verified; failed type-representability regression explicitly resolved."
+    },
+    {
+      "at": "2026-11-27T17:43:30.561Z",
+      "actor": "L",
+      "id": "CID-004",
+      "from": "ready_to_merge",
+      "to": "done",
+      "reason": "Exact d3d14bb contract candidate approved and independently verified; failed type-representability regression explicitly resolved."
+    },
+    {
+      "at": "2026-11-27T17:43:30.564Z",
+      "actor": "L",
+      "id": "ARCH-01",
+      "from": "backlog",
+      "to": "ready",
+      "reason": "CID004 accepted; IDE builder assigned real two-backend Theia routing proof. Docker support observed; no live provider boundary required."
+    },
+    {
+      "at": "2026-11-27T17:43:30.564Z",
+      "actor": "L",
+      "id": "ARCH-01",
+      "from": "ready",
+      "to": "building",
+      "reason": "CID004 accepted; IDE builder assigned real two-backend Theia routing proof. Docker support observed; no live provider boundary required."
     }
   ]
 }

@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "boundary": "Actual native StandaloneEditor/TextModel/ViewModel and exact Theia property classes/adapter install. Controlled session and Theia wrapper, no source HTTP/DB/IDE integration, no native undo command claim.",
+  "modelPath": "/tmp/canvas-arch02-bug053-independent/after/packages/theia-source/src/browser/model.js",
+  "nativePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/main/browser/text-editor-main.js",
+  "hashes": {
+    "model": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d",
+    "nativeProperties": "268412d10ba243baa74c6c8f3da9e126ea85df3f7471adf70884ac51267da424",
+    "entry": "6a1acd9d3d3a2d9857e316e8faaf60aed8f0364ca79711e42bef8b0e79c49b97",
+    "publication": "3584eefe6350a2b6ad1801ddea320fdb4c968599abef6c1b72ceb5c7467cc26b",
+    "patchManifest": "5e0252f190fe0ea395118a0359311083872e146fc64ef158900552545a6b77d8"
+  },
+  "results": [
+    {
+      "scenario": "shrink",
+      "before": "single base\nlocal history abc\n",
+      "after": "single base\n",
+      "text": "single base\n",
+      "lines": 2,
+      "selectionWrites": 1,
+      "selections": [
+        {
+          "startLineNumber": 2,
+          "startColumn": 1,
+          "endLineNumber": 2,
+          "endColumn": 1,
+          "selectionStartLineNumber": 2,
+          "selectionStartColumn": 1,
+          "positionLineNumber": 2,
+          "positionColumn": 1
+        }
+      ],
+      "visibleRanges": [
+        [
+          {
+            "startLineNumber": 1,
+            "startColumn": 1,
+            "endLineNumber": 2,
+            "endColumn": 1
+          }
+        ]
+      ],
+      "observed": [
+        {
+          "index": 0,
+          "lines": 2,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "lines": 2,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "result": "passed"
+    },
+    {
+      "scenario": "grow",
+      "before": "single base\n",
+      "after": "single base\nlocal history abc\n",
+      "text": "single base\nlocal history abc\n",
+      "lines": 3,
+      "selectionWrites": 1,
+      "selections": [
+        {
+          "startLineNumber": 3,
+          "startColumn": 1,
+          "endLineNumber": 3,
+          "endColumn": 1,
+          "selectionStartLineNumber": 3,
+          "selectionStartColumn": 1,
+          "positionLineNumber": 3,
+          "positionColumn": 1
+        }
+      ],
+      "visibleRanges": [
+        [
+          {
+            "startLineNumber": 1,
+            "startColumn": 1,
+            "endLineNumber": 3,
+            "endColumn": 1
+          }
+        ]
+      ],
+      "observed": [
+        {
+          "index": 0,
+          "lines": 3,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 3,
+              "endColumn": 1
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "lines": 3,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 3,
+              "endColumn": 1
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "result": "passed"
+    },
+    {
+      "scenario": "two-editors",
+      "before": "single base\nlocal history abc\n",
+      "after": "single base\n",
+      "text": "single base\n",
+      "lines": 2,
+      "selectionWrites": 2,
+      "selections": [
+        {
+          "startLineNumber": 2,
+          "startColumn": 1,
+          "endLineNumber": 2,
+          "endColumn": 1,
+          "selectionStartLineNumber": 2,
+          "selectionStartColumn": 1,
+          "positionLineNumber": 2,
+          "positionColumn": 1
+        },
+        {
+          "startLineNumber": 2,
+          "startColumn": 1,
+          "endLineNumber": 2,
+          "endColumn": 1,
+          "selectionStartLineNumber": 2,
+          "selectionStartColumn": 1,
+          "positionLineNumber": 2,
+          "positionColumn": 1
+        }
+      ],
+      "visibleRanges": [
+        [
+          {
+            "startLineNumber": 1,
+            "startColumn": 1,
+            "endLineNumber": 2,
+            "endColumn": 1
+          }
+        ],
+        [
+          {
+            "startLineNumber": 1,
+            "startColumn": 1,
+            "endLineNumber": 2,
+            "endColumn": 1
+          }
+        ]
+      ],
+      "observed": [
+        {
+          "index": 0,
+          "lines": 2,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "lines": 2,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "lines": 2,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "lines": 2,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "result": "passed"
+    },
+    {
+      "scenario": "ordinary",
+      "before": "single base\nlocal history abc\n",
+      "after": "single base\n",
+      "text": "single base\n",
+      "lines": 2,
+      "selectionWrites": 1,
+      "selections": [
+        {
+          "startLineNumber": 2,
+          "startColumn": 1,
+          "endLineNumber": 2,
+          "endColumn": 1,
+          "selectionStartLineNumber": 2,
+          "selectionStartColumn": 1,
+          "positionLineNumber": 2,
+          "positionColumn": 1
+        }
+      ],
+      "visibleRanges": [
+        [
+          {
+            "startLineNumber": 1,
+            "startColumn": 1,
+            "endLineNumber": 2,
+            "endColumn": 1
+          }
+        ]
+      ],
+      "observed": [
+        {
+          "index": 0,
+          "lines": 2,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            }
+          ]
+        },
+        {
+          "index": 0,
+          "lines": 2,
+          "range": [
+            {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 2,
+              "endColumn": 1
+            }
+          ]
+        }
+      ],
+      "errors": [],
+      "result": "passed"
+    },
+    {
+      "scenario": "closed-control",
+      "before": "single base\nlocal history abc\n",
+      "after": "single base\n",
+      "text": "single base\n",
+      "lines": 2,
+      "selectionWrites": 0,
+      "selections": [],
+      "visibleRanges": [],
+      "observed": [],
+      "errors": [],
+      "result": "passed"
+    },
+    {
+      "scenario": "rebound-control",
+      "before": "single base\nlocal history abc\n",
+      "after": "single base\n",
+      "text": "single base\n",
+      "lines": 2,
+      "selectionWrites": 0,
+      "selections": [
+        {
+          "startLineNumber": 4,
+          "startColumn": 1,
+          "endLineNumber": 4,
+          "endColumn": 1,
+          "selectionStartLineNumber": 4,
+          "selectionStartColumn": 1,
+          "positionLineNumber": 4,
+          "positionColumn": 1
+        }
+      ],
+      "visibleRanges": [
+        [
+          {
+            "startLineNumber": 1,
+            "startColumn": 1,
+            "endLineNumber": 4,
+            "endColumn": 1
+          }
+        ]
+      ],
+      "boundToReplacement": true,
+      "observed": [],
+      "errors": [],
+      "result": "passed"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

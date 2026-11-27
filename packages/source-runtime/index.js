@@ -1,4 +1,5 @@
 import * as Y from 'yjs';
+export { Y };
 
 export const ROOT_MANIFEST = 'manifest';
 export const ROOT_TOMBSTONES = 'tombstones';
@@ -133,6 +134,9 @@ export function decodeCommitPage(value) {
   if (!sameScope(result.scope, result.headRevision.scope) || result.throughSequence !== result.afterSequence + result.commits.length || result.throughSequence > result.headRevision.sequence || (!result.commits.length && result.throughSequence !== result.headRevision.sequence)) fail('Invalid commit page cursor');
   result.commits.forEach((commit, index) => { if (!sameScope(result.scope, commit.receipt.revision.scope) || commit.receipt.revision.sequence !== result.afterSequence + index + 1) fail('Commit gap or scope mismatch'); });
   unique(result.commits.map(c => c.receipt.operationId)); unique(result.commits.map(c => c.receipt.revision.id));
+  const tail = result.commits.at(-1)?.receipt.revision;
+  if (tail && result.throughSequence === result.headRevision.sequence && canonicalJson(tail) !== canonicalJson(result.headRevision)) fail('Page head revision mismatch');
+  if (result.throughSequence < result.headRevision.sequence && result.commits.some(c => c.receipt.revision.id === result.headRevision.id)) fail('Page head reuses an earlier revision');
   return result;
 }
 export function encodeCommitPage(value) { const wire = { ...value, commits: value.commits.map(encodeCommit) }; decodeCommitPage(wire); return wire; }
@@ -155,6 +159,7 @@ export function decodeProjection(value) {
   if (!['ready', 'pending', 'failed'].includes(value.state)) fail();
   const result = { schemaVersion: version(value.schemaVersion), scope: decodeScope(value.scope), sourceRevision: decodeRevision(value.sourceRevision), state: value.state, acknowledgment: value.acknowledgment === null ? null : decodeProjectionAck(value.acknowledgment) };
   if (!sameScope(result.scope, result.sourceRevision.scope) || (result.acknowledgment && !sameScope(result.scope, result.acknowledgment.scope))) fail();
+  if (result.acknowledgment && (result.acknowledgment.revision.sequence > result.sourceRevision.sequence || (result.acknowledgment.revision.sequence === result.sourceRevision.sequence && canonicalJson(result.sourceRevision) !== canonicalJson(result.acknowledgment.revision)) || (result.acknowledgment.revision.sequence < result.sourceRevision.sequence && result.acknowledgment.revision.id === result.sourceRevision.id))) fail('Projection revision mismatch');
   if (value.state === 'ready' && (!result.acknowledgment || canonicalJson(result.sourceRevision) !== canonicalJson(result.acknowledgment.revision))) fail('Ready projection lacks current acknowledgment');
   if (value.state === 'failed') result.error = decodeError(value.error); return result;
 }

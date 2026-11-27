@@ -46,6 +46,11 @@ test('commit-page cursor and projection discriminants fail closed',()=>{
   assert.equal(R.decodeCommitPage(page).commits.length,1);
   assert.throws(()=>R.decodeCommitPage({...page,commits:[]}));
   assert.throws(()=>R.decodeCommitPage({...page,throughSequence:3}));
+  assert.throws(()=>R.decodeCommitPage({...page,headRevision:{...revision,id:'other'}}));
+  assert.throws(()=>R.decodeCommitPage({...page,headRevision:{...revision,writerEpoch:2}}));
+  assert.throws(()=>R.decodeCommitPage({...page,headRevision:{...revision,sequence:2}}));
   assert.throws(()=>R.decodeProjection({schemaVersion:2,scope,sourceRevision:revision,state:'ready',acknowledgment:null}));
+  const ack={schemaVersion:2,scope,revision,manifestHash:'a'.repeat(64),state:'projected'};
+  for(const bad of [{...revision,sequence:2},{...revision,id:'other'},{...revision,writerEpoch:2}]) assert.throws(()=>R.decodeProjection({schemaVersion:2,scope,sourceRevision:revision,state:'pending',acknowledgment:{...ack,revision:bad}}));
   assert.throws(()=>R.decodeResult({ok:false,error:{code:'storage_unavailable',retryable:true,message:'Unavailable'},value:commit},R.decodeCommit));
 });

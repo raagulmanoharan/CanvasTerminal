@@ -68,3 +68,12 @@ dependencies in the shared runtime, service, and actual Theia app, run
 `npm run check:source-components` for the authored component suites in separate
 processes. Those tests are additional regression checks; they do not replace
 independent real-stack acceptance or the later recovery and provider gates.
+
+Independent verifiers may select a private negative control with `ARCH02_VARIANT`
+when starting a fresh fixture. Default `none` is the only baseline. Supported
+controls are `native-immediate`, `plugin-per-file`, `saved-clean`,
+`whole-file-overwrite`, `partial-bulk`, `wrong-crlf-offset`, `global-undo`,
+`premature-save`, and `writable-mount`. Each deliberately breaks a real boundary;
+the verifier must observe the corresponding unchanged acceptance assertion fail.
+A different startup error does not count. The mode is recorded in private state
+and the native environment/mount configuration; there is no public toggle.

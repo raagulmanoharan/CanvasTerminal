@@ -13,6 +13,7 @@ const statePath = resolve(process.argv[3] || `${root}/.local/arch02/state.json`)
 const directory = dirname(statePath);
 const PG_IMAGE = 'docker.io/library/postgres:18.7-bookworm@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763';
 const labelKey = 'org.canvas-ide.proof.run';
+const variants = new Set(['none', 'native-immediate', 'plugin-per-file', 'saved-clean', 'whole-file-overwrite', 'partial-bulk', 'wrong-crlf-offset', 'global-undo', 'premature-save', 'writable-mount']);
 const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const inspect = (kind, name) => JSON.parse(docker(kind, 'inspect', name))[0];
 const pause = ms => new Promise(resolvePause => setTimeout(resolvePause, ms));
@@ -24,6 +25,7 @@ async function writeState(state) {
 async function readState() {
   const state = JSON.parse(await readFile(statePath, 'utf8'));
   if (!/^arch02-[a-f0-9]{10}$/.test(state.runId) || state.proof !== 'ARCH-02') throw new Error('Invalid owned source-proof state');
+  if (!variants.has(state.variant)) throw new Error('Invalid private proof variant');
   const privateDirectory = resolve(directory, `${state.runId}-private`);
   if (state.private?.sourceConfig !== resolve(privateDirectory, 'source.json') || state.private?.gatewayConfig !== resolve(privateDirectory, 'gateway.json') || state.private?.postgresPassword !== resolve(privateDirectory, 'postgres-password')) throw new Error('Unexpected private configuration location');
   return state;
@@ -138,6 +140,8 @@ async function seed(state) {
 if (action === 'start') {
   try { await readFile(statePath); throw new Error('Existing proof state; stop/review that owned run before starting another'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
   const port = Number(process.env.ARCH02_PORT || 4342);
+  const variant = process.env.ARCH02_VARIANT || 'none';
+  if (!variants.has(variant)) throw new Error('Unknown private source proof variant');
   if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid loopback port');
   await checkPort(port);
   const runId = `arch02-${randomBytes(5).toString('hex')}`;
@@ -145,7 +149,7 @@ if (action === 'start') {
   if (new Set(Object.values(images).map(image => image.commit)).size !== 1 || new Set(Object.values(images).map(image => image.contextSha256)).size !== 1) throw new Error('All proof images must share one frozen build context/revision');
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const privateDirectory = resolve(directory, `${runId}-private`); await mkdir(privateDirectory, { mode: 0o700 });
-  const state = { proof: 'ARCH-02', runId, port, origin: `http://${runId}.ide.localhost:${port}`, scope: { tenantId: `t-${runId}`, roomId: `r-${runId}`, workspaceId: `w-${runId}` }, images, containers: {}, volumes: {}, networks: {}, createdAt: new Date().toISOString(), status: 'starting', private: { sourceConfig: resolve(privateDirectory, 'source.json'), gatewayConfig: resolve(privateDirectory, 'gateway.json'), postgresPassword: resolve(privateDirectory, 'postgres-password') } };
+  const state = { proof: 'ARCH-02', runId, port, variant, origin: `http://${runId}.ide.localhost:${port}`, scope: { tenantId: `t-${runId}`, roomId: `r-${runId}`, workspaceId: `w-${runId}` }, images, containers: {}, volumes: {}, networks: {}, createdAt: new Date().toISOString(), status: 'starting', private: { sourceConfig: resolve(privateDirectory, 'source.json'), gatewayConfig: resolve(privateDirectory, 'gateway.json'), postgresPassword: resolve(privateDirectory, 'postgres-password') } };
   await writeState(state);
   try {
     const internal = `${runId}-internal`, edge = `${runId}-edge`;
@@ -170,12 +174,13 @@ if (action === 'start') {
     docker('network', 'connect', internal, state.containers.gateway.name);
     await until('Source proof gateway', 20000, async () => { try { const r = await request(state, '/__source-proof/health'); return r.status === 200 && JSON.parse(r.bytes).runId === runId; } catch { return false; } });
     await seed(state);
-    await container(state, 'theia', ['--network', internal, '--network-alias', 'theia', '--memory', '3g', '--cpus', '1.5', '--mount', `type=volume,source=${state.volumes.projection.name},target=/workspace/repo,readonly`, '-e', 'CANVAS_COLLABORATIVE_SOURCE=1', '-e', 'CANVAS_SOURCE_PROOF_INSTRUMENTATION=1', '--entrypoint', 'node'], images.theia.id, ['/opt/canvas/theia/source-entrypoint.mjs']);
+    const writableProjection = variant === 'writable-mount';
+    await container(state, 'theia', ['--network', internal, '--network-alias', 'theia', '--memory', '3g', '--cpus', '1.5', '--mount', `type=volume,source=${state.volumes.projection.name},target=/workspace/repo${writableProjection ? '' : ',readonly'}`, '-e', 'CANVAS_COLLABORATIVE_SOURCE=1', '-e', 'CANVAS_SOURCE_PROOF_INSTRUMENTATION=1', '-e', `CANVAS_SOURCE_PROOF_VARIANT=${writableProjection ? 'none' : variant}`, '--entrypoint', 'node'], images.theia.id, ['/opt/canvas/theia/source-entrypoint.mjs']);
     await until('Actual Theia backend', 90000, async () => { try { return docker('exec', state.containers.theia.name, 'node', '-e', 'fetch("http://127.0.0.1:3001/__canvas-source/config").then(async r=>{console.log(r.status);if(!r.ok)process.exitCode=1})') === '200'; } catch { return false; } });
     const actual = owned(state, 'container', state.containers.theia);
-    if (!actual.Mounts.some(mount => mount.Destination === '/workspace/repo' && mount.Name === state.volumes.projection.name && mount.RW === false)) throw new Error('Theia canonical mount is not the owned read-only projection');
+    if (!actual.Mounts.some(mount => mount.Destination === '/workspace/repo' && mount.Name === state.volumes.projection.name && mount.RW === writableProjection)) throw new Error('Theia canonical mount does not match the explicit private proof mode');
     state.status = 'ready'; await writeState(state);
-    console.log(JSON.stringify({ runId, origin: state.origin, statePath, status: state.status, commit: images.source.commit }));
+    console.log(JSON.stringify({ runId, origin: state.origin, statePath, status: state.status, variant, commit: images.source.commit }));
   } catch (error) {
     state.status = 'failed'; state.failure = { message: error.message.slice(0, 300), at: new Date().toISOString() }; await writeState(state);
     console.error(`Start failed. Retained owned state: ${statePath}. Use status/logs/stop with this exact path.`); throw error;
@@ -188,7 +193,7 @@ if (action === 'start') {
     const actual = owned(state, 'container', item);
     containers[role] = { id: actual.Id, image: actual.Image, running: actual.State.Running, pid: actual.State.Pid, mounts: actual.Mounts.map(({ Type, Name, Destination, RW }) => ({ Type, Name, Destination, RW })), ports: actual.NetworkSettings.Ports, networks: Object.keys(actual.NetworkSettings.Networks) };
   }
-  console.log(JSON.stringify({ runId: state.runId, status: state.status, origin: state.origin, scope: state.scope, images: state.images, containers }, null, 2));
+  console.log(JSON.stringify({ runId: state.runId, status: state.status, variant: state.variant, origin: state.origin, scope: state.scope, images: state.images, containers }, null, 2));
 } else if (action === 'logs') {
   const state = await readState();
   await reconcileOwnedResources(state);

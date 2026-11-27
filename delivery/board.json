@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 70,
+  "revision": 71,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:44:15.152415+00:00",
+    "updatedAt": "2026-11-27T22:50:13.087288+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted. Real concurrent editing and save passed; formatter error reporting is repaired, while stable formatter update admission now blocks the collaboration proof. Live E2B/Claude/Codex acceptance remains deferred.",
+    "summary": "Six foundation/proof increments accepted. Collaborative source has reviewed encoder and lifecycle repairs; complete native acceptance remains pending. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -501,7 +501,8 @@
         "EV-ARCH02-native-core-a3813c5",
         "EV-BUG-048-component-initial-a3813c5",
         "EV-ARCH02-source-composition-a3813c5",
-        "EV-ARCH02-startup-environment-0ecec03"
+        "EV-ARCH02-startup-environment-0ecec03",
+        "EV-ARCH02-bug048-observer-review-8cbc44f"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -531,7 +532,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Repair and independently verify BUG-048 stable native formatter encoding/admission failure. Preserve original evidence limitation and targeted reproduction separately. No dependent acceptance groups or product sprints advance.",
+      "nextAction": "Rebuild reviewed transaction-only encoder and guarded native text/history observer; run all17 native groups,9 actual mutants and2 scratch regressions on one exact candidate. Supported formatter afterpass remains pending.",
       "contributors": [
         "F",
         "I"
@@ -3855,7 +3856,7 @@
       "title": "Stable native formatting produces a source update rejected by admission",
       "owner": "I",
       "severity": "S1",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "a3813c53a80096cf5e3636afb21b2eb9fc6dd49d",
       "sourceUncommitted": false,
       "environment": "Real native Format Document on source with committed edit history; independently observed integrated runtime failure.",
@@ -3874,14 +3875,16 @@
       "evidence": [
         "EV-BUG-048-native-initial-a3813c5",
         "EV-ARCH02-native-core-a3813c5",
-        "EV-BUG-048-component-initial-a3813c5"
+        "EV-BUG-048-component-initial-a3813c5",
+        "EV-ARCH02-bug048-observer-review-8cbc44f"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-048",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "87e35620c4e94fcacdaa24e1847e3a69a198407b"
     }
   ],
   "evidence": [
@@ -14344,6 +14347,108 @@
           "sha256": "b096f78de78268a9fd5cc1e0add8423f9e8baeddab39a03608ffeaf651f7fca0"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH02-bug048-observer-review-8cbc44f",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "8cbc44f087563007c814c61a3abdb4adce8e6618",
+      "checks": [
+        "component-repair:BUG-048",
+        "proof-observer:ARCH-02"
+      ],
+      "command": "Independent unchanged7+1 admission/no-op probes,6 historical semantic regressions,3 observer controls and source continuity",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual adapter/source-validator functions and actual-head reconstruction; native after-fix traffic not yet tested. Guarded proof observer returns genuine current objects without lazy creation; ordinary browser denial is hash-verified author evidence.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/review-combined-8cbc44f.json",
+          "sha256": "edadec4ef395249097168d398715566694e06cf2b1ec5483eb45ed77b0735c8b"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/review-repair-87e3562.json",
+          "sha256": "15e2a8bbab7d1d76f53e56196f0f7e7776b44b4fd4e1275592b3fa4451906bb7"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/review-initial-a3813c5.json",
+          "sha256": "98cf2b2f0b78198d5f59cffb7472eb10ea7debfc98ccbfa82b10cfa2e8ec15a0"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/before-source-manifest.json",
+          "sha256": "d5b419c4de92eb97c8736ffa3aefd07cf6b3cf8de40d35ecebc5baaa10675acc"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/before-session-source-manifest.json",
+          "sha256": "1161103b87adc8e4efd4d7ea0deeb96cfa9b46f2b6570e1f3e2ba3dcb84bc735"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/after-source-manifest-87e3562.json",
+          "sha256": "373c46c24215d9949929fa8af1e513a482c8904e628fa2fd3a25509887c66b90"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/encoder-probe.mjs",
+          "sha256": "631b430850307373983a0fdd27a2945a0fb44a1f1386e13cbbb2ad36f3b41e3d"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/encoder-before.json",
+          "sha256": "b68d733b5b235432bf2f4c25834a4fd8674491c500088b37de5d02c1e6888dc2"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/encoder-after-87e3562.json",
+          "sha256": "4806664c958470230d2e2667a6415f14e3442bf1a752ddd8c0a063075152261a"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/session-noop-probe.mjs",
+          "sha256": "e77ede15407cf95765578c046e9a99deed6754d0278cef8a90d524ec9e7e23ff"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/session-noop-before.json",
+          "sha256": "84bf10b78c7d8e03f6ede9ae525d2c2870f8850687d76c15573ef538fac483ac"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/session-noop-after-87e3562.json",
+          "sha256": "047e3aa5da7dd436157ef319d1ea5c2138e8c7cd3b8854b6ebb5eb47358d2d15"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/semantic-tests-87e3562.txt",
+          "sha256": "7c8b3ae6e6f568a95b0bcfca9bb8214c473fdfc99f7b35c77726e1a3adb69944"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/captured-wire-before.json",
+          "sha256": "d64c48be9a25bc35efa4745a80db4d361ba7259f3e27ac05c157e6386d6dc95d"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/native-snapshot-reconstruction.mjs",
+          "sha256": "b863d08f9b796de1b27c45beac9ee348c3bce3c07e309034a24ac2f630161853"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/native-snapshot-before.json",
+          "sha256": "703b12681075f150e60466d9432aa6202d70daba04d4d5df80e1d9cf61ab4da5"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/native-snapshot-after-87e3562.json",
+          "sha256": "6e9412faa370b97d0218eb7756bd0866be436dd320548193694fcde74973d7cd"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/review-observer-8cbc44f.json",
+          "sha256": "86c77b83e502b53b22c42983b5939d129d7b412262b9a2b60d11a277a054ed60"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/observer-source-manifest-8cbc44f.json",
+          "sha256": "670eb4d35ed9efd80c748be8b4ad8c53a5b0fa15f82d280130f8377393ac337e"
+        },
+        {
+          "path": "delivery/evidence/arch02-bug048-repair/artifacts/tmp/canvas-arch02-bug048-review/observer-tests-8cbc44f.txt",
+          "sha256": "94973c890061a11f460ec5242825ed283ed2abefdc2f3e44aec2d749109224c3"
+        }
+      ]
     }
   ],
   "history": [
@@ -14788,6 +14893,13 @@
       "action": "environment_evidence_preserved",
       "cardId": "ARCH-02",
       "reason": "Retain original VFS startup failure and scoped cleanup/disposition evidence; separate environment recovery from product acceptance."
+    },
+    {
+      "at": "2026-11-27T22:50:13.087288+00:00",
+      "actor": "L",
+      "action": "repair_review_recorded",
+      "cardId": "ARCH-02",
+      "reason": "V approved transaction-only encoder/no-op repair and proof observer with unchanged forbidden-metadata controls. Native afterpass and complete architecture acceptance remain pending."
     }
   ]
 }

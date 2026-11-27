@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "recordedAt": "2026-11-27T22:48:44.702071+00:00",
+  "sourceUncommitted": false,
+  "gateAcceptance": false,
+  "newMaterialFindings": [],
+  "reviewedCommit": "8cbc44f087563007c814c61a3abdb4adce8e6618",
+  "previousCommit": "87e35620c4e94fcacdaa24e1847e3a69a198407b",
+  "decision": "approve_bounded_private_observation_seam",
+  "sourceHashes": [
+    {
+      "path": "packages/theia-source/src/browser/proof-observer.js",
+      "commit": "8cbc44f087563007c814c61a3abdb4adce8e6618",
+      "sha256": "fed72dfc58e561445b03349781f41785d57ac7a6642b7dd994c9160900ce59ab",
+      "bytes": 974
+    },
+    {
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "commit": "8cbc44f087563007c814c61a3abdb4adce8e6618",
+      "sha256": "4746945e90b64fb8e6db1edaa35ae70ffd973d3879d9eee2cf36ff1b1d179d55",
+      "bytes": 14965
+    },
+    {
+      "path": "packages/theia-source/test/proof-observer.test.mjs",
+      "commit": "8cbc44f087563007c814c61a3abdb4adce8e6618",
+      "sha256": "e35f45beea464836960d554d110a0e93b982f08892fe7855aa676f0eb577e931",
+      "bytes": 3341
+    }
+  ],
+  "nativeSymbol": "canvas.source.session-observer.v1",
+  "methods": [
+    "getText(FileId)",
+    "getHistory(FileId)"
+  ],
+  "reviewConclusions": [
+    "DI resolves the existing SourceWorkspaceSession singleton through a narrow frozen accessor object. It creates no alternate replica or authority path.",
+    "Resolution and every accessor require enabled collaborative session and proofInstrumentation exactly true. Backend configuration derives that flag from collaborative mode and private process environment; no public toggle was added.",
+    "Accessors use current file metadata, direct doc.share lookup and histories.get. Missing/deleted/opaque files deny; unopened text denies; absent history stays undefined. No root or history is created by observation.",
+    "Returned Y.Text/history are the actual current objects. Same FileId plus equal text cannot fake object identity; replacing doc yields a distinct reference. Existing-object access supports Q Object.is before/after rename.",
+    "This is trusted private proof instrumentation, not a new security capability boundary or an immutable proxy. Actual returned client objects remain actual objects; Q should use them for observation only."
+  ],
+  "checksActuallyExecuted": [
+    {
+      "command": "node --test --test-isolation=none /tmp/canvas-arch02-bug048-review/observer-8cbc44f/packages/theia-source/test/proof-observer.test.mjs",
+      "exitCode": 0,
+      "passed": 3,
+      "failed": 0,
+      "boundary": "Exact observer/session/publication and pinned Yjs. Covers denied resolution/calls, no lazy creation, actual reference identity and current-object replacement. Native browser/DI flow was not executed by this reviewer."
+    }
+  ],
+  "builderEvidenceRead": {
+    "author": {
+      "path": "/workspace/canvas-ide-theia-collaboration/proofs/source-collaboration/adapter/evidence/proof-observer-author.json",
+      "sha256": "f9c45dfb203e0cd40c96f97321e5e4950ce57fb9a5537411f9f07fc682eb20ea",
+      "bytes": 2160
+    },
+    "ordinaryNativeBrowserReport": {
+      "path": "/workspace/canvas-ide-theia-collaboration/proofs/source-collaboration/adapter/evidence/proof-observer-ordinary.json",
+      "sha256": "b36606b650a1ea906ac37156b8476ffccc0c9ea1308ecaf33a42e8f10332c379",
+      "bytes": 1818
+    },
+    "packed60PassTap": {
+      "path": "/workspace/canvas-ide-theia-collaboration/proofs/source-collaboration/adapter/evidence/proof-observer-packed.tap",
+      "sha256": "0276dadb2acb36062c8aed5fd6761e645ab749556f265eab6de49e67c2b3c213",
+      "bytes": 5174
+    },
+    "ordinaryOutcome": "Author reports real native DI denial plus ordinary Quick Open/type/save. Hashes verified; not independently repeated by reviewer.",
+    "appBuild": "Author reports success; not rerun."
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/observer-source-manifest-8cbc44f.json",
+      "sha256": "670eb4d35ed9efd80c748be8b4ad8c53a5b0fa15f82d280130f8377393ac337e",
+      "bytes": 2813
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug048-review/observer-tests-8cbc44f.txt",
+      "sha256": "94973c890061a11f460ec5242825ed283ed2abefdc2f3e44aec2d749109224c3",
+      "bytes": 389
+    }
+  ],
+  "remainingBoundary": "Armed native observer resolution and true Y.Text/doc/FileHistory Object.is across actual collaborative rename/delete/reopen remain Q requirements on the final integrated candidate.",
+  "limitations": [
+    "No Docker, native browser, Q fixture, source API/DB or container operations by reviewer.",
+    "No full extension compatibility, source authority/security, lifecycle or ARCH-02 gate pass inferred.",
+    "Source validator/runtime/app/pinned-patch trees and BUG-048 encoder fixes are unchanged by this commit."
+  ]
+}

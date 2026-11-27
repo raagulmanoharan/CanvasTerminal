@@ -30,7 +30,7 @@ test('viewer access never grants execution, mutation or approval; editor cannot 
   assert.equal(permits('unknown','read'),false);
 });
 test('logical paths reject traversal, platform ambiguity, control characters and Git internals',()=>{
-  for(const value of ['/etc/passwd','../secret','src/../../a','a//b','a/./b','a/','C:/temp','a\\b','a\u0000b','.git/config','src/.GIT/config','e\u0301.txt'])assert.throws(()=>relativePath(value),/Invalid/);
+  for(const value of ['/etc/passwd','../secret','src/../../a','a//b','a/./b','a/','C:/temp','a\\b','a\u0000b','a\u0085b','a\u009fb','.git/config','src/.GIT/config','e\u0301.txt'])assert.throws(()=>relativePath(value),/Invalid/);
   for(const value of ['src/app.ts','hello world.md','日本語/é.txt'])assert.equal(relativePath(value),value);
 });
 test('run completion or unknown outcome cannot trigger automatic re-execution',()=>{

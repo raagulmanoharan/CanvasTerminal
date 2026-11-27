@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "reportType": "independent_contract_review",
+  "reviewerRole": "V",
+  "reviewerAgent": "/root/architecture_review",
+  "reviewedCommit": "473ec891971a6c2466b6905d680dcf5455bf908e",
+  "cardId": "CID-004",
+  "createdAt": "2026-11-27T17:38:48.413878+00:00",
+  "disposition": "request_changes",
+  "scope": "Interfaces/specification and local helper/type checks only; identify implementation-blocking contract gaps before ARCH-01 through ARCH-04.",
+  "findings": [
+    {
+      "id": "BUG-014",
+      "severity": "S1",
+      "classification": "contract_blocker",
+      "location": "packages/contracts/src/index.ts:51 and :81; docs/architecture-contracts.md source and patch protocols",
+      "finding": "CollaborativeSource.append accepts only one fileId and opaque Yjs update, while the required writer and patch protocol must express atomic text, create, rename, delete, binary and mode changes across files. Document topology and publication atomicity are undefined.",
+      "requiredDecision": "Expose a nonempty source transaction with deterministic structural/content semantics and a commit-wide publication boundary. Preserve ordinary CRDT concurrency rather than applying strict affected-file versions universally; patch acceptance has strict affected-file preconditions. Freeze workspace Y.Doc topology or a per-document staging barrier. Define authenticated idempotency lookup before new-operation fencing/review/version checks; keep source-worker fencing metadata outside logical request identity.",
+      "failureExamples": [
+        "A rename or atomic multi-file patch cannot be represented unambiguously through the current append signature.",
+        "A retry of accepted patch A after A advanced its file versions must return the original receipt rather than stale_review.",
+        "Writer takeover must not force an identical pending logical edit to change its idempotency body."
+      ],
+      "evidenceType": "Source/interface inspection; no runtime exists and no transaction failure is claimed to have been executed."
+    },
+    {
+      "id": "BUG-015",
+      "severity": "S1",
+      "classification": "contract_blocker",
+      "location": "packages/contracts/src/index.ts:193-205; docs/architecture-contracts.md execution/recovery protocol",
+      "finding": "ProviderAdapter.start succeeds only with a mandatory ProviderSession containing a known nativeSessionId. It cannot express a durably identified attempt whose launch outcome is unknown before a native ID was captured; error results also omit attempt identity. The promised lifecycle capability report is absent.",
+      "requiredDecision": "Allocate the attempt and durable intent before provider invocation; pass that identity into the private adapter and return a discriminated started/unknown observation with the same attempt identity and nullable session for unknown outcomes. Retain unknown without launching or resuming as a probe. Add explicit native inspect/cancel/approval/resume capabilities. The common RunService should return the durable Attempt rather than depend on successful native launch.",
+      "evidenceType": "Source/interface inspection; no live provider calls or unknown-side-effect recovery executed."
+    },
+    {
+      "id": "BUG-016",
+      "severity": "S2",
+      "classification": "observed_local_helper_defect",
+      "location": "packages/contracts/src/index.ts:266-269",
+      "finding": "relativePath accepts U+0085 and U+009F despite the contract prohibition on control characters; current regex covers only U+0000-001F and U+007F.",
+      "reproduction": "relativePath(\"src/a\" + String.fromCodePoint(0x85) + \"b.ts\") and the equivalent0x9f call both return the supplied path.",
+      "observed": {
+        "U+0085": "accepted",
+        "U+009F": "accepted"
+      },
+      "expected": "Both are rejected as control characters.",
+      "requiredDecision": "Reject C1 controls as well and add two negative cases. This does not prove host filesystem containment.",
+      "toolOutputChunk": "b94cb1"
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm run typecheck:contracts\nnode --test --test-isolation=none tests/contracts/boundaries.test.mjs",
+      "result": "passed",
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "toolOutputChunk": "fd41af",
+      "meaning": "Existing brand separation and local helper tests pass; they do not exercise missing transaction or native-launch outcome contracts."
+    },
+    {
+      "command": "Read frozen candidate contracts, documentation, type tests and root check integration",
+      "result": "completed",
+      "toolOutputChunks": [
+        "8e9ac5",
+        "03b21c",
+        "fc5be6"
+      ],
+      "meaning": "Distinct branded identities, separately authorized cross-workspace context within one room, explicit target/generation and honest production-proof boundaries are sound foundations."
+    }
+  ],
+  "reviewedSnapshotHashes": {
+    "docs/architecture-contracts.md": "0a15e09588c9ca3ca31ef27b9936b8d34afbe8cb1179090f4f7e95449c3c3bc1",
+    "packages/contracts/src/index.ts": "fb2262bce29b9f791833c3e42ff22d8eaa43e1209f0da1a302f16fc98db2f252",
+    "packages/contracts/tsconfig.json": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+    "packages/contracts/type-tests/identities.ts": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+    "tests/contracts/boundaries.test.mjs": "68fb0bafab88f9e5dc4c834d074d7e87bbedabfe3a896a504e9612333d169a2d",
+    "package.json": "55faf3c23eadd77ebd8f4d5a8cf4786a3425d2ac39eba181036b8d52a86f97bd"
+  },
+  "limitations": [
+    "No source files edited by reviewer.",
+    "No implementation, server authorization, source persistence, patch atomics, terminal quiescence, provider lifecycle or runtime isolation accepted by this review.",
+    "Live E2B/Claude/Codex proofs remain deferred; no credentials sought.",
+    "Terminal lease timing, source-writer inventory, source recovery and context revocation remain explicitly specified proof obligations, not passed behavior."
+  ]
+}

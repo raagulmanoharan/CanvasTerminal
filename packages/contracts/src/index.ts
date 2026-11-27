@@ -48,10 +48,17 @@ export interface SourceRevision {
   readonly sequence: number;
   readonly writerEpoch: number;
 }
-export interface SourceUpdate extends Mutation {
-  readonly fileId: FileId;
-  readonly update: Uint8Array;
+export type SourceOperation =
+  | { readonly kind: 'edit'; readonly fileIds: readonly [FileId, ...FileId[]]; readonly update: Uint8Array }
+  | { readonly kind: 'create'; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: 'utf8' | 'binary'; readonly executable: boolean }
+  | { readonly kind: 'rename'; readonly fileId: FileId; readonly expectedVersion: FileVersion; readonly path: RelativePath }
+  | { readonly kind: 'delete'; readonly fileId: FileId; readonly expectedVersion: FileVersion }
+  | { readonly kind: 'mode'; readonly fileId: FileId; readonly expectedVersion: FileVersion; readonly executable: boolean }
+  | { readonly kind: 'replace_binary'; readonly fileId: FileId; readonly expectedVersion: FileVersion; readonly blob: Sha256 };
+export interface SourceTransaction extends Mutation {
+  /** Trusted writer fence; excluded from the stable logical request hash. */
   readonly writerEpoch: number;
+  readonly operations: readonly [SourceOperation, ...SourceOperation[]];
 }
 export interface SavedAcknowledgment {
   readonly operationId: OperationId;
@@ -79,7 +86,7 @@ export interface CheckpointRequest extends Mutation {
   readonly sourceRevision: SourceRevisionId;
 }
 export interface CollaborativeSource {
-  append(context: AuthorizedContext, update: SourceUpdate): Promise<Result<SavedAcknowledgment>>;
+  append(context: AuthorizedContext, transaction: SourceTransaction): Promise<Result<SavedAcknowledgment>>;
   checkpoint(context: AuthorizedContext, request: CheckpointRequest): Promise<Result<Checkpoint>>;
 }
 
@@ -190,9 +197,23 @@ export interface ApprovalDecision extends Mutation {
   readonly expectedAttemptVersion: number;
   readonly decision: 'approve' | 'deny';
 }
+export type ProviderLaunchOutcome =
+  | { readonly kind: 'started'; readonly attemptId: AttemptId; readonly session: ProviderSession }
+  | { readonly kind: 'unknown'; readonly attemptId: AttemptId; readonly session: ProviderSession | null; readonly reason: string };
+export interface ProviderCapabilities {
+  readonly inspect: boolean;
+  readonly cancel: boolean;
+  readonly approvals: boolean;
+  readonly resume: boolean;
+}
+export interface RunService {
+  /** Persist identity and launch intent before the adapter can perform a native launch. */
+  start(context: AuthorizedContext, request: AgentRunRequest): Promise<Result<Attempt>>;
+}
 export interface ProviderAdapter {
   readonly provider: Provider;
-  start(context: AuthorizedContext, request: AgentRunRequest): Promise<Result<{ attemptId: AttemptId; session: ProviderSession }>>;
+  readonly capabilities: ProviderCapabilities;
+  start(context: AuthorizedContext, request: AgentRunRequest & { attemptId: AttemptId }): Promise<Result<ProviderLaunchOutcome>>;
   events(context: AuthorizedContext, attemptId: AttemptId, afterSequence: number): AsyncIterable<ProviderEvent>;
   decide(context: AuthorizedContext, request: ApprovalDecision): Promise<Result<void>>;
   cancel(context: AuthorizedContext, request: Mutation & { attemptId: AttemptId }): Promise<Result<void>>;
@@ -264,7 +285,7 @@ export function permits(role: Role, capability: Capability): boolean {
 }
 /** This validates logical paths, not host filesystem resolution or symlink containment. */
 export function relativePath(value: string): RelativePath {
-  if (!value || value !== value.normalize('NFC') || value.startsWith('/') || /[\\\x00-\x1f\x7f:]/.test(value) || value.split('/').some(segment => !segment || segment === '.' || segment === '..' || segment.toLowerCase() === '.git')) {
+  if (!value || value !== value.normalize('NFC') || value.startsWith('/') || /[\\\p{Cc}:]/u.test(value) || value.split('/').some(segment => !segment || segment === '.' || segment === '..' || segment.toLowerCase() === '.git')) {
     throw new Error('Invalid workspace-relative path');
   }
   return value as RelativePath;

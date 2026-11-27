@@ -1,0 +1,7 @@
+
+> canvas-ide@0.1.0 typecheck:contracts
+> tsc -p packages/contracts/tsconfig.json
+
+packages/contracts/type-tests/transactions.ts(1,97): error TS2305: Module '"../src/index.ts"' has no exported member 'SourceTransaction'.
+packages/contracts/type-tests/transactions.ts(1,137): error TS2305: Module '"../src/index.ts"' has no exported member 'ProviderLaunchOutcome'.
+packages/contracts/type-tests/transactions.ts(22,32): error TS2353: Object literal may only specify known properties, and 'attemptId' does not exist in type 'AgentRunRequest'.

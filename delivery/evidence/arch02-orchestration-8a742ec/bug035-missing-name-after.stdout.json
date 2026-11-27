@@ -1,0 +1,188 @@
+{
+  "sourcePath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/after-746f432/source-collaboration.mjs",
+  "sourceSha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a",
+  "scope": "Pure actual helper bodies with injected inspect/list/write callbacks only; no Docker or state-file operations",
+  "cases": [
+    {
+      "name": "missing fixed name with retained live ID",
+      "expectedResult": "reject",
+      "passed": true,
+      "error": "Recorded resource has an unexpected name: arch02-aabbccddee-source",
+      "writeCallbacks": 0,
+      "entry": {
+        "name": "arch02-aabbccddee-source",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--format",
+            "{{.Names}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--no-trunc",
+            "--format",
+            "{{.ID}}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unchanged exact name and ID",
+      "expectedResult": "valid",
+      "passed": true,
+      "error": null,
+      "writeCallbacks": 1,
+      "entry": {
+        "name": "arch02-aabbccddee-source",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--format",
+            "{{.Names}}"
+          ]
+        },
+        {
+          "op": "inspect",
+          "kind": "container",
+          "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "op": "list",
+          "kind": "network",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "volume",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "both fixed name and ID absent",
+      "expectedResult": "absent",
+      "passed": true,
+      "error": null,
+      "writeCallbacks": 1,
+      "entry": {
+        "name": "arch02-aabbccddee-source",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "removedAt": "2026-11-27T22:14:36.456Z"
+      },
+      "calls": [
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--format",
+            "{{.Names}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--no-trunc",
+            "--format",
+            "{{.ID}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "network",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "volume",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "recover exact unrecorded object",
+      "expectedResult": "valid",
+      "passed": true,
+      "error": null,
+      "writeCallbacks": 1,
+      "entry": {
+        "name": "arch02-aabbccddee-source",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "calls": [
+        {
+          "op": "list",
+          "kind": "container",
+          "args": [
+            "ls",
+            "--all",
+            "--format",
+            "{{.Names}}"
+          ]
+        },
+        {
+          "op": "inspect",
+          "kind": "container",
+          "key": "arch02-aabbccddee-source"
+        },
+        {
+          "op": "list",
+          "kind": "network",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        },
+        {
+          "op": "list",
+          "kind": "volume",
+          "args": [
+            "ls",
+            "--format",
+            "{{.Name}}"
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": 4,
+  "failed": 0
+}

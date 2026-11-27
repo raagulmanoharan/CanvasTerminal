@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "scenario": "regression:BUG-035",
+  "reviewer": "/root/source_feasibility",
+  "role": "V",
+  "recordedAt": "2026-11-27T22:15:17.552720+00:00",
+  "testedCommit": "746f432f94c939143baee6ec88bc47b362052831",
+  "sourceDirty": false,
+  "result": "passed_component_repair_checks",
+  "gateApproval": false,
+  "boundary": "Independent source/helper repair verification only; real interrupted Docker cleanup remains Q work",
+  "sourceDisposition": "The two reproduced name/ID mismatch acceptance paths are repaired; no remaining blocker found in this bounded guard change.",
+  "sourceReferences": [
+    "scripts/proofs/source-collaboration.mjs:34-39",
+    "scripts/proofs/source-collaboration.mjs:60-75"
+  ],
+  "observations": [
+    "owned() now compares inspected actual Docker Name to the expected fixed name, in addition to proof/run and any recorded immutable ID.",
+    "If the fixed name is absent, reconciliation queries complete nontruncated IDs and refuses a still-present recorded container/network rather than marking it removed.",
+    "The unchanged initial name/ID probe has identical SHA256 before and after: before exit1; repaired source exit0 with Resource ownership mismatch and zero state-write callbacks.",
+    "The new missing-name control is unchanged between before/after: prior helper accepts the renamed live ID and fails1 of4 assertions; repaired helper passes4 of4, including valid exact tuple, truly absent resource and unrecorded-owned recovery controls.",
+    "Independently ran the six newly authored ownership tests: exit0; no Docker/resource/state-file operations occur in these helper tests."
+  ],
+  "checks": [
+    {
+      "case": "name-id-after",
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-probe.mjs",
+        "/tmp/canvas-arch02-orchestration-closure-8a742ec/after-746f432/source-collaboration.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceSha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a",
+      "probeSha256": "780fa4492c44162d1f44a221e1f5929089655e7939e183ee5c3ae031946da1db",
+      "stdoutPath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-after.stdout.json",
+      "stdoutSha256": "ef019f624e8eb670dc702a601d9534dcd40aec86e7b17e39fbabab5f923530f9",
+      "summary": {
+        "rejected": true,
+        "error": "Resource ownership mismatch: arch02-aabbccddee-source",
+        "passed": null,
+        "failed": null
+      }
+    },
+    {
+      "case": "missing-name-before",
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-probe.mjs",
+        "/tmp/canvas-arch02-orchestration-closure-8a742ec/before/source-collaboration.mjs"
+      ],
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "sourceSha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52",
+      "probeSha256": "4a40fcf0096bad9c5745801361457777de9bf7de3e3f6b55df35ca626b415be8",
+      "stdoutPath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-before.stdout.json",
+      "stdoutSha256": "1c94be0199d6d05f791d9de70b0c2be08bb36b983ea28495ac692fb25854c784",
+      "summary": {
+        "rejected": null,
+        "error": null,
+        "passed": 3,
+        "failed": 1
+      }
+    },
+    {
+      "case": "missing-name-after",
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-probe.mjs",
+        "/tmp/canvas-arch02-orchestration-closure-8a742ec/after-746f432/source-collaboration.mjs"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceSha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a",
+      "probeSha256": "4a40fcf0096bad9c5745801361457777de9bf7de3e3f6b55df35ca626b415be8",
+      "stdoutPath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-after.stdout.json",
+      "stdoutSha256": "c2b710502c61c516de0b777c82c6eca3462752932ede92302450b3e29e3590a8",
+      "summary": {
+        "rejected": null,
+        "error": null,
+        "passed": 4,
+        "failed": 0
+      }
+    },
+    {
+      "case": "independent-run-of-authored-tests",
+      "command": [
+        "node",
+        "--test",
+        "scripts/proofs/source-collaboration-ownership.test.mjs"
+      ],
+      "cwd": "/workspace/canvas-ide-source-orchestration",
+      "exitCode": 0,
+      "stdoutPath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-authored-tests-independent.stdout.txt",
+      "stdoutSha256": "38a6f187a63ac5d7cdfdde11cd38c2d0b50a1f175f3081f91664a158a24c8f39"
+    }
+  ],
+  "sourceManifest": [
+    {
+      "path": "scripts/proofs/source-collaboration.mjs",
+      "sha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a",
+      "bytes": 22686
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-ownership.test.mjs",
+      "sha256": "6825ecdbfdd900f6c9fdcf0950de8f7f03714d534d8d5618e916eb31a675addc",
+      "bytes": 3703
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-before.json",
+      "sha256": "0bff838b2b70a81011c9af4009929e6fdc0917288f607a438e2694840b12dbcc"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-before.stdout.json",
+      "sha256": "006c734be5af93f8ac82b2a05e51c0a2356ead068b9c041d3e98cce40b378348"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-after.stdout.json",
+      "sha256": "ef019f624e8eb670dc702a601d9534dcd40aec86e7b17e39fbabab5f923530f9"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-name-id-probe.mjs",
+      "sha256": "780fa4492c44162d1f44a221e1f5929089655e7939e183ee5c3ae031946da1db"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-probe.mjs",
+      "sha256": "4a40fcf0096bad9c5745801361457777de9bf7de3e3f6b55df35ca626b415be8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-before.stdout.json",
+      "sha256": "1c94be0199d6d05f791d9de70b0c2be08bb36b983ea28495ac692fb25854c784"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-missing-name-after.stdout.json",
+      "sha256": "c2b710502c61c516de0b777c82c6eca3462752932ede92302450b3e29e3590a8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-repair-checks-746f432.json",
+      "sha256": "d11a34128cba039ab1c6cf2501a681968e1dc15958c932f34332ee88b7e3e6cb"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/bug035-authored-tests-independent.stdout.txt",
+      "sha256": "38a6f187a63ac5d7cdfdde11cd38c2d0b50a1f175f3081f91664a158a24c8f39"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/before/source-collaboration.mjs",
+      "sha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52"
+    },
+    {
+      "path": "/tmp/canvas-arch02-orchestration-closure-8a742ec/after-746f432/source-collaboration.mjs",
+      "sha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a"
+    }
+  ],
+  "requiredActualChecks": [
+    "Real task-owned scratch container renamed while replacement occupies expected name: refuse without deleting either or unrelated resources.",
+    "Real renamed recorded ID with expected name absent: refuse without marking it removed.",
+    "Created-but-unrecorded exact-owned resources are recovered; removed-but-unpersisted objects are tolerated on retry.",
+    "Mismatched run/proof/role/name/ID and Docker listing errors fail closed; final exact-run ownership absence is independently observed."
+  ],
+  "limitations": [
+    "No Docker/PostgreSQL/browser action or repository/Q-fixture mutation by this reviewer.",
+    "No full foundation rerun; targeted helper tests were appropriate to this bounded repair.",
+    "No board bug closure or ARCH02 gate approval.",
+    "This append-only follow-up does not rewrite8a build/runtime evidence or the earlier failing helper observations."
+  ]
+}

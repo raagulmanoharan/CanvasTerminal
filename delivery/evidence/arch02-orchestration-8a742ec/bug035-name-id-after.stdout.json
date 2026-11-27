@@ -1,0 +1,22 @@
+{
+  "kind": "pure_current_source_helper_probe",
+  "scope": "Injected read-only inspect/list/write callbacks only; no Docker/resources/state files operated",
+  "sourcePath": "/tmp/canvas-arch02-orchestration-closure-8a742ec/after-746f432/source-collaboration.mjs",
+  "sourceSha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a",
+  "testedMismatch": "The recorded ID now names a differently named container; the required fixed name exists with a different ID. Both carry the same run/proof/role labels.",
+  "expected": "Refuse recorded ID versus actual fixed-name mismatch before cleanup",
+  "observedRejected": true,
+  "error": "Resource ownership mismatch: arch02-aabbccddee-source",
+  "inspected": [
+    {
+      "kind": "container",
+      "key": "recorded-id"
+    }
+  ],
+  "writeCallbackCount": 0,
+  "resultingSource": {
+    "name": "arch02-aabbccddee-source",
+    "id": "recorded-id"
+  },
+  "wrongFixedNameIdAccepted": false
+}

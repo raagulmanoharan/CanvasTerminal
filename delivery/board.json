@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 65,
+  "revision": 66,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T22:15:15.633181+00:00",
+    "updatedAt": "2026-11-27T22:16:17.399208+00:00",
     "releaseState": "not_ready",
     "summary": "Six foundation/proof increments accepted, including real Theia routing and the source-v2 contract. Collaborative source is building; real concurrent typing and save passed, formatter and model-reference defects require repair. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -492,7 +492,9 @@
         "EV-BUG-045-verification-9bfbd15",
         "EV-ARCH02-adapter-component-repairs-f82f5d3",
         "EV-BUG-041-verification-8a742ec",
-        "EV-BUG-035-name-id-initial-8a742ec"
+        "EV-BUG-035-name-id-initial-8a742ec",
+        "EV-ARCH02-orchestration-component-746f432",
+        "EV-ARCH02-orchestration-author-746f432"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -522,7 +524,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Independently verify native BUG-046 formatter error delivery and BUG-047 reconnect status repairs, then run the complete bulk/lifecycle/auth/storage and negative controls on one frozen candidate. BUG-045 is repaired at the exact-method boundary; its real browser interval remains required.",
+      "nextAction": "Build one frozen composition of reviewed native model/formatter/status repairs and orchestration identity repair; independently repeat native core cases, then remaining lifecycle, authorization, storage and negative controls. Live provider gates stay deferred.",
       "contributors": [
         "F",
         "I"
@@ -3446,7 +3448,8 @@
         "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-before.stdout.json"
       ],
       "evidence": [
-        "EV-BUG-035-name-id-initial-8a742ec"
+        "EV-BUG-035-name-id-initial-8a742ec",
+        "EV-ARCH02-orchestration-component-746f432"
       ],
       "blocks": [
         "ARCH-02"
@@ -3454,7 +3457,8 @@
       "regressionScenario": "regression:BUG-035",
       "fixCommit": null,
       "verification": null,
-      "draftFinding": "ORCHESTRATION-DRAFT-02"
+      "draftFinding": "ORCHESTRATION-DRAFT-02",
+      "candidateFixCommit": "746f432f94c939143baee6ec88bc47b362052831"
     },
     {
       "id": "BUG-036",
@@ -13480,6 +13484,133 @@
           "sha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52"
         }
       ]
+    },
+    {
+      "id": "EV-ARCH02-orchestration-component-746f432",
+      "cardId": "ARCH-02",
+      "bugId": "BUG-035",
+      "actor": "V",
+      "kind": "review",
+      "commit": "746f432f94c939143baee6ec88bc47b362052831",
+      "checks": [
+        "component-repair:BUG-035"
+      ],
+      "command": "Independent unchanged original ownership probe plus before/after missing-name controls and6 authored ownership tests",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Actual source helper bodies with injected inventory/inspection; original failures retained. Actual Docker cleanup interruption still pending.",
+      "sourceDirty": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-repair-review-746f432.json",
+          "sha256": "768b5cc17c1f883085d9443571b60971bd9f08e422865e20fe272e2df9143483"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-before.json",
+          "sha256": "0bff838b2b70a81011c9af4009929e6fdc0917288f607a438e2694840b12dbcc"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-before.stdout.json",
+          "sha256": "006c734be5af93f8ac82b2a05e51c0a2356ead068b9c041d3e98cce40b378348"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-after.stdout.json",
+          "sha256": "ef019f624e8eb670dc702a601d9534dcd40aec86e7b17e39fbabab5f923530f9"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-name-id-probe.mjs",
+          "sha256": "780fa4492c44162d1f44a221e1f5929089655e7939e183ee5c3ae031946da1db"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-missing-name-probe.mjs",
+          "sha256": "4a40fcf0096bad9c5745801361457777de9bf7de3e3f6b55df35ca626b415be8"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-missing-name-before.stdout.json",
+          "sha256": "1c94be0199d6d05f791d9de70b0c2be08bb36b983ea28495ac692fb25854c784"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-missing-name-after.stdout.json",
+          "sha256": "c2b710502c61c516de0b777c82c6eca3462752932ede92302450b3e29e3590a8"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-repair-checks-746f432.json",
+          "sha256": "d11a34128cba039ab1c6cf2501a681968e1dc15958c932f34332ee88b7e3e6cb"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/bug035-authored-tests-independent.stdout.txt",
+          "sha256": "38a6f187a63ac5d7cdfdde11cd38c2d0b50a1f175f3081f91664a158a24c8f39"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/before/source-collaboration.mjs",
+          "sha256": "7dcd73578ac8af90d980e46c697eaba6a6bc668df76b44b0570d5054ebe0ca52"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/after-746f432/source-collaboration.mjs",
+          "sha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH02-orchestration-author-746f432",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "build",
+      "commit": "746f432f94c939143baee6ec88bc47b362052831",
+      "checks": [
+        "foundation:orchestration-name-repair"
+      ],
+      "command": "npm run check after locked dependency install with loopback permissions; original dependency/sandbox failures preserved",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1;79 foundation tests/types/catalog/board/build passed. Source state was uncommitted at author check, then committed unchanged; independent component review uses exact commit.",
+      "sourceDirty": true,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-ownership-author-746f432.json",
+          "sha256": "2783796697cb41b8775fb77ddfe9be89a1dd5e41404bef93525fe1e8ccd2c725"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-ownership-author-tests.txt",
+          "sha256": "3366751d56b48250f38e88bb730009306fb86f083b4b0832766ab62c13af0142"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-ownership-author-tests-isolation-none.txt",
+          "sha256": "c8cddcc085512ad9db12ff488d03d0f855096144545eaf9e439d787e7e247737"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-ownership-author-after.json",
+          "sha256": "70cf4f62b28d88e2979984520c0554dc428be2e5396bea76619d0e58f5c80970"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-orchestration-name-repair-check.txt",
+          "sha256": "ebae75419d307fbfb061ab117ed0817210bbd4255358a2950775c1e5a575d544"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-orchestration-dev-install.txt",
+          "sha256": "0d2acf66e7a31767b693bbbb4a9a4eb95d25725172d2a839f30e03a29d70d480"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-orchestration-dev-install-network.txt",
+          "sha256": "f8af992594d1b09b55b89f858addc9ab23f4a8c8e4450f9c299138311808c9e7"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-orchestration-name-repair-check-after.txt",
+          "sha256": "b09d28b64b2bfd6a786453fdb9894ca6d01d5ebf31d3f08a765f7a33007dd61d"
+        },
+        {
+          "path": "delivery/evidence/arch02-orchestration-8a742ec/canvas-arch02-orchestration-name-repair-check-loopback.txt",
+          "sha256": "bf8f23cc2f131d11a82aa28666206f40cf6d2d6e1423685f1f8bc5db01000c4b"
+        }
+      ]
     }
   ],
   "history": [
@@ -13889,6 +14020,13 @@
       "action": "regression_review_recorded",
       "cardId": "ARCH-02",
       "reason": "CloseBUG-041 at clean committed artifact boundary; preserve additionalBUG-035 name-ID mismatch before root repair. Runtime cleanup and DB-role checks remain pending."
+    },
+    {
+      "at": "2026-11-27T22:16:17.399208+00:00",
+      "actor": "L",
+      "action": "repair_review_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Independent helper review approves root ownership repair; actual Docker cleanup proof remains pending. Preserve author environment failures and successful permitted checks before next frozen build."
     }
   ]
 }

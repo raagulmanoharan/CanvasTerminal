@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "bugId": "BUG-046",
+  "baseCommit": "9bfbd15b567fbebc1379a20016e1264b4f8e4ae8",
+  "sourceUncommitted": true,
+  "boundary": "Exact installed native formatter and model-cancellation class, real MessageService; controlled model/provider/client endpoints. Actual two-browser notification UI remains Q verification.",
+  "originalRuntimeFailure": {
+    "path": "/tmp/canvas-arch02-8a742ec-run3/report.json",
+    "sha256": "ee76e6987c7680ea251931044012e153a83f44744c3c836ce06079bd4aafd3b4",
+    "testedCommit": "8a742ec9e23ce0a620c76991a4a5184a23022701",
+    "result": "Native Format Document stale result raised pageerror but no visible rejection for 30 seconds. Original Q artifacts preserved unchanged."
+  },
+  "componentRegression": {
+    "command": "node --test --test-isolation=none packages/theia-source/test/formatter-rejection.test.mjs",
+    "before": {
+      "passed": 2,
+      "failed": 7,
+      "artifact": "BUG-046-component-before.tap",
+      "sha256": "a2ac52d10e6cc4fdb0fbf744be6187495fe45608210d302582018e3e494cc75d",
+      "nativeSourceSha256": "d3c0259aa4000fc938f65ae43f76df2449764a53271042375773cfaecfaaa723"
+    },
+    "after": {
+      "passed": 9,
+      "failed": 0,
+      "artifact": "BUG-046-component-after.tap",
+      "sha256": "42ab2fdc52af6f6c08c823df8619027401ab9c905650d88227030837f0635a20",
+      "nativeSourceSha256": "7e0fa7cefd9c901d84491933dab94eae237aefad84f065d46b1b9ffb30d67cf1"
+    },
+    "assertionsUnchanged": true
+  },
+  "packedTests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 48,
+    "failed": 0,
+    "sha256": "fb1e8dfe518bc28803d88fedc382dac916b702f83b01f6660dcb2b6d92a634fe"
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "logSha256": "0d1be3dc66b5667933dff2e436847aafaef22605f9deb86f0668f96bf9ceb8e2"
+  },
+  "manifestSha256": "6e4d83f70c3cfc19bfd15b1e19f9a2b43a3eeb62432d00f8317df8f67226b85c",
+  "independentReviewPending": true
+}

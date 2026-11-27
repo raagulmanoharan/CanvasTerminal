@@ -329,23 +329,11 @@
       "version": "1.108.201",
       "path": "esm/vs/editor/contrib/format/browser/format.js",
       "beforeSha256": "c7150c2e854c6ff1aa33d5bd4a64ddbfdcd879d8c817d210cb4d210a43ef85da",
-      "afterSha256": "d3c0259aa4000fc938f65ae43f76df2449764a53271042375773cfaecfaaa723",
+      "afterSha256": "7e0fa7cefd9c901d84491933dab94eae237aefad84f065d46b1b9ffb30d67cf1",
       "replacements": [
         {
           "before": "    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits",
-          "after": "    const canvasFormat = model.canvasSourceAdapter?.beginFormat(provider);\n    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits"
-        },
-        {
-          "before": "const rawEdits = await provider.provideDocumentFormattingEdits(model, model.getFormattingOptions(), cts.token);",
-          "after": "const rawEdits = await provider.provideDocumentFormattingEdits(model, model.getFormattingOptions(), cts.token);\n        if (canvasFormat) await model.canvasSourceAdapter.formatResponse(canvasFormat, rawEdits);"
-        },
-        {
-          "before": "edits = await workerService.computeMoreMinimalEdits(model.uri, rawEdits);\n        if (cts.token.isCancellationRequested) {\n            return true;",
-          "after": "edits = await workerService.computeMoreMinimalEdits(model.uri, rawEdits);\n        if (cts.token.isCancellationRequested) {\n            if (canvasFormat) throw new Error('stale_source: formatter result was cancelled after a model change');\n            return true;"
-        },
-        {
-          "before": "    if (!edits || edits.length === 0) {\n        return false;\n    }\n    if (isCodeEditor(editorOrModel)) {",
-          "after": "    if (!edits || edits.length === 0) {\n        return false;\n    }\n    if (canvasFormat) {\n        await model.canvasSourceAdapter.applyFormat(edits, canvasFormat);\n        return true;\n    }\n    if (isCodeEditor(editorOrModel)) {"
+          "after": "    const sourceAdapter = model.canvasSourceAdapter;\n    if (sourceAdapter) {\n        try {\n            const canvasFormat = sourceAdapter.beginFormat(provider);\n            const rawEdits = await provider.provideDocumentFormattingEdits(model, model.getFormattingOptions(), cts.token);\n            await sourceAdapter.formatResponse(canvasFormat, rawEdits);\n            const edits = await workerService.computeMoreMinimalEdits(model.uri, rawEdits);\n            if (cts.token.isCancellationRequested) {\n                throw Object.assign(new Error('stale_source: formatter result was cancelled after a model change'), { code: 'stale_source' });\n            }\n            if (!edits || edits.length === 0) return false;\n            await sourceAdapter.applyFormat(edits, canvasFormat);\n            return true;\n        } catch (error) {\n            sourceAdapter.reportFormat(error);\n            throw error;\n        } finally {\n            cts.dispose();\n        }\n    }\n    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits"
         }
       ]
     },

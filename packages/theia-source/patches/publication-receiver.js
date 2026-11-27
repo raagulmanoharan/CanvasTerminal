@@ -35,7 +35,18 @@ export function applyDocumentPublication(receiver, batch) {
     }
     const key = URI.revive(event.uri).toString();
     const data = staged.get(key);
-    if (!data || typeof event.dirty !== 'boolean') throw new Error('Unknown document in publication');
+    if (!data) throw new Error('Unknown document in publication');
+    if (event.kind === 'encoding') {
+      if (typeof event.encoding !== 'string' || !event.encoding) throw new Error('Invalid document encoding');
+      data.acceptEncoding(event.encoding);
+      continue;
+    }
+    if (event.kind === 'language') {
+      if (typeof event.oldModeId !== 'string' || typeof event.newModeId !== 'string' || !event.newModeId) throw new Error('Invalid document language');
+      data.acceptLanguageId(event.newModeId);
+      continue;
+    }
+    if (typeof event.dirty !== 'boolean') throw new Error('Invalid document dirty state');
     if (event.kind === 'change') {
       const e = event.change;
       if (!e || !Array.isArray(e.changes) || !Number.isSafeInteger(e.versionId) || e.versionId <= data.document.version || !['\n', '\r\n'].includes(e.eol)) throw new Error('Invalid document publication version');
@@ -62,6 +73,17 @@ export function applyDocumentPublication(receiver, batch) {
       continue;
     }
     const data = manager.getDocument(URI.revive(event.uri).toString());
+    if (event.kind === 'encoding') {
+      data.acceptEncoding(event.encoding);
+      notifications.push(() => receiver._onDidChangeDocument.fire({ document: data.document, reason: undefined, contentChanges: [] }));
+      continue;
+    }
+    if (event.kind === 'language') {
+      data.acceptLanguageId(event.newModeId);
+      // Keep native close/open language notifications, after every mirror is installed.
+      notifications.push(() => { receiver._onDidRemoveDocument.fire(data.document); receiver._onDidAddDocument.fire(data.document); });
+      continue;
+    }
     data.acceptIsDirty(event.dirty);
     if (event.kind === 'change') {
       data.onEvents(event.change);

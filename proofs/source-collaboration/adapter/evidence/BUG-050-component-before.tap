@@ -1,0 +1,1022 @@
+✖ deferred native removal reads the real old model and final registry before physical disposal (11.01011ms)
+✖ same-URI replacement clears old decorations before adding the real new model (2.253947ms)
+✖ reentrant and repeated disposal retires a scoped model exactly once (30.445846ms)
+✖ throwing removal observer and action still drain all native disposal tails synchronously (1.860492ms)
+✔ ordinary native disposal retains its immediate live-model notification contract (1.249638ms)
+✖ native encoding delivery waits behind actual queued rename lifecycle (2.188707ms)
+✖ native language delivery waits behind actual queued rename lifecycle (0.757275ms)
+✖ metadata batch installs every final mirror before any actual plugin callback (0.394286ms)
+✔ invalid or unknown metadata rejects the whole batch before changing a real mirror (0.74756ms)
+✔ ordinary metadata delegates immediately to the existing native document API (0.435709ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 3
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 395.188425
+
+✖ failing tests:
+
+test at packages/theia-source/test/native-disposal.test.mjs:41:1
+✖ deferred native removal reads the real old model and final registry before physical disposal (11.01011ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.deltaDecorations (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:1320:14)
+  +       at FunctionDisposable._fn (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:124:24)
+  +       at FunctionDisposable.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:292:14)
+  +       at dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:241:23)
+  +       at DisposableStore.clear (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:344:13)
+  +       at DisposableStore.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:328:14)
+  +       at MarkerDecorations.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:421:21)
+  +       at MarkerDecorationsService._onModelRemoved (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:88:31)
+  +       at PauseableEmitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22),
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.getValue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:588:14)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:46:62)
+  +       at PauseableEmitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at PauseableEmitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at PauseableEmitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at PauseableEmitter.resume (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:1079:27)
+  +       at file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/modelService.js:354:40
+  +       at SourcePublication.install (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/publication.js:31:23)
+  +       at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:47:19),
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.validateRange (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:845:14)
+  +       at MarkerDecorations._createDecorationRange (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:171:21)
+  +       at file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:138:29
+  +       at Array.map (<anonymous>)
+  +       at MarkerDecorations.update (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:136:38)
+  +       at MarkerDecorationsService._updateDecorations (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:108:31)
+  +       at file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:76:22
+  +       at Array.forEach (<anonymous>)
+  +       at MarkerDecorationsService._handleMarkerChange (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:73:26)
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:51:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/native-disposal.test.mjs:58:1
+✖ same-URI replacement clears old decorations before adding the real new model (2.253947ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.deltaDecorations (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:1320:14)
+  +       at FunctionDisposable._fn (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:124:24)
+  +       at FunctionDisposable.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:292:14)
+  +       at dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:241:23)
+  +       at DisposableStore.clear (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:344:13)
+  +       at DisposableStore.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:328:14)
+  +       at MarkerDecorations.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:421:21)
+  +       at MarkerDecorationsService._onModelRemoved (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:88:31)
+  +       at PauseableEmitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:63:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/native-disposal.test.mjs:71:1
+✖ reentrant and repeated disposal retires a scoped model exactly once (30.445846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   RangeError: Maximum call stack size exceeded
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:929:13)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   RangeError: Maximum call stack size exceeded
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:297:41)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18)
+  +       at TextModel.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:296:29)
+  +       at UniqueContainer.value (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:75:43)
+  +       at Emitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  +       at Emitter._deliverQueue (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:950:18)
+  +       at Emitter.fire (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:973:18),
+  +   BugIndicatingError: Model is disposed!
+  +       at TextModel._assertNotDisposed (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:322:19)
+  +       at TextModel.deltaDecorations (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/model/textModel.js:1320:14)
+  +       at FunctionDisposable._fn (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:124:24)
+  +       at FunctionDisposable.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:292:14)
+  +       at dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:241:23)
+  +       at DisposableStore.clear (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:344:13)
+  +       at DisposableStore.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:328:14)
+  +       at MarkerDecorations.dispose (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/lifecycle.js:421:21)
+  +       at MarkerDecorationsService._onModelRemoved (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/common/services/markerDecorationsService.js:88:31)
+  +       at PauseableEmitter._deliver (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/base/common/event.js:939:22)
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:80:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/native-disposal.test.mjs:84:1
+✖ throwing removal observer and action still drain all native disposal tails synchronously (1.860492ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/native-disposal.test.mjs:91:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/plugin-metadata.test.mjs:22:3
+✖ native encoding delivery waits behind actual queued rename lifecycle (2.188707ms)
+  Error: unknown document: file:///workspace/repo/new.ts
+      at DocumentsExtImpl.$acceptEncodingChanged (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/documents.js:155:19)
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-metadata.test.mjs:28:38)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at packages/theia-source/test/plugin-metadata.test.mjs:22:3
+✖ native language delivery waits behind actual queued rename lifecycle (0.757275ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'plaintext'
+  - 'typescript'
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-metadata.test.mjs:33:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'plaintext',
+    expected: 'typescript',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/plugin-metadata.test.mjs:39:1
+✖ metadata batch installs every final mirror before any actual plugin callback (0.394286ms)
+  Error: Unknown document in publication
+      at applyDocumentPublication (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/document-publication.js:38:58)
+      at DocumentsExtImpl.$acceptDocumentBatch (file:///workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/documents.js:33:9)
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/plugin-metadata.test.mjs:44:15)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

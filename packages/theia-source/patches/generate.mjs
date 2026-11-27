@@ -62,13 +62,33 @@ await pp('lib/common/plugin-api-rpc.d.ts', r => r('export interface DocumentsExt
 await pp('lib/plugin/documents.d.ts', r => r('export declare class DocumentsExtImpl implements DocumentsExt {', 'export declare class DocumentsExtImpl implements DocumentsExt {\n    $acceptDocumentBatch(batch: { id: string; events: readonly unknown[] }): void;'));
 await pp('lib/plugin/editors-and-documents.d.ts', r => r('acceptEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): void;', 'acceptEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): void;\n    installEditorsAndDocumentsDelta(delta: EditorsAndDocumentsDelta): () => void;'));
 await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/common/model/textModel.js', r => {
+  r('    dispose() {\n        this.__isDisposing = true;\n        this._onWillDispose.fire();\n        this._tokenizationTextModelPart.dispose();', `    deferCanvasSourceDisposal() {
+        if (!this.__isDisposing || this._isDisposed || this._canvasSourceDisposalState) throw new Error('Invalid source model disposal deferral');
+        this._canvasSourceDisposalState = 'deferred';
+        let ended = false;
+        return () => {
+            if (ended) throw new Error('Source model disposal deferral already ended');
+            ended = true;
+            this._canvasSourceDisposalState = 'finished';
+            this._finishCanvasSourceDisposal();
+        };
+    }
+    dispose() {
+        if (this._canvasSourceDisposalState) return;
+        this.__isDisposing = true;
+        this._onWillDispose.fire();
+        if (this._canvasSourceDisposalState === 'deferred') return;
+        this._finishCanvasSourceDisposal();
+    }
+    _finishCanvasSourceDisposal() {
+        this._tokenizationTextModelPart.dispose();`);
   r('    onDidChangeContent(listener) {', `    beginCanvasSourceUpdate() {\n        if (this._isDisposed) throw new Error('Cannot defer a disposed model');\n        this._eventEmitter.beginDeferredEmit();\n        this._onDidChangeDecorations.beginDeferredEmit();\n        let ended = false;\n        return () => {\n            if (ended) throw new Error('Source model deferral already ended');\n            ended = true;\n            try { this._eventEmitter.endDeferredEmit(); }\n            finally { this._onDidChangeDecorations.endDeferredEmit(); }\n        };\n    }\n    onDidChangeContent(listener) {`);
   r('    setEOL(eol) {', "    setEOL(eol) {\n        if (this.canvasSourceAdapter && !this.canvasSourceAdapter.applying) throw new Error('unsupported_writer: use the source EOL command');");
   r('    pushEOL(eol) {', "    pushEOL(eol) {\n        if (this.canvasSourceAdapter && !this.canvasSourceAdapter.applying) throw new Error('unsupported_writer: use the source EOL command');");
   r('    undo() {\n        return this._undoRedoService.undo(this.uri);', "    undo() {\n        if (this.canvasSourceAdapter) return this.canvasSourceAdapter.history('undo');\n        return this._undoRedoService.undo(this.uri);");
   r('    redo() {\n        return this._undoRedoService.redo(this.uri);', "    redo() {\n        if (this.canvasSourceAdapter) return this.canvasSourceAdapter.history('redo');\n        return this._undoRedoService.redo(this.uri);");
 });
-await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/common/model/textModel.d.ts', r => r('    private readonly _eventEmitter;', '    private readonly _eventEmitter;\n    beginCanvasSourceUpdate(): () => void;'));
+await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/common/model/textModel.d.ts', r => r('    private readonly _eventEmitter;', '    private readonly _eventEmitter;\n    beginCanvasSourceUpdate(): () => void;\n    deferCanvasSourceDisposal(): () => void;'));
 await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/format/browser/format.js', r => {
   r('    let edits;\n    try {\n        const rawEdits = await provider.provideDocumentFormattingEdits', `    const sourceAdapter = model.canvasSourceAdapter;
     if (sourceAdapter) {
@@ -101,7 +121,34 @@ await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/common/serv
   r("import { Emitter } from '../../../base/common/event.js';", "import { Emitter, PauseableEmitter } from '../../../base/common/event.js';");
   r('this._onModelAdded = this._register(new Emitter());', 'this._onModelAdded = this._register(new PauseableEmitter());');
   r('this._onModelRemoved = this._register(new Emitter());', 'this._onModelRemoved = this._register(new PauseableEmitter());');
-  r('    createModel(value, languageSelection, resource, isForSimpleWidget = false) {', `    beginCanvasSourceLifecycle() {\n        this._onModelAdded.pause(); this._onModelRemoved.pause();\n        let ended = false;\n        return () => {\n            if (ended) throw new Error('Source lifecycle deferral already ended');\n            ended = true;\n            try { this._onModelRemoved.resume(); } finally { this._onModelAdded.resume(); }\n        };\n    }\n    createModel(value, languageSelection, resource, isForSimpleWidget = false) {`);
+  r('    createModel(value, languageSelection, resource, isForSimpleWidget = false) {', `    beginCanvasSourceLifecycle() {
+        if (this._canvasSourceLifecycle) throw new Error('Source lifecycle deferral already active');
+        const lifecycle = { disposals: [] };
+        this._canvasSourceLifecycle = lifecycle;
+        this._onModelAdded.pause(); this._onModelRemoved.pause();
+        let ended = false;
+        return () => {
+            if (ended) throw new Error('Source lifecycle deferral already ended');
+            ended = true;
+            const failures = [];
+            try {
+                // Native removal listeners (including marker cleanup) require a live model.
+                // Registry installation is complete; physical tails remain in this sync scope.
+                try { this._onModelRemoved.resume(); } catch (error) { failures.push(error); }
+                for (const finish of lifecycle.disposals) {
+                    try { finish(); } catch (error) { failures.push(error); }
+                }
+            } finally {
+                this._canvasSourceLifecycle = undefined;
+                try { this._onModelAdded.resume(); } catch (error) { failures.push(error); }
+            }
+            if (failures.length) throw new AggregateError(failures, 'Source model disposal failed');
+        };
+    }
+    createModel(value, languageSelection, resource, isForSimpleWidget = false) {`);
+  r('    _onWillDispose(model) {\n        const modelId = MODEL_ID(model.uri);', `    _onWillDispose(model) {
+        if (this._canvasSourceLifecycle) this._canvasSourceLifecycle.disposals.push(model.deferCanvasSourceDisposal());
+        const modelId = MODEL_ID(model.uri);`);
 });
 for (const [folder, typed] of [['src', true], ['lib', false]]) {
   await patch('@theia/monaco', '1.77.0', `${folder}/browser/monaco-text-model-service.${typed ? 'ts' : 'js'}`, r => {

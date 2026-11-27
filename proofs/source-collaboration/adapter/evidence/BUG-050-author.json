@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-050",
+  "author": "I",
+  "beforeCommit": "7c89215953d5d7da3f8beecf8d19faf4cfa3e39e",
+  "candidateSourceUncommitted": true,
+  "boundary": "Real installed TextModel, ModelService, MarkerDecorationsService and plugin document classes; config/DI inputs are explicit fixtures. No repaired browser/runtime result or gate acceptance.",
+  "nativeBefore": {
+    "testedCommit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+    "operationId": "op-9adb645e-6f0e-400e-9921-588c0aa7b505",
+    "sequence": [
+      23,
+      24
+    ],
+    "errors": 6,
+    "manualReopenOrUndo": false
+  },
+  "components": {
+    "before": {
+      "total": 10,
+      "passed": 3,
+      "failed": 7,
+      "processExitCode": null,
+      "note": "Raw failed test output retained; outer shell also printed it and returned0, so no separate original test exit code was retained."
+    },
+    "after": {
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "exitCode": 0,
+      "note": "Same original10 assertions plus two native tail/nested-scope cleanup controls."
+    },
+    "packed": {
+      "total": 79,
+      "passed": 79,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build --prefix apps/theia",
+      "exitCode": 0
+    }
+  },
+  "dependencyRoot": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules",
+  "manifestSha256": "5e0252f190fe0ea395118a0359311083872e146fc64ef158900552545a6b77d8",
+  "changed": [
+    {
+      "package": "@theia/plugin-ext",
+      "path": "lib/plugin/document-publication.js",
+      "beforeSha256": null,
+      "afterSha256": "8a4ac889156365f73c07d8aac51c880858f0792ee0a0ea615c867ba88cbc5be1"
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "path": "src/plugin/document-publication.ts",
+      "beforeSha256": null,
+      "afterSha256": "53057798f30f3ddfbcb19160c97ea108e62abcb4bdfbf65d21cf1d9c47507eee"
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "path": "esm/vs/editor/common/model/textModel.js",
+      "beforeSha256": "3ceea3c2cdcb29af1fa7340560a8937aac835fc9b1a9b75149ba5ec842ef9a95",
+      "afterSha256": "7d95a8656b995dc54906ccd32085bd6ab699fce4d769902ec99b09916aff8ee2"
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "path": "esm/vs/editor/common/model/textModel.d.ts",
+      "beforeSha256": "856f55dd5cdc8b6be0587384a3119abd320450dbe9114327023e1c682f37eec8",
+      "afterSha256": "12cada5d3ab38dadc4d9d4a41b84691b12da2d54cf730f4d40f20110fb93cfc1"
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "path": "esm/vs/editor/common/services/modelService.js",
+      "beforeSha256": "bd7e8bc5b3c57e854c197a840b7d24f9c9ebf03c792d4044b6e5753c5fcd78a4",
+      "afterSha256": "1054d15a0daace5d43299bfbd4aa7b4cc06208504728b9054f2696b338d64f2d"
+    }
+  ],
+  "artifacts": {
+    "BUG-050-component-before.tap": "f7021721092892784339955c1f0eab0b1b0f6b829f899a9a3ca49050424abe28",
+    "BUG-050-component-after.tap": "dad425cd374f75d9097aebd4b5b13c07b2bcfbb4c550928a59b0d97015e36d5f",
+    "BUG-050-packed-after.tap": "a3a010d8c849758f4948515c97ca62336f09a684a0dccd7f1a5a389c66625150",
+    "BUG-050-native-before.json": "01674d97e6c4676d8382288e383bbb4108dbbe7b4143175b07800c2f4f9972b7",
+    "BUG-050-before-source-hashes.json": "f708afc06c0a560f98be1bf9b9c7e768fc8406003b47607dde4bdd1fa6a4dad9"
+  }
+}

@@ -23,7 +23,7 @@ export class SourceWorkspaceSession {
     this.enabled = true; this.online = false; this.initialized = false;
     this.committed = createSourceDoc(); this.doc = createSourceDoc();
     this.files = new Map(); this.bindings = new Map(); this.histories = new Map();
-    this.pending = []; this.receipts = new Map(); this.known = new Map(); this.heads = new Map(); this.buffered = new Map(); this.issued = new Map(); this.savedWatermarks = new Map();
+    this.pending = []; this.pendingRendered = new Map(); this.receipts = new Map(); this.known = new Map(); this.heads = new Map(); this.buffered = new Map(); this.issued = new Map(); this.savedWatermarks = new Map();
     this.revisionIdentities = new Map(); this.revisionSequences = new Map(); this.observedOperations = new Map(); this.revisionOperations = new Map(); this.observedSignatures = new Map();
     this.listeners = new Set(); this.ordinal = 0; this.sequence = 0;
     this.persistTail = Promise.resolve(); this.reconcileTail = Promise.resolve();
@@ -85,6 +85,16 @@ export class SourceWorkspaceSession {
     this.files = new Map(snapshot.files.map(file => [file.id, file]));
     await this.reconcile();
     const stored = await this.store.read();
+    this.restorePending(stored);
+    this.initialized = true;
+    this.timer = setInterval(() => this.reconcile().then(() => this.pump()).catch(error => this.transportFailure(error)), 900);
+    // Read-only raw sync is an explicitly separate committed mirror, never the editor doc.
+    this.mirror = createSourceDoc();
+    this.provider = new HocuspocusProvider({ url: `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/source-sync`, name: this.context.scope.workspaceId, document: this.mirror, token: null });
+    this.notify('ready');
+    if (!this.draft) this.pump();
+  }
+  restorePending(stored) {
     if (stored?.scope && !sameScope(stored.scope, this.context.scope)) throw new Error('Stored draft scope mismatch');
     if (stored?.draft) this.draft = stored.draft;
     for (const wire of stored?.pending ?? []) {
@@ -93,13 +103,14 @@ export class SourceWorkspaceSession {
       const record = this.record(request); this.pending.push(record);
       for (const op of request.operations) if (op.kind === 'edit') Y.applyUpdate(this.doc, op.update, 'restore-pending');
     }
-    this.initialized = true;
-    this.timer = setInterval(() => this.reconcile().then(() => this.pump()).catch(error => this.transportFailure(error)), 900);
-    // Read-only raw sync is an explicitly separate committed mirror, never the editor doc.
-    this.mirror = createSourceDoc();
-    this.provider = new HocuspocusProvider({ url: `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/source-sync`, name: this.context.scope.workspaceId, document: this.mirror, token: null });
-    this.notify('ready');
-    if (!this.draft) this.pump();
+    if (stored?.pendingRendered !== undefined) {
+      if (!stored.pendingRendered || typeof stored.pendingRendered !== 'object' || Array.isArray(stored.pendingRendered)) throw new Error('Invalid stored pending text');
+      const pendingIds = new Set(this.pending.flatMap(record => record.fileIds));
+      for (const [id, text] of Object.entries(stored.pendingRendered)) {
+        if (!pendingIds.has(id)) throw new Error('Stored pending text has no matching operation');
+        validateLogicalText(text); this.pendingRendered.set(id, text);
+      }
+    }
   }
   subscribe() {
     this.subscription?.close();
@@ -361,9 +372,29 @@ export class SourceWorkspaceSession {
     for (const set of this.bindings.values()) for (const binding of set) binding.refreshDirty();
     this.notify('status');
   }
+  rememberPendingText() {
+    const retained = new Map();
+    const unresolved = Boolean(this.doc.store.pendingStructs || this.doc.store.pendingDs);
+    for (const id of new Set(this.pending.flatMap(record => record.fileIds))) {
+      // A tombstoned snapshot may no longer carry a usable CRDT base. Keep the
+      // last durable local rendering until this exact pending work is retired.
+      if ((!this.files.has(id) || unresolved) && this.pendingRendered.has(id)) retained.set(id, this.pendingRendered.get(id));
+      else if (!unresolved && (this.files.get(id)?.encoding === 'utf8' || this.doc.share.has(fileTypeName(id)))) retained.set(id, this.getText(id).toString());
+    }
+    this.pendingRendered = retained;
+    return retained;
+  }
+  recoveryText() {
+    const rendered = Object.fromEntries([...this.files].filter(([, file]) => file.encoding === 'utf8').map(([id]) => [id, this.getText(id).toString()]));
+    for (const [id, text] of this.rememberPendingText()) rendered[id] = text;
+    const pendingTextIds = new Set(this.pending.flatMap(record => record.request.operations.flatMap(operation => operation.kind === 'edit' ? operation.fileIds : operation.kind === 'set_eol' ? [operation.fileId] : [])));
+    const unavailableFileIds = [...pendingTextIds].filter(id => !Object.hasOwn(rendered, id));
+    return { rendered, ...(unavailableFileIds.length ? { unavailableFileIds } : {}) };
+  }
   persist() {
+    const pendingRendered = Object.fromEntries(this.rememberPendingText());
     if (!this.store) return Promise.resolve();
-    const value = { schemaVersion: 2, scope: this.context.scope, pending: this.pending.map(record => encodeSubmission(record.request)), draft: this.draft ?? null };
+    const value = { schemaVersion: 2, scope: this.context.scope, pending: this.pending.map(record => encodeSubmission(record.request)), pendingRendered, draft: this.draft ?? null };
     this.persistTail = this.persistTail.then(() => this.store.write(value));
     return this.persistTail;
   }
@@ -380,10 +411,10 @@ export class SourceWorkspaceSession {
       this.notify('draft-rejection-repeated', { code: error.code ?? error.message });
       return;
     }
-    const rendered = {};
-    for (const [id, file] of this.files) if (file.encoding === 'utf8') rendered[id] = this.getText(id).toString();
+    const recovery = this.recoveryText(), { rendered } = recovery;
     for (const [id, set] of this.bindings) for (const binding of set) rendered[id] = binding.model.textEditorModel.getValue();
-    this.draft = { reason: error.code ?? error.message, rejected: rejected?.request.operationId ?? null, rendered, operations: this.pending.map(record => encodeSubmission(record.request)), history: Object.fromEntries([...this.histories].map(([id, history]) => [id, history.describe()])), at: Date.now() };
+    if (recovery.unavailableFileIds) recovery.unavailableFileIds = recovery.unavailableFileIds.filter(id => !Object.hasOwn(rendered, id));
+    this.draft = { reason: error.code ?? error.message, rejected: rejected?.request.operationId ?? null, ...recovery, operations: this.pending.map(record => encodeSubmission(record.request)), history: Object.fromEntries([...this.histories].map(([id, history]) => [id, history.describe()])), at: Date.now() };
     for (const record of this.pending) record.reject(error);
     this.pending = [];
     for (const history of this.histories.values()) history.dispose(); this.histories.clear();
@@ -397,6 +428,6 @@ export class SourceWorkspaceSession {
     if (this.initialized) this.quarantine(error);
     this.notify('fault');
   }
-  exportDraft() { return this.draft ?? { reason: 'pending', rendered: Object.fromEntries([...this.files].filter(([, f]) => f.encoding === 'utf8').map(([id]) => [id, this.getText(id).toString()])), operations: this.pending.map(record => encodeSubmission(record.request)) }; }
+  exportDraft() { return this.draft ?? { reason: 'pending', ...this.recoveryText(), operations: this.pending.map(record => encodeSubmission(record.request)) }; }
   dispose() { clearInterval(this.timer); this.subscription?.close(); this.provider?.destroy(); for (const history of this.histories.values()) history.dispose(); this.mirror?.destroy(); this.doc.destroy(); this.committed.destroy(); }
 }

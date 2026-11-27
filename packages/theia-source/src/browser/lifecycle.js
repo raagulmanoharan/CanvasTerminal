@@ -25,7 +25,9 @@ export class SourceLifecycle {
       const plans = [];
       for (const plan of changed) {
         plan.bindings = [...(this.session.bindings.get(plan.id) ?? [])].filter(binding => !binding.disposed);
-        if (!plan.bindings.length) continue;
+        // Closed views do not discard pending source work. Deletions still need
+        // the install-time retention decision even without a native model.
+        if (!plan.bindings.length && plan.next) continue;
         if (plan.next) {
           plan.uri = URI.fromFilePath(`/workspace/repo/${plan.next.path}`);
           const collision = this.models.get(plan.uri.toString());

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "snapshotRoot": "/tmp/canvas-arch02-bug051-independent-6d5f7f7/source",
+  "boundary": "Exact lifecycle/session/publication/Yjs with Q captured committed deletion. Controlled native binding removal and explicit invocation of actual quarantine with stale_source; no native tab-close, browser reopen, network, database, or service-rejection reachability claim.",
+  "sourceCommit": "7c89215953d5d7da3f8beecf8d19faf4cfa3e39e",
+  "capturedOperationId": "op-c6299d7e-e697-49f2-9b26-e87cba9a011e",
+  "passed": 2,
+  "failed": 0,
+  "results": [
+    {
+      "name": "pending edit with live binding",
+      "bindingClosed": false,
+      "observation": {
+        "exportedBefore": "closed-draft-local\ndelete base\n",
+        "expected": "closed-draft-local\ndelete base\n",
+        "afterCommit": {
+          "draft": true,
+          "pending": [],
+          "exportedDeletedText": "closed-draft-local\ndelete base\n",
+          "yText": "delete base\n",
+          "bindings": 1
+        },
+        "afterRecovery": {
+          "draft": true,
+          "exportedDeletedText": "closed-draft-local\ndelete base\n",
+          "retainedOperations": [
+            "op-2bc15a1a-302c-474c-83b9-c4437fadc75c"
+          ],
+          "bindings": 1
+        },
+        "released": 1
+      },
+      "result": "passed"
+    },
+    {
+      "name": "pending edit with closed binding",
+      "bindingClosed": true,
+      "observation": {
+        "exportedBefore": "closed-draft-local\ndelete base\n",
+        "expected": "closed-draft-local\ndelete base\n",
+        "afterCommit": {
+          "draft": true,
+          "pending": [],
+          "exportedDeletedText": "closed-draft-local\ndelete base\n",
+          "yText": "delete base\n",
+          "bindings": 0
+        },
+        "afterRecovery": {
+          "draft": true,
+          "exportedDeletedText": "closed-draft-local\ndelete base\n",
+          "retainedOperations": [
+            "op-07f75928-4c21-46e5-ab89-ce047e7e30ba"
+          ],
+          "bindings": 0
+        },
+        "released": 1
+      },
+      "result": "passed"
+    }
+  ]
+}

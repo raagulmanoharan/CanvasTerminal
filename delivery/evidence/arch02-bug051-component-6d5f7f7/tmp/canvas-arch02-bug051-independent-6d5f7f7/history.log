@@ -1,0 +1,15 @@
+✔ local forward EOL continuation cannot overwrite a later foreign replay break (10.995495ms)
+✔ local inverse continuation cannot advance a guard across a later foreign replay (0.644584ms)
+✔ successive local EOL undo and redo still follow their guarded lineage (0.721501ms)
+✔ per-file local text history excludes remote edits and retains semantic barriers (21.188818ms)
+✔ typing during an EOL inverse removes the operated entry and retains newer text history (1.304281ms)
+✔ typing during a redo stays above the completed EOL intent (0.719928ms)
+✔ a changed history top while flush awaits is rejected before applying an inverse (1.063197ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.530676

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "bugId": "BUG-049",
+  "baseCommit": "8cbc44f087563007c814c61a3abdb4adce8e6618",
+  "sourceUncommitted": true,
+  "source": {
+    "path": "packages/theia-source/src/browser/lifecycle.js",
+    "sha256": "92af1dea395ba5dbf36b0e9367cb414e9b2a4cccb441236b2e589fc45feaca15"
+  },
+  "boundary": "Actual session commit validation/publication/history/Yjs and exact lifecycle prepare/remove methods. Native model/widget/reservation endpoints are controlled disposable fixtures; no browser-after acceptance or rename callback claim.",
+  "nativeBefore": {
+    "commit": "366910d97fc32729c9cea0b5834a3032fa5a6743",
+    "operationId": "op-c6299d7e-e697-49f2-9b26-e87cba9a011e",
+    "revision": 21,
+    "observed": "Own operation committed once; Alice retained empty-operation draft and deleted model, Bob retired model without draft.",
+    "artifactMap": "BUG-049-native-artifact-map.json",
+    "artifactMapSha256": "266bd5caeec7659ca221654c7478d6621e7d1fe0b8c586ea888127baa74c671f",
+    "callbackLimitation": "Group06 callback buffers were not persisted before clean() failed; no callback atomicity inference. Rename page errors are separately tracked as BUG-050."
+  },
+  "componentRegression": {
+    "command": "node --test --test-isolation=none packages/theia-source/test/lifecycle-pending.test.mjs",
+    "before": {
+      "passed": 4,
+      "failed": 3,
+      "sha256": "32cee37874d268d3560834ab26d2347c5902b0a1003c4a5561d2b5545d3cc9ed"
+    },
+    "after": {
+      "passed": 7,
+      "failed": 0,
+      "sha256": "00730f1d75add9ee87f7dfc4fc4107865cf7ce4f2dcc29e3a215046767efc922"
+    },
+    "assertionsUnchanged": true,
+    "additionalFinding": "Peer deletion misses local work arriving after prepare in the old class; this timing failure is component-only evidence."
+  },
+  "unchangedIndependentProbe": {
+    "command": "node /tmp/canvas-arch02-bug049-review/lifecycle-delete-probe.mjs /tmp/canvas-BUG-049-author-after .local/BUG-049-reviewer-probe-after.json",
+    "passed": 6,
+    "failed": 0,
+    "report": "BUG-049-reviewer-probe-after-author.json"
+  },
+  "packedTests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 67,
+    "failed": 0,
+    "sha256": "6eba18bb529b8f55c8ec26863339d6599bfe1ff3d9acbf3f5d2ef487c70fc7e9"
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "logSha256": "0d1be3dc66b5667933dff2e436847aafaef22605f9deb86f0668f96bf9ceb8e2"
+  },
+  "independentReviewPending": true
+}

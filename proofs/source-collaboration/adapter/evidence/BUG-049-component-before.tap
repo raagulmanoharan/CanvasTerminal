@@ -1,0 +1,127 @@
+✖ committed deletion uses current remaining work: own-delete (12.562062ms)
+✔ committed deletion uses current remaining work: peer-clean (3.304683ms)
+✔ committed deletion uses current remaining work: peer-pending (4.278775ms)
+✔ committed deletion uses current remaining work: own-later-pending (2.139713ms)
+✖ committed deletion uses current remaining work: own-unrelated-pending (2.482461ms)
+✔ committed deletion uses current remaining work: peer-during-reservation (2.691677ms)
+✖ committed deletion uses current remaining work: peer-after-prepare (3.40213ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 4
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.891718
+
+✖ failing tests:
+
+test at packages/theia-source/test/lifecycle-pending.test.mjs:57:3
+✖ committed deletion uses current remaining work: own-delete (12.562062ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   at: 1795820634168,
+  +   history: {
+  +     deleted: {
+  +       busy: false,
+  +       lineage: 'r0',
+  +       redo: [],
+  +       undo: []
+  +     }
+  +   },
+  +   operations: [],
+  +   reason: 'stale_source',
+  +   rejected: null,
+  +   rendered: {
+  +     deleted: 'deleted-base',
+  +     kept: 'kept-base'
+  +   }
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/lifecycle-pending.test.mjs:69:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/lifecycle-pending.test.mjs:57:3
+✖ committed deletion uses current remaining work: own-unrelated-pending (2.482461ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   at: 1795820634182,
+  +   history: {
+  +     deleted: {
+  +       busy: false,
+  +       lineage: 'r0',
+  +       redo: [],
+  +       undo: []
+  +     }
+  +   },
+  +   operations: [
+  +     {
+  +       operationId: 'pending-kept',
+  +       operations: [
+  +         {
+  +           fileIds: [
+  +             'kept'
+  +           ],
+  +           kind: 'edit',
+  +           update: 'AQGO3auIAgBEkoe1iAEOBmxhdGVyLQA='
+  +         }
+  +       ],
+  +       schemaVersion: 2,
+  +       scope: {
+  +         roomId: 'room',
+  +         tenantId: 'tenant',
+  +         workspaceId: 'workspace'
+  +       }
+  +     }
+  +   ],
+  +   reason: 'stale_source',
+  +   rejected: null,
+  +   rendered: {
+  +     deleted: 'deleted-base',
+  +     kept: 'later-kept-base'
+  +   }
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/lifecycle-pending.test.mjs:69:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/lifecycle-pending.test.mjs:57:3
+✖ committed deletion uses current remaining work: peer-after-prepare (3.40213ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'later-deleted-base'
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/lifecycle-pending.test.mjs:66:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'later-deleted-base',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

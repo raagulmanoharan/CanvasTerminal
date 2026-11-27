@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 24,
+  "revision": 25,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T18:22:25.095542Z",
+    "updatedAt": "2026-11-27T18:29:37.878921Z",
     "releaseState": "not_ready",
     "summary": "Four foundation increments accepted. Real Theia routing proof is running; packaging and native handshake defects are under repair. Live provider acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -2774,6 +2774,58 @@
         "ARCH-01"
       ],
       "regressionScenario": "regression:BUG-018",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-019",
+      "title": "Malformed null login body escapes async request handler",
+      "severity": "S1",
+      "owner": "I",
+      "status": "fixing",
+      "affectedCommit": "da6738cce5f789a22168a48c23fcdc28f1cccd1f",
+      "sourceUncommitted": true,
+      "affectedSourceSha256": "4cf4610c8f4f117cc2c7ab8828eeb3ee7ec8d01c4133c323b7723fc0fb591181",
+      "environment": "Independent V source inspection and isolated JavaScript expression; no running gateway or Docker failure injection",
+      "reproductionSteps": [
+        "After an authorized fixture route/health positive control, POST literal JSON null to /__proof/session with the valid workspace Host; expect400 and a subsequent health request to succeed. Perform only against an owned isolated gateway. Also reject non-object shapes before property access."
+      ],
+      "expected": "Malformed input returns a bounded4xx and the gateway remains available.",
+      "observed": "In-memory JavaScript reproduction of JSON.parse(\"null\").principal throws TypeError. Source inspection finds no outer handler catch around the async createServer callback. A running gateway was not sent this request and its termination was not observed.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-arch01-early-review.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-01"
+      ],
+      "regressionScenario": "regression:BUG-019",
+      "fixCommit": null,
+      "verification": null
+    },
+    {
+      "id": "BUG-020",
+      "title": "Signal-terminated build command can report exit zero",
+      "severity": "S1",
+      "owner": "I",
+      "status": "fixing",
+      "affectedCommit": "da6738cce5f789a22168a48c23fcdc28f1cccd1f",
+      "sourceUncommitted": true,
+      "affectedSourceSha256": "8f4ebbb66beefcfe58163e15ce0f6ecc64f277023936b6498098a8e5430511c9",
+      "environment": "Independent V source inspection and isolated JavaScript expression; no running gateway or Docker failure injection",
+      "reproductionSteps": [
+        "Exercise the runner subprocess-result helper with an owned harmless child terminated by a signal, without Docker. Require nonzero runner exit and retained signal/failed result. Wait for child close and log flush before publishing final evidence."
+      ],
+      "expected": "Only a numeric zero exit with no signal qualifies as success; terminated builds fail and retain complete logs.",
+      "observed": "For results=[{exitCode:null}], the actual exit-selection expression evaluates to0. Node child exit code is null on signal termination; the runner ignores the signal. No Docker command was terminated or operated during review.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-arch01-early-review.json"
+      ],
+      "evidence": [],
+      "blocks": [
+        "ARCH-01"
+      ],
+      "regressionScenario": "regression:BUG-020",
       "fixCommit": null,
       "verification": null
     }

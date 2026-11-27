@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "reportType": "early_source_review_findings",
+  "reviewerRole": "V",
+  "reviewerAgent": "/root/architecture_review",
+  "repository": "/workspace/canvas-ide-routing",
+  "sourceUncommitted": true,
+  "observedAt": "2026-11-27T18:26:57.026922+00:00",
+  "disposition": "findings_only_not_candidate_approval",
+  "findings": [
+    {
+      "id": "BUG-019",
+      "path": "proofs/workspace-routing/gateway.mjs",
+      "needle": "if (input.principal !== target.principal",
+      "title": "Malformed null login body escapes async request handler",
+      "code": "try { input = JSON.parse(body); } catch { return reject(response, 400, 'invalid_json'); }\nif (input.principal !== target.principal || !equal(input.password, credential(target.principal))) return reject(response, 403, 'invalid_credentials_or_scope');",
+      "observation": "In-memory JavaScript reproduction of JSON.parse(\"null\").principal throws TypeError. Source inspection finds no outer handler catch around the async createServer callback. A running gateway was not sent this request and its termination was not observed.",
+      "reproductionStrategy": "After an authorized fixture route/health positive control, POST literal JSON null to /__proof/session with the valid workspace Host; expect400 and a subsequent health request to succeed. Perform only against an owned isolated gateway. Also reject non-object shapes before property access.",
+      "expected": "Malformed input returns a bounded4xx and the gateway remains available.",
+      "evidenceType": "source_inspection_and_isolated_expression_reproduction",
+      "sourceSha256": "4cf4610c8f4f117cc2c7ab8828eeb3ee7ec8d01c4133c323b7723fc0fb591181",
+      "line": 82
+    },
+    {
+      "id": "BUG-020",
+      "path": "scripts/proofs/build-theia.mjs",
+      "needle": "process.exitCode = results.find",
+      "title": "Signal-terminated build command can report exit zero",
+      "code": "const code = await new Promise((resolve, reject) => { child.on('error', reject); child.on('exit', resolve); });\nprocess.exitCode = results.find(result => result.exitCode !== 0)?.exitCode || 0;",
+      "observation": "For results=[{exitCode:null}], the actual exit-selection expression evaluates to0. Node child exit code is null on signal termination; the runner ignores the signal. No Docker command was terminated or operated during review.",
+      "reproductionStrategy": "Exercise the runner subprocess-result helper with an owned harmless child terminated by a signal, without Docker. Require nonzero runner exit and retained signal/failed result. Wait for child close and log flush before publishing final evidence.",
+      "expected": "Only a numeric zero exit with no signal qualifies as success; terminated builds fail and retain complete logs.",
+      "evidenceType": "source_inspection_and_isolated_expression_reproduction",
+      "sourceSha256": "8f4ebbb66beefcfe58163e15ce0f6ecc64f277023936b6498098a8e5430511c9",
+      "line": 41
+    }
+  ],
+  "toolOutputChunk": "6350b9",
+  "limitations": [
+    "No containers were operated, no live gateway request was issued, and no source file was edited.",
+    "These findings concern local proof reliability/evidence integrity; no ARCH07 production security assessment is claimed."
+  ]
+}

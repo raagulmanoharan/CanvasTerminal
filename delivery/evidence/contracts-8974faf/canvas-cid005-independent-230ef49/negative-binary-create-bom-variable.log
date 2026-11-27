@@ -1,0 +1,6 @@
+../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-bom-variable.ts(4,90): error TS2322: Type '{ encoding: "binary"; utf8Bom: boolean; kind: "create"; fileId: FileId; path: RelativePath; blob: Sha256; executable: boolean; eol: TextEolV2; } | { ...; }' is not assignable to type 'SourceCreateV2'.
+  Type '{ encoding: "binary"; utf8Bom: boolean; kind: "create"; fileId: V1.FileId; path: V1.RelativePath; blob: V1.Sha256; executable: boolean; eol: V2.TextEolV2; }' is not assignable to type 'SourceCreateV2'.
+    Type '{ encoding: "binary"; utf8Bom: boolean; kind: "create"; fileId: V1.FileId; path: V1.RelativePath; blob: V1.Sha256; executable: boolean; eol: V2.TextEolV2; }' is not assignable to type 'Omit<{ readonly kind: "create"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: "utf8" | "binary"; readonly executable: boolean; }, "encoding"> & { ...; } & { ...; }'.
+      Type '{ encoding: "binary"; utf8Bom: boolean; kind: "create"; fileId: V1.FileId; path: V1.RelativePath; blob: V1.Sha256; executable: boolean; eol: V2.TextEolV2; }' is not assignable to type '{ readonly utf8Bom?: undefined; }'.
+        Types of property 'utf8Bom' are incompatible.
+          Type 'boolean' is not assignable to type 'undefined'.

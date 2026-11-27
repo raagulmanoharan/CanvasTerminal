@@ -1,0 +1,31 @@
+{
+  "cardId": "CID-005",
+  "commit": "d89780323659e6b700fef507325190ab0b7ff95d",
+  "checks": [
+    "acceptance:CID-005"
+  ],
+  "result": "failed",
+  "exitCode": 1,
+  "signal": null,
+  "truncated": false,
+  "boundary": "local",
+  "liveBoundaries": [],
+  "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+  "sourceDirty": false,
+  "id": "EV-CID005-integration-d897803-failed",
+  "kind": "integration",
+  "actor": "L",
+  "command": "npm run check",
+  "artifacts": [
+    {
+      "path": "delivery/evidence/contracts-8974faf/canvas-cid005-integration-d897803-check.txt",
+      "sha256": "4e662adee3cabeaaf85cae65d79e942a31d0705e656ee7764591a62e0a736d7a"
+    }
+  ],
+  "resolution": {
+    "classification": "fixed",
+    "actor": "Q",
+    "reason": "BUG-022: independent verification confirms canonical52-card assertion and prerequisite behavior at final candidate; initial72/73 failure retained.",
+    "evidenceId": "EV-CID005-verification-8974faf"
+  }
+}

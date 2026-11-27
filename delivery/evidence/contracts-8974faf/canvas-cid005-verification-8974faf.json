@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "cardId": "CID-005",
+  "verifier": "Q",
+  "verifiedCommit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+  "repository": "/workspace/canvas-ide-integration",
+  "verifiedAt": "2026-11-27T19:50:43.181Z",
+  "decision": "passed_bounded_type_contract_acceptance",
+  "sourceDirty": false,
+  "environment": {
+    "node": "v24.22.1",
+    "typescript": "5.9.3",
+    "compilerOptions": {
+      "target": "ES2023",
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext",
+      "strict": true,
+      "noEmit": true,
+      "allowImportingTsExtensions": true,
+      "skipLibCheck": true,
+      "types": []
+    },
+    "npm": "11.9.0",
+    "operatingSystem": "linux",
+    "permissions": "Permitted additional network capability used for child-process and local HTTP test operations; no external service or credential used."
+  },
+  "checks": [
+    {
+      "id": "acceptance:CID-005",
+      "command": "node /tmp/canvas-source-v2-independent.mjs /workspace/canvas-ide-integration 8974faf771a18393bbee69cd738af6bed4ce49c2 /tmp/canvas-cid005-independent-8974faf",
+      "exitCode": 0,
+      "result": "passed",
+      "counts": {
+        "positive": 1,
+        "negative": 40,
+        "passed": 41,
+        "total": 41
+      },
+      "evidence": {
+        "path": "/tmp/canvas-cid005-independent-8974faf/report.json",
+        "sha256": "42c9eed2572649009747e0deb286cc5611a2b0a4cc9cc396d5eed136c854e3cb"
+      },
+      "observation": "One valid program compiled; forty independent unannotated invalid programs each exited 2 with only intended target type diagnostics. Repository typecheck also exited 0."
+    },
+    {
+      "id": "integration:check",
+      "command": "npm run check > /tmp/canvas-cid005-independent-8974faf-check.log 2>&1",
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "result": "passed",
+      "evidence": {
+        "path": "/tmp/canvas-cid005-independent-8974faf-check.log",
+        "sha256": "688a96066b901df8c1a3a21fd7842a43d12c9cef1fe60369f3505d98bff59d6f"
+      },
+      "executionObservation": {
+        "tool": "exec_command then write_stdin",
+        "sessionId": 64285,
+        "terminalExitCode": 0
+      },
+      "summary": "Board/evidence validation, 38-definition evaluation catalog validation, contract typecheck, 73/73 Node cases, delivery dashboard build. No product runtime acceptance."
+    },
+    {
+      "id": "regression:BUG-022",
+      "command": "node /tmp/canvas-cid005-board-regression.mjs /workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "result": "passed",
+      "evidence": {
+        "path": "/tmp/canvas-cid005-final-board-regression.log",
+        "sha256": "6e9273c313959784d37739c497bf9eae0c90e9f7974aa0f393dd7189c6215b73"
+      },
+      "observation": {
+        "passed": true,
+        "cards": 52,
+        "gates": 10,
+        "uniqueCards": 52,
+        "regression": "BUG-022",
+        "cid005Prerequisite": "CID-004",
+        "arch02Prerequisites": [
+          "ARCH-01",
+          "CID-005"
+        ],
+        "prematureDependentAdvanceRejected": true,
+        "boardUnchanged": true,
+        "boundary": "delivery-policy only; not source-service or product acceptance"
+      }
+    },
+    {
+      "id": "regression:BUG-023",
+      "command": "node /tmp/canvas-cid005-protocol-traces.mjs /workspace/canvas-ide-integration 8974faf771a18393bbee69cd738af6bed4ce49c2 /tmp/canvas-cid005-protocol-traces-8974faf.json",
+      "exitCode": 0,
+      "result": "passed",
+      "evidence": {
+        "path": "/tmp/canvas-cid005-protocol-traces-8974faf.json",
+        "sha256": "c272a18ead9659f1638252889f844eda917d0cbf05205d3681b24882296dc612"
+      },
+      "traceCount": 6,
+      "traceRows": 25,
+      "observation": "Independent symbolic reasoning of the amended normative rules, with old-literal-guard and unsafe same-value/ABA refresh negative controls. Not product runtime execution."
+    }
+  ],
+  "compatibility": [
+    {
+      "path": "packages/contracts/src/index.ts",
+      "expectedSha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "actualSha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/type-tests/identities.ts",
+      "expectedSha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "actualSha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/type-tests/transactions.ts",
+      "expectedSha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "actualSha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/architecture-contracts.md",
+      "expectedSha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "actualSha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "unchanged": true
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+    },
+    {
+      "path": "packages/contracts/type-tests/source-v2.ts",
+      "sha256": "42850c5d5758fe58a86b0dc7d161a09004f013edb7c123b9ce5b10fa6de85070"
+    },
+    {
+      "path": "docs/source-protocol-v2.md",
+      "sha256": "3d0bfeb3dfb61b3a3d4c1b2f8c08e13332fe1746b52ea8d00e295d3dd8a85172"
+    },
+    {
+      "path": "docs/proofs/ARCH-02-implementation-packet.md",
+      "sha256": "71384df0ab8433b507d269013fa5cb540f8a1f56a4c4f908110853f4d92f9bd2"
+    },
+    {
+      "path": "tests/delivery-policy.test.mjs",
+      "sha256": "d22b08e116f4f8044db43197a3d74753d6ed8fc89519a669b21c10b489cc5e64"
+    },
+    {
+      "path": "delivery/board.json",
+      "sha256": "86f9584b3591aad556bcfd657d41387db84efc5c4cff57a5096dcc99bb61b1fd"
+    },
+    {
+      "path": "packages/contracts/tsconfig.json",
+      "sha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56"
+    }
+  ],
+  "protocolReview": {
+    "result": "No remaining concrete type/interface contradiction identified in the bounded packet.",
+    "checks": [
+      "Untrusted submissions cannot choose fences or logical hashes; trusted append and wire-decoded shapes remain separate.",
+      "Text creation requires EOL but forbids caller BOM through variables; manifests retain EOL revision/BOM, and binary manifests reject text metadata.",
+      "Snapshots and replay pages retain source identities and complete manifests; saved receipts remain distinct from projection acknowledgments.",
+      "Projection acknowledgments require the separate nominally branded internal projector capability; no member acknowledgment mutation is exposed.",
+      "The normative EOL history amendment advances adjacent undo and redo guards only through exact committed local lineage; foreign same-value and ABA intent remain barriers.",
+      "Existing v1 imports are preserved. Runtime validators, numeric constraints, authorization, CRDT admission, atomic publication and durability are expressly deferred."
+    ]
+  },
+  "bugsVerified": [
+    {
+      "id": "BUG-022",
+      "owner": "L",
+      "independentlyVerifiedBy": "Q",
+      "qualifyingCommit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "result": "fixed",
+      "originalCandidate": "d89780323659e6b700fef507325190ab0b7ff95d",
+      "firstFixCommit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+      "classification": "Integration regression: static canonical-card count expected 51 after CID-005 introduced card 52.",
+      "originalFailure": {
+        "path": "/tmp/canvas-cid005-integration-d897803-check.txt",
+        "sha256": "4e662adee3cabeaaf85cae65d79e942a31d0705e656ee7764591a62e0a736d7a"
+      },
+      "regression": "regression:BUG-022"
+    },
+    {
+      "id": "BUG-023",
+      "owner": "L",
+      "independentlyVerifiedBy": "Q",
+      "qualifyingCommit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "result": "fixed_contract_clarification",
+      "originalCandidate": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+      "originalReview": {
+        "path": "/tmp/canvas-cid005-review-230ef49-initial.json",
+        "sha256": "29aeb7f1a9c7045e065f6bf4f40fb028b096174781849788abffd6da7d51c6f6"
+      },
+      "classification": "Normative specification gap: literal original EOL revision blocks successive local undo and repeat cycles. Not an observed defect in an implemented runtime.",
+      "regression": "regression:BUG-023"
+    }
+  ],
+  "retainedPriorObservations": [
+    {
+      "classification": "confirmed_integration_regression_fixed",
+      "commit": "d89780323659e6b700fef507325190ab0b7ff95d",
+      "reportedExitCode": 1,
+      "observedBy": "L (also independently observed by V)",
+      "artifact": {
+        "path": "/tmp/canvas-cid005-integration-d897803-check.txt",
+        "sha256": "4e662adee3cabeaaf85cae65d79e942a31d0705e656ee7764591a62e0a736d7a"
+      },
+      "disposition": "BUG-022; build not reached after 72/73 tests."
+    },
+    {
+      "classification": "wrong_checkout_diagnostic",
+      "commitPrefix": "0cae876",
+      "reportedExitCode": 1,
+      "observedBy": "L; Q independently inspected stack path and assertion",
+      "artifact": {
+        "path": "/tmp/canvas-cid005-stale-main-check.txt",
+        "sha256": "6651c0c519c272a3d227a906d6230e877bc67b545c8ae437ebb2d7a84c019313"
+      },
+      "disposition": "The stale main checkout repeated the old 51-card assertion; not a second source contract regression and not evidence about the frozen v2 candidate."
+    },
+    {
+      "classification": "historical_type_only_pass_not_gate_approval",
+      "commit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+      "artifact": {
+        "path": "/tmp/canvas-cid005-independent-230ef49/report.json",
+        "sha256": "72ca8f92915593c9e0148446d147b237ed93414e809beeaf742482fbb6a072d9"
+      },
+      "disposition": "41 compiler cases passed; superseded for acceptance because BUG-023 documentation clarification was still outstanding."
+    }
+  ],
+  "commands": [
+    {
+      "name": "revision",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": {
+        "path": "/tmp/canvas-cid005-final-revision.log",
+        "sha256": "760d5c30ec4ebab7059c1581ecf0355dc79f3594ee89def15706d73e095a18e4"
+      }
+    },
+    {
+      "name": "status",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": {
+        "path": "/tmp/canvas-cid005-final-status.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "board-regression",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/tmp/canvas-cid005-board-regression.mjs",
+        "/workspace/canvas-ide-integration"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": {
+        "path": "/tmp/canvas-cid005-final-board-regression.log",
+        "sha256": "6e9273c313959784d37739c497bf9eae0c90e9f7974aa0f393dd7189c6215b73"
+      }
+    },
+    {
+      "name": "npm-version",
+      "argv": [
+        "npm",
+        "--version"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": {
+        "path": "/tmp/canvas-cid005-final-npm-version.log",
+        "sha256": "d9f29f5aab43c8c1a8d6acc856e258b89735f541aa5e1f07b39a62f28bfa8d06"
+      }
+    },
+    {
+      "name": "final-revision",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": {
+        "path": "/tmp/canvas-cid005-final-final-revision.log",
+        "sha256": "760d5c30ec4ebab7059c1581ecf0355dc79f3594ee89def15706d73e095a18e4"
+      }
+    },
+    {
+      "name": "final-status",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": {
+        "path": "/tmp/canvas-cid005-final-final-status.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "verifierArtifacts": [
+    {
+      "path": "/tmp/canvas-source-v2-independent.mjs",
+      "sha256": "7045c136fb6014184179e91f3a24f85ac6f7cdc9f566aa23ff76d3c3de200491"
+    },
+    {
+      "path": "/tmp/canvas-cid005-board-regression.mjs",
+      "sha256": "63382ee2682780d44e391f46e9fe31cf0146470e967470a57496ba6248e89fa3"
+    },
+    {
+      "path": "/tmp/canvas-cid005-protocol-traces.mjs",
+      "sha256": "192f6396d0588ff3e2a77dd159e842adfb71cd830a90f2828b2ed80cf1958bd2"
+    },
+    {
+      "path": "/tmp/canvas-cid005-aggregate.mjs",
+      "sha256": "250bfcea20dedf6e11c4d3ba83025daeb8acecf0cc9beefeb54564e7d076668b"
+    }
+  ],
+  "limits": [
+    "Types and compiler assignability only; no source service, Yjs update, storage, transport, editor or projector was run.",
+    "Nominal brands prevent accidental typed interchange; they do not authenticate JSON or defeat explicit assertions/any.",
+    "Numeric bounds, scope equality, sequence continuity, receipt durability and byte-preserving rendering remain runtime proof obligations.",
+    "Optional-never properties use the repository compiler settings; undefined-property and unknown-field rejection is a future wire validator obligation.",
+    "No ARCH-02, ARCH-03, live-provider, isolation or release gate is passed by this report.",
+    "Protocol traces are hand-authored conformance reasoning with equality assertions; they do not execute a real source history dispatcher or prove receipt correlation.",
+    "The delivery dashboard browser suite was not rerun because this packet changes no UI behavior.",
+    "No source or board was modified by Q. Local test artifacts/build output were generated. Status authority and release decisions remain with the lead."
+  ]
+}

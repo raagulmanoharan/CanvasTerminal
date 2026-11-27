@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 40,
+  "revision": 47,
   "metadata": {
     "title": "Canvas IDE · Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T19:26:10.478Z",
+    "updatedAt": "2026-11-27T19:53:50.815Z",
     "releaseState": "not_ready",
     "summary": "Five foundation/proof increments accepted, including real Theia routing. Source-v2 amendment is building before collaborative editing. Live E2B/Claude/Codex acceptance remains deferred.",
     "verifiedProductBuilds": 0,
@@ -356,11 +356,18 @@
       "dependsOn": [
         "CID-004"
       ],
-      "status": "building",
+      "status": "done",
       "reviewer": "V",
       "verifier": "Q",
-      "gateStatus": "not_run",
-      "evidence": [],
+      "gateStatus": "passed",
+      "evidence": [
+        "EV-CID005-review-8974faf",
+        "EV-CID005-verification-8974faf",
+        "EV-CID005-integration-8974faf",
+        "EV-CID005-integration-d897803-failed",
+        "EV-CID005-review-230ef49-request-changes",
+        "EV-CID005-stale-main-diagnostic"
+      ],
       "type": "foundation",
       "description": "Preserve frozen v1 and add a reviewed source-v2 boundary for EOL/BOM, semantic edit preconditions, bootstrap/replay and projection status before collaborative adapters.",
       "priority": "P0",
@@ -378,13 +385,25 @@
         "packages/contracts/src/source-v2.ts",
         "packages/contracts/type-tests/source-v2.ts",
         "tests/contracts/source-v2.test.mjs",
-        "docs/source-protocol-v2.md"
+        "docs/source-protocol-v2.md",
+        "tests/delivery-policy.test.mjs",
+        "docs/proofs/ARCH-02-implementation-packet.md"
       ],
       "blocked": null,
-      "review": null,
-      "verification": null,
-      "integratedCommit": null,
-      "nextAction": "Implement bounded amendment in isolated worktree; review and verify before ARCH-02."
+      "review": {
+        "actor": "V",
+        "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+        "decision": "approved",
+        "evidenceId": "EV-CID005-review-8974faf"
+      },
+      "verification": {
+        "actor": "Q",
+        "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+        "result": "passed",
+        "evidenceId": "EV-CID005-verification-8974faf"
+      },
+      "integratedCommit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "nextAction": "Accepted type/protocol prerequisite; real source and editor compatibility remain ARCH-02/03 proofs."
     },
     {
       "id": "ARCH-01",
@@ -2952,6 +2971,71 @@
       "workaround": "ARCH-01 must independently test real semantic UI completion with lexical suggestions disabled. Public completion-command probe remains failed/unsupported, not qualified by this workaround.",
       "reviewDate": "2026-12-04",
       "resolutionDeadline": "Before CID-202/G2 acceptance; full conversion or independently reviewed explicit unsupported-command behavior."
+    },
+    {
+      "id": "BUG-022",
+      "title": "Canonical board test omitted the new source-v2 prerequisite card",
+      "severity": "S2",
+      "owner": "L",
+      "status": "closed",
+      "affectedCommit": "d89780323659e6b700fef507325190ab0b7ff95d",
+      "sourceUncommitted": false,
+      "environment": "Node24.22.1; TypeScript5.9.3; actual integrated npm run check",
+      "reproductionSteps": [
+        "Run npm run check at the integrated source-v2 candidate after adding CID-005 to the canonical board."
+      ],
+      "expected": "The canonical-board regression validates the current52-card plan including the new source-v2 prerequisite.",
+      "observed": "72 tests passed; canonical board test failed because its historical expected count remained51 while the board contains52.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-cid005-integration-d897803-check.txt"
+      ],
+      "evidence": [
+        "EV-BUG-022-verification-8974faf"
+      ],
+      "blocks": [
+        "CID-005"
+      ],
+      "regressionScenario": "regression:BUG-022",
+      "fixCommit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "verification": {
+        "actor": "Q",
+        "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+        "result": "passed",
+        "evidenceId": "EV-BUG-022-verification-8974faf"
+      }
+    },
+    {
+      "id": "BUG-023",
+      "title": "EOL undo specification cannot traverse successive local conversions",
+      "severity": "S2",
+      "owner": "L",
+      "status": "closed",
+      "affectedCommit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+      "sourceUncommitted": false,
+      "environment": "Independent V protocol review and deterministic revision-equality trace; no runtime history implementation exists",
+      "reproductionSteps": [
+        "Commit local LF→CRLF atR1 and CRLF→LF atR2.",
+        "Undo R2 intoR3, then attempt undo ofR1 using the original specified R1 guard."
+      ],
+      "expected": "Successive owned local undo/redo preserves guard lineage while every intervening foreign EOL operation remains protected.",
+      "observed": "The literal original-revision guard necessarily rejects R1 after the successful local inverse atR3, despite no foreign formatting. The document leaves safe advancement unspecified.",
+      "failureArtifacts": [
+        "delivery/evidence/canvas-cid005-review-230ef49-initial.json"
+      ],
+      "evidence": [
+        "EV-BUG-023-verification-8974faf"
+      ],
+      "blocks": [
+        "CID-005"
+      ],
+      "regressionScenario": "regression:BUG-023",
+      "fixCommit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "verification": {
+        "actor": "Q",
+        "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+        "result": "passed",
+        "evidenceId": "EV-BUG-023-verification-8974faf"
+      }
     }
   ],
   "evidence": [
@@ -8396,6 +8480,1385 @@
       ],
       "command": "\"/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node\" \"/tmp/canvas-arch01-aggregate.mjs\" \"/tmp/canvas-arch01-Q-candidate-3/report.json\" \"/tmp/canvas-arch01-Q-mutant-1/report.json\" \"/tmp/canvas-arch01-verification-final.json\"",
       "description": "Independent execution of both signal/spawn-failure logger regressions passed, preserving nonzero status and flushed output."
+    },
+    {
+      "cardId": "CID-005",
+      "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "checks": [
+        "source-review:CID-005"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+      "sourceDirty": false,
+      "id": "EV-CID005-review-8974faf",
+      "kind": "review",
+      "actor": "V",
+      "command": "Independent exact-revision source/protocol review and npm run check; actual checks in report",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-8974faf.json",
+          "sha256": "670e513f55d2745d92bddffa7c0f685f6e1a51259a36f2e5b54ed43477b31d3d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-8974faf-check.log",
+          "sha256": "5877e6ceb33dbf64a4fadabef02f0dfb5afb369e683c2ed6468b2c1aab04ad8d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-230ef49-initial.json",
+          "sha256": "29aeb7f1a9c7045e065f6bf4f40fb028b096174781849788abffd6da7d51c6f6"
+        }
+      ]
+    },
+    {
+      "cardId": "CID-005",
+      "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "checks": [
+        "acceptance:CID-005"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+      "sourceDirty": false,
+      "id": "EV-CID005-verification-8974faf",
+      "kind": "verification",
+      "actor": "Q",
+      "command": "Independent compiler fixtures, exact-revision npm check, board regression and symbolic protocol traces; exact commands in report",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-8974faf/canonical-board-at-candidate.json",
+          "sha256": "86f9584b3591aad556bcfd657d41387db84efc5c4cff57a5096dcc99bb61b1fd"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-aggregate.mjs",
+          "sha256": "250bfcea20dedf6e11c4d3ba83025daeb8acecf0cc9beefeb54564e7d076668b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-board-regression.mjs",
+          "sha256": "63382ee2682780d44e391f46e9fe31cf0146470e967470a57496ba6248e89fa3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-final-board-regression.log",
+          "sha256": "6e9273c313959784d37739c497bf9eae0c90e9f7974aa0f393dd7189c6215b73"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-final-final-revision.log",
+          "sha256": "760d5c30ec4ebab7059c1581ecf0355dc79f3594ee89def15706d73e095a18e4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-final-final-status.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-final-npm-version.log",
+          "sha256": "d9f29f5aab43c8c1a8d6acc856e258b89735f541aa5e1f07b39a62f28bfa8d06"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-final-revision.log",
+          "sha256": "760d5c30ec4ebab7059c1581ecf0355dc79f3594ee89def15706d73e095a18e4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-final-status.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/common.ts",
+          "sha256": "199a6997b39686e78647cbb918f8d3414dbbf2942fb4aa84d8670d636855abf3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-bom-variable.json",
+          "sha256": "7c74dba46dbde5a76241188ba37ebccce152c69090e053fffbfed8f210b45295"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-bom-variable.ts",
+          "sha256": "ec838399cd5a52f5b7a1208dae034f550d0eaadd881b22fd228d0164f70cad75"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-eol-variable.json",
+          "sha256": "138e08dc38e2eb9576e7d8942d72b2705086887c299253140835798a5da17c57"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-eol-variable.ts",
+          "sha256": "43a0630decb2a48eda84f4e7a6470eaaf6d966101702e33a0b5f5e4ab528f196"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-bom-variable.json",
+          "sha256": "c2dcd0afc5df76000a846eade00b593202505da9f9f2190755808fba8bda4ff8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-bom-variable.ts",
+          "sha256": "36a215394c2583bccfe45df23b6e5d01bcd68672b6aa36ccb3ae669decb01d3c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-format-variable.json",
+          "sha256": "dce5ca9115e193f8d757b3595ec12901b4b262699f5c512bbec615ffb53690d7"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-format-variable.ts",
+          "sha256": "aadc1159cf37625599e9a86bc43a3b551bf4c6f1f328744320c08c9d8e7582ee"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-bytes-are-not-wire.json",
+          "sha256": "dc0ca81357a9e5e714b0c26cf15ef309fdb33b94409c7686fa9abe06e1a8bf22"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-bytes-are-not-wire.ts",
+          "sha256": "a320700c73fd5400028baec2cb10089b07c7be5bacabef6b23832f1a6219c8c2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-checkpoint-retains-format.json",
+          "sha256": "b66a545aed3c3b059cd6825e45c7feb67c14d6ce172f317bda8ef7882eb4b7a8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-checkpoint-retains-format.ts",
+          "sha256": "5fc3d20ff5f4e72cf4652a7c9c4472164d85ac06832e850a230ae71de618b135"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-client-cannot-append.json",
+          "sha256": "ad36b65b827bb948f1aa07a7c8a61dadebd20fed72098dded656dd49897e6fc7"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-client-cannot-append.ts",
+          "sha256": "c567c8defb3a3ecf62501df300c0b0cee5d3faeeabb4ec9ea7456bed00e3bf01"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-client-fence-variable.json",
+          "sha256": "735702415e53e07c13202c579d79b7f78dae9bc522611bc7e70a9bcab338b534"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-client-fence-variable.ts",
+          "sha256": "4f3eacfacd79a679ae1e74a0cb995dc4cdc7e0b2bebd9f4187147407ea994fc4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-client-hash-variable.json",
+          "sha256": "f1592be21e7438cfd9ce7b6c9a43b4334f315b551a3c62fbe51d93ccf6179802"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-client-hash-variable.ts",
+          "sha256": "46dc0ff6e5dc01fc2a75e4ca6a906d6d06d10d7e30c4fc034348721a32f44f8d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-decoded-snapshot-not-wire.json",
+          "sha256": "fa2486e37de63d7452f85a8ab5b87af40f776d29455f7631e34512226b17a919"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-decoded-snapshot-not-wire.ts",
+          "sha256": "bf92f17fd09eee346882ba163f32dd39ec7363d4d29f3615d5b6e98fdd8ffa3b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-empty-operation-batch.json",
+          "sha256": "7260dbab2f1b3c4872730e443a9181bb4da62c6e0d655948eae9ce7d0a79ee13"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-empty-operation-batch.ts",
+          "sha256": "8b1447c348fc9258042d0a2434fa2deda25831b6867f2baf94ff41366576ecfb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-empty-preconditions.json",
+          "sha256": "6feb7ddef430c0241515e9055b063472279d86836ed5fe7f8a6a90d52feda37b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-empty-preconditions.ts",
+          "sha256": "e72f9eec427eddcabd38c507f7b9009e50db1bb306d7d86193405ad2b6ff3e33"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-eol-missing-format-guard.json",
+          "sha256": "01489e35f083f4982e7658fe2c2bc98bc8e0bd32e8c4920229f8468735ee358d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-eol-missing-format-guard.ts",
+          "sha256": "bb5bbb94b4fed271643f1b83315b54735edfb6568e8d08c0934fa669afd94931"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-eol-wrong-revision-domain.json",
+          "sha256": "6d59682439135ae79baa007bc2ede85a30ca85afbe0bc3518ebe850fe78fe31c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-eol-wrong-revision-domain.ts",
+          "sha256": "7cb73ffd6e6815a5e3ec02f141ef400c697de0b76a313572a8c14880b38273eb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-failed-needs-error.json",
+          "sha256": "35e0d966e1bda0a1064ecfd05258657583d09455576f57ab14ee9ce654f83b31"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-failed-needs-error.ts",
+          "sha256": "e9bf860205022465922763404b1f5270b26f11eede9ed664e62f8f102e705e59"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-member-is-not-projector.json",
+          "sha256": "63874c31d08f3ea753db89f0bde6d3c8f3cc8f0dea89358db7c89f37cf7c45bf"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-member-is-not-projector.ts",
+          "sha256": "99ceac9db22bd4ca6d4c10a133032923bf716ee09e5eabdf29dbb08f3225b70c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-member-service-no-ack-method.json",
+          "sha256": "4f3ed7e7772d41f8a5db4db33fb5e9b330a1bcaa98d98967bda24c8157cbf0cb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-member-service-no-ack-method.ts",
+          "sha256": "8606de60eecede84451946d09996cf138d32b776b8f13c972dbd1baaeaad4964"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-missing-schema.json",
+          "sha256": "37b9f322aed6ef2727c7c137e258263ced7f8cf98396b1fe0b3c6560ae26f047"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-missing-schema.ts",
+          "sha256": "8c36d219fbca84140d166fb211aaece53c5a639d38ee31752aca6a93e2befcb6"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-page-needs-observed-head.json",
+          "sha256": "b6309ba252df88f331c9d56ce016e65c0b3ed2e6f132eb79200b81f495198f14"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-page-needs-observed-head.ts",
+          "sha256": "4acf7251500b5190a49cc052f25dcd9870046c5d00d28ddb4d11908d17959a9c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-plain-base64-unvalidated.json",
+          "sha256": "522f5799feae4a62d9c6b5259b3258a796b92c788eabfe278c94bc772b268ece"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-plain-base64-unvalidated.ts",
+          "sha256": "26b88a29c8cacdff98493376d002bb9192e9f2b9c2ac90fc1e4ccc34c7191e3a"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-projection-is-not-saved.json",
+          "sha256": "5f4d57d173b1c7ca603bf33a2ce1ea2b3566f41340749580d8a283bde09a2eec"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-projection-is-not-saved.ts",
+          "sha256": "b2815b6d5aa6920c3e414f39ef651e7abd7a158fb0099f7a57600af046e5be68"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-projector-needs-private-authority.json",
+          "sha256": "33902374155d4f4c9877133329738941b893f4ba04935080e973eb44a8c90bcc"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-projector-needs-private-authority.ts",
+          "sha256": "37b21f76c5beb8435633e652542e505dc85af5485cd431dca6e71f3de99361de"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-ready-needs-acknowledgment.json",
+          "sha256": "30d0af85e8687bd37638cbad9fbd96a570cff598788192366f5b76b6eba79ab2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-ready-needs-acknowledgment.ts",
+          "sha256": "33f9827468b840dabfcb0837b7463eb0d2e63c7bb1bb97f2002311f168596769"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-replay-cursor-numeric.json",
+          "sha256": "bdbb59a7e77032a676b9a528c5a6800960ec7610b175c0bcee25c77de84f6569"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-replay-cursor-numeric.ts",
+          "sha256": "c576f0838379554b02ba3c573b72732c6449afdbffa36f5addbc2eb2cdd7bbc6"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-saved-is-committed-only.json",
+          "sha256": "f84131950b2eeac791d45821ee0fd17d24fa26a592f0f9148af890687bf73090"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-saved-is-committed-only.ts",
+          "sha256": "6a338295cb6922afc1a8fb2cdbd88abd9df2f4cdc0df325cd79a1ed061803def"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-schema-one.json",
+          "sha256": "b569560c2be27c7287fc0b35f008f64553494d28f6c6a418f466553cacc72483"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-schema-one.ts",
+          "sha256": "5662a71d7490e212bb53de9e46e6426555f2e70e50def82554e6a05b12bd540d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-snapshot-is-not-commit.json",
+          "sha256": "4f6c962b41d957843419a9ed67322671b45bc00df2fa39d8f1d4f60c5a9fde64"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-snapshot-is-not-commit.ts",
+          "sha256": "5681fe35315d8dfcffca289285f58541f7d68db294d2702aeb1953644cdca37f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-source-error-domain.json",
+          "sha256": "918190c0a56cec99f48440017d79e4c7b5df5b5a394e9177f28b490c011adbb2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-source-error-domain.ts",
+          "sha256": "b0ca9003c9a5ea3fc7ed6647d3b4acc114d704b4984f415ddc658e89d9f7bdd0"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-text-create-bom-variable.json",
+          "sha256": "8213cd646d9e9fc1f4e897eeb0608576ecee4797a6236cebc8c16dd2c18a63b3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-text-create-bom-variable.ts",
+          "sha256": "8540fcfc0e610f163de22b1bb793ba23333b1892f871c4f399ebad1826d72d8c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-text-create-needs-eol.json",
+          "sha256": "cb998df799323519df02f33713b7654837bc7db63211da14b555ce463b522c5b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-text-create-needs-eol.ts",
+          "sha256": "3e31040661572ca0553f1495b540492736b49a72beb3af1ce80a7fea6327dad6"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-bom.json",
+          "sha256": "15f6897c7dcfa3cce9d1c6ff5842a30775c27dd1dd09d5b6bded17981626fcc5"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-bom.ts",
+          "sha256": "fb96ddca22700cbd33013730dac7203c404f36e3e2a46365889a03908383ab22"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-format-revision.json",
+          "sha256": "a71bd703883db60a53da97d91775966191ead83ab62ce720856f5532662323f3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-format-revision.ts",
+          "sha256": "718d64cf44f379b3df65f865657fe25172c032d6f2aec2d1b7189499c5b929da"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-trusted-is-not-client.json",
+          "sha256": "cc103d3cef26397850df9207bd3d214e5da3d3778f09d4c69e081114cfe02fdf"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-trusted-is-not-client.ts",
+          "sha256": "1e04b245ca6e2e446984c29125f09d3e743dd2092e9215a7ee4ed5a68d6cd8f8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-unbranded-file-version.json",
+          "sha256": "fae41dbe493412feb41c2595651f5136652b61aa6a1d61c5c53ad9aa92e6b775"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-unbranded-file-version.ts",
+          "sha256": "a2cfaa5e264257fd8f0b1cec1978c2a07829ef775bed5b1e0effc93081e2cbcd"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-unsupported-eol.json",
+          "sha256": "3f8da464d6bfe1a1ba26502f7b43cb4d16b7752a6fb325f4a1f464a0331a7ed1"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-unsupported-eol.ts",
+          "sha256": "7cad3bd45b9c6fff65af73380fb8078c64e020fc091b793f7b22a47aee4dd616"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-v1-checkpoint-no-silent-upgrade.json",
+          "sha256": "01fc5d6f6d30fdb84569df9114c1b9b7f3efdc1b191dfdb6c9ed01ec7c3ad0fb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-v1-checkpoint-no-silent-upgrade.ts",
+          "sha256": "0fc9ca931086aaca712c20b6d5153c80f2f80e5cf950455386729a27c70c0336"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-v1-transaction-no-silent-upgrade.json",
+          "sha256": "4937d2486274f94cbc3868164db6a7e3e665c2fad6aa091a6935eeca1161e253"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-v1-transaction-no-silent-upgrade.ts",
+          "sha256": "499836d60aa4fe79e62cabb90dfc7eaf39750fabefdf9fdfcda7464363ae4598"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-wire-commit-not-decoded.json",
+          "sha256": "5ae2d06757598ea6c83ac3fb183efaf0bbfbd6de08dd6eb4335a45b6f4638687"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-wire-commit-not-decoded.ts",
+          "sha256": "0a7585866634c9669bf2cc6fd259447fbef43c813338ef63991772f711f7874d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-wire-is-not-decoded.json",
+          "sha256": "ebc91c2c17dcf457be88ef17841ac9f6bccae6264dff1912cb6d89070555b939"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-wire-is-not-decoded.ts",
+          "sha256": "a2e06ad6eb0e02169eeed0378e13810a0001ac6c7baa2d70649a6c1e257a94d5"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-wire-page-cannot-mix-commits.json",
+          "sha256": "5c649547a8f8391b6c5b05072ab2da5fecbb5c30b0c71ee5d0beac8417559e60"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/negative-wire-page-cannot-mix-commits.ts",
+          "sha256": "e3223e6b38b416274a10b7db14d180aeb905369c19bab98ab4c847d3c8b16876"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/package.json",
+          "sha256": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/positive-contract-and-v1-compatibility.json",
+          "sha256": "332b226c5340055a7ddef47aa4504903e0e75b54330b45b531406460485d64dd"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/fixtures/positive-contract-and-v1-compatibility.ts",
+          "sha256": "60bc602d1b82df53392e8759a8b32b8fbc3565a5d3ff4f85e42a59ad0fb95e8b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-binary-create-bom-variable.log",
+          "sha256": "cfe8e2a8223d91ddb7a8a3e92e0e3c4ca98ab52df5b9084b44c2d9ba835b9286"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-binary-create-eol-variable.log",
+          "sha256": "0926a7b14e65fea5a5104835e06a1a58130c002a429dc6a9c65089b07eef13a4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-binary-manifest-bom-variable.log",
+          "sha256": "3fc5d921e9f23eb2c0cb5fff5d72b52acbad4c1a40282827393ba17fd5f7841c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-binary-manifest-format-variable.log",
+          "sha256": "dad3800ae6ce71c8825eb687fd773d3e48a0cf28ebcd5dd78f99b5e772c0e428"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-bytes-are-not-wire.log",
+          "sha256": "348001e8cdd9a6c665b46eaf2a136c8f9cdda6ff1fcb17473b6504f11b719ed2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-checkpoint-retains-format.log",
+          "sha256": "6f8f8a65a3ffd7d07286e27679aaa703ed9b148946eca1eeb02065c343464c0f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-client-cannot-append.log",
+          "sha256": "f986c57e184be424f2a2d10a09462b1157ae72068ba497ca84a17598da5069f8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-client-fence-variable.log",
+          "sha256": "211a141fb665b2dc0731468813d5033166d3c8b6639d2b84522e95ad82cbd9b5"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-client-hash-variable.log",
+          "sha256": "6c292c6a7b3fc36d79f6c2fb01b9ef08cedb0a6191b619314e5abda3652664b7"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-decoded-snapshot-not-wire.log",
+          "sha256": "6e45c638f548c13e82d6ddb190b02ec6126a55ed240ad7f2a7491c576d0041eb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-empty-operation-batch.log",
+          "sha256": "bd27288a22e805b73d5b0be84b89bc3ccf2ec31f3a399bc099e002bd7eeb9c4e"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-empty-preconditions.log",
+          "sha256": "157c79c49a3494533f3806fb42ba02d47aa0e89fd6da58f49cd80ba126aa2d86"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-eol-missing-format-guard.log",
+          "sha256": "42c7e428b7f818cde6e2be42afbebc6c198e14c9886211c662d44d101b15c04b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-eol-wrong-revision-domain.log",
+          "sha256": "ce6f26c19d3d842e85f08b2dbf1c880c6157b7cd6eafa034f12ff4881f795e28"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-failed-needs-error.log",
+          "sha256": "aa5653a27dec5eb6de657708cf8ef7cf7bee8ab8f2bec6d99cf7440305ba97df"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-member-is-not-projector.log",
+          "sha256": "be8b3d6efd2982fa23151b44c1d554af66f3c5819f0f3ec53cf1d8b1c68af3e5"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-member-service-no-ack-method.log",
+          "sha256": "58ca3e1cd17f7869213ee89bd11f870fb282183abd235b7b722c6a9f5e06a463"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-missing-schema.log",
+          "sha256": "d227847d363cdf4434865a9886df8a0cb6d0f75ccc59ccfdcc21ac96f3447a7c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-page-needs-observed-head.log",
+          "sha256": "cd26b01fd729174b36e35a06c6195400774e799408b8b6f459ffa98fc0473ee4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-plain-base64-unvalidated.log",
+          "sha256": "4365a17bfa434ec1a5ecd3e8ea6aeed8476d4fa27e7d42ed1da01318cbaa09c9"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-projection-is-not-saved.log",
+          "sha256": "4be8175825e8b3bb1eb161c197b765ccf59a1f39a1172525b91edbc67667b7f2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-projector-needs-private-authority.log",
+          "sha256": "bde4d30dacb5c93af1bc1310cedfc6ecfb8ed12f36acf048b214ac2c6a5cf111"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-ready-needs-acknowledgment.log",
+          "sha256": "f93d8b8a0fb470bc5b3565f2d638fd5a0650d9ceef1a7c22143f68ff3829a0bb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-replay-cursor-numeric.log",
+          "sha256": "19951ebec2239b12d466a721ab5d805f071aa3c555c70cd6459103864303aae3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-saved-is-committed-only.log",
+          "sha256": "da1a54c910bc4e138e23bdafcc78a1c8a1f2c83954f3917a3a26a96d50a6dd2e"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-schema-one.log",
+          "sha256": "751e85165a52a0ee6fdf7c2bdd20b5e58d2e935893b2eaad93d88b6f49ec84d4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-snapshot-is-not-commit.log",
+          "sha256": "6f0ab98ce173de421e429c9a1b0395e37a3612dd92d54dfce70593a3aa22e612"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-source-error-domain.log",
+          "sha256": "a4bd5fe1e0e1ca18fe12d3d0216fa330f1213aa304f4ab01279d4c99561f7dfe"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-text-create-bom-variable.log",
+          "sha256": "e6d3bce6e1c94d00eb63010d946ed27162c29ab8a07ecef003f3a8ab2807fba2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-text-create-needs-eol.log",
+          "sha256": "064a7dfc45d0a3336635d47116905fd7b8c5cb1e49c0d63d82a5093c3d9c597f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-text-manifest-needs-bom.log",
+          "sha256": "8c20965c0aa25c224588fa45852c2e072c55f2e56dc3b9564b46296fc629bcb8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-text-manifest-needs-format-revision.log",
+          "sha256": "197f1304d13bb9dc7aa1d7fa5eb1221e29afa3c56f3893190367cffeb8a234d4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-trusted-is-not-client.log",
+          "sha256": "1c8e0b334b5a90c3367b5e31e39f139b14455b0a3d7cf04cf57d86babb6d9e83"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-unbranded-file-version.log",
+          "sha256": "16adca53e1d5fc01e4f70585236a9098376f4aa7b3c9d2a4a64ae28894c156b5"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-unsupported-eol.log",
+          "sha256": "e4dc4220657e47e013d6dcf450f6a20386133fb97324cb3519043d969cbd9bf7"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-v1-checkpoint-no-silent-upgrade.log",
+          "sha256": "1e247c9503d2be67c71c75e6e5904f98a579be0a30556fb7dde3044aedea6e4f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-v1-transaction-no-silent-upgrade.log",
+          "sha256": "882009850fa74dea994c330875a383c0bd33c95faf7fa874d84a2bf4e90b80e1"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-wire-commit-not-decoded.log",
+          "sha256": "22328a410c5fc3790ebd47e1c1b31ed125000f54224513d191ae4346e470e32c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-wire-is-not-decoded.log",
+          "sha256": "02a1d8f367d7546c323bd4e7f02ff6097cf18232df0e32ee449858d31048ef9d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/negative-wire-page-cannot-mix-commits.log",
+          "sha256": "1b6986b3e845130f04f9861b1e7e6a7fe1ccddcf80d751f28f6e9c0730884eb8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/positive-contract-and-v1-compatibility.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/report.json",
+          "sha256": "72ca8f92915593c9e0148446d147b237ed93414e809beeaf742482fbb6a072d9"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/repository-typecheck.log",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/revision-after.log",
+          "sha256": "d43562984b46571e4ca290eb8534f9738beecc9164780aba4d4c85ac1baa9668"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/revision-before.log",
+          "sha256": "d43562984b46571e4ca290eb8534f9738beecc9164780aba4d4c85ac1baa9668"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/status-after.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-230ef49/status-before.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/common.ts",
+          "sha256": "199a6997b39686e78647cbb918f8d3414dbbf2942fb4aa84d8670d636855abf3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-binary-create-bom-variable.json",
+          "sha256": "ccf5ee07daeeb83f70dbc4c8ee51c411fdd248648cefba9aa47aba780d0a264d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-binary-create-bom-variable.ts",
+          "sha256": "ec838399cd5a52f5b7a1208dae034f550d0eaadd881b22fd228d0164f70cad75"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-binary-create-eol-variable.json",
+          "sha256": "6e88cc98325a171364b0346e67237dcfde1567d2ac16d20bd1f23f041195412c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-binary-create-eol-variable.ts",
+          "sha256": "43a0630decb2a48eda84f4e7a6470eaaf6d966101702e33a0b5f5e4ab528f196"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-binary-manifest-bom-variable.json",
+          "sha256": "f5f0563152900a81a2c3c246443ad366e7de24f8ebf47f0d18226c371bc19c47"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-binary-manifest-bom-variable.ts",
+          "sha256": "36a215394c2583bccfe45df23b6e5d01bcd68672b6aa36ccb3ae669decb01d3c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-binary-manifest-format-variable.json",
+          "sha256": "22153b48a1922b0c4abc12249ee5b236d9ddb06b8d463859763f387ade3faa02"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-binary-manifest-format-variable.ts",
+          "sha256": "aadc1159cf37625599e9a86bc43a3b551bf4c6f1f328744320c08c9d8e7582ee"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-bytes-are-not-wire.json",
+          "sha256": "bde1a363288debfb82a253d97df1858552b15a129b9fc4df62aa61291730710f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-bytes-are-not-wire.ts",
+          "sha256": "a320700c73fd5400028baec2cb10089b07c7be5bacabef6b23832f1a6219c8c2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-checkpoint-retains-format.json",
+          "sha256": "9abf4ba84f258f39c87bc3461addd4948bf3f2fd3ec61813242ee4d011c4165a"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-checkpoint-retains-format.ts",
+          "sha256": "5fc3d20ff5f4e72cf4652a7c9c4472164d85ac06832e850a230ae71de618b135"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-client-cannot-append.json",
+          "sha256": "92c7d9b8ced9111e619b8477b462fb7128a989060970547181cb9d19cb3be7ba"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-client-cannot-append.ts",
+          "sha256": "c567c8defb3a3ecf62501df300c0b0cee5d3faeeabb4ec9ea7456bed00e3bf01"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-client-fence-variable.json",
+          "sha256": "2bbb1ded108544a5a6073afaef8121fc893b2c9f75abd1ac6282eb31784e3862"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-client-fence-variable.ts",
+          "sha256": "4f3eacfacd79a679ae1e74a0cb995dc4cdc7e0b2bebd9f4187147407ea994fc4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-client-hash-variable.json",
+          "sha256": "087708507bcaff615910cef2e492bbcba91d5f8a17644ef5e963567d075b93f0"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-client-hash-variable.ts",
+          "sha256": "46dc0ff6e5dc01fc2a75e4ca6a906d6d06d10d7e30c4fc034348721a32f44f8d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-decoded-snapshot-not-wire.json",
+          "sha256": "b66252da27f2fb267735c44ec2e8228d53cadbbaab0d4138696c8af414cf730d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-decoded-snapshot-not-wire.ts",
+          "sha256": "bf92f17fd09eee346882ba163f32dd39ec7363d4d29f3615d5b6e98fdd8ffa3b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-empty-operation-batch.json",
+          "sha256": "8352765fe4cdf33dd0873863633d871b7954e4fd2bb8e6132444c73137427a23"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-empty-operation-batch.ts",
+          "sha256": "8b1447c348fc9258042d0a2434fa2deda25831b6867f2baf94ff41366576ecfb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-empty-preconditions.json",
+          "sha256": "c2795c7db5d41cb8c4eb5ed6f1e416c01c45bc60fb9e4d2c67e6086e16178180"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-empty-preconditions.ts",
+          "sha256": "e72f9eec427eddcabd38c507f7b9009e50db1bb306d7d86193405ad2b6ff3e33"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-eol-missing-format-guard.json",
+          "sha256": "880983a9ba67ecd6d2e8c7bb5739c87b56feda92d2f2958cfb580c927b3effe7"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-eol-missing-format-guard.ts",
+          "sha256": "bb5bbb94b4fed271643f1b83315b54735edfb6568e8d08c0934fa669afd94931"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-eol-wrong-revision-domain.json",
+          "sha256": "b2f810188543a622404b44fc0c32a0e509afd90b3b6acaf76c4599d2078e8e0b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-eol-wrong-revision-domain.ts",
+          "sha256": "7cb73ffd6e6815a5e3ec02f141ef400c697de0b76a313572a8c14880b38273eb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-failed-needs-error.json",
+          "sha256": "838108c69a24d37a996b64d58ba60c3668a44ee1caa82ec9640e69eae6751211"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-failed-needs-error.ts",
+          "sha256": "e9bf860205022465922763404b1f5270b26f11eede9ed664e62f8f102e705e59"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-member-is-not-projector.json",
+          "sha256": "3778a3694f40461caafd1aa50f920884713ea564e04028896b1336dc603c8f18"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-member-is-not-projector.ts",
+          "sha256": "99ceac9db22bd4ca6d4c10a133032923bf716ee09e5eabdf29dbb08f3225b70c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-member-service-no-ack-method.json",
+          "sha256": "5aabcfe1978567339874dfa215646ca1ec543367324d8b71f5c5c75cd1f4e997"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-member-service-no-ack-method.ts",
+          "sha256": "8606de60eecede84451946d09996cf138d32b776b8f13c972dbd1baaeaad4964"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-missing-schema.json",
+          "sha256": "2b8909875c313c0050bcfd78db291189d0fbdda266ff3a69852628b8ab6d4211"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-missing-schema.ts",
+          "sha256": "8c36d219fbca84140d166fb211aaece53c5a639d38ee31752aca6a93e2befcb6"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-page-needs-observed-head.json",
+          "sha256": "39ca666906a07eb3138494762bbe9c69c7ebae77d4f7030d36f0188083edfa8c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-page-needs-observed-head.ts",
+          "sha256": "4acf7251500b5190a49cc052f25dcd9870046c5d00d28ddb4d11908d17959a9c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-plain-base64-unvalidated.json",
+          "sha256": "5af253fc092e3240d6b991588b19a2e0481626ed91821a3ea51649d4b5e1c392"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-plain-base64-unvalidated.ts",
+          "sha256": "26b88a29c8cacdff98493376d002bb9192e9f2b9c2ac90fc1e4ccc34c7191e3a"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-projection-is-not-saved.json",
+          "sha256": "733887d6fa53632acc62916961fbe677b073eeba0ffaf730ad53d90f0e62b506"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-projection-is-not-saved.ts",
+          "sha256": "b2815b6d5aa6920c3e414f39ef651e7abd7a158fb0099f7a57600af046e5be68"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-projector-needs-private-authority.json",
+          "sha256": "bc970307a108eac6fc38bb76fedef97451508cfd593fcc8f55ef62091b2c2bb8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-projector-needs-private-authority.ts",
+          "sha256": "37b21f76c5beb8435633e652542e505dc85af5485cd431dca6e71f3de99361de"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-ready-needs-acknowledgment.json",
+          "sha256": "7ca91f3451210dfc0c5054f7da4ad1a4114e6854c17cabeb3eefa6b9c6c35b1f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-ready-needs-acknowledgment.ts",
+          "sha256": "33f9827468b840dabfcb0837b7463eb0d2e63c7bb1bb97f2002311f168596769"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-replay-cursor-numeric.json",
+          "sha256": "4e6ff35e9b5112957b7a7fad124b1e736bf3a7a3f3b09afd1b02621e080e277b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-replay-cursor-numeric.ts",
+          "sha256": "c576f0838379554b02ba3c573b72732c6449afdbffa36f5addbc2eb2cdd7bbc6"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-saved-is-committed-only.json",
+          "sha256": "8cada53a587bb8136ec878ac5fbc8175c04f4f65cf93b3e4ee2a643210338446"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-saved-is-committed-only.ts",
+          "sha256": "6a338295cb6922afc1a8fb2cdbd88abd9df2f4cdc0df325cd79a1ed061803def"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-schema-one.json",
+          "sha256": "6cea83b761efa5822145057358ff9bfaf23f6a47039a42644eea09303eac3494"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-schema-one.ts",
+          "sha256": "5662a71d7490e212bb53de9e46e6426555f2e70e50def82554e6a05b12bd540d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-snapshot-is-not-commit.json",
+          "sha256": "d079426dab1010a48d0db470f5e32fbd2d4f6576fef536b84372c4a70cfdf5b8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-snapshot-is-not-commit.ts",
+          "sha256": "5681fe35315d8dfcffca289285f58541f7d68db294d2702aeb1953644cdca37f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-source-error-domain.json",
+          "sha256": "5f4b61342d37078360b22408951073641e22729b866ffcca689ef106e925459c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-source-error-domain.ts",
+          "sha256": "b0ca9003c9a5ea3fc7ed6647d3b4acc114d704b4984f415ddc658e89d9f7bdd0"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-text-create-bom-variable.json",
+          "sha256": "f937c7f5fc0ff52ff77872d2e420e300e1ee83a2669ec469a42c7658b1aebe4b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-text-create-bom-variable.ts",
+          "sha256": "8540fcfc0e610f163de22b1bb793ba23333b1892f871c4f399ebad1826d72d8c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-text-create-needs-eol.json",
+          "sha256": "9fcaae23b2ce31476542f3855391e5c28b326f17f9bb9bffbef71a9078f21999"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-text-create-needs-eol.ts",
+          "sha256": "3e31040661572ca0553f1495b540492736b49a72beb3af1ce80a7fea6327dad6"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-text-manifest-needs-bom.json",
+          "sha256": "9a99747967eb2154b6fa650f2203a64dd3466b197ae5af45512df4d32070d380"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-text-manifest-needs-bom.ts",
+          "sha256": "fb96ddca22700cbd33013730dac7203c404f36e3e2a46365889a03908383ab22"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-text-manifest-needs-format-revision.json",
+          "sha256": "dd577ba437e15f05314fe7141a52840ac47d817fb72bc34ace408b1c9105a46a"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-text-manifest-needs-format-revision.ts",
+          "sha256": "718d64cf44f379b3df65f865657fe25172c032d6f2aec2d1b7189499c5b929da"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-trusted-is-not-client.json",
+          "sha256": "a171fbc901f2c16e86f79ac8ced6ec93f6d812fa39595637297e2c77ea177b61"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-trusted-is-not-client.ts",
+          "sha256": "1e04b245ca6e2e446984c29125f09d3e743dd2092e9215a7ee4ed5a68d6cd8f8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-unbranded-file-version.json",
+          "sha256": "9118baf2a00140417d03bb2fa3e8f1cf4b8563d0846c8e4ebaa9c10e42816cdb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-unbranded-file-version.ts",
+          "sha256": "a2cfaa5e264257fd8f0b1cec1978c2a07829ef775bed5b1e0effc93081e2cbcd"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-unsupported-eol.json",
+          "sha256": "66197091b6e52a03e6221fecf6a56d9c3bcb85539e0fe4122bafb4d8e9d7f972"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-unsupported-eol.ts",
+          "sha256": "7cad3bd45b9c6fff65af73380fb8078c64e020fc091b793f7b22a47aee4dd616"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-v1-checkpoint-no-silent-upgrade.json",
+          "sha256": "71d4d4c1e34336df1933bb044db5031fc4ca8ccf22cbc76c06899fd88aa4588b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-v1-checkpoint-no-silent-upgrade.ts",
+          "sha256": "0fc9ca931086aaca712c20b6d5153c80f2f80e5cf950455386729a27c70c0336"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-v1-transaction-no-silent-upgrade.json",
+          "sha256": "b3cbcf29099cc4580145eff9fd2f66c51d7a74f0c7c2e42a43762fb1ce1a63cc"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-v1-transaction-no-silent-upgrade.ts",
+          "sha256": "499836d60aa4fe79e62cabb90dfc7eaf39750fabefdf9fdfcda7464363ae4598"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-wire-commit-not-decoded.json",
+          "sha256": "79fc53527a960d7b3f68000ffeca677ac31c302633091d90a760bb940e695da6"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-wire-commit-not-decoded.ts",
+          "sha256": "0a7585866634c9669bf2cc6fd259447fbef43c813338ef63991772f711f7874d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-wire-is-not-decoded.json",
+          "sha256": "f92d2cb1172f24c2f0257241aa851680f7daf1449a154ad6f173ca63b145cb0d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-wire-is-not-decoded.ts",
+          "sha256": "a2e06ad6eb0e02169eeed0378e13810a0001ac6c7baa2d70649a6c1e257a94d5"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-wire-page-cannot-mix-commits.json",
+          "sha256": "38ae05a0c3d78ec8c7d77d995c4e52f09034ea3f393cebf6275e7c65998bf180"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/negative-wire-page-cannot-mix-commits.ts",
+          "sha256": "e3223e6b38b416274a10b7db14d180aeb905369c19bab98ab4c847d3c8b16876"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/package.json",
+          "sha256": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/positive-contract-and-v1-compatibility.json",
+          "sha256": "f8edf995eef46243e53edb36445cd95614bb1b4b8b078a2923ea2573938eee0a"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/fixtures/positive-contract-and-v1-compatibility.ts",
+          "sha256": "60bc602d1b82df53392e8759a8b32b8fbc3565a5d3ff4f85e42a59ad0fb95e8b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-binary-create-bom-variable.log",
+          "sha256": "1a5c79f065b2f9420163f193f4c2a2362a4a926ae1852f690476fae1764fcba8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-binary-create-eol-variable.log",
+          "sha256": "06c1f4db209fdf778e659235a9c772a027d6390ddcea3675a8674e9d564c5023"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-binary-manifest-bom-variable.log",
+          "sha256": "bedea8019c7f740c9283183790d88e3b57bfcb8478effd59d89e285ba8e7f0f2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-binary-manifest-format-variable.log",
+          "sha256": "b5c1e24ae9d8f992c2237462f2d1f36d4482eb8fcdc33ed1d7b81282943bccd8"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-bytes-are-not-wire.log",
+          "sha256": "7a35e924437fb6b904fe42e9f6aa1af94bee479ecc7ff5c709208e2b86fffb7c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-checkpoint-retains-format.log",
+          "sha256": "4b106d6837c9fda1b19ae05844bba81b5c52f39956b5b5c78794dc7bb42dee99"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-client-cannot-append.log",
+          "sha256": "b448f549f12867afa7a01cfe6a749c22a897ec87ebc5f487d176c014b655f3eb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-client-fence-variable.log",
+          "sha256": "a50b1386b6f548676443ce779ede25ef334a6e704a413b4720054a2e08af9800"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-client-hash-variable.log",
+          "sha256": "cea9093a90a57c0351b865adf0d2befda0fcdc8f7b11c2f1262914250f25ea0f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-decoded-snapshot-not-wire.log",
+          "sha256": "4eff39a866170b259f8764434be85bfb19f380ba2d561194e23fca10556f730f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-empty-operation-batch.log",
+          "sha256": "8ca85ecd0fb799ad8394063c69bb59236a331ab7da2f2bd88fd8cc9413671f68"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-empty-preconditions.log",
+          "sha256": "f8f3cb1098641e8d2ae8bed1f068d2438a2bcd493e70ba70be469dcdefc3b90a"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-eol-missing-format-guard.log",
+          "sha256": "e1872186182894ca18aa7c26ed6fd1c73dd088cbfdd4abaee6c34385421aa216"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-eol-wrong-revision-domain.log",
+          "sha256": "ba4bd2321c2d1c64284ab98c2090b595e5a13bc122f351fb4229899ea1f87239"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-failed-needs-error.log",
+          "sha256": "86d900fd60a606c31976e535f06448821d3ec26a11fe8a7bba02af2f6efa4f9f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-member-is-not-projector.log",
+          "sha256": "9112d1b18cf09cf8c4e9aac1ba686e39cfb1a9dc62f4e8c23d51fdc70e98f512"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-member-service-no-ack-method.log",
+          "sha256": "cf3804f963cd2b32bbd138d00ab35db2c41b84fa462f072fa4bd6b7ab5fc711b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-missing-schema.log",
+          "sha256": "266459b7fbf169e5c933154ebbb05d575cda01175116072b1fca83eb0368fcd3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-page-needs-observed-head.log",
+          "sha256": "22d018f2fec81d994f6239caeb9f7681a3fc323526bf4c8b1a4565aa21199bab"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-plain-base64-unvalidated.log",
+          "sha256": "07ab7089c1b1f072db65038c47c0e210939f0892b1faaabcaf9c2c20cc210d3b"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-projection-is-not-saved.log",
+          "sha256": "0e469080cdd269160476f9600de2074c1f30e7a309d62f37650cb106324254dc"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-projector-needs-private-authority.log",
+          "sha256": "6644868e2e91d5b3458c294458595b2ae732b5ecd2e679b3c061818e22e50db2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-ready-needs-acknowledgment.log",
+          "sha256": "b7c5f51533c5918042bdfdb40eaea864eb9afa3aa3f8649f8ab2159876bdd419"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-replay-cursor-numeric.log",
+          "sha256": "b5e93e9ccfad5b48eac35f6201b52a31919167fe23ad224584ea67bb43467192"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-saved-is-committed-only.log",
+          "sha256": "1b25fa61d0e999e66c73d665301cf02f6adb93f5659fe58dcc2d7ba13a70427f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-schema-one.log",
+          "sha256": "31c65e6e353b6579c8934dc74e1ef459be07c00f0bcd5d8881139136016bcda3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-snapshot-is-not-commit.log",
+          "sha256": "65402e2fa2cafbbaffaf117da04d0d3ad3389186a86f77b55146ceb753df06b7"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-source-error-domain.log",
+          "sha256": "c03bf2ba193da2db3b200342145243feb2fc39a9b3f0cd8551a67ea9fe3f436c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-text-create-bom-variable.log",
+          "sha256": "b1402bd5d947ccf570cc9bf1850283e341ce29f7736ec203ad45f0c6cce4ccb1"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-text-create-needs-eol.log",
+          "sha256": "c8337b7d00dd0d87b8133a4d5c467bbc32bb1b824e18d91b2b19135f68b7f5fc"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-text-manifest-needs-bom.log",
+          "sha256": "fe25c2729b24394255a397279a8802d635b402f5776b3ccee689cb010831d714"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-text-manifest-needs-format-revision.log",
+          "sha256": "2580879e9ee2c8f3ca3dc76f5581697e6c9e969cf9772f7cd74cfc1e3c0d6460"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-trusted-is-not-client.log",
+          "sha256": "2dd4ff00fb4ab656249d0847614ccd10fa99b93c44464b6f7e74ab1c0f164eae"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-unbranded-file-version.log",
+          "sha256": "28a6be8bcced53e145094869f314cb09ca39bd715b6ff5f79c9d099363d5b381"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-unsupported-eol.log",
+          "sha256": "ee5e25f7f549a87f811122c36ac49f57a0d39b055ef93caeffb90e6f2776b739"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-v1-checkpoint-no-silent-upgrade.log",
+          "sha256": "c9bc467e9c99d222a9c049efd94a444bf5bb20b6192d84098c1b771d669029b2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-v1-transaction-no-silent-upgrade.log",
+          "sha256": "228bd4f56dece1efe052e114ca0cc8eb633cdc695efdfc1dd8bf9e7921454b1c"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-wire-commit-not-decoded.log",
+          "sha256": "30b6842d664ee8e71ab1da79c6d66ad6454e2447e31891c09ac3658113234dc7"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-wire-is-not-decoded.log",
+          "sha256": "adf30db31302a1ddb4e6223531343b754381d0fdf36a45d7a03e73789ae130c2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/negative-wire-page-cannot-mix-commits.log",
+          "sha256": "4e16f926e0bcea14b03d909c97a5c282c30df48f743a88f11090f356c18bb2fa"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/positive-contract-and-v1-compatibility.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/report.json",
+          "sha256": "42c9eed2572649009747e0deb286cc5611a2b0a4cc9cc396d5eed136c854e3cb"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/repository-typecheck.log",
+          "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/revision-after.log",
+          "sha256": "760d5c30ec4ebab7059c1581ecf0355dc79f3594ee89def15706d73e095a18e4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/revision-before.log",
+          "sha256": "760d5c30ec4ebab7059c1581ecf0355dc79f3594ee89def15706d73e095a18e4"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/status-after.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf/status-before.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-independent-8974faf-check.log",
+          "sha256": "688a96066b901df8c1a3a21fd7842a43d12c9cef1fe60369f3505d98bff59d6f"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-integration-230ef49-check.txt",
+          "sha256": "df721ece0630dba02fc0055c540e5c18a47c2018c93aef02ffb9326c3cc90581"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-integration-d897803-check.txt",
+          "sha256": "4e662adee3cabeaaf85cae65d79e942a31d0705e656ee7764591a62e0a736d7a"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-protocol-traces-8974faf.json",
+          "sha256": "c272a18ead9659f1638252889f844eda917d0cbf05205d3681b24882296dc612"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-protocol-traces.mjs",
+          "sha256": "192f6396d0588ff3e2a77dd159e842adfb71cd830a90f2828b2ed80cf1958bd2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-230ef49-check.log",
+          "sha256": "84d0818ec55ce4d086ffab3a08d0d4303e8ea008524f4afaacea69631706f60a"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-230ef49-initial.json",
+          "sha256": "29aeb7f1a9c7045e065f6bf4f40fb028b096174781849788abffd6da7d51c6f6"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-8974faf-check.log",
+          "sha256": "5877e6ceb33dbf64a4fadabef02f0dfb5afb369e683c2ed6468b2c1aab04ad8d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-8974faf.json",
+          "sha256": "670e513f55d2745d92bddffa7c0f685f6e1a51259a36f2e5b54ed43477b31d3d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-d897803.json",
+          "sha256": "670e513f55d2745d92bddffa7c0f685f6e1a51259a36f2e5b54ed43477b31d3d"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-stale-main-check.txt",
+          "sha256": "6651c0c519c272a3d227a906d6230e877bc67b545c8ae437ebb2d7a84c019313"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-verification-8974faf.json",
+          "sha256": "5965389d1f8223a11b3acb873403f5e3fad91cf71d348c00ce74fe836204a344"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-source-v2-independent.mjs",
+          "sha256": "7045c136fb6014184179e91f3a24f85ac6f7cdc9f566aa23ff76d3c3de200491"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID005-integration-8974faf",
+      "cardId": "CID-005",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "checks": [
+        "acceptance:CID-005"
+      ],
+      "command": "\"npm\" \"run\" \"check\"",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "linux/x64; Node v24.22.1",
+      "sourceDirty": false,
+      "sourceChanges": [],
+      "startedAt": "2026-11-27T19:51:30.194Z",
+      "finishedAt": "2026-11-27T19:51:32.444Z",
+      "truncated": false,
+      "artifacts": [
+        {
+          "path": "delivery/evidence/EV-CID005-integration-8974faf.txt",
+          "sha256": "f92e0317298df147bced7235c979196bebcd80e2f6c8bedbaa1d30500a40c8a3"
+        }
+      ]
+    },
+    {
+      "cardId": "CID-005",
+      "commit": "d89780323659e6b700fef507325190ab0b7ff95d",
+      "checks": [
+        "acceptance:CID-005"
+      ],
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+      "sourceDirty": false,
+      "id": "EV-CID005-integration-d897803-failed",
+      "kind": "integration",
+      "actor": "L",
+      "command": "npm run check",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-integration-d897803-check.txt",
+          "sha256": "4e662adee3cabeaaf85cae65d79e942a31d0705e656ee7764591a62e0a736d7a"
+        }
+      ],
+      "resolution": {
+        "classification": "fixed",
+        "actor": "Q",
+        "reason": "BUG-022: independent verification confirms canonical52-card assertion and prerequisite behavior at final candidate; initial72/73 failure retained.",
+        "evidenceId": "EV-CID005-verification-8974faf"
+      }
+    },
+    {
+      "cardId": "CID-005",
+      "commit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+      "checks": [
+        "acceptance:CID-005"
+      ],
+      "result": "failed",
+      "exitCode": null,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+      "sourceDirty": false,
+      "id": "EV-CID005-review-230ef49-request-changes",
+      "kind": "review",
+      "actor": "V",
+      "command": "Independent protocol review; manual request-changes finding V-CID005-01",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-230ef49-initial.json",
+          "sha256": "29aeb7f1a9c7045e065f6bf4f40fb028b096174781849788abffd6da7d51c6f6"
+        }
+      ],
+      "resolution": {
+        "classification": "fixed",
+        "actor": "Q",
+        "reason": "BUG-023: guarded local EOL lineage clarified and independently traced symbolically. No runtime history implementation is claimed.",
+        "evidenceId": "EV-CID005-verification-8974faf"
+      }
+    },
+    {
+      "cardId": "CID-005",
+      "commit": "0cae8768852cc4c4dee0dd623708d4f81d89d8e5",
+      "checks": [
+        "acceptance:CID-005"
+      ],
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+      "sourceDirty": false,
+      "id": "EV-CID005-stale-main-diagnostic",
+      "kind": "check",
+      "actor": "L",
+      "command": "npm run check in stale main checkout while recording board metadata",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-stale-main-check.txt",
+          "sha256": "6651c0c519c272a3d227a906d6230e877bc67b545c8ae437ebb2d7a84c019313"
+        }
+      ],
+      "resolution": {
+        "classification": "environment",
+        "actor": "Q",
+        "reason": "Independent report classifies wrong-checkout diagnostic: stale main repeated51-card expectation; not a second source-contract regression or qualifying candidate observation.",
+        "evidenceId": "EV-CID005-verification-8974faf"
+      }
+    },
+    {
+      "cardId": "CID-005",
+      "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "checks": [
+        "regression:BUG-022"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+      "sourceDirty": false,
+      "id": "EV-BUG-022-verification-8974faf",
+      "kind": "verification",
+      "actor": "Q",
+      "bugId": "BUG-022",
+      "command": "Independent canonical board/dependency regression and exact-revision npm check",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-verification-8974faf.json",
+          "sha256": "5965389d1f8223a11b3acb873403f5e3fad91cf71d348c00ce74fe836204a344"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-board-regression.mjs",
+          "sha256": "63382ee2682780d44e391f46e9fe31cf0146470e967470a57496ba6248e89fa3"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-final-board-regression.log",
+          "sha256": "6e9273c313959784d37739c497bf9eae0c90e9f7974aa0f393dd7189c6215b73"
+        }
+      ]
+    },
+    {
+      "cardId": "CID-005",
+      "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "checks": [
+        "regression:BUG-023"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+      "sourceDirty": false,
+      "id": "EV-BUG-023-verification-8974faf",
+      "kind": "verification",
+      "actor": "Q",
+      "bugId": "BUG-023",
+      "command": "Independent normative EOL lineage traces and unsafe-rule negative controls; not runtime execution",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-verification-8974faf.json",
+          "sha256": "5965389d1f8223a11b3acb873403f5e3fad91cf71d348c00ce74fe836204a344"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-protocol-traces.mjs",
+          "sha256": "192f6396d0588ff3e2a77dd159e842adfb71cd830a90f2828b2ed80cf1958bd2"
+        },
+        {
+          "path": "delivery/evidence/contracts-8974faf/canvas-cid005-protocol-traces-8974faf.json",
+          "sha256": "c272a18ead9659f1638252889f844eda917d0cbf05205d3681b24882296dc612"
+        }
+      ]
     }
   ],
   "history": [
@@ -8624,6 +10087,59 @@
       "from": "ready_to_merge",
       "to": "done",
       "reason": "Accepted exact integrated3cc2548 with root integration checks, all preserved failure reconciliations and independent review/verification. G0 and live boundaries remain unpassed."
+    },
+    {
+      "at": "2026-11-27T19:42:11.253Z",
+      "actor": "L",
+      "id": "CID-005",
+      "from": "building",
+      "to": "review",
+      "reason": "Bounded source-v2 candidate d897803 committed; independent review and compiler verification requested"
+    },
+    {
+      "at": "2026-11-27T19:43:15.950Z",
+      "actor": "L",
+      "action": "bug_recorded",
+      "bugId": "BUG-022",
+      "reason": "Preserved integrated count regression; one-line expectation fix awaits independent exact-revision verification."
+    },
+    {
+      "at": "2026-11-27T19:47:14.086Z",
+      "actor": "L",
+      "action": "bug_recorded",
+      "bugId": "BUG-023",
+      "reason": "Independent review found an EOL history contract gap; committed lineage clarification awaits independent review and protocol-trace verification."
+    },
+    {
+      "at": "2026-11-27T19:53:50.808Z",
+      "actor": "L",
+      "action": "evidence_attached",
+      "cardId": "CID-005",
+      "reason": "Independent V/Q exact-revision reports, original failures and root integration check retained; BUG-022/023 closed with separate regression evidence."
+    },
+    {
+      "at": "2026-11-27T19:53:50.808Z",
+      "actor": "L",
+      "id": "CID-005",
+      "from": "review",
+      "to": "verification",
+      "reason": "Independent V approved exact source-v2 contract and guarded history specification"
+    },
+    {
+      "at": "2026-11-27T19:53:50.812Z",
+      "actor": "L",
+      "id": "CID-005",
+      "from": "verification",
+      "to": "ready_to_merge",
+      "reason": "Independent Q compiler, compatibility and protocol checks passed on8974faf"
+    },
+    {
+      "at": "2026-11-27T19:53:50.815Z",
+      "actor": "L",
+      "id": "CID-005",
+      "from": "ready_to_merge",
+      "to": "done",
+      "reason": "Exact reviewed/verified candidate fast-forward integrated and root full check passed"
     }
   ]
 }

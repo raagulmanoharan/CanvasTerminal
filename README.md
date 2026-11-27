@@ -27,10 +27,13 @@ Open http://localhost:4310. The dashboard is loopback-only by default and is a r
 - [Product research and journeys](docs/product-research.md): current competitors, whitespace hypotheses, reuse choices and measurable pilot outcomes.
 - [Detailed build specification](docs/build-specification.md): complete journeys, feature/sprint handoffs, service ownership, failure states and team quality gates.
 - [Architecture contracts](docs/architecture-contracts.md): source, execution, context, review and lifecycle boundaries.
+- [Accepted source protocol v2](docs/source-protocol-v2.md): guarded EOL/BOM behavior, semantic preconditions, durable replay and internal projection authority; types and specification only.
 - [Delivery policy](docs/delivery-operating-system.md): agent ownership, gates, evidence and bug closure.
 - [Foundation audit](docs/foundation-audit.md): pinned Theia, collaboration, sandbox and harness dependencies and compatibility gaps.
 - [Source integration review](docs/proofs/ARCH-02-source-review.md): inspected Theia and collaboration extension points, writer gaps and the next local proof.
 - [Collaborative implementation packet](docs/proofs/ARCH-02-implementation-packet.md): exact adapter seams, source-v2 prerequisite, ownership and real acceptance sequence.
+- [Source runtime packet](docs/proofs/ARCH-02-runtime-packet.md): shared document layout, authenticated proof routes, bounds and F/I implementation ownership.
+- [Crash-proof preparation](docs/proofs/ARCH-03-fault-seams.md): real database/filesystem fault boundaries to preserve for the next proof.
 - [Accepted Theia routing proof](docs/proofs/ARCH-01.md): reproducible real IDE build, two isolated workspaces and independent runtime evidence.
 - [Evaluation protocol](docs/evaluation-protocol.md): 38 product scenarios and independent fixture verification.
 - [Canonical kanban](delivery/board.json): current status and exact evidence, including blocked live acceptance.

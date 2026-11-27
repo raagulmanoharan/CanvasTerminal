@@ -1,0 +1,7 @@
+../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-checkpoint-retains-format.ts(4,54): error TS2322: Type 'readonly ManifestFile[]' is not assignable to type 'readonly ManifestFileV2[]'.
+  Type 'ManifestFile' is not assignable to type 'ManifestFileV2'.
+    Type 'ManifestFile' is not assignable to type 'Omit<ManifestFile, "encoding"> & { readonly encoding: "binary"; readonly eol?: undefined; readonly eolRevision?: undefined; readonly utf8Bom?: undefined; }'.
+      Type 'ManifestFile' is not assignable to type '{ readonly encoding: "binary"; readonly eol?: undefined; readonly eolRevision?: undefined; readonly utf8Bom?: undefined; }'.
+        Types of property 'encoding' are incompatible.
+          Type '"utf8" | "binary"' is not assignable to type '"binary"'.
+            Type '"utf8"' is not assignable to type '"binary"'.

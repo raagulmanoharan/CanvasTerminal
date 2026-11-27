@@ -1,0 +1,31 @@
+{
+  "cardId": "CID-005",
+  "commit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+  "checks": [
+    "acceptance:CID-005"
+  ],
+  "result": "failed",
+  "exitCode": null,
+  "signal": null,
+  "truncated": false,
+  "boundary": "local",
+  "liveBoundaries": [],
+  "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+  "sourceDirty": false,
+  "id": "EV-CID005-review-230ef49-request-changes",
+  "kind": "review",
+  "actor": "V",
+  "command": "Independent protocol review; manual request-changes finding V-CID005-01",
+  "artifacts": [
+    {
+      "path": "delivery/evidence/contracts-8974faf/canvas-cid005-review-230ef49-initial.json",
+      "sha256": "29aeb7f1a9c7045e065f6bf4f40fb028b096174781849788abffd6da7d51c6f6"
+    }
+  ],
+  "resolution": {
+    "classification": "fixed",
+    "actor": "Q",
+    "reason": "BUG-023: guarded local EOL lineage clarified and independently traced symbolically. No runtime history implementation is claimed.",
+    "evidenceId": "EV-CID005-verification-8974faf"
+  }
+}

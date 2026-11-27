@@ -1,0 +1,6 @@
+../../tmp/canvas-cid005-independent-8974faf/fixtures/negative-bytes-are-not-wire.ts(4,7): error TS2322: Type '{ readonly kind: "edit"; readonly fileIds: readonly [FileId, ...FileId[]]; readonly update: Uint8Array<ArrayBufferLike>; }' is not assignable to type 'SourceWireOperationV2'.
+  Type '{ readonly kind: "edit"; readonly fileIds: readonly [FileId, ...FileId[]]; readonly update: Uint8Array<ArrayBufferLike>; }' is not assignable to type 'Omit<{ readonly kind: "edit"; readonly fileIds: readonly [FileId, ...FileId[]]; readonly update: Uint8Array<ArrayBufferLike>; }, "update"> & { ...; }'.
+    Type '{ readonly kind: "edit"; readonly fileIds: readonly [FileId, ...FileId[]]; readonly update: Uint8Array<ArrayBufferLike>; }' is not assignable to type '{ readonly update: SourceUpdateBase64V2; }'.
+      Types of property 'update' are incompatible.
+        Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'SourceUpdateBase64V2'.
+          Type 'Uint8Array<ArrayBufferLike>' is not assignable to type 'string'.

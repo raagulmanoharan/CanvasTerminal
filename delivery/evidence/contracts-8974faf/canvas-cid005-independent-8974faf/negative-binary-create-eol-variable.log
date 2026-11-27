@@ -1,0 +1,6 @@
+../../tmp/canvas-cid005-independent-8974faf/fixtures/negative-binary-create-eol-variable.ts(4,94): error TS2322: Type '{ encoding: "binary"; eol: "lf"; kind: "create"; fileId: FileId; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: undefined; } | { encoding: "binary"; ... 6 more ...; utf8Bom?: undefined; }' is not assignable to type 'SourceCreateV2'.
+  Type '{ encoding: "binary"; eol: "lf"; kind: "create"; fileId: V1.FileId; path: V1.RelativePath; blob: V1.Sha256; executable: boolean; utf8Bom?: never; }' is not assignable to type 'SourceCreateV2'.
+    Type '{ encoding: "binary"; eol: "lf"; kind: "create"; fileId: V1.FileId; path: V1.RelativePath; blob: V1.Sha256; executable: boolean; utf8Bom?: never; }' is not assignable to type 'Omit<{ readonly kind: "create"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: "utf8" | "binary"; readonly executable: boolean; }, "encoding"> & { ...; } & { ...; }'.
+      Type '{ encoding: "binary"; eol: "lf"; kind: "create"; fileId: V1.FileId; path: V1.RelativePath; blob: V1.Sha256; executable: boolean; utf8Bom?: never; }' is not assignable to type '{ readonly encoding: "binary"; readonly eol?: undefined; }'.
+        Types of property 'eol' are incompatible.
+          Type '"lf"' is not assignable to type 'undefined'.

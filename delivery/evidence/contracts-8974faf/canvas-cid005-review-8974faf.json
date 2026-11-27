@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "cardId": "CID-005",
+  "reviewedAt": "2026-11-27T19:48:13.589873+00:00",
+  "reviewedCommit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+  "sourceDirty": false,
+  "decision": "approved",
+  "result": "passed",
+  "approvalBoundary": "Versioned source-v2 types and normative protocol only; no ARCH02/03 runtime, provider or product gate passed.",
+  "blockingFindings": [],
+  "previousReview": {
+    "path": "/tmp/canvas-cid005-review-230ef49-initial.json",
+    "sha256": "29aeb7f1a9c7045e065f6bf4f40fb028b096174781849788abffd6da7d51c6f6",
+    "reviewedCommit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+    "decision": "request_changes",
+    "retained": true
+  },
+  "reviewedBugs": [
+    {
+      "id": "BUG-022",
+      "result": "passed",
+      "boundary": "Existing delivery-policy regression test on exact candidate",
+      "finding": "Adding CID-005 brought canonical cards to52; the old51 expectation failed.",
+      "resolution": "The only code delta after d897803 changes expected count to52. Independent board read confirms52; validation and all73 tests pass. No gate or release-state assertions removed.",
+      "failedEvidence": {
+        "path": "/tmp/canvas-cid005-integration-d897803-check.txt",
+        "sha256": "4e662adee3cabeaaf85cae65d79e942a31d0705e656ee7764591a62e0a736d7a"
+      }
+    },
+    {
+      "id": "BUG-023",
+      "result": "passed",
+      "boundary": "Independent normative protocol regression review, not executed EOL runtime behavior",
+      "finding": "A literal original-conversion guard could not undo successive local EOL history after a successful inverse created a new revision.",
+      "resolution": "docs/source-protocol-v2.md:74\u201378 now retains predecessor lineage, owned operation IDs and active undo/redo guards; advances adjacent eligible guards only after exact committed local inverse/redo receipts; treats same-user other tabs, same-value and ABA commits as foreign; preserves history on failure; and retains server exact-revision checks against races. Implementation packet links and agrees with those rules.",
+      "scenariosReviewed": [
+        {
+          "scenario": "L1\u2192L2\u2192undoL2\u2192undoL1\u2192redoL1\u2192redoL2",
+          "expected": "Committed local inverse/redo lineage may advance only the next eligible undo/redo guard; purely local history remains traversable."
+        },
+        {
+          "scenario": "Repeated undo/redo of one EOL action",
+          "expected": "Each successful inverse updates the active guard; the original literal revision is not reused indefinitely."
+        },
+        {
+          "scenario": "L1\u2192foreign same-value/ABA\u2192L2\u2192undoL2",
+          "expected": "UndoL2 restores foreign lineage; L1 remains blocked even if current format or bytes match."
+        },
+        {
+          "scenario": "Peer text or a peer EOL race",
+          "expected": "Peer text does not break format lineage; peer EOL arriving after local checks still fails the server guard. Failed actions change no guard or history position."
+        }
+      ],
+      "runtimeVerification": "Explicit ARCH02 obligation retained, not claimed executed here."
+    }
+  ],
+  "subsystemReview": [
+    {
+      "area": "V1 preservation and API versioning",
+      "result": "passed",
+      "details": "Separate source-v2 import; no change to original exports, v1 brands or v1 fixtures. All listed pre-CID005 hashes preserved. Three-file original addition is bounded; later changes are root count regression and EOL protocol clarification."
+    },
+    {
+      "area": "Trusted versus untrusted authority",
+      "result": "passed",
+      "details": "Submission forbids fence/hash/BOM authority fields, transaction retains trusted fence/hash, and internal projector context/service cannot be accidentally substituted with member context. Documentation explicitly requires runtime authentication/validation."
+    },
+    {
+      "area": "Atomic source transaction",
+      "result": "passed",
+      "details": "Nonempty ordered operations and exact nonempty semantic preconditions are expressible. Pre-state guards, per-file versions, stable IDs/tombstones, forbidden metadata and unresolved dependency rejection are specified."
+    },
+    {
+      "area": "Byte format and EOL",
+      "result": "passed",
+      "details": "Logical LF plus authoritative EOL/BOM fields preserve declared rendered bytes; unsupported mixed/lone-CR/repeated-BOM/invalid-UTF8 admission is explicitly opaque or rejected. UTF16 offsets and astral-character proof obligations are explicit."
+    },
+    {
+      "area": "Durability, idempotency and replay",
+      "result": "passed",
+      "details": "Authorization/hash before retry lookup, retry before stale guards, durable-first receipt/outbox, uncertain commit reconciliation, canonical base64/JSON hashing, consistent snapshots, contiguous bounded pages and periodic replay repair are specified."
+    },
+    {
+      "area": "Projection and checkpoints",
+      "result": "passed",
+      "details": "Projection readiness is separate from durable save; authenticated internal acknowledgments validate exact committed revision/hash, and historical completion cannot imply an intact partially written snapshot. EOL/BOM survive future checkpoints; crash qualification remains ARCH03."
+    },
+    {
+      "area": "Native/plugin publication and history",
+      "result": "passed",
+      "details": "One SourceCommit governs staged frontend/native and plugin mirrors before event release. Save barriers preserve newer dirty state. The accepted packet names a maintained pinned plugin-ext batch bridge rather than claiming a nonexistent public hook. Focused-file local text/EOL history and multi-file undo barrier are explicit."
+    },
+    {
+      "area": "Compiler and wire boundaries",
+      "result": "passed",
+      "details": "Positive and negative type fixtures compile with the existing strict contract check. Wire types use one branded base64 representation; unsafe JSON/type assertions are not presented as runtime validation."
+    }
+  ],
+  "actualChecks": [
+    {
+      "command": "npm run check",
+      "commit": "d89780323659e6b700fef507325190ab0b7ff95d",
+      "exitCode": 1,
+      "summary": "Board/catalog/typecheck passed; 72/73 tests passed; stale expected card count 51 versus actual52 failed. Build not reached. Independently observed failure and root-preserved log retained.",
+      "artifact": "/tmp/canvas-cid005-integration-d897803-check.txt",
+      "sha256": "4e662adee3cabeaaf85cae65d79e942a31d0705e656ee7764591a62e0a736d7a"
+    },
+    {
+      "command": "npm run check",
+      "commit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+      "exitCode": 0,
+      "summary": "Board/catalog/typecheck, all73 tests and delivery dashboard build passed. This is not an ARCH02 runtime proof.",
+      "artifact": "/tmp/canvas-cid005-review-230ef49-check.log",
+      "sha256": "84d0818ec55ce4d086ffab3a08d0d4303e8ea008524f4afaacea69631706f60a"
+    },
+    {
+      "command": "git diff d897803 HEAD",
+      "summary": "Only expected board count51\u219252 changes; direct read independently confirms52 current cards."
+    },
+    {
+      "command": "git diff 230ef490919926e4cbfcbaff1f9a5f48afef1e24 8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "exitCode": 0,
+      "summary": "Only six added/two removed documentation lines across protocol and packet; source/type fixtures unchanged."
+    },
+    {
+      "command": "npm run check",
+      "commit": "8974faf771a18393bbee69cd738af6bed4ce49c2",
+      "exitCode": 0,
+      "artifact": "/tmp/canvas-cid005-review-8974faf-check.log",
+      "sha256": "5877e6ceb33dbf64a4fadabef02f0dfb5afb369e683c2ed6468b2c1aab04ad8d",
+      "summary": "Board validation52cards/10gates, catalog38scenarios, TypeScript contract check, all73 tests and delivery dashboard build passed."
+    },
+    {
+      "command": "git rev-parse HEAD; git status --porcelain; SHA256 comparisons",
+      "exitCode": 0,
+      "summary": "Exact frozen candidate confirmed clean; six listed v1 artifacts match pre-CID005 baseline."
+    }
+  ],
+  "v1Preservation": [
+    {
+      "path": "packages/contracts/src/index.ts",
+      "baseline": "d897803^",
+      "baselineSha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "candidateSha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/type-tests/identities.ts",
+      "baseline": "d897803^",
+      "baselineSha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "candidateSha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/type-tests/transactions.ts",
+      "baseline": "d897803^",
+      "baselineSha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "candidateSha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/tsconfig.json",
+      "baseline": "d897803^",
+      "baselineSha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+      "candidateSha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+      "unchanged": true
+    },
+    {
+      "path": "tests/contracts/boundaries.test.mjs",
+      "baseline": "d897803^",
+      "baselineSha256": "f1e1dbe91a54df01c64b00ad111a54ec655fab2630ec88d15df06b1d662b09b8",
+      "candidateSha256": "f1e1dbe91a54df01c64b00ad111a54ec655fab2630ec88d15df06b1d662b09b8",
+      "unchanged": true
+    },
+    {
+      "path": "docs/architecture-contracts.md",
+      "baseline": "d897803^",
+      "baselineSha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "candidateSha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "unchanged": true
+    }
+  ],
+  "provenanceNote": "Compared original CID004 baseline da6738c as well: the five code/config/test files also match that older accepted revision. The v1 document had only an earlier accepted-status sentence update in3e7d24f; CID005 does not change it.",
+  "sourceHashes": [
+    {
+      "path": "packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+    },
+    {
+      "path": "packages/contracts/type-tests/source-v2.ts",
+      "sha256": "42850c5d5758fe58a86b0dc7d161a09004f013edb7c123b9ce5b10fa6de85070"
+    },
+    {
+      "path": "docs/source-protocol-v2.md",
+      "sha256": "3d0bfeb3dfb61b3a3d4c1b2f8c08e13332fe1746b52ea8d00e295d3dd8a85172"
+    },
+    {
+      "path": "docs/proofs/ARCH-02-implementation-packet.md",
+      "sha256": "71384df0ab8433b507d269013fa5cb540f8a1f56a4c4f908110853f4d92f9bd2"
+    },
+    {
+      "path": "tests/delivery-policy.test.mjs",
+      "sha256": "d22b08e116f4f8044db43197a3d74753d6ed8fc89519a669b21c10b489cc5e64"
+    }
+  ],
+  "limitations": [
+    "Review executed only local repository checks and static/protocol inspection; no containers, source service, browser adapter, providers or live security/durability tests.",
+    "Compiler success cannot establish authorizations, CRDT validity, persistence, byte rendering, atomic native/plugin notifications or correct EOL lineage implementation.",
+    "ARCH02 must execute the listed real-stack behavior and negative controls; ARCH03 owns crash/checkpoint/projector takeover qualification.",
+    "Reviewer made no source or board edits; only temporary review artifacts were written."
+  ]
+}

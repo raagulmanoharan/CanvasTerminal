@@ -1,0 +1,1578 @@
+{
+  "schemaVersion": 1,
+  "task": "CID-005",
+  "kind": "independent-type-contract-verification",
+  "verifier": "Q",
+  "createdAt": "2026-11-27T19:45:00.473Z",
+  "target": "/workspace/canvas-ide-integration",
+  "expectedCommit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+  "baselineCommit": "3cc2548b354a5caf9be3b4c109881ffbc1f87f30",
+  "runner": {
+    "path": "/tmp/canvas-source-v2-independent.mjs",
+    "sha256": "7045c136fb6014184179e91f3a24f85ac6f7cdc9f566aa23ff76d3c3de200491"
+  },
+  "commands": [
+    {
+      "name": "revision-before",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/revision-before.log",
+      "sha256": "d43562984b46571e4ca290eb8534f9738beecc9164780aba4d4c85ac1baa9668"
+    },
+    {
+      "name": "status-before",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/status-before.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "positive-contract-and-v1-compatibility",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/positive-contract-and-v1-compatibility.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/positive-contract-and-v1-compatibility.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "negative-client-fence-variable",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-fence-variable.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-client-fence-variable.log",
+      "sha256": "211a141fb665b2dc0731468813d5033166d3c8b6639d2b84522e95ad82cbd9b5"
+    },
+    {
+      "name": "negative-client-hash-variable",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-hash-variable.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-client-hash-variable.log",
+      "sha256": "6c292c6a7b3fc36d79f6c2fb01b9ef08cedb0a6191b619314e5abda3652664b7"
+    },
+    {
+      "name": "negative-trusted-is-not-client",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-trusted-is-not-client.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-trusted-is-not-client.log",
+      "sha256": "1c8e0b334b5a90c3367b5e31e39f139b14455b0a3d7cf04cf57d86babb6d9e83"
+    },
+    {
+      "name": "negative-client-cannot-append",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-cannot-append.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-client-cannot-append.log",
+      "sha256": "f986c57e184be424f2a2d10a09462b1157ae72068ba497ca84a17598da5069f8"
+    },
+    {
+      "name": "negative-schema-one",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-schema-one.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-schema-one.log",
+      "sha256": "751e85165a52a0ee6fdf7c2bdd20b5e58d2e935893b2eaad93d88b6f49ec84d4"
+    },
+    {
+      "name": "negative-missing-schema",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-missing-schema.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-missing-schema.log",
+      "sha256": "d227847d363cdf4434865a9886df8a0cb6d0f75ccc59ccfdcc21ac96f3447a7c"
+    },
+    {
+      "name": "negative-empty-operation-batch",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-empty-operation-batch.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-empty-operation-batch.log",
+      "sha256": "bd27288a22e805b73d5b0be84b89bc3ccf2ec31f3a399bc099e002bd7eeb9c4e"
+    },
+    {
+      "name": "negative-empty-preconditions",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-empty-preconditions.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-empty-preconditions.log",
+      "sha256": "157c79c49a3494533f3806fb42ba02d47aa0e89fd6da58f49cd80ba126aa2d86"
+    },
+    {
+      "name": "negative-unbranded-file-version",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-unbranded-file-version.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-unbranded-file-version.log",
+      "sha256": "16adca53e1d5fc01e4f70585236a9098376f4aa7b3c9d2a4a64ae28894c156b5"
+    },
+    {
+      "name": "negative-text-create-needs-eol",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-create-needs-eol.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-text-create-needs-eol.log",
+      "sha256": "064a7dfc45d0a3336635d47116905fd7b8c5cb1e49c0d63d82a5093c3d9c597f"
+    },
+    {
+      "name": "negative-binary-create-eol-variable",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-eol-variable.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-binary-create-eol-variable.log",
+      "sha256": "0926a7b14e65fea5a5104835e06a1a58130c002a429dc6a9c65089b07eef13a4"
+    },
+    {
+      "name": "negative-text-create-bom-variable",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-create-bom-variable.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-text-create-bom-variable.log",
+      "sha256": "e6d3bce6e1c94d00eb63010d946ed27162c29ab8a07ecef003f3a8ab2807fba2"
+    },
+    {
+      "name": "negative-binary-create-bom-variable",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-bom-variable.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-binary-create-bom-variable.log",
+      "sha256": "cfe8e2a8223d91ddb7a8a3e92e0e3c4ca98ab52df5b9084b44c2d9ba835b9286"
+    },
+    {
+      "name": "negative-unsupported-eol",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-unsupported-eol.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-unsupported-eol.log",
+      "sha256": "e4dc4220657e47e013d6dcf450f6a20386133fb97324cb3519043d969cbd9bf7"
+    },
+    {
+      "name": "negative-eol-missing-format-guard",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-eol-missing-format-guard.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-eol-missing-format-guard.log",
+      "sha256": "42c7e428b7f818cde6e2be42afbebc6c198e14c9886211c662d44d101b15c04b"
+    },
+    {
+      "name": "negative-eol-wrong-revision-domain",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-eol-wrong-revision-domain.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-eol-wrong-revision-domain.log",
+      "sha256": "ce6f26c19d3d842e85f08b2dbf1c880c6157b7cd6eafa034f12ff4881f795e28"
+    },
+    {
+      "name": "negative-text-manifest-needs-bom",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-bom.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-text-manifest-needs-bom.log",
+      "sha256": "8c20965c0aa25c224588fa45852c2e072c55f2e56dc3b9564b46296fc629bcb8"
+    },
+    {
+      "name": "negative-text-manifest-needs-format-revision",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-format-revision.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-text-manifest-needs-format-revision.log",
+      "sha256": "197f1304d13bb9dc7aa1d7fa5eb1221e29afa3c56f3893190367cffeb8a234d4"
+    },
+    {
+      "name": "negative-binary-manifest-bom-variable",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-bom-variable.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-binary-manifest-bom-variable.log",
+      "sha256": "3fc5d921e9f23eb2c0cb5fff5d72b52acbad4c1a40282827393ba17fd5f7841c"
+    },
+    {
+      "name": "negative-binary-manifest-format-variable",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-format-variable.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-binary-manifest-format-variable.log",
+      "sha256": "dad3800ae6ce71c8825eb687fd773d3e48a0cf28ebcd5dd78f99b5e772c0e428"
+    },
+    {
+      "name": "negative-wire-is-not-decoded",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-is-not-decoded.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-wire-is-not-decoded.log",
+      "sha256": "02a1d8f367d7546c323bd4e7f02ff6097cf18232df0e32ee449858d31048ef9d"
+    },
+    {
+      "name": "negative-bytes-are-not-wire",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-bytes-are-not-wire.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-bytes-are-not-wire.log",
+      "sha256": "348001e8cdd9a6c665b46eaf2a136c8f9cdda6ff1fcb17473b6504f11b719ed2"
+    },
+    {
+      "name": "negative-plain-base64-unvalidated",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-plain-base64-unvalidated.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-plain-base64-unvalidated.log",
+      "sha256": "4365a17bfa434ec1a5ecd3e8ea6aeed8476d4fa27e7d42ed1da01318cbaa09c9"
+    },
+    {
+      "name": "negative-decoded-snapshot-not-wire",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-decoded-snapshot-not-wire.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-decoded-snapshot-not-wire.log",
+      "sha256": "6e45c638f548c13e82d6ddb190b02ec6126a55ed240ad7f2a7491c576d0041eb"
+    },
+    {
+      "name": "negative-wire-commit-not-decoded",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-commit-not-decoded.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-wire-commit-not-decoded.log",
+      "sha256": "22328a410c5fc3790ebd47e1c1b31ed125000f54224513d191ae4346e470e32c"
+    },
+    {
+      "name": "negative-wire-page-cannot-mix-commits",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-page-cannot-mix-commits.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-wire-page-cannot-mix-commits.log",
+      "sha256": "1b6986b3e845130f04f9861b1e7e6a7fe1ccddcf80d751f28f6e9c0730884eb8"
+    },
+    {
+      "name": "negative-projection-is-not-saved",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-projection-is-not-saved.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-projection-is-not-saved.log",
+      "sha256": "4be8175825e8b3bb1eb161c197b765ccf59a1f39a1172525b91edbc67667b7f2"
+    },
+    {
+      "name": "negative-saved-is-committed-only",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-saved-is-committed-only.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-saved-is-committed-only.log",
+      "sha256": "da1a54c910bc4e138e23bdafcc78a1c8a1f2c83954f3917a3a26a96d50a6dd2e"
+    },
+    {
+      "name": "negative-snapshot-is-not-commit",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-snapshot-is-not-commit.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-snapshot-is-not-commit.log",
+      "sha256": "6f0ab98ce173de421e429c9a1b0395e37a3612dd92d54dfce70593a3aa22e612"
+    },
+    {
+      "name": "negative-page-needs-observed-head",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-page-needs-observed-head.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-page-needs-observed-head.log",
+      "sha256": "cd26b01fd729174b36e35a06c6195400774e799408b8b6f459ffa98fc0473ee4"
+    },
+    {
+      "name": "negative-ready-needs-acknowledgment",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-ready-needs-acknowledgment.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-ready-needs-acknowledgment.log",
+      "sha256": "f93d8b8a0fb470bc5b3565f2d638fd5a0650d9ceef1a7c22143f68ff3829a0bb"
+    },
+    {
+      "name": "negative-failed-needs-error",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-failed-needs-error.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-failed-needs-error.log",
+      "sha256": "aa5653a27dec5eb6de657708cf8ef7cf7bee8ab8f2bec6d99cf7440305ba97df"
+    },
+    {
+      "name": "negative-member-is-not-projector",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-member-is-not-projector.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-member-is-not-projector.log",
+      "sha256": "be8b3d6efd2982fa23151b44c1d554af66f3c5819f0f3ec53cf1d8b1c68af3e5"
+    },
+    {
+      "name": "negative-projector-needs-private-authority",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-projector-needs-private-authority.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-projector-needs-private-authority.log",
+      "sha256": "bde4d30dacb5c93af1bc1310cedfc6ecfb8ed12f36acf048b214ac2c6a5cf111"
+    },
+    {
+      "name": "negative-member-service-no-ack-method",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-member-service-no-ack-method.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-member-service-no-ack-method.log",
+      "sha256": "58ca3e1cd17f7869213ee89bd11f870fb282183abd235b7b722c6a9f5e06a463"
+    },
+    {
+      "name": "negative-source-error-domain",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-source-error-domain.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-source-error-domain.log",
+      "sha256": "a4bd5fe1e0e1ca18fe12d3d0216fa330f1213aa304f4ab01279d4c99561f7dfe"
+    },
+    {
+      "name": "negative-v1-transaction-no-silent-upgrade",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-v1-transaction-no-silent-upgrade.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-v1-transaction-no-silent-upgrade.log",
+      "sha256": "882009850fa74dea994c330875a383c0bd33c95faf7fa874d84a2bf4e90b80e1"
+    },
+    {
+      "name": "negative-v1-checkpoint-no-silent-upgrade",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-v1-checkpoint-no-silent-upgrade.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-v1-checkpoint-no-silent-upgrade.log",
+      "sha256": "1e247c9503d2be67c71c75e6e5904f98a579be0a30556fb7dde3044aedea6e4f"
+    },
+    {
+      "name": "negative-checkpoint-retains-format",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-checkpoint-retains-format.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-checkpoint-retains-format.log",
+      "sha256": "6f8f8a65a3ffd7d07286e27679aaa703ed9b148946eca1eeb02065c343464c0f"
+    },
+    {
+      "name": "negative-replay-cursor-numeric",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "/workspace/canvas-ide-integration/node_modules/typescript/bin/tsc",
+        "--project",
+        "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-replay-cursor-numeric.json",
+        "--pretty",
+        "false"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 2,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/negative-replay-cursor-numeric.log",
+      "sha256": "19951ebec2239b12d466a721ab5d805f071aa3c555c70cd6459103864303aae3"
+    },
+    {
+      "name": "repository-typecheck",
+      "argv": [
+        "npm",
+        "run",
+        "typecheck:contracts"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/repository-typecheck.log",
+      "sha256": "66a837bfb51dec1b589b628f0f422eb6af04b068b2812d2f431897f0a5af8073"
+    },
+    {
+      "name": "revision-after",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/revision-after.log",
+      "sha256": "d43562984b46571e4ca290eb8534f9738beecc9164780aba4d4c85ac1baa9668"
+    },
+    {
+      "name": "status-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "artifact": "/tmp/canvas-cid005-independent-230ef49/status-after.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "compatibility": [
+    {
+      "path": "packages/contracts/src/index.ts",
+      "expectedSha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "actualSha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/type-tests/identities.ts",
+      "expectedSha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "actualSha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/type-tests/transactions.ts",
+      "expectedSha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "actualSha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/architecture-contracts.md",
+      "expectedSha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "actualSha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "unchanged": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "positive-contract-and-v1-compatibility",
+      "expectation": "accept",
+      "observedExitCode": 0,
+      "diagnostics": [],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/positive-contract-and-v1-compatibility.ts",
+      "fixtureSha256": "60bc602d1b82df53392e8759a8b32b8fbc3565a5d3ff4f85e42a59ad0fb95e8b",
+      "log": "/tmp/canvas-cid005-independent-230ef49/positive-contract-and-v1-compatibility.log"
+    },
+    {
+      "name": "negative-client-fence-variable",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-fence-variable.ts",
+          "line": 4,
+          "column": 55,
+          "code": 2322,
+          "message": "Type '{ writerEpoch: number; schemaVersion: 2; scope: V1.Scope; operationId: V1.OperationId; operations: readonly [V2.SourceOperationV2, ...V2.SourceOperationV2[]]; preconditions?: V2.ExactFilePreconditionsV2; requestHash?: never; }' is not assignable to type 'SourceSubmissionV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-fence-variable.ts",
+      "fixtureSha256": "4f3eacfacd79a679ae1e74a0cb995dc4cdc7e0b2bebd9f4187147407ea994fc4",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-client-fence-variable.log"
+    },
+    {
+      "name": "negative-client-hash-variable",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-hash-variable.ts",
+          "line": 4,
+          "column": 60,
+          "code": 2322,
+          "message": "Type '{ requestHash: V1.Sha256; schemaVersion: 2; scope: V1.Scope; operationId: V1.OperationId; operations: readonly [V2.SourceOperationV2, ...V2.SourceOperationV2[]]; preconditions?: V2.ExactFilePreconditionsV2; writerEpoch?: never; }' is not assignable to type 'SourceSubmissionV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-hash-variable.ts",
+      "fixtureSha256": "46dc0ff6e5dc01fc2a75e4ca6a906d6d06d10d7e30c4fc034348721a32f44f8d",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-client-hash-variable.log"
+    },
+    {
+      "name": "negative-trusted-is-not-client",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-trusted-is-not-client.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type 'SourceTransactionV2' is not assignable to type 'SourceSubmissionV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-trusted-is-not-client.ts",
+      "fixtureSha256": "1e04b245ca6e2e446984c29125f09d3e743dd2092e9215a7ee4ed5a68d6cd8f8",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-trusted-is-not-client.log"
+    },
+    {
+      "name": "negative-client-cannot-append",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-cannot-append.ts",
+          "line": 4,
+          "column": 27,
+          "code": 2345,
+          "message": "Argument of type 'SourceSubmissionV2' is not assignable to parameter of type 'SourceTransactionV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-client-cannot-append.ts",
+      "fixtureSha256": "c567c8defb3a3ecf62501df300c0b0cee5d3faeeabb4ec9ea7456bed00e3bf01",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-client-cannot-append.log"
+    },
+    {
+      "name": "negative-schema-one",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-schema-one.ts",
+          "line": 4,
+          "column": 56,
+          "code": 2322,
+          "message": "Type '1' is not assignable to type '2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-schema-one.ts",
+      "fixtureSha256": "5662a71d7490e212bb53de9e46e6426555f2e70e50def82554e6a05b12bd540d",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-schema-one.log"
+    },
+    {
+      "name": "negative-missing-schema",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-missing-schema.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2741,
+          "message": "Property 'schemaVersion' is missing in type '{ scope: V1.Scope; operationId: V1.OperationId; operations: [{ readonly kind: \"edit\"; readonly fileIds: readonly [V1.FileId, ...V1.FileId[]]; readonly update: Uint8Array; }]; }' but required in type 'SourceSubmissionV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-missing-schema.ts",
+      "fixtureSha256": "8c36d219fbca84140d166fb211aaece53c5a639d38ee31752aca6a93e2befcb6",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-missing-schema.log"
+    },
+    {
+      "name": "negative-empty-operation-batch",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-empty-operation-batch.ts",
+          "line": 4,
+          "column": 56,
+          "code": 2322,
+          "message": "Type '[]' is not assignable to type 'readonly [SourceOperationV2, ...SourceOperationV2[]]'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-empty-operation-batch.ts",
+      "fixtureSha256": "8b1447c348fc9258042d0a2434fa2deda25831b6867f2baf94ff41366576ecfb",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-empty-operation-batch.log"
+    },
+    {
+      "name": "negative-empty-preconditions",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-empty-preconditions.ts",
+          "line": 4,
+          "column": 58,
+          "code": 2322,
+          "message": "Type '[]' is not assignable to type 'readonly [ExactFilePreconditionV2, ...ExactFilePreconditionV2[]]'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-empty-preconditions.ts",
+      "fixtureSha256": "e72f9eec427eddcabd38c507f7b9009e50db1bb306d7d86193405ad2b6ff3e33",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-empty-preconditions.log"
+    },
+    {
+      "name": "negative-unbranded-file-version",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-unbranded-file-version.ts",
+          "line": 4,
+          "column": 65,
+          "code": 2322,
+          "message": "Type 'number' is not assignable to type 'FileVersion'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-unbranded-file-version.ts",
+      "fixtureSha256": "a2cfaa5e264257fd8f0b1cec1978c2a07829ef775bed5b1e0effc93081e2cbcd",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-unbranded-file-version.log"
+    },
+    {
+      "name": "negative-text-create-needs-eol",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-create-needs-eol.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type '{ kind: \"create\"; fileId: V1.FileId; path: V1.RelativePath; blob: V1.Sha256; encoding: \"utf8\"; executable: false; }' is not assignable to type 'SourceCreateV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-create-needs-eol.ts",
+      "fixtureSha256": "3e31040661572ca0553f1495b540492736b49a72beb3af1ce80a7fea6327dad6",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-text-create-needs-eol.log"
+    },
+    {
+      "name": "negative-binary-create-eol-variable",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-eol-variable.ts",
+          "line": 4,
+          "column": 94,
+          "code": 2322,
+          "message": "Type '{ encoding: \"binary\"; eol: \"lf\"; kind: \"create\"; fileId: FileId; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: undefined; } | { encoding: \"binary\"; ... 6 more ...; utf8Bom?: undefined; }' is not assignable to type 'SourceCreateV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-eol-variable.ts",
+      "fixtureSha256": "43a0630decb2a48eda84f4e7a6470eaaf6d966101702e33a0b5f5e4ab528f196",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-binary-create-eol-variable.log"
+    },
+    {
+      "name": "negative-text-create-bom-variable",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-create-bom-variable.ts",
+          "line": 4,
+          "column": 105,
+          "code": 2322,
+          "message": "Type '{ encoding: \"utf8\"; eol: \"lf\"; utf8Bom: boolean; kind: \"create\"; fileId: FileId; path: RelativePath; blob: Sha256; executable: boolean; } | { encoding: \"utf8\"; ... 6 more ...; executable: boolean; }' is not assignable to type 'SourceCreateV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-create-bom-variable.ts",
+      "fixtureSha256": "8540fcfc0e610f163de22b1bb793ba23333b1892f871c4f399ebad1826d72d8c",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-text-create-bom-variable.log"
+    },
+    {
+      "name": "negative-binary-create-bom-variable",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-bom-variable.ts",
+          "line": 4,
+          "column": 90,
+          "code": 2322,
+          "message": "Type '{ encoding: \"binary\"; utf8Bom: boolean; kind: \"create\"; fileId: FileId; path: RelativePath; blob: Sha256; executable: boolean; eol: TextEolV2; } | { ...; }' is not assignable to type 'SourceCreateV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-create-bom-variable.ts",
+      "fixtureSha256": "ec838399cd5a52f5b7a1208dae034f550d0eaadd881b22fd228d0164f70cad75",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-binary-create-bom-variable.log"
+    },
+    {
+      "name": "negative-unsupported-eol",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-unsupported-eol.ts",
+          "line": 4,
+          "column": 46,
+          "code": 2322,
+          "message": "Type '\"cr\"' is not assignable to type 'TextEolV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-unsupported-eol.ts",
+      "fixtureSha256": "7cad3bd45b9c6fff65af73380fb8078c64e020fc091b793f7b22a47aee4dd616",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-unsupported-eol.log"
+    },
+    {
+      "name": "negative-eol-missing-format-guard",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-eol-missing-format-guard.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2741,
+          "message": "Property 'expectedEolRevision' is missing in type '{ kind: \"set_eol\"; fileId: V1.FileId; expectedVersion: V1.FileVersion; eol: \"lf\"; }' but required in type 'SetEolV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-eol-missing-format-guard.ts",
+      "fixtureSha256": "bb5bbb94b4fed271643f1b83315b54735edfb6568e8d08c0934fa669afd94931",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-eol-missing-format-guard.log"
+    },
+    {
+      "name": "negative-eol-wrong-revision-domain",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-eol-wrong-revision-domain.ts",
+          "line": 4,
+          "column": 46,
+          "code": 2322,
+          "message": "Type 'ExecutionRevisionId' is not assignable to type 'SourceRevisionId'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-eol-wrong-revision-domain.ts",
+      "fixtureSha256": "7cb73ffd6e6815a5e3ec02f141ef400c697de0b76a313572a8c14880b38273eb",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-eol-wrong-revision-domain.log"
+    },
+    {
+      "name": "negative-text-manifest-needs-bom",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-bom.ts",
+          "line": 4,
+          "column": 58,
+          "code": 2322,
+          "message": "Type '{ path: RelativePath; blob: Sha256; executable: boolean; id: FileId; version: FileVersion; bytes: number; encoding: \"utf8\"; eol: TextEolV2; eolRevision: SourceRevisionId; }' is not assignable to type 'ManifestFileV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-bom.ts",
+      "fixtureSha256": "fb96ddca22700cbd33013730dac7203c404f36e3e2a46365889a03908383ab22",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-text-manifest-needs-bom.log"
+    },
+    {
+      "name": "negative-text-manifest-needs-format-revision",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-format-revision.ts",
+          "line": 4,
+          "column": 62,
+          "code": 2322,
+          "message": "Type '{ path: RelativePath; blob: Sha256; executable: boolean; id: FileId; version: FileVersion; bytes: number; encoding: \"utf8\"; eol: TextEolV2; utf8Bom: boolean; }' is not assignable to type 'ManifestFileV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-text-manifest-needs-format-revision.ts",
+      "fixtureSha256": "718d64cf44f379b3df65f865657fe25172c032d6f2aec2d1b7189499c5b929da",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-text-manifest-needs-format-revision.log"
+    },
+    {
+      "name": "negative-binary-manifest-bom-variable",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-bom-variable.ts",
+          "line": 4,
+          "column": 63,
+          "code": 2322,
+          "message": "Type '{ utf8Bom: boolean; path: V1.RelativePath; blob: V1.Sha256; executable: boolean; id: V1.FileId; version: V1.FileVersion; bytes: number; encoding: \"binary\"; eol?: never; eolRevision?: never; }' is not assignable to type 'ManifestFileV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-bom-variable.ts",
+      "fixtureSha256": "36a215394c2583bccfe45df23b6e5d01bcd68672b6aa36ccb3ae669decb01d3c",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-binary-manifest-bom-variable.log"
+    },
+    {
+      "name": "negative-binary-manifest-format-variable",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-format-variable.ts",
+          "line": 4,
+          "column": 72,
+          "code": 2322,
+          "message": "Type '{ eolRevision: V1.SourceRevisionId; path: V1.RelativePath; blob: V1.Sha256; executable: boolean; id: V1.FileId; version: V1.FileVersion; bytes: number; encoding: \"binary\"; eol?: never; utf8Bom?: never; }' is not assignable to type 'ManifestFileV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-binary-manifest-format-variable.ts",
+      "fixtureSha256": "aadc1159cf37625599e9a86bc43a3b551bf4c6f1f328744320c08c9d8e7582ee",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-binary-manifest-format-variable.log"
+    },
+    {
+      "name": "negative-wire-is-not-decoded",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-is-not-decoded.ts",
+          "line": 4,
+          "column": 53,
+          "code": 2740,
+          "message": "Type 'String & { readonly [encodedSourceUpdate]: true; }' is missing the following properties from type 'Uint8Array<ArrayBufferLike>': BYTES_PER_ELEMENT, buffer, byteLength, byteOffset, and 25 more."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-is-not-decoded.ts",
+      "fixtureSha256": "a2e06ad6eb0e02169eeed0378e13810a0001ac6c7baa2d70649a6c1e257a94d5",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-wire-is-not-decoded.log"
+    },
+    {
+      "name": "negative-bytes-are-not-wire",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-bytes-are-not-wire.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type '{ readonly kind: \"edit\"; readonly fileIds: readonly [FileId, ...FileId[]]; readonly update: Uint8Array<ArrayBufferLike>; }' is not assignable to type 'SourceWireOperationV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-bytes-are-not-wire.ts",
+      "fixtureSha256": "a320700c73fd5400028baec2cb10089b07c7be5bacabef6b23832f1a6219c8c2",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-bytes-are-not-wire.log"
+    },
+    {
+      "name": "negative-plain-base64-unvalidated",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-plain-base64-unvalidated.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type 'string' is not assignable to type 'SourceUpdateBase64V2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-plain-base64-unvalidated.ts",
+      "fixtureSha256": "26b88a29c8cacdff98493376d002bb9192e9f2b9c2ac90fc1e4ccc34c7191e3a",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-plain-base64-unvalidated.log"
+    },
+    {
+      "name": "negative-decoded-snapshot-not-wire",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-decoded-snapshot-not-wire.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type 'SourceSnapshotV2' is not assignable to type 'SourceWireSnapshotV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-decoded-snapshot-not-wire.ts",
+      "fixtureSha256": "bf92f17fd09eee346882ba163f32dd39ec7363d4d29f3615d5b6e98fdd8ffa3b",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-decoded-snapshot-not-wire.log"
+    },
+    {
+      "name": "negative-wire-commit-not-decoded",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-commit-not-decoded.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type 'SourceWireCommitV2' is not assignable to type 'SourceCommitV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-commit-not-decoded.ts",
+      "fixtureSha256": "0a7585866634c9669bf2cc6fd259447fbef43c813338ef63991772f711f7874d",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-wire-commit-not-decoded.log"
+    },
+    {
+      "name": "negative-wire-page-cannot-mix-commits",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-page-cannot-mix-commits.ts",
+          "line": 4,
+          "column": 82,
+          "code": 2322,
+          "message": "Type 'SourceCommitV2' is not assignable to type 'SourceWireCommitV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-wire-page-cannot-mix-commits.ts",
+      "fixtureSha256": "e3223e6b38b416274a10b7db14d180aeb905369c19bab98ab4c847d3c8b16876",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-wire-page-cannot-mix-commits.log"
+    },
+    {
+      "name": "negative-projection-is-not-saved",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-projection-is-not-saved.ts",
+          "line": 4,
+          "column": 52,
+          "code": 2739,
+          "message": "Type 'ProjectionAcknowledgmentV2' is missing the following properties from type 'SavedAcknowledgment': operationId, durability"
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-projection-is-not-saved.ts",
+      "fixtureSha256": "b2815b6d5aa6920c3e414f39ef651e7abd7a158fb0099f7a57600af046e5be68",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-projection-is-not-saved.log"
+    },
+    {
+      "name": "negative-saved-is-committed-only",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-saved-is-committed-only.ts",
+          "line": 4,
+          "column": 58,
+          "code": 2322,
+          "message": "Type '\"projected\"' is not assignable to type '\"committed\"'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-saved-is-committed-only.ts",
+      "fixtureSha256": "6a338295cb6922afc1a8fb2cdbd88abd9df2f4cdc0df325cd79a1ed061803def",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-saved-is-committed-only.log"
+    },
+    {
+      "name": "negative-snapshot-is-not-commit",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-snapshot-is-not-commit.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2741,
+          "message": "Property 'receipt' is missing in type 'SourceSnapshotV2' but required in type 'SourceCommitV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-snapshot-is-not-commit.ts",
+      "fixtureSha256": "5681fe35315d8dfcffca289285f58541f7d68db294d2702aeb1953644cdca37f",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-snapshot-is-not-commit.log"
+    },
+    {
+      "name": "negative-page-needs-observed-head",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-page-needs-observed-head.ts",
+          "line": 4,
+          "column": 55,
+          "code": 2741,
+          "message": "Property 'headRevision' is missing in type '{ schemaVersion: 2; scope: Scope; afterSequence: number; throughSequence: number; commits: readonly SourceCommitV2[]; }' but required in type 'SourceCommitPageV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-page-needs-observed-head.ts",
+      "fixtureSha256": "4acf7251500b5190a49cc052f25dcd9870046c5d00d28ddb4d11908d17959a9c",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-page-needs-observed-head.log"
+    },
+    {
+      "name": "negative-ready-needs-acknowledgment",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-ready-needs-acknowledgment.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type '{ schemaVersion: 2; scope: V1.Scope; sourceRevision: V1.SourceRevision; state: \"ready\"; acknowledgment: null; }' is not assignable to type 'ProjectionStatusV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-ready-needs-acknowledgment.ts",
+      "fixtureSha256": "33f9827468b840dabfcb0837b7463eb0d2e63c7bb1bb97f2002311f168596769",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-ready-needs-acknowledgment.log"
+    },
+    {
+      "name": "negative-failed-needs-error",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-failed-needs-error.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type '{ schemaVersion: 2; scope: V1.Scope; sourceRevision: V1.SourceRevision; state: \"failed\"; acknowledgment: null; }' is not assignable to type 'ProjectionStatusV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-failed-needs-error.ts",
+      "fixtureSha256": "e9bf860205022465922763404b1f5270b26f11eede9ed664e62f8f102e705e59",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-failed-needs-error.log"
+    },
+    {
+      "name": "negative-member-is-not-projector",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-member-is-not-projector.ts",
+          "line": 4,
+          "column": 28,
+          "code": 2345,
+          "message": "Argument of type 'AuthorizedContext' is not assignable to parameter of type 'AuthorizedProjectorContextV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-member-is-not-projector.ts",
+      "fixtureSha256": "99ceac9db22bd4ca6d4c10a133032923bf716ee09e5eabdf29dbb08f3225b70c",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-member-is-not-projector.log"
+    },
+    {
+      "name": "negative-projector-needs-private-authority",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-projector-needs-private-authority.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2741,
+          "message": "Property '[projectorAuthority]' is missing in type '{ projectorId: V1.Id<\"source-projector\">; scope: V1.Scope; capability: \"acknowledge_projection\"; }' but required in type 'AuthorizedProjectorContextV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-projector-needs-private-authority.ts",
+      "fixtureSha256": "37b21f76c5beb8435633e652542e505dc85af5485cd431dca6e71f3de99361de",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-projector-needs-private-authority.log"
+    },
+    {
+      "name": "negative-member-service-no-ack-method",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-member-service-no-ack-method.ts",
+          "line": 4,
+          "column": 10,
+          "code": 2339,
+          "message": "Property 'acknowledge' does not exist on type 'CollaborativeSourceV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-member-service-no-ack-method.ts",
+      "fixtureSha256": "8606de60eecede84451946d09996cf138d32b776b8f13c972dbd1baaeaad4964",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-member-service-no-ack-method.log"
+    },
+    {
+      "name": "negative-source-error-domain",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-source-error-domain.ts",
+          "line": 4,
+          "column": 38,
+          "code": 2322,
+          "message": "Type '\"provider_unavailable\"' is not assignable to type 'SourceErrorCodeV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-source-error-domain.ts",
+      "fixtureSha256": "b0ca9003c9a5ea3fc7ed6647d3b4acc114d704b4984f415ddc658e89d9f7bdd0",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-source-error-domain.log"
+    },
+    {
+      "name": "negative-v1-transaction-no-silent-upgrade",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-v1-transaction-no-silent-upgrade.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2741,
+          "message": "Property 'schemaVersion' is missing in type 'SourceTransaction' but required in type 'SourceTransactionV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-v1-transaction-no-silent-upgrade.ts",
+      "fixtureSha256": "499836d60aa4fe79e62cabb90dfc7eaf39750fabefdf9fdfcda7464363ae4598",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-v1-transaction-no-silent-upgrade.log"
+    },
+    {
+      "name": "negative-v1-checkpoint-no-silent-upgrade",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-v1-checkpoint-no-silent-upgrade.ts",
+          "line": 4,
+          "column": 7,
+          "code": 2322,
+          "message": "Type 'Checkpoint' is not assignable to type 'CheckpointV2'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-v1-checkpoint-no-silent-upgrade.ts",
+      "fixtureSha256": "0fc9ca931086aaca712c20b6d5153c80f2f80e5cf950455386729a27c70c0336",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-v1-checkpoint-no-silent-upgrade.log"
+    },
+    {
+      "name": "negative-checkpoint-retains-format",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-checkpoint-retains-format.ts",
+          "line": 4,
+          "column": 54,
+          "code": 2322,
+          "message": "Type 'readonly ManifestFile[]' is not assignable to type 'readonly ManifestFileV2[]'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-checkpoint-retains-format.ts",
+      "fixtureSha256": "5fc3d20ff5f4e72cf4652a7c9c4472164d85ac06832e850a230ae71de618b135",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-checkpoint-retains-format.log"
+    },
+    {
+      "name": "negative-replay-cursor-numeric",
+      "expectation": "reject",
+      "observedExitCode": 2,
+      "diagnostics": [
+        {
+          "file": "../../tmp/canvas-cid005-independent-230ef49/fixtures/negative-replay-cursor-numeric.ts",
+          "line": 4,
+          "column": 81,
+          "code": 2322,
+          "message": "Type 'string' is not assignable to type 'number'."
+        }
+      ],
+      "passed": true,
+      "fixture": "/tmp/canvas-cid005-independent-230ef49/fixtures/negative-replay-cursor-numeric.ts",
+      "fixtureSha256": "c576f0838379554b02ba3c573b72732c6449afdbffa36f5addbc2eb2cdd7bbc6",
+      "log": "/tmp/canvas-cid005-independent-230ef49/negative-replay-cursor-numeric.log"
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "Types and compiler assignability only; no source service, Yjs update, storage, transport, editor or projector was run.",
+    "Nominal brands prevent accidental typed interchange; they do not authenticate JSON or defeat explicit assertions/any.",
+    "Numeric bounds, scope equality, sequence continuity, receipt durability and byte-preserving rendering remain runtime proof obligations.",
+    "Optional-never properties use the repository compiler settings; undefined-property and unknown-field rejection is a future wire validator obligation.",
+    "No ARCH-02, ARCH-03, live-provider, isolation or release gate is passed by this report."
+  ],
+  "actualCommit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+  "sourceDirtyBefore": false,
+  "environment": {
+    "node": "v24.22.1",
+    "typescript": "5.9.3",
+    "compilerOptions": {
+      "target": "ES2023",
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext",
+      "strict": true,
+      "noEmit": true,
+      "allowImportingTsExtensions": true,
+      "skipLibCheck": true,
+      "types": []
+    }
+  },
+  "fixtureCommon": {
+    "path": "/tmp/canvas-cid005-independent-230ef49/fixtures/common.ts",
+    "sha256": "199a6997b39686e78647cbb918f8d3414dbbf2942fb4aa84d8670d636855abf3"
+  },
+  "counts": {
+    "positive": 1,
+    "negative": 40,
+    "passed": 41,
+    "total": 41
+  },
+  "sourceDirtyAfter": false,
+  "revisionUnchanged": true,
+  "completedAt": "2026-11-27T19:45:17.341Z"
+}

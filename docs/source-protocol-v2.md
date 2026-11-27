@@ -1,6 +1,6 @@
 # CID-005: source protocol v2
 
-This is a versioned, type-only prerequisite for ARCH-02. The candidate adds [source-v2.ts](../packages/contracts/src/source-v2.ts) and its compiler boundary examples; it implements no source service, serializer, authentication factory, database, editor binding, or projector. Independent review and verification are still required. The [accepted v1 contract](architecture-contracts.md) and its original exports remain unchanged. Import this module directly; no existing caller is silently upgraded.
+This versioned, type-only prerequisite was independently accepted at `8974faf771a18393bbee69cd738af6bed4ce49c2`. It adds [source-v2.ts](../packages/contracts/src/source-v2.ts) and compiler boundary examples; it implements no source service, serializer, authentication factory, database, editor binding, or projector. The [accepted v1 contract](architecture-contracts.md) and its original exports remain unchanged. Import this module directly; no existing caller is silently upgraded.
 
 The following rules are requirements for the subsequent runtime implementation. They are not claims that TypeScript enforces runtime authorization, CRDT validity, durable storage, byte preservation, or atomic UI publication. ARCH-02 must demonstrate the supported writer envelope; ARCH-03 must demonstrate crash recovery, checkpoint publication, and writer takeover. Live provider acceptance remains blocked at the user's request.
 

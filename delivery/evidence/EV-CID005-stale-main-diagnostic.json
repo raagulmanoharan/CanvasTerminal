@@ -1,0 +1,31 @@
+{
+  "cardId": "CID-005",
+  "commit": "0cae8768852cc4c4dee0dd623708d4f81d89d8e5",
+  "checks": [
+    "acceptance:CID-005"
+  ],
+  "result": "failed",
+  "exitCode": 1,
+  "signal": null,
+  "truncated": false,
+  "boundary": "local",
+  "liveBoundaries": [],
+  "environment": "Node24.22.1; TypeScript5.9.3; type boundaries, specification and delivery policy only",
+  "sourceDirty": false,
+  "id": "EV-CID005-stale-main-diagnostic",
+  "kind": "check",
+  "actor": "L",
+  "command": "npm run check in stale main checkout while recording board metadata",
+  "artifacts": [
+    {
+      "path": "delivery/evidence/contracts-8974faf/canvas-cid005-stale-main-check.txt",
+      "sha256": "6651c0c519c272a3d227a906d6230e877bc67b545c8ae437ebb2d7a84c019313"
+    }
+  ],
+  "resolution": {
+    "classification": "environment",
+    "actor": "Q",
+    "reason": "Independent report classifies wrong-checkout diagnostic: stale main repeated51-card expectation; not a second source-contract regression or qualifying candidate observation.",
+    "evidenceId": "EV-CID005-verification-8974faf"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/architecture_review",
+  "role": "V",
+  "cardId": "CID-005",
+  "reviewedCommit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+  "reviewedAt": "2026-11-27T19:45:24.884762+00:00",
+  "decision": "request_changes",
+  "boundary": "Type/interface and normative specification review only; no source/runtime implementation, container operation, source edit or board mutation performed.",
+  "findings": [
+    {
+      "id": "V-CID005-01",
+      "severity": "S2",
+      "status": "open_contract_clarification",
+      "path": "docs/source-protocol-v2.md",
+      "line": 74,
+      "title": "Original EOL-revision undo guard cannot traverse successful local undo history",
+      "basis": "Source inspection and deterministic comparison of the specified revision equality; not a runtime defect reproduced against an implementation.",
+      "scenario": [
+        "Start LF; local conversion L1 commits CRLF at R1.",
+        "Local conversion L2 commits LF at R2.",
+        "Undo L2 guards R2 and commits CRLF at R3.",
+        "Undo L1 is specified to guard original R1, but current eolRevision is R3, so it fails although no peer formatting intervened.",
+        "Likewise repeat undo/redo cycles require refreshing the active guard rather than always using the original conversion revision."
+      ],
+      "impact": "The focused-file ordered history contract otherwise promises ordered text/EOL undo. An implementer must invent guard-advancement semantics or silently restrict undo; dropping the guard would lose peer-format protection.",
+      "requiredDecision": "Specify safe guard advancement for committed local undo/redo chains while detecting intervening peer EOL intent, or explicitly and visibly bound supported EOL history. Existing type shapes can express the fix; no runtime implementation required here."
+    }
+  ],
+  "checks": [
+    {
+      "command": "npm run check",
+      "commit": "d89780323659e6b700fef507325190ab0b7ff95d",
+      "exitCode": 1,
+      "summary": "Board/catalog/typecheck passed; 72/73 tests passed; stale expected card count 51 versus actual52 failed. Build not reached. Independently observed failure and root-preserved log retained.",
+      "artifact": "/tmp/canvas-cid005-integration-d897803-check.txt",
+      "sha256": "4e662adee3cabeaaf85cae65d79e942a31d0705e656ee7764591a62e0a736d7a"
+    },
+    {
+      "command": "npm run check",
+      "commit": "230ef490919926e4cbfcbaff1f9a5f48afef1e24",
+      "exitCode": 0,
+      "summary": "Board/catalog/typecheck, all73 tests and delivery dashboard build passed. This is not an ARCH02 runtime proof.",
+      "artifact": "/tmp/canvas-cid005-review-230ef49-check.log",
+      "sha256": "84d0818ec55ce4d086ffab3a08d0d4303e8ea008524f4afaacea69631706f60a"
+    },
+    {
+      "command": "git diff d897803 HEAD",
+      "summary": "Only expected board count51\u219252 changes; direct read independently confirms52 current cards."
+    }
+  ],
+  "v1Preservation": [
+    {
+      "path": "packages/contracts/src/index.ts",
+      "baseline": "d897803^",
+      "baselineSha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "candidateSha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/type-tests/identities.ts",
+      "baseline": "d897803^",
+      "baselineSha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "candidateSha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/type-tests/transactions.ts",
+      "baseline": "d897803^",
+      "baselineSha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "candidateSha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "unchanged": true
+    },
+    {
+      "path": "packages/contracts/tsconfig.json",
+      "baseline": "d897803^",
+      "baselineSha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+      "candidateSha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+      "unchanged": true
+    },
+    {
+      "path": "tests/contracts/boundaries.test.mjs",
+      "baseline": "d897803^",
+      "baselineSha256": "f1e1dbe91a54df01c64b00ad111a54ec655fab2630ec88d15df06b1d662b09b8",
+      "candidateSha256": "f1e1dbe91a54df01c64b00ad111a54ec655fab2630ec88d15df06b1d662b09b8",
+      "unchanged": true
+    },
+    {
+      "path": "docs/architecture-contracts.md",
+      "baseline": "d897803^",
+      "baselineSha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "candidateSha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "unchanged": true
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+    },
+    {
+      "path": "packages/contracts/type-tests/source-v2.ts",
+      "sha256": "42850c5d5758fe58a86b0dc7d161a09004f013edb7c123b9ce5b10fa6de85070"
+    },
+    {
+      "path": "docs/source-protocol-v2.md",
+      "sha256": "75c4a11ab8cf269de66e334e99f368532c1a1dbfebd0c0a24bc9d6851d5ad32f"
+    },
+    {
+      "path": "tests/delivery-policy.test.mjs",
+      "sha256": "d22b08e116f4f8044db43197a3d74753d6ed8fc89519a669b21c10b489cc5e64"
+    },
+    {
+      "path": "docs/proofs/ARCH-02-implementation-packet.md",
+      "sha256": "551186ef4e47843b028d65cb55d15333efe933bb7100c9217b4f5c1e5c425b9d"
+    }
+  ],
+  "positiveReview": [
+    "Distinct trusted submission/transaction/projector boundaries and branded identities are retained.",
+    "V2 byte encoding, complete commit/snapshot manifests, exact semantic preconditions and durable replay pages are expressible.",
+    "LF/EOL/BOM byte preservation, unsupported opaque formats, metadata-only conversion and peer guards are explicit.",
+    "Source receipts remain separate from projection readiness and future checkpoint qualification.",
+    "Native frontend/plugin batch-publication and save-dirty obligations are explicit; typecheck does not claim those patches are built."
+  ],
+  "limitations": [
+    "Types do not validate untrusted JSON, authorize actors, prove CRDT validity, persist transactions or implement byte rendering.",
+    "ARCH02/03 and live provider gates remain unpassed by this packet.",
+    "No new runtime security, durability or compatibility proof is inferred."
+  ]
+}

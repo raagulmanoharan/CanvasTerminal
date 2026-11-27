@@ -281,7 +281,11 @@ export class SourceWorkspaceSession {
     this.doc.on('update', listener);
     try { this.doc.transact(mutate, origin); }
     finally { this.doc.off('update', listener); }
-    return update ?? Y.encodeStateAsUpdate(this.doc, Y.encodeStateVector(this.doc));
+    if (update) return update;
+    // Encoding this.doc against its own vector still includes historical DeleteSets.
+    const empty = createSourceDoc();
+    try { return Y.encodeStateAsUpdate(empty); }
+    finally { empty.destroy(); }
   }
   async pump() {
     if (this.pumping || !this.initialized || this.failure || this.draft || !this.online) return;

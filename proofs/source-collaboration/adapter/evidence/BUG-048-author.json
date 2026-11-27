@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "bugId": "BUG-048",
+  "baseCommit": "f82f5d329508fb1d42343a4786cfc0ac85df2637",
+  "sourceUncommitted": true,
+  "boundary": "Actual adapter/session/component tests plus unchanged real source validator on in-memory fixtures and captured native reproduction wire. No after-fix native browser or server/database acceptance.",
+  "sources": [
+    {
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+    },
+    {
+      "path": "packages/theia-source/src/browser/session.js",
+      "sha256": "f1fd7afa1437997ee1f8664425a6e826cb1ef01dc25e990abb8bd653e15cf691"
+    }
+  ],
+  "originalFailure": {
+    "operationId": "op-65bbb61d-c44d-4daa-a69f-c90fc53d6325",
+    "exactWireRetained": false,
+    "note": "Original observer retained only request digest; original draft was not exported before browser cleanup. New reproduction has its own captured operation ID."
+  },
+  "capturedReproduction": {
+    "operationId": "op-f75e36e8-6674-4f87-beba-ee5efbe749d8",
+    "requestPath": "/tmp/canvas-arch02-BUG048-reproduction/request-0.json",
+    "requestSha256": "977efe0ac30f966be8df0ed4d72404e339e91403c20bb7143dd487ce9b9c2ae4",
+    "snapshotPath": "/tmp/canvas-arch02-a3813c5-source-state/snapshot-wire.json",
+    "snapshotSha256": "4694ef61e296420709df7c156f9c310e4e600bc172e7971bfeabe5176e2d9be5",
+    "admissionReport": "BUG-048-captured-wire.json"
+  },
+  "componentRegression": {
+    "command": "node --test --test-isolation=none packages/theia-source/test/semantic-updates.test.mjs",
+    "before": {
+      "passed": 0,
+      "failed": 6,
+      "sha256": "f138b84273aae1205d35737004b2beec00478ceaf36b54fce32692d9d8967fe1"
+    },
+    "after": {
+      "passed": 6,
+      "failed": 0,
+      "sha256": "47c99321604072865c5883f68ba316e929e5ee13066c611dd3d523b89c7e6f60"
+    },
+    "assertionsUnchanged": true
+  },
+  "unchangedReviewerProbes": {
+    "encoder": {
+      "passed": 7,
+      "failed": 0,
+      "report": "BUG-048-admission-after-author.json"
+    },
+    "sessionNoop": {
+      "passed": 1,
+      "failed": 0,
+      "report": "BUG-048-noop-after-author.json"
+    }
+  },
+  "nativeSnapshotReconstruction": {
+    "report": "BUG-048-native-base-after.json",
+    "note": "Repaired adapter generates a new update for the actual seven observed formatter edits; identical visible result, zero historical deletions, one admission, unchanged metadata/other files. Not captured after-fix browser traffic."
+  },
+  "packedTests": {
+    "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+    "passed": 57,
+    "failed": 0,
+    "sha256": "0f492cf5c2d0a0a0a317c58be8fb81f47c6691b4421f930935788b6ec4456b13"
+  },
+  "build": {
+    "command": "npm run build --prefix apps/theia",
+    "exitCode": 0,
+    "logSha256": "0d1be3dc66b5667933dff2e436847aafaef22605f9deb86f0668f96bf9ceb8e2"
+  },
+  "exploratoryProbeFailure": {
+    "path": ".local/BUG-048-probe-setup-error.log",
+    "sha256": "9bf89e147a8c9c7c1fdf64def4ead669a244a4249d22bb1c5f8d9f60a55d3696",
+    "classification": "Author-only subprocess stdin API error; corrected subprocess did not complete and its owned child was terminated. No product conclusion drawn. Replaced by completed actual captured-wire and exact-source snapshot probes."
+  },
+  "independentReviewPending": true
+}

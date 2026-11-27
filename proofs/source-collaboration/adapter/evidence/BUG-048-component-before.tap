@@ -1,0 +1,199 @@
+✖ seven formatter insertions exclude all historical manifest/text deletions (12.941206ms)
+✖ semantic delete retains only its new text deletion interval (2.846081ms)
+✖ semantic replace retains only its new text deletion interval (2.115277ms)
+✖ multi-file text stays one staged update and one semantic submission (2.133204ms)
+✖ no-op bulk text creates no source append despite retained history (1.794272ms)
+✖ no-op capture returns a genuinely empty Yjs update rather than historical deletions (1.119341ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.973434
+
+✖ failing tests:
+
+test at packages/theia-source/test/semantic-updates.test.mjs:42:1
+✖ seven formatter insertions exclude all historical manifest/text deletions (12.941206ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/semantic-updates.test.mjs:48:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/semantic-updates.test.mjs:54:72
+✖ semantic delete retains only its new text deletion interval (2.846081ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  +     content: 'ContentAny',
+  +     length: 1,
+  +     root: 'manifest'
+  +   },
+  +   {
+        content: 'ContentString',
+        length: 1,
+        root: 'file:a'
+      },
+  +   {
+  +     content: 'ContentAny',
+  +     length: 1,
+  +     root: 'manifest'
+  +   },
+  +   {
+  +     content: 'ContentString',
+  +     length: 4,
+  +     root: 'file:b'
+  +   }
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/semantic-updates.test.mjs:58:46)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/semantic-updates.test.mjs:54:72
+✖ semantic replace retains only its new text deletion interval (2.115277ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+  +     content: 'ContentAny',
+  +     length: 1,
+  +     root: 'manifest'
+  +   },
+  +   {
+        content: 'ContentString',
+        length: 1,
+        root: 'file:a'
+      },
+  +   {
+  +     content: 'ContentAny',
+  +     length: 1,
+  +     root: 'manifest'
+  +   },
+  +   {
+  +     content: 'ContentString',
+  +     length: 4,
+  +     root: 'file:b'
+  +   }
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/semantic-updates.test.mjs:58:46)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/semantic-updates.test.mjs:62:1
+✖ multi-file text stays one staged update and one semantic submission (2.133204ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + Set(3) {
+  - Set(2) {
+      'file:a',
+      'file:b',
+  +   'manifest'
+    }
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/semantic-updates.test.mjs:68:46)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Set],
+    expected: [Set],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/semantic-updates.test.mjs:73:1
+✖ no-op bulk text creates no source append despite retained history (1.794272ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   [
+  +     {
+  +       fileIds: [
+  +         'a'
+  +       ],
+  +       kind: 'edit',
+  +       update: Uint8Array(14) [
+  +         0,
+  +         1,
+  +         158,
+  +         173,
+  +         239,
+  +         130,
+  +         12,
+  +         3,
+  +         0,
+  +         1,
+  +         25,
+  +         1,
+  +         37,
+  +         4
+  +       ]
+  +     }
+  +   ]
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/semantic-updates.test.mjs:75:94)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/semantic-updates.test.mjs:78:1
+✖ no-op capture returns a genuinely empty Yjs update rather than historical deletions (1.119341ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/semantic-updates.test.mjs:82:53)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

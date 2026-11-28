@@ -41,6 +41,8 @@ The server exposes only `GET`/`HEAD` for a fixed static asset allowlist, `/api/b
 
 The page checks for a saved record every 60 seconds while visible and while no detail dialog is open. Manual Refresh remains available. Unchanged board and module bytes preserve the existing card DOM; failed refreshes retain the last loaded record and show the error. Revision and SHA-256 identify the loaded board, rather than the time a request happened.
 
+On plain HTTP at a non-localhost address, browsers can withhold SubtleCrypto. Local mode still reads and refreshes the record, labels the cryptographic hash unavailable and does not invent commit attribution. Published snapshot mode requires SHA-256 and a secure browser context (HTTPS or a loopback preview); it refuses to show an unverified attributed snapshot.
+
 ## Static snapshot for GitHub Pages
 
 ```sh

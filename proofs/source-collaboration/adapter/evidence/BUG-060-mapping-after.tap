@@ -1,0 +1,44 @@
+✔ ordinary public text conversion retains its exact range/text and undefined-EOL shape (1.641171ms)
+✔ public standalone EOL 1 survives both converters and guarded history (9.009926ms)
+✔ public EOL 1 plus same file text rejects the entire intent (1.564224ms)
+✔ public EOL 1 plus different file text rejects the entire intent (1.666277ms)
+✔ public standalone EOL 2 survives both converters and guarded history (1.197159ms)
+✔ public EOL 2 plus same file text rejects the entire intent (1.3035ms)
+✔ public EOL 2 plus different file text rejects the entire intent (1.298302ms)
+✔ public EOL 1 plus delete rejects before upload/append (1.642943ms)
+✔ public EOL 1 plus rename rejects before upload/append (1.716083ms)
+✔ public EOL 1 plus create rejects before upload/append (1.637164ms)
+✔ public EOL 1 plus delete-and-create rejects before upload/append (1.374227ms)
+✔ public EOL 2 plus delete rejects before upload/append (0.988864ms)
+✔ public EOL 2 plus rename rejects before upload/append (0.923636ms)
+✔ public EOL 2 plus create rejects before upload/append (1.595601ms)
+✔ public EOL 2 plus delete-and-create rejects before upload/append (1.011729ms)
+✔ one public TextEdit carrying both replacement text and EOL 1 rejects atomically (1.189167ms)
+✔ one public TextEdit carrying both replacement text and EOL 2 rejects atomically (1.507358ms)
+✔ invalid public EOL 0 rejects before any RPC/submission (0.904918ms)
+✔ invalid public EOL 3 rejects before any RPC/submission (0.466915ms)
+✔ invalid public EOL -1 rejects before any RPC/submission (0.455138ms)
+✔ invalid public EOL NaN rejects before any RPC/submission (0.392242ms)
+✔ invalid public EOL Infinity rejects before any RPC/submission (0.440986ms)
+✔ invalid public EOL null rejects before any RPC/submission (0.474767ms)
+✔ invalid public EOL false rejects before any RPC/submission (0.517622ms)
+✔ ordinary public text-only edit still reaches one source submission (1.435208ms)
+✔ actual document wrapper version survives public text conversion and native revival (0.851227ms)
+✔ actual document wrapper version survives public snippet conversion and native revival (1.041604ms)
+✔ actual public current-version text edit remains one source submission (2.646249ms)
+✔ actual public stale edit preserves the peer prefix and rejects before source submission (1.165481ms)
+✔ one stale public text edit rejects a batch containing earlier text and create before any upload (1.360415ms)
+✔ an explicitly versioned incoming DTO independently reaches the native stale guard (1.438714ms)
+✔ a missing optional document keeps the actual public edit unversioned (1.916486ms)
+✔ provider text conversion without a manager remains unversioned (0.195456ms)
+✔ provider snippet conversion without a manager remains unversioned (0.126071ms)
+✔ file operation options/metadata remain unchanged by native text version mapping (0.263478ms)
+✔ preserving snippet versions does not admit unsupported source snippet writers (0.78718ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 262.883917

@@ -93,6 +93,22 @@ export function validateBoard(board) {
       if (['S0','S1'].includes(bug.severity) && !['closed','duplicate'].includes(bug.status) && list(bug.blocks).includes(item.id)) errors.push(`${item.id}: blocked by ${bug.id}.`);
     }
   }
+  function sprintValueReview(gate, records) {
+    const review = gate.valueReview;
+    if (!review || review.decision !== 'proceed' || !agents.has(review.actor) || review.actor !== gate.decision?.actor || review.commit !== gate.decision?.commit) errors.push(`${gate.id}: value review requires a proceed decision by the gate decision actor at the exact gate commit.`);
+    if (!text(gate.sprint)) errors.push(`${gate.id}: value review requires a sprint identifier.`);
+    for (const question of ['collaboration', 'ux', 'multiplayer']) {
+      const answer = review?.answers?.[question];
+      if (!answer || answer.verdict !== 'convincing' || !text(answer.reason) || !list(answer.evidenceIds).length) {
+        errors.push(`${gate.id}: value review ${question} requires a convincing answer, reason and review evidence.`);
+        continue;
+      }
+      for (const id of answer.evidenceIds) {
+        const report = records.find(record => record.id === id);
+        if (!report || !usable(report) || report.kind !== 'review' || report.commit !== gate.decision?.commit || !['local', 'live', 'inspection'].includes(report.boundary) || !text(gate.sprint) || !list(report.checks).includes(`value_review:${gate.sprint}`)) errors.push(`${gate.id}: value review ${question} evidence ${id} must be an attached usable non-mock review for this sprint and exact gate commit.`);
+      }
+    }
+  }
   for (const card of board.cards) {
     if (!card || !text(card.id)) continue;
     if (!STATES.includes(card.status)) errors.push(`${card.id}: invalid status.`);
@@ -134,6 +150,7 @@ export function validateBoard(board) {
       for (const dep of list(gate.dependsOn)) if (!passed(nodes.get(dep))) errors.push(`${gate.id}: prerequisite ${dep} is not verified.`);
       if (!gate.decision || gate.decision.result !== 'pass' || !sha(gate.decision.commit) || !agents.has(gate.decision.actor)) errors.push(`${gate.id}: explicit versioned gate decision required.`);
       completion(gate, records, gate.decision?.commit);
+      sprintValueReview(gate, records);
     }
   }
   for (const bug of board.bugs) {

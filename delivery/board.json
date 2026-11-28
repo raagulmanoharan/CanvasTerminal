@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 84,
+  "revision": 85,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T00:42:32.270572+00:00",
+    "updatedAt": "2026-11-28T00:56:20.938647+00:00",
     "releaseState": "not_ready",
     "summary": "Seven foundation and routing increments accepted. Patch-v2 contracts pass independent review and compiler verification. Real collaborative editing remains in repair after compound-edit partial application. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
@@ -586,7 +586,8 @@
         "EV-BUG056-verifier-preparation-cc78633",
         "EV-ARCH02-native-8e69742-run3",
         "EV-BUG055-native-after-3923f69",
-        "EV-BUG056-native-after-3923f69"
+        "EV-BUG056-native-after-3923f69",
+        "EV-BUG059-preparation-dc4da2b"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -4328,7 +4329,7 @@
       "title": "Native WorkspaceEdit conversion drops EOL intent and partially applies a compound edit",
       "owner": "I",
       "severity": "S1",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
       "sourceUncommitted": false,
       "environment": "Real VS Code extension WorkspaceEdit API through pinned Theia 1.77 into the source adapter; two browsers and durable PostgreSQL/CAS projection.",
@@ -4336,7 +4337,7 @@
         "Use WorkspaceEdit.set(uri, [TextEdit.setEndOfLine(2)]) for consumer.ts and a text insertion for identity.ts, then apply through the real native command."
       ],
       "expected": "The documented unsupported EOL plus text compound rejects visibly before any authoritative or projected change.",
-      "observed": "Only the text update reaches source append request 24, with preconditions for both files; operation op-c3589243-7b30-4909-80f7-05076beac675 durably commits at sequence 26. Both browsers and mounted bytes contain the marker while consumer.ts remains LF/version 2. No native page errors. Original plugin DTO/result were not separately captured; converter cause is a separate source/component investigation.",
+      "observed": "Only the text update reaches source append request 24, with preconditions for both files; operation op-c3589243-7b30-4909-80f7-05076beac675 durably commits at sequence 26. Both browsers and mounted bytes contain the marker while consumer.ts remains LF/version 2. No native page errors. Original plugin DTO/result were not separately captured; converter cause is a separate source/component investigation. Builder froze a bounded converter repair with 25 public API cases, 110 packed cases and a successful Theia build. Independent source/component review and actual native afterpass remain required.",
       "failureArtifacts": [
         "delivery/evidence/arch02-native-8e69742-run3/archive-index.json",
         "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-authority-dossier.json",
@@ -4357,7 +4358,46 @@
       ],
       "regressionScenario": "regression:BUG-058",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e"
+    },
+    {
+      "id": "BUG-059",
+      "title": "Unexecuted expiry verifier expects the wrong authentication status",
+      "owner": "Q",
+      "severity": "S3",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "3923f690b4bf752c6633f716f91908a8159e2135",
+      "sourceUncommitted": false,
+      "environment": "Static comparison of archived cc786330 runner against pinned 8e authority/server and existing source integration tests; A02-15 has not executed.",
+      "reproductionSteps": [
+        "Inspect retained-session expiry assertion after the real row-lock wait and compare its expected403 with the pinned Authentication required mapping401."
+      ],
+      "expected": "Require HTTP401 and the exact authentication error while retaining real lock/expiry, operation identity and unchanged-source assertions.",
+      "observed": "Original unexecuted oracle requires403. Corrected runner dc4da2b requires401 and retains those assertions. Approved receipt/visibility improvements are preventive preparation, not reproduced product failures. Prior75 notification cleanup needed an exact-ID disappearance wait; its request-changes disposition is preserved.",
+      "failureArtifacts": [
+        "delivery/evidence/bug059-verifier-preparation/archive-index.json",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-correction-preparation-v2.json",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-correction-preparation.json",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-final-runner.diff",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-runner.diff",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-v1-to-v2.diff",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-v2-full-runner.diff",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-independent-8e69742-run3.mjs",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-independent-BUG059-corrected.mjs",
+        "delivery/evidence/bug059-verifier-preparation/tmp/canvas-bug059-v-preparation-review.json"
+      ],
+      "evidence": [
+        "EV-BUG059-preparation-dc4da2b"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-059",
+      "fixCommit": null,
+      "verification": null,
+      "candidateRunnerSha256": "dc4da2bb6364bc5c9416a5273d5055af1078d792e414c2cff935f5152a861d80"
     }
   ],
   "evidence": [
@@ -16533,6 +16573,71 @@
         }
       ],
       "bugId": "BUG-056"
+    },
+    {
+      "id": "EV-BUG059-preparation-dc4da2b",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "9784a6770e5d376d6cadb6554793fc7629f8d3b3",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "verifier_preparation:BUG-059"
+      ],
+      "command": "Independent read-only Python/Git/hash continuity check; explicit tool exit0. Q syntax and inert records inspected, no runtime execution.",
+      "environment": "Pinned source 8e and external frozen runner dc4da2b. Original 75 correction remains request_changes; exact-ID notification wait resolves the preparation finding. Versioned evidence only; no candidate binding or runtime acceptance.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/archive-index.json",
+          "sha256": "52f43a3405e833d99a0152d2b3c2b295b8a4740728baad6a3b8b1523ea1ce3ee"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-correction-preparation-v2.json",
+          "sha256": "0f0ccefca6586d7b88cccfe772ac9ad8759bd6e491814c84b5fbce87ad085768"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-correction-preparation.json",
+          "sha256": "fdfc20972278423f7adc6ca37184fc28f9100af2d1687ebc46d6b74c2ddf972d"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-final-runner.diff",
+          "sha256": "59086418ab68fe613f8d848b15911b78fa326e37bbdb41982c4d08edcb9231ac"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-runner.diff",
+          "sha256": "c6e6b8d4520c134aee7dd5950b3fcd073eae48f9bab3ae77714464a7c6323f64"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-v1-to-v2.diff",
+          "sha256": "d0a91f30c66bb3e714dbdeff189d59076d69bb91ae7c8999b88067f2639061b7"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-BUG059-v2-full-runner.diff",
+          "sha256": "0a7ab76e42a491bef1b475e8d999a6e930517f9699848c6997d122aa09c913fe"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-independent-8e69742-run3.mjs",
+          "sha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs",
+          "sha256": "dc4da2bb6364bc5c9416a5273d5055af1078d792e414c2cff935f5152a861d80"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-arch02-independent-BUG059-corrected.mjs",
+          "sha256": "75f76ad0cb179e26f838e364171feab55cc1c38b362a5b5515715902a121a7d1"
+        },
+        {
+          "path": "delivery/evidence/bug059-verifier-preparation/tmp/canvas-bug059-v-preparation-review.json",
+          "sha256": "1db34a685704870a2d7747f97e34fc95c6ee3c5709ac42a0a661079742a646b9"
+        }
+      ]
     }
   ],
   "history": [
@@ -17114,6 +17219,13 @@
       "actor": "L",
       "action": "accepted_contract_and_recorded_native_failure",
       "reason": "Accept exact integrated CID-006 and close its compiler-evidence bug. Preserve complete run 3 and independent bounded verifier closures. Record real BUG-058; no architecture or product gate advances."
+    },
+    {
+      "at": "2026-11-28T00:56:20.938647+00:00",
+      "actor": "L",
+      "action": "verifier_preparation_preserved",
+      "cardId": "ARCH-02",
+      "reason": "Record statically found BUG-059 and independently reviewed successor preparation, preserving prior request-changes. Native matrix remains unrun beyond recorded groups; no architecture gate advances."
     }
   ]
 }

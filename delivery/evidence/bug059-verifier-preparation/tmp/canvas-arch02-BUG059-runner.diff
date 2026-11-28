@@ -1,0 +1,73 @@
+diff --git a/tmp/canvas-arch02-independent-8e69742-run3.mjs b/tmp/canvas-arch02-independent-BUG059-corrected.mjs
+index 4af5d0a..2f61ca5 100644
+--- a/tmp/canvas-arch02-independent-8e69742-run3.mjs
++++ b/tmp/canvas-arch02-independent-BUG059-corrected.mjs
+@@ -366,6 +366,24 @@ async function formatterInsertionBarrier(writer,readers,path,text,label,guard){
+   assert.deepEqual(database(),after);assert.deepEqual([...new Set(report.networkOperations.slice(networkStart).filter(item=>item.principal===writer.principal).map(item=>item.operationId))],[operationId]);
+   const result={operationId,receipt,request:sent[0],fileId:file.id,sourceBefore:before,sourceAfter:after,expectedText,nativeBefore,nativeAfter};await artifact(`${label}-installed.json`,result);return result;
+ }
++async function eolPeerInsertionBarrier(writer,reader,path,text,heldRequest){
++  // A02-07 only: Alice's actual EOL request stays held while Bob's distinct
++  // native text operation commits and is installed in both actual models.
++  const label='eol-peer-before-release',before=database(),file=before.manifest.find(item=>item.path===path);assert.ok(file);assert.equal(file.encoding,'utf8');assert.equal(file.eol,'lf');assert.equal(file.utf8Bom,false);
++  assert.equal(heldRequest.operations.length,1);assert.deepEqual(heldRequest.operations[0],{kind:'set_eol',fileId:file.id,expectedVersion:file.version,expectedEolRevision:file.eolRevision,eol:'crlf'});assert.equal(before.commits.some(commit=>commit.operationId===heldRequest.operationId),false);
++  const blob=await request(writer,`${base}/blobs/${file.blob}`);assert.equal(blob.status,200);assert.equal(sha(blob.bytes),file.blob);const beforeText=blob.bytes.toString('utf8'),nativeBefore={};
++  const pendingMatches=(client,s)=>client===reader?s.pending.length===1&&s.pending[0].operationId===heldRequest.operationId&&s.pending[0].files.includes(file.id)&&s.models.find(model=>model.fileId===file.id)?.history.busy===true:s.pending.length===0;
++  for(const client of[writer,reader])nativeBefore[client.principal]=await poll(()=>inspect(client),s=>s.initialized&&s.online&&!s.draft&&!s.fault&&pendingMatches(client,s)&&s.revision.id===before.revision.id&&s.revision.sequence===before.head&&s.files.find(item=>item.id===file.id)?.version===file.version&&s.models.find(model=>model.fileId===file.id)?.text===beforeText,`${label}: ${client.principal} exact source/model with original held EOL`);
++  await artifact(`${label}-before.json`,{authority:before,file,heldRequest,expectedText:beforeText,native:nativeBefore});
++  const networkStart=report.networkOperations.length;await insert(writer,path,text);
++  const sent=await poll(()=>report.networkOperations.slice(networkStart).filter(item=>item.principal===writer.principal&&item.fileIds.includes(file.id)),rows=>rows.length>0,`${label}: exact new peer text append`);
++  const ids=[...new Set(sent.map(item=>item.operationId))];assert.equal(ids.length,1);const operationId=ids[0],wire=JSON.parse(await readFile(join(out,sent[0].artifactPath)));assert.equal(wire.operationId,operationId);assert.equal(wire.operations.length,1);assert.equal(wire.operations[0].kind,'edit');assert.deepEqual(wire.operations[0].fileIds,[file.id]);
++  const responses=await poll(()=>writer.appendResponses.filter(item=>item.operationId===operationId),rows=>rows.length>0,`${label}: exact peer durable response`),response=responses[0];await artifact(`${label}-response.json`,{operationId,request:sent[0],response});assert.equal(response.status,200);assert.equal(response.ok,true);assert.equal(response.receipt.operationId,operationId);assert.equal(response.receipt.durability,'committed');
++  const receipt=response.receipt,after=database(),committedFile=after.manifest.find(item=>item.id===file.id),expectedText=beforeText+text;assert.equal(receipt.revision.sequence,before.head+1);assert.equal(after.head,receipt.revision.sequence);assert.equal(after.revision.id,receipt.revision.id);assert.equal(after.commits.filter(item=>item.operationId===operationId).length,1);assert.deepEqual(after.commits.find(item=>item.operationId===operationId).receipt,receipt);assert.equal(committedFile.version,file.version+1);assert.equal(committedFile.eol,file.eol);assert.equal(committedFile.eolRevision,file.eolRevision);
++  const nativeAfter={};for(const client of[writer,reader]){const beforeModel=nativeBefore[client.principal].models.find(model=>model.fileId===file.id);nativeAfter[client.principal]=await poll(()=>inspect(client),s=>{const model=s.models.find(item=>item.fileId===file.id);return s.initialized&&s.online&&!s.draft&&!s.fault&&pendingMatches(client,s)&&s.revision.id===receipt.revision.id&&s.revision.sequence===receipt.revision.sequence&&s.files.find(item=>item.id===file.id)?.version===committedFile.version&&model?.text===expectedText&&model.version===beforeModel.version+1&&s.publication.some(item=>item.id===receipt.revision.id)&&s.events.some(event=>event.kind==='commit'&&event.operationId===operationId&&event.sequence===receipt.revision.sequence);},`${label}: ${client.principal} exact peer receipt/text/version/publication installed`);}
++  const actualBlob=await request(writer,`${base}/blobs/${committedFile.blob}`);assert.equal(actualBlob.status,200);assert.equal(sha(actualBlob.bytes),committedFile.blob);assert.equal(actualBlob.bytes.toString('utf8'),expectedText);assert.deepEqual(database(),after);assert.equal(after.commits.some(commit=>commit.operationId===heldRequest.operationId),false);assert.equal(reader.appendResponses.some(row=>row.operationId===heldRequest.operationId),false);assert.deepEqual([...new Set(report.networkOperations.slice(networkStart).filter(item=>item.principal===writer.principal).map(item=>item.operationId))],[operationId]);
++  const result={operationId,receipt,heldOperationId:heldRequest.operationId,request:sent[0],fileId:file.id,sourceBefore:before,sourceAfter:after,expectedText,nativeBefore,nativeAfter};await artifact(`${label}-installed.json`,result);return result;
++}
+ async function insertAt(client, path, line, column, text) {
+   await open(client,path);await client.page.keyboard.press('Control+g');
+   const input=client.page.locator('.quick-input-widget input').filter({visible:true}).first();await input.waitFor({state:'visible'});
+@@ -413,10 +431,16 @@ async function createFixture(path,text='base\n'){
+   await clean(clients.get('alice'));await clean(clients.get('bob'));return currentFile(path);
+ }
+ async function rejectHistory(client,path){
++  const pattern=/A peer EOL operation blocks this history action/,dismissed=[];
++  const oldMessages=client.page.locator('.theia-notification-list-item-container').filter({hasText:pattern}).filter({visible:true});
++  // Clear only an already-observed matching notification through its real UI,
++  // so an earlier rejection cannot satisfy the next native Undo's visibility.
++  while(await oldMessages.count()){assert.ok(dismissed.length<16,'Bounded prior history notifications');const old=oldMessages.first(),clear=old.locator('[title="Clear"][data-message-id]');dismissed.push({message:await old.innerText(),messageId:await clear.getAttribute('data-message-id')});await clear.click();}
++  assert.equal(await client.page.locator('.theia-notification-message').filter({hasText:pattern}).filter({visible:true}).count(),0);
+   const before=database(),stateBefore=await inspect(client),modelBefore=stateBefore.models.find(m=>m.uri.endsWith('/'+path)),eventsBefore=stateBefore.events.filter(e=>e.kind==='writer-rejected').length;
+-  await historyKey(client,path,'undo');await poll(()=>inspect(client),s=>s.events.filter(e=>e.kind==='writer-rejected').length>eventsBefore,'visible guarded history rejection');
+-  const after=await inspect(client);assert.equal(after.events.filter(e=>e.kind==='writer-rejected').at(-1).code,'stale_source');assert.deepEqual(database(),before);
+-  assert.deepEqual(after.models.find(m=>m.fileId===modelBefore.fileId).history.undo,modelBefore.history.undo);return{headUnchanged:before.head,historyPreserved:true};
++  await historyKey(client,path,'undo');await poll(()=>inspect(client),s=>s.events.filter(e=>e.kind==='writer-rejected').length>eventsBefore,'guarded history rejection event');
++  const visibleMessage=await visibleRejection(client,pattern),after=await inspect(client);assert.equal(after.events.filter(e=>e.kind==='writer-rejected').at(-1).code,'stale_source');assert.deepEqual(database(),before);
++  assert.deepEqual(after.models.find(m=>m.fileId===modelBefore.fileId).history.undo,modelBefore.history.undo);await artifact(`history-rejection-${path.replaceAll('/','-')}.json`,{before:stateBefore,after,authority:before,dismissedPriorMessages:dismissed,visibleMessage});return{headUnchanged:before.head,historyPreserved:true,visibleMessage};
+ }
+ function hocusFrame(type,subtype,bytes){const encoder=encoding.createEncoder();encoding.writeVarString(encoder,state.scope.workspaceId);encoding.writeVarUint(encoder,type);encoding.writeVarUint(encoder,subtype);if(bytes)encoding.writeVarUint8Array(encoder,bytes);return Array.from(encoding.toUint8Array(encoder));}
+ async function sourceSocket(client){
+@@ -474,7 +498,7 @@ async function admissionSessionExpiry(){
+     waiting=await poll(async()=>JSON.parse(sql(`SELECT COALESCE(json_agg(json_build_object('pid',pid,'waitEventType',wait_event_type,'waitEvent',wait_event)),'[]'::json) FROM pg_stat_activity WHERE datname='canvas_source' AND application_name<>${sqlQuote(app)} AND wait_event_type='Lock' AND query LIKE 'SELECT token_hash,revocation_epoch FROM source_sessions%FOR SHARE'`)),rows=>rows.length>0,'actual append waiting on retained session row',5000);
+     send(`SELECT pg_sleep(4.2); SELECT CASE WHEN bool_and(expires_at<clock_timestamp()) THEN 'Q_SESSION_EXPIRED_${nonce}' ELSE 'Q_SESSION_NOT_EXPIRED_${nonce}' END FROM source_sessions WHERE workspace_id=${sqlQuote(state.scope.workspaceId)} AND user_id='user_bob';`);await waitMarker(`Q_SESSION_EXPIRED_${nonce}`);
+     send('COMMIT;');released=true;
+-    await poll(()=>b.appendResponses,rows=>rows.some(row=>row.operationId===captured.operationId&&row.status===403&&row.error?.code==='forbidden'),'actual expiry rejected after admission lock wait');
++    await poll(()=>b.appendResponses,rows=>rows.some(row=>row.operationId===captured.operationId&&row.status===401&&row.error?.code==='forbidden'&&row.error?.message==='Authentication required'),'actual expiry rejected after admission lock wait');
+     assert.deepEqual(database(),before);await artifact('admission-expiry-draft.json',await native(b,'canvas.source.exportDraft',false));
+     await artifact('admission-expiry.json',{operationId:captured.operationId,waiting,actualDatabaseClockPassedExpiry:true,observerMarkers:stdout.split('\n').filter(line=>line.startsWith('Q_SESSION_')),authorityUnchanged:true});
+   }finally{
+@@ -751,12 +775,12 @@ try {
+     await insert(a,racePath,marker);const textRequest=await heldText.ready;await eolCommitted(b,racePath,'lf');heldText.release();await heldText.dispose();await clean(a);await clean(b);
+     await consistent('eol-first-race');assert.ok(projectedBytes('theia',racePath).toString().includes(marker));assert.equal((await currentFile(racePath)).eol,'lf');assert.equal(database().commits.filter(c=>c.operationId===textRequest.operationId).length,1);
+     const heldEol=await holdAppend(a);await setEolUi(a,racePath,'crlf');const eolRequest=await heldEol.ready;assert.deepEqual(eolRequest.operations.map(op=>op.kind),['set_eol']);
+-    await insert(b,racePath,`// text_before_eol_${nonce}\n`);await clean(b);const peerHead=database().head;heldEol.release();await heldEol.dispose();
++    const peerInsertion=await eolPeerInsertionBarrier(b,a,racePath,`// text_before_eol_${nonce}\n`,eolRequest);const peerHead=peerInsertion.receipt.revision.sequence;heldEol.release();await heldEol.dispose();
+     await poll(()=>a.appendResponses,responses=>responses.some(r=>r.operationId===eolRequest.operationId&&r.status===409&&r.error?.code==='stale_source'),'actual stale EOL response');
+     await poll(()=>inspect(a),s=>s.draft?.reason==='stale_source','rejected metadata draft retained');assert.equal(database().head,peerHead);assert.equal((await currentFile(racePath)).eol,'lf');
+     await artifact('eol-stale-draft.json',await native(a,'canvas.source.exportDraft',false));
+     await a.browser.close();browsers.delete(a.browser);clients.delete('alice');a=await launch('alice');await consistent('eol-races-reconnected');
+-    return{metadataOnly:true,emptyAndBomPolicyFixtures:policyFixtures,eolFirstTextPreserved:true,textFirstEolRejected:true,rejectedOperationId:eolRequest.operationId,draftPreservedBeforeFreshContext:true};
++    return{metadataOnly:true,emptyAndBomPolicyFixtures:policyFixtures,eolFirstTextPreserved:true,textFirstEolRejected:true,peerInsertionReceipt:peerInsertion.receipt,rejectedOperationId:eolRequest.operationId,draftPreservedBeforeFreshContext:true};
+   });
+   await check('A02-08','Native focused text history and guarded EOL receipt lineage',async()=>{
+     const a=clients.get('alice'),b=clients.get('bob'),textA=`qa-history-a-${nonce}.ts`,textB=`qa-history-b-${nonce}.ts`;

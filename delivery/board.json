@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 88,
+  "revision": 89,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T02:52:46.848089+00:00",
+    "updatedAt": "2026-11-28T03:04:22.721260+00:00",
     "releaseState": "not_ready",
-    "summary": "Seven foundation and routing increments accepted. Compound-edit repair passes independent components; two native version-conversion gaps are confirmed and under repair. Live E2B/Claude/Codex acceptance stays deferred.",
+    "summary": "Seven foundation and routing increments accepted. Native TypeScript rename exposed a real source-integrity defect; computation-time freshness repair is under design review. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -529,7 +529,7 @@
         "ARCH-01",
         "CID-005"
       ],
-      "status": "verification",
+      "status": "building",
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
@@ -597,7 +597,8 @@
         "EV-R01-provider-freshness-trace",
         "EV-ARCH02-composition-3aacd7c",
         "EV-ARCH02-build-3aacd7c",
-        "EV-R01-runner-preparation-851be76"
+        "EV-R01-runner-preparation-851be76",
+        "EV-BUG061-native-before-3aacd7c"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -606,10 +607,12 @@
         "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
         "Enumerate file writers; unsupported direct writes fail visibly without whole-file overwrite workarounds.",
         "Native frontend and plugin document callbacks observe complete multi-file commits; older save completion preserves newer dirty edits.",
-        "Real PostgreSQL, read-only Hocuspocus, read-only canonical mounts and independent negative controls prove the bounded writer envelope; type-only evidence cannot qualify it."
+        "Real PostgreSQL, read-only Hocuspocus, read-only canonical mounts and independent negative controls prove the bounded writer envelope; type-only evidence cannot qualify it.",
+        "Native rename and edit-bearing code actions retain computation-time freshness for every affected file, including lazy resolution; stale results reject before source effects and fresh retries work."
       ],
       "requiredChecks": [
-        "acceptance:ARCH-02"
+        "acceptance:ARCH-02",
+        "regression:BUG-061"
       ],
       "liveRequirements": [],
       "scope": [
@@ -632,7 +635,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Run the independently reviewed R-01 diagnostic on fresh exact3aac fixture. Preserve and classify its real provider outcome, then start full17/9/2 qualification on another fresh fixture if the risk is safely resolved. Live-provider acceptance remains blocked.",
+      "nextAction": "Repair BUG-061 with reviewed computation-start provider freshness, including eager and lazy edit-bearing code actions. Prove original native rename race rejects with no source change and fresh retry succeeds, then run a fresh full17/9/2 matrix. Live-provider tests remain blocked.",
       "contributors": [
         "F",
         "I"
@@ -2349,13 +2352,15 @@
       "blocks": [
         "ARCH-02"
       ],
-      "nextAction": "Complete actual writer matrix and a separately reviewed genuine TypeScript cross-file provider diagnostic. Retain lazy-resolution freshness as explicit until evidence resolves it. Source-v2 is accepted; no runtime proof is inferred from types or component tests.",
+      "nextAction": "Resolve BUG-061 with a computation-start basis for affected files, validate native rename and eager/lazy edit-bearing actions, then complete the writer matrix. Retain other direct-writer and extension boundaries as separate checks.",
       "evidence": [
-        "EV-R01-provider-freshness-trace"
+        "EV-R01-provider-freshness-trace",
+        "EV-BUG061-native-before-3aacd7c"
       ],
       "observations": [
         "Native provider guards cover initiating/query models, but computation-time freshness of all affected files is not generically established. Curated provider-specific behavior needs causal runtime evidence.",
-        "Private single/batch pause instrumentation is independently approved for observation; it does not repair provider behavior."
+        "Private single/batch pause instrumentation is independently approved for observation; it does not repair provider behavior.",
+        "The genuine cross-file TypeScript rename risk is now observed as BUG-061: actual stale-range corruption durably commits. Remaining provider/lazy-resolution coverage needs an explicit reviewed repair and runtime proof."
       ]
     },
     {
@@ -4452,6 +4457,39 @@
       "fixCommit": null,
       "verification": null,
       "candidateFixCommit": "f173f2328ea0969596e01f6f37e7de1f411090cc"
+    },
+    {
+      "id": "BUG-061",
+      "title": "Cross-file native rename applies stale provider ranges to newer peer text",
+      "owner": "I",
+      "severity": "S1",
+      "status": "open",
+      "affectedCommit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+      "sourceUncommitted": false,
+      "environment": "Genuine curated TypeScript F2 rename through pinned native Monaco/Theia in two Chromium processes, actual PostgreSQL authority/CAS and read-only Theia projection.",
+      "reproductionSteps": [
+        "Create and open a TypeScript definition and importing consumer; a fresh real native rename succeeds as the positive control.",
+        "Hold the next actual two-file rename result before canonical bulk admission, preserving its ranges and missing versionIds.",
+        "Bob inserts a unique long comment prefix only in the consumer and waits for exact source receipt plus both native/plugin installations. The initiating model remains unchanged.",
+        "Release the original provider result without modifying ranges or versions and inspect authority, receipt, models and mounted bytes."
+      ],
+      "expected": "An edit based on the older affected-file state rejects before source effects, or produces the exact reviewed rename intent while preserving the peer text. New admission versions cannot certify old coordinates.",
+      "observed": "All three provider versionIds are absent. Captured model versions are2/2; peer consumer advances to3. Admission derives preconditions definition2/consumer3 and commits operation op-68c35fe4-9a74-4706-96c2-df21c0b4686e at head5/revision5194f873-b676-4568-9eb5-736b3e32aace. Actual bytes exactly equal applying old ranges to the peer-prefixed consumer: comment and import path are corrupted and old symbol references remain. HTTP200 committed receipt, SQL replay, both mounts, both native/plugin replicas and durably-saved UI corroborate it. No recovery or retry ran.",
+      "failureArtifacts": [
+        "delivery/evidence/bug061-native-before-3aacd7c/archive-index.json",
+        "delivery/evidence/bug061-native-before-3aacd7c/tmp/canvas-arch02-3aacd7c-r01-q-evidence/dossier.json",
+        "delivery/evidence/bug061-native-before-3aacd7c/tmp/canvas-arch02-3aacd7c-r01-q-evidence/manifest.json",
+        "delivery/evidence/bug061-native-before-3aacd7c/tmp/canvas-arch02-stop-3aacd7c-r01.txt"
+      ],
+      "evidence": [
+        "EV-BUG061-native-before-3aacd7c"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-061",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -17175,6 +17213,47 @@
           "sha256": "6bfdbeed59196aaba0fa81b9085102fe8a6db345673176a80577cdae65daf6b0"
         }
       ]
+    },
+    {
+      "id": "EV-BUG061-native-before-3aacd7c",
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-061",
+        "R01-00",
+        "R01-01",
+        "R01-02"
+      ],
+      "command": "One frozen851be76 real native TypeScript F2 rename diagnostic, exact command/stdout/stderr/exit retained; read-only postfailure preservation.",
+      "environment": "Exact3aac source/context/images. R01-00/01 and current rename positive pass. Actual provider batch held at model versions2/2; Bob commits consumer-only prefix to3 while initiator stays2; unchanged result isApplied=true durably commits wrong bytes at head5. Full SQL snapshot/replay, both mounts and both native/plugin replicas agree. No recovery/retry/core/mutants/scratch. Q explicitly released; root logs and exact owned stop/remove-data exited0.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug061-native-before-3aacd7c/archive-index.json",
+          "sha256": "27837b86aa3b654940bd0798975b0090c42537718d3773a1bc3df726372192ee"
+        },
+        {
+          "path": "delivery/evidence/bug061-native-before-3aacd7c/tmp/canvas-arch02-3aacd7c-r01-q-evidence/dossier.json",
+          "sha256": "4605cfc18f3309f3e640dc81158257283d7ca6ca83e30628f2aec9b689c0a3d4"
+        },
+        {
+          "path": "delivery/evidence/bug061-native-before-3aacd7c/tmp/canvas-arch02-3aacd7c-r01-q-evidence/manifest.json",
+          "sha256": "ec3671520d8d5be88eec856d7db8e8d4bb3c4c69c4a2407c0541263f3437c855"
+        },
+        {
+          "path": "delivery/evidence/bug061-native-before-3aacd7c/tmp/canvas-arch02-stop-3aacd7c-r01.txt",
+          "sha256": "d5e1ff1d5f7054cbac2ce3485ed72b78f198df671f3816f8cc121697ed1ef387"
+        }
+      ],
+      "bugId": "BUG-061"
     }
   ],
   "history": [
@@ -17799,6 +17878,14 @@
       "action": "fresh_runtime_candidate_ready",
       "cardId": "ARCH-02",
       "reason": "Preserve source/build/preparation evidence and ready startup before exclusive Q handoff. No runtime result or architecture gate is claimed."
+    },
+    {
+      "at": "2026-11-28T03:04:22.721260+00:00",
+      "actor": "L",
+      "id": "ARCH-02",
+      "fromState": "verification",
+      "to": "building",
+      "reason": "Record genuine unsafe native rename as S1 BUG-061 and preserve the complete one-attempt failure before cleanup. Add explicit final-candidate regression requirement without replacing17/9/2. No downstream implementation or gate advances."
     }
   ]
 }

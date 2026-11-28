@@ -1,0 +1,11 @@
+{
+  "kind": "verifier_dependency_prerequisite",
+  "classification": "Not a product diagnostic or product bug",
+  "retainedFromToolChunk": "fad3e8",
+  "cwd": "/workspace/canvas-ide-integration",
+  "exitCode": 1,
+  "stdout": "{\"package\":\"yjs/package.json\",\"error\":\"MODULE_NOT_FOUND\",\"message\":\"Cannot find module 'yjs/package.json'\\nRequire stack:\\n- /workspace/canvas-ide-integration/packages/source-runtime/package.json\"}\n{\"package\":\"lib0/package.json\",\"error\":\"MODULE_NOT_FOUND\",\"message\":\"Cannot find module 'lib0/package.json'\\nRequire stack:\\n- /workspace/canvas-ide-integration/packages/source-runtime/package.json\"}\n{\"importError\":\"ERR_MODULE_NOT_FOUND\",\"message\":\"Cannot find package 'yjs' imported from /workspace/canvas-ide-integration/packages/source-runtime/index.js\"}\n",
+  "stderr": "",
+  "commandText": "node --input-type=module -e 'import{createRequire}from\"node:module\";import{pathToFileURL}from\"node:url\";let r=createRequire(process.cwd()+\"/packages/source-runtime/package.json\");for(const p of[\"yjs/package.json\",\"lib0/package.json\"]){try{console.log(JSON.stringify({package:p,resolved:r.resolve(p),version:r(p).version}));}catch(e){console.log(JSON.stringify({package:p,error:e.code,message:e.message}));}}try{await import(pathToFileURL(process.cwd()+\"/packages/source-runtime/index.js\"));console.log(\"source-runtime import okay\")}catch(e){console.log(JSON.stringify({importError:e.code,message:e.message}));process.exitCode=1}'",
+  "captureNote": "stdout and exit transcribed verbatim from original tool outcome fad3e8; this is not a second dependency attempt or product diagnostic."
+}

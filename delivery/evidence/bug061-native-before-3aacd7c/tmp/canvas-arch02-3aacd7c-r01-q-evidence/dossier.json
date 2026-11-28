@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_R01_runtime_diagnostic",
+  "verifier": "Q /root/runtime_verification",
+  "sealedAt": "2026-11-28T03:00:51.460878+00:00",
+  "bug": {
+    "id": "BUG-061",
+    "severity": "S1",
+    "scope": "Observed real native TypeScript cross-file rename stale-range corruption at tested boundary",
+    "owner": "I (assigned by root)"
+  },
+  "disposition": "unsafe_accepted_result",
+  "command": {
+    "record": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/execution-command.json",
+    "exitCode": 1,
+    "startedAt": "2026-11-28T02:55:45.691523+00:00",
+    "finishedAt": "2026-11-28T02:56:25.011669+00:00",
+    "stdout": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/execution.stdout",
+    "stderr": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/execution.stderr",
+    "executions": 1
+  },
+  "candidate": {
+    "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+    "runnerSha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+    "sourceContextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+    "images": {
+      "source": {
+        "reference": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+        "id": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+      },
+      "theia": {
+        "reference": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+        "id": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+      },
+      "gateway": {
+        "reference": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+        "id": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+      }
+    },
+    "sourceContextFilesVerified": 225,
+    "preflightIdentity": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/preflight-identity.json",
+    "archivedCodecIdentity": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/codec-identity.json"
+  },
+  "checks": [
+    {
+      "id": "R01-00",
+      "result": "passed",
+      "error": null
+    },
+    {
+      "id": "R01-01",
+      "result": "passed",
+      "error": null
+    },
+    {
+      "id": "R01-02",
+      "result": "failed",
+      "error": {
+        "name": "Error",
+        "message": "R01_UNSAFE: genuine native rename committed text different from independent cross-file intent"
+      }
+    }
+  ],
+  "causality": {
+    "positiveControlPassed": true,
+    "heldActualProviderSourceRevision": {
+      "id": "2ec529ec-eff9-4fe8-8438-d8b3f7d39c4c",
+      "scope": {
+        "tenantId": "t-arch02-50935ca74d",
+        "roomId": "r-arch02-50935ca74d",
+        "workspaceId": "w-arch02-50935ca74d"
+      },
+      "sequence": 3,
+      "writerEpoch": 1
+    },
+    "actualCapturedNativeModelVersions": [
+      2,
+      2,
+      2
+    ],
+    "actualProviderVersionIds": [
+      null,
+      null,
+      null
+    ],
+    "peerConsumerOnlyCommittedBeforeRelease": true,
+    "heldPayloadUnchangedThroughPeerEditAndRelease": true,
+    "actualAppendPreconditions": [
+      {
+        "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+        "expectedVersion": 2
+      },
+      {
+        "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+        "expectedVersion": 3
+      }
+    ],
+    "actualTextsEqualStaleCounterfactual": true,
+    "actualTextsEqualIndependentIntent": false,
+    "interpretation": "Unchanged ranges captured while both native model versions were 2 were admitted after the consumer advanced to version3; actual append checked current versions2/3 and committed the wrong semantic targets."
+  },
+  "savedClaimBoundary": {
+    "nativeOutcome": {
+      "status": "returned",
+      "isApplied": true,
+      "sourceRevision": {
+        "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+        "scope": {
+          "tenantId": "t-arch02-50935ca74d",
+          "roomId": "r-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 5,
+        "writerEpoch": 1
+      }
+    },
+    "httpResponseRecord": "/tmp/canvas-arch02-3aacd7c-r01-run1/source-append-response-alice-3.json",
+    "receipt": {
+      "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+      "revision": {
+        "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+        "scope": {
+          "roomId": "r-arch02-50935ca74d",
+          "tenantId": "t-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 5,
+        "writerEpoch": 1
+      },
+      "durability": "committed"
+    },
+    "sqlCommitMatchesReceipt": true,
+    "projectionReadyAtSameRevision": true,
+    "sourceAndTheiaMountsMatchCommittedBytes": true,
+    "aliceAndBobNativePluginModelsMatchCommittedBytes": true,
+    "screenshots": "Both failure screenshots visibly report source connected at revision5 and durably saved. The Bob consumer screenshot displays corrupted comment/import and old symbol references.",
+    "limit": "This records actual committed authority/receipt/projection/native state in this local fixture; it does not test process restart, crash recovery or live external providers."
+  },
+  "finalFixture": {
+    "capturedAt": "2026-11-28T02:58:49.916574+00:00",
+    "fixture": "arch02-50935ca74d",
+    "head": 5,
+    "revision": {
+      "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+      "scope": {
+        "roomId": "r-arch02-50935ca74d",
+        "tenantId": "t-arch02-50935ca74d",
+        "workspaceId": "w-arch02-50935ca74d"
+      },
+      "sequence": 5,
+      "writerEpoch": 1
+    },
+    "manifestHash": "bf34cb58165507d03eb8598d9fb302d8a49f7100e6b10c6ba1645f3dc41f46cc",
+    "files": 15,
+    "orderedCommits": 5,
+    "bothMountsMatchAuthority": true,
+    "frozenHead": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+    "frozenCheckoutClean": true,
+    "browserCleanup": {
+      "browserPids": [
+        {
+          "pid": 246468,
+          "procPresent": false
+        },
+        {
+          "pid": 246636,
+          "procPresent": false
+        }
+      ],
+      "runnerPid": 243860,
+      "runnerCleanupErrors": [],
+      "runnerProcPresent": false
+    },
+    "unchangedSinceRunnerFailure": true,
+    "fixtureMutationsAfterFailure": false,
+    "sourceSnapshotBytes": 9997,
+    "secretsPolicy": "SQL selection excludes memberships/sessions/config/passwords; mounted files are the 13 generated seeds and 2 diagnostic files only. No private configuration/password/cookie archive."
+  },
+  "offlineSnapshotAndReplay": {
+    "record": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/offline-replay.json",
+    "result": "passed",
+    "orderedCommitsReplayed": 5,
+    "sqlSnapshot": {
+      "sha256": "45361d7885aa514b356fa2515b0aadbb3d9e1f1ef7401bc2a6cb375c7cdf1f4e",
+      "bytes": 9997
+    },
+    "retainedApiSnapshotByteEqualToSqlSnapshot": true,
+    "mountedFiles": 15,
+    "fullSqlState": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/final-sql-full-state.json",
+    "fullMountBytes": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/final-mount-bytes.json"
+  },
+  "stopPolicy": {
+    "freshRecoveryAttempted": false,
+    "sourceRepairAttempted": false,
+    "undoAttempted": false,
+    "retryAttempted": false,
+    "normalOrMutantMatrixAttempted": false,
+    "activeGateId": null,
+    "browserCleanup": {
+      "browserPids": [
+        {
+          "pid": 246468,
+          "procPresent": false
+        },
+        {
+          "pid": 246636,
+          "procPresent": false
+        }
+      ],
+      "runnerPid": 243860,
+      "runnerCleanupErrors": [],
+      "runnerProcPresent": false
+    },
+    "fixtureUnchangedSinceRunnerFailure": true,
+    "rootOwnsLaterLogsStopAndCleanup": true
+  },
+  "primaryEvidence": {
+    "finding": "/tmp/canvas-arch02-3aacd7c-r01-run1/r01-unsafe-finding.json",
+    "comparison": "/tmp/canvas-arch02-3aacd7c-r01-run1/r01-race-comparison.json",
+    "heldBeforePeer": "/tmp/canvas-arch02-3aacd7c-r01-run1/r01-race-raw-held.json",
+    "peerBeforeRelease": "/tmp/canvas-arch02-3aacd7c-r01-run1/r01-before-release.json",
+    "finalNativePluginState": "/tmp/canvas-arch02-3aacd7c-r01-run1/r01-race-unsafe-observation-state.json",
+    "failureAuthority": "/tmp/canvas-arch02-3aacd7c-r01-run1/failure-authority.json",
+    "screenshots": [
+      "/tmp/canvas-arch02-3aacd7c-r01-run1/failure-alice.png",
+      "/tmp/canvas-arch02-3aacd7c-r01-run1/failure-bob.png"
+    ]
+  },
+  "errors": {
+    "browserErrors": [],
+    "captureErrors": [],
+    "cleanupErrors": []
+  },
+  "qualificationBoundary": {
+    "normalGroupsQualified": [],
+    "mutantsQualified": [],
+    "scratchQualified": [],
+    "architectureProofsVerified": [],
+    "productReleaseGatesPassed": [],
+    "unchangedRequiredMatrix": {
+      "normal": 17,
+      "actualMutants": 9,
+      "externalScratch": 2
+    },
+    "liveAcceptance": "E2B/Anthropic/OpenAI remain BLOCKED; no provider keys/calls or unrelated resources used."
+  },
+  "providerAttributionLimit": "Installed curated TypeScript extension/runtime and real tsserver processes are retained; provider RPC handle/ID is not exposed by this gate.",
+  "secretsReview": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/secret-safe-evidence-review.json",
+  "manifest": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/manifest.json",
+  "fixtureRelease": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/fixture-release.json"
+}

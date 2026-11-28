@@ -1,0 +1,83 @@
+{
+  "gate": {
+    "id": "gate-5d06dd02-4861-4f49-bcc3-56ca1c88f68f",
+    "kind": "workspace-edit-admission",
+    "mode": "pause",
+    "state": "released",
+    "payload": {
+      "fileIds": [
+        "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+        "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+      ],
+      "sourceRevision": {
+        "id": "2ec529ec-eff9-4fe8-8438-d8b3f7d39c4c",
+        "scope": {
+          "tenantId": "t-arch02-50935ca74d",
+          "roomId": "r-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 3,
+        "writerEpoch": 1
+      },
+      "stage": "SourceBulkEditService.before-source-admission",
+      "edits": [
+        {
+          "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+          "versionId": null,
+          "range": {
+            "startLineNumber": 1,
+            "startColumn": 17,
+            "endLineNumber": 1,
+            "endColumn": 44
+          },
+          "text": "qRenameRaced_41620d939ee2",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "modelId": "$model6",
+          "modelVersion": 2
+        },
+        {
+          "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+          "versionId": null,
+          "range": {
+            "startLineNumber": 1,
+            "startColumn": 10,
+            "endLineNumber": 1,
+            "endColumn": 37
+          },
+          "text": "qRenameRaced_41620d939ee2",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "modelId": "$model8",
+          "modelVersion": 2
+        },
+        {
+          "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+          "versionId": null,
+          "range": {
+            "startLineNumber": 2,
+            "startColumn": 40,
+            "endLineNumber": 2,
+            "endColumn": 67
+          },
+          "text": "qRenameRaced_41620d939ee2",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "modelId": "$model8",
+          "modelVersion": 2
+        }
+      ]
+    },
+    "outcome": {
+      "status": "returned",
+      "isApplied": true,
+      "sourceRevision": {
+        "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+        "scope": {
+          "tenantId": "t-arch02-50935ca74d",
+          "roomId": "r-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 5,
+        "writerEpoch": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@canvas/source-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "peerDependencies": { "@canvas/contracts": "0.1.0", "yjs": "13.6.33" },
+  "devDependencies": { "@canvas/contracts": "file:../contracts", "yjs": "13.6.33" },
+  "engines": { "node": ">=24 <25" }
+}

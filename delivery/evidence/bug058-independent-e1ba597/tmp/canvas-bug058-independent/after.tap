@@ -1,0 +1,33 @@
+✔ ordinary public text conversion retains its exact range/text and undefined-EOL shape (1.232002ms)
+✔ public standalone EOL 1 survives both converters and guarded history (5.444707ms)
+✔ public EOL 1 plus same file text rejects the entire intent (1.14511ms)
+✔ public EOL 1 plus different file text rejects the entire intent (0.735972ms)
+✔ public standalone EOL 2 survives both converters and guarded history (0.613477ms)
+✔ public EOL 2 plus same file text rejects the entire intent (0.715882ms)
+✔ public EOL 2 plus different file text rejects the entire intent (0.810334ms)
+✔ public EOL 1 plus delete rejects before upload/append (1.001894ms)
+✔ public EOL 1 plus rename rejects before upload/append (0.982895ms)
+✔ public EOL 1 plus create rejects before upload/append (1.589342ms)
+✔ public EOL 1 plus delete-and-create rejects before upload/append (1.095135ms)
+✔ public EOL 2 plus delete rejects before upload/append (0.862673ms)
+✔ public EOL 2 plus rename rejects before upload/append (0.855293ms)
+✔ public EOL 2 plus create rejects before upload/append (1.010938ms)
+✔ public EOL 2 plus delete-and-create rejects before upload/append (0.892348ms)
+✔ one public TextEdit carrying both replacement text and EOL 1 rejects atomically (1.038579ms)
+✔ one public TextEdit carrying both replacement text and EOL 2 rejects atomically (0.97953ms)
+✔ invalid public EOL 0 rejects before any RPC/submission (1.190649ms)
+✔ invalid public EOL 3 rejects before any RPC/submission (0.473265ms)
+✔ invalid public EOL -1 rejects before any RPC/submission (0.435928ms)
+✔ invalid public EOL NaN rejects before any RPC/submission (0.52305ms)
+✔ invalid public EOL Infinity rejects before any RPC/submission (0.516721ms)
+✔ invalid public EOL null rejects before any RPC/submission (0.403941ms)
+✔ invalid public EOL false rejects before any RPC/submission (0.386434ms)
+✔ ordinary public text-only edit still reaches one source submission (1.186202ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.956732

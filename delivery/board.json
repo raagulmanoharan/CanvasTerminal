@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 85,
+  "revision": 86,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T00:56:20.938647+00:00",
+    "updatedAt": "2026-11-28T01:00:34.509815+00:00",
     "releaseState": "not_ready",
-    "summary": "Seven foundation and routing increments accepted. Patch-v2 contracts pass independent review and compiler verification. Real collaborative editing remains in repair after compound-edit partial application. Live E2B/Claude/Codex acceptance stays deferred.",
+    "summary": "Seven foundation and routing increments accepted. Compound-edit repair passes independent components; two native version-conversion gaps are confirmed and under repair. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -587,7 +587,9 @@
         "EV-ARCH02-native-8e69742-run3",
         "EV-BUG055-native-after-3923f69",
         "EV-BUG056-native-after-3923f69",
-        "EV-BUG059-preparation-dc4da2b"
+        "EV-BUG059-preparation-dc4da2b",
+        "EV-BUG058-component-e1ba597",
+        "EV-BUG060-version-loss-before-e1ba597"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -622,7 +624,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Repair BUG-058 at the pinned public WorkspaceEdit converter boundary, independently review the bounded change, then build a fresh exact candidate and rerun all 17 baseline groups, nine actual negative controls and two scratch regressions. Resolve adjacent inspected version-field risk before the next image build. Live providers stay deferred.",
+      "nextAction": "Finish separately committed BUG-060 version mappings and the guarded pause-only native admission proof seam. Independently verify both converter repairs and the strengthened runner, then build and run the complete 17/9/2 matrix. No dependent architecture implementation or live provider tests.",
       "contributors": [
         "F",
         "I"
@@ -4351,7 +4353,8 @@
         "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-stop-8e69742-run3.txt"
       ],
       "evidence": [
-        "EV-ARCH02-native-8e69742-run3"
+        "EV-ARCH02-native-8e69742-run3",
+        "EV-BUG058-component-e1ba597"
       ],
       "blocks": [
         "ARCH-02"
@@ -4398,6 +4401,38 @@
       "fixCommit": null,
       "verification": null,
       "candidateRunnerSha256": "dc4da2bb6364bc5c9416a5273d5055af1078d792e414c2cff935f5152a861d80"
+    },
+    {
+      "id": "BUG-060",
+      "title": "Public WorkspaceEdit loses document-version guards at two conversion boundaries",
+      "owner": "I",
+      "severity": "S1",
+      "status": "open",
+      "affectedCommit": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+      "sourceUncommitted": false,
+      "environment": "Actual pinned plugin public classes, native conversion, ResourceEdit and SourceBulkAdapter. RPC/source effects are controlled; no native browser or durable service commit claimed.",
+      "reproductionSteps": [
+        "Capture an edit through actual TextEditorsExtImpl using EditorsAndDocumentsExtImpl, advance the controlled native/source file version and prefix, then apply through native conversion and the actual source adapter.",
+        "Isolate public wrapper access and frontend field mapping with the same seven assertions; either correction alone leaves stale admission."
+      ],
+      "expected": "Carry the actual known document version through the DTO into ResourceTextEdit.versionId so stale ranges reject before semantic dispatch. Preserve optional versions for real provider callers that omit the document manager.",
+      "observed": "fromWorkspaceEdit reads doc.version although the real manager returns DocumentDataExt with document.version. Separately toMonacoWorkspaceEdit drops a supplied modelVersionId. Adapter checks only defined versionId; freshly sampled source versions cannot recover the lost native guard. Baseline admits the stale edit with source precondition2; private preview overwrites peer text. Both causal mappings are required. Five caller sites audited: two manager paths share the wrapper and three provider paths omit it.",
+      "failureArtifacts": [
+        "delivery/evidence/bug060-version-loss-before/archive-index.json",
+        "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/artifact-manifest.json",
+        "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/review.json",
+        "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/runner-clarification-manifest.json",
+        "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/runner-clarification.json"
+      ],
+      "evidence": [
+        "EV-BUG060-version-loss-before-e1ba597"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-060",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -16638,6 +16673,82 @@
           "sha256": "1db34a685704870a2d7747f97e34fc95c6ee3c5709ac42a0a661079742a646b9"
         }
       ]
+    },
+    {
+      "id": "EV-BUG058-component-e1ba597",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-058"
+      ],
+      "command": "Independent exact pinned-source reconstruction, installed postimage verification and unchanged actual public-class before/after component run.",
+      "environment": "Real public WorkspaceEdit/TextEditors classes, converters, ResourceEdit and SourceBulkAdapter with controlled RPC/source-effect observers. Before2/25 exit1; after25/25 exit0. All32 postimages match, prior30 unchanged. Ignored empty-output attempt retained with no credit. No browser/service/native afterpass or gate.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug058-independent-e1ba597/archive-index.json",
+          "sha256": "0384dcbc1986c2cf392e0450fbc11c15f033b448b9a0a36f38003f87eb487889"
+        },
+        {
+          "path": "delivery/evidence/bug058-independent-e1ba597/tmp/canvas-bug058-independent/artifact-manifest.json",
+          "sha256": "d92cfebf79b3afc358783f8636105a88f9077d379acfce968d4e50b77741ffcb"
+        },
+        {
+          "path": "delivery/evidence/bug058-independent-e1ba597/tmp/canvas-bug058-independent/review.json",
+          "sha256": "49fcde1d868c06cf2e91372f18c3469787468b24e45dc68af822699b95731339"
+        }
+      ],
+      "bugId": "BUG-058"
+    },
+    {
+      "id": "EV-BUG060-version-loss-before-e1ba597",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-060"
+      ],
+      "command": "Independent actual public API/converter/ResourceEdit/adapter seven-assertion probe plus private single- and double-mapping causal overlays.",
+      "environment": "Baseline4pass/3fail; either mapping alone5pass/2fail; both diagnostic mappings7pass. Actual adapter admits stale ranges to controlled semantic observer with freshly sampled source precondition2; isolated preview overwrites the peer prefix. Five caller sites audited. No real service, durable commit or browser reproduction. Original mistaken single-seam probe and unused tuple typo clarification retained.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug060-version-loss-before/archive-index.json",
+          "sha256": "c834f860a38f9d3b580faf83e1af9a7470e4dbd1cd03f21364efe166867d6d7a"
+        },
+        {
+          "path": "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/artifact-manifest.json",
+          "sha256": "dd7d7edced70d139897dd6576f080e018689365f41dc95f07bbbe50f6d24aabb"
+        },
+        {
+          "path": "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/review.json",
+          "sha256": "d1d008144ec62abdba658d072fcf8d072d374ba576b39f8d10d748bff64442e0"
+        },
+        {
+          "path": "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/runner-clarification-manifest.json",
+          "sha256": "6bbf0f7448b2eab51962951d95bddd745b9964b10df3ba3566c904d57127e123"
+        },
+        {
+          "path": "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/runner-clarification.json",
+          "sha256": "9284a4e6b9fcec1da5beb774737252f6669b9288278b73bf5733e8edaa87a7b4"
+        }
+      ],
+      "bugId": "BUG-060"
     }
   ],
   "history": [
@@ -17226,6 +17337,13 @@
       "action": "verifier_preparation_preserved",
       "cardId": "ARCH-02",
       "reason": "Record statically found BUG-059 and independently reviewed successor preparation, preserving prior request-changes. Native matrix remains unrun beyond recorded groups; no architecture gate advances."
+    },
+    {
+      "at": "2026-11-28T01:00:34.509815+00:00",
+      "actor": "L",
+      "action": "version_guard_defect_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Preserve independently passing BUG-058 component repair and exact two-seam BUG-060 before/causal evidence. Authorize bounded separate repair and real native capture/peer/reject/retry proof. No architecture gate advances."
     }
   ]
 }

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-058",
+  "role": "V",
+  "reviewer": "source_feasibility",
+  "candidate": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+  "baseline": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
+  "disposition": "Scoped source/component approval. The maintained EOL preservation repair passes unchanged actual-class regressions; real integrated native after-verification is still required.",
+  "problem": "The public TextEdit.newEol field was discarded before native source preflight. Q retained a real compound EOL+other-file-text operation committing only its text subset at head 26 on frozen 8e; reviewer did not operate that fixture.",
+  "repair": "Only new maintained native product changes are two pinned src/lib fromTextEdit replacements: VS Code LF1 maps native0, CRLF2 maps native1; unexpected non-undefined values throw before RPC. Undefined EOL leaves ordinary text conversion shape unchanged. Existing adapter preflight now sees the entire intent and can reject unsupported compounds before effect observers.",
+  "sourceReview": {
+    "newNativePatchFiles": 2,
+    "allInstalledPostimagesVerified": 32,
+    "previousManifestEntriesByteIdentical": 30,
+    "reconstructedFromAuditedOriginals": [
+      {
+        "path": "src/plugin/type-converters.ts",
+        "source": "/tmp/canvas-source-audit/theia-plugin-ext/package/src/plugin/type-converters.ts",
+        "beforeSha256": "6424444520668630ee8825e14ae27b7c5bf9e05283cd61e907c9d9c177a3365c",
+        "afterSha256": "7530cfe9092543777d05f115119b7ddb96b6320a3cc7b3709ba101cea25bfbb2"
+      },
+      {
+        "path": "lib/plugin/type-converters.js",
+        "source": "/tmp/canvas-source-audit/theia-plugin-ext/package/lib/plugin/type-converters.js",
+        "beforeSha256": "897c65ac70e4d50f26af4f947f8c886088ef27f6866e836117eff5d9b51fc871",
+        "afterSha256": "8c6a10d76aeb59c86469edcb0d4b446ffe2194bf6698cc17e3ad25b0761daa54"
+      }
+    ],
+    "bulkUnchangedSha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+    "sameTestBytesBeforeAfter": {
+      "path": "/tmp/canvas-bug058-independent/after/packages/theia-source/test/public-workspace-eol.test.mjs",
+      "sha256": "23c92172e18b1f321f71045ee6e07cdd537d3b834353e76d39d8b351c125bf15"
+    },
+    "testSha256": "23c92172e18b1f321f71045ee6e07cdd537d3b834353e76d39d8b351c125bf15"
+  },
+  "independentExecution": {
+    "before": {
+      "path": "/tmp/canvas-bug058-independent/before-command.json",
+      "sha256": "a696a84c852e914da37d2010f78ca9c2d301296715086ff1cccee002fb0a803b"
+    },
+    "after": {
+      "path": "/tmp/canvas-bug058-independent/after-command.json",
+      "sha256": "95518c06e3bccf43030fc985b28c9e8199553847eeba8b7f33da92ba05a13b7c"
+    },
+    "beforePassFailExit": [
+      2,
+      23,
+      1
+    ],
+    "afterPassFailExit": [
+      25,
+      0,
+      0
+    ],
+    "cases": "Both EOL enums standalone; same-file/other-file compounds; delete/rename/create/delete-create compounds; one TextEdit containing text plus EOL; invalid enums including null/false/nonfinite; unchanged ordinary text shape and one ordinary source submission."
+  },
+  "realComponentBoundary": "Actual public WorkspaceEdit/TextEdit classes, TextEditorsExtImpl, EditorsAndDocumentsExtImpl, exact extracted pinned frontend converter/main method, ResourceEdit, SourceBulkAdapter and Yjs. RPC serialization, current native version getter, source semantic/upload/history effects are controlled. No browser, HTTP, database, durability, runtime atomicity, providers or whole architecture gate tested.",
+  "authorEvidence": "Retained builder full 110-case/build records are source artifacts only; reviewer independently ran the bounded 25-case before/after suite, not the broad build or 110-case suite.",
+  "nonqualifyingAuthorAttempt": {
+    "provenance": {
+      "path": "/tmp/canvas-bug058-independent/author-ignored-attempt/provenance.json",
+      "sha256": "f8b1fb92b96e47068979e5fbcc1e4acce79e701242d0c1f15b3d5eea62c4eea4"
+    },
+    "description": "Preserved ignored-path exact command/status JSON and zero-byte output from the author child-spawn attempt, plus direct TAP and import-failure record. Empty-output attempt receives no assertion credit."
+  },
+  "remainingBoundary": "Separate BUG-060 version loss is confirmed and remains unfixed in this candidate. This does not invalidate the EOL mapping regression, but a combined candidate should not be sent to new architecture acceptance until that separate disposition is handled.",
+  "setup": {
+    "path": "/tmp/canvas-bug058-independent/setup.json",
+    "sha256": "9ea32e9d171b49deac0951cd7c2edb1a205976765e3fff95a92676647163f762"
+  },
+  "postcheck": {
+    "path": "/tmp/canvas-bug058-independent/postcheck.json",
+    "sha256": "87f873db0f11ecc92c750d63750a2d654d394da7814b4457c8b07ebbe78107e2"
+  },
+  "privatePackageVerification": {
+    "path": "/tmp/canvas-workspace-version-review/private-package-verification.json",
+    "sha256": "eb0887b46ba54c921191b2cca4f587983f7bbe1f5de186ada390cd8bb3f254cf"
+  },
+  "sourceInventory": {
+    "path": "/tmp/canvas-workspace-version-review/source-inventory.json",
+    "sha256": "a4dac80da867fc6e19156dcfa0071e1ea005fe802cbe96dd21b65a7e1ac5ea01"
+  },
+  "trackedState": "Candidate clean before and after; all installed 32 patch postimages unchanged after reviewer tests."
+}

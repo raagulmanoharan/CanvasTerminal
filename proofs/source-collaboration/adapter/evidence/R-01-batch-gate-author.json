@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "risk": "R-01",
+  "author": "I",
+  "classification": "private proof instrumentation extension only; provider freshness remains unproved",
+  "beforeCommit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+  "candidateSourceUncommitted": true,
+  "interface": {
+    "kind": "workspace-edit-admission",
+    "mode": "pause only",
+    "arm": "Omit fileId to select a canonical ResourceTextEdit batch spanning at least two existing FileIds; explicit-fileId behavior remains single-file only.",
+    "payload": "{fileIds,sourceRevision,stage,edits:[{uri,fileId,versionId,range,text,eol?,modelId,modelVersion}]}",
+    "identity": "FileIds are in actual first-appearance order. Each edit uses its real existing file/native binding. No representative top-level fileId/modelId/modelVersion is invented; absent versions remain null observations and undefined in the original request.",
+    "matching": "Both arm orders and both request orders are covered. Exact scope matching prevents a batch arm consuming a single-file request or an explicit-file arm consuming a multi-file request.",
+    "outcome": "Existing actual returned/rejected result/error outcome and original dispatch identity are unchanged."
+  },
+  "checks": {
+    "focused": {
+      "command": "node --test --test-isolation=none packages/theia-source/test/workspace-admission-gate.test.mjs",
+      "passed": 28,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "packed": {
+      "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+      "passed": 149,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build --prefix apps/theia",
+      "exitCode": 0,
+      "yjs": [
+        "node_modules/yjs/dist/yjs.mjs"
+      ],
+      "monacoRoots": [
+        "node_modules/"
+      ]
+    },
+    "patches": {
+      "verified": 34,
+      "manifestUnchanged": true
+    }
+  },
+  "priorEvidence": {
+    "path": "BUG-060-gate-author.json",
+    "sha256": "d12f6efbdd497351e4de2a37df0fb6f1a219a328b32938e6b8616fc9ff53cef2",
+    "allOriginalArtifactHashesUnchanged": true,
+    "note": "Original15-case output is retained. The old undefined-FileId arm rejection assertion is intentionally revised by this separate diagnostic interface extension; all explicit-file scenarios remain."
+  },
+  "boundary": "Exact service/gate classes and real ResourceEdit/source adapter/Yjs; controlled native model/source-effect inputs. This adds no source-version guard and does not establish a native provider bug, durable result or architecture gate. Native F2/provider diagnostic remains independent.",
+  "hashes": {
+    "src/browser/frontend-module.js": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
+    "src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+    "test/workspace-admission-gate.test.mjs": "960a80e8332a5b1db021d44955de1d1df74754fcb8b985e13fc59936dee195ea",
+    "patches/manifest.json": "4ee410e8d7ae834b6df010c84208e95fef99c49e3584229f133e739540598842",
+    "src/browser/bulk.js": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+  },
+  "artifacts": {
+    "R-01-batch-gate-tests.tap": "ecd8dc443e70df157f623e87602176c7bef743f484e951753505aa656ff182d4",
+    "R-01-batch-gate-packed.tap": "26511c36938096d0d80ac59573b5771a5c66d75b3d05f34261abc35d2612fb43",
+    "R-01-batch-gate-build.txt": "0075dc5526dd7e38393584ccc8e778d5eed2e7e5133b67d5b0678c96c731bf38"
+  }
+}

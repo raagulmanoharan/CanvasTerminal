@@ -112,12 +112,74 @@ for (const scenario of ['noncanonical', 'source-disabled']) test(`${scenario} ke
   try { const result = f.service.apply(edits, options); assert.equal(result, f.service.fallback.result); assert.equal(f.service.fallback.input, edits); assert.equal(f.service.fallback.options, options); assert.equal(f.calls.length, 0); assert.equal(f.entry(id).state, 'armed'); }
   finally { f.close(); }
 });
-test('admission gate requires enabled instrumentation, explicit FileId and pause mode', () => {
+test('admission gate requires enabled instrumentation, valid optional FileId and pause mode', () => {
   const f = fixture();
   try {
-    for (const fileId of [undefined, null, '', '  ', 7]) assert.throws(() => f.controls.arm({ kind, fileId }), /FileId/);
+    for (const fileId of [null, '', '  ', 7]) assert.throws(() => f.controls.arm({ kind, fileId }), /FileId/);
     assert.throws(() => f.controls.arm({ kind, fileId: 'file-a', mode: 'fail' }), /only be paused/);
     f.session.configuration.proofInstrumentation = false; assert.throws(() => f.arm(), /disabled/);
     assert.equal(f.controls.entries.size, 0);
   } finally { f.close(); }
+});
+
+test('whole-batch observation retains actual per-file identities and unchanged dispatch', async () => {
+  const f = fixture(), id = f.controls.arm({ kind, mode: 'pause' }), edits = [textEdit(b), new ResourceTextEdit(a, textEdit().textEdit)], options = { label: 'provider-batch' };
+  try {
+    const pending = f.service.apply(edits, options), entry = f.entry(id);
+    assert.equal(entry.state, 'reached'); assert.equal(f.calls.length, 0);
+    assert.deepEqual(entry.payload, { fileIds: ['file-b', 'file-a'], sourceRevision: f.session.revision, stage: 'SourceBulkEditService.before-source-admission',
+      edits: [
+        { uri: b.toString(), fileId: 'file-b', versionId: 7, range: edits[0].textEdit.range, text: 'LOCAL\n', modelId: 'native-b', modelVersion: 7 },
+        { uri: a.toString(), fileId: 'file-a', versionId: null, range: edits[1].textEdit.range, text: 'LOCAL\n', modelId: 'native-a', modelVersion: 7 },
+      ] });
+    for (const field of ['fileId', 'modelId', 'modelVersion']) assert.equal(Object.hasOwn(entry.payload, field), false);
+    entry.payload.edits[0].range.startLineNumber = 999; entry.payload.sourceRevision.sequence = 999;
+    assert.equal(edits[0].textEdit.range.startLineNumber, 1); assert.equal(f.session.revision.sequence, 0);
+    f.controls.release(id); const result = await pending;
+    assert.equal(result, f.calls[0].result); assert.equal(result.isApplied, true); assert.equal(f.calls[0].input, edits); assert.equal(f.calls[0].options, options);
+    assert.equal(f.effects.length, 1); assert.deepEqual(f.effects[0].preconditions, [{ fileId: 'file-b', expectedVersion: 1 }, { fileId: 'file-a', expectedVersion: 1 }]);
+    assert.equal(f.calls[0].input[1].versionId, undefined); assert.deepEqual(f.entry(id).outcome, { status: 'returned', isApplied: true, sourceRevision: f.session.revision });
+  } finally { f.close(); }
+});
+test('real native multi-file conversion precedes the batch gate and original stale errors propagate', async () => {
+  const f = fixture(), id = f.controls.arm({ kind }), input = { edits: [a, b].map(resource => ({ resource, versionId: 7, textEdit: textEdit(resource).textEdit })) };
+  try {
+    const pending = f.service.apply(input, {}); assert.deepEqual(f.entry(id).payload.fileIds, ['file-a', 'file-b']); f.advance(); f.controls.release(id);
+    let caught; await assert.rejects(pending, error => { caught = error; return error.code === 'stale_source'; });
+    assert.equal(caught, f.errors[0]); assert.equal(f.calls[0].input.every(edit => edit instanceof ResourceTextEdit), true); assert.deepEqual(f.effects, []);
+    assert.equal(f.entry(id).outcome.code, 'stale_source'); assert.equal(f.entry(id).outcome.message, caught.message);
+  } finally { f.close(); }
+});
+for (const armOrder of ['batch-first', 'single-first']) for (const requestOrder of ['batch-first', 'single-first']) test(`gate scopes remain separate with ${armOrder} arming and ${requestOrder} requests`, async () => {
+  const f = fixture();
+  try {
+    let batchId, singleId;
+    if (armOrder === 'batch-first') { batchId = f.controls.arm({ kind }); singleId = f.arm(); }
+    else { singleId = f.arm(); batchId = f.controls.arm({ kind }); }
+    const firstId = requestOrder === 'batch-first' ? batchId : singleId, secondId = requestOrder === 'batch-first' ? singleId : batchId;
+    const first = f.service.apply(requestOrder === 'batch-first' ? [textEdit(), textEdit(b)] : [textEdit()], {});
+    assert.equal(f.entry(firstId).state, 'reached'); assert.equal(f.entry(secondId).state, 'armed'); f.controls.release(firstId); await first;
+    const second = f.service.apply(requestOrder === 'batch-first' ? [textEdit()] : [textEdit(), textEdit(b)], {});
+    assert.equal(f.entry(secondId).state, 'reached'); assert.equal(f.entry(firstId).state, 'released'); f.controls.release(secondId); await second;
+  } finally { f.close(); }
+});
+test('an unarmed multi-file request preserves immediate adapter dispatch', async () => {
+  const f = fixture(), edits = [textEdit(), textEdit(b)], options = {};
+  try { const result = f.service.apply(edits, options); assert.equal(result, f.calls[0].promise); assert.equal(f.calls[0].input, edits); assert.equal(f.calls[0].options, options); assert.equal((await result).isApplied, true); assert.equal(f.controls.trace.length, 0); }
+  finally { f.close(); }
+});
+for (const scenario of ['single-file', 'structural', 'mixed-external', 'missing-file', 'disabled']) test(`whole-batch arm leaves ${scenario} dispatch unchanged`, async () => {
+  const f = fixture(), id = f.controls.arm({ kind });
+  const edits = scenario === 'single-file' ? [textEdit()] : scenario === 'structural' ? [new ResourceFileEdit(a, c), textEdit(b)] : scenario === 'mixed-external' ? [textEdit(), textEdit(external)] : scenario === 'missing-file' ? [textEdit(), textEdit(c)] : [textEdit(), textEdit(b)];
+  if (scenario === 'disabled') f.session.configuration.proofInstrumentation = false;
+  try {
+    const result = f.service.apply(edits, {}); assert.equal(result, f.calls[0].promise); assert.equal(f.calls[0].input, edits);
+    if (['mixed-external', 'missing-file'].includes(scenario)) await assert.rejects(result, error => error.code === 'unsupported_writer'); else assert.equal((await result).isApplied, true);
+    assert.equal(f.entry(id).state, 'armed'); assert.equal(f.controls.trace.length, 0);
+  } finally { f.close(); }
+});
+test('whole-batch arm still denies fail mode and private-disabled use', () => {
+  const f = fixture();
+  try { assert.throws(() => f.controls.arm({ kind, mode: 'fail' }), /only be paused/); f.session.configuration.proofInstrumentation = false; assert.throws(() => f.controls.arm({ kind }), /disabled/); assert.equal(f.controls.entries.size, 0); }
+  finally { f.close(); }
 });

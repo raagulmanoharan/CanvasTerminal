@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,subprocess,json,hashlib; root=pathlib.Path(\"/tmp/canvas-bug061-design-v1-independent-review\"); repo=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration\"); source=[\"AGENTS.md\",\"packages/theia-source/src/browser/model.js\",\"packages/theia-source/src/browser/history.js\",\"packages/theia-source/src/browser/session.js\",\"packages/theia-source/src/browser/publication.js\",\"packages/theia-source/src/browser/bulk.js\",\"packages/theia-source/src/browser/frontend-module.js\"]; native=[\"esm/vs/editor/contrib/rename/browser/rename.js\",\"esm/vs/editor/contrib/codeAction/browser/codeAction.js\",\"esm/vs/editor/contrib/codeAction/common/types.js\",\"esm/vs/editor/browser/services/bulkEditService.js\"]; rows=[]\nfor i,p in enumerate(source):\n data=(repo/p).read_bytes();r=subprocess.run([\"git\",\"-C\",str(repo),\"show\",\"532e91a33765b71cfa5955fb3b8dc8029b441afc:\"+p],capture_output=True);(root/f\"source-{i:02d}.txt\").write_bytes(data);rows.append({\"path\":p,\"sha256\":hashlib.sha256(data).hexdigest(),\"bytes\":len(data),\"gitActualExitCode\":r.returncode,\"matchesGit532\":data==r.stdout});assert r.returncode==0 and data==r.stdout\nfor i,p in enumerate(native):\n data=(repo/\"apps/theia/node_modules/@theia/monaco-editor-core\"/p).read_bytes();(root/f\"native-{i:02d}.txt\").write_bytes(data);rows.append({\"path\":\"@theia/monaco-editor-core/\"+p,\"sha256\":hashlib.sha256(data).hexdigest(),\"bytes\":len(data)})\npackage=json.loads((repo/\"apps/theia/node_modules/@theia/monaco-editor-core/package.json\").read_text());out={\"nativePackage\":{\"name\":package[\"name\"],\"version\":package[\"version\"]},\"rows\":rows};(root/\"source-identity.json\").write_text(json.dumps(out,indent=2)+\"\\n\");print(json.dumps(out,indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:09:53.377885+00:00",
+  "completed_at": "2026-11-28T03:09:53.412053+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "13-stdout.txt",
+  "stderr_file": "13-stderr.txt"
+}

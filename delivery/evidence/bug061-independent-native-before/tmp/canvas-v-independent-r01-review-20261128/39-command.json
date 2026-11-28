@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json; p=pathlib.Path(\"/tmp/canvas-arch02-3aacd7c-r01-q-evidence\"); names=[\"manifest.json\",\"final-sql-full-state.json\",\"final-mount-bytes.json\",\"offline-replay.json\",\"fixture-release.json\",\"secret-safe-evidence-review.json\"]; out=[]\nfor n in names:\n d=json.loads((p/n).read_text());o={\"name\":n,\"keys\":list(d) if isinstance(d,dict) else None,\"type\":type(d).__name__}\n if n in [\"offline-replay.json\",\"fixture-release.json\",\"secret-safe-evidence-review.json\"]:o[\"content\"]=d\n else:o[\"shape\"]={k:{\"type\":type(v).__name__,\"length\":len(v) if isinstance(v,(str,list,dict)) else None} for k,v in d.items()};o[\"sampleKeys\"]={k:(list(v[0]) if v and isinstance(v[0],dict) else None) for k,v in d.items() if isinstance(v,list)}\n out.append(o)\nprint(json.dumps(out,indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:01:49.288868+00:00",
+  "completed_at": "2026-11-28T03:01:49.304919+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "39-stdout.txt",
+  "stderr_file": "39-stderr.txt"
+}

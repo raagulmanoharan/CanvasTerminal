@@ -1,0 +1,58 @@
+{
+  "independentlyReconstructedIntendedMatchesQ": true,
+  "actualMatchesIndependentCounterfactual": true,
+  "actualMatchesIndependentIntended": false,
+  "selectedStaleRangesAfterPeer": {
+    "src/qa-r01-41620d939ee2-definition.ts": [
+      "qRenameCurrent_41620d939ee2"
+    ],
+    "src/qa-r01-41620d939ee2-consumer.ts": [
+      "ER_41620d939ee2_PPPPPPPPPPP",
+      "from \"./qa-r01-41620d939ee2"
+    ]
+  },
+  "gateBasisSequence": 3,
+  "gateActualVersionIds": [
+    null,
+    null,
+    null
+  ],
+  "gateActualModelVersions": [
+    2,
+    2,
+    2
+  ],
+  "rawRequestPreconditions": [
+    {
+      "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+      "expectedVersion": 2
+    },
+    {
+      "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+      "expectedVersion": 3
+    }
+  ],
+  "committedHead": 5,
+  "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+  "receiptDurability": "committed",
+  "byteObservations": {
+    "src/qa-r01-41620d939ee2-definition.ts": {
+      "actualSha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+      "sqlBlobSha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+      "sourceMountSha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+      "theiaMountSha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+      "intendedSha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+      "actualBytes": 89,
+      "intendedBytes": 89
+    },
+    "src/qa-r01-41620d939ee2-consumer.ts": {
+      "actualSha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+      "sqlBlobSha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+      "sourceMountSha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+      "theiaMountSha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+      "intendedSha256": "7749044dfd8fa64d0e0106c6855a83a2dc8f410359f63c79310a1c47734d5116",
+      "actualBytes": 430,
+      "intendedBytes": 430
+    }
+  }
+}

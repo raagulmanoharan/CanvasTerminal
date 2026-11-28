@@ -1,0 +1,156 @@
+{
+  "resultKeys": [
+    "manifest",
+    "results",
+    "images",
+    "completed"
+  ],
+  "resultSummary": {
+    "results": [
+      {
+        "role": "source",
+        "dockerfile": {
+          "source": "services/source/Dockerfile",
+          "used": "services/source/Dockerfile",
+          "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129",
+          "ignoreSha256": "8843559f22f679383f61934fadf09bb48220377fe9b78082788bb1d7da741f57",
+          "sessionTrust": true
+        },
+        "command": [
+          "docker",
+          "build",
+          "--progress=plain",
+          "--platform",
+          "linux/amd64",
+          "-t",
+          "canvas-arch02-source:local",
+          "--label",
+          "org.canvas-ide.proof=ARCH-02",
+          "--label",
+          "org.canvas-ide.source-revision=3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "--label",
+          "org.canvas-ide.source-uncommitted=false",
+          "--label",
+          "org.canvas-ide.source-context-sha256=2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+          "--label",
+          "org.canvas-ide.proof.role=source",
+          "--secret",
+          "id=npm_ca,src=/usr/local/share/ca-certificates/environment-proxy-ca.crt",
+          "-f",
+          "services/source/Dockerfile",
+          "/tmp/canvas-arch02-build-cgX3kT"
+        ],
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "signal": null,
+        "finishedAt": "2026-11-28T01:29:33.038Z"
+      },
+      {
+        "role": "theia",
+        "dockerfile": {
+          "source": "apps/theia/Dockerfile",
+          "used": "Dockerfile.theia.session",
+          "sha256": "cb7b490e74739d47a12f8ad8bc50b068de489ae00cfe7431aec6ec146c2d9744",
+          "ignoreSha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205",
+          "sessionTrust": true
+        },
+        "command": [
+          "docker",
+          "build",
+          "--progress=plain",
+          "--platform",
+          "linux/amd64",
+          "-t",
+          "canvas-arch02-theia:local",
+          "--label",
+          "org.canvas-ide.proof=ARCH-02",
+          "--label",
+          "org.canvas-ide.source-revision=3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "--label",
+          "org.canvas-ide.source-uncommitted=false",
+          "--label",
+          "org.canvas-ide.source-context-sha256=2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+          "--label",
+          "org.canvas-ide.proof.role=theia",
+          "--secret",
+          "id=proxy_ca,src=/usr/local/share/ca-certificates/environment-proxy-ca.crt",
+          "--secret",
+          "id=combined_ca,src=/etc/ssl/certs/ca-certificates.crt",
+          "-f",
+          "Dockerfile.theia.session",
+          "/tmp/canvas-arch02-build-cgX3kT"
+        ],
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "signal": null,
+        "finishedAt": "2026-11-28T01:30:35.089Z"
+      },
+      {
+        "role": "gateway",
+        "dockerfile": {
+          "source": "proofs/source-collaboration/gateway/Dockerfile",
+          "used": "Dockerfile.gateway.session",
+          "sha256": "0c5d331a609a5d304d9138bef50c7d712961a8e127f9acee6a3516ad418f1264",
+          "ignoreSha256": null,
+          "sessionTrust": true
+        },
+        "command": [
+          "docker",
+          "build",
+          "--progress=plain",
+          "--platform",
+          "linux/amd64",
+          "-t",
+          "canvas-arch02-gateway:local",
+          "--label",
+          "org.canvas-ide.proof=ARCH-02",
+          "--label",
+          "org.canvas-ide.source-revision=3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "--label",
+          "org.canvas-ide.source-uncommitted=false",
+          "--label",
+          "org.canvas-ide.source-context-sha256=2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+          "--label",
+          "org.canvas-ide.proof.role=gateway",
+          "--secret",
+          "id=proxy_ca,src=/usr/local/share/ca-certificates/environment-proxy-ca.crt",
+          "--secret",
+          "id=combined_ca,src=/etc/ssl/certs/ca-certificates.crt",
+          "-f",
+          "Dockerfile.gateway.session",
+          "/tmp/canvas-arch02-build-cgX3kT"
+        ],
+        "exitCode": 0,
+        "rawExitCode": 0,
+        "signal": null,
+        "finishedAt": "2026-11-28T01:30:41.173Z"
+      }
+    ],
+    "images": {
+      "source": {
+        "id": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+        "tag": "canvas-arch02-source:local"
+      },
+      "theia": {
+        "id": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+        "tag": "canvas-arch02-theia:local"
+      },
+      "gateway": {
+        "id": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+        "tag": "canvas-arch02-gateway:local"
+      }
+    },
+    "completed": true
+  },
+  "manifestSummary": {
+    "proof": "ARCH-02",
+    "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+    "sourceUncommitted": false,
+    "sourceMode": "Exact captured Git commit archive",
+    "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+    "buildRunnerSha256": "195392f78f9e3490446cd77deeb0bea91b1c3cb222335c7408744220761f6f1a",
+    "files": {
+      "count": 225
+    }
+  }
+}

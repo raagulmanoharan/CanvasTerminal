@@ -1,0 +1,202 @@
+{
+  "kind": "retained_input_integrity_check",
+  "runtimeExecuted": false,
+  "checks": [
+    {
+      "name": "retained manifest canvas-r01-runner-review",
+      "passed": true,
+      "entries": 118,
+      "manifestPath": "/tmp/canvas-r01-runner-review/manifest.json",
+      "manifestSha256": "4f310631bb9e4a8223abf25658b3966978734410d0529f496474044d360e8277",
+      "details": "canvas-r01-runner-review-manifest-check.json"
+    },
+    {
+      "name": "retained manifest canvas-arch02-R01-preparation",
+      "passed": true,
+      "entries": 28,
+      "manifestPath": "/tmp/canvas-arch02-R01-preparation/runner-manifest.json",
+      "manifestSha256": "d2e22828bef9079d934f9bd2eb737ca820e30f6c1351aeed8ea4e16ecf9c37de",
+      "details": "canvas-arch02-R01-preparation-manifest-check.json"
+    },
+    {
+      "name": "retained manifest canvas-arch02-composition-3aacd7c",
+      "passed": true,
+      "entries": 20,
+      "manifestPath": "/tmp/canvas-arch02-composition-3aacd7c/artifact-manifest.json",
+      "manifestSha256": "83ade901cd8ff31259b352daddcc5e8f28742c382b858e54ebad309927db99f1",
+      "details": "canvas-arch02-composition-3aacd7c-manifest-check.json"
+    },
+    {
+      "name": "build result exact manifest",
+      "passed": true,
+      "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+      "calculatedContextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+      "fileCount": 225,
+      "resultSha256": "88cf646a9ac010b84e186ff7759ed9a9ed5115bece76396c107e7b6627d01894",
+      "manifestSha256": "5ebe4b403181e40364d4e013e068f4adb12192c21aa621f60e65566936d1a55a"
+    },
+    {
+      "name": "build completed",
+      "passed": true,
+      "observed": [
+        {
+          "role": "source",
+          "exitCode": 0,
+          "rawExitCode": 0,
+          "signal": null,
+          "finishedAt": "2026-11-28T01:29:33.038Z"
+        },
+        {
+          "role": "theia",
+          "exitCode": 0,
+          "rawExitCode": 0,
+          "signal": null,
+          "finishedAt": "2026-11-28T01:30:35.089Z"
+        },
+        {
+          "role": "gateway",
+          "exitCode": 0,
+          "rawExitCode": 0,
+          "signal": null,
+          "finishedAt": "2026-11-28T01:30:41.173Z"
+        }
+      ],
+      "images": {
+        "source": {
+          "id": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+          "tag": "canvas-arch02-source:local"
+        },
+        "theia": {
+          "id": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+          "tag": "canvas-arch02-theia:local"
+        },
+        "gateway": {
+          "id": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+          "tag": "canvas-arch02-gateway:local"
+        }
+      }
+    },
+    {
+      "name": "used Dockerfile source",
+      "passed": true,
+      "path": "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c/Dockerfile.source.used",
+      "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+    },
+    {
+      "name": "used Dockerfile theia",
+      "passed": true,
+      "path": "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c/Dockerfile.theia.used",
+      "sha256": "cb7b490e74739d47a12f8ad8bc50b068de489ae00cfe7431aec6ec146c2d9744"
+    },
+    {
+      "name": "used Dockerfile gateway",
+      "passed": true,
+      "path": "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c/Dockerfile.gateway.used",
+      "sha256": "0c5d331a609a5d304d9138bef50c7d712961a8e127f9acee6a3516ad418f1264"
+    },
+    {
+      "name": "root build retained process record",
+      "passed": true,
+      "record": {
+        "command": [
+          "node",
+          "scripts/proofs/source-collaboration-build.mjs",
+          ".local/arch02-build-3aacd7c"
+        ],
+        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "startedAt": "2026-11-28T01:29:20.725473+00:00",
+        "finishedAt": "2026-11-28T01:30:41.198716+00:00",
+        "exitCode": 0,
+        "signal": null,
+        "log": "/tmp/canvas-arch02-build-3aacd7c.txt"
+      }
+    },
+    {
+      "name": "root startup retained process record",
+      "passed": true,
+      "record": {
+        "command": [
+          "node",
+          "scripts/proofs/source-collaboration.mjs",
+          "start",
+          "/workspace/canvas-ide-integration/.local/arch02-3aacd7c-r01/state.json"
+        ],
+        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "variant": "none",
+        "imageOverrides": {
+          "source": {
+            "id": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+            "tag": "canvas-arch02-source:local"
+          },
+          "theia": {
+            "id": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+            "tag": "canvas-arch02-theia:local"
+          },
+          "gateway": {
+            "id": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+            "tag": "canvas-arch02-gateway:local"
+          }
+        },
+        "startedAt": "2026-11-28T01:34:25.328691+00:00",
+        "finishedAt": "2026-11-28T01:35:14.951921+00:00",
+        "exitCode": 0,
+        "signal": null,
+        "log": "/tmp/canvas-arch02-start-3aacd7c-r01.txt"
+      }
+    },
+    {
+      "name": "exact reviewed source pins",
+      "passed": true,
+      "observations": [
+        {
+          "path": "packages/theia-source/src/browser/frontend-module.js",
+          "expectedSha256": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
+          "gitBlobSha256": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
+          "worktreeSha256": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
+          "actualExitCode": 0,
+          "passed": true
+        },
+        {
+          "path": "packages/theia-source/src/browser/proof-controls.js",
+          "expectedSha256": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+          "gitBlobSha256": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+          "worktreeSha256": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+          "actualExitCode": 0,
+          "passed": true
+        },
+        {
+          "path": "packages/theia-source/src/browser/bulk.js",
+          "expectedSha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+          "gitBlobSha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+          "worktreeSha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+          "actualExitCode": 0,
+          "passed": true
+        },
+        {
+          "path": "scripts/proofs/source-collaboration-build.mjs",
+          "expectedSha256": "195392f78f9e3490446cd77deeb0bea91b1c3cb222335c7408744220761f6f1a",
+          "gitBlobSha256": "195392f78f9e3490446cd77deeb0bea91b1c3cb222335c7408744220761f6f1a",
+          "worktreeSha256": "195392f78f9e3490446cd77deeb0bea91b1c3cb222335c7408744220761f6f1a",
+          "actualExitCode": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "root foundation retained result",
+      "passed": true,
+      "totals": {
+        "tests": 79,
+        "pass": 79,
+        "fail": 0
+      },
+      "resultPath": "/tmp/canvas-arch02-foundation-3aacd7c/result.json",
+      "resultSha256": "f486004cc917c501a21722011c522f904aa471391fc625c1a86cb4d72f33eb4b",
+      "logPath": "/tmp/canvas-arch02-foundation-3aacd7c/check.log",
+      "logSha256": "d86049aac905404b20f63120b3169cb6a335a3bb587713956450fc505e50bf8b",
+      "attribution": "Root execution; reviewer did not rerun"
+    }
+  ],
+  "pass": 12,
+  "fail": 0
+}

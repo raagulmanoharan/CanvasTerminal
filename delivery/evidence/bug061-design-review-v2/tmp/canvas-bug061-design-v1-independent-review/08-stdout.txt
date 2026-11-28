@@ -1,0 +1,31 @@
+    const revision = commit.receipt.revision;
+    if (revision.sequence <= this.sequence) return;
+    if (revision.sequence !== this.sequence + 1) throw new Error('Source sequence gap');
+    const prior = this.receipts.get(commit.receipt.operationId);
+    if (prior && !sameReceipt(prior, commit.receipt)) throw new Error('Operation appeared at multiple source revisions');
+    await this.validateState(revision.scope, commit.files, commit.manifestHash, commit.update, this.committed);
+    const before = this.files;
+    const next = new Map(commit.files.map(file => [file.id, file]));
+    const installLifecycle = await this.prepareLifecycle?.(before, next);
+    const activeBindings = [...this.bindings.values()].flatMap(set => [...set]).filter(binding => !binding.disposed && !this.draft);
+    const selections = new Map(activeBindings.map(binding => [binding, binding.selectionState()]));
+    const models = activeBindings.map(binding => binding.model.textEditorModel);
+    const record = this.pending.find(item => item.request.operationId === commit.receipt.operationId);
+    this.publication.install(revision.id, models, () => {
+      Y.applyUpdate(this.committed, commit.update, 'committed');
+      Y.applyUpdate(this.doc, commit.update, record ? this.localOrigin : 'committed');
+      this.files = next; this.revision = revision; this.sequence = revision.sequence;
+      this.receipts.set(commit.receipt.operationId, commit.receipt);
+      if (record) { record.status = 'committed'; record.resolve(commit.receipt); }
+      this.pending = this.pending.filter(item => item.status !== 'committed');
+      for (const [fileId, history] of this.histories) history.observeCommit(commit.receipt, before.get(fileId), next.get(fileId));
+      for (const set of this.bindings.values()) for (const binding of set) if (!binding.disposed) binding.install(selections.get(binding));
+      installLifecycle?.(selections);
+      if (record?.request.preconditions && record.fileIds.length > 1) for (const id of record.fileIds) this.history(id).barrier('Multi-file semantic undo is unsupported');
+      this.logicalFileEvents?.(before, next);
+    });
+    this.known.set(revision.sequence, await this.signature(commit));
+    this.heads.set(revision.sequence, { revision, manifestHash: commit.manifestHash });
+    await this.publication.completed();
+    await this.persist();
+    this.notify('commit', { sequence: revision.sequence, operationId: commit.receipt.operationId });

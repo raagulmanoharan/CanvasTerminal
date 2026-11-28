@@ -1,0 +1,73 @@
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/bulk.js:63:            paths.delete(oldPath); paths.set(newPath, file); file.path = newPath; affected.add(file.id);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:16:    notifyReadOnly() { const value = this.readOnly; if (value !== this.lastReadOnly) { this.lastReadOnly = value; session.publication.deferNotification(() => readOnlyEmitter.fire(value)); } },
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:38:    if (!this.binding.applying && !this.session.publication.depth) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:46:    if (!this.session?.publication.depth) return super.setDirty(value);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:50:    this.session.publication.deferNotification(() => this.onDirtyChangedEmitter.fire(undefined));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:57:        this.binding.lastSaveBarrier = this.session.pending.filter(record => record.fileIds.includes(this.fileId)).map(record => record.request.operationId);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:58:        this.setDirty(false); this.fireDidSaveModel(); await this.session.publication.settled(); return;
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:69:      await this.session.publication.settled();
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:101:    try { model.textEditorModel.setEOL(file.eol === 'crlf' ? 1 : 0); }
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:150:      this.model.textEditorModel.setEOL(file.eol === 'crlf' ? 1 : 0);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/model.js:155:      this.session.publication.deferNotification(() => {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/history.js:22:    if (this.busy) throw new SourceProtocolError('An undo/format action is pending', 'unsupported_writer');
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/history.js:28:      const entry = { kind: 'eol', before: file.eol, after: eol, beforeLineage: this.lineage, guard: file.eolRevision, pending: true };
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/history.js:31:        const receipt = await this.session.setEol(this.fileId, eol, file.eolRevision, id => this.owned.add(id));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/history.js:33:        entry.afterLineage = receipt.revision.id; entry.guard = receipt.revision.id; entry.pending = false;
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/history.js:43:    if (this.busy) throw new SourceProtocolError('A history action is pending', 'unsupported_writer');
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/history.js:64:        const receipt = await this.session.setEol(this.fileId, direction === 'undo' ? entry.before : entry.after, entry.guard, id => this.owned.add(id));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/history.js:83:        this.session.publication.install(`local-history:${record.request.operationId}`, bindings.map(binding => binding.model.textEditorModel), () => bindings.forEach(binding => binding.install(selections.get(binding))));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:11:import { PendingStore } from './pending-store.js';
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:20:  constructor(publication) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:22:    this.publication = publication; publication.session = this;
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:25:    this.files = new Map(); this.bindings = new Map(); this.histories = new Map();
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:26:    this.pending = []; this.pendingRendered = new Map(); this.receipts = new Map(); this.known = new Map(); this.heads = new Map(); this.buffered = new Map(); this.issued = new Map(); this.savedWatermarks = new Map();
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:47:  status() { return { enabled: this.enabled, initialized: this.initialized, online: this.online, scope: this.context?.scope, role: this.context?.role, revision: this.revision, pending: this.pending.map(p => ({ operationId: p.request.operationId, files: p.fileIds, status: p.status })), draft: this.draft ? { reason: this.draft.reason, files: Object.keys(this.draft.rendered) } : null, fault: this.failure?.message ?? null }; }
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:85:    this.files = new Map(snapshot.files.map(file => [file.id, file]));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:100:    for (const wire of stored?.pending ?? []) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:103:      const record = this.record(request); this.pending.push(record);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:104:      for (const op of request.operations) if (op.kind === 'edit') Y.applyUpdate(this.doc, op.update, 'restore-pending');
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:106:    if (stored?.pendingRendered !== undefined) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:107:      if (!stored.pendingRendered || typeof stored.pendingRendered !== 'object' || Array.isArray(stored.pendingRendered)) throw new Error('Invalid stored pending text');
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:108:      const pendingIds = new Set(this.pending.flatMap(record => record.fileIds));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:109:      for (const [id, text] of Object.entries(stored.pendingRendered)) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:110:        if (!pendingIds.has(id)) throw new Error('Stored pending text has no matching operation');
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:111:        validateLogicalText(text); this.pendingRendered.set(id, text);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:164:      if (candidate.store.pendingStructs || candidate.store.pendingDs) throw new Error('Unresolved source update');
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:166:      for (const file of files) if (file.encoding === 'utf8') {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:216:    const before = this.files;
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:222:    const record = this.pending.find(item => item.request.operationId === commit.receipt.operationId);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:223:    this.publication.install(revision.id, models, () => {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:226:      this.files = next; this.revision = revision; this.sequence = revision.sequence;
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:229:      this.pending = this.pending.filter(item => item.status !== 'committed');
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:238:    await this.publication.completed();
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:242:  fileForPath(path) { return [...this.files.values()].find(file => file.path === path); }
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:259:    const file = this.files.get(fileId);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:262:  dirty(fileId) { return Boolean(this.draft?.rendered[fileId] !== undefined) || this.pending.some(record => record.fileIds.includes(fileId)); }
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:266:    const record = { request, fileIds: [...new Set(request.operations.flatMap(op => op.kind === 'edit' ? op.fileIds : [op.fileId]))], ordinal: ++this.ordinal, status: 'pending', promise, resolve, reject };
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:274:    this.pending.push(record);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:276:    this.persist().then(() => { this.refreshDirty(); this.pump(); }).catch(error => this.fault(error, 'pending-storage'));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:277:    this.notify('pending', { operationId: record.request.operationId });
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:306:      while (this.pending.length && !this.draft && !this.failure) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:307:        const record = this.pending[0]; record.status = 'sending';
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:317:          this.pending = this.pending.filter(item => item !== record);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:345:        if (status.fault || status.draft || !status.online) reject(new SourceProtocolError('Source save has not completed; pending work is retained', 'storage_unavailable', true));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:351:  async flush() { await this.waitRecords([...this.pending]); await this.reconcile(); }
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:352:  async semantic(operations, preconditions, fileIds) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:355:    await this.reconcile(); await this.publication.settled();
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:358:  async setEol(fileId, eol, guard, ownedIdCallback) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:360:    const file = this.files.get(fileId);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:377:    const unresolved = Boolean(this.doc.store.pendingStructs || this.doc.store.pendingDs);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:378:    for (const id of new Set(this.pending.flatMap(record => record.fileIds))) {
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:380:      // last durable local rendering until this exact pending work is retired.
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:381:      if ((!this.files.has(id) || unresolved) && this.pendingRendered.has(id)) retained.set(id, this.pendingRendered.get(id));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:382:      else if (!unresolved && (this.files.get(id)?.encoding === 'utf8' || this.doc.share.has(fileTypeName(id)))) retained.set(id, this.getText(id).toString());
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:384:    this.pendingRendered = retained;
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:388:    const rendered = Object.fromEntries([...this.files].filter(([, file]) => file.encoding === 'utf8').map(([id]) => [id, this.getText(id).toString()]));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:390:    const pendingTextIds = new Set(this.pending.flatMap(record => record.request.operations.flatMap(operation => operation.kind === 'edit' ? operation.fileIds : operation.kind === 'set_eol' ? [operation.fileId] : [])));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:391:    const unavailableFileIds = [...pendingTextIds].filter(id => !Object.hasOwn(rendered, id));
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:395:    const pendingRendered = Object.fromEntries(this.rememberPendingText());
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:397:    const value = { schemaVersion: 2, scope: this.context.scope, pending: this.pending.map(record => encodeSubmission(record.request)), pendingRendered, draft: this.draft ?? null };
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:417:    this.draft = { reason: error.code ?? error.message, rejected: rejected?.request.operationId ?? null, ...recovery, operations: this.pending.map(record => encodeSubmission(record.request)), history: Object.fromEntries([...this.histories].map(([id, history]) => [id, history.describe()])), at: Date.now() };
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:418:    for (const record of this.pending) record.reject(error);
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:419:    this.pending = [];
+/workspace/canvas-ide-theia-collaboration/packages/theia-source/src/browser/session.js:431:  exportDraft() { return this.draft ?? { reason: 'pending', ...this.recoveryText(), operations: this.pending.map(record => encodeSubmission(record.request)) }; }

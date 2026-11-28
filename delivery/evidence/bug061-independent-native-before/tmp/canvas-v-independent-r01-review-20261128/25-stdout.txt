@@ -1,0 +1,21 @@
+27:> node --test --test-isolation=none tests/*.test.mjs tests/contracts/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs scripts/proofs/*.test.mjs
+36:✔ definitions cannot masquerade as passed execution evidence (0.916134ms)
+40:✔ known-good reference passes the independent fixture oracle (45.528901ms)
+42:✔ oracle rejects a candidate that bypasses export authorization (0.626206ms)
+56:✔ spawn failure is non-success and an ordinary success retains its exit code (4.503274ms)
+85:✔ failed acceptance cannot be retried away in evidence (0.129946ms)
+89:✔ a gate cannot pass merely because it has a label (0.083937ms)
+97:✔ BUG-002: passed evidence cannot contain a nonzero exit code (0.188175ms)
+98:✔ BUG-002: truncated output cannot qualify as complete passing evidence (0.130087ms)
+99:✔ BUG-003: an unclassified same-revision failure cannot be retried away (0.161133ms)
+100:✔ BUG-003: omitting a known failed record from attachments cannot hide it (0.083696ms)
+104:✔ BUG-007: omitted or empty gate checks cannot pass vacuously (0.188455ms)
+105:✔ BUG-003: a failed run remains visible after independent classified verification (0.188715ms)
+108:ℹ tests 79
+109:ℹ suites 0
+110:ℹ pass 79
+111:ℹ fail 0
+112:ℹ cancelled 0
+113:ℹ skipped 0
+114:ℹ todo 0
+115:ℹ duration_ms 618.169427

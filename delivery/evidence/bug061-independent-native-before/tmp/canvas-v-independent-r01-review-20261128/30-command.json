@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,pathlib; p=pathlib.Path(\"/tmp/canvas-arch02-3aacd7c-r01-run1\"); paths=[\"report.json\",\"r01-unsafe-finding.json\",\"r01-race-comparison.json\"]; out=[]; [out.append({\"name\":n,\"content\":json.loads((p/n).read_text())}) for n in paths]; print(json.dumps(out,indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T02:57:09.756346+00:00",
+  "completed_at": "2026-11-28T02:57:09.781674+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "30-stdout.txt",
+  "stderr_file": "30-stderr.txt"
+}

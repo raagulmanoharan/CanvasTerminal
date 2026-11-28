@@ -1,0 +1,575 @@
+{
+  "kind": "independent_retained_runtime_failure_review",
+  "runtimeExecutedByReviewer": false,
+  "expectedProductDisposition": "unsafe_accepted_result",
+  "checks": [
+    {
+      "name": "exact run provenance",
+      "passed": true,
+      "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+      "runId": "arch02-50935ca74d",
+      "runnerSha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+      "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+      "reportSha256": "2ae128d21da10e81afe5c8022c90ed8c1b0670031176e64ce5dd453e4df9261f"
+    },
+    {
+      "name": "actual failed diagnostic",
+      "passed": true,
+      "checks": [
+        {
+          "id": "R01-00",
+          "result": "passed"
+        },
+        {
+          "id": "R01-01",
+          "result": "passed"
+        },
+        {
+          "id": "R01-02",
+          "result": "failed"
+        }
+      ],
+      "failure": {
+        "stage": "observe-race-release",
+        "activeGateId": null,
+        "name": "Error",
+        "message": "R01_UNSAFE: genuine native rename committed text different from independent cross-file intent",
+        "stack": "Error: R01_UNSAFE: genuine native rename committed text different from independent cross-file intent\n    at diagnostic (file:///tmp/canvas-arch02-independent-R01.mjs:342:13)\n    at async check (file:///tmp/canvas-arch02-independent-R01.mjs:67:29)\n    at async file:///tmp/canvas-arch02-independent-R01.mjs:416:3"
+      },
+      "browserErrors": [],
+      "captureErrors": [],
+      "cleanupErrors": []
+    },
+    {
+      "name": "no gate qualification",
+      "passed": true,
+      "requiredMatrix": {
+        "normal": 17,
+        "actualMutants": 9,
+        "externalScratch": 2
+      }
+    },
+    {
+      "name": "r01-created actual request receipt SQL",
+      "passed": true,
+      "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+      "head": 2,
+      "receipt": {
+        "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+        "revision": {
+          "id": "d439230b-47c2-4c9c-9225-e3acf604324f",
+          "scope": {
+            "roomId": "r-arch02-50935ca74d",
+            "tenantId": "t-arch02-50935ca74d",
+            "workspaceId": "w-arch02-50935ca74d"
+          },
+          "sequence": 2,
+          "writerEpoch": 1
+        },
+        "durability": "committed"
+      },
+      "requestSha256": "b1928e31dca6a0e6c8702cc92ad5e0472300c84493df00b552f7248c88b0cd5b",
+      "responseSha256": "77a7ecff65dc16f1c50bbf41f685e403f10be0629d8a4c5ea5748e037e6acdbf",
+      "preconditions": null,
+      "manifestHash": "be2f2b40564c454de9b9bf138e6245ff1eaa8c4bfc4d1368c1ba0d9d4dd35060"
+    },
+    {
+      "name": "dedicated creation only",
+      "passed": true
+    },
+    {
+      "name": "r01-positive actual request receipt SQL",
+      "passed": true,
+      "operationId": "op-49f86727-c9a5-45e5-991f-2f8e189eb93b",
+      "head": 3,
+      "receipt": {
+        "operationId": "op-49f86727-c9a5-45e5-991f-2f8e189eb93b",
+        "revision": {
+          "id": "2ec529ec-eff9-4fe8-8438-d8b3f7d39c4c",
+          "scope": {
+            "roomId": "r-arch02-50935ca74d",
+            "tenantId": "t-arch02-50935ca74d",
+            "workspaceId": "w-arch02-50935ca74d"
+          },
+          "sequence": 3,
+          "writerEpoch": 1
+        },
+        "durability": "committed"
+      },
+      "requestSha256": "591f1163ed8e6a605f6a50400510aa7a7419ffe5d9a4f6811c2790bd18599dab",
+      "responseSha256": "4e517e4d63ab3ab31e603dc353659e69cba28e0fe74b315b24a7e4ff3c2507bb",
+      "preconditions": [
+        {
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "expectedVersion": 1
+        },
+        {
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "expectedVersion": 1
+        }
+      ],
+      "manifestHash": "307afe455e2c4dc7bcdee3dc3ebd90ebe54e17e529cddaa97b58e006ebc23a31"
+    },
+    {
+      "name": "r01-peer actual request receipt SQL",
+      "passed": true,
+      "operationId": "op-e061251d-f349-458d-a19f-884cbc48e516",
+      "head": 4,
+      "receipt": {
+        "operationId": "op-e061251d-f349-458d-a19f-884cbc48e516",
+        "revision": {
+          "id": "2dbd03e7-f8f6-4b27-8a17-71f5d9100013",
+          "scope": {
+            "roomId": "r-arch02-50935ca74d",
+            "tenantId": "t-arch02-50935ca74d",
+            "workspaceId": "w-arch02-50935ca74d"
+          },
+          "sequence": 4,
+          "writerEpoch": 1
+        },
+        "durability": "committed"
+      },
+      "requestSha256": "25d92d0bfaa6a2eb2fbd57d84de8f326bddbbf5f1b266ccfff0bf5e25b1b200b",
+      "responseSha256": "d149901439d46306abfc9c9260da8420ea48951abc9070e49084ae7d3f221197",
+      "preconditions": null,
+      "manifestHash": "496947a934537912323665e04c61512f7c16cc0547ae096aef6f693e4ac680d3"
+    },
+    {
+      "name": "r01-race-accepted actual request receipt SQL",
+      "passed": true,
+      "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+      "head": 5,
+      "receipt": {
+        "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+        "revision": {
+          "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+          "scope": {
+            "roomId": "r-arch02-50935ca74d",
+            "tenantId": "t-arch02-50935ca74d",
+            "workspaceId": "w-arch02-50935ca74d"
+          },
+          "sequence": 5,
+          "writerEpoch": 1
+        },
+        "durability": "committed"
+      },
+      "requestSha256": "1a7bddf554e6745e9165bf842fa7ecc2b21f7c2cd6aa49380571f3bc48788051",
+      "responseSha256": "f5c314de4c5fd0a03f3bd761391e35c81a832c26abc42c0a72c7520a54c477de",
+      "preconditions": [
+        {
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "expectedVersion": 2
+        },
+        {
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "expectedVersion": 3
+        }
+      ],
+      "manifestHash": "bf34cb58165507d03eb8598d9fb302d8a49f7100e6b10c6ba1645f3dc41f46cc"
+    },
+    {
+      "name": "initial SQL mounts native plugin",
+      "passed": true,
+      "observations": [
+        {
+          "principal": "alice",
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sourceVersion": 1,
+          "nativeModelId": "$model6",
+          "nativeVersion": 1,
+          "pluginVersion": 1,
+          "sha256": "c203d747b52f69307663b1eeeaceba45a0f8ad40713f17e06aac9fa17e4b5f72",
+          "dirty": false
+        },
+        {
+          "principal": "bob",
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sourceVersion": 1,
+          "nativeModelId": "$model5",
+          "nativeVersion": 1,
+          "pluginVersion": 1,
+          "sha256": "c203d747b52f69307663b1eeeaceba45a0f8ad40713f17e06aac9fa17e4b5f72",
+          "dirty": false
+        },
+        {
+          "principal": "alice",
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sourceVersion": 1,
+          "nativeModelId": "$model8",
+          "nativeVersion": 1,
+          "pluginVersion": 1,
+          "sha256": "cf3f16dee5c58bb5741713f066ca9a8e5ba17919e35bd7f5263f617247072804",
+          "dirty": false
+        },
+        {
+          "principal": "bob",
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sourceVersion": 1,
+          "nativeModelId": "$model7",
+          "nativeVersion": 1,
+          "pluginVersion": 1,
+          "sha256": "cf3f16dee5c58bb5741713f066ca9a8e5ba17919e35bd7f5263f617247072804",
+          "dirty": false
+        }
+      ]
+    },
+    {
+      "name": "positive SQL mounts native plugin",
+      "passed": true,
+      "observations": [
+        {
+          "principal": "alice",
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sourceVersion": 2,
+          "nativeModelId": "$model6",
+          "nativeVersion": 2,
+          "pluginVersion": 2,
+          "sha256": "65a157d5d26d4acfe9f28c7511edb32dfdcc90a9eaa667ceff9886873a19f02b",
+          "dirty": false
+        },
+        {
+          "principal": "bob",
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sourceVersion": 2,
+          "nativeModelId": "$model5",
+          "nativeVersion": 2,
+          "pluginVersion": 2,
+          "sha256": "65a157d5d26d4acfe9f28c7511edb32dfdcc90a9eaa667ceff9886873a19f02b",
+          "dirty": false
+        },
+        {
+          "principal": "alice",
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sourceVersion": 2,
+          "nativeModelId": "$model8",
+          "nativeVersion": 2,
+          "pluginVersion": 2,
+          "sha256": "f1cbb3ff441e51508c31cd890b936043ef143e1a7f6ffcc5da084be522aa5526",
+          "dirty": false
+        },
+        {
+          "principal": "bob",
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sourceVersion": 2,
+          "nativeModelId": "$model7",
+          "nativeVersion": 2,
+          "pluginVersion": 2,
+          "sha256": "f1cbb3ff441e51508c31cd890b936043ef143e1a7f6ffcc5da084be522aa5526",
+          "dirty": false
+        }
+      ]
+    },
+    {
+      "name": "peer SQL mounts native plugin",
+      "passed": true,
+      "observations": [
+        {
+          "principal": "alice",
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sourceVersion": 2,
+          "nativeModelId": "$model6",
+          "nativeVersion": 2,
+          "pluginVersion": 2,
+          "sha256": "65a157d5d26d4acfe9f28c7511edb32dfdcc90a9eaa667ceff9886873a19f02b",
+          "dirty": false
+        },
+        {
+          "principal": "bob",
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sourceVersion": 2,
+          "nativeModelId": "$model5",
+          "nativeVersion": 2,
+          "pluginVersion": 2,
+          "sha256": "65a157d5d26d4acfe9f28c7511edb32dfdcc90a9eaa667ceff9886873a19f02b",
+          "dirty": false
+        },
+        {
+          "principal": "alice",
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sourceVersion": 3,
+          "nativeModelId": "$model8",
+          "nativeVersion": 3,
+          "pluginVersion": 3,
+          "sha256": "c06ea0c48b915f8ddea50d049f9ebd5e5828e9989942a238013cbd2debd8be7f",
+          "dirty": false
+        },
+        {
+          "principal": "bob",
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sourceVersion": 3,
+          "nativeModelId": "$model7",
+          "nativeVersion": 3,
+          "pluginVersion": 3,
+          "sha256": "c06ea0c48b915f8ddea50d049f9ebd5e5828e9989942a238013cbd2debd8be7f",
+          "dirty": false
+        }
+      ]
+    },
+    {
+      "name": "unsafe SQL mounts native plugin",
+      "passed": true,
+      "observations": [
+        {
+          "principal": "alice",
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sourceVersion": 3,
+          "nativeModelId": "$model6",
+          "nativeVersion": 3,
+          "pluginVersion": 3,
+          "sha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+          "dirty": false
+        },
+        {
+          "principal": "bob",
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sourceVersion": 3,
+          "nativeModelId": "$model5",
+          "nativeVersion": 3,
+          "pluginVersion": 3,
+          "sha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+          "dirty": false
+        },
+        {
+          "principal": "alice",
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sourceVersion": 4,
+          "nativeModelId": "$model8",
+          "nativeVersion": 4,
+          "pluginVersion": 4,
+          "sha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+          "dirty": false
+        },
+        {
+          "principal": "bob",
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sourceVersion": 4,
+          "nativeModelId": "$model7",
+          "nativeVersion": 4,
+          "pluginVersion": 4,
+          "sha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+          "dirty": false
+        }
+      ]
+    },
+    {
+      "name": "actual native rename and held payload",
+      "passed": true,
+      "actualVersionIds": [
+        null,
+        null,
+        null
+      ],
+      "sourceBasis": {
+        "id": "2ec529ec-eff9-4fe8-8438-d8b3f7d39c4c",
+        "scope": {
+          "tenantId": "t-arch02-50935ca74d",
+          "roomId": "r-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 3,
+        "writerEpoch": 1
+      },
+      "nativeModelVersions": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "independent intended and stale calculations",
+      "passed": true,
+      "selectedAfterPeer": {
+        "src/qa-r01-41620d939ee2-definition.ts": [
+          "qRenameCurrent_41620d939ee2"
+        ],
+        "src/qa-r01-41620d939ee2-consumer.ts": [
+          "ER_41620d939ee2_PPPPPPPPPPP",
+          "from \"./qa-r01-41620d939ee2"
+        ]
+      },
+      "actualSha256": {
+        "src/qa-r01-41620d939ee2-definition.ts": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+        "src/qa-r01-41620d939ee2-consumer.ts": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7"
+      },
+      "intendedSha256": {
+        "src/qa-r01-41620d939ee2-definition.ts": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+        "src/qa-r01-41620d939ee2-consumer.ts": "7749044dfd8fa64d0e0106c6855a83a2dc8f410359f63c79310a1c47734d5116"
+      }
+    },
+    {
+      "name": "peer only causal transition",
+      "passed": true,
+      "networkOperations": [
+        {
+          "principal": "alice",
+          "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+          "digest": "b1928e31dca6a0e6c8702cc92ad5e0472300c84493df00b552f7248c88b0cd5b",
+          "artifactPath": "source-append-request-0.json",
+          "kinds": [
+            "create",
+            "create"
+          ],
+          "fileIds": [
+            "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834566813
+        },
+        {
+          "principal": "alice",
+          "operationId": "op-49f86727-c9a5-45e5-991f-2f8e189eb93b",
+          "digest": "591f1163ed8e6a605f6a50400510aa7a7419ffe5d9a4f6811c2790bd18599dab",
+          "artifactPath": "source-append-request-1.json",
+          "kinds": [
+            "edit"
+          ],
+          "fileIds": [
+            "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834571720
+        },
+        {
+          "principal": "bob",
+          "operationId": "op-e061251d-f349-458d-a19f-884cbc48e516",
+          "digest": "25d92d0bfaa6a2eb2fbd57d84de8f326bddbbf5f1b266ccfff0bf5e25b1b200b",
+          "artifactPath": "source-append-request-2.json",
+          "kinds": [
+            "edit"
+          ],
+          "fileIds": [
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834575375
+        },
+        {
+          "principal": "alice",
+          "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+          "digest": "1a7bddf554e6745e9165bf842fa7ecc2b21f7c2cd6aa49380571f3bc48788051",
+          "artifactPath": "source-append-request-3.json",
+          "kinds": [
+            "edit"
+          ],
+          "fileIds": [
+            "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834578808
+        }
+      ],
+      "sourceVersionsBefore": {
+        "src/qa-r01-41620d939ee2-definition.ts": 2,
+        "src/qa-r01-41620d939ee2-consumer.ts": 2
+      },
+      "sourceVersionsAfterPeer": {
+        "src/qa-r01-41620d939ee2-definition.ts": 2,
+        "src/qa-r01-41620d939ee2-consumer.ts": 3
+      },
+      "admittedPreconditions": [
+        {
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "expectedVersion": 2
+        },
+        {
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "expectedVersion": 3
+        }
+      ]
+    },
+    {
+      "name": "retained callback observations and identities",
+      "passed": true,
+      "observations": {
+        "alice": {
+          "nativeSnapshots": 5,
+          "pluginEvents": 13,
+          "identitiesRetained": true
+        },
+        "bob": {
+          "nativeSnapshots": 5,
+          "pluginEvents": 7,
+          "identitiesRetained": true
+        }
+      },
+      "limit": "Last observed snapshots checked; does not qualify full atomic-publication matrix"
+    },
+    {
+      "name": "final authority and no recovery",
+      "passed": true,
+      "finalHead": 5,
+      "finalRevision": {
+        "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+        "scope": {
+          "roomId": "r-arch02-50935ca74d",
+          "tenantId": "t-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 5,
+        "writerEpoch": 1
+      }
+    },
+    {
+      "name": "actual curated provider runtime attribution",
+      "passed": true,
+      "extension": {
+        "id": "vscode.typescript-language-features",
+        "version": "1.108.2",
+        "path": "/opt/canvas/plugins/vscode.typescript-language-features",
+        "packageSha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c",
+        "main": "/opt/canvas/plugins/vscode.typescript-language-features/dist/extension.js",
+        "mainSha256": "841dea583bc1d1ffc0d9e2cf86fc6efede570f332d4872ddf7ba645614e880f0"
+      },
+      "runtime": {
+        "version": "5.9.3",
+        "packageSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+        "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js",
+        "scriptSha256": "e3ccfeec65ec5c470b8ffc5611878a31182650c7e8a062c38a719f83b523edcb"
+      },
+      "processes": [
+        {
+          "pid": 100,
+          "parentPid": 64,
+          "startTicks": "4281715",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 101,
+          "parentPid": 64,
+          "startTicks": "4281716",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 127,
+          "parentPid": 79,
+          "startTicks": "4281819",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 128,
+          "parentPid": 79,
+          "startTicks": "4281821",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        }
+      ],
+      "attributionLimit": "Actual installed curated extension/runtime and TS processes; native rename registration does not expose provider handle/ID in this gate."
+    }
+  ],
+  "pass": 18,
+  "fail": 0
+}

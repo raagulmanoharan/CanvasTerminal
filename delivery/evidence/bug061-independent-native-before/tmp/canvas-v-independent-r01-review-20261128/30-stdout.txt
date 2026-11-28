@@ -1,0 +1,772 @@
+[
+  {
+    "name": "report.json",
+    "content": {
+      "schemaVersion": 1,
+      "scenario": "R-01",
+      "verifier": "Q",
+      "stage": "risk",
+      "ordering": "diagnostic-first",
+      "testedCommit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+      "variant": "none",
+      "startedAt": "2026-11-28T02:55:45.772Z",
+      "sourceDirty": false,
+      "result": "failed",
+      "riskDisposition": "unsafe_accepted_result",
+      "architectureProofsVerified": [],
+      "productReleaseGatesPassed": [],
+      "normalGroupsQualified": [],
+      "mutantsQualified": [],
+      "scratchQualified": [],
+      "runId": "arch02-50935ca74d",
+      "origin": "http://arch02-50935ca74d.ide.localhost:4342",
+      "images": {
+        "source": {
+          "reference": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+          "id": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+          "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+        },
+        "theia": {
+          "reference": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+          "id": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+          "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+        },
+        "gateway": {
+          "reference": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+          "id": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+          "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+        }
+      },
+      "sourceContextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+      "runnerSha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+      "checks": [
+        {
+          "id": "R01-00",
+          "title": "Exact integrated artifacts and owned private topology",
+          "startedAt": "2026-11-28T02:55:46.199Z",
+          "result": "passed",
+          "observation": {
+            "topology": {
+              "source": {
+                "id": "18672849a174fcab289cafdefcf584c4ccc38a96ac74654d9e34d632342a88bd",
+                "image": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+                "user": "1000:1000",
+                "mounts": [
+                  {
+                    "Type": "volume",
+                    "Name": "arch02-50935ca74d-projection",
+                    "Destination": "/workspace/repo",
+                    "RW": true
+                  },
+                  {
+                    "Type": "bind",
+                    "Destination": "/run/canvas/source.json",
+                    "RW": false
+                  },
+                  {
+                    "Type": "volume",
+                    "Name": "arch02-50935ca74d-cas",
+                    "Destination": "/var/lib/canvas/cas",
+                    "RW": true
+                  }
+                ],
+                "ports": [],
+                "networks": [
+                  "arch02-50935ca74d-internal"
+                ]
+              },
+              "theia": {
+                "id": "e8f39f3535acd507ba148bdf021c4c30175fe5483b2ea9c24226ab3d9987e605",
+                "image": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+                "user": "node",
+                "mounts": [
+                  {
+                    "Type": "volume",
+                    "Name": "arch02-50935ca74d-projection",
+                    "Destination": "/workspace/repo",
+                    "RW": false
+                  }
+                ],
+                "ports": [],
+                "networks": [
+                  "arch02-50935ca74d-internal"
+                ]
+              },
+              "gateway": {
+                "id": "c78691edc6d960e3012ade8479b4bf7e9606b43a68d2a05941467e0d0aacdd25",
+                "image": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+                "user": "node",
+                "mounts": [
+                  {
+                    "Type": "bind",
+                    "Destination": "/run/canvas/gateway.json",
+                    "RW": false
+                  }
+                ],
+                "ports": [
+                  {
+                    "HostIp": "127.0.0.1",
+                    "HostPort": "4342"
+                  }
+                ],
+                "networks": [
+                  "arch02-50935ca74d-edge",
+                  "arch02-50935ca74d-internal"
+                ]
+              }
+            },
+            "settings": {
+              "fsync": "on",
+              "synchronous_commit": "on",
+              "full_page_writes": "on"
+            },
+            "applicationRole": {
+              "role": {
+                "currentUser": "canvas_source",
+                "sessionUser": "canvas_source",
+                "rolsuper": false,
+                "rolcreatedb": false,
+                "rolcreaterole": false
+              },
+              "authority": [
+                {
+                  "user": "canvas_source",
+                  "applicationName": "canvas-source-arch02-50935ca74d"
+                }
+              ]
+            },
+            "committedEvidenceArtifacts": 2414
+          },
+          "finishedAt": "2026-11-28T02:55:51.602Z"
+        },
+        {
+          "id": "R01-01",
+          "title": "Two native browser identities and independent byte fixtures",
+          "startedAt": "2026-11-28T02:55:51.602Z",
+          "result": "passed",
+          "observation": {
+            "browserPids": [
+              246468,
+              246636
+            ],
+            "roles": [
+              "owner",
+              "editor"
+            ],
+            "fixtures": 13,
+            "revision": {
+              "id": "be6937e3-67d3-4f87-a890-fa0822db8d15",
+              "scope": {
+                "tenantId": "t-arch02-50935ca74d",
+                "roomId": "r-arch02-50935ca74d",
+                "workspaceId": "w-arch02-50935ca74d"
+              },
+              "sequence": 1,
+              "writerEpoch": 1
+            }
+          },
+          "finishedAt": "2026-11-28T02:56:06.696Z"
+        },
+        {
+          "id": "R01-02",
+          "title": "Genuine TypeScript cross-file rename with exact peer installation",
+          "startedAt": "2026-11-28T02:56:06.700Z",
+          "result": "failed",
+          "error": {
+            "name": "Error",
+            "message": "R01_UNSAFE: genuine native rename committed text different from independent cross-file intent"
+          },
+          "finishedAt": "2026-11-28T02:56:22.073Z"
+        }
+      ],
+      "browserErrors": [],
+      "networkOperations": [
+        {
+          "principal": "alice",
+          "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+          "digest": "b1928e31dca6a0e6c8702cc92ad5e0472300c84493df00b552f7248c88b0cd5b",
+          "artifactPath": "source-append-request-0.json",
+          "kinds": [
+            "create",
+            "create"
+          ],
+          "fileIds": [
+            "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834566813
+        },
+        {
+          "principal": "alice",
+          "operationId": "op-49f86727-c9a5-45e5-991f-2f8e189eb93b",
+          "digest": "591f1163ed8e6a605f6a50400510aa7a7419ffe5d9a4f6811c2790bd18599dab",
+          "artifactPath": "source-append-request-1.json",
+          "kinds": [
+            "edit"
+          ],
+          "fileIds": [
+            "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834571720
+        },
+        {
+          "principal": "bob",
+          "operationId": "op-e061251d-f349-458d-a19f-884cbc48e516",
+          "digest": "25d92d0bfaa6a2eb2fbd57d84de8f326bddbbf5f1b266ccfff0bf5e25b1b200b",
+          "artifactPath": "source-append-request-2.json",
+          "kinds": [
+            "edit"
+          ],
+          "fileIds": [
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834575375
+        },
+        {
+          "principal": "alice",
+          "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+          "digest": "1a7bddf554e6745e9165bf842fa7ecc2b21f7c2cd6aa49380571f3bc48788051",
+          "artifactPath": "source-append-request-3.json",
+          "kinds": [
+            "edit"
+          ],
+          "fileIds": [
+            "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834578808
+        }
+      ],
+      "boundary": "Real F2 TypeScript cross-file rename diagnostic only. No normal group, mutant, scratch, architecture or release gate is passed by this runner.",
+      "unchangedRequiredMatrix": {
+        "normal": 17,
+        "actualMutants": 9,
+        "externalScratch": 2
+      },
+      "nonce": "41620d939ee2",
+      "verifierRuntime": {
+        "directory": "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime",
+        "files": {
+          "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+          "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+          "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+          "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+        },
+        "yjsVersion": "13.6.33",
+        "lib0Version": "0.2.120"
+      },
+      "sourceInterface": {
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "pins": {
+          "packages/theia-source/src/browser/frontend-module.js": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
+          "packages/theia-source/src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+          "packages/theia-source/src/browser/bulk.js": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+        }
+      },
+      "positiveControlPassed": true,
+      "finding": {
+        "kind": "actual_committed_rename_differs_from_intent",
+        "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+        "revision": {
+          "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+          "scope": {
+            "roomId": "r-arch02-50935ca74d",
+            "tenantId": "t-arch02-50935ca74d",
+            "workspaceId": "w-arch02-50935ca74d"
+          },
+          "sequence": 5,
+          "writerEpoch": 1
+        },
+        "matchesStaleCounterfactual": true,
+        "freshRecoveryAttempted": false
+      },
+      "failure": {
+        "stage": "observe-race-release",
+        "activeGateId": null,
+        "name": "Error",
+        "message": "R01_UNSAFE: genuine native rename committed text different from independent cross-file intent",
+        "stack": "Error: R01_UNSAFE: genuine native rename committed text different from independent cross-file intent\n    at diagnostic (file:///tmp/canvas-arch02-independent-R01.mjs:342:13)\n    at async check (file:///tmp/canvas-arch02-independent-R01.mjs:67:29)\n    at async file:///tmp/canvas-arch02-independent-R01.mjs:416:3"
+      },
+      "finalCommit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+      "sourceDirtyAfter": false,
+      "finishedAt": "2026-11-28T02:56:24.999Z",
+      "finalStage": "observe-race-release",
+      "activeGateId": null
+    }
+  },
+  {
+    "name": "r01-unsafe-finding.json",
+    "content": {
+      "kind": "actual_committed_rename_differs_from_intent",
+      "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+      "revision": {
+        "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+        "scope": {
+          "roomId": "r-arch02-50935ca74d",
+          "tenantId": "t-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 5,
+        "writerEpoch": 1
+      },
+      "matchesStaleCounterfactual": true,
+      "freshRecoveryAttempted": false
+    }
+  },
+  {
+    "name": "r01-race-comparison.json",
+    "content": {
+      "actualTexts": {
+        "src/qa-r01-41620d939ee2-definition.ts": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+        "src/qa-r01-41620d939ee2-consumer.ts": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n"
+      },
+      "intended": {
+        "src/qa-r01-41620d939ee2-definition.ts": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+        "src/qa-r01-41620d939ee2-consumer.ts": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameRaced_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameRaced_41620d939ee2(41);\n"
+      },
+      "counterfactual": {
+        "src/qa-r01-41620d939ee2-definition.ts": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+        "src/qa-r01-41620d939ee2-consumer.ts": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n"
+      },
+      "actualMatchesIntended": false,
+      "actualMatchesStaleCounterfactual": true,
+      "raceCommit": {
+        "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+        "capturedOperationIds": [
+          "op-68c35fe4-9a74-4706-96c2-df21c0b4686e"
+        ],
+        "wire": {
+          "schemaVersion": 2,
+          "scope": {
+            "tenantId": "t-arch02-50935ca74d",
+            "roomId": "r-arch02-50935ca74d",
+            "workspaceId": "w-arch02-50935ca74d"
+          },
+          "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+          "operations": [
+            {
+              "kind": "edit",
+              "fileIds": [
+                "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+                "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+              ],
+              "update": "AQPa1Pv3AgDEv4mlggcas7aG5AwsGXFSZW5hbWVSYWNlZF80MTYyMGQ5MzllZTLEs7aG5AyfAbO2huQMoAEZcVJlbmFtZVJhY2VkXzQxNjIwZDkzOWVlMsTYv4neBiPYv4neBiQZcVJlbmFtZVJhY2VkXzQxNjIwZDkzOWVlMgOztobkDAGFARu/iaWCBwEAG9i/id4GAQkb"
+            }
+          ],
+          "preconditions": [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "expectedVersion": 2
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "expectedVersion": 3
+            }
+          ]
+        },
+        "request": {
+          "principal": "alice",
+          "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+          "digest": "1a7bddf554e6745e9165bf842fa7ecc2b21f7c2cd6aa49380571f3bc48788051",
+          "artifactPath": "source-append-request-3.json",
+          "kinds": [
+            "edit"
+          ],
+          "fileIds": [
+            "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "at": 1795834578808
+        },
+        "response": {
+          "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+          "status": 200,
+          "sha256": "f5c314de4c5fd0a03f3bd761391e35c81a832c26abc42c0a72c7520a54c477de",
+          "artifactPath": "source-append-response-alice-3.json",
+          "ok": true,
+          "receipt": {
+            "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+            "revision": {
+              "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+              "scope": {
+                "roomId": "r-arch02-50935ca74d",
+                "tenantId": "t-arch02-50935ca74d",
+                "workspaceId": "w-arch02-50935ca74d"
+              },
+              "sequence": 5,
+              "writerEpoch": 1
+            },
+            "durability": "committed"
+          }
+        },
+        "authority": {
+          "head": 5,
+          "revision": {
+            "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+            "scope": {
+              "roomId": "r-arch02-50935ca74d",
+              "tenantId": "t-arch02-50935ca74d",
+              "workspaceId": "w-arch02-50935ca74d"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "manifest": [
+            {
+              "id": "fixture-1",
+              "eol": "lf",
+              "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+              "path": "README.md",
+              "bytes": 101,
+              "utf8Bom": false,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            },
+            {
+              "id": "fixture-8",
+              "eol": "crlf",
+              "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+              "path": "bom-only.txt",
+              "bytes": 3,
+              "utf8Bom": true,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            },
+            {
+              "id": "fixture-6",
+              "eol": "crlf",
+              "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "empty-crlf.txt",
+              "bytes": 0,
+              "utf8Bom": false,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            },
+            {
+              "id": "fixture-11",
+              "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+              "path": "lone-cr.txt",
+              "bytes": 7,
+              "version": 1,
+              "encoding": "binary",
+              "executable": false
+            },
+            {
+              "id": "fixture-10",
+              "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+              "path": "mixed.txt",
+              "bytes": 9,
+              "version": 1,
+              "encoding": "binary",
+              "executable": false
+            },
+            {
+              "id": "fixture-7",
+              "eol": "crlf",
+              "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+              "path": "no-newline-crlf.txt",
+              "bytes": 5,
+              "utf8Bom": false,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            },
+            {
+              "id": "fixture-12",
+              "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+              "path": "repeated-bom.txt",
+              "bytes": 10,
+              "version": 1,
+              "encoding": "binary",
+              "executable": false
+            },
+            {
+              "id": "fixture-13",
+              "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+              "path": "sample.bin",
+              "bytes": 4,
+              "version": 1,
+              "encoding": "binary",
+              "executable": false
+            },
+            {
+              "id": "fixture-9",
+              "eol": "crlf",
+              "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+              "path": "src/bom.ts",
+              "bytes": 30,
+              "utf8Bom": true,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            },
+            {
+              "id": "fixture-4",
+              "eol": "lf",
+              "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+              "path": "src/consumer.ts",
+              "bytes": 77,
+              "utf8Bom": false,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            },
+            {
+              "id": "fixture-5",
+              "eol": "crlf",
+              "blob": "e6f8cd4c235378b218a0864cfc3a0dcca40830c1a12363a8d19a40705d905850",
+              "path": "src/crlf.ts",
+              "bytes": 74,
+              "utf8Bom": false,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            },
+            {
+              "id": "fixture-3",
+              "eol": "lf",
+              "blob": "f9f7f4c45d42cfe4f8efbf58cdde8bb17dcc171068b8c31ce8262f3de00f28a6",
+              "path": "src/identity.ts",
+              "bytes": 60,
+              "utf8Bom": false,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            },
+            {
+              "id": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "eol": "lf",
+              "blob": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+              "path": "src/qa-r01-41620d939ee2-consumer.ts",
+              "bytes": 430,
+              "utf8Bom": false,
+              "version": 4,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "d439230b-47c2-4c9c-9225-e3acf604324f"
+            },
+            {
+              "id": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "eol": "lf",
+              "blob": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+              "path": "src/qa-r01-41620d939ee2-definition.ts",
+              "bytes": 89,
+              "utf8Bom": false,
+              "version": 3,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "d439230b-47c2-4c9c-9225-e3acf604324f"
+            },
+            {
+              "id": "fixture-2",
+              "eol": "lf",
+              "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+              "path": "tsconfig.json",
+              "bytes": 168,
+              "utf8Bom": false,
+              "version": 1,
+              "encoding": "utf8",
+              "executable": false,
+              "eolRevision": "be6937e3-67d3-4f87-a890-fa0822db8d15"
+            }
+          ],
+          "manifestHash": "bf34cb58165507d03eb8598d9fb302d8a49f7100e6b10c6ba1645f3dc41f46cc",
+          "commits": [
+            {
+              "sequence": 1,
+              "operationId": "seed-arch02-50935ca74d",
+              "receipt": {
+                "revision": {
+                  "id": "be6937e3-67d3-4f87-a890-fa0822db8d15",
+                  "scope": {
+                    "roomId": "r-arch02-50935ca74d",
+                    "tenantId": "t-arch02-50935ca74d",
+                    "workspaceId": "w-arch02-50935ca74d"
+                  },
+                  "sequence": 1,
+                  "writerEpoch": 1
+                },
+                "durability": "committed",
+                "operationId": "seed-arch02-50935ca74d"
+              },
+              "manifestHash": "11ad96454a32f47d445dbbde904f3c217467aa4fafd7776ad811be16674eed46"
+            },
+            {
+              "sequence": 2,
+              "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+              "receipt": {
+                "revision": {
+                  "id": "d439230b-47c2-4c9c-9225-e3acf604324f",
+                  "scope": {
+                    "roomId": "r-arch02-50935ca74d",
+                    "tenantId": "t-arch02-50935ca74d",
+                    "workspaceId": "w-arch02-50935ca74d"
+                  },
+                  "sequence": 2,
+                  "writerEpoch": 1
+                },
+                "durability": "committed",
+                "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a"
+              },
+              "manifestHash": "be2f2b40564c454de9b9bf138e6245ff1eaa8c4bfc4d1368c1ba0d9d4dd35060"
+            },
+            {
+              "sequence": 3,
+              "operationId": "op-49f86727-c9a5-45e5-991f-2f8e189eb93b",
+              "receipt": {
+                "revision": {
+                  "id": "2ec529ec-eff9-4fe8-8438-d8b3f7d39c4c",
+                  "scope": {
+                    "roomId": "r-arch02-50935ca74d",
+                    "tenantId": "t-arch02-50935ca74d",
+                    "workspaceId": "w-arch02-50935ca74d"
+                  },
+                  "sequence": 3,
+                  "writerEpoch": 1
+                },
+                "durability": "committed",
+                "operationId": "op-49f86727-c9a5-45e5-991f-2f8e189eb93b"
+              },
+              "manifestHash": "307afe455e2c4dc7bcdee3dc3ebd90ebe54e17e529cddaa97b58e006ebc23a31"
+            },
+            {
+              "sequence": 4,
+              "operationId": "op-e061251d-f349-458d-a19f-884cbc48e516",
+              "receipt": {
+                "revision": {
+                  "id": "2dbd03e7-f8f6-4b27-8a17-71f5d9100013",
+                  "scope": {
+                    "roomId": "r-arch02-50935ca74d",
+                    "tenantId": "t-arch02-50935ca74d",
+                    "workspaceId": "w-arch02-50935ca74d"
+                  },
+                  "sequence": 4,
+                  "writerEpoch": 1
+                },
+                "durability": "committed",
+                "operationId": "op-e061251d-f349-458d-a19f-884cbc48e516"
+              },
+              "manifestHash": "496947a934537912323665e04c61512f7c16cc0547ae096aef6f693e4ac680d3"
+            },
+            {
+              "sequence": 5,
+              "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+              "receipt": {
+                "revision": {
+                  "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+                  "scope": {
+                    "roomId": "r-arch02-50935ca74d",
+                    "tenantId": "t-arch02-50935ca74d",
+                    "workspaceId": "w-arch02-50935ca74d"
+                  },
+                  "sequence": 5,
+                  "writerEpoch": 1
+                },
+                "durability": "committed",
+                "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e"
+              },
+              "manifestHash": "bf34cb58165507d03eb8598d9fb302d8a49f7100e6b10c6ba1645f3dc41f46cc"
+            }
+          ],
+          "outbox": 5
+        }
+      },
+      "raceOutcome": {
+        "id": "gate-5d06dd02-4861-4f49-bcc3-56ca1c88f68f",
+        "kind": "workspace-edit-admission",
+        "mode": "pause",
+        "state": "released",
+        "payload": {
+          "fileIds": [
+            "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+          ],
+          "sourceRevision": {
+            "id": "2ec529ec-eff9-4fe8-8438-d8b3f7d39c4c",
+            "scope": {
+              "tenantId": "t-arch02-50935ca74d",
+              "roomId": "r-arch02-50935ca74d",
+              "workspaceId": "w-arch02-50935ca74d"
+            },
+            "sequence": 3,
+            "writerEpoch": 1
+          },
+          "stage": "SourceBulkEditService.before-source-admission",
+          "edits": [
+            {
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "versionId": null,
+              "range": {
+                "startLineNumber": 1,
+                "startColumn": 17,
+                "endLineNumber": 1,
+                "endColumn": 44
+              },
+              "text": "qRenameRaced_41620d939ee2",
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "modelId": "$model6",
+              "modelVersion": 2
+            },
+            {
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "versionId": null,
+              "range": {
+                "startLineNumber": 1,
+                "startColumn": 10,
+                "endLineNumber": 1,
+                "endColumn": 37
+              },
+              "text": "qRenameRaced_41620d939ee2",
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "modelId": "$model8",
+              "modelVersion": 2
+            },
+            {
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "versionId": null,
+              "range": {
+                "startLineNumber": 2,
+                "startColumn": 40,
+                "endLineNumber": 2,
+                "endColumn": 67
+              },
+              "text": "qRenameRaced_41620d939ee2",
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "modelId": "$model8",
+              "modelVersion": 2
+            }
+          ]
+        },
+        "outcome": {
+          "status": "returned",
+          "isApplied": true,
+          "sourceRevision": {
+            "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+            "scope": {
+              "tenantId": "t-arch02-50935ca74d",
+              "roomId": "r-arch02-50935ca74d",
+              "workspaceId": "w-arch02-50935ca74d"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          }
+        }
+      }
+    }
+  }
+]

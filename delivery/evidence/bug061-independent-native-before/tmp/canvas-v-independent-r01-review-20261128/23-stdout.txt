@@ -1,0 +1,90 @@
+        this._disposableStore = new DisposableStore();
+        this._cts = new CancellationTokenSource();
+        this._renameWidget = this._disposableStore.add(this._instaService.createInstance(RenameWidget, this.editor, ['acceptRenameInput', 'acceptRenameInputWithPreview']));
+    }
+    dispose() {
+        this._disposableStore.dispose();
+        this._cts.dispose(true);
+    }
+    async run() {
+        const trace = this._logService.trace.bind(this._logService, '[rename]');
+        // set up cancellation token to prevent reentrant rename, this
+        // is the parent to the resolve- and rename-tokens
+        this._cts.dispose(true);
+        this._cts = new CancellationTokenSource();
+        if (!this.editor.hasModel()) {
+            trace('editor has no model');
+            return undefined;
+        }
+        const position = this.editor.getPosition();
+        const skeleton = new RenameSkeleton(this.editor.getModel(), position, this._languageFeaturesService.renameProvider);
+        if (!skeleton.hasProvider()) {
+            trace('skeleton has no provider');
+            return undefined;
+        }
+        // part 1 - resolve rename location
+        const cts1 = new EditorStateCancellationTokenSource(this.editor, 4 /* CodeEditorStateFlag.Position */ | 1 /* CodeEditorStateFlag.Value */, undefined, this._cts.token);
+        let loc;
+        try {
+            trace('resolving rename location');
+            const resolveLocationOperation = skeleton.resolveRenameLocation(cts1.token);
+            this._progressService.showWhile(resolveLocationOperation, 250);
+            loc = await resolveLocationOperation;
+            trace('resolved rename location');
+        }
+        catch (e) {
+            if (e instanceof CancellationError) {
+                trace('resolve rename location cancelled', JSON.stringify(e, null, '\t'));
+            }
+            else {
+                trace('resolve rename location failed', e instanceof Error ? e : JSON.stringify(e, null, '\t'));
+                if (typeof e === 'string' || isMarkdownString(e)) {
+                    MessageController.get(this.editor)?.showMessage(e || nls.localize(1513, "An unknown error occurred while resolving rename location"), position);
+                }
+            }
+            return undefined;
+        }
+        finally {
+            cts1.dispose();
+        }
+        if (!loc) {
+            trace('returning early - no loc');
+            return undefined;
+        }
+        if (loc.rejectReason) {
+            trace(`returning early - rejected with reason: ${loc.rejectReason}`, loc.rejectReason);
+            MessageController.get(this.editor)?.showMessage(loc.rejectReason, position);
+            return undefined;
+        }
+        if (cts1.token.isCancellationRequested) {
+            trace('returning early - cts1 cancelled');
+            return undefined;
+        }
+        // part 2 - do rename at location
+        const cts2 = new EditorStateCancellationTokenSource(this.editor, 4 /* CodeEditorStateFlag.Position */ | 1 /* CodeEditorStateFlag.Value */, loc.range, this._cts.token);
+        const model = this.editor.getModel(); // @ulugbekna: assumes editor still has a model, otherwise, cts1 should've been cancelled
+        const newSymbolNamesProviders = this._languageFeaturesService.newSymbolNamesProvider.all(model);
+        const resolvedNewSymbolnamesProviders = await Promise.all(newSymbolNamesProviders.map(async (p) => [p, await p.supportsAutomaticNewSymbolNamesTriggerKind ?? false]));
+        const requestRenameSuggestions = (triggerKind, cts) => {
+            let providers = resolvedNewSymbolnamesProviders.slice();
+            if (triggerKind === NewSymbolNameTriggerKind.Automatic) {
+                providers = providers.filter(([_, supportsAutomatic]) => supportsAutomatic);
+            }
+            return providers.map(([p,]) => p.provideNewSymbolNames(model, loc.range, triggerKind, cts));
+        };
+        trace('creating rename input field and awaiting its result');
+        const supportPreview = this._bulkEditService.hasPreviewHandler() && this._configService.getValue(this.editor.getModel().uri, 'editor.rename.enablePreview');
+        const inputFieldResult = await this._renameWidget.getInput(loc.range, loc.text, supportPreview, newSymbolNamesProviders.length > 0 ? requestRenameSuggestions : undefined, cts2);
+        trace('received response from rename input field');
+        // no result, only hint to focus the editor or not
+        if (typeof inputFieldResult === 'boolean') {
+            trace(`returning early - rename input field response - ${inputFieldResult}`);
+            if (inputFieldResult) {
+                this.editor.focus();
+            }
+            cts2.dispose();
+            return undefined;
+        }
+        this.editor.focus();
+        trace('requesting rename edits');
+        const renameOperation = raceCancellation(skeleton.provideRenameEdits(inputFieldResult.newName, cts2.token), cts2.token).then(async (renameResult) => {

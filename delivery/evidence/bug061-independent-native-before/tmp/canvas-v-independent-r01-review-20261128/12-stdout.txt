@@ -1,0 +1,125 @@
+  diagnosticStage='observe-race-release';const raceOutcome=await releaseGate(racedHeld,'r01-race'),ui=await visibleUI(a);await artifact('r01-race-visible-ui.json',ui);let raceState,raceCommit=null,renameFrom;
+  if(raceOutcome.outcome.status==='rejected'||(raceOutcome.outcome.status==='returned'&&raceOutcome.outcome.isApplied===false)){
+    assert.equal(report.networkOperations.slice(racedHeld.networkStart).filter(item=>item.principal==='alice').length,0,'Rejected race submitted an Alice source append: preserve and classify before further mutation');assert.deepEqual(database(),peer.authority);
+    raceState=await captureState(peer.authority,peerTexts,'r01-race-rejected',peer,[]);
+    for(const principal of['alice','bob']){for(const path of diagnosticPaths){assert.deepEqual(modelAt(raceState.clients[principal],path),modelAt(peer.clients[principal],path));assert.deepEqual(docAt(raceState.clients[principal],path),docAt(peer.clients[principal],path));}assert.deepEqual(raceState.callbacks[principal].native,peer.callbacks[principal].native);assert.deepEqual(raceState.callbacks[principal].plugin.events,peer.callbacks[principal].plugin.events);}
+    report.riskDisposition='protected_rejection_at_tested_boundary';renameFrom=current;
+  }else if(raceOutcome.outcome.status==='returned'&&raceOutcome.outcome.isApplied===true){
+    try{raceCommit=await admitted(a,racedHeld.networkStart,peer.authority,racedHeld.validation.expectedIds,'r01-race-accepted');}
+    catch(error){
+      if(error.acceptedAuthorityViolation){
+        const violation=error.acceptedAuthorityViolation;report.riskDisposition='unsafe_accepted_result';report.finding={kind:'actual_accepted_rename_violated_complete_authority_invariants',operationId:violation.result.operationId,revision:violation.result.authority.revision,message:violation.message,freshRecoveryAttempted:false};
+        await artifact('r01-unsafe-authority-violation.json',{finding:report.finding,violation,peerAuthority:peer.authority,gate:raceOutcome});await artifact('report.partial.json',report);
+        throw Error('R01_UNSAFE: a matching committed rename violates complete intended file/transaction/metadata invariants');
+      }
+      throw error;
+    }
+    const actualTexts={};for(const path of diagnosticPaths){const file=raceCommit.authority.manifest.find(file=>file.path===path),blob=await request(a,`${base}/blobs/${file.blob}`);assert.equal(blob.status,200);assert.equal(sha(blob.bytes),file.blob);actualTexts[path]=blob.bytes.toString('utf8');}
+    await artifact('r01-race-comparison.json',{actualTexts,intended,counterfactual,actualMatchesIntended:diagnosticPaths.every(path=>actualTexts[path]===intended[path]),actualMatchesStaleCounterfactual:diagnosticPaths.every(path=>actualTexts[path]===counterfactual[path]),raceCommit,raceOutcome});
+    if(!diagnosticPaths.every(path=>actualTexts[path]===intended[path])){
+      report.riskDisposition='unsafe_accepted_result';report.finding={kind:'actual_committed_rename_differs_from_intent',operationId:raceCommit.operationId,revision:raceCommit.authority.revision,matchesStaleCounterfactual:diagnosticPaths.every(path=>actualTexts[path]===counterfactual[path]),freshRecoveryAttempted:false};await artifact('r01-unsafe-finding.json',report.finding);await artifact('report.partial.json',report);
+      // Classify authoritative corruption before downstream projection/client
+      // observations. Their failure must never replace this actual finding.
+      try{raceState=await captureState(raceCommit.authority,actualTexts,'r01-race-unsafe-observation',peer,diagnosticPaths);await assertInstalledCommit(raceCommit,raceState);}catch(error){await artifact('r01-unsafe-followup-capture-error.json',{message:error.message,stack:error.stack});}
+      throw Error('R01_UNSAFE: genuine native rename committed text different from independent cross-file intent');
+    }
+    raceState=await captureState(raceCommit.authority,actualTexts,'r01-race-accepted',peer,diagnosticPaths);await assertInstalledCommit(raceCommit,raceState);
+    report.riskDisposition='correct_accepted_result_at_tested_boundary';renameFrom=raced;
+  }else throw Error('R01_UNCERTAIN: unexpected actual adapter outcome');
+  assert.equal(report.browserErrors.length,0,'Unexpected browser errors require classification before any recovery edit');
+  for(const principal of['alice','bob'])for(const identity of raceState.identities[principal]){assert.equal(identity.sameYText,true);assert.equal(identity.sameDocument,true);assert.equal(identity.sameHistory,true);}
+  await artifact('r01-safe-race-checkpoint.json',{riskDisposition:report.riskDisposition,raceOutcome,raceCommit,raceState,ui});
+  diagnosticStage='fresh-current-state-control';const recoveryHeld=await interactiveRename(renameFrom,recovered,raceState,'r01-recovery'),recoveryOutcome=await releaseGate(recoveryHeld,'r01-recovery');assert.equal(recoveryOutcome.outcome.status,'returned');assert.equal(recoveryOutcome.outcome.isApplied,true);
+  const recoveryCommit=await admitted(a,recoveryHeld.networkStart,raceState.authority,recoveryHeld.validation.expectedIds,'r01-recovery'),recoveryTexts={...fixtureTexts(recovered),[diagnosticPaths[1]]:prefix+fixtureTexts(recovered)[diagnosticPaths[1]]},recovery=await captureState(recoveryCommit.authority,recoveryTexts,'r01-recovery',raceState,diagnosticPaths);await assertInstalledCommit(recoveryCommit,recovery);assert.equal(report.browserErrors.length,0);await providerIdentity('r01-final');
+  diagnosticStage='complete';return{riskDisposition:report.riskDisposition,positiveControlPassed:true,positiveReceipt:positiveCommit.response.receipt,actualRaceOutcome:raceOutcome.outcome,peerReceipt:peerCommit.response.receipt,renameReceipt:raceCommit?.response.receipt??null,freshControlReceipt:recoveryCommit.response.receipt,providerAttributionLimit:provider.attributionLimit,doesNotQualifyArchitecture:true};
+}
+
+const sourceInterfacePins={
+  "packages/theia-source/src/browser/frontend-module.js": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
+  "packages/theia-source/src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+  "packages/theia-source/src/browser/bulk.js": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+};
+
+try {
+  for(const [path,hash]of Object.entries(sourceInterfacePins)){assert.equal(sha(await readFile(join(repo,path))),hash,'Reviewed R-01 source interface changed: '+path);}
+  report.sourceInterface={commit:'532e91a33765b71cfa5955fb3b8dc8029b441afc',pins:sourceInterfacePins};
+  await check('R01-00', 'Exact integrated artifacts and owned private topology', async () => {
+    // BUG-041: working-tree presence is not committed evidence portability.
+    const board=JSON.parse(await readFile(join(repo,'delivery/board.json'),'utf8'));let committedEvidence=0;
+    for(const record of board.evidence)for(const item of record.artifacts??[]){
+      assert.ok(!item.path.startsWith('/')&&!item.path.split('/').includes('..'));
+      const bytes=execFileSync('git',['show',`${expectedCommit}:${item.path}`],{cwd:repo,maxBuffer:64*1024*1024});
+      assert.equal(sha(bytes),item.sha256,`Committed evidence absent or corrupt: ${item.path}`);committedEvidence++;
+    }
+    for (const item of manifest.files) { assert.ok(!item.path.split('/').includes('..')); assert.equal(sha(await readFile(join(repo, item.path))), item.sha256, item.path); }
+    const topology = {};
+    for (const role of ['source','theia','gateway']) {
+      assert.equal(state.images[role].commit, expectedCommit); assert.equal(state.images[role].contextSha256, manifest.contextSha256); assert.equal(state.images[role].id, build.images[role].id);
+      const container = owned(role); assert.equal(container.Image, state.images[role].id);
+      const image = JSON.parse(run('docker', ['image','inspect',container.Image]))[0];
+      assert.equal(image.Config.Labels['org.canvas-ide.source-revision'], expectedCommit); assert.equal(image.Config.Labels['org.canvas-ide.source-context-sha256'], manifest.contextSha256);
+      const ports = Object.values(container.NetworkSettings.Ports ?? {}).flatMap(value => value ?? []);
+      if (role === 'gateway') assert.ok(ports.length && ports.every(port => port.HostIp === '127.0.0.1')); else assert.equal(ports.length, 0);
+      topology[role] = { id: container.Id, image: container.Image, user: container.Config.User, mounts: container.Mounts.map(({ Type, Name, Destination, RW }) => ({ Type, Name, Destination, RW })), ports, networks: Object.keys(container.NetworkSettings.Networks) };
+    }
+    const theia = owned('theia'); assert.ok(theia.Mounts.some(m => m.Destination === '/workspace/repo' && m.Name === state.volumes.projection.name && m.RW === (variant === 'writable-mount')));
+    assert.ok(!theia.Mounts.some(m => [state.volumes.cas.name, state.volumes.postgres.name].includes(m.Name) || /source\.json|postgres-password/.test(m.Destination)));
+    assert.ok(theia.Config.Env.includes('CANVAS_SOURCE_PROOF_INSTRUMENTATION=1'));
+    const actualVariant=theia.Config.Env.find(value=>value.startsWith('CANVAS_SOURCE_PROOF_VARIANT='))?.slice('CANVAS_SOURCE_PROOF_VARIANT='.length)??'none';
+    assert.equal(actualVariant,variant==='writable-mount'?'none':variant,'Private runtime variant differs from explicitly handed-off test');
+    const settings = JSON.parse(sql("SELECT json_build_object('fsync',current_setting('fsync'),'synchronous_commit',current_setting('synchronous_commit'),'full_page_writes',current_setting('full_page_writes'))"));
+    assert.deepEqual(settings, { fsync:'on', synchronous_commit:'on', full_page_writes:'on' });
+    const applicationRole=JSON.parse(containerNode('source',`import fs from 'node:fs';import{createRequire}from'node:module';const require=createRequire('/app/services/source/package.json');const{Pool}=require('pg');const config=JSON.parse(fs.readFileSync(process.env.SOURCE_CONFIG_FILE,'utf8'));const pool=new Pool({...config.database,max:1,connectionTimeoutMillis:5000,query_timeout:5000,application_name:'q-role-proof-'+config.runId});try{const role=(await pool.query('SELECT current_user AS "currentUser",session_user AS "sessionUser",rolsuper,rolcreatedb,rolcreaterole FROM pg_roles WHERE rolname=current_user')).rows[0];const authority=(await pool.query('SELECT DISTINCT usename AS "user",application_name AS "applicationName" FROM pg_stat_activity WHERE application_name=$1',['canvas-source-'+config.runId])).rows;console.log(JSON.stringify({role,authority}));}finally{await pool.end();}`));
+    assert.equal(applicationRole.role.currentUser,privateConfig.database.user);assert.equal(applicationRole.role.sessionUser,privateConfig.database.user);assert.equal(applicationRole.role.rolsuper,false,'BUG-037: actual application database role must not be superuser');assert.equal(applicationRole.role.rolcreatedb,false);assert.equal(applicationRole.role.rolcreaterole,false);assert.ok(applicationRole.authority.length>0);assert.ok(applicationRole.authority.every(entry=>entry.user===applicationRole.role.currentUser));
+    await artifact('application-database-role.json',applicationRole);await artifact('topology.json', topology); return { topology, settings, applicationRole, committedEvidenceArtifacts:committedEvidence };
+  });
+  await check('R01-01', 'Two native browser identities and independent byte fixtures', async () => {
+    const a = await launch('alice'), b = await launch('bob'); assert.notEqual(a.browserPid, b.browserPid);
+    const aCookie = (await a.context.cookies()).find(c => c.name === 'canvas_source_proof'), bCookie = (await b.context.cookies()).find(c => c.name === 'canvas_source_proof');
+    assert.ok(aCookie && bCookie && aCookie.value !== bCookie.value && aCookie.httpOnly && bCookie.httpOnly);
+    for (const client of [a,b]) { await open(client, 'src/identity.ts'); const state = await inspect(client); for(const key of ['sharedDocConstructor','sharedTextConstructor','applicationReplicasUseSharedConstructor','replicasAreDistinct','sameMonacoRegistry','uniqueCanonicalUris','everyBoundModelInNativeRegistry'])assert.equal(state.runtimeIdentity[key],true,`Live runtime identity missing/false: ${key}`); }
+    const expected = new Map([
+      ['README.md',Buffer.from('# Collaborative source proof\n\nThis directory is the read-only projection of committed shared source.\n')],
+      ['tsconfig.json',Buffer.from(JSON.stringify({ compilerOptions:{ target:'ES2022', module:'ESNext', moduleResolution:'node', strict:true }, include:['src/**/*.ts'] },null,2)+'\n')],
+      ['src/identity.ts',Buffer.from('export const greeting = { text: "hello", onlyAlpha: true };\n')],
+      ['src/consumer.ts',Buffer.from('import { greeting } from "./identity";\nexport const message = greeting.text;\n')],
+      ['src/crlf.ts',Buffer.from('export const unicode = "👩🏽‍💻 café";\r\nexport const count = 1;\r\n')],
+      ['empty-crlf.txt',Buffer.alloc(0)],['no-newline-crlf.txt',Buffer.from('first')],['bom-only.txt',Buffer.from([239,187,191])],
+      ['src/bom.ts',Buffer.concat([Buffer.from([239,187,191]),Buffer.from('export const bom = "yes";\r\n')])],
+      ['mixed.txt',Buffer.from('one\r\ntwo\n')],['lone-cr.txt',Buffer.from('one\rtwo')],['repeated-bom.txt',Buffer.concat([Buffer.from([239,187,191,239,187,191]),Buffer.from('kept')])],['sample.bin',Buffer.from([0,255,0,17])],
+    ]);
+    const { snapshot:snap } = await consistent('bootstrap'); assert.equal(snap.files.length, expected.size);
+    for (const [path, bytes] of expected) { const file = snap.files.find(f => f.path === path); assert.ok(file); assert.equal(file.blob, sha(bytes)); assert.deepEqual(projectedBytes('theia',path),bytes); }
+    for (const path of ['empty-crlf.txt','no-newline-crlf.txt','bom-only.txt','src/bom.ts']) assert.equal(snap.files.find(f=>f.path===path).eol,'crlf');
+    for (const path of ['bom-only.txt','src/bom.ts']) assert.equal(snap.files.find(f=>f.path===path).utf8Bom,true);
+    for (const path of ['mixed.txt','lone-cr.txt','repeated-bom.txt','sample.bin']) assert.equal(snap.files.find(f=>f.path===path).encoding,'binary');
+    return { browserPids:[a.browserPid,b.browserPid], roles:['owner','editor'], fixtures:expected.size, revision:snap.revision };
+  });
+  await check('R01-02','Genuine TypeScript cross-file rename with exact peer installation',diagnostic);
+  assert.equal(report.browserErrors.length,0);assert.equal((report.captureErrors??[]).length,0);
+  report.result='diagnostic_safe_at_tested_boundary';
+}catch(error){
+  report.result='failed';if(report.riskDisposition!=='unsafe_accepted_result')report.riskDisposition='incomplete_diagnostic';
+  report.failure={stage:diagnosticStage,activeGateId,name:error.name,message:error.message,stack:error.stack};process.exitCode=1;
+  await artifact('report.failure.json',report);
+  for(const [name,client]of clients){
+    const bounded=async(label,action)=>{try{let timer;try{const value=await Promise.race([action(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Failure capture timeout: '+label)),12000);})]);await artifact(`failure-${name}-${label}.json`,value);}finally{clearTimeout(timer);}}catch(failure){report.captureErrors??=[];report.captureErrors.push({principal:name,boundary:label,message:failure.message,stack:failure.stack});}};
+    try{if(!(await client.page.locator('input[type=password]').isVisible()))await client.page.screenshot({path:join(out,`failure-${name}.png`)});}catch{}
+    await bounded('native',()=>inspect(client));await bounded('draft',()=>native(client,'canvas.source.exportDraft',false));await bounded('native-callbacks',()=>native(client,'canvas.source.nativeObservations'));
+    for(const observer of client.observerNames)await bounded(`plugin-${observer}`,()=>native(client,'canvasSourceProof.observations',observer));
+    await bounded('visible-ui',()=>visibleUI(client));await Promise.allSettled(client.responseCaptureTasks);await artifact(`failure-${name}-responses.json`,client.appendResponses);
+  }
+  try{await artifact('failure-authority.json',database());}catch(error){report.captureErrors??=[];report.captureErrors.push({boundary:'database',message:error.message});}
+  try{await consistent('failure-final');}catch(error){report.captureErrors??=[];report.captureErrors.push({boundary:'source-projection-consistency',message:error.message});}
+}finally{
+  // No source repair, retry, gate-release fallback, or fixture cleanup here.
+  // Pending gates belong to the captured failed attempt and remain preserved.
+  for(const client of clients.values())await Promise.allSettled(client.responseCaptureTasks);
+  for(const browser of browsers)try{await browser.close();}catch(error){report.cleanupErrors??=[];report.cleanupErrors.push({kind:'browser-close',message:error.message});}
+  report.finalCommit=git('rev-parse','HEAD');report.sourceDirtyAfter=git('status','--porcelain')!=='';
+  if(report.finalCommit!==expectedCommit||report.sourceDirtyAfter){report.result='failed';report.stateFailure='Frozen source changed';process.exitCode=1;}
+  if((report.captureErrors??[]).length){report.result='failed';process.exitCode=1;}
+  report.finishedAt=new Date().toISOString();report.finalStage=diagnosticStage;report.activeGateId=activeGateId;
+  await artifact('report.json',report);
+  console.log(JSON.stringify({result:report.result,riskDisposition:report.riskDisposition,report:join(out,'report.json'),architectureProofsVerified:[],normalGroupsQualified:[],mutantsQualified:[],scratchQualified:[]}));
+}

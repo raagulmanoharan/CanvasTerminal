@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,pathlib; p=pathlib.Path(\"/tmp/canvas-arch02-3aacd7c-r01-run1\"); names=[\"r01-peer-state.json\",\"r01-race-unsafe-observation-state.json\",\"r01-before-release.json\",\"r01-provider-before.json\",\"r01-positive-provider.json\",\"failure-alice-native.json\",\"failure-final-consistency.json\"]; out=[]\nfor n in names:\n d=json.loads((p/n).read_text()); o={\"name\":n,\"keys\":list(d)}\n if \"clients\" in d:\n  o[\"clients\"]={k:{\"nativeKeys\":list(v[\"native\"]),\"pluginKeys\":list(v[\"plugin\"]),\"nativeModels\":[m for m in v[\"native\"][\"models\"] if \"qa-r01\" in m[\"uri\"]],\"pluginDocuments\":[a for a in v[\"plugin\"][\"documents\"] if \"qa-r01\" in a[\"path\"]]} for k,v in d[\"clients\"].items()};o[\"identities\"]=d[\"identities\"];o[\"callbacks\"]={k:{\"nativeKeys\":list(v[\"native\"]),\"pluginKeys\":list(v[\"plugin\"])} for k,v in d[\"callbacks\"].items()}\n elif \"selectedAfterPeer\" in d: o[\"selectedAfterPeer\"]=d[\"selectedAfterPeer\"]\n elif \"extension\" in d:o[\"provider\"]={k:v for k,v in d.items() if k!=\"inventory\"}\n out.append(o)\nprint(json.dumps(out,indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T02:57:34.229219+00:00",
+  "completed_at": "2026-11-28T02:57:34.249664+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "32-stdout.txt",
+  "stderr_file": "32-stderr.txt"
+}

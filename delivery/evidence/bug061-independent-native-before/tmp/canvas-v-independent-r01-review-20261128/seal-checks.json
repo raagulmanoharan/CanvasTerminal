@@ -1,0 +1,288 @@
+{
+  "kind": "sealed_Q_artifact_integrity_review",
+  "fixtureOperationsByReviewer": false,
+  "checks": [
+    {
+      "name": "Q exact sealed manifest and dossier",
+      "passed": true,
+      "manifestSha256": "ec3671520d8d5be88eec856d7db8e8d4bb3c4c69c4a2407c0541263f3437c855",
+      "dossierSha256": "4605cfc18f3309f3e640dc81158257283d7ca6ca83e30628f2aec9b689c0a3d4",
+      "entries": 125,
+      "details": "q-sealed-artifact-checks.json"
+    },
+    {
+      "name": "retained actual SQL/API snapshot bytes",
+      "passed": true,
+      "bytes": 9997,
+      "sha256": "45361d7885aa514b356fa2515b0aadbb3d9e1f1ef7401bc2a6cb375c7cdf1f4e",
+      "note": "Independent byte comparison; Q codec replay not rerun"
+    },
+    {
+      "name": "final full SQL authority unchanged",
+      "passed": true,
+      "head": 5,
+      "revision": {
+        "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+        "scope": {
+          "roomId": "r-arch02-50935ca74d",
+          "tenantId": "t-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 5,
+        "writerEpoch": 1
+      },
+      "manifestFiles": 15,
+      "orderedCommits": 5,
+      "outbox": [
+        {
+          "sequence": 1,
+          "delivered": true
+        },
+        {
+          "sequence": 2,
+          "delivered": true
+        },
+        {
+          "sequence": 3,
+          "delivered": true
+        },
+        {
+          "sequence": 4,
+          "delivered": true
+        },
+        {
+          "sequence": 5,
+          "delivered": true
+        }
+      ]
+    },
+    {
+      "name": "all fifteen actual mounted byte captures",
+      "passed": true,
+      "observations": [
+        {
+          "path": "README.md",
+          "bytes": 101,
+          "sha256": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "passed": true
+        },
+        {
+          "path": "bom-only.txt",
+          "bytes": 3,
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "passed": true
+        },
+        {
+          "path": "empty-crlf.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "passed": true
+        },
+        {
+          "path": "lone-cr.txt",
+          "bytes": 7,
+          "sha256": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+          "passed": true
+        },
+        {
+          "path": "mixed.txt",
+          "bytes": 9,
+          "sha256": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+          "passed": true
+        },
+        {
+          "path": "no-newline-crlf.txt",
+          "bytes": 5,
+          "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "passed": true
+        },
+        {
+          "path": "repeated-bom.txt",
+          "bytes": 10,
+          "sha256": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+          "passed": true
+        },
+        {
+          "path": "sample.bin",
+          "bytes": 4,
+          "sha256": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+          "passed": true
+        },
+        {
+          "path": "src/bom.ts",
+          "bytes": 30,
+          "sha256": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "passed": true
+        },
+        {
+          "path": "src/consumer.ts",
+          "bytes": 77,
+          "sha256": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "passed": true
+        },
+        {
+          "path": "src/crlf.ts",
+          "bytes": 74,
+          "sha256": "e6f8cd4c235378b218a0864cfc3a0dcca40830c1a12363a8d19a40705d905850",
+          "passed": true
+        },
+        {
+          "path": "src/identity.ts",
+          "bytes": 60,
+          "sha256": "f9f7f4c45d42cfe4f8efbf58cdde8bb17dcc171068b8c31ce8262f3de00f28a6",
+          "passed": true
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "bytes": 430,
+          "sha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+          "passed": true
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "bytes": 89,
+          "sha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+          "passed": true
+        },
+        {
+          "path": "tsconfig.json",
+          "bytes": 168,
+          "sha256": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Q offline replay attribution and retained bytes",
+      "passed": true,
+      "observations": [
+        {
+          "sequence": 1,
+          "operationId": "seed-arch02-50935ca74d",
+          "updateSha256": "1e8865d61d3e6297c9cc4c70e54ca0140e6da18accec77caa8d5b0a8fcc5df01",
+          "passed": true
+        },
+        {
+          "sequence": 2,
+          "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+          "updateSha256": "08234a7b683b6ba512fb7aa69dfb21e3bfeea4fe548698dc39cd73709db0592c",
+          "passed": true
+        },
+        {
+          "sequence": 3,
+          "operationId": "op-49f86727-c9a5-45e5-991f-2f8e189eb93b",
+          "updateSha256": "f4bae9c8e4ae9052efefb09b1b248c9f22cc0663b72fb27bef410236cdc68425",
+          "passed": true
+        },
+        {
+          "sequence": 4,
+          "operationId": "op-e061251d-f349-458d-a19f-884cbc48e516",
+          "updateSha256": "93ad96acc0df22897864fab3517ed3f764c047677a77793283104741c574b923",
+          "passed": true
+        },
+        {
+          "sequence": 5,
+          "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+          "updateSha256": "293cf5a918d8ad8ad58ea24e3ed7a4f2c8d3e46883fd6b3fbba770d1a87166fe",
+          "passed": true
+        }
+      ],
+      "commandRecord": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/offline-replay-command.json",
+      "actualExitCode": 0,
+      "attribution": "Executed by Q on retained bytes only; reviewer inspected output and hashes, did not rerun"
+    },
+    {
+      "name": "actual verifier codec archive exact retained Git bytes",
+      "passed": true,
+      "observations": [
+        {
+          "path": "index.js",
+          "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+          "passed": true
+        },
+        {
+          "path": "index.d.ts",
+          "sha256": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+          "passed": true
+        },
+        {
+          "path": "package.json",
+          "sha256": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+          "passed": true
+        },
+        {
+          "path": "package-lock.json",
+          "sha256": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6",
+          "passed": true
+        }
+      ],
+      "yjsVersion": "13.6.33",
+      "lib0Version": "0.2.120"
+    },
+    {
+      "name": "single failed primary command and explicit release",
+      "passed": true,
+      "command": {
+        "schemaVersion": 1,
+        "command": [
+          "node",
+          "/tmp/canvas-arch02-independent-R01.mjs",
+          "--execute",
+          "--stage",
+          "risk",
+          "--repo",
+          "/workspace/canvas-ide-integration",
+          "--runtime",
+          "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime",
+          "--commit",
+          "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "--state",
+          "/workspace/canvas-ide-integration/.local/arch02-3aacd7c-r01/state.json",
+          "--run-id",
+          "arch02-50935ca74d",
+          "--build-dir",
+          "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c",
+          "--out",
+          "/tmp/canvas-arch02-3aacd7c-r01-run1"
+        ],
+        "cwd": "/workspace/canvas-ide-integration",
+        "startedAt": "2026-11-28T02:55:45.691523+00:00",
+        "runnerSha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+        "stdout": "execution.stdout",
+        "stderr": "execution.stderr",
+        "exitCode": 1,
+        "pid": 243860,
+        "finishedAt": "2026-11-28T02:56:25.011669+00:00"
+      },
+      "release": {
+        "schemaVersion": 1,
+        "releasedAt": "2026-11-28T03:01:16.197262+00:00",
+        "from": "Q /root/runtime_verification",
+        "to": "root L",
+        "fixture": "arch02-50935ca74d",
+        "statePath": "/workspace/canvas-ide-integration/.local/arch02-3aacd7c-r01/state.json",
+        "disposition": "Preserved unsafe result, no further mutation or recovery",
+        "finalHead": 5,
+        "finalRevision": {
+          "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+          "scope": {
+            "roomId": "r-arch02-50935ca74d",
+            "tenantId": "t-arch02-50935ca74d",
+            "workspaceId": "w-arch02-50935ca74d"
+          },
+          "sequence": 5,
+          "writerEpoch": 1
+        },
+        "finalManifestHash": "bf34cb58165507d03eb8598d9fb302d8a49f7100e6b10c6ba1645f3dc41f46cc",
+        "files": 15,
+        "unchangedSinceFrozenRunnerFailure": true,
+        "noFurtherFixtureOperationsByQ": true,
+        "browsersClosedAndPidsAbsent": true,
+        "rootOwnsLogsStopCleanup": true,
+        "dossier": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/dossier.json"
+      }
+    }
+  ],
+  "pass": 7,
+  "fail": 0
+}

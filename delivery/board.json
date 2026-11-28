@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 90,
+  "revision": 91,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T03:15:16.565252+00:00",
+    "updatedAt": "2026-11-28T03:16:30.665685+00:00",
     "releaseState": "not_ready",
     "summary": "Seven foundation and routing increments accepted. Native TypeScript rename exposed a real source-integrity defect; computation-time freshness repair is under design review. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
@@ -648,7 +648,10 @@
         "EV-ARCH02-composition-3aacd7c",
         "EV-ARCH02-build-3aacd7c",
         "EV-R01-runner-preparation-851be76",
-        "EV-BUG061-native-before-3aacd7c"
+        "EV-BUG061-native-before-3aacd7c",
+        "EV-BUG061-independent-native-before",
+        "EV-BUG061-design-v2",
+        "EV-BUG061-after-plan-v1"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -685,7 +688,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Repair BUG-061 with reviewed computation-start provider freshness, including eager and lazy edit-bearing code actions. Prove original native rename race rejects with no source change and fresh retry succeeds, then run a fresh full17/9/2 matrix. Live-provider tests remain blocked.",
+      "nextAction": "Implement locked independently reviewed V2 provider freshness in tested commits. Independently verify earlier-capture/native hooks and original rename rejection/fresh retry on a new candidate, then run fresh17/9/2. Save each checkpoint to CanvasTerminal; live-provider tests remain blocked.",
       "contributors": [
         "F",
         "I"
@@ -4532,7 +4535,10 @@
         "delivery/evidence/bug061-native-before-3aacd7c/tmp/canvas-arch02-stop-3aacd7c-r01.txt"
       ],
       "evidence": [
-        "EV-BUG061-native-before-3aacd7c"
+        "EV-BUG061-native-before-3aacd7c",
+        "EV-BUG061-independent-native-before",
+        "EV-BUG061-design-v2",
+        "EV-BUG061-after-plan-v1"
       ],
       "blocks": [
         "ARCH-02"
@@ -17304,6 +17310,124 @@
         }
       ],
       "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-BUG061-independent-native-before",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+      "result": "failed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-061"
+      ],
+      "command": "Independent retained runtime/source/artifact review; consistency scripts exit0, actual primary runtime exit1.",
+      "environment": "All125 sealed Q files verified;18 actual runtime consistency checks bind wrong SQL/CAS/mounted/native/plugin bytes to op68c35fe4/head5. Actual producer failure remains unsafe/exit1; review command success only means the evidence is internally consistent. Parser/setup observations retained. No runtime replay or gate.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug061-independent-native-before/archive-index.json",
+          "sha256": "f83013de266891e3dcab3729ff963441a998cf76fa04bd1d30b51f745cb6e0ee"
+        },
+        {
+          "path": "delivery/evidence/bug061-independent-native-before/tmp/canvas-v-independent-r01-review-20261128/manifest.json",
+          "sha256": "24f307134e6a75bdd53f8e2084a84ea125d3aff55e644d2d6473c07c573a6ac4"
+        },
+        {
+          "path": "delivery/evidence/bug061-independent-native-before/tmp/canvas-v-independent-r01-review-20261128/review.json",
+          "sha256": "5595ae3d356ea134573b40a4b9edadc1f6e257ad9b5d0b78c1f965fccd031fdb"
+        }
+      ],
+      "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-BUG061-design-v2",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "implementation_packet_review:BUG-061"
+      ],
+      "command": "Independent exact V1/V2 design and pinned native/source inspection; final read checks exit0.",
+      "environment": "V2 approved SHA5fccb467. Resolve pre-enqueue EOL history, reused action ownership/mutation, command projection, pending destinations and virtual staged targets. Root locks bounded implementation; no actual source/probe/runtime approval.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug061-design-review-v2/archive-index.json",
+          "sha256": "292e9fb18159e6f32cd4cf4ea3f8cb89845a8a922af91a27070c425d52f3cd7c"
+        },
+        {
+          "path": "delivery/evidence/bug061-design-review-v2/tmp/canvas-bug061-design-v1-independent-review/manifest.json",
+          "sha256": "6b06c7bcbc4d32a8a0b4e785cdc050581b6309a1fb5adae1f32ab4a1fe51c8df"
+        },
+        {
+          "path": "delivery/evidence/bug061-design-review-v2/tmp/canvas-bug061-design-v1-independent-review/review.json",
+          "sha256": "ba6e73a2ee1d7286d30f8498a24e518a7813158f5cd5323a023767d9e0f6581e"
+        },
+        {
+          "path": "delivery/evidence/bug061-design-review-v2/tmp/canvas-bug061-design-v1.md",
+          "sha256": "0d51fa16e4a3b7ee1c19614490de6e5eeb99b444afa6777ce35885d0b93357bf"
+        },
+        {
+          "path": "delivery/evidence/bug061-design-review-v2/tmp/canvas-bug061-design-v2.md",
+          "sha256": "5fccb467fbeaeead67fe43b29607075e4584290972a834b2884f5c71d9614600"
+        }
+      ],
+      "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-BUG061-after-plan-v1",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "verification_plan:BUG-061"
+      ],
+      "command": "Independent Q after-evidence plan and earlier-capture test requirements review.",
+      "environment": "Ten component groups and six verifier controls are planned, separate from nine actual mutants. Original851/e0d87 retained; necessary repaired-candidate source pins require a distinct exact reviewed successor. No probe or native afterpass yet.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug061-independent-after-plan/archive-index.json",
+          "sha256": "43272b503c6caefa9f37088499dda1e556612bf4567ce9269082e98e55f24cf3"
+        },
+        {
+          "path": "delivery/evidence/bug061-independent-after-plan/tmp/canvas-bug061-q-after-plan-v1/manifest.json",
+          "sha256": "c29e233dda47418fa9efd7f7d6260ea341fdd4e0fd00ea761594b0ee31551a65"
+        },
+        {
+          "path": "delivery/evidence/bug061-independent-after-plan/tmp/canvas-bug061-q-after-plan-v1/plan.json",
+          "sha256": "bcd195aff2a806d39239572ff261792d42c238d99bf9f2abfedacf898f05fdee"
+        },
+        {
+          "path": "delivery/evidence/bug061-independent-after-plan/tmp/canvas-bug061-q-plan-v1-independent-review/manifest.json",
+          "sha256": "fba0e908c532e572bc672116b14b073acd851fc11d3a11211c708e836dd14159"
+        },
+        {
+          "path": "delivery/evidence/bug061-independent-after-plan/tmp/canvas-bug061-q-plan-v1-independent-review/review.json",
+          "sha256": "4d164c457ebcb982d7a09f679aaa95bf63ee1d565a9aeac9d372ec20c4c9f3c9"
+        }
+      ],
+      "bugId": "BUG-061"
     }
   ],
   "history": [
@@ -17943,6 +18067,13 @@
       "action": "tracker_publication_assigned",
       "cardId": "CID-007",
       "reason": "User explicitly requested repository saving as part of the process, periodic module updates and a live kanban. Add the independent delivery-tooling increment; architecture/native integrity prerequisites remain intact."
+    },
+    {
+      "at": "2026-11-28T03:16:30.665685+00:00",
+      "actor": "L",
+      "action": "native_failure_and_fix_design_reviewed",
+      "cardId": "ARCH-02",
+      "reason": "Retain independently confirmed S1 native failure, five design amendments and distinct after-evidence requirements. Root authorized bounded dormant API then native wiring implementation. No acceptance or architecture gate advances."
     }
   ]
 }

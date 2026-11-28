@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,pathlib; p=pathlib.Path(\"/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c\"); r=json.loads((p/\"result.json\").read_text()); m=json.loads((p/\"source-manifest.json\").read_text()); print(json.dumps({\"resultKeys\":list(r),\"resultSummary\":{k:v for k,v in r.items() if k not in (\"sourceManifest\",\"manifest\",\"files\")},\"manifestSummary\":{k:v if not isinstance(v,list) else {\"count\":len(v)} for k,v in m.items()}},indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T02:53:49.374217+00:00",
+  "completed_at": "2026-11-28T02:53:49.389897+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "14-stdout.txt",
+  "stderr_file": "14-stderr.txt"
+}

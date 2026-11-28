@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-060",
+  "role": "V",
+  "reviewer": "source_feasibility",
+  "candidate": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+  "sourceStatus": "clean, unchanged by reviewer",
+  "disposition": "Confirmed component correctness defect in one version-guard path with two independent losses. Recommend S1 before next integrated build; lead owns classification and repair authorization.",
+  "scope": "Public WorkspaceEdit text intent from an already-open versioned document. Staleness is introduced after actual DTO conversion and before native adapter admission using controlled inputs.",
+  "observed": {
+    "firstLoss": "The real TextEditorsExtImpl passes EditorsAndDocumentsExtImpl into fromWorkspaceEdit. Its getDocument returns DocumentDataExt. The converter reads doc?.version, which is undefined; the actual public document.version is 7. Both Text and Snippet conversion branches use the wrong property.",
+    "secondLoss": "An explicitly supplied DTO modelVersionId:7 is discarded by toMonacoWorkspaceEdit. ResourceTextEdit.lift reads native versionId, so its versionId is undefined.",
+    "adapterConsequence": "With the controlled native binding at version 8 and source file at version 2, the actual SourceBulkAdapter accepts the stale ranges and calls the semantic observer with fresh expectedVersion:2. Its isolated Yjs preview changes peer!!\\nbefore\\n to AFTER\\nbefore\\n. The actual fixture source doc is not modified by that observer.",
+    "guardControl": "A real ResourceTextEdit carrying versionId:7 rejects through the existing stale_source guard before any semantic observer. No later generic source guard can reconstruct the discarded original native version from the freshly sampled source version.",
+    "noDurabilityClaim": "semantic is a controlled observer, not the real session/source authority. No browser, real RPC, source HTTP, PostgreSQL, provider, runtime commit or authorization check occurred."
+  },
+  "exactSources": [
+    {
+      "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/plugin/type-converters.ts",
+      "sha256": "7530cfe9092543777d05f115119b7ddb96b6320a3cc7b3709ba101cea25bfbb2",
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/type-converters.ts",
+      "lines": "619-638"
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/plugin/editors-and-documents.ts",
+      "sha256": "0773997ae684dd444132a24c9900596008ed288378758ae2c588a90de5d423f4",
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/editors-and-documents.ts",
+      "lines": "178-180"
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/plugin/document-data.ts",
+      "sha256": "be0ec7d5b8111af1496c3ea662a025d0c46ca4e92306692746a3144b10e79ec3",
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/document-data.ts",
+      "lines": "79-106"
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/main/browser/languages-main.ts",
+      "sha256": "6eb4744350ea8a26af0db02e926744818a28751d3e07e85de8ad020676cec302",
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/main/browser/languages-main.ts",
+      "lines": "1486-1505"
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/main/browser/text-editors-main.ts",
+      "sha256": "971e463f08a9ad1c98cbca35089f6b6de8541a2fe3c030cec1e60c5fa6706065",
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/main/browser/text-editors-main.ts",
+      "lines": "274-291"
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/source/@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js",
+      "sha256": "9a10d49864a7916b4ee99be64b3cb0dd3a8d193a5c5d83f10e617f945afb4979",
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js",
+      "lines": "34-49"
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/source/packages/theia-source/src/browser/bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/source/packages/theia-source/src/browser/session.js",
+      "sha256": "50c7fcbd9c2195b01bc1e0149e8d51732cf19c722db2dea464403fc526f71f1f"
+    }
+  ],
+  "callerAudit": [
+    {
+      "caller": "TextEditorsExtImpl.applyWorkspaceEdit",
+      "source": {
+        "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/plugin/text-editors.ts",
+        "sha256": "5140730ceecdb5e9707f730e28fb4a860fb60636f0f6779ae2c6ebd9326fabab",
+        "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/text-editors.ts",
+        "lines": "200-203"
+      },
+      "argument": "this.editorsAndDocuments: EditorsAndDocumentsExtImpl",
+      "shape": "getDocument returns DocumentDataExt; public version is document.version"
+    },
+    {
+      "caller": "FileSystemEventServiceExtImpl._fireWillEvent",
+      "source": {
+        "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/plugin/file-system-event-service-ext-impl.ts",
+        "sha256": "56ee0a0ad20151f165670f13ae6d4a695dac1a76f45579df67e5e84323f47423",
+        "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/file-system-event-service-ext-impl.ts",
+        "lines": "157-160, 277-282"
+      },
+      "argument": "this._extHostDocumentsAndEditors: ExtHostDocumentsAndEditors alias of EditorsAndDocumentsExtImpl",
+      "shape": "same DocumentDataExt wrapper; canonical participants remain outside the supported writer envelope"
+    },
+    {
+      "caller": "CodeActionAdapter.provideCodeActions",
+      "source": {
+        "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/plugin/languages/code-action.ts",
+        "sha256": "9c8ecb7998776a09abfc961208c7e3d63988668852f90c9acfbb5084a1bef30b",
+        "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/languages/code-action.ts",
+        "lines": "108"
+      },
+      "argument": "omitted",
+      "shape": "no document lookup/version today; preserve optional behavior"
+    },
+    {
+      "caller": "CodeActionAdapter.resolveCodeAction",
+      "source": {
+        "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/plugin/languages/code-action.ts",
+        "sha256": "9c8ecb7998776a09abfc961208c7e3d63988668852f90c9acfbb5084a1bef30b",
+        "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/languages/code-action.ts",
+        "lines": "143"
+      },
+      "argument": "omitted",
+      "shape": "no document lookup/version today; preserve optional behavior"
+    },
+    {
+      "caller": "RenameAdapter.provideRenameEdits",
+      "source": {
+        "path": "/tmp/canvas-workspace-version-review/source/@theia/plugin-ext/src/plugin/languages/rename.ts",
+        "sha256": "6415e922a7bae88f87774636c0794e2de59c69d32eede90776a57ad27a2f9c30",
+        "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/languages/rename.ts",
+        "lines": "53"
+      },
+      "argument": "omitted",
+      "shape": "no document lookup/version today; preserve optional behavior"
+    }
+  ],
+  "callerSearch": {
+    "path": "/tmp/canvas-workspace-version-review/callers-command.json",
+    "sha256": "8b6b0ff66d04de07080cdc618ffc86833179350493a265ecc1930867c009a5e6"
+  },
+  "unchangedProbe": {
+    "path": "/tmp/canvas-workspace-version-review/version-probe-v2.mjs",
+    "sha256": "7762b7cade25c8d16daa4a9f42158120fdcb3194af7e875c706b12424b8ea948"
+  },
+  "localRuns": [
+    {
+      "path": "/tmp/canvas-workspace-version-review/baseline-result.json",
+      "sha256": "5114045e7a3b4142a4b4079b133caaf5588359f943c392c26873e8c162e86940",
+      "command": {
+        "path": "/tmp/canvas-workspace-version-review/baseline-command.json",
+        "sha256": "24cbca2aa19f738dc6727dfa11b0df0514ad8e521ebdc681125f31fd6972a483"
+      },
+      "label": "baseline",
+      "expectedPassFailExit": [
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/public-only-result.json",
+      "sha256": "24a2c1dbb1c8fd014c70afa8293870e7e1c5598c0e81b87a23ae67ad803d3c31",
+      "command": {
+        "path": "/tmp/canvas-workspace-version-review/public-only-command.json",
+        "sha256": "9f5fb6faac3928284ca585c9c8f4619a0befcb64b89b584b5249f7f59cb6494f"
+      },
+      "label": "public-only",
+      "expectedPassFailExit": [
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/frontend-only-result.json",
+      "sha256": "ee9b89f43ffbf6709f82a4d674dd4dbeceabd8544df54c87bf920d25be1ee5f2",
+      "command": {
+        "path": "/tmp/canvas-workspace-version-review/frontend-only-command.json",
+        "sha256": "696e5fb3d27a64c911a2aa7fa300d6d6a4234df652aa3ab08012603687f39277"
+      },
+      "label": "frontend-only",
+      "expectedPassFailExit": [
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "path": "/tmp/canvas-workspace-version-review/both-result.json",
+      "sha256": "e87c2d76dc9234dcbdef65fdac446804c207017d76d88937af50535c620b7687",
+      "command": {
+        "path": "/tmp/canvas-workspace-version-review/both-command.json",
+        "sha256": "dee2b1e063f000fb6a8282467629ee7f28b8a2fa6dd10a1ffdd9729b417d8d08"
+      },
+      "label": "both",
+      "expectedPassFailExit": [
+        7,
+        0,
+        0
+      ]
+    }
+  ],
+  "causalControls": {
+    "artifact": {
+      "path": "/tmp/canvas-workspace-version-review/causal-overlays.json",
+      "sha256": "e3ec232495669a0efd14f4a0de16c0261008ab1d8936768c32dede1c0a69056c"
+    },
+    "description": "Only private copied published src/lib changed: public lookup doc?.document.version in both Text/Snippet branches; frontend maps modelVersionId to versionId. Each repair alone still fails actual public stale rejection; both together pass all seven unchanged assertions. These are diagnostic overlays, not a maintained product fix."
+  },
+  "initialProbe": {
+    "directory": "/tmp/canvas-workspace-version-review/initial-assumption-probe",
+    "result": {
+      "path": "/tmp/canvas-workspace-version-review/initial-assumption-probe/before-result.json",
+      "sha256": "74350d50dafad0d3de5da7789ee6f0ab33ef3d2ba99b4d0e8e1286e0d6bc464e"
+    },
+    "command": {
+      "path": "/tmp/canvas-workspace-version-review/initial-assumption-probe/before-command.json",
+      "sha256": "820eec138c086dd5cd250a2d4aebfe1217a6315acb472780fdb585d03cc4385e"
+    },
+    "classification": "Preserved 3-pass/3-fail initial probe. It incorrectly expected the real public request to already contain version 7 and treated frontend-only preservation as sufficient. Actual results exposed the earlier wrapper access loss; those initial causal success assumptions were not credited. v2 isolates both seams explicitly."
+  },
+  "minimumRepairRecommendation": [
+    "Extend the maintained pinned src/lib type-converter patch to read the actual DocumentDataExt.document.version for both text and snippet DTO branches, using the audited optional manager shape; do not introduce a fallback based on an unobserved top-level version shape.",
+    "Add maintained pinned src/lib toMonacoWorkspaceEdit mapping of DTO modelVersionId to native versionId. Preserve the optional undefined case and ordinary file-edit metadata.",
+    "Keep missing document/no document-manager paths unversioned. This restores an existing transport guard; it does not newly promise pre-computation versions for code actions, rename providers or WorkspaceEdits assembled before applyWorkspaceEdit is called.",
+    "Add actual public API regressions with both omissions isolated, current and missing-document controls, stale batch zero upload/semantic effects, and both Text/Snippet conversion fields. Snippet writers remain unsupported by the source adapter.",
+    "Independently rerun this unchanged seven-case component probe against the frozen maintained repair. Then require the integrated real two-browser/runtime acceptance to establish product behavior; component diagnosis is not architecture approval."
+  ],
+  "verification": {
+    "path": "/tmp/canvas-workspace-version-review/postcheck.json",
+    "sha256": "87f873db0f11ecc92c750d63750a2d654d394da7814b4457c8b07ebbe78107e2"
+  },
+  "privateCopies": {
+    "path": "/tmp/canvas-workspace-version-review/private-package-verification.json",
+    "sha256": "eb0887b46ba54c921191b2cca4f587983f7bbe1f5de186ada390cd8bb3f254cf"
+  },
+  "boundary": "Read-only repository/source investigation plus actual local classes and controlled component fixtures. All written artifacts are under /tmp; installed packages and tracked repository files unchanged. No gate approval."
+}

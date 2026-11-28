@@ -37,6 +37,12 @@ for (const [folder, typed] of [['src', true], ['lib', false]]) {
     }
     return result;
 }`);
+    for (const convert of ['fromTextEdit', 'fromSnippetTextEdit']) {
+      r(`modelVersionId: doc?.version,\n                textEdit: ${convert}(entry.edit),`, `modelVersionId: doc?.document.version,\n                textEdit: ${convert}(entry.edit),`);
+    }
+  });
+  await pp(`${folder}/main/browser/languages-main.${typed ? 'ts' : 'js'}`, r => {
+    r('resource: monaco.Uri.revive(edit.resource),\n                    textEdit: edit.textEdit,', 'resource: monaco.Uri.revive(edit.resource),\n                    versionId: edit.modelVersionId,\n                    textEdit: edit.textEdit,');
   });
   await pp(`${folder}/main/browser/main-context.${typed ? 'ts' : 'js'}`, (r) => {
     r('openerService, shell, untitledResourceResolver, languageService);', `openerService, shell, untitledResourceResolver, languageService,\n        container.isBound(Symbol.for('canvas.source.publication.v1')) ? ${typed ? '(container.get(Symbol.for(\'canvas.source.publication.v1\')) as { forHost(rpc: RPCProtocol): any })' : 'container.get(Symbol.for(\'canvas.source.publication.v1\'))'}.forHost(rpc) : undefined);`);

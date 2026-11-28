@@ -1,0 +1,11 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-bug057-0a269dd/configs/negative-create_caller_file_id_variable.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-create_caller_file_id_variable.mts(6,9): error TS2322: Type '{ fileId: FileId; encoding: "utf8"; kind: "create"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: undefined; eol: TextEolV2; } | { ...; }' is not assignable to type 'PatchCreateV2'.
+  Type '{ fileId: FileId; encoding: "utf8"; kind: "create"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; eol: TextEolV2; }' is not assignable to type 'PatchCreateV2'.
+    Type '{ fileId: FileId; encoding: "utf8"; kind: "create"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; eol: TextEolV2; }' is not assignable to type 'Omit<Omit<{ readonly kind: "create"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: "utf8" | "binary"; readonly executable: boolean; }, "encoding"> & { ...; } & { ...; }, "fileId"> & { ...; }'.
+      Type '{ fileId: FileId; encoding: "utf8"; kind: "create"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; eol: TextEolV2; }' is not assignable to type '{ readonly fileId?: undefined; }'.
+        Types of property 'fileId' are incompatible.
+          Type 'FileId' is not assignable to type 'undefined'.
+
+result: {"exitCode":2,"signal":null}

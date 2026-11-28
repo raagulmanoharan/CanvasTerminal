@@ -1,0 +1,38 @@
+{
+  "bug": "BUG-057",
+  "severity": "S3",
+  "scope": "Builder isolated compiler oracle; not public contract behavior",
+  "originalCandidate": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+  "falseSignalCases": [
+    "update_eol_variable",
+    "update_bom_variable",
+    "update_eol_pair_variable"
+  ],
+  "originalInlineFixture": "Correctly detects weakening via TS2578 unused directive; retained before report proves this",
+  "encodingVariableDistinction": "Originally mutation-sensitive; not a false-signal case",
+  "originalFalseEvidenceRetained": [
+    "../../committed/logs/negative-update_eol_variable.txt",
+    "../../committed/logs/negative-update_bom_variable.txt",
+    "../../committed/logs/negative-update_eol_pair_variable.txt",
+    "before-confirmed/report.json",
+    "original-manifest.json",
+    "original-inputs.json"
+  ],
+  "probeConstructionFailure": {
+    "path": "before-first-failed/report.json",
+    "classification": "Initial helper incorrectly expected encoding-variable to share the other guards false signal; actual removal made that program compile. Reclassified that observed case explicitly; no declaration change and no failure omitted."
+  },
+  "executionEnvironmentFailures": {
+    "paths": [
+      "failed-child-output-1/result.json",
+      "failed-child-output-2/result.json"
+    ],
+    "classification": "Both stopped before any test credit because child tsc --version exited0 with empty captured stdout. Direct invocation printed Version5.9.3. An unchanged explicit stdout/stderr child probe retained exit7 but dropped both streams under default tool sandbox; additional-permissions mode captured both streams. Actual committed compiler checks used that working mode. No remote request was made; no product defect or independent verification claimed.",
+    "actualRepeatedDiagnostic": [
+      "environment-comparison.json",
+      "subprocess-output-probe.mjs.txt"
+    ]
+  },
+  "repair": "Narrow legacy fixture discriminants; require named diagnostics and causal weakening controls",
+  "omitted": "No unrelated broad root/runtime suite repeated; original root result remains historical at6a656b8"
+}

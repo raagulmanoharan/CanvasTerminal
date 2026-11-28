@@ -1,0 +1,38 @@
+{
+  "bug": "BUG-057",
+  "builderTestCommit": "0a269dd0b4c4dfba88c4eea7c29f41fe99f58615",
+  "command": [
+    "node",
+    "proofs/contracts/patch-v2/evidence/verify.mjs",
+    "--output",
+    "/tmp/canvas-cid006-bug057-0a269dd",
+    "--contracts-only"
+  ],
+  "exitCode": 0,
+  "cleanBeforeAndAfter": true,
+  "builderChecks": 55,
+  "negativePrograms": 47,
+  "causalControls": 6,
+  "testedInputs": 69,
+  "publicBoundariesUnchanged": [
+    {
+      "file": "packages/contracts/src/index.ts",
+      "sha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c"
+    },
+    {
+      "file": "packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+    },
+    {
+      "file": "packages/contracts/src/patch-v2.ts",
+      "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169"
+    },
+    {
+      "file": "docs/patch-protocol-v2.md",
+      "sha256": "edcd600e36747bc9c9142fabd837fd38072f2969ee3ca7904c4319a8fa35711f"
+    }
+  ],
+  "classification": "Test/evidence repair only; independent acceptance pending",
+  "failuresPreserved": "history/classification.json",
+  "tarballSha256": "f6f03af97bb4eb039798a1f2f59b7757f5aaf34f6de7d59cfbc47b11082aeb77"
+}

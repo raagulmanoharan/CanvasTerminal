@@ -1,23 +1,42 @@
 {
-  "schemaVersion": 1,
-  "scope": "CID-006 builder type/spec handoff; not independent acceptance",
-  "testedSourceCommit": "6a656b81f1d5f7a9f3bee07538986c2ad15e6e3e",
+  "schemaVersion": 2,
+  "scope": "CID-006 BUG-057 builder test/evidence repair; no independent acceptance",
+  "testedSourceCommit": "0a269dd0b4c4dfba88c4eea7c29f41fe99f58615",
   "sourceStatusBefore": "clean",
   "sourceStatusAfter": "clean",
-  "evidenceCommitPolicy": "This follow-up adds evidence only; all tested source/program/input hashes remain unchanged",
-  "approvedProposalSha256": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5",
-  "approvedDeclarationBlockSha256": "e1a98df89052c99ce8c0229b8fcb4a3a053e79520e4e4032444fb2b0bf048604",
+  "evidenceCommitPolicy": "This follow-up adds retained evidence only; all69 tested inputs remain unchanged",
+  "supersedes": {
+    "originalCandidate": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+    "manifest": "bug-057/history/original-manifest.json",
+    "sha256": "2a9c6719671269d5a08a8627631dc72b9f26f070ca6e9462a0fd931b9f530a9c",
+    "reason": "Withdraw isolated-oracle credit for the three wrong-reason cases; preserve original logs and distinguish inline and package checks"
+  },
   "results": {
     "builderChecksPassed": 55,
-    "rootTestsPassed": 73,
+    "isolatedNegativeCompilerPrograms": 47,
+    "targetedCausalWeakeningControls": 6,
     "frozenFilesUnchanged": 12,
     "packedTypeConsumerPassed": true,
     "runtimeTypeOnlyExportsRejected": 3,
-    "isolatedNegativeCompilerPrograms": 47
+    "rootSuiteRerun": false
   },
-  "failuresRetained": [
-    "baseline/record.json",
-    "preflight/record.json"
+  "publicBoundariesUnchanged": [
+    {
+      "file": "packages/contracts/src/index.ts",
+      "sha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c"
+    },
+    {
+      "file": "packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+    },
+    {
+      "file": "packages/contracts/src/patch-v2.ts",
+      "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169"
+    },
+    {
+      "file": "docs/patch-protocol-v2.md",
+      "sha256": "edcd600e36747bc9c9142fabd837fd38072f2969ee3ca7904c4319a8fa35711f"
+    }
   ],
   "testedInputs": [
     {
@@ -74,7 +93,7 @@
     },
     {
       "file": "packages/contracts/type-tests/patch-v2.ts",
-      "sha256": "47af9076dc1c1417903e3648894f82d4bd53f5e1b0b7ecaae947b04595151254"
+      "sha256": "bf7341b98c20182dec9a0e446d7edcce2d53d35a6bb1af442a4b9241c4a3eea3"
     },
     {
       "file": "docs/patch-protocol-v2.md",
@@ -82,7 +101,15 @@
     },
     {
       "file": "proofs/contracts/patch-v2/evidence/verify.mjs",
-      "sha256": "7a197455fd12815bbe74f95e22511cde879ed4a229c1fa8a223ad9c22706cd76"
+      "sha256": "d7eeb50a60923825b188b4825f64301098435566a4e6d336e1b2e9ecdca8c97f"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/bug-057/diagnostic-expectations.json",
+      "sha256": "f23b2477b32dfb7aba142a00ccfdb70fbf7240cd9f6ae885d76df1cebab7b451"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/bug-057/weakening-probe.mjs",
+      "sha256": "8febf3a1582301c59eac11c72178959ebc62602c133f1039b4f11f434667929d"
     },
     {
       "file": "proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts",
@@ -274,7 +301,7 @@
     },
     {
       "file": "proofs/contracts/patch-v2/evidence/programs/packed-consumer.mts",
-      "sha256": "610d5b434f52529504d25ab5ca666287e2daf79000f4afd547600bade0916537"
+      "sha256": "d9c90f8e2f14f94de58f54d5e92ff3a2ead86c097b37ab499a1675d3fc4eb2e9"
     },
     {
       "file": "proofs/contracts/patch-v2/evidence/programs/packed-runtime.mjs",
@@ -286,14 +313,14 @@
     },
     {
       "file": "proofs/contracts/patch-v2/evidence/programs/support.mts",
-      "sha256": "03bd4e221117ae51a8599258e36f395c5aaa1669a528d0f617cf1a8f96378fac"
+      "sha256": "7e6f18bc6404219107b5448ae1dd230497afb167925dcfe3e7e11cb44246e99b"
     }
   ],
   "artifacts": [
     {
       "path": "README.md",
-      "bytes": 3663,
-      "sha256": "0a22fea8975cb8480a29548e78b3ecdaab9fc17fc8f3d4683220955808bdb600"
+      "bytes": 4341,
+      "sha256": "df3a073781f0543ace3962a681576bd1068754604318ecfa34a9fa25803da3ed"
     },
     {
       "path": "baseline/npm-check.json",
@@ -304,6 +331,846 @@
       "path": "baseline/record.json",
       "bytes": 948,
       "sha256": "652f9827eb55a50391f0ffa9619b8b41b7e8a01e408922b9a812f02a1f6c78fe"
+    },
+    {
+      "path": "bug-057/README.md",
+      "bytes": 3385,
+      "sha256": "54e52100715fdaeb21895b033c905ca6ca23a3fa0318f816727c70d29d3951ec"
+    },
+    {
+      "path": "bug-057/committed/logs/compiler-version.txt",
+      "bytes": 260,
+      "sha256": "78400e563a02f02b19fc1d4b924157881c0cd7222f1f38965874a2df948a9f5c"
+    },
+    {
+      "path": "bug-057/committed/logs/contract-fixtures.txt",
+      "bytes": 293,
+      "sha256": "c9a83dcc7da4c62b83f0b2d0e90e8852174fa5025e32d48589f55806f8d031ad"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-docs-architecture-contracts.md.txt",
+      "bytes": 17892,
+      "sha256": "d69f7529ee183b6dd92a29e892e07a40b302095dde7850d1f5869e869a91a900"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-docs-source-protocol-v2.md.txt",
+      "bytes": 32829,
+      "sha256": "b6aaeb5f00350efbf5c6011aa5046fa1827efac79644b09ae88249f11036f7f9"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-package-lock.json.txt",
+      "bytes": 2435,
+      "sha256": "b58550e614f870ef3da36cbb947da37188287c92201965251a85748d397487c8"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-package.json.txt",
+      "bytes": 1145,
+      "sha256": "b7409f673a2e5ba99d555de95b50115f9ecd0beb8164399c299e8a70ae393033"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-packages-contracts-package.json.txt",
+      "bytes": 559,
+      "sha256": "fd96db0938ac6eac48d6c6cf1d1d9797eec7f2d6d306de3ded77e3f2b9589447"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-packages-contracts-src-index.ts.txt",
+      "bytes": 14590,
+      "sha256": "3f526443d668e7e011925beb4c21f8e5639d6d20c4361c96008e09c88fd269fe"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-packages-contracts-src-source-v2.ts.txt",
+      "bytes": 8656,
+      "sha256": "9126948ce937c6b0b714125486a6e3b16d85b32856e8f4ef902d11963412305b"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-packages-contracts-tsconfig.json.txt",
+      "bytes": 472,
+      "sha256": "eb3b6d02ae5af0073beb98ffa3b7bc5a433337ee24a2431c3056a1b20c8d1070"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-packages-contracts-type-tests-identities.ts.txt",
+      "bytes": 1552,
+      "sha256": "987afbdb6fa4ed8b740b8e17022cced0770ae444104b34d47992038159a69eb0"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-packages-contracts-type-tests-source-v2.ts.txt",
+      "bytes": 14384,
+      "sha256": "76f8bf7bbb7f2413224753b12f1914ada87cff049d007a9b0e66de93cf9c8e9d"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-packages-contracts-type-tests-transactions.ts.txt",
+      "bytes": 1731,
+      "sha256": "e560f6555aa11220ca14b3b97262687ee04040886a7d8ecc27fbcdde4f4990a7"
+    },
+    {
+      "path": "bug-057/committed/logs/frozen-tests-contracts-boundaries.test.mjs.txt",
+      "bytes": 3130,
+      "sha256": "dfac07ba4b7cc36f559a4b169f355837b0ac1656c7dcb26380ad0e174b958a55"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-binary_create_has_eol_variable.txt",
+      "bytes": 1862,
+      "sha256": "793dbf42ac324e2e73778f87fd5e8998b727ee3b0504500333d8d54fcef80eaa"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-capture_error_excluded.txt",
+      "bytes": 511,
+      "sha256": "a8908cea6610834a1d0cd399bdb7c37df7ae70a900e2d4c4f60f03bf877bb004"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-checkpoint_as_execution_revision.txt",
+      "bytes": 756,
+      "sha256": "505b8519f779c5d240bf3157d21dcdfb4602ba0b0b278b06da3c6b160ae83f5b"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-client_as_trusted_acceptance.txt",
+      "bytes": 727,
+      "sha256": "73eec492773fa79c82fc0ddd05373c4ab342cf1fe3827f753f005480b78eeb8f"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-client_destinations_variable.txt",
+      "bytes": 900,
+      "sha256": "03d2c83b453323cbd4f976db828903a73bd24e82a5b9c0172c27d2fcb31dab73"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-client_expiry_variable.txt",
+      "bytes": 855,
+      "sha256": "b09bf00ccc16c326d2996646d3f64345beaf73f628bc06a14521923bb0aee1a8"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-client_fence_variable.txt",
+      "bytes": 855,
+      "sha256": "7455175776273fa622437624633411d27573c0c9d39ada47ac91e34561adf3ec"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-client_hash_variable.txt",
+      "bytes": 853,
+      "sha256": "09d116955fae1bf2630c9b545c0910f18249755c1d44b3d1adb369905334f3cd"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-client_proposal_hash_variable.txt",
+      "bytes": 872,
+      "sha256": "2fbdd138c489f9515dc3501e074cde994dc0a6a901496220535ed5186b42f71f"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-client_review_versions_variable.txt",
+      "bytes": 920,
+      "sha256": "0086da44a1b31171e749ecb2fb1b9a34e7f32118f5c1274d20407552c920d526"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-create_caller_bom_variable.txt",
+      "bytes": 1856,
+      "sha256": "98428f2989a7711c41110f5c36d6acb2f1b56ac73b9c329bd522b8c2b4bb3402"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-create_caller_file_id_variable.txt",
+      "bytes": 1612,
+      "sha256": "bfe9267a10fefd31dba0e266c1f06d3aaf13ca3a97fa33de2ba4e27dc5ca737b"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-create_missing_encoding.txt",
+      "bytes": 1402,
+      "sha256": "09ee43325a1297d09eb2e839af1e8e54ffaf1c947db504053d9b6cfd80152076"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-empty_proposal.txt",
+      "bytes": 565,
+      "sha256": "9b15fc88efe9a250454988354a4c6cdc1b0fcc7c0f31322cdabe109aaeb9e8b6"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-eol_bom_variable.txt",
+      "bytes": 722,
+      "sha256": "5e60ff53796d384a06f873c13f9d2b7cd5871937dfc8694cf505423a1ab81117"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-eol_encoding_variable.txt",
+      "bytes": 735,
+      "sha256": "9b7a14678a8a0b62f0473ff7a16276a346a2548a436bb27a2a1003cb03270119"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-eol_missing_before_blob.txt",
+      "bytes": 597,
+      "sha256": "0d8b0bf3dafeb8a970eafe0c7ac3087814aa29bb3e5044a8bddab655a851ddce"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-eol_missing_before_eol.txt",
+      "bytes": 597,
+      "sha256": "e1a68d0addc5d7c8131f1d5da6bd281c1b0032cde443377511307116b522ecfe"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-eol_nonexistent_after_blob.txt",
+      "bytes": 557,
+      "sha256": "accfc020740dd3fae3ff098cd2ee937380732d8fdcb288bfb68a5f96c1e7df34"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-execution_revision_as_patch.txt",
+      "bytes": 730,
+      "sha256": "ac72d610294dcac83f541ca1dda629f47f05bf919606f319109b182e8932967e"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-failure_needs_error.txt",
+      "bytes": 576,
+      "sha256": "6b84855072203ba224e2a74acee25b7516534ec327b4a8039f6026a329014cf8"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-missing_acceptance_version.txt",
+      "bytes": 551,
+      "sha256": "8872f3b2eb44b1cd53683d108a37b6f73638faad3f430f706e98b5f9a328f878"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-missing_proposal_version.txt",
+      "bytes": 543,
+      "sha256": "4e91074f34602e6dd55684801b1aba482bac3e3cf8e1cdec5207094a815ea3e8"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-missing_review_request_version.txt",
+      "bytes": 582,
+      "sha256": "e53ecaf4e7497d73a3fe6240b6f629b7bf1fcbea1ec17f49dae669b31d60caf8"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-missing_review_version.txt",
+      "bytes": 535,
+      "sha256": "efeec9ceee7c7bb8a967bcc27300a17a3eac421ee7d5ba1fdcee73cd5199c8b7"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-operation_as_attempt.txt",
+      "bytes": 697,
+      "sha256": "5245f15c42d019057f388ce9f5e47c2fbeec50ea7dc50579d13bf6473fe58c70"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-patch_as_review_identity.txt",
+      "bytes": 712,
+      "sha256": "941bc070a7564714b665b7da14b254addfe2daa98d270bb92dd83752aebd27ea"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-patch_error_not_source_result.txt",
+      "bytes": 523,
+      "sha256": "57c35ac6747ef5ae363fa0c578624b0f54018fd267813f47f565b99d13176bfc"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-provider_error_excluded.txt",
+      "bytes": 517,
+      "sha256": "22387b4a0aeb1b7d20f6678efb90e65a0ef7e9a330d7cfa85e8575c0fa1cf8dc"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-receipt_is_not_review.txt",
+      "bytes": 588,
+      "sha256": "da5a4113cbc425f3799d37d5f9d2f72c35a483a231daedd5b662a8c7987508e8"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-source_error_domain_unchanged.txt",
+      "bytes": 522,
+      "sha256": "d65ee3c9f3a0b4eceb2b98d12e89ce153109a88c7effafdedb20b43bfd728685"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-source_revision_as_checkpoint.txt",
+      "bytes": 740,
+      "sha256": "936bf9c70afd3ca284081a1d80c57bbcf7ed61fd6eda03838b784831d4214f6e"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-success_needs_value.txt",
+      "bytes": 656,
+      "sha256": "c0cc74f8043f1a0937629d988a612afdd08c4149785f2de9eef3bbab71cd0c9e"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-text_create_missing_eol.txt",
+      "bytes": 1337,
+      "sha256": "16286aa2ec40eb806fce6a42e17c011bb594168157c70c69b04ccf64285961ca"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-text_create_missing_eol_variable.txt",
+      "bytes": 1361,
+      "sha256": "98249c428a68ecdf5c5ffed4cf28ddee05b90e0498a3c2a83d28d8e20d7652eb"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-trusted_as_client_submission.txt",
+      "bytes": 642,
+      "sha256": "4d425a181b7b5fa1017d8908548405b343a6e3c22f38d631be7adba022e2f8c6"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-unbranded_review_file_version.txt",
+      "bytes": 745,
+      "sha256": "5e63019ab91330cb4d26208c82e2fa90c9c31b36a1c1eaf07ee754722fbe2ae9"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-unsupported_eol_value.txt",
+      "bytes": 501,
+      "sha256": "2e81c1b9c2b8e275846fff1201027caf45217de48477fe761ff6d2e3501e2d85"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-update_bom_variable.txt",
+      "bytes": 1379,
+      "sha256": "02a3de138514bf41177e9b6e2a08eaad3794309b3af4c2973d5e18821235d596"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-update_encoding_literal.txt",
+      "bytes": 1372,
+      "sha256": "002809f856113561933ab7ca59bcfb16838e6296718469a021e709489d0c2487"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-update_encoding_variable.txt",
+      "bytes": 1374,
+      "sha256": "041b7a2090ac7b77031dd06c11e8376f9d5587bf6524f860bf409ffdc4b8abea"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-update_eol_pair_variable.txt",
+      "bytes": 880,
+      "sha256": "0152e822f1a8c4c9600711ecec3979f732d276084150c93b3d6361a9a4ddb135"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-update_eol_variable.txt",
+      "bytes": 758,
+      "sha256": "1f1a5da871601cb83cfce4e308b5cdd1ef65a0196e802d7d70026c54152f1d03"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-v1_checkpoint_no_format_upgrade.txt",
+      "bytes": 674,
+      "sha256": "816e5d9c4c329c38dcbbe15315dc005d14590b1aa40bbbc1c5c5479d6cccc188"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-v1_error_domain_unchanged.txt",
+      "bytes": 522,
+      "sha256": "686adb6f421167fce893d5f418cb062574c318153ae6c4bbba1bd0468e43709c"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-v1_service_no_silent_upgrade.txt",
+      "bytes": 1321,
+      "sha256": "9eb4ba65896c5bf473453cae5bb3e403a7a23686f402a29331fc6b99d28d5ce2"
+    },
+    {
+      "path": "bug-057/committed/logs/negative-wrong_proposal_version.txt",
+      "bytes": 480,
+      "sha256": "42ccfdbd9687d4f5362fa08e2c8bafc4956e00a4ca0f0fcb3c89dc63c3dcf29a"
+    },
+    {
+      "path": "bug-057/committed/logs/npm-install-packed.txt",
+      "bytes": 338,
+      "sha256": "16a1551fc6d86986c33c7f3883d3dfbe72b374574e6e92b39c7f9af67bd3a0c9"
+    },
+    {
+      "path": "bug-057/committed/logs/npm-pack.txt",
+      "bytes": 1572,
+      "sha256": "42348a31ca7ab59a14cc3e6191cc9dc44569a3968fa3a6e986d01006054257b4"
+    },
+    {
+      "path": "bug-057/committed/logs/packed-consumer.txt",
+      "bytes": 323,
+      "sha256": "29ec0dff2a19deb1161059541515f10bd59014082c94e799cbdd4b15500b599e"
+    },
+    {
+      "path": "bug-057/committed/logs/positive.txt",
+      "bytes": 316,
+      "sha256": "17163b4487674eff171843cb1d94fc5691913abbe4d558716b5f28e5f02a49ec"
+    },
+    {
+      "path": "bug-057/committed/logs/revision.txt",
+      "bytes": 158,
+      "sha256": "a3879d2efe45f6d81e49f955dcf9b93f087eb1a247f140f75361b8ad4131b912"
+    },
+    {
+      "path": "bug-057/committed/logs/runtime-types-only.txt",
+      "bytes": 374,
+      "sha256": "79f818e372f76af33298a972e818a4cd8115c23fafc403e886e32ea4b6019916"
+    },
+    {
+      "path": "bug-057/committed/logs/status-after.txt",
+      "bytes": 117,
+      "sha256": "4d960851dc868100840f9aaf221c2664d7a88278c7c450b685a4b47d118116f2"
+    },
+    {
+      "path": "bug-057/committed/logs/status-before.txt",
+      "bytes": 117,
+      "sha256": "4d960851dc868100840f9aaf221c2664d7a88278c7c450b685a4b47d118116f2"
+    },
+    {
+      "path": "bug-057/committed/logs/targeted-weakening.txt",
+      "bytes": 419,
+      "sha256": "d1c6c40b516fb8a19a92fa15fdc2117e75cb4a00b597e9fb0eaf39352dc5f27d"
+    },
+    {
+      "path": "bug-057/committed/package-inventory.json",
+      "bytes": 1272,
+      "sha256": "6236979f044bad41bee42851661430572a997709b61df8672ffd3dcaf7d09362"
+    },
+    {
+      "path": "bug-057/committed/result.json",
+      "bytes": 89993,
+      "sha256": "445e1536131292a16b3d832ea37c6f6f77b3cce085aa43760723a5224f6da518"
+    },
+    {
+      "path": "bug-057/committed/weakening/report.json",
+      "bytes": 13442,
+      "sha256": "e68ed3ac5487015d1fbae217c0d3d91957bbd3b39f298aca83bd623c914e6e76"
+    },
+    {
+      "path": "bug-057/diagnostic-expectations.json",
+      "bytes": 7417,
+      "sha256": "f23b2477b32dfb7aba142a00ccfdb70fbf7240cd9f6ae885d76df1cebab7b451"
+    },
+    {
+      "path": "bug-057/handoff.json",
+      "bytes": 1237,
+      "sha256": "f74d0c9904fad2df42c5b86ae76e11b2f7020ad35b565c256378b69e315557fd"
+    },
+    {
+      "path": "bug-057/history/after-first/report.json",
+      "bytes": 7867,
+      "sha256": "4c2ca9e4dddec864fab4d74c16f1314d054ce0d07a2cf90b8b08f632cbf4f39d"
+    },
+    {
+      "path": "bug-057/history/before-confirmed/report.json",
+      "bytes": 16317,
+      "sha256": "d86f705911425e7896b6b85a4c0b7bf29f86111cc99e7af70d40216b0e2324d6"
+    },
+    {
+      "path": "bug-057/history/before-first-failed/probe-used.mjs.txt",
+      "bytes": 5321,
+      "sha256": "93ea035067f8c585f5249b2a68172fb61acbd687a838baebcf91d3649b562358"
+    },
+    {
+      "path": "bug-057/history/before-first-failed/report.json",
+      "bytes": 13727,
+      "sha256": "04dce9e99971375979b861c9be1eef4a4019c33afc1733516a05b4383cae6b67"
+    },
+    {
+      "path": "bug-057/history/classification.json",
+      "bytes": 2130,
+      "sha256": "67f78ad66fec096fd8095380047202563332c42ee5e8631bd38529f20d4ef3dc"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/compiler-version.txt",
+      "bytes": 260,
+      "sha256": "78400e563a02f02b19fc1d4b924157881c0cd7222f1f38965874a2df948a9f5c"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/contract-fixtures.txt",
+      "bytes": 293,
+      "sha256": "c9a83dcc7da4c62b83f0b2d0e90e8852174fa5025e32d48589f55806f8d031ad"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-docs-architecture-contracts.md.txt",
+      "bytes": 17892,
+      "sha256": "d69f7529ee183b6dd92a29e892e07a40b302095dde7850d1f5869e869a91a900"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-docs-source-protocol-v2.md.txt",
+      "bytes": 32829,
+      "sha256": "b6aaeb5f00350efbf5c6011aa5046fa1827efac79644b09ae88249f11036f7f9"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-package-lock.json.txt",
+      "bytes": 2435,
+      "sha256": "b58550e614f870ef3da36cbb947da37188287c92201965251a85748d397487c8"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-package.json.txt",
+      "bytes": 1145,
+      "sha256": "b7409f673a2e5ba99d555de95b50115f9ecd0beb8164399c299e8a70ae393033"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-packages-contracts-package.json.txt",
+      "bytes": 559,
+      "sha256": "fd96db0938ac6eac48d6c6cf1d1d9797eec7f2d6d306de3ded77e3f2b9589447"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-packages-contracts-src-index.ts.txt",
+      "bytes": 14590,
+      "sha256": "3f526443d668e7e011925beb4c21f8e5639d6d20c4361c96008e09c88fd269fe"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-packages-contracts-src-source-v2.ts.txt",
+      "bytes": 8656,
+      "sha256": "9126948ce937c6b0b714125486a6e3b16d85b32856e8f4ef902d11963412305b"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-packages-contracts-tsconfig.json.txt",
+      "bytes": 472,
+      "sha256": "eb3b6d02ae5af0073beb98ffa3b7bc5a433337ee24a2431c3056a1b20c8d1070"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-packages-contracts-type-tests-identities.ts.txt",
+      "bytes": 1552,
+      "sha256": "987afbdb6fa4ed8b740b8e17022cced0770ae444104b34d47992038159a69eb0"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-packages-contracts-type-tests-source-v2.ts.txt",
+      "bytes": 14384,
+      "sha256": "76f8bf7bbb7f2413224753b12f1914ada87cff049d007a9b0e66de93cf9c8e9d"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-packages-contracts-type-tests-transactions.ts.txt",
+      "bytes": 1731,
+      "sha256": "e560f6555aa11220ca14b3b97262687ee04040886a7d8ecc27fbcdde4f4990a7"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/frozen-tests-contracts-boundaries.test.mjs.txt",
+      "bytes": 3130,
+      "sha256": "dfac07ba4b7cc36f559a4b169f355837b0ac1656c7dcb26380ad0e174b958a55"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-binary_create_has_eol_variable.txt",
+      "bytes": 1868,
+      "sha256": "df29e23c73cb8809fc3919d8a60815f91140ed606962dbbfd2c55fde17edf0dd"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-capture_error_excluded.txt",
+      "bytes": 517,
+      "sha256": "e8d9bc4d70232f14410efca0823d32ed0a02768ee534b336ee8a493605616138"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-checkpoint_as_execution_revision.txt",
+      "bytes": 762,
+      "sha256": "c256dc21f333accfb988f882fd1228d6412b92ea4ff0ecc3f5769cfcb8ff3dfa"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-client_as_trusted_acceptance.txt",
+      "bytes": 733,
+      "sha256": "9f1c6cc1ffacf158653f3cd714966b29e210e35da366947114bf515e9bfda2fb"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-client_destinations_variable.txt",
+      "bytes": 906,
+      "sha256": "3782c9ba79d65ffd0d85fe8a85947c9729956241e4b40f00c19e4bae95dfebb4"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-client_expiry_variable.txt",
+      "bytes": 861,
+      "sha256": "32f47f50a33f46d1e850d033559004db4f9fbab2710f97215eb84f73027229be"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-client_fence_variable.txt",
+      "bytes": 861,
+      "sha256": "9c4fb534dba2742a616aba6687a61095d850a893586054290b7e3fd9c764bce9"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-client_hash_variable.txt",
+      "bytes": 859,
+      "sha256": "1941e80b65839a9f7c01eaa8f638cbedddac541cfc14887abee782d7f45e8a76"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-client_proposal_hash_variable.txt",
+      "bytes": 878,
+      "sha256": "fe2602775f1630a84bb515012cc2a1b6eaeaf2e6a329b5544ae406fdec6645ee"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-client_review_versions_variable.txt",
+      "bytes": 926,
+      "sha256": "dccf401237e57fbd516650a9d88ec83c20fdad68c66e0329efd59fe71ab9716f"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-create_caller_bom_variable.txt",
+      "bytes": 1862,
+      "sha256": "0acc6c4480fdc6c89a3be7786998b6b4933ba410e3afb9c31c34797b73434ab1"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-create_caller_file_id_variable.txt",
+      "bytes": 1618,
+      "sha256": "ade99ac3a36c20d04b1a7f2cb66531aaf3a665ef6390289af6db9d9fe3738ed7"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-create_missing_encoding.txt",
+      "bytes": 1408,
+      "sha256": "ad1e5839262087073b57281ae7e04ef23ac2136ff2dad0357c3fc4ed34a5fa04"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-empty_proposal.txt",
+      "bytes": 571,
+      "sha256": "8a1816b2dc3179dfb3bd8edb84b3325eb4b31cb285aa3ef10e30749467a1bf06"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-eol_bom_variable.txt",
+      "bytes": 728,
+      "sha256": "27732b1200fa5d648e9f15d96965ee3347c3fd660804f148ca77db3b0df47cbd"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-eol_encoding_variable.txt",
+      "bytes": 741,
+      "sha256": "c7715e5e4fc56e228c171d01cd67f12e8b60dea96d2fb581b2ee11aea124b788"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-eol_missing_before_blob.txt",
+      "bytes": 603,
+      "sha256": "eda04dd6543abe002accc28613aa5bbee919cb88fc7f99f8625f8a250a27b41d"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-eol_missing_before_eol.txt",
+      "bytes": 603,
+      "sha256": "0cc8a3a155fd70034a2c8d48b8495453d60532e688cf207869182afc74ce955a"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-eol_nonexistent_after_blob.txt",
+      "bytes": 563,
+      "sha256": "32d000bd830e70bf50e25d24c11b8d7df9fcdd488697f9ee3c13915aed3c59be"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-execution_revision_as_patch.txt",
+      "bytes": 736,
+      "sha256": "f11875e2b5c9a5da74df72e55289dc7177727bf697f878abeab344b64cf6b8e3"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-failure_needs_error.txt",
+      "bytes": 582,
+      "sha256": "79ee685d0fef111b154ffdb95bb4f2286ee258381f23136f767a24eade2e75b9"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-missing_acceptance_version.txt",
+      "bytes": 557,
+      "sha256": "ea0b48d8d6727890b9ff90a6b0badfca5fabcefa2fc6cb31ff78c88d047dce00"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-missing_proposal_version.txt",
+      "bytes": 549,
+      "sha256": "eaba6948d8b5d7d2fc335b7373f60b213fc0ca82ecf39c5a7a764706bc00ff1e"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-missing_review_request_version.txt",
+      "bytes": 588,
+      "sha256": "48773bea6d50261e7bbd915fe0fe9a9a0473f62e41209d03a5c84e974e3861a2"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-missing_review_version.txt",
+      "bytes": 541,
+      "sha256": "99d09d4502eea29e59d2bdb6b3ce5069699d90b261017a1b098131a7207f3f9a"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-operation_as_attempt.txt",
+      "bytes": 703,
+      "sha256": "c4325cd6772338528000c6f4f83ae65b66e58f7d809b331f88ead51aaac5b547"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-patch_as_review_identity.txt",
+      "bytes": 718,
+      "sha256": "b94f283527ce3a8f2e35d2d7f0019e20e6343d429cd341748b3f8f6119a9b086"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-patch_error_not_source_result.txt",
+      "bytes": 529,
+      "sha256": "74fc501db01ce3bd8eb8f56b85eaa6019b946745ad166993555701c6cac40d90"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-provider_error_excluded.txt",
+      "bytes": 523,
+      "sha256": "c171282ea7a1bac1c0bdb51486cac4c93effcd659586d4ff096550d9058c5b1b"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-receipt_is_not_review.txt",
+      "bytes": 594,
+      "sha256": "103efd5f25c440dc07dd09749c00c3c8ab073fa41208083947f3d67e2a56603f"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-source_error_domain_unchanged.txt",
+      "bytes": 528,
+      "sha256": "27afec1b49ce0eaf49829beaeb7c0f2262e8db093a8e87d8428668e70d439199"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-source_revision_as_checkpoint.txt",
+      "bytes": 746,
+      "sha256": "f6f4219ad23236b92442c488ea3a63eb6ecd2632a1d8a44f01ab63ba44a0ef79"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-success_needs_value.txt",
+      "bytes": 662,
+      "sha256": "02f6da1ba0fc5767ea61829d4954fbb9529b91cf3f8a6eae0076ccbddb1651b7"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-text_create_missing_eol.txt",
+      "bytes": 1343,
+      "sha256": "4f17dc073686f1e8e7a4c0de8d915a62fc35838d8996c94e58b2965fcd5d85ae"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-text_create_missing_eol_variable.txt",
+      "bytes": 1367,
+      "sha256": "79e144c08568952127b871a10588e60e6ebad51045834bde73d032bfc2fc8951"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-trusted_as_client_submission.txt",
+      "bytes": 648,
+      "sha256": "38371902e60092e0eb26d319ed577f446511483371fc9563004d5d73d341e34f"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-unbranded_review_file_version.txt",
+      "bytes": 751,
+      "sha256": "5369e7d703a87c74a3be5434a6090e706bc1f0e2f9bd6a92de57140bbcca7c1c"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-unsupported_eol_value.txt",
+      "bytes": 507,
+      "sha256": "06ff2770f81991efb61b46a22ab527f80570c4c07ad550aa05ad06525e1c1eb0"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-update_bom_variable.txt",
+      "bytes": 1385,
+      "sha256": "50611557f23f3fafeeb87287690f61368f6b26e8ca164ce35d46aea9d3e52f42"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-update_encoding_literal.txt",
+      "bytes": 1378,
+      "sha256": "3125a93593d2460cd60d3efd680c0fe98a0624cb85ab53c6726390246b6219e4"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-update_encoding_variable.txt",
+      "bytes": 1380,
+      "sha256": "b2abec7a298bd32a658136762e70f60dcb358f80d681a1eb9829a24141035352"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-update_eol_pair_variable.txt",
+      "bytes": 886,
+      "sha256": "fccd6a38be17ffe1d92fb7c246294314f3d2065b495ef0091aac97e8beaf6fda"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-update_eol_variable.txt",
+      "bytes": 764,
+      "sha256": "cfa394f3626b99c9a514e4a0f38cedb5f81b9494c0926d729093a70304ddcbc8"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-v1_checkpoint_no_format_upgrade.txt",
+      "bytes": 680,
+      "sha256": "12523c02a07ecac6ba1c3fce67e42b250f8759347fa79aa8499ecfa059b83395"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-v1_error_domain_unchanged.txt",
+      "bytes": 528,
+      "sha256": "26df1778e9754db5dab0be727e5e586f7021519d41aa27de67c8d8370abbac32"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-v1_service_no_silent_upgrade.txt",
+      "bytes": 1327,
+      "sha256": "f5eec988e2ed78ad91dd4cc91c65144996f6aec9ffd98fc187ecda825d00ac8f"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/negative-wrong_proposal_version.txt",
+      "bytes": 486,
+      "sha256": "9bfa039d4bf06b2a676e6a9ffc8c3878ef63f3a329326a53be52768446b66d6f"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/npm-install-packed.txt",
+      "bytes": 356,
+      "sha256": "026cb998a1b72c86366bca60c973598780274261db3d0344e03f91d961235d9d"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/npm-pack.txt",
+      "bytes": 1584,
+      "sha256": "7a09243926ba0da014bed4528eda5fe89bc13b9f395697a1c4bd81e50fdc2c79"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/packed-consumer.txt",
+      "bytes": 329,
+      "sha256": "c602f315a9783e6bfb8ad1fc72045effc6069eda0de25c7875e55c28d08143b9"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/positive.txt",
+      "bytes": 322,
+      "sha256": "a3161230493b5c68e5fe476775a39c4327c3b2ec4a756513d5499e44c423f89f"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/revision.txt",
+      "bytes": 158,
+      "sha256": "817e84fee1d8c6426fce258038aeae515956e4675b9ca7e9164e9c01aca3f0ae"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/runtime-types-only.txt",
+      "bytes": 386,
+      "sha256": "f62e7841e2d2a34d578c87bbf8ada8d1109ceecb08c0f0fabf80356431964ed4"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/status-after.txt",
+      "bytes": 384,
+      "sha256": "8ed15cd79ddae63e3db55ae714b96a3b1d94a287160c543b98d88557cc833a86"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/status-before.txt",
+      "bytes": 384,
+      "sha256": "8ed15cd79ddae63e3db55ae714b96a3b1d94a287160c543b98d88557cc833a86"
+    },
+    {
+      "path": "bug-057/history/draft-pass/logs/targeted-weakening.txt",
+      "bytes": 431,
+      "sha256": "42cbd229df17c41917ce993830171c4b4abb95ba75113adcfe09fa9c7ef0d032"
+    },
+    {
+      "path": "bug-057/history/draft-pass/package-inventory.json",
+      "bytes": 1272,
+      "sha256": "6236979f044bad41bee42851661430572a997709b61df8672ffd3dcaf7d09362"
+    },
+    {
+      "path": "bug-057/history/draft-pass/result.json",
+      "bytes": 90885,
+      "sha256": "7fe94a1b6580ae27064e3a8deab2022c32a626128469da9d91f444c2e2ef77b8"
+    },
+    {
+      "path": "bug-057/history/draft-pass/weakening/report.json",
+      "bytes": 12925,
+      "sha256": "6627596d7536c3bc7204097797690b72a0b8ff3a8b462f2b72d4e7de39db1ba2"
+    },
+    {
+      "path": "bug-057/history/draft-pass/weakening-probe-used.mjs.txt",
+      "bytes": 6406,
+      "sha256": "bf10a879e66a8bb4a4de17263d65f3d9c2b7edd7fb8d67ee583c12cfe742ced7"
+    },
+    {
+      "path": "bug-057/history/environment-comparison.json",
+      "bytes": 1454,
+      "sha256": "8fcd63b73711fae22fa424a0a941200c19cba5ba92bcddb19b9c3fbb006a754f"
+    },
+    {
+      "path": "bug-057/history/failed-child-output-1/logs/compiler-version.txt",
+      "bytes": 246,
+      "sha256": "337df85843c8b52b3d675d0a8c80f43df9674ad673b3ee1d74120adf041a4eb8"
+    },
+    {
+      "path": "bug-057/history/failed-child-output-1/logs/revision.txt",
+      "bytes": 158,
+      "sha256": "817e84fee1d8c6426fce258038aeae515956e4675b9ca7e9164e9c01aca3f0ae"
+    },
+    {
+      "path": "bug-057/history/failed-child-output-1/logs/status-before.txt",
+      "bytes": 384,
+      "sha256": "8ed15cd79ddae63e3db55ae714b96a3b1d94a287160c543b98d88557cc833a86"
+    },
+    {
+      "path": "bug-057/history/failed-child-output-1/result.json",
+      "bytes": 3064,
+      "sha256": "878bf7310b0191bb72becdb22611641939c536710f65612637aa7a26afe05e4e"
+    },
+    {
+      "path": "bug-057/history/failed-child-output-2/logs/compiler-version.txt",
+      "bytes": 246,
+      "sha256": "337df85843c8b52b3d675d0a8c80f43df9674ad673b3ee1d74120adf041a4eb8"
+    },
+    {
+      "path": "bug-057/history/failed-child-output-2/logs/revision.txt",
+      "bytes": 158,
+      "sha256": "817e84fee1d8c6426fce258038aeae515956e4675b9ca7e9164e9c01aca3f0ae"
+    },
+    {
+      "path": "bug-057/history/failed-child-output-2/logs/status-before.txt",
+      "bytes": 384,
+      "sha256": "8ed15cd79ddae63e3db55ae714b96a3b1d94a287160c543b98d88557cc833a86"
+    },
+    {
+      "path": "bug-057/history/failed-child-output-2/result.json",
+      "bytes": 3065,
+      "sha256": "d4c927937a6b9601afce21577d677ae53f6095b6550e226277646b70d9667280"
+    },
+    {
+      "path": "bug-057/history/original-inputs.json",
+      "bytes": 44334,
+      "sha256": "bb8da0bb39d6954a17c6dd66aa1c8e1fb3dc6d54b0aeb10e1b7a5108d97f5995"
+    },
+    {
+      "path": "bug-057/history/original-manifest.json",
+      "bytes": 50489,
+      "sha256": "2a9c6719671269d5a08a8627631dc72b9f26f070ca6e9462a0fd931b9f530a9c"
+    },
+    {
+      "path": "bug-057/history/subprocess-output-probe.mjs.txt",
+      "bytes": 604,
+      "sha256": "8ca10c457f113ec970218c25df11e8c6b995db4f8fb2f3c17f5cc3a30d358666"
+    },
+    {
+      "path": "bug-057/weakening-probe.mjs",
+      "bytes": 7008,
+      "sha256": "8febf3a1582301c59eac11c72178959ebc62602c133f1039b4f11f434667929d"
     },
     {
       "path": "committed/logs/compiler-version.txt",
@@ -1282,8 +2149,8 @@
     },
     {
       "path": "programs/packed-consumer.mts",
-      "bytes": 5522,
-      "sha256": "610d5b434f52529504d25ab5ca666287e2daf79000f4afd547600bade0916537"
+      "bytes": 5743,
+      "sha256": "d9c90f8e2f14f94de58f54d5e92ff3a2ead86c097b37ab499a1675d3fc4eb2e9"
     },
     {
       "path": "programs/packed-runtime.mjs",
@@ -1297,20 +2164,19 @@
     },
     {
       "path": "programs/support.mts",
-      "bytes": 6504,
-      "sha256": "03bd4e221117ae51a8599258e36f395c5aaa1669a528d0f617cf1a8f96378fac"
+      "bytes": 6725,
+      "sha256": "7e6f18bc6404219107b5448ae1dd230497afb167925dcfe3e7e11cb44246e99b"
     },
     {
       "path": "verify.mjs",
-      "bytes": 12055,
-      "sha256": "7a197455fd12815bbe74f95e22511cde879ed4a229c1fa8a223ad9c22706cd76"
+      "bytes": 14162,
+      "sha256": "d7eeb50a60923825b188b4825f64301098435566a4e6d336e1b2e9ecdca8c97f"
     }
   ],
   "limitations": [
-    "No source/SQL/Theia/provider runtime implemented or qualified",
-    "No Docker, browser, database or provider calls",
-    "Builder evidence is not independent approval",
-    "No independent CID-006 acceptance or BUG-054 closure claimed",
-    "No ARCH-03/04 runtime implementation or status advancement"
+    "No independent CID-006 acceptance or BUG-057 closure claimed",
+    "No public declaration/spec/API/runtime changes",
+    "No broad root tests or live providers rerun",
+    "Original failures and misleading diagnostics remain retained and classified"
   ]
 }

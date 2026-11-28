@@ -1,0 +1,9 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-bug057-0a269dd/configs/negative-update_eol_pair_variable.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts(6,9): error TS2322: Type '{ beforeEol: "lf"; afterEol: "crlf"; kind: "update"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is not assignable to type 'PatchFileChangeV2'.
+  Type '{ beforeEol: "lf"; afterEol: "crlf"; kind: "update"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is not assignable to type 'PatchEolChangeV2'.
+    Types of property 'kind' are incompatible.
+      Type '"update"' is not assignable to type '"set_eol"'.
+
+result: {"exitCode":2,"signal":null}

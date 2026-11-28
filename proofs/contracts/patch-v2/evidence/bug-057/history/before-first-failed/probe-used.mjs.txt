@@ -1,0 +1,92 @@
+// Compiler-only negative-control probe. Public declarations are overlaid in
+// memory; no contract source or runtime state is mutated.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../../../../..');
+const [mode, output] = process.argv.slice(2);
+assert.ok(['before', 'after'].includes(mode), 'Usage: weakening-probe.mjs before|after /tmp/unique-directory');
+assert.ok(path.resolve(output).startsWith('/tmp/'));
+await mkdir(output); // Never replace a prior observation.
+const target = path.join(root, 'packages/contracts/src/patch-v2.ts');
+const original = await readFile(target, 'utf8');
+const sha = value => createHash('sha256').update(value).digest('hex');
+const options = { strict: true, noEmit: true, skipLibCheck: true, types: [],
+  target: ts.ScriptTarget.ES2023, module: ts.ModuleKind.NodeNext,
+  moduleResolution: ts.ModuleResolutionKind.NodeNext, allowImportingTsExtensions: true };
+const inputs = [target, path.join(root, 'packages/contracts/type-tests/patch-v2.ts'),
+  path.resolve(here, '../programs/support.mts')];
+const scenarios = [
+  { name: 'update_eol_variable', fields: ['eol'] },
+  { name: 'update_bom_variable', fields: ['utf8Bom'] },
+  { name: 'update_encoding_variable', fields: ['encoding'] },
+  { name: 'update_eol_pair_variable', fields: ['beforeEol', 'afterEol'] },
+];
+const report = { mode, node: process.version, typescript: ts.version, root, argv: process.argv,
+  scope: 'Actual TypeScript compiler with in-memory declaration weakening only',
+  inputs: [], scenarios: [], passed: false };
+
+function compile(file, overlay) {
+  const host = ts.createCompilerHost(options);
+  const originalGetSourceFile = host.getSourceFile.bind(host);
+  host.getSourceFile = (filename, languageVersion, onError, shouldCreateNewSourceFile) =>
+    path.resolve(filename) === target
+      ? ts.createSourceFile(filename, overlay, languageVersion, true)
+      : originalGetSourceFile(filename, languageVersion, onError, shouldCreateNewSourceFile);
+  const program = ts.createProgram([file], options, host);
+  return ts.getPreEmitDiagnostics(program).map(diagnostic => {
+    const position = diagnostic.file?.getLineAndCharacterOfPosition(diagnostic.start ?? 0);
+    return { code: diagnostic.code, file: diagnostic.file && path.relative(root, diagnostic.file.fileName),
+      line: position && position.line + 1, column: position && position.character + 1,
+      message: ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n') };
+  });
+}
+
+try {
+  assert.equal(ts.version, '5.9.3');
+  for (const scenario of scenarios) {
+    const file = path.resolve(here, `../programs/negative-${scenario.name}.mts`);
+    inputs.push(file);
+    let overlay = original;
+    for (const field of scenario.fields) {
+      const line = `  readonly ${field}?: never;\n`;
+      const start = overlay.indexOf(line);
+      assert.ok(start > 0 && start < overlay.indexOf('type WithoutFileId'), `Wrong declaration region: ${field}`);
+      overlay = overlay.slice(0, start) + overlay.slice(start + line.length);
+    }
+    const baseline = compile(file, original);
+    const weakened = compile(file, overlay);
+    const inlineWeakened = compile(path.join(root, 'packages/contracts/type-tests/patch-v2.ts'), overlay);
+    const observation = { ...scenario, originalDeclarationSha256: sha(original),
+      overlayDeclarationSha256: sha(overlay), baseline, weakened, inlineWeakened };
+    report.scenarios.push(observation); // Retain the actual result even if an assertion fails.
+    assert.equal(baseline.length, 1, scenario.name);
+    assert.equal(baseline[0].code, 2322, scenario.name);
+    assert.ok(baseline[0].file.endsWith(`negative-${scenario.name}.mts`));
+    assert.ok(inlineWeakened.length > 0 && inlineWeakened.every(item => item.code === 2578),
+      'Inline fixture must detect weakening through unused expected-error directives');
+    if (mode === 'before') {
+      assert.deepEqual(weakened, baseline, 'Before reproduction must retain the exact misleading diagnostic');
+      assert.ok(baseline[0].message.includes('kind: "create"'));
+      assert.ok(baseline[0].message.includes("Property 'encoding' is missing"));
+    } else {
+      assert.ok(baseline[0].message.includes(`Types of property '${scenario.fields[0]}' are incompatible`));
+      assert.ok(!baseline[0].message.includes('kind: "create"'));
+      assert.deepEqual(weakened, [], `Removing the intended guard must make the isolated case compile: ${scenario.name}`);
+    }
+  }
+  report.inputs = await Promise.all(inputs.map(async file => ({ file: path.relative(root, file), sha256: sha(await readFile(file)) })));
+  assert.equal(sha(await readFile(target)), sha(original), 'No public declaration edit is permitted');
+  report.passed = true;
+} catch (error) {
+  report.failure = { message: error.message, stack: error.stack };
+  process.exitCode = 1;
+} finally {
+  await writeFile(path.join(output, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+  console.log(JSON.stringify({ mode, passed: report.passed, scenarios: report.scenarios.length, output }));
+}

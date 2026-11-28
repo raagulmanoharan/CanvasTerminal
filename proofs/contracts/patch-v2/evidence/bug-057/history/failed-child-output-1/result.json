@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "scope": "builder_type_spec_only",
+  "startedAt": "2026-11-28T00:25:04.995Z",
+  "root": "/workspace/canvas-ide-patch-contract",
+  "output": "/tmp/canvas-cid006-bug057-repair-draft",
+  "node": "v24.22.1",
+  "platform": "linux",
+  "arch": "x64",
+  "frozenBaseline": "d859152a2791338c0a506a79e41c620feacfb59f",
+  "approvedProposalSha256": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5",
+  "approvedDeclarationBlockSha256": "e1a98df89052c99ce8c0229b8fcb4a3a053e79520e4e4032444fb2b0bf048604",
+  "commands": [
+    {
+      "name": "revision",
+      "command": "git",
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:25:04.997Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:25:05.004Z",
+      "log": "logs/revision.txt",
+      "logSha256": "817e84fee1d8c6426fce258038aeae515956e4675b9ca7e9164e9c01aca3f0ae"
+    },
+    {
+      "name": "status-before",
+      "command": "git",
+      "argv": [
+        "status",
+        "--short"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:25:05.005Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:25:05.033Z",
+      "log": "logs/status-before.txt",
+      "logSha256": "8ed15cd79ddae63e3db55ae714b96a3b1d94a287160c543b98d88557cc833a86"
+    },
+    {
+      "name": "compiler-version",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--version"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:25:05.033Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:25:05.216Z",
+      "log": "logs/compiler-version.txt",
+      "logSha256": "337df85843c8b52b3d675d0a8c80f43df9674ad673b3ee1d74120adf041a4eb8"
+    }
+  ],
+  "checks": [],
+  "contractsOnly": true,
+  "limits": [
+    "No source/SQL/Theia/provider runtime implemented or qualified",
+    "No Docker, browser, database or provider calls",
+    "Builder evidence is not independent approval"
+  ],
+  "testedCommit": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+  "statusBefore": " M packages/contracts/type-tests/patch-v2.ts\n M proofs/contracts/patch-v2/evidence/programs/packed-consumer.mts\n M proofs/contracts/patch-v2/evidence/programs/support.mts\n M proofs/contracts/patch-v2/evidence/verify.mjs\n?? proofs/contracts/patch-v2/evidence/bug-057/\n",
+  "passed": false,
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- 'Version 5.9.3'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ ''\n- 'Version 5.9.3'\n\n    at file:///workspace/canvas-ide-patch-contract/proofs/contracts/patch-v2/evidence/verify.mjs:118:10"
+  },
+  "finishedAt": "2026-11-28T00:25:05.218Z"
+}

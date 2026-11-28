@@ -1,0 +1,9 @@
+import { spawn } from 'node:child_process';
+const command = "console.log('probe-output');console.error('probe-error');process.exitCode=7";
+const child = spawn(process.execPath, ['-e', command], { stdio: ['ignore', 'pipe', 'pipe'] });
+let stdout = '', stderr = '';
+child.stdout.on('data', data => { stdout += data; });
+child.stderr.on('data', data => { stderr += data; });
+child.on('error', error => { throw error; });
+const result = await new Promise(resolve => child.on('close', (exitCode, signal) => resolve({ exitCode, signal })));
+console.log(JSON.stringify({ command, stdout, stderr, ...result }));

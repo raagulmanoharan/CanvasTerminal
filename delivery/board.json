@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 83,
+  "revision": 84,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T00:28:21.743284+00:00",
+    "updatedAt": "2026-11-28T00:42:32.270572+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation and proof increments accepted. Native Undo and structural publication pass; the corrected widget verifier is running. Patch-contract declarations are reviewed, with isolated negative-test evidence under repair. Live provider acceptance stays deferred.",
+    "summary": "Seven foundation and routing increments accepted. Patch-v2 contracts pass independent review and compiler verification. Real collaborative editing remains in repair after compound-edit partial application. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -416,14 +416,17 @@
       "dependsOn": [
         "CID-005"
       ],
-      "status": "building",
+      "status": "done",
       "reviewer": "V",
       "verifier": "Q",
-      "gateStatus": "not_run",
+      "gateStatus": "passed",
       "evidence": [
         "EV-CID006-packet-v2-review",
         "EV-BUG-054-independent-2296e78",
-        "EV-CID006-review-9c8f9ed-request-changes"
+        "EV-CID006-review-9c8f9ed-request-changes",
+        "EV-CID006-review-5080597",
+        "EV-CID006-verification-5080597",
+        "EV-CID006-integration-5080597"
       ],
       "type": "foundation",
       "description": "Add the independently reviewed patch-v2 type/spec boundary for create formats, explicit EOL intent, trusted review separation and storage-capable results while preserving frozen contracts.",
@@ -442,13 +445,24 @@
         "packages/contracts/src/patch-v2.ts",
         "packages/contracts/type-tests/patch-v2.ts",
         "packages/contracts/package.json",
-        "docs/patch-protocol-v2.md"
+        "docs/patch-protocol-v2.md",
+        "proofs/contracts/patch-v2/evidence/"
       ],
       "blocked": null,
-      "review": null,
-      "verification": null,
-      "integratedCommit": null,
-      "nextAction": "Repair BUG-057 by narrowing isolated negative fixtures and adding targeted weakening controls. Preserve original diagnostics. Independent specification review and compiler verification remain pending."
+      "review": {
+        "actor": "V",
+        "decision": "approved",
+        "commit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+        "evidenceId": "EV-CID006-review-5080597"
+      },
+      "verification": {
+        "actor": "Q",
+        "result": "passed",
+        "commit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+        "evidenceId": "EV-CID006-verification-5080597"
+      },
+      "integratedCommit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "nextAction": "Accepted type/spec prerequisite. ARCH-03/04 runtime implementation and real patch concurrency remain gated on their separate prerequisites."
     },
     {
       "id": "ARCH-01",
@@ -515,7 +529,7 @@
         "ARCH-01",
         "CID-005"
       ],
-      "status": "verification",
+      "status": "building",
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
@@ -569,7 +583,10 @@
         "EV-ARCH02-native-8e69742-run1",
         "EV-ARCH02-native-8e69742-run2",
         "EV-BUG055-verifier-preparation-b658e2d",
-        "EV-BUG056-verifier-preparation-cc78633"
+        "EV-BUG056-verifier-preparation-cc78633",
+        "EV-ARCH02-native-8e69742-run3",
+        "EV-BUG055-native-after-3923f69",
+        "EV-BUG056-native-after-3923f69"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -604,7 +621,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete fresh run 3 on unchanged 8e images with the independently reviewed widget verifier. Require all 17 baseline groups, 9 actual negative controls and 2 scratch regressions. Retain prior failures and bounded after-observations; dependent architecture implementation stays blocked.",
+      "nextAction": "Repair BUG-058 at the pinned public WorkspaceEdit converter boundary, independently review the bounded change, then build a fresh exact candidate and rerun all 17 baseline groups, nine actual negative controls and two scratch regressions. Resolve adjacent inspected version-field risk before the next image build. Live providers stay deferred.",
       "contributors": [
         "F",
         "I"
@@ -4179,7 +4196,7 @@
       "title": "Formatter cancellation verifier releases its gate before the peer edit is installed",
       "owner": "Q",
       "severity": "S3",
-      "status": "fixed_pending_verification",
+      "status": "closed",
       "affectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
       "sourceUncommitted": false,
       "environment": "Actual frozen native runner4dc41d11 on real two-browser source fixture; code unchanged from reviewed8e.",
@@ -4201,14 +4218,21 @@
       "evidence": [
         "EV-ARCH02-native-8e69742-run1",
         "EV-ARCH02-native-8e69742-run2",
-        "EV-BUG055-verifier-preparation-b658e2d"
+        "EV-BUG055-verifier-preparation-b658e2d",
+        "EV-ARCH02-native-8e69742-run3",
+        "EV-BUG055-native-after-3923f69"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-055",
-      "fixCommit": null,
-      "verification": null,
+      "fixCommit": "3923f690b4bf752c6633f716f91908a8159e2135",
+      "verification": {
+        "actor": "V",
+        "result": "passed",
+        "commit": "3923f690b4bf752c6633f716f91908a8159e2135",
+        "evidenceId": "EV-BUG055-native-after-3923f69"
+      },
       "candidateRunnerSha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836"
     },
     {
@@ -4216,7 +4240,7 @@
       "title": "Widget verifier assumes native model attachment before Theia visibility initialization",
       "owner": "Q",
       "severity": "S3",
-      "status": "fixed_pending_verification",
+      "status": "closed",
       "affectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
       "sourceUncommitted": false,
       "environment": "Real paused native widget initialization on pinned Theia 1.77; source and images are unchanged.",
@@ -4238,14 +4262,21 @@
       ],
       "evidence": [
         "EV-ARCH02-native-8e69742-run2",
-        "EV-BUG056-verifier-preparation-cc78633"
+        "EV-BUG056-verifier-preparation-cc78633",
+        "EV-ARCH02-native-8e69742-run3",
+        "EV-BUG056-native-after-3923f69"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-056",
-      "fixCommit": null,
-      "verification": null,
+      "fixCommit": "3923f690b4bf752c6633f716f91908a8159e2135",
+      "verification": {
+        "actor": "V",
+        "result": "passed",
+        "commit": "3923f690b4bf752c6633f716f91908a8159e2135",
+        "evidenceId": "EV-BUG056-native-after-3923f69"
+      },
       "candidateRunnerSha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6"
     },
     {
@@ -4253,7 +4284,7 @@
       "title": "Isolated patch-type negatives reject an unrelated broad union arm",
       "owner": "F",
       "severity": "S3",
-      "status": "open",
+      "status": "closed",
       "affectedCommit": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
       "sourceUncommitted": false,
       "environment": "Actual TypeScript 5.9.3 isolated negative programs and independent in-memory guard weakening.",
@@ -4261,7 +4292,7 @@
         "Compile EOL/BOM invalid programs that import legacyUpdate from broad FileChange support; remove only each intended never guard in memory and repeat."
       ],
       "expected": "Each named negative isolates its intended restriction and stops failing when only that restriction is removed.",
-      "observed": "Both isolated programs retain TS2322 for a hypothetical CREATE missing encoding. The inline @ts-expect-error fixture correctly reports TS2578 under weakening, so public guard coverage exists. Only the isolated evidence lacks specificity.",
+      "observed": "Both isolated programs retain TS2322 for a hypothetical CREATE missing encoding. The inline @ts-expect-error fixture correctly reports TS2578 under weakening, so public guard coverage exists. Only the isolated evidence lacks specificity. The EOL-pair case was also masked. Narrowing all five imported legacy variants fixes the isolated evidence; the unchanged independent six-control probe moves from three passes/three failures to six passes. Public declarations remain unchanged.",
       "failureArtifacts": [
         "delivery/evidence/bug057-isolated-negative-before/archive-index.json",
         "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/packages/contracts/src/patch-v2.ts",
@@ -4277,12 +4308,54 @@
         "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-cid006-v-review-9c8f9ed.json"
       ],
       "evidence": [
-        "EV-CID006-review-9c8f9ed-request-changes"
+        "EV-CID006-review-9c8f9ed-request-changes",
+        "EV-CID006-verification-5080597"
       ],
       "blocks": [
         "CID-006"
       ],
       "regressionScenario": "regression:BUG-057",
+      "fixCommit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "verification": {
+        "actor": "Q",
+        "result": "passed",
+        "commit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+        "evidenceId": "EV-CID006-verification-5080597"
+      }
+    },
+    {
+      "id": "BUG-058",
+      "title": "Native WorkspaceEdit conversion drops EOL intent and partially applies a compound edit",
+      "owner": "I",
+      "severity": "S1",
+      "status": "open",
+      "affectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "sourceUncommitted": false,
+      "environment": "Real VS Code extension WorkspaceEdit API through pinned Theia 1.77 into the source adapter; two browsers and durable PostgreSQL/CAS projection.",
+      "reproductionSteps": [
+        "Use WorkspaceEdit.set(uri, [TextEdit.setEndOfLine(2)]) for consumer.ts and a text insertion for identity.ts, then apply through the real native command."
+      ],
+      "expected": "The documented unsupported EOL plus text compound rejects visibly before any authoritative or projected change.",
+      "observed": "Only the text update reaches source append request 24, with preconditions for both files; operation op-c3589243-7b30-4909-80f7-05076beac675 durably commits at sequence 26. Both browsers and mounted bytes contain the marker while consumer.ts remains LF/version 2. No native page errors. Original plugin DTO/result were not separately captured; converter cause is a separate source/component investigation.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-native-8e69742-run3/archive-index.json",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-authority-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-bounded-after-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-compound-eol-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-positive-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-release.json",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-compound-eol-artifact-map.json",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-core-verification-8e69742-run3.json",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-start-8e69742-run3.txt",
+        "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-stop-8e69742-run3.txt"
+      ],
+      "evidence": [
+        "EV-ARCH02-native-8e69742-run3"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-058",
       "fixCommit": null,
       "verification": null
     }
@@ -16155,7 +16228,311 @@
           "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-cid006-v-review-9c8f9ed.json",
           "sha256": "0f307b3fa21eb26efcaa0726882cffe8b7e9dedc75f5b82ba4282b5cdb3d8979"
         }
+      ],
+      "resolution": {
+        "classification": "fixed",
+        "actor": "Q",
+        "evidenceId": "EV-CID006-verification-5080597",
+        "reason": "BUG-057 repaired fixture discriminants and named diagnostics; the unchanged independent six-control compiler probe now passes all six on byte-identical integrated inputs. Original false-signal evidence is retained."
+      }
+    },
+    {
+      "id": "EV-CID006-review-5080597",
+      "cardId": "CID-006",
+      "actor": "V",
+      "kind": "review",
+      "commit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "checks": [
+        "source-review:CID-006"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "command": "Independent specification review and bounded exact Git/hash continuity command; recorded exit 0 and complete small output transcribed from V.",
+      "environment": "Approved final 355 candidate and integrated 508 retain all 69 tested inputs. Public declarations, protocol, package export and frozen boundaries unchanged. V reviewed retained compiler evidence; no new compiler/runtime execution claimed.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/archive-index.json",
+          "sha256": "be21f8112ee8399b7faa1b5cbf6da3c1692cb5ca7cccb2b669b0a6c14bc78962"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-5080597/check.log",
+          "sha256": "ba0fc7b337eb7bee4b186068778c1696426c2042f66011d7c7e06742b3029aa6"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-5080597/result.json",
+          "sha256": "259424eb0f964421b78a16c4c1ce20029e730755a8530476dd6ffd2ffc2c4bf8"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-cherry-pick.txt",
+          "sha256": "a27656048c75ee9362aab37b16174d4d489ee68de99a1e988562a89636c8e18d"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-q-integration-5080597/artifact-manifest.json",
+          "sha256": "de66bc905bf27ce2e5f138ffe6a0690bf19f5ea302662180d35bee561953370b"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-q-integration-5080597/review.json",
+          "sha256": "5dbbef16ab3d20859d246bb080c60992328e2ffe128ea0d0909fbf159a186cf8"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-v-command-5080597.py",
+          "sha256": "ef0f8890eb8e124e36c820ac8eecb532c7eeea4011ba5660c213b5f350ce3569"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-v-review-5080597.json",
+          "sha256": "4db0619a5567658ca27045bffdae7f5859cf12261922d07d5fd2c62cbc56f270"
+        }
       ]
+    },
+    {
+      "id": "EV-CID006-verification-5080597",
+      "cardId": "CID-006",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "checks": [
+        "acceptance:CID-006",
+        "regression:BUG-057"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "command": "Independent actual TypeScript 5.9.3 compiler/package execution on exact 0a snapshot, unchanged six-case before/after CompilerHost probe, then exact 69-input integrated Git continuity and inspection of the root check.",
+      "environment": "47 named negative diagnostics, positive fixtures, offline installed package consumers and three runtime import rejections pass; unchanged weakening probe improves from 3/6 to 6/6. Final 355 and integrated 508 preserve all tested bytes. Integrated root check actually passed 73/73; Q did not rerun it. Static contract boundary only.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/archive-index.json",
+          "sha256": "be21f8112ee8399b7faa1b5cbf6da3c1692cb5ca7cccb2b669b0a6c14bc78962"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-5080597/check.log",
+          "sha256": "ba0fc7b337eb7bee4b186068778c1696426c2042f66011d7c7e06742b3029aa6"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-5080597/result.json",
+          "sha256": "259424eb0f964421b78a16c4c1ce20029e730755a8530476dd6ffd2ffc2c4bf8"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-cherry-pick.txt",
+          "sha256": "a27656048c75ee9362aab37b16174d4d489ee68de99a1e988562a89636c8e18d"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-q-integration-5080597/artifact-manifest.json",
+          "sha256": "de66bc905bf27ce2e5f138ffe6a0690bf19f5ea302662180d35bee561953370b"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-q-integration-5080597/review.json",
+          "sha256": "5dbbef16ab3d20859d246bb080c60992328e2ffe128ea0d0909fbf159a186cf8"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-v-command-5080597.py",
+          "sha256": "ef0f8890eb8e124e36c820ac8eecb532c7eeea4011ba5660c213b5f350ce3569"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-v-review-5080597.json",
+          "sha256": "4db0619a5567658ca27045bffdae7f5859cf12261922d07d5fd2c62cbc56f270"
+        }
+      ],
+      "bugId": "BUG-057"
+    },
+    {
+      "id": "EV-CID006-integration-5080597",
+      "cardId": "CID-006",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "checks": [
+        "acceptance:CID-006"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "command": "npm run check",
+      "environment": "Node 24.22.1, TypeScript 5.9.3; exact clean integrated 508. All 73 root tests, contract typecheck, board/catalog checks and delivery dashboard build pass. No IDE runtime or provider gate.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/archive-index.json",
+          "sha256": "be21f8112ee8399b7faa1b5cbf6da3c1692cb5ca7cccb2b669b0a6c14bc78962"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-5080597/check.log",
+          "sha256": "ba0fc7b337eb7bee4b186068778c1696426c2042f66011d7c7e06742b3029aa6"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-5080597/result.json",
+          "sha256": "259424eb0f964421b78a16c4c1ce20029e730755a8530476dd6ffd2ffc2c4bf8"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-integration-cherry-pick.txt",
+          "sha256": "a27656048c75ee9362aab37b16174d4d489ee68de99a1e988562a89636c8e18d"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-q-integration-5080597/artifact-manifest.json",
+          "sha256": "de66bc905bf27ce2e5f138ffe6a0690bf19f5ea302662180d35bee561953370b"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-q-integration-5080597/review.json",
+          "sha256": "5dbbef16ab3d20859d246bb080c60992328e2ffe128ea0d0909fbf159a186cf8"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-v-command-5080597.py",
+          "sha256": "ef0f8890eb8e124e36c820ac8eecb532c7eeea4011ba5660c213b5f350ce3569"
+        },
+        {
+          "path": "delivery/evidence/cid006-independent-5080597/tmp/canvas-cid006-v-review-5080597.json",
+          "sha256": "4db0619a5567658ca27045bffdae7f5859cf12261922d07d5fd2c62cbc56f270"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH02-native-8e69742-run3",
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "checks": [
+        "A02-00",
+        "A02-01",
+        "A02-02",
+        "A02-03",
+        "A02-04",
+        "A02-05",
+        "A02-06",
+        "reproduction:BUG-058"
+      ],
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "command": "Frozen independent native runner cc786330; one recorded fresh two-browser run and read-only preservation.",
+      "environment": "Real source, PostgreSQL, Hocuspocus and Theia images at exact 8e. Groups 00\u201305 pass. Native Undo, structural publication and widget rename/delete subcases pass, then compound text plus EOL partially commits at head 26. Groups 07\u201316, nine mutants and two scratch regressions unrun. Q released; exact owned fixture stop/remove-data exited 0.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/archive-index.json",
+          "sha256": "93ba5c7d8d80552fce2f4698636aadb403c3c226991f96790a46a9f8d42f8d43"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-authority-dossier.json",
+          "sha256": "9b01ff1c2f84e6e8ed477e073f587e838384c4035e77167ffce828f56cd742db"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-bounded-after-dossier.json",
+          "sha256": "c909b75d65451f02ef4280f15256863a32bb75013eeb0e26c22cdc6523ac8b03"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-compound-eol-dossier.json",
+          "sha256": "1ec18e27c142ad2f5fa77cd0d893e09173b63b9e6e09cab63960eeb2982027c6"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-positive-dossier.json",
+          "sha256": "6d8c1460f5e876d8b90a8720ebef2ad8cc3f869ff4f24bafaf5129e54824ecb4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-8e69742-run3-release.json",
+          "sha256": "c569ae83d503a24dd5436e8c6caaa6eb867ba82ce6114aedb43eade993bdba86"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-compound-eol-artifact-map.json",
+          "sha256": "d07dc3aa8f440b1d7d7ddad0d96862d0f1b749218695a41e4597aea0cfa65225"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-core-verification-8e69742-run3.json",
+          "sha256": "658a269be7f965089a341ca2291df5940480589134397eb678c38c3f0261dfe4"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-start-8e69742-run3.txt",
+          "sha256": "78ea2f9908a112d1463674466ff1bf07c233e3b30fa06a5a7905059530e8bbf2"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run3/tmp/canvas-arch02-stop-8e69742-run3.txt",
+          "sha256": "f1dbdccb13bc3983a0f5ad2a49f8dd08df80fbf41f45ecf2b31fb0053f66dfc3"
+        }
+      ],
+      "bugId": "BUG-058"
+    },
+    {
+      "id": "EV-BUG055-native-after-3923f69",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "3923f690b4bf752c6633f716f91908a8159e2135",
+      "checks": [
+        "regression:BUG-055"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "command": "Independent bounded evidence inspection with actual recorded command exit 0; no runtime replay by V.",
+      "environment": "Exact peer operation receipt, native model/version and publication precede formatter release; original cancellation, injected failure and stable-format assertions pass in runs 2 and 3. Fix commit 3923 archives the corrected verifier bytes; tested application source/images remain 8e. The native process still exited 1 later for BUG-058. This closes only the verifier defect, not ARCH-02 or a product gate.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug055-056-native-after/archive-index.json",
+          "sha256": "f5b0e431cdf262fd1049f579000a98a719a2367c013682d545a3a1048b849de8"
+        },
+        {
+          "path": "delivery/evidence/bug055-056-native-after/tmp/canvas-bug055-056-after-review/artifact-manifest.json",
+          "sha256": "7382d4bde1f3b565ee211bdf88b2541ba72c23df9ec5adadb5e8bf0ede9b0faa"
+        },
+        {
+          "path": "delivery/evidence/bug055-056-native-after/tmp/canvas-bug055-056-after-review/review.json",
+          "sha256": "c3515c45412a2f5565f0ee7dd815b85b34f94a56a368ba6124d3c8ddec192f66"
+        }
+      ],
+      "bugId": "BUG-055"
+    },
+    {
+      "id": "EV-BUG056-native-after-3923f69",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "3923f690b4bf752c6633f716f91908a8159e2135",
+      "checks": [
+        "regression:BUG-056"
+      ],
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "command": "Independent bounded evidence inspection with actual recorded command exit 0; no runtime replay by V.",
+      "environment": "Both actual pending-widget rename and delete races capture exact constructed null-model controls and acquired models, then prove exact removal and visible stale rejection in run 3. Fix commit 3923 archives the corrected verifier bytes; tested application source/images remain 8e. The native process still exited 1 later for BUG-058. This closes only the verifier defect, not ARCH-02 or a product gate.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug055-056-native-after/archive-index.json",
+          "sha256": "f5b0e431cdf262fd1049f579000a98a719a2367c013682d545a3a1048b849de8"
+        },
+        {
+          "path": "delivery/evidence/bug055-056-native-after/tmp/canvas-bug055-056-after-review/artifact-manifest.json",
+          "sha256": "7382d4bde1f3b565ee211bdf88b2541ba72c23df9ec5adadb5e8bf0ede9b0faa"
+        },
+        {
+          "path": "delivery/evidence/bug055-056-native-after/tmp/canvas-bug055-056-after-review/review.json",
+          "sha256": "c3515c45412a2f5565f0ee7dd815b85b34f94a56a368ba6124d3c8ddec192f66"
+        }
+      ],
+      "bugId": "BUG-056"
     }
   ],
   "history": [
@@ -16691,6 +17068,52 @@
       "action": "native_widget_and_compiler_oracle_defects_recorded",
       "cardId": "ARCH-02",
       "reason": "Preserve complete 8e run 2 and bounded BUG-052/055 observations. Record reviewed BUG-056 verifier correction without runtime closure. Log separate BUG-057 compiler-oracle false signals; the public type contract is unchanged."
+    },
+    {
+      "at": "2026-11-28T00:42:32.270572+00:00",
+      "actor": "L",
+      "id": "CID-006",
+      "fromState": "building",
+      "to": "review",
+      "reason": "Bounded source and test repair committed; original failures retained."
+    },
+    {
+      "at": "2026-11-28T00:42:32.270572+00:00",
+      "actor": "L",
+      "id": "CID-006",
+      "fromState": "review",
+      "to": "verification",
+      "reason": "Independent V approved the specification and exact integrated input continuity."
+    },
+    {
+      "at": "2026-11-28T00:42:32.270572+00:00",
+      "actor": "L",
+      "id": "CID-006",
+      "fromState": "verification",
+      "to": "ready_to_merge",
+      "reason": "Independent Q compiler/package and guard-specificity checks qualify exact integrated inputs."
+    },
+    {
+      "at": "2026-11-28T00:42:32.270572+00:00",
+      "actor": "L",
+      "id": "CID-006",
+      "fromState": "ready_to_merge",
+      "to": "done",
+      "reason": "Lead integrated bounded commits and tested exact clean 508; no runtime architecture acceptance implied."
+    },
+    {
+      "at": "2026-11-28T00:42:32.270572+00:00",
+      "actor": "L",
+      "id": "ARCH-02",
+      "fromState": "verification",
+      "to": "building",
+      "reason": "Run 3 exposes real compound-edit partial application; preserve all bounded positive observations and stop dependent work for BUG-058."
+    },
+    {
+      "at": "2026-11-28T00:42:32.270572+00:00",
+      "actor": "L",
+      "action": "accepted_contract_and_recorded_native_failure",
+      "reason": "Accept exact integrated CID-006 and close its compiler-evidence bug. Preserve complete run 3 and independent bounded verifier closures. Record real BUG-058; no architecture or product gate advances."
     }
   ]
 }

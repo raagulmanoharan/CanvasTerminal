@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "card": "CID-006",
+  "relatedProofRepair": "BUG-057",
+  "verifier": "/root/source_feasibility",
+  "verifierRole": "Q",
+  "recordedAt": "2026-11-28T00:33:55.322533+00:00",
+  "result": "passed",
+  "qualificationBoundary": "Versioned type contracts, actual TypeScript compiler behavior and real local packed type-only exports only",
+  "executedSnapshotCommit": "0a269dd0b4c4dfba88c4eea7c29f41fe99f58615",
+  "verifiedFinalCandidate": "355cae582fed508d790681314a895df871572516",
+  "finalComposition": "All69 compiled/verification inputs match exact final Git bytes; final worktree is clean and all0a\u2192355changes are proof evidence only.",
+  "approvedProposalSha256": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5",
+  "approvedDeclarationBlockSha256": "e1a98df89052c99ce8c0229b8fcb4a3a053e79520e4e4032444fb2b0bf048604",
+  "environment": {
+    "node": "v24.22.1",
+    "typescript": "5.9.3",
+    "npm": "11.9.0",
+    "compiler": "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+    "source": "Exact git archives under /tmp; compiler uses existing installation. No top-level node_modules symlink or directory created in snapshots.",
+    "permissions": "Ordinary sandbox worked for these independent checks; no network elevation or external request was needed. All npm installations use a local tarball, offline mode and disabled scripts."
+  },
+  "actualChecks": {
+    "compilerAndPackageCommandCount": 54,
+    "compilerAndPackageCheckCount": 51,
+    "allContractFixtures": "exit0: unchanged v1/source-v2 fixtures plus new patch-v2 expected-negative fixture",
+    "positiveSupport": "exit0",
+    "isolatedNegatives": {
+      "count": 47,
+      "exitCodeEach": 2,
+      "allHaveExactlyOneOwnFileAssignabilityOrShapeDiagnostic": true,
+      "allNamedDiagnosticCodesAndRequiredMessagesVerified": true,
+      "missingImportOrSupportErrorsAccepted": false
+    },
+    "packedConsumer": "exit0 against a fresh, actually installed local tarball; all installed member bytes match source snapshot and package is not a symlink",
+    "runtimeImports": "actual Node imports of index.js/source-v2.js/patch-v2.js all reject with ERR_PACKAGE_PATH_NOT_EXPORTED; wrapper exits0",
+    "independentTargetedWeakening": {
+      "count": 6,
+      "actualCompiler": "TypeScript CompilerHost/createProgram, selected source text overlaid in memory only",
+      "sameProbePath": "/tmp/canvas-cid006-q-9c8f9ed/guard-specificity.mjs",
+      "probeSha256": "328c6844ff73aefa1e7fcc8b9e8963bf7989be239e7949bcee424da29289f77e",
+      "original9c": {
+        "pass": 3,
+        "fail": 3,
+        "exitCode": 1,
+        "failedControls": [
+          "update_bom_variable",
+          "update_eol_variable",
+          "update_eol_pair_variable"
+        ]
+      },
+      "repaired0a": {
+        "pass": 6,
+        "fail": 0,
+        "exitCode": 0
+      },
+      "sourceFilesAltered": false
+    }
+  },
+  "coverage": [
+    "Text create requires utf8 plus explicit LF/CRLF; binary create forbids text EOL; caller BOM/FileId and existing-file format-field injection are rejected.",
+    "Client acceptance cannot carry trusted request hash, fence, proposal hash, reviewed versions, destination paths or expiry; trusted service request needs its hash.",
+    "Version2 discrimination, nonempty proposal, branded identity domains, typed result branches and bounded patch error domain compile/reject as specified.",
+    "All12 frozen source/fixtures/docs/config boundaries match d859152. Public patch-v2 declaration block, protocol and package exports remain identical to original9c candidate.",
+    "Exact program/fixture correspondence is checked:47 invalid bodies are unchanged test expressions with expected-error directives removed; positive support/packed prelude match the narrowed fixture.",
+    "All69 snapshot inputs and all132 existing compiler package files retain their hashes after execution."
+  ],
+  "bug057Disposition": "Independent component regression passes: original isolated negatives falsely survived intended guard weakening; narrowed exported discriminants make the unchanged six-control probe precise. Root owns issue closure.",
+  "reports": [
+    {
+      "path": "/tmp/canvas-cid006-q-0a269dd/setup.json",
+      "sha256": "9fa71cd7ae4e5d3426e18b2bb09991d49906e1a4464362fb8f638edaf9ea80a0"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-0a269dd/compiler-packed-command.json",
+      "sha256": "cb9b356c9f11307288304d52c06943a455405dc4e686e5cf552867bb55c326a8"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-0a269dd/compiler-packed/result.json",
+      "sha256": "c453b8df639605ec577bfbc734735b66e7089e823bbd6deafa0d94a5273cf1f7"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-0a269dd/specificity-after-command.json",
+      "sha256": "e690672714187dab13bcdf0e4faa5bb3199129387db7a864688a4cb5147d5aa6"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-0a269dd/specificity-after/result.json",
+      "sha256": "92b9e223064bfd5532ec2e3487a3d714c33f7bb49c5d2f156e53a76aa680808a"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-0a269dd/diagnostic-postcheck.json",
+      "sha256": "f13cd56b01fa8d44a41102def256516b410bf6a84785eb9b5008a7b762a7908a"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-0a269dd/final-composition-355cae5.json",
+      "sha256": "e11702c6cfb2ba5fd09dc7bd0644a612713b75f64321aeac5ddb380c602af533"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/before-specificity-review.json",
+      "sha256": "ad89a4402ad907952a5c237792e9b9bf6334ff98ee7f06ec918b8be32e7123ad"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/specificity-before-command.json",
+      "sha256": "6d18c83d28ded106a51af5909ee79de188ba97837a34558ba9c8c004e2d3d18f"
+    },
+    {
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/specificity-before/result.json",
+      "sha256": "9b65f69f1fca952de01b52f8772294519d623a88a95fcd9e349c16593569f27a"
+    }
+  ],
+  "notRun": [
+    "The builder's whole55-check verifier was reviewed but not executed wholesale; an independent bounded runner executed54 actual compiler/package commands and a separate six-control compiler probe.",
+    "No broad73-test root suite, delivery build or architecture runtime acceptance was rerun.",
+    "No browser, Docker, database, live provider, active8e fixture, hosted identity or external network operations."
+  ],
+  "limitations": [
+    "Static type checking is not runtime authorization, strict wire decoding, canonical hashing, persistence, source mutation or patch acceptance implementation.",
+    "The six in-memory compiler overlays are test negative controls only; no public declaration file was changed.",
+    "This is Q verification only. Separate V specification review and lead integration/card/bug decisions remain required. No ARCH-02/03/04 or product release gate is granted.",
+    "Compiler commands executed on the immutable0a snapshot. Final355 qualification is supported by exact69-input Git comparison, not by claiming broad tests ran on that evidence-only commit."
+  ]
+}

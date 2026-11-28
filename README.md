@@ -28,6 +28,7 @@ Open http://localhost:4310. The dashboard is loopback-only by default and is a r
 - [Detailed build specification](docs/build-specification.md): complete journeys, feature/sprint handoffs, service ownership, failure states and team quality gates.
 - [Architecture contracts](docs/architecture-contracts.md): source, execution, context, review and lifecycle boundaries.
 - [Accepted source protocol v2](docs/source-protocol-v2.md): guarded EOL/BOM behavior, semantic preconditions, durable replay and internal projection authority; types and specification only.
+- [Accepted patch protocol v2](docs/patch-protocol-v2.md): explicit file formats, reviewed acceptance and type-only package exports; runtime patch acceptance remains a separate proof.
 - [Delivery policy](docs/delivery-operating-system.md): agent ownership, gates, evidence and bug closure.
 - [Foundation audit](docs/foundation-audit.md): pinned Theia, collaboration, sandbox and harness dependencies and compatibility gaps.
 - [Source integration review](docs/proofs/ARCH-02-source-review.md): inspected Theia and collaboration extension points, writer gaps and the next local proof.

@@ -1,0 +1,29 @@
+{
+  "name": "update_eol_pair_variable",
+  "program": "/tmp/canvas-cid006-q-0a269dd/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+  "programSha256": "c47312e43df36bb397bf1f09077cc35daec80267bd3d96bf0be566d113159517",
+  "target": "/tmp/canvas-cid006-q-0a269dd/snapshot/packages/contracts/src/patch-v2.ts",
+  "kind": "remove_only_forbidden_eol_pair",
+  "replacements": [
+    [
+      "  readonly beforeEol?: never;\n",
+      ""
+    ],
+    [
+      "  readonly afterEol?: never;\n",
+      ""
+    ]
+  ],
+  "originalSourceSha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+  "overlaySha256": "191730f92dbe60b99acb346a22e2cdf8ac3861557fb86a35b5c4ef51016b212b",
+  "baseline": [
+    {
+      "file": "/tmp/canvas-cid006-q-0a269dd/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+      "line": 6,
+      "code": 2322,
+      "message": "Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is not assignable to type 'PatchEolChangeV2'.\n    Types of property 'kind' are incompatible.\n      Type '\"update\"' is not assignable to type '\"set_eol\"'."
+    }
+  ],
+  "weakeningDiagnostics": [],
+  "passed": true
+}

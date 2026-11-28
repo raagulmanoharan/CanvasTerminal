@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runId": "arch02-be822367e4",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    }
+  },
+  "sourceContextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+  "runnerSha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+  "sourceDirty": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "bugId": "BUG-058",
+  "severity": "S1",
+  "owner": "I",
+  "classification": "confirmed_public_workspace_edit_partial_application",
+  "actualFailure": {
+    "name": "AssertionError",
+    "message": "Compound text/structural plus EOL must be visibly unsupported",
+    "stack": "AssertionError [ERR_ASSERTION]: Compound text/structural plus EOL must be visibly unsupported\n    at file:///tmp/canvas-arch02-independent-8e69742-run3.mjs:741:12\n    at async check (file:///tmp/canvas-arch02-independent-8e69742-run3.mjs:108:29)\n    at async file:///tmp/canvas-arch02-independent-8e69742-run3.mjs:656:3"
+  },
+  "operationId": "op-c3589243-7b30-4909-80f7-05076beac675",
+  "expected": "The documented unsupported EOL plus text WorkspaceEdit must reject before any authoritative or projected change.",
+  "actual": "The real proof extension constructed TextEdit.setEndOfLine(2) for src/consumer.ts and a separate text edit for src/identity.ts. The public native path submitted only the text update, with preconditions for both files; it durably committed at sequence26. Both clients and actual mounted files contain the marker while consumer.ts remains LF.",
+  "before": {
+    "sourceHead": 25,
+    "revision": {
+      "id": "44221ad4-0b60-4cdc-9a3b-a63648e23be2",
+      "scope": {
+        "roomId": "r-arch02-be822367e4",
+        "tenantId": "t-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "sequence": 25,
+      "writerEpoch": 1
+    }
+  },
+  "after": {
+    "sourceHead": 26,
+    "revision": {
+      "id": "4e23c734-f5a2-4bba-9e0f-2694c551fc9b",
+      "scope": {
+        "roomId": "r-arch02-be822367e4",
+        "tenantId": "t-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "sequence": 26,
+      "writerEpoch": 1
+    },
+    "operationId": "op-c3589243-7b30-4909-80f7-05076beac675",
+    "marker": "// UNSUPPORTED_COMPOUND_a71af5b78f3a\n",
+    "consumer": {
+      "fileId": "fixture-4",
+      "eol": "lf",
+      "version": 2
+    },
+    "identity": {
+      "fileId": "fixture-3",
+      "version": 12
+    }
+  },
+  "nativeFailureErrors": [],
+  "captureLimits": [
+    "The local compoundResult variable was not separately written before the assertion. The failed assertion proves no exception and no isApplied:false result; it does not by itself preserve the complete returned command object. The committed source request/receipt, both native states and mounted bytes independently prove the partial change.",
+    "The native plugin-to-frontend WorkspaceEdit DTO itself was not captured. Pinpointing its conversion/field defect requires source inspection or a separate component probe; the original source append wire is retained verbatim.",
+    "The immediately prior source state is preserved in the widget-delete-settled authority/native artifact at head25; the later read-only full snapshot is head26. No historical complete snapshot is claimed.",
+    "No later normal group, mutant, scratch case, retry, corrective source operation or new browser diagnostic ran."
+  ],
+  "sourceRefs": [
+    {
+      "repositoryPath": "proofs/source-collaboration/adapter/proof-extension/extension.cjs",
+      "path": "/tmp/canvas-arch02-compound-eol-boundary-source/proofs__source-collaboration__adapter__proof-extension__extension.cjs",
+      "sha256": "85e4b6dd3dc79ddf7deef2ecf9ca4fd880e435d7b359b1caf47f2322d7c3aebd",
+      "bytes": 8988
+    },
+    {
+      "repositoryPath": "proofs/source-collaboration/adapter/README.md",
+      "path": "/tmp/canvas-arch02-compound-eol-boundary-source/proofs__source-collaboration__adapter__README.md",
+      "sha256": "d624a705510dc0d3cf7a00b07c07fad986d0af48ab438310491c4a494158d043",
+      "bytes": 18574
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/bulk.js",
+      "path": "/tmp/canvas-arch02-compound-eol-boundary-source/packages__theia-source__src__browser__bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+      "bytes": 9045
+    },
+    {
+      "repositoryPath": "packages/theia-source/test/bulk-admission.test.mjs",
+      "path": "/tmp/canvas-arch02-compound-eol-boundary-source/packages__theia-source__test__bulk-admission.test.mjs",
+      "sha256": "3ed2be7fc40d72fd7c5f224543aa81eb26fd509d35033623975cd5ebbad017ba",
+      "bytes": 2403
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/report.json",
+      "sha256": "4fe4ee7159e2b11b98587f1933270464784691878b8f4cf58a9dd7967926004f",
+      "bytes": 22838
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-delete-settled.json",
+      "sha256": "3e8f18141848b5c294b7ceeaf254cd586ee40b97fb9653b775687c821193e4dd",
+      "bytes": 78186
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/source-append-request-24.json",
+      "sha256": "cb046a0c5140a43837265a62ec7bd535308686785aa581ce169fab3a441cbf2e",
+      "bytes": 429
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/source-append-response-alice-24.json",
+      "sha256": "c168a74aca1526b9fd560f4554a50ac6100511b72b90bf5dfe7e9ae8d4f1ee75",
+      "bytes": 299
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-database.json",
+      "sha256": "1f218ed3e9aae5f29b7780c10b6b0ef4e450e84d70780d8b4cd24bee8ae7f0bc",
+      "bytes": 22902
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-alice-native.json",
+      "sha256": "5f5669bcd32796ddb6ef820641cb67468e0a385870a5dee8a825404106b02ed7",
+      "bytes": 50579
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-bob-native.json",
+      "sha256": "3afb40c15a9b1a57419642b1a1b2b45f2b458c8dde8198eaaad1f8c4d970e837",
+      "bytes": 21274
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-alice-draft.json",
+      "sha256": "9b38eb62121fe100441839557142aa451801a75cbe46c4eae6ff3e3757a4f992",
+      "bytes": 1543
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-bob-draft.json",
+      "sha256": "9b38eb62121fe100441839557142aa451801a75cbe46c4eae6ff3e3757a4f992",
+      "bytes": 1543
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-alice.png",
+      "sha256": "be742eef22801831abce14c7890082afd761049da768ea81ce185d726c116b64",
+      "bytes": 55171
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-bob.png",
+      "sha256": "c071ac812c7753f2880f0c4cfac45db60e03a85b9b956a75a245f3df57edd12c",
+      "bytes": 35774
+    },
+    {
+      "path": "/tmp/canvas-arch02-independent-8e69742-run3.mjs",
+      "sha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+      "bytes": 140691
+    }
+  ]
+}

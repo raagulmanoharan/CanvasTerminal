@@ -1,0 +1,2573 @@
+{
+  "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f",
+  "receipt": {
+    "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f",
+    "revision": {
+      "id": "c8ad750a-9a0f-4752-ad13-85211aa34b4f",
+      "scope": {
+        "roomId": "r-arch02-be822367e4",
+        "tenantId": "t-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "sequence": 10,
+      "writerEpoch": 1
+    },
+    "durability": "committed"
+  },
+  "request": {
+    "principal": "alice",
+    "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f",
+    "digest": "bc568e5fe470e8719090a554b1f08f21a096f60983a11165a80c4d7a5248f7e5",
+    "artifactPath": "source-append-request-8.json",
+    "kinds": [
+      "edit"
+    ],
+    "fileIds": [
+      "fixture-3"
+    ],
+    "at": 1795825642682
+  },
+  "fileId": "fixture-3",
+  "sourceBefore": {
+    "head": 9,
+    "revision": {
+      "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+      "scope": {
+        "roomId": "r-arch02-be822367e4",
+        "tenantId": "t-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "sequence": 9,
+      "writerEpoch": 1
+    },
+    "manifest": [
+      {
+        "id": "fixture-1",
+        "eol": "lf",
+        "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+        "path": "README.md",
+        "bytes": 101,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-8",
+        "eol": "crlf",
+        "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "path": "bom-only.txt",
+        "bytes": 3,
+        "utf8Bom": true,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-6",
+        "eol": "crlf",
+        "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "empty-crlf.txt",
+        "bytes": 0,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-11",
+        "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+        "path": "lone-cr.txt",
+        "bytes": 7,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-10",
+        "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+        "path": "mixed.txt",
+        "bytes": 9,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-7",
+        "eol": "crlf",
+        "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+        "path": "no-newline-crlf.txt",
+        "bytes": 5,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-12",
+        "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+        "path": "repeated-bom.txt",
+        "bytes": 10,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-13",
+        "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+        "path": "sample.bin",
+        "bytes": 4,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-9",
+        "eol": "crlf",
+        "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+        "path": "src/bom.ts",
+        "bytes": 30,
+        "utf8Bom": true,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-4",
+        "eol": "lf",
+        "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+        "path": "src/consumer.ts",
+        "bytes": 77,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-5",
+        "eol": "crlf",
+        "blob": "0df4eb79521246039b46a130efb2a5e22f3fdc8c42014b9a547aa7fbf6f2003c",
+        "path": "src/crlf.ts",
+        "bytes": 143,
+        "utf8Bom": false,
+        "version": 3,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-3",
+        "eol": "lf",
+        "blob": "925f210f5b87538b7e0f48695b3ec711050b9b8724fd72f4c2e5e94ad3d8c94e",
+        "path": "src/identity.ts",
+        "bytes": 185,
+        "utf8Bom": false,
+        "version": 7,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-2",
+        "eol": "lf",
+        "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+        "path": "tsconfig.json",
+        "bytes": 168,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      }
+    ],
+    "manifestHash": "226d5a9e5745a72957f57de79fc3ac957bd7cdcd6953e75303737e1a105d8c8e",
+    "commits": [
+      {
+        "sequence": 1,
+        "operationId": "seed-arch02-be822367e4",
+        "receipt": {
+          "revision": {
+            "id": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 1,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "seed-arch02-be822367e4"
+        },
+        "manifestHash": "38b3e79178339ed030e21137a8e79f03f7d76f47c896e22f431f74153022f213"
+      },
+      {
+        "sequence": 2,
+        "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+        "receipt": {
+          "revision": {
+            "id": "3ccea897-6701-4b5c-b4c2-8b9ad3d06481",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 2,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629"
+        },
+        "manifestHash": "736b47066c541ad147f8ee6f330c3e4f14817ab739f8db606cb16b49288ccaa3"
+      },
+      {
+        "sequence": 3,
+        "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+        "receipt": {
+          "revision": {
+            "id": "4d870049-27ac-44e3-9510-a562a756dd23",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 3,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73"
+        },
+        "manifestHash": "b5e2d2d28b0f69fa8227f43b78128607460b261f4efd10d5ade82aa946c10d41"
+      },
+      {
+        "sequence": 4,
+        "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690",
+        "receipt": {
+          "revision": {
+            "id": "5fe949cb-3419-45d1-8e9d-d1ee29d83f3b",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 4,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690"
+        },
+        "manifestHash": "f21b7cd9b529561be3cd962b437e09ae381d8f9b5e0cb53cd9bf2e052a032112"
+      },
+      {
+        "sequence": 5,
+        "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+        "receipt": {
+          "revision": {
+            "id": "a36a6b58-2700-4ca4-a1af-e36d989bf799",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac"
+        },
+        "manifestHash": "78a5efb4aedcb8634e7126dcc3c56a3e541b789351f7168dd9b1fb4bf5fc2f18"
+      },
+      {
+        "sequence": 6,
+        "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3",
+        "receipt": {
+          "revision": {
+            "id": "fde32c66-b981-40d4-b72d-8be2bb127f69",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 6,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3"
+        },
+        "manifestHash": "f556b38ec67d622f4f9d0be8166168e3f8688ccb3b498f2f52bb71aec5be0952"
+      },
+      {
+        "sequence": 7,
+        "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6",
+        "receipt": {
+          "revision": {
+            "id": "3e3aaa36-2123-4a66-b755-7cf87cbf080e",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 7,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6"
+        },
+        "manifestHash": "7bafd0696fe44ec7bded981300802d8dc2164b0edcb6812508927e46a0d0c80c"
+      },
+      {
+        "sequence": 8,
+        "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978",
+        "receipt": {
+          "revision": {
+            "id": "8296c859-4086-466c-9042-7b111c826a5f",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+        },
+        "manifestHash": "60580db23acde233abb4c3a39f81ae59ca59f3d5c16ed130b2dc86dbce554ded"
+      },
+      {
+        "sequence": 9,
+        "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8",
+        "receipt": {
+          "revision": {
+            "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 9,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8"
+        },
+        "manifestHash": "226d5a9e5745a72957f57de79fc3ac957bd7cdcd6953e75303737e1a105d8c8e"
+      }
+    ],
+    "outbox": 9
+  },
+  "sourceAfter": {
+    "head": 10,
+    "revision": {
+      "id": "c8ad750a-9a0f-4752-ad13-85211aa34b4f",
+      "scope": {
+        "roomId": "r-arch02-be822367e4",
+        "tenantId": "t-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "sequence": 10,
+      "writerEpoch": 1
+    },
+    "manifest": [
+      {
+        "id": "fixture-1",
+        "eol": "lf",
+        "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+        "path": "README.md",
+        "bytes": 101,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-8",
+        "eol": "crlf",
+        "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "path": "bom-only.txt",
+        "bytes": 3,
+        "utf8Bom": true,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-6",
+        "eol": "crlf",
+        "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "empty-crlf.txt",
+        "bytes": 0,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-11",
+        "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+        "path": "lone-cr.txt",
+        "bytes": 7,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-10",
+        "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+        "path": "mixed.txt",
+        "bytes": 9,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-7",
+        "eol": "crlf",
+        "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+        "path": "no-newline-crlf.txt",
+        "bytes": 5,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-12",
+        "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+        "path": "repeated-bom.txt",
+        "bytes": 10,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-13",
+        "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+        "path": "sample.bin",
+        "bytes": 4,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-9",
+        "eol": "crlf",
+        "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+        "path": "src/bom.ts",
+        "bytes": 30,
+        "utf8Bom": true,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-4",
+        "eol": "lf",
+        "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+        "path": "src/consumer.ts",
+        "bytes": 77,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-5",
+        "eol": "crlf",
+        "blob": "0df4eb79521246039b46a130efb2a5e22f3fdc8c42014b9a547aa7fbf6f2003c",
+        "path": "src/crlf.ts",
+        "bytes": 143,
+        "utf8Bom": false,
+        "version": 3,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-3",
+        "eol": "lf",
+        "blob": "b9a705cd9fbf3008ac27c607222a6e89ef37a6684dc32fd119d0ce90b13fb9d1",
+        "path": "src/identity.ts",
+        "bytes": 234,
+        "utf8Bom": false,
+        "version": 8,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      },
+      {
+        "id": "fixture-2",
+        "eol": "lf",
+        "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+        "path": "tsconfig.json",
+        "bytes": 168,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa"
+      }
+    ],
+    "manifestHash": "827ac16a0ebb9298e0f58de63758e004cd99bf9c29e5fe081854cd4c7a998360",
+    "commits": [
+      {
+        "sequence": 1,
+        "operationId": "seed-arch02-be822367e4",
+        "receipt": {
+          "revision": {
+            "id": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 1,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "seed-arch02-be822367e4"
+        },
+        "manifestHash": "38b3e79178339ed030e21137a8e79f03f7d76f47c896e22f431f74153022f213"
+      },
+      {
+        "sequence": 2,
+        "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+        "receipt": {
+          "revision": {
+            "id": "3ccea897-6701-4b5c-b4c2-8b9ad3d06481",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 2,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629"
+        },
+        "manifestHash": "736b47066c541ad147f8ee6f330c3e4f14817ab739f8db606cb16b49288ccaa3"
+      },
+      {
+        "sequence": 3,
+        "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+        "receipt": {
+          "revision": {
+            "id": "4d870049-27ac-44e3-9510-a562a756dd23",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 3,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73"
+        },
+        "manifestHash": "b5e2d2d28b0f69fa8227f43b78128607460b261f4efd10d5ade82aa946c10d41"
+      },
+      {
+        "sequence": 4,
+        "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690",
+        "receipt": {
+          "revision": {
+            "id": "5fe949cb-3419-45d1-8e9d-d1ee29d83f3b",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 4,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690"
+        },
+        "manifestHash": "f21b7cd9b529561be3cd962b437e09ae381d8f9b5e0cb53cd9bf2e052a032112"
+      },
+      {
+        "sequence": 5,
+        "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+        "receipt": {
+          "revision": {
+            "id": "a36a6b58-2700-4ca4-a1af-e36d989bf799",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac"
+        },
+        "manifestHash": "78a5efb4aedcb8634e7126dcc3c56a3e541b789351f7168dd9b1fb4bf5fc2f18"
+      },
+      {
+        "sequence": 6,
+        "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3",
+        "receipt": {
+          "revision": {
+            "id": "fde32c66-b981-40d4-b72d-8be2bb127f69",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 6,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3"
+        },
+        "manifestHash": "f556b38ec67d622f4f9d0be8166168e3f8688ccb3b498f2f52bb71aec5be0952"
+      },
+      {
+        "sequence": 7,
+        "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6",
+        "receipt": {
+          "revision": {
+            "id": "3e3aaa36-2123-4a66-b755-7cf87cbf080e",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 7,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6"
+        },
+        "manifestHash": "7bafd0696fe44ec7bded981300802d8dc2164b0edcb6812508927e46a0d0c80c"
+      },
+      {
+        "sequence": 8,
+        "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978",
+        "receipt": {
+          "revision": {
+            "id": "8296c859-4086-466c-9042-7b111c826a5f",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+        },
+        "manifestHash": "60580db23acde233abb4c3a39f81ae59ca59f3d5c16ed130b2dc86dbce554ded"
+      },
+      {
+        "sequence": 9,
+        "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8",
+        "receipt": {
+          "revision": {
+            "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 9,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8"
+        },
+        "manifestHash": "226d5a9e5745a72957f57de79fc3ac957bd7cdcd6953e75303737e1a105d8c8e"
+      },
+      {
+        "sequence": 10,
+        "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f",
+        "receipt": {
+          "revision": {
+            "id": "c8ad750a-9a0f-4752-ad13-85211aa34b4f",
+            "scope": {
+              "roomId": "r-arch02-be822367e4",
+              "tenantId": "t-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 10,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f"
+        },
+        "manifestHash": "827ac16a0ebb9298e0f58de63758e004cd99bf9c29e5fe081854cd4c7a998360"
+      }
+    ],
+    "outbox": 10
+  },
+  "expectedText": "// Q_B_a71af5b78f3a 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\n// before_save_a71af5b78f3a\n// after_barrier_a71af5b78f3a\nexport const qFormat_a71af5b78f3a={one:1,two:2};\n",
+  "nativeBefore": {
+    "alice": {
+      "enabled": true,
+      "initialized": true,
+      "online": true,
+      "scope": {
+        "tenantId": "t-arch02-be822367e4",
+        "roomId": "r-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "role": "owner",
+      "revision": {
+        "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+        "scope": {
+          "tenantId": "t-arch02-be822367e4",
+          "roomId": "r-arch02-be822367e4",
+          "workspaceId": "w-arch02-be822367e4"
+        },
+        "sequence": 9,
+        "writerEpoch": 1
+      },
+      "pending": [],
+      "draft": null,
+      "fault": null,
+      "files": [
+        {
+          "id": "fixture-1",
+          "path": "README.md",
+          "version": 1,
+          "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-8",
+          "path": "bom-only.txt",
+          "version": 1,
+          "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": true
+        },
+        {
+          "id": "fixture-6",
+          "path": "empty-crlf.txt",
+          "version": 1,
+          "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-11",
+          "path": "lone-cr.txt",
+          "version": 1,
+          "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+          "bytes": 7,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-10",
+          "path": "mixed.txt",
+          "version": 1,
+          "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+          "bytes": 9,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-7",
+          "path": "no-newline-crlf.txt",
+          "version": 1,
+          "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-12",
+          "path": "repeated-bom.txt",
+          "version": 1,
+          "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+          "bytes": 10,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-13",
+          "path": "sample.bin",
+          "version": 1,
+          "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+          "bytes": 4,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-9",
+          "path": "src/bom.ts",
+          "version": 1,
+          "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": true
+        },
+        {
+          "id": "fixture-4",
+          "path": "src/consumer.ts",
+          "version": 1,
+          "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-5",
+          "path": "src/crlf.ts",
+          "version": 3,
+          "blob": "0df4eb79521246039b46a130efb2a5e22f3fdc8c42014b9a547aa7fbf6f2003c",
+          "bytes": 143,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-3",
+          "path": "src/identity.ts",
+          "version": 7,
+          "blob": "925f210f5b87538b7e0f48695b3ec711050b9b8724fd72f4c2e5e94ad3d8c94e",
+          "bytes": 185,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-2",
+          "path": "tsconfig.json",
+          "version": 1,
+          "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        }
+      ],
+      "models": [
+        {
+          "fileId": "fixture-3",
+          "uri": "file:///workspace/repo/src/identity.ts",
+          "modelId": "$model3",
+          "text": "// Q_B_a71af5b78f3a 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\n// before_save_a71af5b78f3a\n// after_barrier_a71af5b78f3a\n",
+          "eol": "\n",
+          "dirty": false,
+          "version": 7,
+          "history": {
+            "undo": [
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "busy": false
+          }
+        },
+        {
+          "fileId": "fixture-5",
+          "uri": "file:///workspace/repo/src/crlf.ts",
+          "modelId": "$model6",
+          "text": "// Q_B_a71af5b78f3a 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+          "eol": "\r\n",
+          "dirty": false,
+          "version": 3,
+          "history": {
+            "undo": [
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "busy": false
+          }
+        }
+      ],
+      "runtimeIdentity": {
+        "sharedDocConstructor": true,
+        "sharedTextConstructor": true,
+        "applicationReplicasUseSharedConstructor": true,
+        "replicasAreDistinct": true,
+        "sameMonacoRegistry": true,
+        "uniqueCanonicalUris": true,
+        "everyBoundModelInNativeRegistry": true,
+        "canonicalUris": [
+          "file:///workspace/repo/src/identity.ts",
+          "file:///workspace/repo/src/crlf.ts"
+        ],
+        "nativeEditors": [
+          {
+            "editorId": "vs.editor.ICodeEditor:1",
+            "modelId": "$model3",
+            "uri": "file:///workspace/repo/src/identity.ts"
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:2",
+            "modelId": "$model4",
+            "uri": "breakpointinput:vs.editor.ICodeEditor%3A1"
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:3",
+            "modelId": null,
+            "uri": null
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:4",
+            "modelId": "$model7",
+            "uri": "breakpointinput:vs.editor.ICodeEditor%3A3"
+          }
+        ]
+      },
+      "events": [
+        {
+          "kind": "connected",
+          "at": 1795825615382
+        },
+        {
+          "kind": "ready",
+          "at": 1795825615651
+        },
+        {
+          "kind": "pending",
+          "at": 1795825625185,
+          "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629"
+        },
+        {
+          "kind": "status",
+          "at": 1795825625205
+        },
+        {
+          "kind": "commit",
+          "at": 1795825625314,
+          "sequence": 2,
+          "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629"
+        },
+        {
+          "kind": "status",
+          "at": 1795825625315
+        },
+        {
+          "kind": "pending",
+          "at": 1795825628780,
+          "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73"
+        },
+        {
+          "kind": "status",
+          "at": 1795825628797
+        },
+        {
+          "kind": "commit",
+          "at": 1795825628848,
+          "sequence": 3,
+          "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73"
+        },
+        {
+          "kind": "status",
+          "at": 1795825628853
+        },
+        {
+          "kind": "pending",
+          "at": 1795825631751,
+          "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac"
+        },
+        {
+          "kind": "status",
+          "at": 1795825631771
+        },
+        {
+          "kind": "commit",
+          "at": 1795825631906,
+          "sequence": 4,
+          "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825631992,
+          "sequence": 5,
+          "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac"
+        },
+        {
+          "kind": "status",
+          "at": 1795825631992
+        },
+        {
+          "kind": "pending",
+          "at": 1795825635769,
+          "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6"
+        },
+        {
+          "kind": "status",
+          "at": 1795825635776
+        },
+        {
+          "kind": "commit",
+          "at": 1795825635881,
+          "sequence": 6,
+          "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825635978,
+          "sequence": 7,
+          "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6"
+        },
+        {
+          "kind": "status",
+          "at": 1795825635979
+        },
+        {
+          "kind": "pending",
+          "at": 1795825639272,
+          "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+        },
+        {
+          "kind": "status",
+          "at": 1795825639281
+        },
+        {
+          "kind": "commit",
+          "at": 1795825639337,
+          "sequence": 8,
+          "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+        },
+        {
+          "kind": "status",
+          "at": 1795825639338
+        },
+        {
+          "kind": "save-barrier",
+          "at": 1795825639448,
+          "fileId": "fixture-3",
+          "operations": [
+            "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+            "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+            "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+            "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+          ]
+        },
+        {
+          "kind": "pending",
+          "at": 1795825639562,
+          "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8"
+        },
+        {
+          "kind": "status",
+          "at": 1795825639570
+        },
+        {
+          "kind": "commit",
+          "at": 1795825639738,
+          "sequence": 9,
+          "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8"
+        },
+        {
+          "kind": "status",
+          "at": 1795825639738
+        }
+      ],
+      "publication": [
+        {
+          "id": "3ccea897-6701-4b5c-b4c2-8b9ad3d06481",
+          "models": 1,
+          "at": 1795825625261
+        },
+        {
+          "id": "4d870049-27ac-44e3-9510-a562a756dd23",
+          "models": 1,
+          "at": 1795825628836
+        },
+        {
+          "id": "5fe949cb-3419-45d1-8e9d-d1ee29d83f3b",
+          "models": 1,
+          "at": 1795825631880
+        },
+        {
+          "id": "a36a6b58-2700-4ca4-a1af-e36d989bf799",
+          "models": 1,
+          "at": 1795825631981
+        },
+        {
+          "id": "fde32c66-b981-40d4-b72d-8be2bb127f69",
+          "models": 2,
+          "at": 1795825635870
+        },
+        {
+          "id": "3e3aaa36-2123-4a66-b755-7cf87cbf080e",
+          "models": 2,
+          "at": 1795825635972
+        },
+        {
+          "id": "8296c859-4086-466c-9042-7b111c826a5f",
+          "models": 2,
+          "at": 1795825639329
+        },
+        {
+          "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+          "models": 2,
+          "at": 1795825639728
+        }
+      ],
+      "proofControls": {
+        "entries": [
+          {
+            "id": "gate-0ad3ec8d-a58d-46d3-8584-538c5343de72",
+            "kind": "save-barrier",
+            "fileId": "fixture-3",
+            "mode": "pause",
+            "state": "released",
+            "payload": {
+              "fileId": "fixture-3",
+              "operationIds": [
+                "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+                "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+                "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+                "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+              ],
+              "watermark": 5,
+              "revision": {
+                "id": "8296c859-4086-466c-9042-7b111c826a5f",
+                "scope": {
+                  "tenantId": "t-arch02-be822367e4",
+                  "roomId": "r-arch02-be822367e4",
+                  "workspaceId": "w-arch02-be822367e4"
+                },
+                "sequence": 8,
+                "writerEpoch": 1
+              }
+            }
+          }
+        ],
+        "trace": [
+          {
+            "id": "gate-0ad3ec8d-a58d-46d3-8584-538c5343de72",
+            "kind": "save-barrier",
+            "event": "reached",
+            "at": 1795825639448,
+            "payload": {
+              "fileId": "fixture-3",
+              "operationIds": [
+                "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+                "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+                "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+                "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+              ],
+              "watermark": 5,
+              "revision": {
+                "id": "8296c859-4086-466c-9042-7b111c826a5f",
+                "scope": {
+                  "tenantId": "t-arch02-be822367e4",
+                  "roomId": "r-arch02-be822367e4",
+                  "workspaceId": "w-arch02-be822367e4"
+                },
+                "sequence": 8,
+                "writerEpoch": 1
+              }
+            }
+          },
+          {
+            "id": "gate-0ad3ec8d-a58d-46d3-8584-538c5343de72",
+            "kind": "save-barrier",
+            "event": "released",
+            "at": 1795825639673,
+            "payload": {
+              "fileId": "fixture-3",
+              "operationIds": [
+                "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+                "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+                "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+                "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+              ],
+              "watermark": 5,
+              "revision": {
+                "id": "8296c859-4086-466c-9042-7b111c826a5f",
+                "scope": {
+                  "tenantId": "t-arch02-be822367e4",
+                  "roomId": "r-arch02-be822367e4",
+                  "workspaceId": "w-arch02-be822367e4"
+                },
+                "sequence": 8,
+                "writerEpoch": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "bob": {
+      "enabled": true,
+      "initialized": true,
+      "online": true,
+      "scope": {
+        "tenantId": "t-arch02-be822367e4",
+        "roomId": "r-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "role": "editor",
+      "revision": {
+        "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+        "scope": {
+          "tenantId": "t-arch02-be822367e4",
+          "roomId": "r-arch02-be822367e4",
+          "workspaceId": "w-arch02-be822367e4"
+        },
+        "sequence": 9,
+        "writerEpoch": 1
+      },
+      "pending": [],
+      "draft": null,
+      "fault": null,
+      "files": [
+        {
+          "id": "fixture-1",
+          "path": "README.md",
+          "version": 1,
+          "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-8",
+          "path": "bom-only.txt",
+          "version": 1,
+          "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": true
+        },
+        {
+          "id": "fixture-6",
+          "path": "empty-crlf.txt",
+          "version": 1,
+          "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-11",
+          "path": "lone-cr.txt",
+          "version": 1,
+          "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+          "bytes": 7,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-10",
+          "path": "mixed.txt",
+          "version": 1,
+          "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+          "bytes": 9,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-7",
+          "path": "no-newline-crlf.txt",
+          "version": 1,
+          "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-12",
+          "path": "repeated-bom.txt",
+          "version": 1,
+          "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+          "bytes": 10,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-13",
+          "path": "sample.bin",
+          "version": 1,
+          "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+          "bytes": 4,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-9",
+          "path": "src/bom.ts",
+          "version": 1,
+          "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": true
+        },
+        {
+          "id": "fixture-4",
+          "path": "src/consumer.ts",
+          "version": 1,
+          "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-5",
+          "path": "src/crlf.ts",
+          "version": 3,
+          "blob": "0df4eb79521246039b46a130efb2a5e22f3fdc8c42014b9a547aa7fbf6f2003c",
+          "bytes": 143,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-3",
+          "path": "src/identity.ts",
+          "version": 7,
+          "blob": "925f210f5b87538b7e0f48695b3ec711050b9b8724fd72f4c2e5e94ad3d8c94e",
+          "bytes": 185,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-2",
+          "path": "tsconfig.json",
+          "version": 1,
+          "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        }
+      ],
+      "models": [
+        {
+          "fileId": "fixture-3",
+          "uri": "file:///workspace/repo/src/identity.ts",
+          "modelId": "$model2",
+          "text": "// Q_B_a71af5b78f3a 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\n// before_save_a71af5b78f3a\n// after_barrier_a71af5b78f3a\n",
+          "eol": "\n",
+          "dirty": false,
+          "version": 7,
+          "history": {
+            "undo": [
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "busy": false
+          }
+        },
+        {
+          "fileId": "fixture-5",
+          "uri": "file:///workspace/repo/src/crlf.ts",
+          "modelId": "$model5",
+          "text": "// Q_B_a71af5b78f3a 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+          "eol": "\r\n",
+          "dirty": false,
+          "version": 3,
+          "history": {
+            "undo": [
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "busy": false
+          }
+        }
+      ],
+      "runtimeIdentity": {
+        "sharedDocConstructor": true,
+        "sharedTextConstructor": true,
+        "applicationReplicasUseSharedConstructor": true,
+        "replicasAreDistinct": true,
+        "sameMonacoRegistry": true,
+        "uniqueCanonicalUris": true,
+        "everyBoundModelInNativeRegistry": true,
+        "canonicalUris": [
+          "file:///workspace/repo/src/identity.ts",
+          "file:///workspace/repo/src/crlf.ts"
+        ],
+        "nativeEditors": [
+          {
+            "editorId": "vs.editor.ICodeEditor:1",
+            "modelId": null,
+            "uri": null
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:2",
+            "modelId": "$model3",
+            "uri": "breakpointinput:vs.editor.ICodeEditor%3A1"
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:3",
+            "modelId": "$model5",
+            "uri": "file:///workspace/repo/src/crlf.ts"
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:4",
+            "modelId": "$model6",
+            "uri": "breakpointinput:vs.editor.ICodeEditor%3A3"
+          }
+        ]
+      },
+      "events": [
+        {
+          "kind": "connected",
+          "at": 1795825618161
+        },
+        {
+          "kind": "ready",
+          "at": 1795825618361
+        },
+        {
+          "kind": "commit",
+          "at": 1795825625322,
+          "sequence": 2,
+          "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825628885,
+          "sequence": 3,
+          "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73"
+        },
+        {
+          "kind": "pending",
+          "at": 1795825631809,
+          "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690"
+        },
+        {
+          "kind": "status",
+          "at": 1795825631829
+        },
+        {
+          "kind": "commit",
+          "at": 1795825631902,
+          "sequence": 4,
+          "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690"
+        },
+        {
+          "kind": "status",
+          "at": 1795825631915
+        },
+        {
+          "kind": "commit",
+          "at": 1795825632094,
+          "sequence": 5,
+          "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac"
+        },
+        {
+          "kind": "pending",
+          "at": 1795825635808,
+          "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3"
+        },
+        {
+          "kind": "status",
+          "at": 1795825635815
+        },
+        {
+          "kind": "commit",
+          "at": 1795825635860,
+          "sequence": 6,
+          "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3"
+        },
+        {
+          "kind": "status",
+          "at": 1795825635861
+        },
+        {
+          "kind": "commit",
+          "at": 1795825636079,
+          "sequence": 7,
+          "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825639425,
+          "sequence": 8,
+          "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825639826,
+          "sequence": 9,
+          "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8"
+        }
+      ],
+      "publication": [
+        {
+          "id": "3ccea897-6701-4b5c-b4c2-8b9ad3d06481",
+          "models": 1,
+          "at": 1795825625301
+        },
+        {
+          "id": "4d870049-27ac-44e3-9510-a562a756dd23",
+          "models": 1,
+          "at": 1795825628870
+        },
+        {
+          "id": "5fe949cb-3419-45d1-8e9d-d1ee29d83f3b",
+          "models": 1,
+          "at": 1795825631876
+        },
+        {
+          "id": "a36a6b58-2700-4ca4-a1af-e36d989bf799",
+          "models": 1,
+          "at": 1795825632080
+        },
+        {
+          "id": "fde32c66-b981-40d4-b72d-8be2bb127f69",
+          "models": 2,
+          "at": 1795825635852
+        },
+        {
+          "id": "3e3aaa36-2123-4a66-b755-7cf87cbf080e",
+          "models": 2,
+          "at": 1795825636056
+        },
+        {
+          "id": "8296c859-4086-466c-9042-7b111c826a5f",
+          "models": 2,
+          "at": 1795825639416
+        },
+        {
+          "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+          "models": 2,
+          "at": 1795825639819
+        }
+      ],
+      "proofControls": {
+        "entries": [],
+        "trace": []
+      }
+    }
+  },
+  "nativeAfter": {
+    "alice": {
+      "enabled": true,
+      "initialized": true,
+      "online": true,
+      "scope": {
+        "tenantId": "t-arch02-be822367e4",
+        "roomId": "r-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "role": "owner",
+      "revision": {
+        "id": "c8ad750a-9a0f-4752-ad13-85211aa34b4f",
+        "scope": {
+          "tenantId": "t-arch02-be822367e4",
+          "roomId": "r-arch02-be822367e4",
+          "workspaceId": "w-arch02-be822367e4"
+        },
+        "sequence": 10,
+        "writerEpoch": 1
+      },
+      "pending": [],
+      "draft": null,
+      "fault": null,
+      "files": [
+        {
+          "id": "fixture-1",
+          "path": "README.md",
+          "version": 1,
+          "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-8",
+          "path": "bom-only.txt",
+          "version": 1,
+          "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": true
+        },
+        {
+          "id": "fixture-6",
+          "path": "empty-crlf.txt",
+          "version": 1,
+          "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-11",
+          "path": "lone-cr.txt",
+          "version": 1,
+          "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+          "bytes": 7,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-10",
+          "path": "mixed.txt",
+          "version": 1,
+          "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+          "bytes": 9,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-7",
+          "path": "no-newline-crlf.txt",
+          "version": 1,
+          "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-12",
+          "path": "repeated-bom.txt",
+          "version": 1,
+          "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+          "bytes": 10,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-13",
+          "path": "sample.bin",
+          "version": 1,
+          "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+          "bytes": 4,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-9",
+          "path": "src/bom.ts",
+          "version": 1,
+          "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": true
+        },
+        {
+          "id": "fixture-4",
+          "path": "src/consumer.ts",
+          "version": 1,
+          "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-5",
+          "path": "src/crlf.ts",
+          "version": 3,
+          "blob": "0df4eb79521246039b46a130efb2a5e22f3fdc8c42014b9a547aa7fbf6f2003c",
+          "bytes": 143,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-3",
+          "path": "src/identity.ts",
+          "version": 8,
+          "blob": "b9a705cd9fbf3008ac27c607222a6e89ef37a6684dc32fd119d0ce90b13fb9d1",
+          "bytes": 234,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-2",
+          "path": "tsconfig.json",
+          "version": 1,
+          "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        }
+      ],
+      "models": [
+        {
+          "fileId": "fixture-3",
+          "uri": "file:///workspace/repo/src/identity.ts",
+          "modelId": "$model3",
+          "text": "// Q_B_a71af5b78f3a 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\n// before_save_a71af5b78f3a\n// after_barrier_a71af5b78f3a\nexport const qFormat_a71af5b78f3a={one:1,two:2};\n",
+          "eol": "\n",
+          "dirty": false,
+          "version": 8,
+          "history": {
+            "undo": [
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              },
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "busy": false
+          }
+        },
+        {
+          "fileId": "fixture-5",
+          "uri": "file:///workspace/repo/src/crlf.ts",
+          "modelId": "$model6",
+          "text": "// Q_B_a71af5b78f3a 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+          "eol": "\r\n",
+          "dirty": false,
+          "version": 3,
+          "history": {
+            "undo": [
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "busy": false
+          }
+        }
+      ],
+      "runtimeIdentity": {
+        "sharedDocConstructor": true,
+        "sharedTextConstructor": true,
+        "applicationReplicasUseSharedConstructor": true,
+        "replicasAreDistinct": true,
+        "sameMonacoRegistry": true,
+        "uniqueCanonicalUris": true,
+        "everyBoundModelInNativeRegistry": true,
+        "canonicalUris": [
+          "file:///workspace/repo/src/identity.ts",
+          "file:///workspace/repo/src/crlf.ts"
+        ],
+        "nativeEditors": [
+          {
+            "editorId": "vs.editor.ICodeEditor:1",
+            "modelId": "$model3",
+            "uri": "file:///workspace/repo/src/identity.ts"
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:2",
+            "modelId": "$model4",
+            "uri": "breakpointinput:vs.editor.ICodeEditor%3A1"
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:3",
+            "modelId": null,
+            "uri": null
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:4",
+            "modelId": "$model7",
+            "uri": "breakpointinput:vs.editor.ICodeEditor%3A3"
+          }
+        ]
+      },
+      "events": [
+        {
+          "kind": "connected",
+          "at": 1795825615382
+        },
+        {
+          "kind": "ready",
+          "at": 1795825615651
+        },
+        {
+          "kind": "pending",
+          "at": 1795825625185,
+          "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629"
+        },
+        {
+          "kind": "status",
+          "at": 1795825625205
+        },
+        {
+          "kind": "commit",
+          "at": 1795825625314,
+          "sequence": 2,
+          "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629"
+        },
+        {
+          "kind": "status",
+          "at": 1795825625315
+        },
+        {
+          "kind": "pending",
+          "at": 1795825628780,
+          "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73"
+        },
+        {
+          "kind": "status",
+          "at": 1795825628797
+        },
+        {
+          "kind": "commit",
+          "at": 1795825628848,
+          "sequence": 3,
+          "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73"
+        },
+        {
+          "kind": "status",
+          "at": 1795825628853
+        },
+        {
+          "kind": "pending",
+          "at": 1795825631751,
+          "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac"
+        },
+        {
+          "kind": "status",
+          "at": 1795825631771
+        },
+        {
+          "kind": "commit",
+          "at": 1795825631906,
+          "sequence": 4,
+          "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825631992,
+          "sequence": 5,
+          "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac"
+        },
+        {
+          "kind": "status",
+          "at": 1795825631992
+        },
+        {
+          "kind": "pending",
+          "at": 1795825635769,
+          "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6"
+        },
+        {
+          "kind": "status",
+          "at": 1795825635776
+        },
+        {
+          "kind": "commit",
+          "at": 1795825635881,
+          "sequence": 6,
+          "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825635978,
+          "sequence": 7,
+          "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6"
+        },
+        {
+          "kind": "status",
+          "at": 1795825635979
+        },
+        {
+          "kind": "pending",
+          "at": 1795825639272,
+          "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+        },
+        {
+          "kind": "status",
+          "at": 1795825639281
+        },
+        {
+          "kind": "commit",
+          "at": 1795825639337,
+          "sequence": 8,
+          "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+        },
+        {
+          "kind": "status",
+          "at": 1795825639338
+        },
+        {
+          "kind": "save-barrier",
+          "at": 1795825639448,
+          "fileId": "fixture-3",
+          "operations": [
+            "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+            "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+            "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+            "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+          ]
+        },
+        {
+          "kind": "pending",
+          "at": 1795825639562,
+          "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8"
+        },
+        {
+          "kind": "status",
+          "at": 1795825639570
+        },
+        {
+          "kind": "commit",
+          "at": 1795825639738,
+          "sequence": 9,
+          "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8"
+        },
+        {
+          "kind": "status",
+          "at": 1795825639738
+        },
+        {
+          "kind": "pending",
+          "at": 1795825642669,
+          "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f"
+        },
+        {
+          "kind": "status",
+          "at": 1795825642679
+        },
+        {
+          "kind": "commit",
+          "at": 1795825642722,
+          "sequence": 10,
+          "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f"
+        },
+        {
+          "kind": "status",
+          "at": 1795825642723
+        }
+      ],
+      "publication": [
+        {
+          "id": "3ccea897-6701-4b5c-b4c2-8b9ad3d06481",
+          "models": 1,
+          "at": 1795825625261
+        },
+        {
+          "id": "4d870049-27ac-44e3-9510-a562a756dd23",
+          "models": 1,
+          "at": 1795825628836
+        },
+        {
+          "id": "5fe949cb-3419-45d1-8e9d-d1ee29d83f3b",
+          "models": 1,
+          "at": 1795825631880
+        },
+        {
+          "id": "a36a6b58-2700-4ca4-a1af-e36d989bf799",
+          "models": 1,
+          "at": 1795825631981
+        },
+        {
+          "id": "fde32c66-b981-40d4-b72d-8be2bb127f69",
+          "models": 2,
+          "at": 1795825635870
+        },
+        {
+          "id": "3e3aaa36-2123-4a66-b755-7cf87cbf080e",
+          "models": 2,
+          "at": 1795825635972
+        },
+        {
+          "id": "8296c859-4086-466c-9042-7b111c826a5f",
+          "models": 2,
+          "at": 1795825639329
+        },
+        {
+          "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+          "models": 2,
+          "at": 1795825639728
+        },
+        {
+          "id": "c8ad750a-9a0f-4752-ad13-85211aa34b4f",
+          "models": 2,
+          "at": 1795825642710
+        }
+      ],
+      "proofControls": {
+        "entries": [
+          {
+            "id": "gate-0ad3ec8d-a58d-46d3-8584-538c5343de72",
+            "kind": "save-barrier",
+            "fileId": "fixture-3",
+            "mode": "pause",
+            "state": "released",
+            "payload": {
+              "fileId": "fixture-3",
+              "operationIds": [
+                "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+                "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+                "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+                "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+              ],
+              "watermark": 5,
+              "revision": {
+                "id": "8296c859-4086-466c-9042-7b111c826a5f",
+                "scope": {
+                  "tenantId": "t-arch02-be822367e4",
+                  "roomId": "r-arch02-be822367e4",
+                  "workspaceId": "w-arch02-be822367e4"
+                },
+                "sequence": 8,
+                "writerEpoch": 1
+              }
+            }
+          }
+        ],
+        "trace": [
+          {
+            "id": "gate-0ad3ec8d-a58d-46d3-8584-538c5343de72",
+            "kind": "save-barrier",
+            "event": "reached",
+            "at": 1795825639448,
+            "payload": {
+              "fileId": "fixture-3",
+              "operationIds": [
+                "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+                "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+                "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+                "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+              ],
+              "watermark": 5,
+              "revision": {
+                "id": "8296c859-4086-466c-9042-7b111c826a5f",
+                "scope": {
+                  "tenantId": "t-arch02-be822367e4",
+                  "roomId": "r-arch02-be822367e4",
+                  "workspaceId": "w-arch02-be822367e4"
+                },
+                "sequence": 8,
+                "writerEpoch": 1
+              }
+            }
+          },
+          {
+            "id": "gate-0ad3ec8d-a58d-46d3-8584-538c5343de72",
+            "kind": "save-barrier",
+            "event": "released",
+            "at": 1795825639673,
+            "payload": {
+              "fileId": "fixture-3",
+              "operationIds": [
+                "op-bc3fe350-3591-4d34-b028-fa1d9df42629",
+                "op-0070f684-018b-4c63-bd6e-543245cf0f73",
+                "op-0b380c40-8836-4a51-a45b-b318621f10ac",
+                "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+              ],
+              "watermark": 5,
+              "revision": {
+                "id": "8296c859-4086-466c-9042-7b111c826a5f",
+                "scope": {
+                  "tenantId": "t-arch02-be822367e4",
+                  "roomId": "r-arch02-be822367e4",
+                  "workspaceId": "w-arch02-be822367e4"
+                },
+                "sequence": 8,
+                "writerEpoch": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    "bob": {
+      "enabled": true,
+      "initialized": true,
+      "online": true,
+      "scope": {
+        "tenantId": "t-arch02-be822367e4",
+        "roomId": "r-arch02-be822367e4",
+        "workspaceId": "w-arch02-be822367e4"
+      },
+      "role": "editor",
+      "revision": {
+        "id": "c8ad750a-9a0f-4752-ad13-85211aa34b4f",
+        "scope": {
+          "tenantId": "t-arch02-be822367e4",
+          "roomId": "r-arch02-be822367e4",
+          "workspaceId": "w-arch02-be822367e4"
+        },
+        "sequence": 10,
+        "writerEpoch": 1
+      },
+      "pending": [],
+      "draft": null,
+      "fault": null,
+      "files": [
+        {
+          "id": "fixture-1",
+          "path": "README.md",
+          "version": 1,
+          "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-8",
+          "path": "bom-only.txt",
+          "version": 1,
+          "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": true
+        },
+        {
+          "id": "fixture-6",
+          "path": "empty-crlf.txt",
+          "version": 1,
+          "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-11",
+          "path": "lone-cr.txt",
+          "version": 1,
+          "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+          "bytes": 7,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-10",
+          "path": "mixed.txt",
+          "version": 1,
+          "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+          "bytes": 9,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-7",
+          "path": "no-newline-crlf.txt",
+          "version": 1,
+          "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-12",
+          "path": "repeated-bom.txt",
+          "version": 1,
+          "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+          "bytes": 10,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-13",
+          "path": "sample.bin",
+          "version": 1,
+          "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+          "bytes": 4,
+          "encoding": "binary",
+          "executable": false
+        },
+        {
+          "id": "fixture-9",
+          "path": "src/bom.ts",
+          "version": 1,
+          "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": true
+        },
+        {
+          "id": "fixture-4",
+          "path": "src/consumer.ts",
+          "version": 1,
+          "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-5",
+          "path": "src/crlf.ts",
+          "version": 3,
+          "blob": "0df4eb79521246039b46a130efb2a5e22f3fdc8c42014b9a547aa7fbf6f2003c",
+          "bytes": 143,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "crlf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-3",
+          "path": "src/identity.ts",
+          "version": 8,
+          "blob": "b9a705cd9fbf3008ac27c607222a6e89ef37a6684dc32fd119d0ce90b13fb9d1",
+          "bytes": 234,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        },
+        {
+          "id": "fixture-2",
+          "path": "tsconfig.json",
+          "version": 1,
+          "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "encoding": "utf8",
+          "executable": false,
+          "eol": "lf",
+          "eolRevision": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+          "utf8Bom": false
+        }
+      ],
+      "models": [
+        {
+          "fileId": "fixture-3",
+          "uri": "file:///workspace/repo/src/identity.ts",
+          "modelId": "$model2",
+          "text": "// Q_B_a71af5b78f3a 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\n// before_save_a71af5b78f3a\n// after_barrier_a71af5b78f3a\nexport const qFormat_a71af5b78f3a={one:1,two:2};\n",
+          "eol": "\n",
+          "dirty": false,
+          "version": 8,
+          "history": {
+            "undo": [
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "busy": false
+          }
+        },
+        {
+          "fileId": "fixture-5",
+          "uri": "file:///workspace/repo/src/crlf.ts",
+          "modelId": "$model5",
+          "text": "// Q_B_a71af5b78f3a 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_a71af5b78f3a 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+          "eol": "\r\n",
+          "dirty": false,
+          "version": 3,
+          "history": {
+            "undo": [
+              {
+                "kind": "text"
+              }
+            ],
+            "redo": [],
+            "lineage": "b1910df7-ca35-4fbf-ad96-9b8c69a5e1fa",
+            "busy": false
+          }
+        }
+      ],
+      "runtimeIdentity": {
+        "sharedDocConstructor": true,
+        "sharedTextConstructor": true,
+        "applicationReplicasUseSharedConstructor": true,
+        "replicasAreDistinct": true,
+        "sameMonacoRegistry": true,
+        "uniqueCanonicalUris": true,
+        "everyBoundModelInNativeRegistry": true,
+        "canonicalUris": [
+          "file:///workspace/repo/src/identity.ts",
+          "file:///workspace/repo/src/crlf.ts"
+        ],
+        "nativeEditors": [
+          {
+            "editorId": "vs.editor.ICodeEditor:1",
+            "modelId": null,
+            "uri": null
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:2",
+            "modelId": "$model3",
+            "uri": "breakpointinput:vs.editor.ICodeEditor%3A1"
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:3",
+            "modelId": "$model5",
+            "uri": "file:///workspace/repo/src/crlf.ts"
+          },
+          {
+            "editorId": "vs.editor.ICodeEditor:4",
+            "modelId": "$model6",
+            "uri": "breakpointinput:vs.editor.ICodeEditor%3A3"
+          }
+        ]
+      },
+      "events": [
+        {
+          "kind": "connected",
+          "at": 1795825618161
+        },
+        {
+          "kind": "ready",
+          "at": 1795825618361
+        },
+        {
+          "kind": "commit",
+          "at": 1795825625322,
+          "sequence": 2,
+          "operationId": "op-bc3fe350-3591-4d34-b028-fa1d9df42629"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825628885,
+          "sequence": 3,
+          "operationId": "op-0070f684-018b-4c63-bd6e-543245cf0f73"
+        },
+        {
+          "kind": "pending",
+          "at": 1795825631809,
+          "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690"
+        },
+        {
+          "kind": "status",
+          "at": 1795825631829
+        },
+        {
+          "kind": "commit",
+          "at": 1795825631902,
+          "sequence": 4,
+          "operationId": "op-2f809fb5-fa49-438b-9df9-4b064392d690"
+        },
+        {
+          "kind": "status",
+          "at": 1795825631915
+        },
+        {
+          "kind": "commit",
+          "at": 1795825632094,
+          "sequence": 5,
+          "operationId": "op-0b380c40-8836-4a51-a45b-b318621f10ac"
+        },
+        {
+          "kind": "pending",
+          "at": 1795825635808,
+          "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3"
+        },
+        {
+          "kind": "status",
+          "at": 1795825635815
+        },
+        {
+          "kind": "commit",
+          "at": 1795825635860,
+          "sequence": 6,
+          "operationId": "op-0880855a-4a59-4623-813c-1d12a5ed23e3"
+        },
+        {
+          "kind": "status",
+          "at": 1795825635861
+        },
+        {
+          "kind": "commit",
+          "at": 1795825636079,
+          "sequence": 7,
+          "operationId": "op-1da45698-4f38-49c3-bca8-9e2194f5bfb6"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825639425,
+          "sequence": 8,
+          "operationId": "op-5b201b1e-7ff8-4397-b799-9193f9bef978"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825639826,
+          "sequence": 9,
+          "operationId": "op-8af75a18-7a08-468a-b3bd-6d34a97721e8"
+        },
+        {
+          "kind": "commit",
+          "at": 1795825642754,
+          "sequence": 10,
+          "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f"
+        }
+      ],
+      "publication": [
+        {
+          "id": "3ccea897-6701-4b5c-b4c2-8b9ad3d06481",
+          "models": 1,
+          "at": 1795825625301
+        },
+        {
+          "id": "4d870049-27ac-44e3-9510-a562a756dd23",
+          "models": 1,
+          "at": 1795825628870
+        },
+        {
+          "id": "5fe949cb-3419-45d1-8e9d-d1ee29d83f3b",
+          "models": 1,
+          "at": 1795825631876
+        },
+        {
+          "id": "a36a6b58-2700-4ca4-a1af-e36d989bf799",
+          "models": 1,
+          "at": 1795825632080
+        },
+        {
+          "id": "fde32c66-b981-40d4-b72d-8be2bb127f69",
+          "models": 2,
+          "at": 1795825635852
+        },
+        {
+          "id": "3e3aaa36-2123-4a66-b755-7cf87cbf080e",
+          "models": 2,
+          "at": 1795825636056
+        },
+        {
+          "id": "8296c859-4086-466c-9042-7b111c826a5f",
+          "models": 2,
+          "at": 1795825639416
+        },
+        {
+          "id": "bf93cf80-5f7e-49c3-a4cb-9482aa48da4a",
+          "models": 2,
+          "at": 1795825639819
+        },
+        {
+          "id": "c8ad750a-9a0f-4752-ad13-85211aa34b4f",
+          "models": 2,
+          "at": 1795825642743
+        }
+      ],
+      "proofControls": {
+        "entries": [],
+        "trace": []
+      }
+    }
+  }
+}

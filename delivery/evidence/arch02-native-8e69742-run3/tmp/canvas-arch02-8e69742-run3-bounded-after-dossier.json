@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runId": "arch02-be822367e4",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    }
+  },
+  "sourceContextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+  "runnerSha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+  "sourceDirty": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "result": "bounded_native_after_observations",
+  "BUG055": {
+    "result": "corrected_native_formatter_synchronization_passed",
+    "observation": "Setup and peer insertion exact receipt/model/publication barriers passed; the unchanged stale cancellation, injected provider failure and stable format oracles passed."
+  },
+  "BUG056": {
+    "result": "corrected_native_widget_rename_and_delete_oracles_passed",
+    "observations": [
+      {
+        "action": "rename",
+        "constructedControl": {
+          "editorId": "vs.editor.ICodeEditor:19",
+          "modelId": null,
+          "uri": null
+        },
+        "payload": {
+          "fileId": "file-4c32a9dd-676a-48a8-aa35-3628dd994a08",
+          "requestedUri": "file:///workspace/repo/qa-widget-rename-a71af5b78f3a.txt",
+          "modelId": "$model22",
+          "modelVersion": 1,
+          "sourceRevision": {
+            "id": "9db44b41-ebc2-4814-ad7d-5cd483d88a1d",
+            "scope": {
+              "tenantId": "t-arch02-be822367e4",
+              "roomId": "r-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 22,
+            "writerEpoch": 1
+          },
+          "generation": 0,
+          "stage": "MonacoEditor.init-before-second-model-reference"
+        },
+        "rejection": "The requested source file was renamed, deleted or replaced while opening; open its current path",
+        "sourceHead": 23,
+        "exactControlDisposed": true,
+        "acquiredModelRemoved": true,
+        "artifacts": [
+          "widget-rename-before.json",
+          "widget-rename-reached.json",
+          "widget-rename-peer-installed.json",
+          "widget-rename-settled.json"
+        ]
+      },
+      {
+        "action": "delete",
+        "constructedControl": {
+          "editorId": "vs.editor.ICodeEditor:22",
+          "modelId": null,
+          "uri": null
+        },
+        "payload": {
+          "fileId": "file-7d341935-9c75-43b4-870b-b25f2dba6e83",
+          "requestedUri": "file:///workspace/repo/qa-widget-delete-a71af5b78f3a.txt",
+          "modelId": "$model25",
+          "modelVersion": 1,
+          "sourceRevision": {
+            "id": "38f846be-f00a-4277-a9e4-84e5a222e6c0",
+            "scope": {
+              "tenantId": "t-arch02-be822367e4",
+              "roomId": "r-arch02-be822367e4",
+              "workspaceId": "w-arch02-be822367e4"
+            },
+            "sequence": 24,
+            "writerEpoch": 1
+          },
+          "generation": 0,
+          "stage": "MonacoEditor.init-before-second-model-reference"
+        },
+        "rejection": "The requested source file was renamed, deleted or replaced while opening; open its current path",
+        "sourceHead": 25,
+        "exactControlDisposed": true,
+        "acquiredModelRemoved": true,
+        "artifacts": [
+          "widget-delete-before.json",
+          "widget-delete-reached.json",
+          "widget-delete-peer-installed.json",
+          "widget-delete-settled.json"
+        ]
+      }
+    ]
+  },
+  "BUG052": {
+    "result": "actual_native_rename_undo_checkpoint_passed",
+    "observation": "Actual Ctrl+Z shortened the renamed file from three lines to two, committed once, retained actual Y.Text/document/history identities, moved undo to redo and emitted no unhandled error through publication and animation-frame settlement."
+  },
+  "lifecycle": {
+    "result": "supported_batch_and_history_barrier_passed_before_compound_failure",
+    "observation": "Supported create/text/rename/delete committed once at head21 with complete native/plugin callback assertions; explicit multi-file undo barrier and both real widget-interval races passed. A02-06 overall failed later."
+  },
+  "BUG051": "not_reached",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/single-rename-identity-before.json",
+      "sha256": "10a0e65717621ade0e48f5bbe278ac49eb0e57df5294ca21f4b6198e79bb808c",
+      "bytes": 664
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/single-rename-identity-after.json",
+      "sha256": "edc9b47b04d9214de5409bc4d021d83478a88c78d738ca055aac881629410bab",
+      "bytes": 665
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/single-rename-undo-before.json",
+      "sha256": "2e2c7364d6cc5a1c302decad36108002ff732f823832c2f42181bef704950f1c",
+      "bytes": 77945
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/single-rename-undo-after.json",
+      "sha256": "ddc3ec12adcf7f43b66c9a44eca09a387fa978b8aa654b48a43191d8866c1147",
+      "bytes": 154961
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/single-rename-history-consistency.json",
+      "sha256": "0b3796e1460c642cd592eb6aa16e0539f5bb9d264fa546991aa086211aee93d8",
+      "bytes": 21363
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/lifecycle-before.json",
+      "sha256": "ce727b7f45d93caa4e420e7c84e7dee69cc9135ae97e7c6f85f82cd83b6849a6",
+      "bytes": 91234
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/lifecycle-batch-result.json",
+      "sha256": "816a8c21f560365455c42e40fee985a0aa4077dfc7befcdda5f0961b2ac73e6e",
+      "bytes": 85892
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/lifecycle-batch-consistency.json",
+      "sha256": "2b8ecb73405c867af072f6bce240026ba5fce0158540c86f3967f2703d736e29",
+      "bytes": 26167
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/native-lifecycle-alice.json",
+      "sha256": "58f9964e04ca25b56ab99e9a1b7c0b2f1f3953f5016d540a374985b25096cce1",
+      "bytes": 653
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/native-lifecycle-bob.json",
+      "sha256": "8a8d7579cec1fdb0d46f52b75ed0bb9c9e98d158852d8a66a87bbf073788fad2",
+      "bytes": 653
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-alice-plugin-q_a71af5b78f3a_alice_lifecycle.json",
+      "sha256": "2cd54030677c33e24bbb86127cf341e885fe4786e42796450db9ce4b737d30cd",
+      "bytes": 108063
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-alice-plugin-q_a71af5b78f3a_alice_post-rename-undo.json",
+      "sha256": "c01b6ea45314edbf15ba6bfdac6968f0f90f0f734d803a3f3bc062f3fdc002a3",
+      "bytes": 93030
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-bob-plugin-q_a71af5b78f3a_bob_lifecycle.json",
+      "sha256": "bfd59fd316656941e1f125c254aa372382e3b0e5a38a6219b447cb4bb4f60a39",
+      "bytes": 54858
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/failure-bob-plugin-q_a71af5b78f3a_bob_post-rename-undo.json",
+      "sha256": "acd1fc04bd1c1d9bda6f9e70ad7cd61abfc91dd81639eadd78e8eb1830b1ee68",
+      "bytes": 48572
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-after-release.json",
+      "sha256": "a5d98b6c7235fbff2565ab02ac2e0ecb3cf34d3a8c8b2e8e6b2673969d5546fd",
+      "bytes": 37617
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-before-release.json",
+      "sha256": "6be3ab01eadec25d6cdfe870de2bdbc7ec629c7072371b21a793bfc0c21cbe48",
+      "bytes": 51895
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-consistency.json",
+      "sha256": "db68847f735690548bb03922ee83431d155334b38b81383fc25937034cc2cfea",
+      "bytes": 17290
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-peer-before.json",
+      "sha256": "e196e96334aedb4237f92cc5a561b839290ac2a3d755428090b673d228077ed1",
+      "bytes": 47354
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-peer-installed.json",
+      "sha256": "d1228108b606664771c61c2f184514126b02bee40d47de5d698884a0fd235e94",
+      "bytes": 93165
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-peer-response.json",
+      "sha256": "c0d7c99dd239e033e3edf9eac02d6f977be2cab1c56befcc6fe80589ad1457f6",
+      "bytes": 1077
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-setup-before.json",
+      "sha256": "a644e4c6980e76e1fda4fa642396158282e354673e65b1e8199a486f53c85fad",
+      "bytes": 38545
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-setup-installed.json",
+      "sha256": "5975cad7a65899fd639daa0b5edf8a56b03182eff2c05b8f2293af083a6147bc",
+      "bytes": 78640
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/formatter-setup-response.json",
+      "sha256": "2ab5e2c15b56bed10a62c57bbbc21829d32303636e93562269de6506d8d765a7",
+      "bytes": 1081
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/q_a71af5b78f3a_alice_lifecycle.json",
+      "sha256": "f4758d543de03aada2029b18d09d7a11520e2f8c250e76301cafe971666be796",
+      "bytes": 72177
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/q_a71af5b78f3a_alice_post-rename-undo.json",
+      "sha256": "da9e182c1e41bfa8819b31bd43456bbf47bde81fda31e45ce3a9aacc09089c5b",
+      "bytes": 41489
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/q_a71af5b78f3a_bob_lifecycle.json",
+      "sha256": "12b5895ee4c84fddd56832e331792898f807c86af688756b50c5d12a4f7c0073",
+      "bytes": 40595
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/q_a71af5b78f3a_bob_post-rename-undo.json",
+      "sha256": "7a4c7ec99c19c5cea6787c9c50d0e68aab1d999e783299263aaad2baaf6cca5d",
+      "bytes": 17256
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-delete-before.json",
+      "sha256": "712f34cd70cc38c0b03783a94975e75e0e3f9751cbf841f53e0e5cff218af66a",
+      "bytes": 74394
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-delete-peer-installed.json",
+      "sha256": "f088b6ae8f779e65fb8641d87d780245e0a69c352b4bb86f467be5515926b8a2",
+      "bytes": 77676
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-delete-reached.json",
+      "sha256": "13c275766e54341b5e03995ae3c0efd7f1078276eb9141c1b497a215a74e7ae1",
+      "bytes": 147454
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-delete-settled.json",
+      "sha256": "3e8f18141848b5c294b7ceeaf254cd586ee40b97fb9653b775687c821193e4dd",
+      "bytes": 78186
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-rename-before.json",
+      "sha256": "5a1c210f1e33f1007958ffa87a3399756e0c96f53ee46c5f03fe0f9431bb18e1",
+      "bytes": 67185
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-rename-peer-installed.json",
+      "sha256": "efb3d7f95ed114dfd41b853d89eca6484463f4ea84e3313590891ce18b53fd57",
+      "bytes": 71987
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-rename-reached.json",
+      "sha256": "5fccf309a23ec07e7210ca970a2de42124e018151467b76dbf9ccdcb427af57f",
+      "bytes": 132181
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run3/widget-rename-settled.json",
+      "sha256": "27f58e7b85f69facef55f73f9d5c9b8e0ccfa1558eeb5e159fcc686f9e4c5741",
+      "bytes": 72383
+    }
+  ]
+}

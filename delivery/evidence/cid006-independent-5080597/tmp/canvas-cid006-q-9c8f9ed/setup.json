@@ -1,0 +1,637 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-28T00:17:31.215191+00:00",
+  "candidate": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+  "programCommit": "6a656b81f1d5f7a9f3bee07538986c2ad15e6e3e",
+  "frozenBaseline": "d859152a2791338c0a506a79e41c620feacfb59f",
+  "sourceDirtyBefore": false,
+  "archiveCommand": {
+    "argv": [
+      "git",
+      "archive",
+      "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+      "packages/contracts/src/index.ts",
+      "packages/contracts/src/source-v2.ts",
+      "packages/contracts/type-tests/identities.ts",
+      "packages/contracts/type-tests/transactions.ts",
+      "packages/contracts/type-tests/source-v2.ts",
+      "tests/contracts/boundaries.test.mjs",
+      "packages/contracts/package.json",
+      "packages/contracts/tsconfig.json",
+      "package.json",
+      "package-lock.json",
+      "docs/architecture-contracts.md",
+      "docs/source-protocol-v2.md",
+      "packages/contracts/src/patch-v2.ts",
+      "packages/contracts/type-tests/patch-v2.ts",
+      "docs/patch-protocol-v2.md",
+      "proofs/contracts/patch-v2/evidence/verify.mjs",
+      "proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-capture_error_excluded.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-checkpoint_as_execution_revision.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-client_as_trusted_acceptance.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-client_destinations_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-client_expiry_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-client_fence_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-client_hash_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-client_proposal_hash_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-client_review_versions_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-create_caller_bom_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-create_caller_file_id_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-empty_proposal.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-eol_bom_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-eol_encoding_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_blob.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_eol.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-eol_nonexistent_after_blob.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-execution_revision_as_patch.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-failure_needs_error.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-missing_acceptance_version.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-missing_proposal_version.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-missing_review_request_version.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-missing_review_version.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-operation_as_attempt.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-patch_as_review_identity.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-patch_error_not_source_result.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-provider_error_excluded.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-receipt_is_not_review.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-source_error_domain_unchanged.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-source_revision_as_checkpoint.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-success_needs_value.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-trusted_as_client_submission.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-unbranded_review_file_version.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-unsupported_eol_value.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_literal.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-v1_checkpoint_no_format_upgrade.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-v1_error_domain_unchanged.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-v1_service_no_silent_upgrade.mts",
+      "proofs/contracts/patch-v2/evidence/programs/negative-wrong_proposal_version.mts",
+      "proofs/contracts/patch-v2/evidence/programs/packed-consumer.mts",
+      "proofs/contracts/patch-v2/evidence/programs/packed-runtime.mjs",
+      "proofs/contracts/patch-v2/evidence/programs/positive.mts",
+      "proofs/contracts/patch-v2/evidence/programs/support.mts"
+    ],
+    "cwd": "/workspace/canvas-ide-patch-contract",
+    "exitCode": 0,
+    "signal": null,
+    "stderr": ""
+  },
+  "archive": "/tmp/canvas-cid006-q-9c8f9ed/source.tar",
+  "archiveSha256": "62e3bba219c076ba28cc853efd08332e62e877a7f8e0ee305d7f261e4f01ca79",
+  "inputCount": 67,
+  "frozenFileCount": 12,
+  "inputs": [
+    {
+      "relativePath": "packages/contracts/src/index.ts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/src/index.ts",
+      "sha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "gitBlob": "f51072d0eea0e836cf153160f0865fb1e14e93c1",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "packages/contracts/src/source-v2.ts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed",
+      "gitBlob": "12d69be8d9b72882b18579f5391209554771e9ab",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "packages/contracts/type-tests/identities.ts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/type-tests/identities.ts",
+      "sha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "gitBlob": "67322aa0b17d85d5ee034957cd6bbb238ab0b90c",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "packages/contracts/type-tests/transactions.ts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/type-tests/transactions.ts",
+      "sha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "gitBlob": "0a082b94ff63ad4c371347923a39a24f32a43941",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "packages/contracts/type-tests/source-v2.ts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/type-tests/source-v2.ts",
+      "sha256": "42850c5d5758fe58a86b0dc7d161a09004f013edb7c123b9ce5b10fa6de85070",
+      "gitBlob": "a7dd9ed11f683e1705ddf18c4d9b4be299e05c9c",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "tests/contracts/boundaries.test.mjs",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/tests/contracts/boundaries.test.mjs",
+      "sha256": "f1e1dbe91a54df01c64b00ad111a54ec655fab2630ec88d15df06b1d662b09b8",
+      "gitBlob": "1497516b2be27ce48589d683c38a72a72e1d307f",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "packages/contracts/package.json",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/package.json",
+      "sha256": "2a0fa0ec2bf8a52c7b5eccff39e52d34587f1a77c49235fd932dcc695f455259",
+      "gitBlob": "fc9ae64d41be502f07b6389dd2e5037c6e918904",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "packages/contracts/tsconfig.json",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/tsconfig.json",
+      "sha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+      "gitBlob": "a6c86b314c86199cde2578a7139decd5c63150a5",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "package.json",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/package.json",
+      "sha256": "50f735dc4a2047079e6a492db8b7c2ee2800ed6b794aa2ad73647210dd194be7",
+      "gitBlob": "43975509dfccd67f4fd393ac3ce3e0e6f8da2734",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "package-lock.json",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/package-lock.json",
+      "sha256": "0f832f18b1a75e33237aa53aa71faedbe7d2a28679d4a095884d86fa104daad4",
+      "gitBlob": "1917483b664dae873787fa42da701f9b72b3fc5a",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "docs/architecture-contracts.md",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/docs/architecture-contracts.md",
+      "sha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "gitBlob": "b3e4716df2b10f2d3c8907a8f0f699e699bfda46",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "docs/source-protocol-v2.md",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/docs/source-protocol-v2.md",
+      "sha256": "4e153c599a886ced8d15a2cb795bec857d727b0e54b3c7e48340d8cee2e1aef4",
+      "gitBlob": "ebf745e1a1f1f006f11ba9ec789c7023e225b859",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": true
+    },
+    {
+      "relativePath": "packages/contracts/src/patch-v2.ts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/src/patch-v2.ts",
+      "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+      "gitBlob": "fa78fb995171416f8bec725e6b48b233e5275639",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "packages/contracts/type-tests/patch-v2.ts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/type-tests/patch-v2.ts",
+      "sha256": "47af9076dc1c1417903e3648894f82d4bd53f5e1b0b7ecaae947b04595151254",
+      "gitBlob": "991101b38e35e077ed41b4af8cb4db2e9b0d5b4e",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "docs/patch-protocol-v2.md",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/docs/patch-protocol-v2.md",
+      "sha256": "edcd600e36747bc9c9142fabd837fd38072f2969ee3ca7904c4319a8fa35711f",
+      "gitBlob": "6d272a5c35afa673c4b0d14a8a332d39e46e6093",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/verify.mjs",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/verify.mjs",
+      "sha256": "7a197455fd12815bbe74f95e22511cde879ed4a229c1fa8a223ad9c22706cd76",
+      "gitBlob": "ef09232dd97124309204cd38f8419062e50bbccf",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts",
+      "sha256": "892329b34ed5cd6cafe7614924b18865ce0d1e0f082c0875097587ce7fc2f09c",
+      "gitBlob": "ba685be0802c7cfaad62c0d2e3de4834a8c14b9f",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-capture_error_excluded.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-capture_error_excluded.mts",
+      "sha256": "5df41881c22963307a22936cb484fb80760293bfd4a53412276af1a4a9cc02b3",
+      "gitBlob": "605369bf7b33819ce4653cc194ae159b42816ab9",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-checkpoint_as_execution_revision.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-checkpoint_as_execution_revision.mts",
+      "sha256": "cc1ec2d74fde1775952ae7b337275ef3afdb4012eee93e9d1971bff80dd34915",
+      "gitBlob": "219e95f4f68ec9c61e1d75fb2eb4d268ded446e6",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-client_as_trusted_acceptance.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-client_as_trusted_acceptance.mts",
+      "sha256": "36249087c160ae9eeab77d7fee8351244098adc877ddbc4552e996e83fbf35c6",
+      "gitBlob": "36aa050a8f565305be9e03216280a2eb3a429925",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-client_destinations_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-client_destinations_variable.mts",
+      "sha256": "084e867bd22d0aa1b904e8d8157de2097825f342b8e7a727e6df47833b5ba639",
+      "gitBlob": "5e37bcc0e70e80c18f5d6ee52f1a93e7045ba375",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-client_expiry_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-client_expiry_variable.mts",
+      "sha256": "4925e209d3d06d32d4a15606d8ad6f2a3a1825c002518cd70becae9bc365b63e",
+      "gitBlob": "05190edaa59376d6bec8710bdf9cf7cffc68e0fd",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-client_fence_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-client_fence_variable.mts",
+      "sha256": "341c4f6706e94c5ad7abf3ff764e6c3280eea916f0d1198cf68ee4f027bd271e",
+      "gitBlob": "a77f7904b93e739fb144eeed2a1fda56399caea2",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-client_hash_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-client_hash_variable.mts",
+      "sha256": "8c8b037335266676717c9c7fe2faaec0e97c8f1fc24241f8a8c6dffdcad8f4f8",
+      "gitBlob": "032a00206101023eefb0345f8109f4f4b91dd4ee",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-client_proposal_hash_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-client_proposal_hash_variable.mts",
+      "sha256": "5b7d7f34343c23661aec0f082711ed4168050ea0b279d49be0e26a6143fe6109",
+      "gitBlob": "273b12c649c05616f65328327c44fe0f8e225ac3",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-client_review_versions_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-client_review_versions_variable.mts",
+      "sha256": "db9c1dc4f467a1a1fec1ea1fe36d6de2fadc7a69669cfad574181cf82d2aa8d6",
+      "gitBlob": "82bc3d2c8337ac66e23d764b461089a19d74e8da",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-create_caller_bom_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-create_caller_bom_variable.mts",
+      "sha256": "f07c037ed937555876e56582a15aa9cc7dadd75dcd56a22b283bbebbfd8a7de0",
+      "gitBlob": "0cbb14cbc3027492ee7bd5a4b527f333ddcd3b4d",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-create_caller_file_id_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-create_caller_file_id_variable.mts",
+      "sha256": "cfea1217ffa82d6b85f330dbbb3b5cd5bdce3cf839f7cf36e92841c2471b16b0",
+      "gitBlob": "637075e8c896e85056ed8969d953f46dc866509f",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+      "sha256": "8eef609f5541d8a0ff694fc8aad2c77b3409ba42bc012c56a785fb5d9f75fba7",
+      "gitBlob": "129d7ff2b00df43f299f3ba96079f128b43fd511",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-empty_proposal.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-empty_proposal.mts",
+      "sha256": "019b1997f4d2d3caac08ffc692694ee2bfbc3832e040203fc51c61f842736a4d",
+      "gitBlob": "8db378cade918444b77f46d9fbdc28a4f6add55c",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-eol_bom_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-eol_bom_variable.mts",
+      "sha256": "17e4889c18b6cbd554774f8416ebdc56a4b4de5c000fcf63c4e88d2cc893c563",
+      "gitBlob": "58368afb3f94dacc5c4907333403979b9bf31c67",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-eol_encoding_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-eol_encoding_variable.mts",
+      "sha256": "3d448960ba17d2e5f5fcdfac47cf2414dd1a6a794b4f10579842eb160e4345dd",
+      "gitBlob": "2cf8d21e660bb4bfb8d37f544847f45293f51b02",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_blob.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_blob.mts",
+      "sha256": "4e559edcccde0fe70b7a94bd700233f9f55d1a1422bed711c230981ffcc38266",
+      "gitBlob": "f4b70884a98a557656d5d9c01dc64aeda31aeaff",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_eol.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_eol.mts",
+      "sha256": "123264f35c94adf268b21910389885ae3fdcc7780c0f347821b0143fe0dc1034",
+      "gitBlob": "40ef6bc5c9c4155d798c9d859e471438c4f482ba",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-eol_nonexistent_after_blob.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-eol_nonexistent_after_blob.mts",
+      "sha256": "72fbd9e360beada19f911d4bfe0d25fdb62998e07e4a445630aafd8f4500c772",
+      "gitBlob": "f366a55f38708c866cbc0d5bdb693d21a62bc128",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-execution_revision_as_patch.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-execution_revision_as_patch.mts",
+      "sha256": "2c61cbbc0678d5af27ae1cf1ec3e6bf3f392567a81f1d928dc798b972bc3792e",
+      "gitBlob": "45a628aa1b08e8052dec2718c66269324f365b0d",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-failure_needs_error.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-failure_needs_error.mts",
+      "sha256": "ee9f6b124257c699e10dfcbf6fd1d02c39c624e901c1d97b495aeb2526db0eaf",
+      "gitBlob": "5ec6bbb0f91d3a4134bf2ce00478ca1de8bb7d27",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-missing_acceptance_version.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-missing_acceptance_version.mts",
+      "sha256": "c8a7f235bb82287037e67a29712cc9bdb3308d4fe09065659e456282469814ec",
+      "gitBlob": "01e06d0865bc6d2c2db3a7362d9c3b0929373381",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-missing_proposal_version.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-missing_proposal_version.mts",
+      "sha256": "2d0dfda7257484b0834af22586a50761fc88a2b748862d1b2ab62bde7ba08f56",
+      "gitBlob": "0a8927063d9753e9c0a0ffe883cf2704bfbc42de",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-missing_review_request_version.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-missing_review_request_version.mts",
+      "sha256": "8e01d296fd534fd089b6a18b5df1ac4b5f0d7438a4d510f1245678037828cfb6",
+      "gitBlob": "eb5bfb2f9e9ceebf03536a012eb0522afbd43d2d",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-missing_review_version.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-missing_review_version.mts",
+      "sha256": "b03fcd0f983b5f3f99d3161456895edef61fa6c72040bee2a06a6812878a039d",
+      "gitBlob": "dce2976ef1f9f286f00eb89208676580eb70e243",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-operation_as_attempt.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-operation_as_attempt.mts",
+      "sha256": "5376d4d2c05d495a55ffa447c4791bc64c111b44a455df697ec0519694b9fcef",
+      "gitBlob": "0a80d3ddb72c51016274fa275703e9a650dbf16a",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-patch_as_review_identity.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-patch_as_review_identity.mts",
+      "sha256": "f57a4e19b302900704945b2f5abb0a4e8d1c4c7cd361c9982be9fd405a73fb5f",
+      "gitBlob": "cd4878088efcce079608d10f0936ecb72719a173",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-patch_error_not_source_result.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-patch_error_not_source_result.mts",
+      "sha256": "3de43afba7eaaac3fa0920285a87cd8f520df502ba9471a89cc30cf65f08e0f0",
+      "gitBlob": "411747c0ff9db0233a708e7051c2282bf61fb4c7",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-provider_error_excluded.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-provider_error_excluded.mts",
+      "sha256": "da49e2781ef0e660853bb93a88b1e225b81c506114baa01a0a1d18ff76ad0337",
+      "gitBlob": "8bce2059d3b9c08e7385cbc731c9f0d9df6a64e2",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-receipt_is_not_review.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-receipt_is_not_review.mts",
+      "sha256": "6ecab725130c40923607d3ca2bdd54be8fecbe91c40131fcc22b77c4b98f9ff3",
+      "gitBlob": "ec0a91c9724089cc87637281e72478c265b3743e",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-source_error_domain_unchanged.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-source_error_domain_unchanged.mts",
+      "sha256": "755c8d4f5a5f5600cc239823ae27fe00c25af93e0b9e3125c22bd576bf7e5366",
+      "gitBlob": "87d63c902f42f18bab784d7a834be28f826c6aac",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-source_revision_as_checkpoint.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-source_revision_as_checkpoint.mts",
+      "sha256": "1df6c1537819da4dea93d368b8abaae73ba0537e47be50c4491d23c1f7c97993",
+      "gitBlob": "76246fbbd81b2fda92f7660e8a3fe5033312bba6",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-success_needs_value.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-success_needs_value.mts",
+      "sha256": "7f5b6f83f7ccc365f704c46273de91b9425e92b02cc1f5d6aca4a185bd9f3b38",
+      "gitBlob": "f46b736c089eb88f8c9a9ec1f8bda051589fd398",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol.mts",
+      "sha256": "0c7bb4faf332c14d060af15d8e05239fcc0d9ec463507423d9d26cad6babc7dd",
+      "gitBlob": "495253da64ecf9ed2923aa1f775468d3f5374751",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol_variable.mts",
+      "sha256": "e1e61793e68273162128bc03f6ed8abacd1f46e833579c954b13e10d3dc0a742",
+      "gitBlob": "fba60bd542d7095c2a2ba108b5ff556dc75e407e",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-trusted_as_client_submission.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-trusted_as_client_submission.mts",
+      "sha256": "2d87ec686d4821fcbb2438f6c861790ee820ba496010a30832a8d71a9b9a545c",
+      "gitBlob": "bb2fa5ad4a47906d70c92807f796761e04b75217",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-unbranded_review_file_version.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-unbranded_review_file_version.mts",
+      "sha256": "19fe1007cfb9fc3d6c1364e1e9411fd305fe548fa173c2162384b68cd4424714",
+      "gitBlob": "20813af1c97c77660660a2ae26406d7847280c94",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-unsupported_eol_value.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-unsupported_eol_value.mts",
+      "sha256": "57368e317a8d365401ae6b1797c2da5063671252e3d3b275cd73318e5d9be779",
+      "gitBlob": "ffde628595b0f740f48c5d4b48ca75efff642b22",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "sha256": "92c19db8be2819804d187207699ad0bc7a32e0ca0994d4c7c9a1dbc862c8f511",
+      "gitBlob": "6c42ca9ae2b24feda25f45ee88ab416477430a97",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_literal.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_literal.mts",
+      "sha256": "c86ce8cfb18ebf85e3c8bd98f6a0a94176deb54deaafd28bfbea4f76045abd43",
+      "gitBlob": "9cbb96b81e6ea87f3a4666a2d055b92cbe5fe60a",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_variable.mts",
+      "sha256": "729f2d790fcbffe497d69be3d86fd06c807b7299a6e9c0fe97dd5246c0c76ac6",
+      "gitBlob": "8ce0ff236261145160b4a59d0ae3987fe179cea1",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+      "sha256": "c47312e43df36bb397bf1f09077cc35daec80267bd3d96bf0be566d113159517",
+      "gitBlob": "1e7a9b207700c38dfd37ed1710f54b1649f2a80d",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+      "sha256": "153021e143b7d5d2defa2da56684e185e8d0ee4e0fdc58adc7840496261e1434",
+      "gitBlob": "a0f3a689b09829dd308ec9dcb0fa93abcbb90401",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-v1_checkpoint_no_format_upgrade.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-v1_checkpoint_no_format_upgrade.mts",
+      "sha256": "82bb14a6ca87fbba1d6b7a55c94a1fbf584e95bbe27ff7d2f84b955ff1c2588c",
+      "gitBlob": "eda1949a565ce0b4c1f40ed565b1db751cf98ab6",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-v1_error_domain_unchanged.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-v1_error_domain_unchanged.mts",
+      "sha256": "44c116817ca4d2a9c7a7dafa0188b31f3625efda537557abee8b10f2c95ab44e",
+      "gitBlob": "885c061a9f87d0257e807623bde062279f05657f",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-v1_service_no_silent_upgrade.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-v1_service_no_silent_upgrade.mts",
+      "sha256": "c78a6fa98d0935534cb078ec61c0b3ad47bf2656d68d8ebaf12bec8857832905",
+      "gitBlob": "5de3534a08038ecd1bdb5d97a8d1ed47c746baae",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/negative-wrong_proposal_version.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-wrong_proposal_version.mts",
+      "sha256": "3e96ba21fcfa8507e27b916127b06892a03e5b70762dd810dc92e4d4e3b3bf8f",
+      "gitBlob": "9791459527397f2cecfc99873ae27b81ad5ea925",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/packed-consumer.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/packed-consumer.mts",
+      "sha256": "610d5b434f52529504d25ab5ca666287e2daf79000f4afd547600bade0916537",
+      "gitBlob": "db4a8e4115f15c8cb62f5076ab812bc871774f38",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/packed-runtime.mjs",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/packed-runtime.mjs",
+      "sha256": "6c97e7d5f03e48ad31da47dadcf054c7f9b0c88717a26c5b99466ef200739be9",
+      "gitBlob": "0b97b9815486220605cbafd7720705fd48431840",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/positive.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/positive.mts",
+      "sha256": "fe83a840f588fe942670a1c2cfad7791f48ebd9d31fa5b31e1bf04ba31d312f4",
+      "gitBlob": "6415a0cd67e409a02d8fa5b6291bc5f8fa2109e3",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    },
+    {
+      "relativePath": "proofs/contracts/patch-v2/evidence/programs/support.mts",
+      "path": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/support.mts",
+      "sha256": "03bd4e221117ae51a8599258e36f395c5aaa1669a528d0f617cf1a8f96378fac",
+      "gitBlob": "2095b9c5cf577fb23064ac3be14d246527163498",
+      "sameAsProgramCommit": true,
+      "frozenBaselineUnchanged": null
+    }
+  ],
+  "approvedProposalSha256": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5",
+  "approvedDeclarationBlockSha256": "e1a98df89052c99ce8c0229b8fcb4a3a053e79520e4e4032444fb2b0bf048604",
+  "builder67InputHashesIndependentlyMatched": true,
+  "compiler": "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+  "nodeVersion": "v24.22.1",
+  "npmVersion": "11.9.0",
+  "compilerVersion": "Version 5.9.3",
+  "noSnapshotNodeModulesCreated": true,
+  "reviewedBuilderRunnerNotExecuted": "Its root-check invokes broader tests/build outside this bounded compiler assignment; the independent runner exercises only compiler/packed boundaries."
+}

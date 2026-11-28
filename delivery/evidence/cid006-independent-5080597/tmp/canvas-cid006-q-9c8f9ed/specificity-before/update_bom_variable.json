@@ -1,0 +1,32 @@
+{
+  "name": "update_bom_variable",
+  "program": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+  "programSha256": "92c19db8be2819804d187207699ad0bc7a32e0ca0994d4c7c9a1dbc862c8f511",
+  "target": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/src/patch-v2.ts",
+  "kind": "remove_only_forbidden_variable_property",
+  "replacements": [
+    [
+      "  readonly utf8Bom?: never;\n",
+      ""
+    ]
+  ],
+  "originalSourceSha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+  "overlaySha256": "bdf7d2a70ef0b61cb4dcdcbf91dfa2cfe75159483da9bfe03ffcb7d160ee4438",
+  "baseline": [
+    {
+      "file": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "line": 6,
+      "code": 2322,
+      "message": "Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { utf8Bom: boolean; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type '(Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }) | (Omit<...> & { ...; })'.\n      Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n        Property 'encoding' is missing in type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' but required in type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'."
+    }
+  ],
+  "weakeningDiagnostics": [
+    {
+      "file": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "line": 6,
+      "code": 2322,
+      "message": "Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { utf8Bom: boolean; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type '(Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }) | (Omit<...> & { ...; })'.\n      Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n        Property 'encoding' is missing in type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' but required in type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'."
+    }
+  ],
+  "passed": false
+}

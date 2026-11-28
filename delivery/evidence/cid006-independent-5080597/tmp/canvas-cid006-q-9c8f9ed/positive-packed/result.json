@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "role": "Q",
+  "boundary": "real TypeScript compiler and local packed-package boundary only",
+  "snapshot": "/tmp/canvas-cid006-q-9c8f9ed/snapshot",
+  "compiler": "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+  "commands": [
+    {
+      "name": "compiler-version",
+      "argv": [
+        "node",
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--version"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/snapshot",
+      "startedAt": "2026-11-28T00:19:16.826490+00:00",
+      "finishedAt": "2026-11-28T00:19:16.989633+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "expectedExitCode": 0,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/compiler-version.log",
+      "logSha256": "4985b444236c5acdb5b850e5d754975e130eed5b033c53f201cdf471e83d7f13",
+      "truncated": false
+    },
+    {
+      "name": "all-contract-fixtures",
+      "argv": [
+        "node",
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts/tsconfig.json"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/snapshot",
+      "startedAt": "2026-11-28T00:19:16.989847+00:00",
+      "finishedAt": "2026-11-28T00:19:17.736105+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "expectedExitCode": 0,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/all-contract-fixtures.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "positive",
+      "argv": [
+        "node",
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/configs/positive.json"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/snapshot",
+      "startedAt": "2026-11-28T00:19:17.736439+00:00",
+      "finishedAt": "2026-11-28T00:19:18.123610+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "expectedExitCode": 0,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/positive.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "npm-pack",
+      "argv": [
+        "npm",
+        "--cache",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/npm-cache",
+        "--offline",
+        "pack",
+        "--json",
+        "--ignore-scripts",
+        "--pack-destination",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/packed"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/snapshot/packages/contracts",
+      "startedAt": "2026-11-28T00:19:18.124254+00:00",
+      "finishedAt": "2026-11-28T00:19:18.333741+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "expectedExitCode": 0,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/npm-pack.log",
+      "logSha256": "153c879cd6c3fc18de3a0dead68dcdd7e58ce2851a6b1d2f50f46a7115c22fab",
+      "truncated": false
+    },
+    {
+      "name": "npm-install-packed",
+      "argv": [
+        "npm",
+        "--cache",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/npm-cache",
+        "install",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--package-lock=false",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/packed/canvas-contracts-0.1.0.tgz"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer",
+      "startedAt": "2026-11-28T00:19:18.334495+00:00",
+      "finishedAt": "2026-11-28T00:19:18.676604+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "expectedExitCode": 0,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/npm-install-packed.log",
+      "logSha256": "df77c4d4e3fc4a4a70717b6f4144e8d8652834214fc2eee84cfa52e4fe40245e",
+      "truncated": false
+    },
+    {
+      "name": "packed-consumer",
+      "argv": [
+        "node",
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/configs/packed-consumer.json"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/snapshot",
+      "startedAt": "2026-11-28T00:19:18.677767+00:00",
+      "finishedAt": "2026-11-28T00:19:19.075379+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "expectedExitCode": 0,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/packed-consumer.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "runtime-import-rejection",
+      "argv": [
+        "node",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/runtime.mjs"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer",
+      "startedAt": "2026-11-28T00:19:19.075702+00:00",
+      "finishedAt": "2026-11-28T00:19:19.101193+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "expectedExitCode": 0,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/runtime-import-rejection.log",
+      "logSha256": "2c6ca35a802bdceb72d569b17dc72b56372ada066b515212c429af6ec2c74158",
+      "truncated": false
+    },
+    {
+      "name": "negative-update_eol_variable",
+      "argv": [
+        "node",
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/configs/negative-update_eol_variable.json"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/snapshot",
+      "startedAt": "2026-11-28T00:19:19.101906+00:00",
+      "finishedAt": "2026-11-28T00:19:19.481990+00:00",
+      "exitCode": 2,
+      "signal": null,
+      "expectedExitCode": 2,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/negative-update_eol_variable.log",
+      "logSha256": "a686c0098eb111eb22a993fcee424a1c0dd3f1dd49d5fae1983b0a89013fcc49",
+      "truncated": false
+    },
+    {
+      "name": "negative-update_bom_variable",
+      "argv": [
+        "node",
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/configs/negative-update_bom_variable.json"
+      ],
+      "cwd": "/tmp/canvas-cid006-q-9c8f9ed/snapshot",
+      "startedAt": "2026-11-28T00:19:19.482586+00:00",
+      "finishedAt": "2026-11-28T00:19:19.935856+00:00",
+      "exitCode": 2,
+      "signal": null,
+      "expectedExitCode": 2,
+      "log": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/logs/negative-update_bom_variable.log",
+      "logSha256": "4e72c7c46b648523eb265ca3b909951105c45e8283c1d9e939ad7339b5f23980",
+      "truncated": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "all-contract-fixtures",
+      "passed": true,
+      "includes": "unchanged v1/source-v2 and new patch-v2 positive/expected-negative fixtures"
+    },
+    {
+      "name": "positive",
+      "passed": true,
+      "negative": false,
+      "diagnostics": [],
+      "interpretation": "actual positive compilation"
+    },
+    {
+      "name": "packed-consumer",
+      "passed": true,
+      "negative": false,
+      "diagnostics": [],
+      "interpretation": "actual positive compilation"
+    },
+    {
+      "name": "packed-type-only-exports",
+      "passed": true,
+      "runtimeEntriesRejected": [
+        "index.js",
+        "source-v2.js",
+        "patch-v2.js"
+      ],
+      "expectedError": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+      "allInstalledPackageBytesMatchSnapshot": true
+    },
+    {
+      "name": "negative-update_eol_variable",
+      "passed": true,
+      "negative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { eol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'."
+        }
+      ],
+      "interpretation": "actual isolated shape/assignment rejection; named-boundary specificity reviewed separately"
+    },
+    {
+      "name": "negative-update_bom_variable",
+      "passed": true,
+      "negative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { utf8Bom: boolean; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'."
+        }
+      ],
+      "interpretation": "actual isolated shape/assignment rejection; named-boundary specificity reviewed separately"
+    }
+  ],
+  "startedAt": "2026-11-28T00:19:16.826480+00:00",
+  "tarball": {
+    "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/packed/canvas-contracts-0.1.0.tgz",
+    "sha256": "4817c872cb7f689d6ce01a7881eceae6767aebf809617d9522a21e5f04c62c82"
+  },
+  "installedPackage": {
+    "directory": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts",
+    "symlink": false,
+    "files": [
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/package.json",
+        "relativePath": "package.json",
+        "sha256": "2a0fa0ec2bf8a52c7b5eccff39e52d34587f1a77c49235fd932dcc695f455259"
+      },
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/src/index.ts",
+        "relativePath": "src/index.ts",
+        "sha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c"
+      },
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/src/patch-v2.ts",
+        "relativePath": "src/patch-v2.ts",
+        "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169"
+      },
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/src/source-v2.ts",
+        "relativePath": "src/source-v2.ts",
+        "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+      },
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/tsconfig.json",
+        "relativePath": "tsconfig.json",
+        "sha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56"
+      },
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/type-tests/identities.ts",
+        "relativePath": "type-tests/identities.ts",
+        "sha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5"
+      },
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/type-tests/patch-v2.ts",
+        "relativePath": "type-tests/patch-v2.ts",
+        "sha256": "47af9076dc1c1417903e3648894f82d4bd53f5e1b0b7ecaae947b04595151254"
+      },
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/type-tests/source-v2.ts",
+        "relativePath": "type-tests/source-v2.ts",
+        "sha256": "42850c5d5758fe58a86b0dc7d161a09004f013edb7c123b9ce5b10fa6de85070"
+      },
+      {
+        "path": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/consumer/node_modules/@canvas/contracts/type-tests/transactions.ts",
+        "relativePath": "type-tests/transactions.ts",
+        "sha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4"
+      }
+    ]
+  },
+  "passed": true,
+  "finishedAt": "2026-11-28T00:19:19.938788+00:00"
+}

@@ -425,6 +425,65 @@
     {
       "package": "@theia/monaco-editor-core",
       "version": "1.108.201",
+      "path": "esm/vs/editor/contrib/rename/browser/rename.js",
+      "beforeSha256": "060ddb990f8f70ea86ca57b7e14e3318cb2cbac402530f604f1a9136f7235d14",
+      "afterSha256": "3058422ed06d5bc33e733a427bd9bc5fc0245c796c22029d514900fc33e5b2f1",
+      "replacements": [
+        {
+          "before": "        const result = await provider.provideRenameEdits(this.model, this.position, newName, token);",
+          "after": "        const sourceAdapter = this.model.canvasSourceAdapter;\n        const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;\n        if (sourceAdapter && token.isCancellationRequested) throw new CancellationError();\n        const result = await provider.provideRenameEdits(this.model, this.position, newName, token);"
+        },
+        {
+          "before": "        return result;\n    }\n}\nexport function hasProvider",
+          "after": "        return sourceAdapter ? sourceAdapter.guardWorkspaceEdit(sourceCapture, result) : result;\n    }\n}\nexport function hasProvider"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/contrib/codeAction/browser/codeAction.js",
+      "beforeSha256": "85f7b3e665128457dbafea42d7182ff4af1707e675eaa2929e413ff38d136ca6",
+      "afterSha256": "1a17ac1bf47739892c3a60dfdcf9de74f4232db193abcc64b24c2ed6e6dca472",
+      "replacements": [
+        {
+          "before": "            const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);",
+          "after": "            const sourceAdapter = model.canvasSourceAdapter;\n            const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;\n            if (sourceAdapter && cts.token.isCancellationRequested) return emptyCodeActionsResponse;\n            const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);"
+        },
+        {
+          "before": "actions: filteredActions.map(action => new CodeActionItem(action, provider)),",
+          "after": "actions: filteredActions.map(action => {\n                    const item = new CodeActionItem(action, provider);\n                    return sourceAdapter ? sourceAdapter.guardCodeAction(item, sourceCapture) : item;\n                }),"
+        },
+        {
+          "before": "    await item.resolve(token);\n    if (token.isCancellationRequested) {\n        return;\n    }\n    if (item.action.edit?.edits.length) {\n        const result = await bulkEditService.apply(item.action.edit, {\n            editor: options?.editor,\n            label: item.action.title,\n            quotableLabel: item.action.title,\n            code: 'undoredo.codeAction',\n            respectAutoSaveConfig: codeActionReason !== ApplyCodeActionReason.OnSave,\n            showPreview: options?.preview,\n            reason: EditSources.codeAction({ kind: item.action.kind, providerId: languages.ProviderId.fromExtensionId(item.provider?.extensionId) }),\n        });\n        if (!result.isApplied) {\n            return;\n        }\n    }\n",
+          "after": "    try {\n        await item.resolve(token);\n        if (token.isCancellationRequested) {\n            return;\n        }\n        if (item.action.edit?.edits.length) {\n            const result = await bulkEditService.apply(item.action.edit, {\n                editor: options?.editor,\n                label: item.action.title,\n                quotableLabel: item.action.title,\n                code: 'undoredo.codeAction',\n                respectAutoSaveConfig: codeActionReason !== ApplyCodeActionReason.OnSave,\n                showPreview: options?.preview,\n                reason: EditSources.codeAction({ kind: item.action.kind, providerId: languages.ProviderId.fromExtensionId(item.provider?.extensionId) }),\n            });\n            if (!result.isApplied) {\n                return;\n            }\n        }\n    } catch (err) {\n        if (item.canvasSourceEditGuard) notificationService.error(asMessage(err));\n        throw err;\n    }\n"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
+      "path": "esm/vs/editor/contrib/codeAction/common/types.js",
+      "beforeSha256": "61d5efe9966a93c46ef8483f129a99dc7200e2eb0994e31a1d0e73765a1fc1b6",
+      "afterSha256": "fa5230b4e952802d904ecf162dda4fc706b7ceb47cc806b7d61789fc66895c7c",
+      "replacements": [
+        {
+          "before": "            let action;\n            try {",
+          "after": "            const sourceGuard = this.canvasSourceEditGuard;\n            if (sourceGuard && token.isCancellationRequested) return this;\n            const sourceCapture = sourceGuard ? await sourceGuard.beginResolve() : undefined;\n            if (sourceGuard && token.isCancellationRequested) return this;\n            let action;\n            try {"
+        },
+        {
+          "before": "action = await this.provider.resolveCodeAction(this.action, token);",
+          "after": "action = await this.provider.resolveCodeAction(sourceGuard ? sourceGuard.originalAction : this.action, token);"
+        },
+        {
+          "before": "this.action.edit = action.edit;",
+          "after": "this.action.edit = sourceGuard ? sourceGuard.resolved(sourceCapture, action.edit) : action.edit;"
+        }
+      ]
+    },
+    {
+      "package": "@theia/monaco-editor-core",
+      "version": "1.108.201",
       "path": "esm/vs/editor/common/services/modelService.js",
       "beforeSha256": "bd7e8bc5b3c57e854c197a840b7d24f9c9ebf03c792d4044b6e5753c5fcd78a4",
       "afterSha256": "1054d15a0daace5d43299bfbd4aa7b4cc06208504728b9054f2696b338d64f2d",

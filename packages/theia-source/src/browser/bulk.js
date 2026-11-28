@@ -28,8 +28,7 @@ export class SourceBulkAdapter {
     this.session.assertWritable();
     await this.session.flush();
     const assertFresh = () => {
-      // Native missing-context enforcement is enabled with the native harness hooks.
-      this.providerEdits.assertFresh(edits, edits);
+      this.providerEdits.assertFresh(edits, edits, options);
       for (const [id, version] of expectedVersions ?? []) if (this.session.files.get(id)?.version !== version) throw new SourceProtocolError('WorkspaceEdit source version is stale', 'stale_source');
       for (const edit of edits) if (ResourceTextEdit.is(edit) && edit.versionId !== undefined) {
         const binding = this.session.bindingForUri(edit.resource);

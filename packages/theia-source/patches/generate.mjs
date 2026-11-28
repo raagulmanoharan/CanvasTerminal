@@ -139,6 +139,41 @@ await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/for
 await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/format/browser/formattingEdit.js', r => {
   r('    static execute(editor, _edits, addUndoStops) {', "    static execute(editor, _edits, addUndoStops) {\n        if (editor.getModel()?.canvasSourceAdapter) throw new Error('unsupported_writer: only the guarded whole-document formatter is admitted');");
 });
+await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/rename/browser/rename.js', r => {
+  r('        const result = await provider.provideRenameEdits(this.model, this.position, newName, token);', `        const sourceAdapter = this.model.canvasSourceAdapter;
+        const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;
+        if (sourceAdapter && token.isCancellationRequested) throw new CancellationError();
+        const result = await provider.provideRenameEdits(this.model, this.position, newName, token);`);
+  r('        return result;\n    }\n}\nexport function hasProvider', '        return sourceAdapter ? sourceAdapter.guardWorkspaceEdit(sourceCapture, result) : result;\n    }\n}\nexport function hasProvider');
+});
+await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/codeAction/browser/codeAction.js', (r, original) => {
+  r('            const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);', `            const sourceAdapter = model.canvasSourceAdapter;
+            const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;
+            if (sourceAdapter && cts.token.isCancellationRequested) return emptyCodeActionsResponse;
+            const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);`);
+  r('actions: filteredActions.map(action => new CodeActionItem(action, provider)),', `actions: filteredActions.map(action => {
+                    const item = new CodeActionItem(action, provider);
+                    return sourceAdapter ? sourceAdapter.guardCodeAction(item, sourceCapture) : item;
+                }),`);
+  const application = original.slice(original.indexOf('    await item.resolve(token);'), original.indexOf('    if (item.action.command) {'));
+  r(application, `    try {
+${application.trimEnd().split('\n').map(line => '    ' + line).join('\n')}
+    } catch (err) {
+        if (item.canvasSourceEditGuard) notificationService.error(asMessage(err));
+        throw err;
+    }
+`);
+});
+await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/codeAction/common/types.js', r => {
+  r('            let action;\n            try {', `            const sourceGuard = this.canvasSourceEditGuard;
+            if (sourceGuard && token.isCancellationRequested) return this;
+            const sourceCapture = sourceGuard ? await sourceGuard.beginResolve() : undefined;
+            if (sourceGuard && token.isCancellationRequested) return this;
+            let action;
+            try {`);
+  r('action = await this.provider.resolveCodeAction(this.action, token);', 'action = await this.provider.resolveCodeAction(sourceGuard ? sourceGuard.originalAction : this.action, token);');
+  r('this.action.edit = action.edit;', 'this.action.edit = sourceGuard ? sourceGuard.resolved(sourceCapture, action.edit) : action.edit;');
+});
 await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/common/services/modelService.js', r => {
   r("import { Emitter } from '../../../base/common/event.js';", "import { Emitter, PauseableEmitter } from '../../../base/common/event.js';");
   r('this._onModelAdded = this._register(new Emitter());', 'this._onModelAdded = this._register(new PauseableEmitter());');

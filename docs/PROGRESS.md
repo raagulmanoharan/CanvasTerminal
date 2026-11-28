@@ -2,11 +2,11 @@
 
 Generated from `delivery/board.json` and the explicit `delivery/modules.json` map. Regenerate with `npm run progress:generate` after a canonical board update.
 
-Saved board revision: **92**. Board SHA-256: `0dfb1662085f96c64c80703e8f6f8ad267bf3184fcd78af7935cd9bf09b1cd8e`. Last board commit: `5896182d9268d12e7a8f7ede744f59725e958168`.
+Saved board revision: **97**. Board SHA-256: `0d37ffefa1f7a7b47dbb85fe329885a1d43b4c7d0c74c19c64a2aa8d3936415d`. Last board commit: `a058962a59b6c7752e3e8c9319f90ab7fa43d42c`.
 
-**7/54 cards Done**, 2 in progress, 9 with explicit blockers. Verified product builds: **0**. Release state: **not ready**.
+**8/54 cards Done**, 1 in progress, 9 with explicit blockers. Verified product builds: **0**. Release state: **not ready**.
 
-Seven foundation and routing increments accepted. Native TypeScript rename exposed a real source-integrity defect; computation-time freshness repair is under design review. Live E2B/Claude/Codex acceptance stays deferred.
+Eight foundation, routing and delivery-tooling increments accepted, including the owner-private module tracker and enforced sprint-value reviews. Native stale-rename repair passes independent37+10 component checks and fresh images are built; genuine two-client after proof and full writer matrix remain pending. Live E2B/Claude/Codex acceptance stays deferred.
 
 Card completion is recorded progress. Prerequisite waits, acceptance defects and explicit blockers are separate. The S0 gate G0 remains a prerequisite for dependent implementation; planning or component evidence does not pass it.
 
@@ -14,8 +14,7 @@ Collaboration, UX and multiplayer review records: **0/10**. Missing reviews rema
 
 ## Current work and acceptance blockers
 
-- **CID-007 — Publish module tracker and repository checkpoints** (building). Next: Finish module hosting and checkpointing, integrate the enforced sprint-value review policy and its negative controls, independently verify the exact candidate, then publish a verified saved tracker revision.
-- **ARCH-02 — Collaborative writer compatibility proof** (building). Next: Implement locked independently reviewed V2 provider freshness in tested commits. Independently verify earlier-capture/native hooks and original rename rejection/fresh retry on a new candidate, then run fresh17/9/2. Save each checkpoint to CanvasTerminal; live-provider tests remain blocked.
+- **ARCH-02 — Collaborative writer compatibility proof** (building). Next: Run the reviewed R01 driver with only exactf986 candidate bindings updated, on a fresh frozen-image fixture. Require original stale cross-file rename rejection before effects and a fresh retry. Then qualify fresh17 groups,9 actual behavioral variants and2 scratch controls before acceptance. Component37+10 passes are separate; live providers remain blocked.
 - **BUG-028 · S1 · fixed pending verification** — A role/version downgrade invalidates authorized source readers. Blocks ARCH-02.
 - **BUG-029 · S1 · fixed pending verification** — Blob workspace admission can race membership revocation. Blocks ARCH-02.
 - **BUG-030 · S1 · fixed pending verification** — Future replay-head growth can strand an admitted near-limit commit. Blocks ARCH-02.
@@ -29,7 +28,7 @@ Collaboration, UX and multiplayer review records: **0/10**. Missing reviews rema
 - **BUG-051 · S1 · fixed pending verification** — Pending deleted-file recovery loses rendered text when no editor binding remains. Blocks ARCH-02.
 - **BUG-058 · S1 · fixed pending verification** — Native WorkspaceEdit conversion drops EOL intent and partially applies a compound edit. Blocks ARCH-02.
 - **BUG-060 · S1 · fixed pending verification** — Public WorkspaceEdit loses document-version guards at two conversion boundaries. Blocks ARCH-02.
-- **BUG-061 · S1 · open** — Cross-file native rename applies stale provider ranges to newer peer text. Blocks ARCH-02.
+- **BUG-061 · S1 · fixed pending verification** — Cross-file native rename applies stale provider ranges to newer peer text. Blocks ARCH-02.
 
 Fixes pending verification remain unresolved in the canonical record. Live-provider credentials and acceptance remain explicitly blocked where recorded.
 
@@ -37,9 +36,9 @@ Fixes pending verification remain unresolved in the canonical record. Live-provi
 
 | Module | Done | Active | State | Unverified prerequisites | Explicit blockers / acceptance defects | Next step |
 | --- | ---: | ---: | --- | --- | --- | --- |
-| Foundation and contracts | 7/8 | 1 | In progress | None outstanding | None recorded | CID-007: Finish module hosting and checkpointing, integrate the enforced sprint-value review policy and its negative controls, independently verify the exact candidate, then publish a verified saved tracker revision. |
+| Foundation and contracts | 8/8 | 0 | Done | None outstanding | None recorded | All cards Done; this does not pass a release gate. |
 | Rooms and shared canvas | 0/4 | 0 | Awaiting prerequisites | G0 / S0: blocked; CID-101: backlog; CID-103: backlog | None recorded | CID-101: Wait for prerequisite gate; define bounded work packets before dispatch. |
-| Collaborative editor | 0/6 | 1 | In progress | G1 / S1: not run; CID-201: backlog; CID-202: backlog; CID-204: backlog | BUG-061 (S1, open); BUG-021 (S2, open); BUG-028 (S1, fixed pending verification); BUG-029 (S1, fixed pending verification); BUG-030 (S1, fixed pending verification); BUG-031 (S1, fixed pending verification); BUG-033 (S1, fixed pending verification); BUG-034 (S1, fixed pending verification); BUG-037 (S1, fixed pending verification); BUG-040 (S1, fixed pending verification); BUG-048 (S1, fixed pending verification); BUG-049 (S1, fixed pending verification); BUG-051 (S1, fixed pending verification); BUG-058 (S1, fixed pending verification); BUG-060 (S1, fixed pending verification); BUG-035 (S2, fixed pending verification); BUG-036 (S2, fixed pending verification); BUG-046 (S2, fixed pending verification); BUG-047 (S2, fixed pending verification); BUG-050 (S2, fixed pending verification); BUG-052 (S2, fixed pending verification); BUG-059 (S3, fixed pending verification) | ARCH-02: Implement locked independently reviewed V2 provider freshness in tested commits. Independently verify earlier-capture/native hooks and original rename rejection/fresh retry on a new candidate, then run fresh17/9/2. Save each checkpoint to CanvasTerminal; live-provider tests remain blocked. |
+| Collaborative editor | 0/6 | 1 | In progress | G1 / S1: not run; CID-201: backlog; CID-202: backlog; CID-204: backlog | BUG-021 (S2, open); BUG-028 (S1, fixed pending verification); BUG-029 (S1, fixed pending verification); BUG-030 (S1, fixed pending verification); BUG-031 (S1, fixed pending verification); BUG-033 (S1, fixed pending verification); BUG-034 (S1, fixed pending verification); BUG-037 (S1, fixed pending verification); BUG-040 (S1, fixed pending verification); BUG-048 (S1, fixed pending verification); BUG-049 (S1, fixed pending verification); BUG-051 (S1, fixed pending verification); BUG-058 (S1, fixed pending verification); BUG-060 (S1, fixed pending verification); BUG-061 (S1, fixed pending verification); BUG-035 (S2, fixed pending verification); BUG-036 (S2, fixed pending verification); BUG-046 (S2, fixed pending verification); BUG-047 (S2, fixed pending verification); BUG-050 (S2, fixed pending verification); BUG-052 (S2, fixed pending verification); BUG-059 (S3, fixed pending verification) | ARCH-02: Run the reviewed R01 driver with only exactf986 candidate bindings updated, on a fresh frozen-image fixture. Require original stale cross-file rename rejection before effects and a fresh retry. Then qualify fresh17 groups,9 actual behavioral variants and2 scratch controls before acceptance. Component37+10 passes are separate; live providers remain blocked. |
 | Durability | 0/2 | 0 | Awaiting prerequisites | ARCH-02: building; G6 / S6: not run | None recorded | ARCH-03: Complete proof and attach independent evidence. |
 | Review and patches | 0/5 | 0 | Awaiting prerequisites | ARCH-03: backlog; G4 / S4: not run; ARCH-04: backlog; CID-501: backlog; CID-403: backlog; CID-502: backlog; CID-503: backlog | None recorded | ARCH-04: Planning revision2 independently approved. Reconcile exact accepted ARCH02/03 interfaces before assigning implementation; no runtime work is authorized yet. |
 | Execution and terminals | 0/6 | 0 | Awaiting prerequisites | G2 / S2: not run; CID-301: backlog; CID-202: backlog; CID-303: backlog; CID-302: backlog; ARCH-05: backlog | ARCH-05: Live credentials are not configured; user requested live acceptance remain blocked.; CID-301: Live credentials are not configured; user requested live acceptance remain blocked. | ARCH-05: Complete proof and attach independent evidence. |

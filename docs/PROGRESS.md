@@ -51,6 +51,6 @@ Fixes pending verification remain unresolved in the canonical record. Live-provi
 
 ## Snapshot and verification boundary
 
-The local read-only tracker reads the canonical record. A GitHub Pages tracker serves the snapshot from its last successful main-branch deployment. Open pages check for a saved snapshot every 60 seconds while visible and while no detail dialog is open; a backend is not streaming live events. Failed refreshes keep the last loaded record visible.
+The local read-only tracker reads the canonical record. The hosted tracker serves the snapshot from its last successful checkpoint publication. The current hosting route is owner-private Sites; the supplied GitHub Pages workflow is available when repository permissions permit it. Open pages check for a saved snapshot every 60 seconds while visible and while no detail dialog is open; a backend is not streaming live events. Failed refreshes keep the last loaded record visible.
 
 The static artifact contains only the tracker UI, board, module map and public commit attribution. Evidence paths shown by the board are record text; evidence files, server code and test code are not published by this build. This progress summary establishes no IDE, source-runtime, provider, recovery or release gate.

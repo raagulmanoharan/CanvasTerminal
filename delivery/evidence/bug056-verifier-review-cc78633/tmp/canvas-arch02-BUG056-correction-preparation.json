@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-11-28T00:22:23.653Z",
+  "owner": "Q",
+  "bug": "BUG-056",
+  "severity": "S3",
+  "classification": "verifier_incorrect_lifecycle_assumption",
+  "assignment": "Lead assigned BUG-056 after original map/dossier were sealed; those originals remain unchanged and retain their pending-review wording.",
+  "executionStatus": "not_run",
+  "independentReview": "pending",
+  "fixtureReleased": true,
+  "sourceEdits": false,
+  "boardEdits": false,
+  "files": [
+    {
+      "path": "/tmp/canvas-arch02-independent-BUG056-corrected.mjs",
+      "sha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6"
+    },
+    {
+      "path": "/tmp/canvas-arch02-independent-8e69742-run2.mjs",
+      "sha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/report.json",
+      "sha256": "c44a7971fd22385b9f9da8b71ebfac0128bd63ab9490f010c5b1f90adc84b3ac"
+    },
+    {
+      "path": "/tmp/canvas-arch02-widget-gate-assumption-map.json",
+      "sha256": "41094a72b25e79dc11db55553cb105f82a3ce906c4ec5fd04697f78755da5557"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-run2-widget-assumption-dossier.json",
+      "sha256": "8a29b2e5d3f3338e3896cde152f1b086b468d692647fb9c1255379f13d343ac1"
+    },
+    {
+      "path": "/tmp/canvas-arch02-preparation-BUG056.json",
+      "sha256": "9cc6bd685ed03ee2d0ce90ef2cc2e45c211b1dfcb0769b4544ae9616172c9f18"
+    }
+  ],
+  "change": "At the genuine pre-registration gate, persist before/during editor ID sets and require exactly one new actual null-model control plus matching acquired native binding/FileId/URI/modelId/version/registry and real gate payload. After actual peer commit/publication and gate release, require the same captured editorId and acquired model/old URI to disappear with the original visible rejection.",
+  "boundary": "No fake construction, direct disposal or substitute model. Matching actual binding/payload and exact control disposal are required; count alone is insufficient. Original source/history/ownership checks and all17+9+2 scenarios retained.",
+  "checks": [
+    {
+      "command": "node --check /tmp/canvas-arch02-independent.mjs",
+      "exitCode": 0,
+      "boundary": "syntax only"
+    },
+    {
+      "command": "node /tmp/canvas-arch02-independent.mjs",
+      "exitCode": 0,
+      "boundary": "inert preparation only"
+    },
+    {
+      "command": "Static old-runner hash and preservation marker assertions",
+      "exitCode": 0,
+      "boundary": "Original b658 bytes unchanged and existing formatter/Undo/draft checks retained"
+    }
+  ],
+  "captureLimit": "No exact before/during ID-set difference was retained in original run2. Correction records both before peer mutation. Original failure proves the model-attached assertion failed at a reached gate; source ordering explains why null is expected.",
+  "qualification": "No corrected widget native run yet; independent review and fresh exact handoff required."
+}

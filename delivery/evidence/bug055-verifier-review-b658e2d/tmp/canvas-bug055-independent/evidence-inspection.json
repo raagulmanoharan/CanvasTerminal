@@ -1,0 +1,91 @@
+{
+  "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runnerSha256": "4dc41d11eef88d8652a5a365ba4cc3edfba73b62e1865aaa8fa9a6591554cd07",
+  "artifactMapSha256": "af647ac5cd8194b88a08850d568d97c9057352daa14c7a184f8e521d0b5442d8",
+  "verifiedArtifacts": [
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/report.json",
+      "sha256": "e52c385e307b44e7b2c3c317af034b6ffbd70651778c8e5581f477bb786eb8f8",
+      "bytes": 14247
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-alice.png",
+      "sha256": "359e0b9f4ee9bbe0d91eb997c870631e00cdcd1fdcd31167536503174e98549f",
+      "bytes": 58468
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-alice-native.json",
+      "sha256": "e5ba367e5f87c740e06f6703321c515ee8a8f92a96d6912b86fd18d988979b48",
+      "bytes": 22282
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-bob-native.json",
+      "sha256": "9cdd8422f4653352b94cef931d8f9104340fc2c60c80925dca7026e80bb946c4",
+      "bytes": 10538
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-alice-draft.json",
+      "sha256": "b8b07adccea390b8dd1d89a786f43458a321529392848ea10bb7f23ed585ace8",
+      "bytes": 2505
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-database.json",
+      "sha256": "f0dd4625d32ece441e2abccea37fcd0c5429f4f6edfda5f14360d54a6c5d1b24",
+      "bytes": 11421
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/source-append-request-9.json",
+      "sha256": "af62990fd1b4df02742ee001a8e61ee3c077f36bbcc09fd81112c8be3062fc39",
+      "bytes": 316
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/source-append-response-bob-9.json",
+      "sha256": "16d429eda1e86f6310b77ccf8e41ee745dd3ab30ed58a47819f205e556801355",
+      "bytes": 299
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/source-append-request-10.json",
+      "sha256": "aeb21fcd5531aca00db479b52101d6a32e5055baf3cb6c7c73543a49cb36107f",
+      "bytes": 465
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/source-append-response-alice-10.json",
+      "sha256": "72d730ddf8eaa34205483f44b5b103884ef8b347f6b52431d4cfd33e4b3c08df",
+      "bytes": 95
+    },
+    {
+      "path": "/tmp/canvas-arch02-independent-8e69742.mjs",
+      "sha256": "4dc41d11eef88d8652a5a365ba4cc3edfba73b62e1865aaa8fa9a6591554cd07",
+      "bytes": 132480
+    }
+  ],
+  "sameAliceClock": {
+    "release": 1795824048218,
+    "peerPublication": 1795824048244,
+    "peerCommitNotification": 1795824048256
+  },
+  "peerOperationId": "op-20b44528-1f4d-42d4-8c82-f7e2720249e9",
+  "rejectedFormatterOperationId": "op-7045c079-bf54-4a7f-947b-d8296df1b697",
+  "expectedFileVersion": 8,
+  "authorityHead": 11,
+  "formatterCommitted": false,
+  "originalDraftRetained": true,
+  "visibleNotification": "Independently inspected retained failure-alice.png: File version changed is visible.",
+  "rawFailure": {
+    "name": "Error",
+    "message": "Timed out: visible stale formatter rejection",
+    "stack": "Error: Timed out: visible stale formatter rejection\n    at poll (file:///tmp/canvas-arch02-independent-8e69742.mjs:101:9)\n    at async file:///tmp/canvas-arch02-independent-8e69742.mjs:601:5\n    at async check (file:///tmp/canvas-arch02-independent-8e69742.mjs:108:29)\n    at async file:///tmp/canvas-arch02-independent-8e69742.mjs:592:3"
+  },
+  "oldCleanHelper": "async function clean(client) { const target=await snapshot(client);return poll(() => inspect(client), s => s.initialized && s.online && !s.pending.length && !s.draft && !s.fault && s.revision.sequence>=target.revision.sequence, `${client.principal} durable queue clear and caught up to independently read head`); }",
+  "oldReleaseSequence": "    await insert(b,path,`// formatter_peer_${nonce}\\n`);await clean(b);await clean(a);stableBefore=database();await native(a,'canvas.source.proof.release',gate);",
+  "source": {
+    "path": "packages/theia-source/src/browser/model.js",
+    "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+    "sha256": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d",
+    "formatResponseAwaitsProofGate": true,
+    "applyFormatChecksNativeModelVersion": true
+  },
+  "classification": "verifier_synchronization_error",
+  "evidenceLimit": "No sampled clean() snapshot or stableBefore value is retained. The exact stale-head sample is not directly proved; the missing pre-release installed-peer condition is directly proved by one Alice-clock trace. Host response timestamps and Bob timestamps are not used for cross-clock latency claims.",
+  "executionBoundary": "Read-only retained-artifact assertions and exact Git source reads; no browser, database, Docker, service, or fixture operations."
+}

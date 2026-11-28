@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 82,
+  "revision": 83,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T00:10:03.363136+00:00",
+    "updatedAt": "2026-11-28T00:28:21.743284+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted; patch contracts are being implemented. Current source build is unchanged; native verification paused on a recorded verifier synchronization defect. Live provider acceptance remains deferred.",
+    "summary": "Six foundation/proof increments accepted. NativeUndo andstructural publication pass; corrected widgetoracle is under fresh verification. Patchcontract declarations are reviewed, with isolatednegative-test evidence underrepair. Liveprovider acceptance staysdeferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -422,7 +422,8 @@
       "gateStatus": "not_run",
       "evidence": [
         "EV-CID006-packet-v2-review",
-        "EV-BUG-054-independent-2296e78"
+        "EV-BUG-054-independent-2296e78",
+        "EV-CID006-review-9c8f9ed-request-changes"
       ],
       "type": "foundation",
       "description": "Add the independently reviewed patch-v2 type/spec boundary for create formats, explicit EOL intent, trusted review separation and storage-capable results while preserving frozen contracts.",
@@ -447,7 +448,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "F implements reviewed revision2 in isolated patch-contract worktree; root owns exact type-only export. V/Q review and verify compiler/spec boundaries before accepting. No runtime services or source-v2 changes."
+      "nextAction": "Repair BUG057 isolatednegative fixture narrowing and targetedweakening controls; preserve original diagnostics. Independent V/Q type/spec andcompiler qualification remain pending."
     },
     {
       "id": "ARCH-01",
@@ -565,7 +566,10 @@
         "EV-BUG-053-independent-runner-97da066",
         "EV-ARCH02-build-8e69742",
         "EV-ARCH02-composition-8e69742",
-        "EV-ARCH02-native-8e69742-run1"
+        "EV-ARCH02-native-8e69742-run1",
+        "EV-ARCH02-native-8e69742-run2",
+        "EV-BUG055-verifier-preparation-b658e2d",
+        "EV-BUG056-verifier-preparation-cc78633"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -600,7 +604,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Independently review BUG055 exact peer-operation synchronization correction, then run fresh same8e fixture. Preserve failed timing attempt; do not broaden expected cancellation assertion. All17 baseline groups/9actualmutants/2scratch remain required.",
+      "nextAction": "Fresh same8e run3 uses independently reviewed exact-control widgetoraclecc786330. Complete17baselinegroups/9actualmutants/2scratch; retain allpriorfailedattempts andboundedafterobservations. No dependent architecture implementation.",
       "contributors": [
         "F",
         "I"
@@ -4089,7 +4093,8 @@
       "evidence": [
         "EV-BUG-052-native-initial-658a7df",
         "EV-ARCH02-native-core-658a7df",
-        "EV-BUG-052-independent-component-1f6a65f"
+        "EV-BUG-052-independent-component-1f6a65f",
+        "EV-ARCH02-native-8e69742-run2"
       ],
       "blocks": [
         "ARCH-02"
@@ -4174,7 +4179,7 @@
       "title": "Formatter cancellation verifier releases its gate before the peer edit is installed",
       "owner": "Q",
       "severity": "S3",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
       "sourceUncommitted": false,
       "environment": "Actual frozen native runner4dc41d11 on real two-browser source fixture; code unchanged from reviewed8e.",
@@ -4194,12 +4199,90 @@
         "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-stop-8e69742.txt"
       ],
       "evidence": [
-        "EV-ARCH02-native-8e69742-run1"
+        "EV-ARCH02-native-8e69742-run1",
+        "EV-ARCH02-native-8e69742-run2",
+        "EV-BUG055-verifier-preparation-b658e2d"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-055",
+      "fixCommit": null,
+      "verification": null,
+      "candidateRunnerSha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836"
+    },
+    {
+      "id": "BUG-056",
+      "title": "Widget verifier assumes native model attachment before Theia visibility initialization",
+      "owner": "Q",
+      "severity": "S3",
+      "status": "fixed_pending_verification",
+      "affectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "sourceUncommitted": false,
+      "environment": "Real paused nativewidget init on pinnedTheia1.77;source/images unchanged.",
+      "reproductionSteps": [
+        "Pause actual widget-before-init and compare acquired$modeI22 against nativecontrol.getModel().id before visibility/widget registration."
+      ],
+      "expected": "Verify actual constructed control identity and acquiredbinding at the correct native seam, then exact control/model disposal after real rejected peer-race initialization.",
+      "observed": "Pinnedprovider sets options.model=null; visibility attachesbaseModel later. Reachedgate and acquiredmodel/binding are valid, but theearlyoracle demands attachment. Originalbefore/duringcontrolIDarraysnotretained, so no retrospective exact-control ordisposal claim.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-native-8e69742-run2/archive-index.json",
+        "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-authority-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-bounded-after-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-positive-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-release.json",
+        "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-widget-assumption-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-core-verification-8e69742-run2.json",
+        "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-stop-8e69742-run2.txt",
+        "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-widget-gate-assumption-map.json"
+      ],
+      "evidence": [
+        "EV-ARCH02-native-8e69742-run2",
+        "EV-BUG056-verifier-preparation-cc78633"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-056",
+      "fixCommit": null,
+      "verification": null,
+      "candidateRunnerSha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6"
+    },
+    {
+      "id": "BUG-057",
+      "title": "Isolated patch-type negatives reject an unrelated broad union arm",
+      "owner": "F",
+      "severity": "S3",
+      "status": "open",
+      "affectedCommit": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+      "sourceUncommitted": false,
+      "environment": "ActualTypeScript5.9.3 isolatednegative programs andindependent in-memory guardweakening.",
+      "reproductionSteps": [
+        "Compile imported legacyUpdate-basedEOL/BOM invalidprograms from broadFileChange support; remove only eachintendedneverguard in memory and repeat."
+      ],
+      "expected": "Eachnamednegative isolates itsintendedrestriction and ceases failing when only thatrestriction isremoved.",
+      "observed": "Bothisolatedprograms retainTS2322 for hypotheticalCREATE missingencoding. Inline@ts-expect-error fixture correctlyreportsTS2578 underweakening, so publicguardcoverage exists; onlyisolatedevidence specificity isdefective.",
+      "failureArtifacts": [
+        "delivery/evidence/bug057-isolated-negative-before/archive-index.json",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/packages/contracts/src/patch-v2.ts",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/packages/contracts/type-tests/patch-v2.ts",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/committed/logs/negative-update_bom_variable.txt",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/committed/logs/negative-update_eol_variable.txt",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/support.mts",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-cid006-q-9c8f9ed/before-specificity-review.json",
+        "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-cid006-v-review-9c8f9ed.json"
+      ],
+      "evidence": [
+        "EV-CID006-review-9c8f9ed-request-changes"
+      ],
+      "blocks": [
+        "CID-006"
+      ],
+      "regressionScenario": "regression:BUG-057",
       "fixCommit": null,
       "verification": null
     }
@@ -15869,6 +15952,210 @@
           "sha256": "cc77f709504896111c42bd0792e8c02a26e7948a409fef09ca220a9814f65960"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-ARCH02-native-8e69742-run2",
+      "bugId": "BUG-056",
+      "actor": "Q",
+      "kind": "verification",
+      "result": "failed",
+      "exitCode": 1,
+      "checks": [
+        "A02-00",
+        "A02-01",
+        "A02-02",
+        "A02-03",
+        "A02-04",
+        "A02-05",
+        "A02-06",
+        "regression:BUG-056"
+      ],
+      "command": "Frozen corrected formatter runnerb658e2d5, one real native attempt",
+      "environment": "00..05 pass; immediate nativeUndo checkpoint and structuralbatch/callback assertions pass.06 first widget-before-init oracle wronglyrequires acquiredmodel attached to control whose initialmodelisnull by pinned Theia design. Peer widgetmutation unrun. Originalbefore/duringIDarraysnotcaptured; no exact-control/disposalafterclaim. Fullhead22 snapshot/replay/mountedbytes retained;Qreleased androotownedstop exit0.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/archive-index.json",
+          "sha256": "fdc43ad23b024abdf598af02e86c3e9b6d3c99722148aec38e9a0d986ce137d9"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-authority-dossier.json",
+          "sha256": "029a548a6071c3d7d8464a3157d5ad6398b5c2441163385040e9c73bf1869c75"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-bounded-after-dossier.json",
+          "sha256": "deea62d4a325f759cf9443a81a391080dd6979f43a4f53eb806d07a2ebdff04b"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-positive-dossier.json",
+          "sha256": "32560d289ab049604d059bccac57ee4a0809b88a4945d80205b1e062eeb15005"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-release.json",
+          "sha256": "de75a972cafc34f353e27d5918fa009a64dde3ea8cf85ae728c5b0918421c3ce"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-widget-assumption-dossier.json",
+          "sha256": "8a29b2e5d3f3338e3896cde152f1b086b468d692647fb9c1255379f13d343ac1"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-core-verification-8e69742-run2.json",
+          "sha256": "0d7837d6abdf73451c5c62ec28e73ead775c10eb0e21c4946e3dd7987a10208c"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-stop-8e69742-run2.txt",
+          "sha256": "78039e2aaa3b4b12f9ce81a2aec1649c8674c65c2f8414e083d22a2b6b1addad"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-widget-gate-assumption-map.json",
+          "sha256": "41094a72b25e79dc11db55553cb105f82a3ce906c4ec5fd04697f78755da5557"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-BUG055-verifier-preparation-b658e2d",
+      "bugId": "BUG-055",
+      "actor": "V",
+      "kind": "review",
+      "result": "passed",
+      "exitCode": 0,
+      "checks": [
+        "verifier_preparation:BUG-055"
+      ],
+      "command": "Independent pinned source/capture and exact bounded verifier diff review; syntax and inert invocation",
+      "environment": "Corrected verifier approved for fresh same-source native execution only. Original failures/capture limits retained; no runtime closure or architecture acceptance. Frozen runnerSHA256 b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug055-verifier-review-b658e2d/archive-index.json",
+          "sha256": "e3226f623d9ad228c90fb1fe936a0d7d307ad0fc62b48f45317ca70e18a4e07e"
+        },
+        {
+          "path": "delivery/evidence/bug055-verifier-review-b658e2d/tmp/canvas-bug055-independent/artifact-manifest.json",
+          "sha256": "de0141e86f6b81757e7af96677a7fa173942250fac2e453eeb4003bc5353cf62"
+        },
+        {
+          "path": "delivery/evidence/bug055-verifier-review-b658e2d/tmp/canvas-bug055-independent/review.json",
+          "sha256": "69a7f47831c7a6995380b3110805abcb1d575ffc4cda3f48ffc9dd9f737236d6"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-BUG056-verifier-preparation-cc78633",
+      "bugId": "BUG-056",
+      "actor": "V",
+      "kind": "review",
+      "result": "passed",
+      "exitCode": 0,
+      "checks": [
+        "verifier_preparation:BUG-056"
+      ],
+      "command": "Independent pinned source/capture and exact bounded verifier diff review; syntax and inert invocation",
+      "environment": "Corrected verifier approved for fresh same-source native execution only. Original failures/capture limits retained; no runtime closure or architecture acceptance. Frozen runnerSHA256 cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug056-verifier-review-cc78633/archive-index.json",
+          "sha256": "bf2241030f10b6912ec79749e2d773d2120b5cfe5cf17b001d7f0228aaca8f4e"
+        },
+        {
+          "path": "delivery/evidence/bug056-verifier-review-cc78633/tmp/canvas-bug056-independent/artifact-manifest.json",
+          "sha256": "e32391c9d45bcb7221652bbbe7a5a4743a7a35d9e8f06a22ff5d248429120f77"
+        },
+        {
+          "path": "delivery/evidence/bug056-verifier-review-cc78633/tmp/canvas-bug056-independent/review.json",
+          "sha256": "17bde3edd43cafac201bc4a235130a488e9212dd266ddaeed5910334e88c2f30"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID006-review-9c8f9ed-request-changes",
+      "cardId": "CID-006",
+      "bugId": "BUG-057",
+      "actor": "V",
+      "kind": "review",
+      "commit": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+      "result": "failed",
+      "exitCode": null,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "acceptance:CID-006",
+        "regression:BUG-057"
+      ],
+      "command": "Read-only exact implementation/evidence review and targeted in-memory TypeScript CompilerHost analysis",
+      "environment": "Publicdeclarations/spec/export/frozencompatibility approved;isolatednegative specificity blocks acceptance. Twoinvalidprograms retain unrelatedCREATE-missingencoding errors under intendedguardremoval while inline fixture correctly detects weakening. No fullQqualification or runtimeclaim; compilerAPIanalysis hasno separately retained childexit.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/archive-index.json",
+          "sha256": "7c9ec096abf2cbdc66905c3d01af6b954729ba728af44fbaccb1b594ffbab7ee"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/packages/contracts/src/patch-v2.ts",
+          "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/packages/contracts/type-tests/patch-v2.ts",
+          "sha256": "47af9076dc1c1417903e3648894f82d4bd53f5e1b0b7ecaae947b04595151254"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/committed/logs/negative-update_bom_variable.txt",
+          "sha256": "f721ac2be8454f32906199cfc38948ff0fa9137249037c015e95e0390cca4757"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/committed/logs/negative-update_eol_variable.txt",
+          "sha256": "3e41f9bc6c3422c8b5e067d343e85f79ef84a01d86eca839d9da336fd9e343d4"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+          "sha256": "8eef609f5541d8a0ff694fc8aad2c77b3409ba42bc012c56a785fb5d9f75fba7"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+          "sha256": "92c19db8be2819804d187207699ad0bc7a32e0ca0994d4c7c9a1dbc862c8f511"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+          "sha256": "c47312e43df36bb397bf1f09077cc35daec80267bd3d96bf0be566d113159517"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+          "sha256": "153021e143b7d5d2defa2da56684e185e8d0ee4e0fdc58adc7840496261e1434"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/support.mts",
+          "sha256": "03bd4e221117ae51a8599258e36f395c5aaa1669a528d0f617cf1a8f96378fac"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-cid006-q-9c8f9ed/before-specificity-review.json",
+          "sha256": "ad89a4402ad907952a5c237792e9b9bf6334ff98ee7f06ec918b8be32e7123ad"
+        },
+        {
+          "path": "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-cid006-v-review-9c8f9ed.json",
+          "sha256": "0f307b3fa21eb26efcaa0726882cffe8b7e9dedc75f5b82ba4282b5cdb3d8979"
+        }
+      ]
     }
   ],
   "history": [
@@ -16397,6 +16684,13 @@
       "action": "verifier_synchronization_failure_recorded",
       "cardId": "ARCH-02",
       "reason": "Preserve8e build/review and actual run1 failure, visible authority rejection and missing sampled-head limitation. RecordBUG055 as verifier defect; samecandidate corrected run awaits independent review. Log/close independentBUG054 roadmap expectation fix."
+    },
+    {
+      "at": "2026-11-28T00:28:21.743284+00:00",
+      "actor": "L",
+      "action": "native_widget_and_compiler_oracle_defects_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Preserve complete8e run2 and bounded052/055 observations; recordreviewed056 correction without runtimeclosure. Logseparate057 compiler-oracle false signal;publictype contract unchanged."
     }
   ]
 }

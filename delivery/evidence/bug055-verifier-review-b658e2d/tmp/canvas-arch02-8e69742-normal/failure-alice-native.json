@@ -1,0 +1,859 @@
+{
+  "enabled": true,
+  "initialized": true,
+  "online": true,
+  "scope": {
+    "tenantId": "t-arch02-b299a699dd",
+    "roomId": "r-arch02-b299a699dd",
+    "workspaceId": "w-arch02-b299a699dd"
+  },
+  "role": "owner",
+  "revision": {
+    "id": "a8a7ab75-d9d8-40b7-a11e-fb11f8ae9f40",
+    "scope": {
+      "tenantId": "t-arch02-b299a699dd",
+      "roomId": "r-arch02-b299a699dd",
+      "workspaceId": "w-arch02-b299a699dd"
+    },
+    "sequence": 11,
+    "writerEpoch": 1
+  },
+  "pending": [],
+  "draft": {
+    "reason": "stale_source",
+    "files": [
+      "fixture-1",
+      "fixture-8",
+      "fixture-6",
+      "fixture-7",
+      "fixture-9",
+      "fixture-4",
+      "fixture-5",
+      "fixture-3",
+      "fixture-2"
+    ]
+  },
+  "fault": null,
+  "files": [
+    {
+      "id": "fixture-1",
+      "path": "README.md",
+      "version": 1,
+      "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+      "bytes": 101,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "lf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-8",
+      "path": "bom-only.txt",
+      "version": 1,
+      "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "bytes": 3,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": true
+    },
+    {
+      "id": "fixture-6",
+      "path": "empty-crlf.txt",
+      "version": 1,
+      "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-11",
+      "path": "lone-cr.txt",
+      "version": 1,
+      "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+      "bytes": 7,
+      "encoding": "binary",
+      "executable": false
+    },
+    {
+      "id": "fixture-10",
+      "path": "mixed.txt",
+      "version": 1,
+      "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+      "bytes": 9,
+      "encoding": "binary",
+      "executable": false
+    },
+    {
+      "id": "fixture-7",
+      "path": "no-newline-crlf.txt",
+      "version": 1,
+      "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+      "bytes": 5,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-12",
+      "path": "repeated-bom.txt",
+      "version": 1,
+      "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+      "bytes": 10,
+      "encoding": "binary",
+      "executable": false
+    },
+    {
+      "id": "fixture-13",
+      "path": "sample.bin",
+      "version": 1,
+      "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+      "bytes": 4,
+      "encoding": "binary",
+      "executable": false
+    },
+    {
+      "id": "fixture-9",
+      "path": "src/bom.ts",
+      "version": 1,
+      "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+      "bytes": 30,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": true
+    },
+    {
+      "id": "fixture-4",
+      "path": "src/consumer.ts",
+      "version": 1,
+      "blob": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+      "bytes": 77,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "lf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-5",
+      "path": "src/crlf.ts",
+      "version": 3,
+      "blob": "5da28d7f5c52699d8b6dcc1e977aa546ffe89bb74a375427077ad5d4845fb882",
+      "bytes": 143,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "crlf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-3",
+      "path": "src/identity.ts",
+      "version": 9,
+      "blob": "bd77b74f61f904ed1fe01acf6e1fc4275e3ed181115597ee8256e4cb7ce8a060",
+      "bytes": 265,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "lf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": false
+    },
+    {
+      "id": "fixture-2",
+      "path": "tsconfig.json",
+      "version": 1,
+      "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+      "bytes": 168,
+      "encoding": "utf8",
+      "executable": false,
+      "eol": "lf",
+      "eolRevision": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "utf8Bom": false
+    }
+  ],
+  "models": [
+    {
+      "fileId": "fixture-3",
+      "uri": "file:///workspace/repo/src/identity.ts",
+      "modelId": "$model3",
+      "text": "// Q_B_bc7d85e58449 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_bc7d85e58449 👩🏽‍💻 café\n// before_save_bc7d85e58449\n// after_barrier_bc7d85e58449\nexport const qFormat_bc7d85e58449={one:1,two:2};\n// formatter_peer_bc7d85e58449\n",
+      "eol": "\n",
+      "dirty": true,
+      "version": 9,
+      "history": {
+        "undo": [
+          {
+            "kind": "text"
+          },
+          {
+            "kind": "text"
+          },
+          {
+            "kind": "text"
+          },
+          {
+            "kind": "text"
+          },
+          {
+            "kind": "text"
+          },
+          {
+            "kind": "text"
+          }
+        ],
+        "redo": [],
+        "lineage": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+        "busy": false
+      }
+    },
+    {
+      "fileId": "fixture-5",
+      "uri": "file:///workspace/repo/src/crlf.ts",
+      "modelId": "$model6",
+      "text": "// Q_B_bc7d85e58449 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_bc7d85e58449 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+      "eol": "\r\n",
+      "dirty": true,
+      "version": 3,
+      "history": {
+        "undo": [
+          {
+            "kind": "text"
+          }
+        ],
+        "redo": [],
+        "lineage": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+        "busy": false
+      }
+    }
+  ],
+  "runtimeIdentity": {
+    "sharedDocConstructor": true,
+    "sharedTextConstructor": true,
+    "applicationReplicasUseSharedConstructor": true,
+    "replicasAreDistinct": true,
+    "sameMonacoRegistry": true,
+    "uniqueCanonicalUris": true,
+    "everyBoundModelInNativeRegistry": true,
+    "canonicalUris": [
+      "file:///workspace/repo/src/identity.ts",
+      "file:///workspace/repo/src/crlf.ts"
+    ],
+    "nativeEditors": [
+      {
+        "editorId": "vs.editor.ICodeEditor:1",
+        "modelId": "$model3",
+        "uri": "file:///workspace/repo/src/identity.ts"
+      },
+      {
+        "editorId": "vs.editor.ICodeEditor:2",
+        "modelId": "$model4",
+        "uri": "breakpointinput:vs.editor.ICodeEditor%3A1"
+      },
+      {
+        "editorId": "vs.editor.ICodeEditor:3",
+        "modelId": null,
+        "uri": null
+      },
+      {
+        "editorId": "vs.editor.ICodeEditor:4",
+        "modelId": "$model7",
+        "uri": "breakpointinput:vs.editor.ICodeEditor%3A3"
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "connected",
+      "at": 1795824016062
+    },
+    {
+      "kind": "ready",
+      "at": 1795824016414
+    },
+    {
+      "kind": "pending",
+      "at": 1795824032988,
+      "operationId": "op-22d2977a-b215-40c6-98ed-f455effc2797"
+    },
+    {
+      "kind": "status",
+      "at": 1795824033006
+    },
+    {
+      "kind": "commit",
+      "at": 1795824033153,
+      "sequence": 2,
+      "operationId": "op-22d2977a-b215-40c6-98ed-f455effc2797"
+    },
+    {
+      "kind": "status",
+      "at": 1795824033162
+    },
+    {
+      "kind": "pending",
+      "at": 1795824035834,
+      "operationId": "op-6e5d0ff6-de04-4fa9-a8c8-08dc45d0652b"
+    },
+    {
+      "kind": "status",
+      "at": 1795824035850
+    },
+    {
+      "kind": "commit",
+      "at": 1795824035923,
+      "sequence": 3,
+      "operationId": "op-6e5d0ff6-de04-4fa9-a8c8-08dc45d0652b"
+    },
+    {
+      "kind": "status",
+      "at": 1795824035926
+    },
+    {
+      "kind": "pending",
+      "at": 1795824038509,
+      "operationId": "op-dc7f1000-e8f9-46a5-a350-37f44490ba4e"
+    },
+    {
+      "kind": "status",
+      "at": 1795824038525
+    },
+    {
+      "kind": "commit",
+      "at": 1795824038722,
+      "sequence": 4,
+      "operationId": "op-6e9663fb-460e-4d52-b9fe-828f9f7cab23"
+    },
+    {
+      "kind": "commit",
+      "at": 1795824038738,
+      "sequence": 5,
+      "operationId": "op-dc7f1000-e8f9-46a5-a350-37f44490ba4e"
+    },
+    {
+      "kind": "status",
+      "at": 1795824038738
+    },
+    {
+      "kind": "pending",
+      "at": 1795824041683,
+      "operationId": "op-397060cb-7d9e-43b1-9e0c-3a13a12adb1d"
+    },
+    {
+      "kind": "status",
+      "at": 1795824041690
+    },
+    {
+      "kind": "commit",
+      "at": 1795824041824,
+      "sequence": 6,
+      "operationId": "op-25fcb3d5-5fb4-4234-b9d5-24de28653aac"
+    },
+    {
+      "kind": "commit",
+      "at": 1795824041898,
+      "sequence": 7,
+      "operationId": "op-397060cb-7d9e-43b1-9e0c-3a13a12adb1d"
+    },
+    {
+      "kind": "status",
+      "at": 1795824041899
+    },
+    {
+      "kind": "pending",
+      "at": 1795824044748,
+      "operationId": "op-684644bb-8feb-463b-a86e-98417eb223fb"
+    },
+    {
+      "kind": "status",
+      "at": 1795824044756
+    },
+    {
+      "kind": "commit",
+      "at": 1795824044799,
+      "sequence": 8,
+      "operationId": "op-684644bb-8feb-463b-a86e-98417eb223fb"
+    },
+    {
+      "kind": "save-barrier",
+      "at": 1795824044823,
+      "fileId": "fixture-3",
+      "operations": [
+        "op-22d2977a-b215-40c6-98ed-f455effc2797",
+        "op-6e5d0ff6-de04-4fa9-a8c8-08dc45d0652b",
+        "op-dc7f1000-e8f9-46a5-a350-37f44490ba4e",
+        "op-684644bb-8feb-463b-a86e-98417eb223fb"
+      ]
+    },
+    {
+      "kind": "status",
+      "at": 1795824044823
+    },
+    {
+      "kind": "pending",
+      "at": 1795824044933,
+      "operationId": "op-19ff08b2-e733-43e5-ad6f-520706bb7c34"
+    },
+    {
+      "kind": "status",
+      "at": 1795824044950
+    },
+    {
+      "kind": "commit",
+      "at": 1795824045088,
+      "sequence": 9,
+      "operationId": "op-19ff08b2-e733-43e5-ad6f-520706bb7c34"
+    },
+    {
+      "kind": "status",
+      "at": 1795824045088
+    },
+    {
+      "kind": "pending",
+      "at": 1795824047486,
+      "operationId": "op-9f59777d-3fd9-480c-aab5-72f081bd3d9c"
+    },
+    {
+      "kind": "status",
+      "at": 1795824047502
+    },
+    {
+      "kind": "commit",
+      "at": 1795824047539,
+      "sequence": 10,
+      "operationId": "op-9f59777d-3fd9-480c-aab5-72f081bd3d9c"
+    },
+    {
+      "kind": "status",
+      "at": 1795824047539
+    },
+    {
+      "kind": "formatter-request",
+      "at": 1795824047856,
+      "id": "format-8bf661b7-06bc-4f0b-8cd6-bd5a0a18952b",
+      "fileId": "fixture-3",
+      "fileVersion": 8,
+      "modelVersion": 8,
+      "provider": "vscode.typescript-language-features"
+    },
+    {
+      "kind": "formatter-response",
+      "at": 1795824047871,
+      "id": "format-8bf661b7-06bc-4f0b-8cd6-bd5a0a18952b",
+      "fileId": "fixture-3",
+      "fileVersion": 8,
+      "modelVersion": 8,
+      "provider": "vscode.typescript-language-features",
+      "edits": 7
+    },
+    {
+      "kind": "commit",
+      "at": 1795824048256,
+      "sequence": 11,
+      "operationId": "op-20b44528-1f4d-42d4-8c82-f7e2720249e9"
+    },
+    {
+      "kind": "pending",
+      "at": 1795824048258,
+      "operationId": "op-7045c079-bf54-4a7f-947b-d8296df1b697"
+    },
+    {
+      "kind": "status",
+      "at": 1795824048260
+    },
+    {
+      "kind": "status",
+      "at": 1795824048283
+    },
+    {
+      "kind": "draft-retained",
+      "at": 1795824048283
+    },
+    {
+      "kind": "writer-rejected",
+      "at": 1795824048287,
+      "code": "stale_source",
+      "fileId": "fixture-3"
+    }
+  ],
+  "publication": [
+    {
+      "id": "d390191b-fc14-434c-add9-8c9a47ac9a18",
+      "models": 1,
+      "at": 1795824033101
+    },
+    {
+      "id": "b7821bb0-aa7e-466c-9af1-964094cb1a50",
+      "models": 1,
+      "at": 1795824035904
+    },
+    {
+      "id": "5f17ecac-e115-47ef-9ddb-3a8ad2af7b40",
+      "models": 1,
+      "at": 1795824038701
+    },
+    {
+      "id": "61a26282-a884-4bf6-b7a8-704376ffa48a",
+      "models": 1,
+      "at": 1795824038731
+    },
+    {
+      "id": "19552501-502f-4aed-8418-f678ce95b3a5",
+      "models": 2,
+      "at": 1795824041812
+    },
+    {
+      "id": "e825221f-34c7-4227-a156-b0abaa3604fb",
+      "models": 2,
+      "at": 1795824041891
+    },
+    {
+      "id": "ad7026a8-f770-41a4-9457-625b48313564",
+      "models": 2,
+      "at": 1795824044787
+    },
+    {
+      "id": "35884bab-4e70-4a6f-83c5-7bec811b6b04",
+      "models": 2,
+      "at": 1795824045082
+    },
+    {
+      "id": "3a7c827a-eca5-4ab8-a069-05f8e849115c",
+      "models": 2,
+      "at": 1795824047531
+    },
+    {
+      "id": "a8a7ab75-d9d8-40b7-a11e-fb11f8ae9f40",
+      "models": 2,
+      "at": 1795824048244
+    }
+  ],
+  "proofControls": {
+    "entries": [
+      {
+        "id": "gate-cfc340f5-a0f2-4787-b857-56587e1a842e",
+        "kind": "save-barrier",
+        "fileId": "fixture-3",
+        "mode": "pause",
+        "state": "released",
+        "payload": {
+          "fileId": "fixture-3",
+          "operationIds": [
+            "op-22d2977a-b215-40c6-98ed-f455effc2797",
+            "op-6e5d0ff6-de04-4fa9-a8c8-08dc45d0652b",
+            "op-dc7f1000-e8f9-46a5-a350-37f44490ba4e",
+            "op-684644bb-8feb-463b-a86e-98417eb223fb"
+          ],
+          "watermark": 5,
+          "revision": {
+            "id": "ad7026a8-f770-41a4-9457-625b48313564",
+            "scope": {
+              "tenantId": "t-arch02-b299a699dd",
+              "roomId": "r-arch02-b299a699dd",
+              "workspaceId": "w-arch02-b299a699dd"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          }
+        }
+      },
+      {
+        "id": "gate-40e5a3ec-61b7-411e-8075-3ec27fe8a6bd",
+        "kind": "formatter-response",
+        "fileId": "fixture-3",
+        "mode": "pause",
+        "state": "released",
+        "payload": {
+          "id": "format-8bf661b7-06bc-4f0b-8cd6-bd5a0a18952b",
+          "fileId": "fixture-3",
+          "fileVersion": 8,
+          "modelVersion": 8,
+          "provider": "vscode.typescript-language-features",
+          "edits": [
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 34,
+                "endLineNumber": 6,
+                "endColumn": 34
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 35,
+                "endLineNumber": 6,
+                "endColumn": 35
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 36,
+                "endLineNumber": 6,
+                "endColumn": 36
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 40,
+                "endLineNumber": 6,
+                "endColumn": 40
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 42,
+                "endLineNumber": 6,
+                "endColumn": 42
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 46,
+                "endLineNumber": 6,
+                "endColumn": 46
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 47,
+                "endLineNumber": 6,
+                "endColumn": 47
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "trace": [
+      {
+        "id": "gate-cfc340f5-a0f2-4787-b857-56587e1a842e",
+        "kind": "save-barrier",
+        "event": "reached",
+        "at": 1795824044823,
+        "payload": {
+          "fileId": "fixture-3",
+          "operationIds": [
+            "op-22d2977a-b215-40c6-98ed-f455effc2797",
+            "op-6e5d0ff6-de04-4fa9-a8c8-08dc45d0652b",
+            "op-dc7f1000-e8f9-46a5-a350-37f44490ba4e",
+            "op-684644bb-8feb-463b-a86e-98417eb223fb"
+          ],
+          "watermark": 5,
+          "revision": {
+            "id": "ad7026a8-f770-41a4-9457-625b48313564",
+            "scope": {
+              "tenantId": "t-arch02-b299a699dd",
+              "roomId": "r-arch02-b299a699dd",
+              "workspaceId": "w-arch02-b299a699dd"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          }
+        }
+      },
+      {
+        "id": "gate-cfc340f5-a0f2-4787-b857-56587e1a842e",
+        "kind": "save-barrier",
+        "event": "released",
+        "at": 1795824045043,
+        "payload": {
+          "fileId": "fixture-3",
+          "operationIds": [
+            "op-22d2977a-b215-40c6-98ed-f455effc2797",
+            "op-6e5d0ff6-de04-4fa9-a8c8-08dc45d0652b",
+            "op-dc7f1000-e8f9-46a5-a350-37f44490ba4e",
+            "op-684644bb-8feb-463b-a86e-98417eb223fb"
+          ],
+          "watermark": 5,
+          "revision": {
+            "id": "ad7026a8-f770-41a4-9457-625b48313564",
+            "scope": {
+              "tenantId": "t-arch02-b299a699dd",
+              "roomId": "r-arch02-b299a699dd",
+              "workspaceId": "w-arch02-b299a699dd"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          }
+        }
+      },
+      {
+        "id": "gate-40e5a3ec-61b7-411e-8075-3ec27fe8a6bd",
+        "kind": "formatter-response",
+        "event": "reached",
+        "at": 1795824047871,
+        "payload": {
+          "id": "format-8bf661b7-06bc-4f0b-8cd6-bd5a0a18952b",
+          "fileId": "fixture-3",
+          "fileVersion": 8,
+          "modelVersion": 8,
+          "provider": "vscode.typescript-language-features",
+          "edits": [
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 34,
+                "endLineNumber": 6,
+                "endColumn": 34
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 35,
+                "endLineNumber": 6,
+                "endColumn": 35
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 36,
+                "endLineNumber": 6,
+                "endColumn": 36
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 40,
+                "endLineNumber": 6,
+                "endColumn": 40
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 42,
+                "endLineNumber": 6,
+                "endColumn": 42
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 46,
+                "endLineNumber": 6,
+                "endColumn": 46
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 47,
+                "endLineNumber": 6,
+                "endColumn": 47
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "gate-40e5a3ec-61b7-411e-8075-3ec27fe8a6bd",
+        "kind": "formatter-response",
+        "event": "released",
+        "at": 1795824048218,
+        "payload": {
+          "id": "format-8bf661b7-06bc-4f0b-8cd6-bd5a0a18952b",
+          "fileId": "fixture-3",
+          "fileVersion": 8,
+          "modelVersion": 8,
+          "provider": "vscode.typescript-language-features",
+          "edits": [
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 34,
+                "endLineNumber": 6,
+                "endColumn": 34
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 35,
+                "endLineNumber": 6,
+                "endColumn": 35
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 36,
+                "endLineNumber": 6,
+                "endColumn": 36
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 40,
+                "endLineNumber": 6,
+                "endColumn": 40
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 42,
+                "endLineNumber": 6,
+                "endColumn": 42
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 46,
+                "endLineNumber": 6,
+                "endColumn": 46
+              }
+            },
+            {
+              "text": " ",
+              "range": {
+                "startLineNumber": 6,
+                "startColumn": 47,
+                "endLineNumber": 6,
+                "endColumn": 47
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

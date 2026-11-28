@@ -1,0 +1,54 @@
+--- /tmp/canvas-arch02-independent-8e69742.mjs
++++ /tmp/canvas-arch02-independent-BUG055-corrected.mjs
+@@ -344,6 +344,28 @@
+ }
+ async function pasteText(client,text){await client.page.evaluate(text=>navigator.clipboard.writeText(text),text);await client.page.keyboard.press('Control+v');}
+ async function insert(client, path, text, position = 'end') { await open(client, path); await client.page.keyboard.press(position === 'start' ? 'Control+Home' : 'Control+End'); await pasteText(client,text); }
++async function formatterInsertionBarrier(writer,readers,path,text,label,guard){
++  // A02-04 only. Bind a real native insertion to its own receipt and model
++  // installation; an arbitrary clean snapshot is not evidence for new input.
++  const before=database(),file=before.manifest.find(item=>item.path===path);assert.ok(file);assert.equal(file.encoding,'utf8');assert.equal(file.eol,'lf');assert.equal(file.utf8Bom,false);
++  const blob=await request(writer,`${base}/blobs/${file.blob}`);assert.equal(blob.status,200);assert.equal(sha(blob.bytes),file.blob);const beforeText=blob.bytes.toString('utf8'),nativeBefore={};
++  for(const client of readers){nativeBefore[client.principal]=await poll(()=>inspect(client),s=>s.initialized&&s.online&&!s.pending.length&&!s.draft&&!s.fault&&s.revision.id===before.revision.id&&s.revision.sequence===before.head&&s.files.find(item=>item.id===file.id)?.version===file.version&&s.models.find(model=>model.fileId===file.id)?.text===beforeText,`${label}: ${client.principal} exact committed pre-insertion model`);}
++  if(guard){assert.equal(file.version,guard.fileVersion);assert.equal(nativeBefore.alice.models.find(model=>model.fileId===file.id).version,guard.modelVersion);}
++  await artifact(`${label}-before.json`,{authority:before,file,blobSha256:file.blob,expectedText:beforeText,native:nativeBefore,guard:guard??null});
++  const networkStart=report.networkOperations.length;await insert(writer,path,text);
++  const sent=await poll(()=>report.networkOperations.slice(networkStart).filter(item=>item.principal===writer.principal&&item.fileIds.includes(file.id)),rows=>rows.length>0,`${label}: new native append captured`);
++  const ids=[...new Set(sent.map(item=>item.operationId))];assert.equal(ids.length,1);const operationId=ids[0],wire=JSON.parse(await readFile(join(out,sent[0].artifactPath)));
++  assert.equal(wire.operationId,operationId);assert.equal(wire.operations.length,1);assert.equal(wire.operations[0].kind,'edit');assert.deepEqual(wire.operations[0].fileIds,[file.id]);
++  const responses=await poll(()=>writer.appendResponses.filter(item=>item.operationId===operationId),rows=>rows.length>0,`${label}: exact native append response`),response=responses[0];await artifact(`${label}-response.json`,{operationId,request:sent[0],response});
++  assert.equal(response.status,200);assert.equal(response.ok,true);assert.equal(response.receipt.operationId,operationId);assert.equal(response.receipt.durability,'committed');
++  const receipt=response.receipt,after=database(),committedFile=after.manifest.find(item=>item.id===file.id),expectedText=beforeText+text;
++  assert.equal(receipt.revision.sequence,before.head+1);assert.equal(after.head,receipt.revision.sequence);assert.equal(after.revision.id,receipt.revision.id);assert.equal(after.commits.filter(item=>item.operationId===operationId).length,1);assert.deepEqual(after.commits.find(item=>item.operationId===operationId).receipt,receipt);assert.equal(committedFile.version,file.version+1);
++  const nativeAfter={};
++  for(const client of readers){const beforeModel=nativeBefore[client.principal].models.find(model=>model.fileId===file.id);nativeAfter[client.principal]=await poll(()=>inspect(client),s=>{const model=s.models.find(item=>item.fileId===file.id);return s.initialized&&s.online&&!s.pending.length&&!s.draft&&!s.fault&&s.revision.id===receipt.revision.id&&s.revision.sequence===receipt.revision.sequence&&s.files.find(item=>item.id===file.id)?.version===committedFile.version&&model?.text===expectedText&&model.version===beforeModel.version+1&&s.publication.some(item=>item.id===receipt.revision.id)&&s.events.some(event=>event.kind==='commit'&&event.operationId===operationId&&event.sequence===receipt.revision.sequence);},`${label}: ${client.principal} exact receipt/text/version/publication installed`);}
++  const actualBlob=await request(writer,`${base}/blobs/${committedFile.blob}`);assert.equal(actualBlob.status,200);assert.equal(sha(actualBlob.bytes),committedFile.blob);assert.equal(actualBlob.bytes.toString('utf8'),expectedText);
++  assert.deepEqual(database(),after);assert.deepEqual([...new Set(report.networkOperations.slice(networkStart).filter(item=>item.principal===writer.principal).map(item=>item.operationId))],[operationId]);
++  const result={operationId,receipt,request:sent[0],fileId:file.id,sourceBefore:before,sourceAfter:after,expectedText,nativeBefore,nativeAfter};await artifact(`${label}-installed.json`,result);return result;
++}
+ async function insertAt(client, path, line, column, text) {
+   await open(client,path);await client.page.keyboard.press('Control+g');
+   const input=client.page.locator('.quick-input-widget input').filter({visible:true}).first();await input.waitFor({state:'visible'});
+@@ -591,15 +613,20 @@
+   });
+   await check('A02-04','Actual curated formatter stale/failure boundaries',async()=>{
+     const a=clients.get('alice'),b=clients.get('bob'),path='src/identity.ts';let entry,stableBefore;
+-    if(!checkpoint?.completedFormatterStale){await insert(a,path,`export const qFormat_${nonce}={one:1,two:2};\n`);await clean(a);await clean(b);}
++    if(!checkpoint?.completedFormatterStale){await formatterInsertionBarrier(a,[a,b],path,`export const qFormat_${nonce}={one:1,two:2};\n`,'formatter-setup');}
+     const fileId=(await inspect(a)).files.find(f=>f.path===path).id;
+     if(checkpoint?.completedFormatterStale){entry=checkpoint.completedFormatterStale.gate;stableBefore=database();assert.deepEqual(stableBefore,checkpoint.expectedDatabase);}
+     else{
+     const gate=await native(a,'canvas.source.proof.arm',{kind:'formatter-response',mode:'pause',fileId});await open(a,path);await palette(a,'Format Document');
+     const held=await reached(a,gate);entry=held.entries.find(e=>e.id===gate);assert.equal(entry.payload.provider,'vscode.typescript-language-features');
+-    await insert(b,path,`// formatter_peer_${nonce}\n`);await clean(b);await clean(a);stableBefore=database();await native(a,'canvas.source.proof.release',gate);
++    const peer=await formatterInsertionBarrier(b,[a,b],path,`// formatter_peer_${nonce}\n`,'formatter-peer',entry.payload);
++    const beforeRelease=await native(a,'canvas.source.proof.inspect');assert.equal(beforeRelease.entries.find(item=>item.id===gate)?.state,'reached');stableBefore=database();assert.deepEqual(stableBefore,peer.sourceAfter);
++    await artifact('formatter-before-release.json',{gate:beforeRelease,peerOperationId:peer.operationId,peerReceipt:peer.receipt,authority:stableBefore,alice:peer.nativeAfter.alice,bob:peer.nativeAfter.bob});
++    const networkBeforeRelease=report.networkOperations.length;await native(a,'canvas.source.proof.release',gate);
+     await poll(()=>a.page.locator('body').innerText(),text=>/stale_source|formatter result was cancelled|Formatter result used a stale model/.test(text),'visible stale formatter rejection');
+     assert.equal(database().head,stableBefore.head);assert.ok(projectedBytes('theia',path).toString().includes(`formatter_peer_${nonce}`));
++    assert.equal(report.networkOperations.slice(networkBeforeRelease).filter(item=>item.principal==='alice').length,0,'Installed peer change must cancel the stale provider result before a formatter append');
++    const afterRelease=await inspect(a),released=afterRelease.proofControls.trace.find(item=>item.id===gate&&item.event==='released'),installed=afterRelease.events.find(item=>item.kind==='commit'&&item.operationId===peer.operationId);assert.ok(installed&&released&&installed.at<=released.at,'Same-Alice-clock peer commit must precede formatter release');await artifact('formatter-after-release.json',{native:afterRelease,peerOperationId:peer.operationId,installed,released,authority:database()});
+     }
+     const failed=await native(a,'canvas.source.proof.arm',{kind:'formatter-response',mode:'fail',fileId});await open(a,path);await palette(a,'Format Document');await reached(a,failed);
+     await poll(()=>a.page.locator('body').innerText(),text=>text.includes('Proof-injected formatter-response failure'),'visible actual formatter-result failure');assert.equal(database().head,stableBefore.head);

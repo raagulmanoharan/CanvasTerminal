@@ -14,6 +14,8 @@
     "test:browser": "node apps/delivery/browser-check.mjs",
     "eval:catalog": "node evals/validate-catalog.mjs",
     "build": "node scripts/build.mjs",
+    "build:delivery-site": "node scripts/build-delivery-site.mjs",
+    "progress:generate": "node scripts/progress.mjs",
     "check": "npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build",
     "typecheck:contracts": "tsc -p packages/contracts/tsconfig.json"
   },

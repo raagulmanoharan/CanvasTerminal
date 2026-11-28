@@ -1,0 +1,224 @@
+{
+  "checkedAt": "2026-11-28T02:55:10.229500+00:00",
+  "reviewer": "Q /root/runtime_verification",
+  "head": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+  "clean": true,
+  "sourceContextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+  "manifestFilesVerified": 225,
+  "artifactSha256": {
+    "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c/source-manifest.json": "5ebe4b403181e40364d4e013e068f4adb12192c21aa621f60e65566936d1a55a",
+    "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c/result.json": "88cf646a9ac010b84e186ff7759ed9a9ed5115bece76396c107e7b6627d01894",
+    "/tmp/canvas-arch02-composition-3aacd7c/review.json": "34eedd65db26d72801ce7ff91397979e30af321d85f05c7e88525f084903b0bf",
+    "/tmp/canvas-arch02-independent-R01.mjs": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+    "/tmp/canvas-r01-runner-review/review.json": "6bfdbeed59196aaba0fa81b9085102fe8a6db345673176a80577cdae65daf6b0",
+    "/tmp/canvas-r01-gate-review-532e91a/review.json": "714c413cf300a617dac3b130ef6f0f5985e7e34b22aeb66c34a457189eb4c792"
+  },
+  "versions": {
+    "node": "v24.22.1",
+    "chromium": "Chromium 155.0.8059.79 built on Debian GNU/Linux 13 (trixie)",
+    "playwright": "1.62.1"
+  },
+  "runtime": {
+    "yjs": {
+      "version": "13.6.33",
+      "path": "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime/node_modules/yjs/package.json"
+    },
+    "lib0": {
+      "version": "0.2.120",
+      "path": "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime/node_modules/lib0/package.json"
+    },
+    "isomorphic.js": {
+      "version": "0.2.5",
+      "path": "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime/node_modules/isomorphic.js/package.json"
+    }
+  },
+  "state": {
+    "runId": "arch02-50935ca74d",
+    "origin": "http://arch02-50935ca74d.ide.localhost:4342",
+    "status": "ready",
+    "variant": "none",
+    "scope": {
+      "tenantId": "t-arch02-50935ca74d",
+      "roomId": "r-arch02-50935ca74d",
+      "workspaceId": "w-arch02-50935ca74d"
+    },
+    "images": {
+      "source": {
+        "reference": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+        "id": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+      },
+      "theia": {
+        "reference": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+        "id": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+      },
+      "gateway": {
+        "reference": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+        "id": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+      }
+    }
+  },
+  "topology": {
+    "postgres": {
+      "id": "4e5141a6e4c28f0da376bc12091a574ef17d4d472fdaf2f57948c9864566cf17",
+      "image": "sha256:b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3",
+      "running": true,
+      "labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "postgres",
+        "org.canvas-ide.proof.run": "arch02-50935ca74d"
+      },
+      "mounts": [
+        {
+          "Type": "bind",
+          "Name": null,
+          "Destination": "/run/canvas/postgres-password",
+          "RW": false
+        },
+        {
+          "Type": "volume",
+          "Name": "arch02-50935ca74d-postgres",
+          "Destination": "/var/lib/postgresql",
+          "RW": true
+        }
+      ],
+      "ports": {
+        "5432/tcp": null
+      }
+    },
+    "source": {
+      "id": "18672849a174fcab289cafdefcf584c4ccc38a96ac74654d9e34d632342a88bd",
+      "image": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+      "running": true,
+      "labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "source",
+        "org.canvas-ide.proof.run": "arch02-50935ca74d",
+        "org.canvas-ide.source-context-sha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+        "org.canvas-ide.source-revision": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "org.canvas-ide.source-uncommitted": "false"
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "arch02-50935ca74d-projection",
+          "Destination": "/workspace/repo",
+          "RW": true
+        },
+        {
+          "Type": "bind",
+          "Name": null,
+          "Destination": "/run/canvas/source.json",
+          "RW": false
+        },
+        {
+          "Type": "volume",
+          "Name": "arch02-50935ca74d-cas",
+          "Destination": "/var/lib/canvas/cas",
+          "RW": true
+        }
+      ],
+      "ports": {
+        "8080/tcp": null
+      },
+      "imageLabels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "source",
+        "org.canvas-ide.source-context-sha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+        "org.canvas-ide.source-revision": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "org.canvas-ide.source-uncommitted": "false"
+      }
+    },
+    "gateway": {
+      "id": "c78691edc6d960e3012ade8479b4bf7e9606b43a68d2a05941467e0d0aacdd25",
+      "image": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+      "running": true,
+      "labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "gateway",
+        "org.canvas-ide.proof.run": "arch02-50935ca74d",
+        "org.canvas-ide.source-context-sha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+        "org.canvas-ide.source-revision": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "org.canvas-ide.source-uncommitted": "false"
+      },
+      "mounts": [
+        {
+          "Type": "bind",
+          "Name": null,
+          "Destination": "/run/canvas/gateway.json",
+          "RW": false
+        }
+      ],
+      "ports": {
+        "4312/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "4342"
+          }
+        ]
+      },
+      "imageLabels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "gateway",
+        "org.canvas-ide.source-context-sha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+        "org.canvas-ide.source-revision": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "org.canvas-ide.source-uncommitted": "false"
+      }
+    },
+    "theia": {
+      "id": "e8f39f3535acd507ba148bdf021c4c30175fe5483b2ea9c24226ab3d9987e605",
+      "image": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+      "running": true,
+      "labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "theia",
+        "org.canvas-ide.proof.run": "arch02-50935ca74d",
+        "org.canvas-ide.source-context-sha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+        "org.canvas-ide.source-revision": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "org.canvas-ide.source-uncommitted": "false"
+      },
+      "mounts": [
+        {
+          "Type": "volume",
+          "Name": "arch02-50935ca74d-projection",
+          "Destination": "/workspace/repo",
+          "RW": false
+        }
+      ],
+      "ports": {
+        "3000/tcp": null,
+        "3001/tcp": null
+      },
+      "imageLabels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "theia",
+        "org.canvas-ide.source-context-sha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+        "org.canvas-ide.source-revision": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "org.canvas-ide.source-uncommitted": "false"
+      }
+    }
+  },
+  "seed": {
+    "head": 1,
+    "revision": {
+      "id": "be6937e3-67d3-4f87-a890-fa0822db8d15",
+      "scope": {
+        "roomId": "r-arch02-50935ca74d",
+        "tenantId": "t-arch02-50935ca74d",
+        "workspaceId": "w-arch02-50935ca74d"
+      },
+      "sequence": 1,
+      "writerEpoch": 1
+    },
+    "manifestHash": "11ad96454a32f47d445dbbde904f3c217467aa4fafd7776ad811be16674eed46",
+    "files": 13,
+    "commits": 1
+  },
+  "runtimeExecuted": false,
+  "secretsPolicy": "Private configuration, passwords and cookies were not archived. Docker inspection was retained only through the explicit allowlist in this script."
+}

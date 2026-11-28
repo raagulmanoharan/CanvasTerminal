@@ -1,0 +1,18 @@
+diff --git a/package.json b/package.json
+index 4397550..4622a83 100644
+--- a/package.json
++++ b/package.json
+@@ -15,6 +15,13 @@
+     "eval:catalog": "node evals/validate-catalog.mjs",
+     "build": "node scripts/build.mjs",
+     "check": "npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build",
++    "check:source-components": "npm --prefix packages/source-runtime test && npm --prefix services/source test && node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs && node --test --test-isolation=none proofs/source-collaboration/gateway/gateway.test.mjs && npm run check:source-native",
++    "check:source-native": "node proofs/source-collaboration/adapter/check-native-view.mjs",
++    "proof:source:build": "node scripts/proofs/source-collaboration-build.mjs",
++    "proof:source:start": "node scripts/proofs/source-collaboration.mjs start",
++    "proof:source:status": "node scripts/proofs/source-collaboration.mjs status",
++    "proof:source:logs": "node scripts/proofs/source-collaboration.mjs logs",
++    "proof:source:stop": "node scripts/proofs/source-collaboration.mjs stop",
+     "typecheck:contracts": "tsc -p packages/contracts/tsconfig.json"
+   },
+   "devDependencies": {

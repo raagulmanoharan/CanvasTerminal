@@ -1,0 +1,17 @@
+/tmp/canvas-r01-runner-review/inputs/origin/installed/@theia/plugin-ext/src/plugin/type-converters.ts:619:export function fromWorkspaceEdit(value: theia.WorkspaceEdit, documents?: any): WorkspaceEditDto {
+/tmp/canvas-r01-runner-review/inputs/origin/installed/@theia/plugin-ext/src/plugin/type-converters.ts:625:            const doc = documents ? documents.getDocument(entry.uri.toString()) : undefined;
+/tmp/canvas-r01-runner-review/inputs/origin/installed/@theia/plugin-ext/src/plugin/type-converters.ts:628:                modelVersionId: doc?.document.version,
+/tmp/canvas-r01-runner-review/inputs/origin/installed/@theia/plugin-ext/src/plugin/type-converters.ts:634:            const doc = documents ? documents.getDocument(entry.uri.toString()) : undefined;
+/tmp/canvas-r01-runner-review/inputs/origin/installed/@theia/plugin-ext/src/plugin/type-converters.ts:637:                modelVersionId: doc?.document.version,
+/tmp/canvas-r01-runner-review/inputs/origin/installed/@theia/plugin-ext/src/plugin/languages/rename.ts:53:            return Converter.fromWorkspaceEdit(value);
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/bulk.js:16:  async apply(input, options = {}, expectedVersions, partialStep = false) {
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/bulk.js:27:    await this.session.flush();
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/bulk.js:28:    const initial = new Map(this.session.files);
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/bulk.js:30:    const candidate = cloneSourceDoc(this.session.doc);
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/bulk.js:42:          if (edit.versionId !== undefined) {
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/bulk.js:86:          const normalized = logicalChanges(text, changes);
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/bulk.js:114:      const preconditions = [...affected].filter(id => initial.has(id)).map(id => ({ fileId: id, expectedVersion: expectedVersions?.get(id) ?? initial.get(id).version }));
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/frontend-module.js:94:    return this.applyAfterProof(edits, options, payload);
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/frontend-module.js:96:  async applyAfterProof(edits, options, payload) {
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/frontend-module.js:101:      controls.recordOutcome(id, { status: 'returned', isApplied: result.isApplied, sourceRevision: structuredClone(session.revision) });
+/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/frontend-module.js:104:      controls.recordOutcome(id, { status: 'rejected', code: error.code ?? null, message: error.message ?? String(error), sourceRevision: structuredClone(session.revision) });

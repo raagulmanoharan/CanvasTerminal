@@ -1,0 +1,41 @@
+    }
+
+    constructor(
+        private readonly provider: theia.RenameProvider,
+        private readonly documents: DocumentsExtImpl
+    ) { }
+
+    provideRenameEdits(resource: URI, position: Position, newName: string, token: theia.CancellationToken): Promise<WorkspaceEditDto | undefined> {
+        const document = this.documents.getDocumentData(resource);
+        if (!document) {
+            return Promise.reject(new Error(`There is no document for ${resource}`));
+        }
+
+        const doc = document.document;
+        const pos = Converter.toPosition(position);
+
+        return Promise.resolve(
+            this.provider.provideRenameEdits(doc, pos, newName, token)
+        ).then(value => {
+            if (!value) {
+                return undefined;
+            }
+
+            return Converter.fromWorkspaceEdit(value);
+        }, error => {
+            const rejectReason = RenameAdapter.asMessage(error);
+            if (rejectReason) {
+                return <WorkspaceEditDto>{
+                    rejectReason,
+                    edits: []
+                };
+            } else {
+                return Promise.reject<WorkspaceEditDto>(error);
+            }
+        });
+    }
+
+    resolveRenameLocation(resource: URI, position: Position, token: theia.CancellationToken): Promise<model.RenameLocation & model.Rejection | undefined> {
+        if (typeof this.provider.prepareRename !== 'function') {
+            return Promise.resolve(undefined);
+        }

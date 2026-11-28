@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_bounded_BUG061_after_evidence_plan",
+  "author": "Q /root/runtime_verification",
+  "createdAt": "2026-11-28T03:07:58.547154+00:00",
+  "status": "plan_only; no probe/source/runner/runtime mutation or execution",
+  "sourceCandidateStatus": "I design v1 only; exact callable implementation interface is not frozen",
+  "designInput": {
+    "path": "/tmp/canvas-bug061-design-v1.md",
+    "sha256": "0d51fa16e4a3b7ee1c19614490de6e5eeb99b444afa6777ce35885d0b93357bf",
+    "disposition": "Proposal read for planning; not source approval"
+  },
+  "preservedFailure": {
+    "bug": "BUG-061",
+    "severity": "S1",
+    "testedCommit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+    "runId": "arch02-50935ca74d",
+    "primaryExitCode": 1,
+    "dossier": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/dossier.json",
+    "dossierSha256": "4605cfc18f3309f3e640dc81158257283d7ca6ca83e30628f2aec9b689c0a3d4",
+    "manifest": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/manifest.json",
+    "manifestSha256": "ec3671520d8d5be88eec856d7db8e8d4bb3c4c69c4a2407c0541263f3437c855",
+    "disposition": "Original unsafe evidence stays immutable and remains a failed required regression until an independently verified exact final candidate resolves it."
+  },
+  "rootBehaviorPolicy": {
+    "ownPendingBeforeInvocation": "Durably flush/acknowledge optimistic text before compute capture, then invoke the provider on that same unchanged initiating native content. Clean success must remain possible.",
+    "setupChange": "If initiating binding/model/path/native content changes during async setup, reject cleanly for a new explicit request; no silent basis refresh. A changed files Map during publication-settled setup may conservatively reject.",
+    "affectedAfterCapture": "Reject affected endpoint identity/version/path/format/native identity changes after compute capture, including changed second file with unchanged initiator.",
+    "unrelatedAfterCapture": "Allow unrelated third-file changes after capture. Never require blanket unchanged source head.",
+    "lazy": "Retain discovery basis plus pre-resolve basis; a later resolve capture cannot erase stale discovery.",
+    "commands": "Command-only actions are excluded. An edit+command action must never execute the command if its edit or guard is rejected.",
+    "retry": "No automatic retry, invented DTO/range/version, replacement result or correction; a fresh explicitly initiated native action is a separate control."
+  },
+  "probeAuthoringGate": {
+    "requiredBeforeWritingProbe": [
+      "Root/V exact source interface freeze and immutable source commit/path list",
+      "Read-only verification of actual guard/native generated postimages and dependencies",
+      "Bounded /tmp-only harness method agreed; product source and original runners stay untouched"
+    ],
+    "proposedProductSeamsFromDesignOnly": [
+      "SourceBulkAdapter.providerEdits.begin(binding)",
+      "SourceProviderEdits.wrapWorkspaceEdit(capture,nativeResult)",
+      "SourceProviderEdits.bindCodeAction(item,discoveryCapture)",
+      "SourceBulkAdapter.convert(input)",
+      "Patched RenameSkeleton._provideRenameEdits",
+      "Patched getCodeActions provider branch",
+      "Patched CodeActionItem.resolve",
+      "Patched applyCodeAction command/notification boundary"
+    ],
+    "seamNamesAreNotFrozen": true,
+    "independence": "Q did not author the repair. Any new Q-authored probe must receive V independent review of code, extraction/provenance and assertions; Q cannot self-approve it.",
+    "executionPermission": "No execution implied by this plan. Component probe execution requires the frozen reviewed interface/probe; native Docker/browser execution requires later exact-candidate ready exclusive root handoff."
+  },
+  "componentProbeMethod": {
+    "scope": "Component evidence using controlled provider/model/transport inputs and exact repaired guard, actual patched native functions and ResourceEdit conversion/adapter code. No claim of real TypeScript provider, durable database, browser UI or architecture qualification.",
+    "provenance": "Extract/import the exact immutable candidate implementations; record original paths, source hashes and exact extraction/transformation. Do not reimplement the guard or provider-control flow as the subject under test. If an actual native boundary cannot execute in the bounded harness, record that gap and leave it to independent native evidence.",
+    "deferredProvider": "A deferred promise inside the actual native provider invocation records its arguments and old fixture coordinates, signals provider-entered, and awaits independent release. Record sequence events proving durable setup -> compute capture -> actual provider invocation before any affected mutation. No proof gate is used as the capture origin.",
+    "observations": [
+      "Exact provider original object, candidate original object, model/URI/version/path/fileMap identities and call arguments",
+      "Independent before-provider fixture text and ranges; returned provider object/array identities and immutable per-invocation projections",
+      "Ordered setup/capture/provider-enter/mutation/provider-return/admission events",
+      "Actual semantic calls, affected preconditions, upload calls, command calls and visible-notification seam calls",
+      "Before/after source doc, manifests, model/history/publication callbacks and uncommitted draft/pending state"
+    ],
+    "effectBoundary": "A stale result already stale before effect must cause zero semantic enqueue and zero new upload; preserve peer/own committed text and identity. A fresh accepted control must emit exactly one correct complete affected-file submission.",
+    "artifactPolicy": "One bounded output directory per exact candidate; retain command stdout/stderr/actual exit, per-case outcomes and source/probe/dependency hashes; no edits/retries that erase failures."
+  },
+  "requiredIndependentComponentGroups": [
+    {
+      "id": "Q61-C00",
+      "name": "Pre-provider timing and current positive control",
+      "arrangement": "Invoke the actual patched native rename path with controlled provider held inside provideRenameEdits.",
+      "assertions": [
+        "Record completed capture before actual provider entry and before deferred provider returns.",
+        "Unchanged fresh basis produces one correct cross-file semantic submission with only affected preconditions.",
+        "Original provider/model/position/name/cancellation arguments survive."
+      ]
+    },
+    {
+      "id": "Q61-C01",
+      "name": "Second affected file changes during provider computation",
+      "arrangement": "After provider-entered, independently change only B in source/native state using immutable production Map assignment; A model/history/path remain identical; return exact held old unversioned edit.",
+      "assertions": [
+        "Reject stale_source without semantic/upload side effects.",
+        "B peer bytes and A/B native/history/publication identities remain exactly at pre-admission state.",
+        "A guard taken only at result/proofgate fails this behavioral test."
+      ]
+    },
+    {
+      "id": "Q61-C02",
+      "name": "Eager code action during compute and menu wait",
+      "arrangement": "Exercise actual getCodeActions -> CodeActionItem -> applyCodeAction with eager cross-file edit, once while provider delayed and once after returned item waits before apply.",
+      "assertions": [
+        "Both hold discovery computation basis before provider call.",
+        "Affected B mutation rejects without append or command.",
+        "Fresh eager counterpart accepts exactly once."
+      ]
+    },
+    {
+      "id": "Q61-C03",
+      "name": "Lazy discovery and resolution preserve both bases",
+      "arrangement": "Select an edit-less lazy item with CancellationToken.None; change B between discovery/selection and separately during delayed resolve; provider resolver receives original candidate identity.",
+      "assertions": [
+        "Returned WorkspaceEdit retains original discovery and pre-resolve captures.",
+        "A newer resolve capture cannot make the earlier stale discovery current.",
+        "Both stale orders reject with no semantic/upload/command effects.",
+        "Fresh lazy counterpart preserves original candidate/provider identity and commits intended batch."
+      ]
+    },
+    {
+      "id": "Q61-C04",
+      "name": "Own pending flush and setup identity",
+      "arrangement": "Start with optimistic text already visible; defer durable flush acknowledgment and publication settlement. Independently test unchanged acknowledgment, initiating model/path/content change, and publication Map replacement during setup.",
+      "assertions": [
+        "Provider must not run before own text is durably acknowledged and capture established.",
+        "Unchanged basis after own acknowledgment accepts using acknowledged file version.",
+        "Changed initiating identity/content or changed setup Map rejects without provider invocation or source effects; no silent resampling."
+      ]
+    },
+    {
+      "id": "Q61-C05",
+      "name": "Unrelated change after compute capture",
+      "arrangement": "Change only unrelated C after provider entry while A/B and initiating identity remain unchanged.",
+      "assertions": [
+        "Accept intended A/B batch exactly once despite newer source head/Map.",
+        "Preconditions mention only affected A/B with original compute-time versions; C peer content preserved.",
+        "A whole-head equality guard fails this control."
+      ]
+    },
+    {
+      "id": "Q61-C06",
+      "name": "Reused provider action/edit/array identities",
+      "arrangement": "Hold invocation1, then obtain invocation2 after B changes using the same provider-owned action/WorkspaceEdit/edits-array objects; mutate returned objects in the second invocation; resolve receives original candidate.",
+      "assertions": [
+        "Per-invocation wrapper/array/item identities are distinct and original basis immutable.",
+        "Fresh registration cannot refresh old invocation; old rejects, independently fresh invocation accepts once.",
+        "Inherited interface fields and prototype getters retain actual values; no range/version/text invented or public DTO freshness field added."
+      ]
+    },
+    {
+      "id": "Q61-C07",
+      "name": "Edit plus command and visible rejection",
+      "arrangement": "Exercise eager and lazy action with actual patched applyCodeAction and accompanying command spy; reject at setup/resolve and bulk admission.",
+      "assertions": [
+        "Command count stays zero on stale guard/edit rejection.",
+        "Actual notification seam receives stale error and the failure propagates.",
+        "Fresh edit commits before command runs once.",
+        "Command-only actions remain explicitly outside coverage."
+      ]
+    },
+    {
+      "id": "Q61-C08",
+      "name": "Conversion and context cannot be lost or mixed",
+      "arrangement": "Pass registered result through actual ResourceEdit.convert and source bulk/workspace paths; separately use unregistered/mixed/concatenated native result arrays.",
+      "assertions": [
+        "Fresh intended registered result retains context after conversion.",
+        "Canonical native missing/mixed context rejects before effects rather than choosing a token or sampling current state.",
+        "Existing public WorkspaceEdit/explicit native version behavior stays within accepted component regression coverage."
+      ]
+    },
+    {
+      "id": "Q61-C09",
+      "name": "Initiating native identity is part of basis",
+      "arrangement": "After provider entry dispose/replace initiating binding/model at the same URI, or rename away/back with changed source identity; keep text deceptively equal.",
+      "assertions": [
+        "Reject cleanly on identity/version/path change despite equal text.",
+        "No stale native fallback, local model mutation or source append."
+      ]
+    }
+  ],
+  "separateComponentReviewCoverage": [
+    "V/I source qualification must cover structural endpoint absence/presence and delete/recreate or rename destination races",
+    "Delayed contents async revalidation before upload/enqueue",
+    "Standalone EOL nested flush guard, formatter explicit versions, cancellation and timeout/list disposal",
+    "Existing public version/EOL/history/publication/source tests; none replaced by the Q bounded probe"
+  ],
+  "proposedProbeNegativeControls": {
+    "boundary": "Verifier component controls only; never substitute for the 9 actual architecture mutants. Execute only reviewed bounded temporary copies, if authorized.",
+    "controls": [
+      {
+        "mutation": "Remove pre-provider capture or recapture at response",
+        "mustFail": "Q61-C01"
+      },
+      {
+        "mutation": "Omit second affected endpoint",
+        "mustFail": "Q61-C01"
+      },
+      {
+        "mutation": "Discard lazy discovery capture",
+        "mustFail": "Q61-C03"
+      },
+      {
+        "mutation": "Overwrite capture keyed by reused provider object",
+        "mustFail": "Q61-C06"
+      },
+      {
+        "mutation": "Swallow private lazy guard or continue command",
+        "mustFail": "Q61-C07"
+      },
+      {
+        "mutation": "Lose context on conversion",
+        "mustFail": "Q61-C08"
+      }
+    ]
+  },
+  "nativeAfterEvidenceOrder": [
+    {
+      "step": 1,
+      "action": "Freeze and independently review repaired source candidate and exact component/probe evidence. No builder self-approval."
+    },
+    {
+      "step": 2,
+      "action": "Preserve original851 and prepare separately frozen diagnostic successor only after exact source/gate commit. Root authorized candidate-binding pins/attribution only; every scenario/assertion/unsafe classification/stop rule stays identical. Show exact diff to V and obtain independent approval; no relaxed source/context checks."
+    },
+    {
+      "step": 3,
+      "action": "Build exact integrated candidate, independently verify source/context/image provenance, and receive fresh ready none-variant exclusive fixture handoff. No original unsafe fixture reuse."
+    },
+    {
+      "step": 4,
+      "action": "Execute one independently approved successor of original851 R01. Actual real F2 provider result and cross-file positive, stale held race and safe-only fresh explicit retry use unchanged scenario. Preserve any unexpected unsafe/incomplete result, no retry or correction."
+    },
+    {
+      "step": 5,
+      "action": "Only after separately accepted BUG061 native regression evidence, receive another fresh exact-candidate fixture and run originale0d87 full architecture core with only necessary separately approved final-candidate binding continuity. Retain all17normal/9actualmutants/2scratch requirements on their prescribed fresh owned fixtures; R01/probe cannot qualify any of them."
+    }
+  ],
+  "frozenRunnerInputs": {
+    "R01": {
+      "path": "/tmp/canvas-arch02-independent-R01.mjs",
+      "sha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+      "candidateBindingConstraint": "Lines355-363 hard-pin old bulk/frontend/proof-controls; repaired source needs root-authorized, V-reviewed pin/attribution-only successor. Original untouched."
+    },
+    "fullCore": {
+      "path": "/tmp/canvas-arch02-independent-BUG060.mjs",
+      "sha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c",
+      "requiredMatrix": {
+        "normal": 17,
+        "actualMutants": 9,
+        "scratch": 2
+      },
+      "continuity": "Inspect exact final candidate binding needs only after source freeze; preserve original and independently approve any bounded necessity."
+    }
+  },
+  "requiredEvidenceAndRelease": [
+    "Exact command stdout/stderr/exit, frozen candidate/runner/probe/source/image/context/dependency hashes",
+    "Raw source requests/responses and committed receipt/SQL ordered history, full snapshot+independent replay, projection acknowledgment and both mount bytes",
+    "Native/plugin versions/text/history/identity/callbacks, real provider identity limits, browser UI/failure evidence and zero command on actual tested stale action if in native scope",
+    "No private configuration/password/cookies/session tables or provider keys in dossier; live external acceptance remains BLOCKED",
+    "Close browsers, verify owned process cleanup, record final head/revision and explicitly release fixture unchanged to root for logs/stop/cleanup"
+  ],
+  "currentlyQualified": {
+    "componentGroups": [],
+    "nativeBUG061After": false,
+    "architectureProofs": [],
+    "normalGroups": [],
+    "mutants": [],
+    "scratch": [],
+    "productReleaseGates": [],
+    "liveE2BAnthropicOpenAI": "BLOCKED"
+  },
+  "nativeBUG061AfterAcceptance": {
+    "requiredObservedDisposition": "protected_rejection_at_tested_boundary",
+    "requiredControls": [
+      "Actual positive current native cross-file rename succeeds",
+      "Held actual old provider result is rejected with zero Alice append and unchanged peer/native/plugin/history/callback state",
+      "Fresh explicitly invoked native rename after rejection succeeds once on newly observed current basis"
+    ],
+    "classificationIntegrity": "Frozen diagnostic successor retains original three-way safe/unsafe/incomplete classification unchanged. Any other actual outcome is preserved and reported; this metadata requirement for resolving the root-required regression does not rewrite the diagnostic or invent an expected runtime observation.",
+    "noSubstitution": "A safe diagnostic classification alone cannot pass the full17/9/2 or external live gates."
+  }
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "label": "git-head",
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:54:07.272999+00:00",
+    "finishedAt": "2026-11-28T02:54:07.275184+00:00",
+    "exitCode": 0,
+    "stdout": "git-head.stdout",
+    "stderr": "git-head.stderr"
+  },
+  {
+    "label": "git-status",
+    "command": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:54:07.275343+00:00",
+    "finishedAt": "2026-11-28T02:54:07.286587+00:00",
+    "exitCode": 0,
+    "stdout": "git-status.stdout",
+    "stderr": "git-status.stderr"
+  },
+  {
+    "label": "git-codec-archive",
+    "command": [
+      "git",
+      "archive",
+      "--format=tar",
+      "--output",
+      "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/codec-source.tar",
+      "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+      "--",
+      "packages/source-runtime",
+      "packages/contracts"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:54:07.286736+00:00",
+    "finishedAt": "2026-11-28T02:54:07.319054+00:00",
+    "exitCode": 0,
+    "stdout": "git-codec-archive.stdout",
+    "stderr": "git-codec-archive.stderr"
+  },
+  {
+    "label": "extract-codec-archive",
+    "command": [
+      "tar",
+      "-xf",
+      "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/codec-source.tar",
+      "-C",
+      "/tmp/canvas-arch02-3aacd7c-r01-codec-run1"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:54:07.319219+00:00",
+    "finishedAt": "2026-11-28T02:54:07.321624+00:00",
+    "exitCode": 0,
+    "stdout": "extract-codec-archive.stdout",
+    "stderr": "extract-codec-archive.stderr"
+  },
+  {
+    "label": "offline-locked-codec-install",
+    "command": [
+      "npm",
+      "ci",
+      "--offline",
+      "--ignore-scripts",
+      "--no-audit",
+      "--no-fund",
+      "--cache",
+      "/tmp/canvas-arch02-3aacd7c-r01-npm-cache"
+    ],
+    "cwd": "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime",
+    "startedAt": "2026-11-28T02:54:07.329073+00:00",
+    "finishedAt": "2026-11-28T02:54:07.772090+00:00",
+    "exitCode": 0,
+    "stdout": "offline-locked-codec-install.stdout",
+    "stderr": "offline-locked-codec-install.stderr"
+  },
+  {
+    "label": "git-codec-index-js",
+    "command": [
+      "git",
+      "show",
+      "3aacd7c9f4d65d0cb23871e427033fc16919e762:packages/source-runtime/index.js"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:54:07.772339+00:00",
+    "finishedAt": "2026-11-28T02:54:07.774697+00:00",
+    "exitCode": 0,
+    "stdout": "git-codec-index-js.stdout",
+    "stderr": "git-codec-index-js.stderr"
+  },
+  {
+    "label": "git-codec-index-d-ts",
+    "command": [
+      "git",
+      "show",
+      "3aacd7c9f4d65d0cb23871e427033fc16919e762:packages/source-runtime/index.d.ts"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:54:07.774905+00:00",
+    "finishedAt": "2026-11-28T02:54:07.776683+00:00",
+    "exitCode": 0,
+    "stdout": "git-codec-index-d-ts.stdout",
+    "stderr": "git-codec-index-d-ts.stderr"
+  },
+  {
+    "label": "git-codec-package-json",
+    "command": [
+      "git",
+      "show",
+      "3aacd7c9f4d65d0cb23871e427033fc16919e762:packages/source-runtime/package.json"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:54:07.776815+00:00",
+    "finishedAt": "2026-11-28T02:54:07.778214+00:00",
+    "exitCode": 0,
+    "stdout": "git-codec-package-json.stdout",
+    "stderr": "git-codec-package-json.stderr"
+  },
+  {
+    "label": "git-codec-package-lock-json",
+    "command": [
+      "git",
+      "show",
+      "3aacd7c9f4d65d0cb23871e427033fc16919e762:packages/source-runtime/package-lock.json"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:54:07.778340+00:00",
+    "finishedAt": "2026-11-28T02:54:07.780357+00:00",
+    "exitCode": 0,
+    "stdout": "git-codec-package-lock-json.stdout",
+    "stderr": "git-codec-package-lock-json.stderr"
+  }
+]

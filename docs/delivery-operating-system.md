@@ -46,3 +46,13 @@ The user chose to keep live E2B, Claude and Codex acceptance blocked until crede
 - Feature Done and release Ready are separate decisions.
 
 Seven logical roles are L lead, F foundation, I IDE/collaboration, R runtime, W workflows, Q verification and V review. Four builder packets may be active; review and verification queues each have a limit of two. One integration candidate is qualified at a time.
+
+## Repository checkpoints and progress updates
+
+The project repository is [raagulmanoharan/CanvasTerminal](https://github.com/raagulmanoharan/CanvasTerminal). The lead saves a checkpoint after each bounded module increment and before handing off work. Source, safe evidence, the current board and the generated module summary belong in version control. Private fixture configuration, credentials, installed dependencies and transient runtime data remain excluded.
+
+`main` contains accepted increments and the canonical delivery record. In-progress IDE changes are saved on `work/theia-collaboration`; the frozen integration candidate is saved on `work/source-collaboration`. Saving these branches does not approve their implementation or pass a quality gate. Additional assigned modules use their own `work/*` branches.
+
+Before pushing, run the checks appropriate to changed behavior, validate the board and regenerate `docs/PROGRESS.md` when module state changes. The lead commits the checkpoint, pushes explicit refs without force, and compares the remote commit IDs with local refs. Existing remote work must be fetched and reconciled rather than overwritten. A denied push remains a visible delivery blocker until access is restored.
+
+Progress updates name the module, the concrete completed change, observed checks, current blocker and next step. The hosted kanban follows the latest successfully published main-branch record; its displayed board revision and commit identify the saved snapshot. It does not imply that unaccepted application features are shipped. Live E2B/Claude/Codex tests remain blocked by the user's decision.

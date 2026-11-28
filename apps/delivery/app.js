@@ -1,8 +1,14 @@
+import { prerequisiteText, summarizeModules, validateModuleMap } from "./modules.js";
+
 const $ = (id) => document.getElementById(id);
 const STAGES = ["backlog", "ready", "building", "review", "verification", "ready_to_merge", "done"];
 const ACTIVE = new Set(["building", "review", "verification", "ready_to_merge"]);
 const VIEWS = new Set(["board", "gates", "register"]);
-const state = { board: null, view: "board", loading: false, opener: null };
+const state = { board: null, modules: null, boardSource: null, modulesSource: null, view: "board", loading: false, opener: null };
+const configuredUrl = (name, fallback = "") => document.querySelector(`meta[name="delivery-${name}-url"]`)?.content || fallback;
+const boardUrl = configuredUrl("board", "api/board");
+const modulesUrl = configuredUrl("modules", "api/modules");
+const attributionUrl = configuredUrl("attribution");
 
 function node(tag, className, text) {
   const result = document.createElement(tag);
@@ -46,6 +52,17 @@ function validateBoard(board) {
   return board;
 }
 
+async function sha256(source) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source));
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function validateSnapshot(snapshot, board, boardSha256, modulesSha256) {
+  if (snapshot?.schemaVersion !== 1 || !/^[a-f0-9]{40}$/.test(snapshot.sourceCommit) || typeof snapshot.sourceDirty !== "boolean" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(snapshot.repository)) throw new Error("The published snapshot attribution is invalid.");
+  if (snapshot.boardRevision !== board.revision || snapshot.boardSha256 !== boardSha256 || snapshot.modulesSha256 !== modulesSha256) throw new Error("The published snapshot files do not match their saved attribution. A deployment may be updating; try Refresh again.");
+  return snapshot;
+}
+
 async function loadBoard() {
   if (state.loading) return;
   state.loading = true;
@@ -56,15 +73,28 @@ async function loadBoard() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch("/api/board", { cache: "no-store", signal: controller.signal });
-    if (!response.ok) throw new Error(`The board endpoint returned HTTP ${response.status}.`);
-    const board = validateBoard(await response.json());
-    state.board = board;
-    populateFilters();
-    renderOverview();
-    renderBoard();
-    renderGates();
-    renderRegister();
+    const read = async (url, name) => {
+      const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+      if (!response.ok) throw new Error(`The ${name} endpoint returned HTTP ${response.status}.`);
+      return response.text();
+    };
+    const [boardSource, modulesSource, snapshotSource] = await Promise.all([read(boardUrl, "board"), read(modulesUrl, "modules"), attributionUrl ? read(attributionUrl, "snapshot") : null]);
+    const board = validateBoard(JSON.parse(boardSource));
+    const modules = validateModuleMap(board, JSON.parse(modulesSource));
+    const canHash = typeof globalThis.crypto?.subtle?.digest === "function";
+    if (attributionUrl && !canHash) throw new Error("Published snapshot verification needs SHA-256 in a secure browser context (HTTPS or a loopback preview).");
+    const [boardSha256, modulesSha256] = canHash ? await Promise.all([sha256(boardSource), sha256(modulesSource)]) : [null, null];
+    const snapshot = attributionUrl ? validateSnapshot(JSON.parse(snapshotSource), board, boardSha256, modulesSha256) : null;
+    if (boardSource !== state.boardSource || modulesSource !== state.modulesSource) {
+      Object.assign(state, { board, modules, boardSource, modulesSource });
+      populateFilters();
+      renderOverview();
+      renderModules();
+      renderBoard();
+      renderGates();
+      renderRegister();
+    }
+    renderAttribution(board, boardSha256, snapshot);
     $("loaded-content").hidden = false;
     document.title = `${board.metadata.title || "Canvas IDE"} — Delivery`;
     $("updated-at").textContent = formatDate(board.metadata.updatedAt);
@@ -81,6 +111,19 @@ async function loadBoard() {
   }
 }
 
+function renderAttribution(board, hash, snapshot) {
+  const attribution = $("snapshot-attribution");
+  attribution.replaceChildren(document.createTextNode(`Saved board revision ${board.revision} · ${hash ? `SHA-256 ${hash.slice(0, 12)}` : "SHA-256 unavailable in this browser context"} · `));
+  attribution.title = hash ? `Board SHA-256: ${hash}` : "This local record has no cryptographic hash attribution in this browser context.";
+  if (snapshot) {
+    const link = node("a", null, `source commit ${snapshot.sourceCommit.slice(0, 12)}`);
+    link.href = `https://github.com/${snapshot.repository}/commit/${snapshot.sourceCommit}`;
+    attribution.append(link);
+    if (snapshot.sourceDirty) attribution.append(document.createTextNode(" · includes uncommitted changes"));
+  } else attribution.append(document.createTextNode("local canonical file"));
+  $("refresh-policy").textContent = snapshot ? "Published snapshot: updates after a successful main-branch deployment. Checks every 60 seconds while visible and no details are open." : "Local canonical board: checks every 60 seconds while visible and no details are open.";
+}
+
 function populateSelect(select, items, placeholder) {
   const previous = select.value;
   select.replaceChildren(new Option(placeholder, ""), ...items.map(({ value, text }) => new Option(text, value)));
@@ -90,6 +133,48 @@ function populateSelect(select, items, placeholder) {
 function populateFilters() {
   populateSelect($("sprint-filter"), state.board.sprints.map((sprint) => ({ value: sprint.id, text: `${sprint.id} · ${sprint.title}` })), "All sprints");
   populateSelect($("owner-filter"), state.board.agents.map((agent) => ({ value: agent.id, text: `${agent.id} · ${agent.name}` })), "All agents");
+  populateSelect($("module-filter"), state.modules.modules.map((module) => ({ value: module.id, text: module.title })), "All modules");
+}
+
+function renderModules() {
+  const summaries = summarizeModules(state.board, state.modules);
+  $("module-summary").textContent = `${summaries.length} modules · ${summaries.reduce((sum, module) => sum + module.done, 0)}/${state.board.cards.length} cards Done`;
+  const foundationGate = state.board.gates.find((gate) => gate.id === "G0");
+  $("module-policy").textContent = `S0 gate G0: ${label(foundationGate?.status)}. Prerequisite waits and recorded acceptance defects are separate from explicit blockers. Select a module to inspect its cards.`;
+  $("module-list").replaceChildren(...summaries.map((module) => {
+    const row = node("tr");
+    row.dataset.moduleId = module.id;
+    const title = node("th");
+    title.scope = "row";
+    const show = node("button", "text-button module-link", module.title);
+    show.type = "button";
+    show.setAttribute("aria-label", `Show ${module.total} cards for ${module.title}`);
+    show.addEventListener("click", () => { resetFilters(); $("module-filter").value = module.id; renderBoard(); $("board-title").scrollIntoView({ block: "start" }); $("module-filter").focus(); });
+    title.append(show);
+    const progress = node("td");
+    progress.append(node("strong", "module-progress", `${module.done}/${module.total} Done`), node("p", "module-note", `${module.active.length} in progress · ${module.explicitBlockers.length} explicit blockers`));
+    const status = node("td");
+    status.append(node("strong", null, module.status));
+    status.append(node("p", "module-note", module.prerequisites.length ? `Waiting for ${module.prerequisites.map(prerequisiteText).join("; ")}.` : "No outstanding card prerequisites."));
+    if (module.explicitBlockers.length) status.append(node("p", "module-blocker", `Explicit blocker: ${module.explicitBlockers[0].reason}`));
+    const work = node("td");
+    if (module.nextCard) {
+      const button = node("button", "entity-link", `${module.nextCard.id} · ${module.nextCard.title}`);
+      button.type = "button";
+      button.addEventListener("click", () => openEntity(module.nextCard.id, button));
+      work.append(button, node("p", "module-note", module.nextCard.nextAction || "Next action not recorded."));
+    } else work.append(node("p", "module-note", "All module cards are Done. Release gates remain independent."));
+    if (module.defects.length) {
+      const defect = module.defects[0];
+      const button = node("button", "text-button module-blocker", `Acceptance: ${defect.id} · ${defect.severity} · ${label(defect.status)} — ${defect.title}`);
+      button.type = "button";
+      button.addEventListener("click", () => openEntity(defect.id, button));
+      work.append(button);
+      if (module.defects.length > 1) work.append(node("p", "module-note", `${module.defects.length - 1} other acceptance defects remain unresolved; see Bugs & risks.`));
+    }
+    row.append(title, progress, status, work);
+    return row;
+  }));
 }
 
 function renderOverview() {
@@ -117,11 +202,13 @@ function filteredCards() {
   const sprint = $("sprint-filter").value;
   const owner = $("owner-filter").value;
   const type = $("type-filter").value;
+  const module = state.modules.modules.find((module) => module.id === $("module-filter").value);
   const blockedOnly = $("blocked-filter").checked;
   return state.board.cards.filter((card) => {
     if (sprint && card.sprint !== sprint) return false;
     if (owner && card.owner !== owner) return false;
     if (type && card.type !== type) return false;
+    if (module && !module.cardIds.includes(card.id)) return false;
     if (blockedOnly && !card.blocked) return false;
     if (!query) return true;
     const searchable = [card.id, card.title, card.description, card.sprint, agentName(card.owner), card.nextAction, ...list(card.acceptanceCriteria), ...list(card.requiredChecks), ...list(card.scope)].join(" ").toLocaleLowerCase();
@@ -350,6 +437,24 @@ function renderGateDetails(gate, parent) {
   addSection(parent, "Required checks", gate.requiredChecks, { checks: true });
   addEvidence(parent, gate.evidence);
   addDecision(parent, "Gate decision", gate.decision);
+  renderValueReview(parent, gate.valueReview);
+}
+
+function renderValueReview(parent, review) {
+  const section = node("section", "detail-section");
+  section.append(node("h3", null, "Collaboration and UX review"));
+  if (!review) section.append(node("p", "empty-detail", "Not reviewed; technical checks alone do not qualify this sprint."));
+  else addFacts(section, [["Decision", label(review.decision)], ["Reviewer", agentName(review.actor)], ["Exact commit", review.commit]]);
+  for (const [key, question] of [["collaboration", "Is this going to be a truly helpful tool for collaboration?"], ["ux", "Is UX easy enough for people to use over Cursor or VSCode?"], ["multiplayer", "Is it truly enabling multiplayer development?"]]) {
+    const answer = review?.answers?.[key];
+    const item = node("div", "value-review-answer");
+    item.append(node("h4", null, question), node("p", null, `Verdict: ${answer ? label(answer.verdict) : "Not reviewed"}`), node("p", "module-note", answer?.reason || "No reason recorded."));
+    if (list(answer?.evidenceIds).length) item.append(node("p", "module-note", `Review evidence: ${answer.evidenceIds.join(", ")}`));
+    section.append(item);
+  }
+  parent.append(section);
+  const evidenceIds = [...new Set(Object.values(review?.answers ?? {}).flatMap((answer) => list(answer?.evidenceIds)))];
+  if (evidenceIds.length) addEvidence(parent, evidenceIds);
 }
 
 function renderRiskDetails(risk, parent) {
@@ -410,7 +515,7 @@ function resetFilters() {
 }
 
 $("filters").addEventListener("submit", (event) => event.preventDefault());
-for (const id of ["search", "sprint-filter", "owner-filter", "type-filter", "blocked-filter"]) $(id).addEventListener(id === "search" ? "input" : "change", renderBoard);
+for (const id of ["search", "sprint-filter", "owner-filter", "type-filter", "module-filter", "blocked-filter"]) $(id).addEventListener(id === "search" ? "input" : "change", renderBoard);
 $("refresh").addEventListener("click", loadBoard);
 $("reset-filters").addEventListener("click", resetFilters);
 $("clear-empty-filters").addEventListener("click", () => { resetFilters(); $("search").focus(); });
@@ -444,3 +549,6 @@ window.addEventListener("keydown", (event) => {
 
 setView(location.hash.slice(1));
 loadBoard();
+setInterval(() => {
+  if (document.visibilityState === "visible" && !$("detail-dialog").open) loadBoard();
+}, 60000);

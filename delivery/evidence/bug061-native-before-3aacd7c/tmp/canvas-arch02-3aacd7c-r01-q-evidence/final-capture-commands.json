@@ -1,0 +1,94 @@
+[
+  {
+    "label": "final-sql-full-state",
+    "command": [
+      "docker",
+      "exec",
+      "4e5141a6e4c28f0da376bc12091a574ef17d4d472fdaf2f57948c9864566cf17",
+      "psql",
+      "-X",
+      "-q",
+      "-U",
+      "canvas_source",
+      "-d",
+      "canvas_source",
+      "-At",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-c",
+      "SELECT json_build_object('scope',scope,'writerEpoch',writer_epoch::int,'head',head_sequence::int,'revision',head_revision,'snapshotBase64',encode(snapshot,'base64'),'manifest',manifest,'manifestHash',manifest_hash,'projectionAck',projection_ack,'projectionError',projection_error,'commits',(SELECT COALESCE(json_agg(json_build_object('sequence',sequence::int,'revisionId',revision_id,'operationId',operation_id,'mutationKind',mutation_kind,'requestHash',request_hash,'receipt',receipt,'updateBase64',encode(update,'base64'),'manifest',manifest,'manifestHash',manifest_hash) ORDER BY sequence),'[]'::json) FROM source_commits WHERE workspace_id='w-arch02-50935ca74d'),'outbox',(SELECT COALESCE(json_agg(json_build_object('sequence',sequence::int,'delivered',delivered) ORDER BY sequence),'[]'::json) FROM source_outbox WHERE workspace_id='w-arch02-50935ca74d')) FROM source_workspaces WHERE workspace_id='w-arch02-50935ca74d'"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:58:49.629128+00:00",
+    "finishedAt": "2026-11-28T02:58:49.739048+00:00",
+    "exitCode": 0,
+    "stdout": "final-sql-full-state.stdout",
+    "stderr": "final-sql-full-state.stderr"
+  },
+  {
+    "label": "final-source-mount-bytes",
+    "command": [
+      "docker",
+      "exec",
+      "18672849a174fcab289cafdefcf584c4ccc38a96ac74654d9e34d632342a88bd",
+      "node",
+      "--input-type=module",
+      "-e",
+      "import fs from \"node:fs\";const paths=JSON.parse(process.argv[1]);console.log(JSON.stringify(paths.map(path=>({path,base64:fs.readFileSync(\"/workspace/repo/\"+path).toString(\"base64\")}))));",
+      "[\"README.md\",\"bom-only.txt\",\"empty-crlf.txt\",\"lone-cr.txt\",\"mixed.txt\",\"no-newline-crlf.txt\",\"repeated-bom.txt\",\"sample.bin\",\"src/bom.ts\",\"src/consumer.ts\",\"src/crlf.ts\",\"src/identity.ts\",\"src/qa-r01-41620d939ee2-consumer.ts\",\"src/qa-r01-41620d939ee2-definition.ts\",\"tsconfig.json\"]"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:58:49.741117+00:00",
+    "finishedAt": "2026-11-28T02:58:49.824323+00:00",
+    "exitCode": 0,
+    "stdout": "final-source-mount-bytes.stdout",
+    "stderr": "final-source-mount-bytes.stderr"
+  },
+  {
+    "label": "final-theia-mount-bytes",
+    "command": [
+      "docker",
+      "exec",
+      "e8f39f3535acd507ba148bdf021c4c30175fe5483b2ea9c24226ab3d9987e605",
+      "node",
+      "--input-type=module",
+      "-e",
+      "import fs from \"node:fs\";const paths=JSON.parse(process.argv[1]);console.log(JSON.stringify(paths.map(path=>({path,base64:fs.readFileSync(\"/workspace/repo/\"+path).toString(\"base64\")}))));",
+      "[\"README.md\",\"bom-only.txt\",\"empty-crlf.txt\",\"lone-cr.txt\",\"mixed.txt\",\"no-newline-crlf.txt\",\"repeated-bom.txt\",\"sample.bin\",\"src/bom.ts\",\"src/consumer.ts\",\"src/crlf.ts\",\"src/identity.ts\",\"src/qa-r01-41620d939ee2-consumer.ts\",\"src/qa-r01-41620d939ee2-definition.ts\",\"tsconfig.json\"]"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:58:49.824629+00:00",
+    "finishedAt": "2026-11-28T02:58:49.901076+00:00",
+    "exitCode": 0,
+    "stdout": "final-theia-mount-bytes.stdout",
+    "stderr": "final-theia-mount-bytes.stderr"
+  },
+  {
+    "label": "final-git-head",
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:58:49.901566+00:00",
+    "finishedAt": "2026-11-28T02:58:49.903522+00:00",
+    "exitCode": 0,
+    "stdout": "final-git-head.stdout",
+    "stderr": "final-git-head.stderr"
+  },
+  {
+    "label": "final-git-status",
+    "command": [
+      "git",
+      "status",
+      "--porcelain=v1"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T02:58:49.903630+00:00",
+    "finishedAt": "2026-11-28T02:58:49.916260+00:00",
+    "exitCode": 0,
+    "stdout": "final-git-status.stdout",
+    "stderr": "final-git-status.stderr"
+  }
+]

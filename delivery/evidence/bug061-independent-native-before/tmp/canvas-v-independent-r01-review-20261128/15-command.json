@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,pathlib; paths=[\"/tmp/canvas-r01-runner-review/manifest.json\",\"/tmp/canvas-arch02-R01-preparation/runner-manifest.json\",\"/tmp/canvas-arch02-composition-3aacd7c/artifact-manifest.json\"]; out=[]; [out.append({\"path\":p,\"type\":type(j).__name__,\"keys\":list(j) if isinstance(j,dict) else None,\"length\":len(j),\"sample\":next(iter(j.items())) if isinstance(j,dict) else j[:2]}) for p in paths for j in [json.loads(pathlib.Path(p).read_text())]]; print(json.dumps(out,indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T02:53:58.181683+00:00",
+  "completed_at": "2026-11-28T02:53:58.197601+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "15-stdout.txt",
+  "stderr_file": "15-stderr.txt"
+}

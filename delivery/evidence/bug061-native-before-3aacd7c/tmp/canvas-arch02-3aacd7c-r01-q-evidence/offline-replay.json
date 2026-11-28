@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "kind": "read_only_offline_evidence_replay",
+  "result": "passed",
+  "boundary": "Replays immutable retained actual SQL/API snapshots and ordered committed updates using exact archived codec; does not call the app or change the fixture.",
+  "sqlSnapshot": {
+    "sha256": "45361d7885aa514b356fa2515b0aadbb3d9e1f1ef7401bc2a6cb375c7cdf1f4e",
+    "bytes": 9997
+  },
+  "retainedApiSnapshot": {
+    "path": "/tmp/canvas-arch02-3aacd7c-r01-run1/r01-race-unsafe-observation-state.json",
+    "snapshotUpdateSha256": "45361d7885aa514b356fa2515b0aadbb3d9e1f1ef7401bc2a6cb375c7cdf1f4e",
+    "bytes": 9997,
+    "byteEqualToSqlSnapshot": true
+  },
+  "orderedCommitReplay": [
+    {
+      "sequence": 1,
+      "operationId": "seed-arch02-50935ca74d",
+      "revisionId": "be6937e3-67d3-4f87-a890-fa0822db8d15",
+      "updateSha256": "1e8865d61d3e6297c9cc4c70e54ca0140e6da18accec77caa8d5b0a8fcc5df01",
+      "manifestHash": "11ad96454a32f47d445dbbde904f3c217467aa4fafd7776ad811be16674eed46",
+      "replayedUtf8Files": [
+        {
+          "path": "README.md",
+          "sha256": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "version": 1
+        },
+        {
+          "path": "bom-only.txt",
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "version": 1
+        },
+        {
+          "path": "empty-crlf.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "version": 1
+        },
+        {
+          "path": "no-newline-crlf.txt",
+          "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "version": 1
+        },
+        {
+          "path": "src/bom.ts",
+          "sha256": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "version": 1
+        },
+        {
+          "path": "src/consumer.ts",
+          "sha256": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "version": 1
+        },
+        {
+          "path": "src/crlf.ts",
+          "sha256": "e6f8cd4c235378b218a0864cfc3a0dcca40830c1a12363a8d19a40705d905850",
+          "bytes": 74,
+          "version": 1
+        },
+        {
+          "path": "src/identity.ts",
+          "sha256": "f9f7f4c45d42cfe4f8efbf58cdde8bb17dcc171068b8c31ce8262f3de00f28a6",
+          "bytes": 60,
+          "version": 1
+        },
+        {
+          "path": "tsconfig.json",
+          "sha256": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+      "revisionId": "d439230b-47c2-4c9c-9225-e3acf604324f",
+      "updateSha256": "08234a7b683b6ba512fb7aa69dfb21e3bfeea4fe548698dc39cd73709db0592c",
+      "manifestHash": "be2f2b40564c454de9b9bf138e6245ff1eaa8c4bfc4d1368c1ba0d9d4dd35060",
+      "replayedUtf8Files": [
+        {
+          "path": "README.md",
+          "sha256": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "version": 1
+        },
+        {
+          "path": "bom-only.txt",
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "version": 1
+        },
+        {
+          "path": "empty-crlf.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "version": 1
+        },
+        {
+          "path": "no-newline-crlf.txt",
+          "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "version": 1
+        },
+        {
+          "path": "src/bom.ts",
+          "sha256": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "version": 1
+        },
+        {
+          "path": "src/consumer.ts",
+          "sha256": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "version": 1
+        },
+        {
+          "path": "src/crlf.ts",
+          "sha256": "e6f8cd4c235378b218a0864cfc3a0dcca40830c1a12363a8d19a40705d905850",
+          "bytes": 74,
+          "version": 1
+        },
+        {
+          "path": "src/identity.ts",
+          "sha256": "f9f7f4c45d42cfe4f8efbf58cdde8bb17dcc171068b8c31ce8262f3de00f28a6",
+          "bytes": 60,
+          "version": 1
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "sha256": "cf3f16dee5c58bb5741713f066ca9a8e5ba17919e35bd7f5263f617247072804",
+          "bytes": 154,
+          "version": 1
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "sha256": "c203d747b52f69307663b1eeeaceba45a0f8ad40713f17e06aac9fa17e4b5f72",
+          "bytes": 92,
+          "version": 1
+        },
+        {
+          "path": "tsconfig.json",
+          "sha256": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "operationId": "op-49f86727-c9a5-45e5-991f-2f8e189eb93b",
+      "revisionId": "2ec529ec-eff9-4fe8-8438-d8b3f7d39c4c",
+      "updateSha256": "f4bae9c8e4ae9052efefb09b1b248c9f22cc0663b72fb27bef410236cdc68425",
+      "manifestHash": "307afe455e2c4dc7bcdee3dc3ebd90ebe54e17e529cddaa97b58e006ebc23a31",
+      "replayedUtf8Files": [
+        {
+          "path": "README.md",
+          "sha256": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "version": 1
+        },
+        {
+          "path": "bom-only.txt",
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "version": 1
+        },
+        {
+          "path": "empty-crlf.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "version": 1
+        },
+        {
+          "path": "no-newline-crlf.txt",
+          "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "version": 1
+        },
+        {
+          "path": "src/bom.ts",
+          "sha256": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "version": 1
+        },
+        {
+          "path": "src/consumer.ts",
+          "sha256": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "version": 1
+        },
+        {
+          "path": "src/crlf.ts",
+          "sha256": "e6f8cd4c235378b218a0864cfc3a0dcca40830c1a12363a8d19a40705d905850",
+          "bytes": 74,
+          "version": 1
+        },
+        {
+          "path": "src/identity.ts",
+          "sha256": "f9f7f4c45d42cfe4f8efbf58cdde8bb17dcc171068b8c31ce8262f3de00f28a6",
+          "bytes": 60,
+          "version": 1
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "sha256": "f1cbb3ff441e51508c31cd890b936043ef143e1a7f6ffcc5da084be522aa5526",
+          "bytes": 152,
+          "version": 2
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "sha256": "65a157d5d26d4acfe9f28c7511edb32dfdcc90a9eaa667ceff9886873a19f02b",
+          "bytes": 91,
+          "version": 2
+        },
+        {
+          "path": "tsconfig.json",
+          "sha256": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "operationId": "op-e061251d-f349-458d-a19f-884cbc48e516",
+      "revisionId": "2dbd03e7-f8f6-4b27-8a17-71f5d9100013",
+      "updateSha256": "93ad96acc0df22897864fab3517ed3f764c047677a77793283104741c574b923",
+      "manifestHash": "496947a934537912323665e04c61512f7c16cc0547ae096aef6f693e4ac680d3",
+      "replayedUtf8Files": [
+        {
+          "path": "README.md",
+          "sha256": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "version": 1
+        },
+        {
+          "path": "bom-only.txt",
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "version": 1
+        },
+        {
+          "path": "empty-crlf.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "version": 1
+        },
+        {
+          "path": "no-newline-crlf.txt",
+          "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "version": 1
+        },
+        {
+          "path": "src/bom.ts",
+          "sha256": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "version": 1
+        },
+        {
+          "path": "src/consumer.ts",
+          "sha256": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "version": 1
+        },
+        {
+          "path": "src/crlf.ts",
+          "sha256": "e6f8cd4c235378b218a0864cfc3a0dcca40830c1a12363a8d19a40705d905850",
+          "bytes": 74,
+          "version": 1
+        },
+        {
+          "path": "src/identity.ts",
+          "sha256": "f9f7f4c45d42cfe4f8efbf58cdde8bb17dcc171068b8c31ce8262f3de00f28a6",
+          "bytes": 60,
+          "version": 1
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "sha256": "c06ea0c48b915f8ddea50d049f9ebd5e5828e9989942a238013cbd2debd8be7f",
+          "bytes": 434,
+          "version": 3
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "sha256": "65a157d5d26d4acfe9f28c7511edb32dfdcc90a9eaa667ceff9886873a19f02b",
+          "bytes": 91,
+          "version": 2
+        },
+        {
+          "path": "tsconfig.json",
+          "sha256": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "version": 1
+        }
+      ]
+    },
+    {
+      "sequence": 5,
+      "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+      "revisionId": "5194f873-b676-4568-9eb5-736b3e32aace",
+      "updateSha256": "293cf5a918d8ad8ad58ea24e3ed7a4f2c8d3e46883fd6b3fbba770d1a87166fe",
+      "manifestHash": "bf34cb58165507d03eb8598d9fb302d8a49f7100e6b10c6ba1645f3dc41f46cc",
+      "replayedUtf8Files": [
+        {
+          "path": "README.md",
+          "sha256": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+          "bytes": 101,
+          "version": 1
+        },
+        {
+          "path": "bom-only.txt",
+          "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+          "bytes": 3,
+          "version": 1
+        },
+        {
+          "path": "empty-crlf.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "version": 1
+        },
+        {
+          "path": "no-newline-crlf.txt",
+          "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+          "bytes": 5,
+          "version": 1
+        },
+        {
+          "path": "src/bom.ts",
+          "sha256": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+          "bytes": 30,
+          "version": 1
+        },
+        {
+          "path": "src/consumer.ts",
+          "sha256": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+          "bytes": 77,
+          "version": 1
+        },
+        {
+          "path": "src/crlf.ts",
+          "sha256": "e6f8cd4c235378b218a0864cfc3a0dcca40830c1a12363a8d19a40705d905850",
+          "bytes": 74,
+          "version": 1
+        },
+        {
+          "path": "src/identity.ts",
+          "sha256": "f9f7f4c45d42cfe4f8efbf58cdde8bb17dcc171068b8c31ce8262f3de00f28a6",
+          "bytes": 60,
+          "version": 1
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-consumer.ts",
+          "sha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+          "bytes": 430,
+          "version": 4
+        },
+        {
+          "path": "src/qa-r01-41620d939ee2-definition.ts",
+          "sha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+          "bytes": 89,
+          "version": 3
+        },
+        {
+          "path": "tsconfig.json",
+          "sha256": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+          "bytes": 168,
+          "version": 1
+        }
+      ]
+    }
+  ],
+  "finalHead": 5,
+  "finalRevision": {
+    "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+    "scope": {
+      "roomId": "r-arch02-50935ca74d",
+      "tenantId": "t-arch02-50935ca74d",
+      "workspaceId": "w-arch02-50935ca74d"
+    },
+    "sequence": 5,
+    "writerEpoch": 1
+  },
+  "manifestHash": "bf34cb58165507d03eb8598d9fb302d8a49f7100e6b10c6ba1645f3dc41f46cc",
+  "finalFiles": [
+    {
+      "path": "README.md",
+      "sha256": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+      "bytes": 101,
+      "version": 1,
+      "encoding": "utf8"
+    },
+    {
+      "path": "bom-only.txt",
+      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "bytes": 3,
+      "version": 1,
+      "encoding": "utf8"
+    },
+    {
+      "path": "empty-crlf.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "version": 1,
+      "encoding": "utf8"
+    },
+    {
+      "path": "lone-cr.txt",
+      "sha256": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+      "bytes": 7,
+      "version": 1,
+      "encoding": "binary"
+    },
+    {
+      "path": "mixed.txt",
+      "sha256": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+      "bytes": 9,
+      "version": 1,
+      "encoding": "binary"
+    },
+    {
+      "path": "no-newline-crlf.txt",
+      "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+      "bytes": 5,
+      "version": 1,
+      "encoding": "utf8"
+    },
+    {
+      "path": "repeated-bom.txt",
+      "sha256": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+      "bytes": 10,
+      "version": 1,
+      "encoding": "binary"
+    },
+    {
+      "path": "sample.bin",
+      "sha256": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+      "bytes": 4,
+      "version": 1,
+      "encoding": "binary"
+    },
+    {
+      "path": "src/bom.ts",
+      "sha256": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+      "bytes": 30,
+      "version": 1,
+      "encoding": "utf8"
+    },
+    {
+      "path": "src/consumer.ts",
+      "sha256": "4850cef5d4ea2ababdc861fd8376ca69da62da839ffc7173aa5f3081f0beaf27",
+      "bytes": 77,
+      "version": 1,
+      "encoding": "utf8"
+    },
+    {
+      "path": "src/crlf.ts",
+      "sha256": "e6f8cd4c235378b218a0864cfc3a0dcca40830c1a12363a8d19a40705d905850",
+      "bytes": 74,
+      "version": 1,
+      "encoding": "utf8"
+    },
+    {
+      "path": "src/identity.ts",
+      "sha256": "f9f7f4c45d42cfe4f8efbf58cdde8bb17dcc171068b8c31ce8262f3de00f28a6",
+      "bytes": 60,
+      "version": 1,
+      "encoding": "utf8"
+    },
+    {
+      "path": "src/qa-r01-41620d939ee2-consumer.ts",
+      "sha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+      "bytes": 430,
+      "version": 4,
+      "encoding": "utf8"
+    },
+    {
+      "path": "src/qa-r01-41620d939ee2-definition.ts",
+      "sha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0",
+      "bytes": 89,
+      "version": 3,
+      "encoding": "utf8"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+      "bytes": 168,
+      "version": 1,
+      "encoding": "utf8"
+    }
+  ],
+  "bothMountedByteSetsMatch": true,
+  "nativePluginClients": {
+    "alice": [
+      {
+        "path": "src/qa-r01-41620d939ee2-definition.ts",
+        "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+        "nativeVersion": 3,
+        "pluginVersion": 3,
+        "nativeDirty": false,
+        "pluginDirty": false,
+        "textSha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0"
+      },
+      {
+        "path": "src/qa-r01-41620d939ee2-consumer.ts",
+        "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+        "nativeVersion": 4,
+        "pluginVersion": 4,
+        "nativeDirty": false,
+        "pluginDirty": false,
+        "textSha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7"
+      }
+    ],
+    "bob": [
+      {
+        "path": "src/qa-r01-41620d939ee2-definition.ts",
+        "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+        "nativeVersion": 3,
+        "pluginVersion": 3,
+        "nativeDirty": false,
+        "pluginDirty": false,
+        "textSha256": "bad79b436a5269f826f2a37d43389ad908435420a46956a4688d5db0e5bcb3d0"
+      },
+      {
+        "path": "src/qa-r01-41620d939ee2-consumer.ts",
+        "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+        "nativeVersion": 4,
+        "pluginVersion": 4,
+        "nativeDirty": false,
+        "pluginDirty": false,
+        "textSha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7"
+      }
+    ]
+  },
+  "actualMatchesStaleCounterfactual": true,
+  "actualMatchesIntended": false
+}

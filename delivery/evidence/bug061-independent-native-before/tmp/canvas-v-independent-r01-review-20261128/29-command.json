@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,pathlib; p=pathlib.Path(\"/tmp/canvas-arch02-3aacd7c-r01-q-evidence\"); paths=[\"preflight-identity.json\",\"codec-identity.json\",\"preparation-commands.json\",\"preflight-inventory-command.json\",\"initial-missing-yjs-prerequisite.json\"]; print(json.dumps([{ \"name\":n, \"content\":json.loads((p/n).read_text())} for n in paths],indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T02:56:38.335351+00:00",
+  "completed_at": "2026-11-28T02:56:38.352052+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "29-stdout.txt",
+  "stderr_file": "29-stderr.txt"
+}

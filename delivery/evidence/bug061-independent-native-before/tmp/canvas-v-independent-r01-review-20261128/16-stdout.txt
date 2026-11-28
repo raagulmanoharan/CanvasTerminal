@@ -1,0 +1,10 @@
+6:import { createHash } from 'node:crypto';
+25:const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+37:const manifest = { proof: 'ARCH-02', commit, sourceUncommitted: false, sourceMode: 'Exact captured Git commit archive', contextSha256: sha256(JSON.stringify(files)), buildRunnerSha256: sha256(runner), files };
+38:await writeFile(join(output, 'source-manifest.json'), JSON.stringify(manifest, null, 2) + '\n', { flag: 'wx' });
+39:const labels = ['--label', 'org.canvas-ide.proof=ARCH-02', '--label', `org.canvas-ide.source-revision=${manifest.commit}`, '--label', 'org.canvas-ide.source-uncommitted=false', '--label', `org.canvas-ide.source-context-sha256=${manifest.contextSha256}`];
+85:  console.log(JSON.stringify({ phase: 'building', role, commit: manifest.commit, context, output }));
+90:  if (value.Config.Labels['org.canvas-ide.source-context-sha256'] !== manifest.contextSha256 || value.Config.Labels['org.canvas-ide.source-revision'] !== manifest.commit) throw new Error('Image provenance labels do not match the build context');
+92:  await writeFile(join(output, 'result.partial.json'), JSON.stringify({ manifest, results, images }, null, 2) + '\n');
+95:await writeFile(join(output, 'result.json'), JSON.stringify({ manifest, results, images, completed }, null, 2) + '\n', { flag: 'wx' });
+96:console.log(JSON.stringify({ completed, commit: manifest.commit, images, output }));

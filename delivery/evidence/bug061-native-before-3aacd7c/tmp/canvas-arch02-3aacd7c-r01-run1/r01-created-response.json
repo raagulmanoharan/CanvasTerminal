@@ -1,0 +1,68 @@
+{
+  "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+  "request": {
+    "principal": "alice",
+    "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+    "digest": "b1928e31dca6a0e6c8702cc92ad5e0472300c84493df00b552f7248c88b0cd5b",
+    "artifactPath": "source-append-request-0.json",
+    "kinds": [
+      "create",
+      "create"
+    ],
+    "fileIds": [
+      "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+      "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+    ],
+    "at": 1795834566813
+  },
+  "wire": {
+    "schemaVersion": 2,
+    "scope": {
+      "tenantId": "t-arch02-50935ca74d",
+      "roomId": "r-arch02-50935ca74d",
+      "workspaceId": "w-arch02-50935ca74d"
+    },
+    "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+    "operations": [
+      {
+        "kind": "create",
+        "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+        "path": "src/qa-r01-41620d939ee2-definition.ts",
+        "blob": "c203d747b52f69307663b1eeeaceba45a0f8ad40713f17e06aac9fa17e4b5f72",
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf"
+      },
+      {
+        "kind": "create",
+        "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+        "path": "src/qa-r01-41620d939ee2-consumer.ts",
+        "blob": "cf3f16dee5c58bb5741713f066ca9a8e5ba17919e35bd7f5263f617247072804",
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf"
+      }
+    ]
+  },
+  "response": {
+    "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+    "status": 200,
+    "sha256": "77a7ecff65dc16f1c50bbf41f685e403f10be0629d8a4c5ea5748e037e6acdbf",
+    "artifactPath": "source-append-response-alice-0.json",
+    "ok": true,
+    "receipt": {
+      "operationId": "op-24350eab-c5d9-498f-9f69-3ae859769d1a",
+      "revision": {
+        "id": "d439230b-47c2-4c9c-9225-e3acf604324f",
+        "scope": {
+          "roomId": "r-arch02-50935ca74d",
+          "tenantId": "t-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 2,
+        "writerEpoch": 1
+      },
+      "durability": "committed"
+    }
+  }
+}

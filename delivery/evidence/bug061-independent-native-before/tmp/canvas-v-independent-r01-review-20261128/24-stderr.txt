@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/canvas-v-independent-r01-review-20261128/read-checks.py", line 100, in <module>
+    totals = {key:int(re.findall(r'^# '+key+r' (\d+)$',log,re.M)[-1]) for key in ('tests','pass','fail')}
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range

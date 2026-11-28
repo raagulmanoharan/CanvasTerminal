@@ -1,0 +1,200 @@
+#!/usr/bin/env node
+// Independent R-01 diagnostic preparation. No execution without --execute and
+// an explicit exact-candidate exclusive root handoff. Does not qualify ARCH-02.
+import assert from 'node:assert/strict';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync, appendFileSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
+import { execFileSync, spawnSync, spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { resolve, join, basename } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import http from 'node:http';
+import { isDeepStrictEqual } from 'node:util';
+
+
+const flags = new Map();
+for (let i=2;i<process.argv.length;i++) { const key=process.argv[i]; assert.ok(key.startsWith('--')); flags.set(key.slice(2),process.argv[i+1]?.startsWith('--')||i+1===process.argv.length?true:process.argv[++i]); }
+const usage={scenario:'R-01',executionStatus:'not_run',ordering:'diagnostic-first; fresh none-variant fixture; subsequent full qualification starts fresh',
+ invocation:'node /tmp/canvas-arch02-independent-R01.mjs --execute --stage risk --repo PATH --runtime EXACT_ARCHIVED_CODEC --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
+ requires:'Root explicit diagnostic authorization plus clean frozen integrated source/images and ready exclusive handoff',
+ boundary:'Real F2 TypeScript cross-file rename diagnostic only. No normal group, mutant, scratch, architecture or release gate is passed by this runner.',
+ unchangedRequiredMatrix:{normal:17,actualMutants:9,externalScratch:2},frozenCoreSha256:'e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c'};
+if(!flags.has('execute')){console.log(JSON.stringify(usage,null,2));process.exit(0);}
+const allowed=new Set(['execute','stage','repo','runtime','commit','state','run-id','build-dir','out']);for(const key of flags.keys())assert.ok(allowed.has(key),'Unsupported R-01 option: '+key);
+assert.equal(flags.get('stage'),'risk');for(const key of['repo','commit','state','run-id','build-dir','out'])assert.equal(typeof flags.get(key),'string','--'+key+' required');
+const repo=resolve(flags.get('repo')),out=resolve(flags.get('out')),expectedCommit=flags.get('commit');
+assert.match(expectedCommit,/^[a-f0-9]{40}$/);assert.ok(out.startsWith('/tmp/'));
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const run=(program,args,options={})=>execFileSync(program,args,{encoding:'utf8',timeout:30000,maxBuffer:64*1024*1024,...options});
+const git=(...args)=>run('git',args,{cwd:repo}).trim();
+assert.equal(git('rev-parse','HEAD'),expectedCommit);assert.equal(git('status','--porcelain'),'');
+const state=JSON.parse(await readFile(resolve(flags.get('state')),'utf8'));
+assert.equal(state.proof,'ARCH-02');assert.equal(state.runId,flags.get('run-id'));assert.equal(state.status,'ready');assert.match(state.runId,/^arch02-[a-f0-9]{10}$/);
+const manifest=JSON.parse(await readFile(join(resolve(flags.get('build-dir')),'source-manifest.json'),'utf8'));
+const build=JSON.parse(await readFile(join(resolve(flags.get('build-dir')),'result.json'),'utf8'));
+assert.equal(manifest.commit,expectedCommit);assert.equal(manifest.sourceUncommitted,false);assert.equal(sha(JSON.stringify(manifest.files)),manifest.contextSha256);assert.equal(build.completed,true);
+const privateConfig=JSON.parse(await readFile(state.private.sourceConfig,'utf8'));assert.equal(privateConfig.runId,state.runId);assert.deepEqual(privateConfig.sharedScope,state.scope);
+const variant='none',checkpoint=null;
+await mkdir(out,{recursive:false});
+const report={schemaVersion:1,scenario:'R-01',verifier:'Q',stage:'risk',ordering:'diagnostic-first',testedCommit:expectedCommit,variant,startedAt:new Date().toISOString(),sourceDirty:false,result:'running',riskDisposition:'unproved',architectureProofsVerified:[],productReleaseGatesPassed:[],normalGroupsQualified:[],mutantsQualified:[],scratchQualified:[],
+ runId:state.runId,origin:state.origin,images:state.images,sourceContextSha256:manifest.contextSha256,runnerSha256:sha(await readFile(new URL(import.meta.url))),checks:[],browserErrors:[],networkOperations:[],
+ boundary:usage.boundary,unchangedRequiredMatrix:usage.unchangedRequiredMatrix};
+await writeFile(join(out,'runner.mjs'),await readFile(new URL(import.meta.url)));
+const clients=new Map(),browsers=new Set();let responseCaptureCounter=0;
+const nonce=randomBytes(6).toString('hex');report.nonce=nonce;
+const base=`/api/v1/workspaces/${state.scope.workspaceId}/source`;
+const apiCookieNames = new Set(['canvas_source_proof','theia-connection-token']);
+const runtimeDirectory=flags.has('runtime')?resolve(flags.get('runtime')):join(repo,'packages/source-runtime');
+if(flags.has('runtime'))assert.ok(runtimeDirectory.startsWith('/tmp/'));
+const runtimeFiles={};for(const file of['index.js','index.d.ts','package.json','package-lock.json']){const bytes=await readFile(join(runtimeDirectory,file));assert.deepEqual(bytes,execFileSync('git',['show',`${expectedCommit}:packages/source-runtime/${file}`],{cwd:repo,maxBuffer:16*1024*1024}));runtimeFiles[file]=sha(bytes);}
+const source = await import(pathToFileURL(join(runtimeDirectory, 'index.js')));
+const require = createRequire(join(repo, 'package.json'));
+const sourceRequire=createRequire(join(runtimeDirectory,'package.json'));
+report.verifierRuntime={directory:runtimeDirectory,files:runtimeFiles,yjsVersion:sourceRequire('yjs/package.json').version,lib0Version:sourceRequire('lib0/package.json').version};assert.equal(report.verifierRuntime.yjsVersion,'13.6.33');
+const { chromium } = require('playwright');
+const pause = ms => new Promise(resolvePause => setTimeout(resolvePause, ms));
+async function artifact(name, value) { await writeFile(join(out, name), JSON.stringify(value, null, 2) + '\n'); }
+async function poll(action, predicate, label, timeout = 30000) {
+  const deadline = Date.now() + timeout; let value, last;
+  do { try { value = await action(); if (predicate(value)) return value; } catch (error) { last = error.message; } await pause(100); } while (Date.now() < deadline);
+  throw new Error(`Timed out: ${label}${last ? ` (${last})` : ''}`);
+}
+async function check(id, title, action) {
+  const entry = { id, title, startedAt: new Date().toISOString(), result: 'running' }; report.checks.push(entry);
+  console.log(`START ${id} ${title}`);
+  await artifact('report.partial.json', report);
+  try { entry.observation = await action(); entry.result = 'passed'; console.log(`PASS ${id}`); }
+  catch (error) { entry.result = 'failed'; entry.error = { name: error.name, message: error.message, code: error.code }; throw error; }
+  finally { entry.finishedAt = new Date().toISOString(); await artifact('report.partial.json', report); }
+}
+function owned(role) {
+  const entry = state.containers[role]; assert.ok(entry?.id);
+  const observed = JSON.parse(run('docker', ['inspect', entry.id]))[0];
+  assert.equal(observed.Id, entry.id); assert.equal(observed.Config.Labels?.['org.canvas-ide.proof.run'], state.runId);
+  assert.equal(observed.Config.Labels?.['org.canvas-ide.proof'], 'ARCH-02'); return observed;
+}
+function containerNode(role, code, args = []) { owned(role); return run('docker', ['exec', state.containers[role].id, 'node', '--input-type=module', '-e', code, ...args]); }
+function validatePath(path) { assert.equal(typeof path, 'string'); assert.ok(path && !path.startsWith('/') && !path.includes('\\') && path.split('/').every(part => part && part !== '.' && part !== '..')); return path; }
+function projectedBytes(role, path) { validatePath(path); return Buffer.from(containerNode(role, 'import fs from "node:fs";process.stdout.write(fs.readFileSync(`/workspace/repo/${process.argv[1]}`).toString("base64"));', [path]), 'base64'); }
+const sqlQuote = value => `'${String(value).replaceAll("'", "''")}'`;
+function sql(query) { owned('postgres'); return run('docker', ['exec', state.containers.postgres.id, 'psql', '-X', '-q', '-U', 'canvas_source', '-d', 'canvas_source', '-At', '-v', 'ON_ERROR_STOP=1', '-c', query]).trim(); }
+function adminSql(query) { owned('postgres'); return run('docker', ['exec', state.containers.postgres.id, 'psql', '-X', '-q', '-U', 'canvas_admin', '-d', 'canvas_source', '-At', '-v', 'ON_ERROR_STOP=1', '-c', query]).trim(); }
+function database() {
+  const workspace = sqlQuote(state.scope.workspaceId);
+  return JSON.parse(sql(`SELECT json_build_object('head',head_sequence::int,'revision',head_revision,'manifest',manifest,'manifestHash',manifest_hash,'commits',(SELECT COALESCE(json_agg(json_build_object('sequence',sequence::int,'operationId',operation_id,'receipt',receipt,'manifestHash',manifest_hash) ORDER BY sequence),'[]'::json) FROM source_commits WHERE workspace_id=${workspace}),'outbox',(SELECT count(*)::int FROM source_outbox WHERE workspace_id=${workspace})) FROM source_workspaces WHERE workspace_id=${workspace}`));
+}
+async function cookie(client) { return (await client.context.cookies(state.origin)).filter(item => apiCookieNames.has(item.name)).map(item => `${item.name}=${item.value}`).join('; '); }
+async function request(client, path, { method = 'GET', body, bytes, headers = {} } = {}) {
+  const credential = client ? await cookie(client) : undefined;
+  return new Promise((resolveRequest, reject) => {
+    let deadline, done = false;
+    const finish = (error, value) => { if (done) return; done = true; clearTimeout(deadline); error ? reject(error) : resolveRequest(value); };
+    const req = http.request({ hostname: '127.0.0.1', port: state.port, path, method,
+      headers: { Host: new URL(state.origin).host, Origin: state.origin, ...(credential ? { Cookie: credential } : {}), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...headers } }, response => {
+      const chunks = []; let length = 0;
+      response.on('data', chunk => { length += chunk.length; if (length > 96 * 1024 * 1024) { response.destroy(); finish(new Error('Proof response exceeded bound')); } else chunks.push(chunk); });
+      response.on('error', error => finish(error)); response.on('end', () => {
+        const raw = Buffer.concat(chunks); let json;
+        if (response.headers['content-type']?.includes('application/json')) { try { json = JSON.parse(raw); } catch (error) { return finish(error); } }
+        finish(null, { status: response.statusCode, bytes: raw, json, contentType: response.headers['content-type'] });
+      });
+    });
+    deadline = setTimeout(() => { req.destroy(); finish(new Error('Independent HTTP absolute deadline')); }, 15000);
+    req.on('error', error => finish(error)); req.end(body === undefined ? bytes : JSON.stringify(body));
+  });
+}
+async function value(client, path, decoder = x => x) { const res = await request(client, path); assert.equal(res.status, 200); const result = source.decodeResult(res.json, decoder); assert.equal(result.ok, true); return result.value; }
+async function snapshot(client = clients.get('alice')) { return value(client, `${base}/snapshot`, source.decodeSnapshot); }
+async function native(client, id, ...args) {
+  return client.page.evaluate(async ({ id, args }) => {
+    const container = window.theia?.container;
+    if (!container) throw new Error('TESTABILITY_BLOCKER: actual Theia container absent');
+    const commands = container.get(Symbol.for('canvas.source.command-service.v1'));
+    const result = await commands.executeCommand(id, ...args); return result === undefined ? null : JSON.parse(JSON.stringify(result));
+  }, { id, args });
+}
+const inspect = client => native(client, 'canvas.source.inspect');
+async function launch(principal, workbench = true, clientKey = principal) {
+  const browser = await chromium.launch({ executablePath: process.env.ARCH02_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true,
+    args: ['--no-sandbox','--disable-dev-shm-usage','--host-resolver-rules=MAP *.localhost 127.0.0.1'] }); browsers.add(browser);
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+  await context.grantPermissions(['clipboard-read','clipboard-write'], { origin: state.origin });
+  const page = await context.newPage(); page.setDefaultTimeout(30000);
+  const client = { principal, clientKey, browser, context, page, appendResponses:[],responseCaptureTasks:[],observerNames:[] }; clients.set(clientKey, client);
+  page.on('pageerror', error => report.browserErrors.push({ principal, at:Date.now(), group:report.checks.at(-1)?.id??null, message: error.message, stack:error.stack }));
+  page.on('request', req => { if (req.method() === 'POST' && new URL(req.url()).pathname === `${base}/append`) { const bytes=req.postData(),body = req.postDataJSON();assert.deepEqual(body.scope,state.scope);const index=report.networkOperations.length,artifactPath=`source-append-request-${index}.json`;appendFileSync(join(out,artifactPath),bytes,{flag:'wx'});const entry={ principal, operationId: body.operationId, digest: sha(bytes), artifactPath, kinds:body.operations.map(op=>op.kind), fileIds: body.operations.flatMap(op => op.kind === 'edit' ? op.fileIds : [op.fileId]), at: Date.now() };report.networkOperations.push(entry);appendFileSync(join(out,'network-operations.ndjson'),JSON.stringify(entry)+'\n'); } });
+  page.on('response',res=>{if(res.request().method()==='POST'&&new URL(res.url()).pathname===`${base}/append`){const task=(async()=>{const bytes=await res.body(),body=JSON.parse(bytes),index=responseCaptureCounter++,artifactPath=`source-append-response-${clientKey}-${index}.json`;await writeFile(join(out,artifactPath),bytes,{flag:'wx'});client.appendResponses.push({operationId:res.request().postDataJSON().operationId,status:res.status(),sha256:sha(bytes),artifactPath,ok:body.ok,receipt:body.ok?body.value:undefined,error:body.ok?undefined:body.error});})();client.responseCaptureTasks.push(task);task.catch(error=>{report.captureErrors??=[];report.captureErrors.push({principal,boundary:'source-response',message:error.message});});}});
+  await page.goto(`${state.origin}/__source-proof/login`);
+  if (!workbench) {
+    // Same real session endpoint and isolated cookie jar; viewers cannot enter native workbench.
+    const login = await page.evaluate(async ({ principal, proofKey }) => { const r = await fetch('/__source-proof/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ principal, proofKey }) }); return { status: r.status, body: await r.json() }; }, { principal, proofKey: privateConfig.proofKey });
+    assert.equal(login.status, 200);
+  } else {
+    await page.getByLabel('Person').selectOption(principal); await page.getByLabel('Fixture key').fill(privateConfig.proofKey);
+    await page.getByRole('button', { name: 'Open workspace', exact: true }).click();
+    await page.waitForURL(`${state.origin}/`, { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await page.getByText('File', { exact: true }).first().waitFor({ state: 'visible', timeout: 120000 });
+    const trust = page.getByText('Yes, I trust the authors', { exact: true }); if (await trust.isVisible()) await trust.click();
+    await poll(() => inspect(client), result => result.initialized && result.online && !result.fault, `${principal} actual source bootstrap`, 120000);
+  }
+  const session = await value(client, '/__source-proof/session', source.decodeSessionInfo);
+  assert.equal(session.userId, `user_${principal}`); assert.deepEqual(session.scope, state.scope);
+  const cdp = await browser.newBrowserCDPSession(); const processInfo = await cdp.send('SystemInfo.getProcessInfo'); await cdp.detach();
+  client.browserPid = processInfo.processInfo.find(process => process.type === 'browser')?.id;
+  return client;
+}
+async function open(client, path) {
+  validatePath(path); const uri = `file:///workspace/repo/${path}`;
+  const editor = client.page.locator(`.monaco-editor[data-uri="${uri}"]`);
+  if (!(await editor.count()) || !(await editor.isVisible())) {
+    await client.page.locator('body').click({ position: { x: 450, y: 25 } }); await client.page.keyboard.press('Control+p');
+    const input = client.page.locator('.quick-input-widget input').filter({ visible: true }).first();
+    await input.waitFor({ state: 'visible' }); await input.fill(basename(path));
+    const result=client.page.locator('.quick-input-widget').getByText(basename(path), { exact: true }).first();await result.waitFor({ state: 'visible' });
+    await result.click(); await editor.waitFor({ state: 'visible' });
+  }
+  await editor.locator('[aria-roledescription="editor"]').focus();
+  await client.page.waitForFunction(uri => document.activeElement?.closest('.monaco-editor')?.getAttribute('data-uri') === uri, uri);
+  return editor;
+}
+async function rememberTextIdentity(client,fileId){
+  return client.page.evaluate(fileId=>{const observer=window.theia.container.get(Symbol.for('canvas.source.session-observer.v1'));const text=observer.getText(fileId);window.__qSourceTextIdentities??=new Map();const history=observer.getHistory(fileId);window.__qSourceTextIdentities.set(fileId,{text,doc:text.doc,history});return{fileId,integrated:Boolean(text.doc),historyPresent:Boolean(history),constructorName:text.constructor.name,text:text.toString()};},fileId);
+}
+async function compareTextIdentity(client,fileId){
+  return client.page.evaluate(fileId=>{const observer=window.theia.container.get(Symbol.for('canvas.source.session-observer.v1')),prior=window.__qSourceTextIdentities.get(fileId),current=observer.getText(fileId);if(!prior)throw Error('Missing independent before-rename identity');return{fileId,sameYText:Object.is(prior.text,current),sameDocument:Object.is(prior.doc,current.doc),sameHistory:Object.is(prior.history,observer.getHistory(fileId)),text:current.toString()};},fileId);
+}
+async function pasteText(client,text){await client.page.evaluate(text=>navigator.clipboard.writeText(text),text);await client.page.keyboard.press('Control+v');}
+async function insert(client, path, text, position = 'end') { await open(client, path); await client.page.keyboard.press(position === 'start' ? 'Control+Home' : 'Control+End'); await pasteText(client,text); }
+async function consistent(label) {
+  const current = await snapshot();
+  const projection = await poll(() => value(clients.get('alice'), `${base}/projection`, source.decodeProjection), p => p.state === 'ready' && p.acknowledgment.revision.id === current.revision.id && p.acknowledgment.manifestHash === current.manifestHash, 'exact committed projection');
+  const db = database(); assert.equal(db.revision.id, current.revision.id); assert.equal(db.manifestHash, current.manifestHash);
+  assert.deepEqual(db.manifest, current.files); assert.equal(await source.manifestHash(state.scope, current.files), current.manifestHash);
+  const files = [];
+  for (const file of current.files) {
+    const blob = await request(clients.get('alice'), `${base}/blobs/${file.blob}`); assert.equal(blob.status, 200);
+    const a = projectedBytes('source', file.path), b = projectedBytes('theia', file.path);
+    assert.equal(sha(blob.bytes), file.blob); assert.equal(sha(a), file.blob); assert.equal(sha(b), file.blob); assert.equal(a.length, file.bytes);
+    files.push({ path: file.path, id: file.id, sha256: file.blob, bytes: file.bytes, encoding: file.encoding, eol: file.eol, utf8Bom: file.utf8Bom });
+  }
+  await artifact(`${label}-consistency.json`, { revision: current.revision, manifestHash: current.manifestHash, projection, db, files });
+  return { snapshot: current, db, files };
+}
+async function observe(client, paths, suffix) { const name = `q_${nonce}_${client.principal}_${suffix}`; await native(client, 'canvasSourceProof.observe', { paths, nonce: name }); client.observerNames.push(name);return name; }
+async function observations(client, name) { const data = await native(client, 'canvasSourceProof.observations', name); await artifact(`${name}.json`, data); return data; }
+async function reached(client, id) { return poll(() => native(client, 'canvas.source.proof.inspect'), data => data.entries.some(entry => entry.id === id && ['reached','failed'].includes(entry.state)), 'actual native proof gate'); }
+const logical = text => text.replaceAll('\r\n', '\n');
+const diagnosticPaths=[`src/qa-r01-${nonce}-definition.ts`,`src/qa-r01-${nonce}-consumer.ts`];
+const symbol=kind=>`qRename${kind}_${nonce}`;
+const fixtureTexts=name=>({
+  [diagnosticPaths[0]]:`export function ${name}(value: number): number {\n  return value + 1;\n}\n`,
+  [diagnosticPaths[1]]:`import { ${name} } from "./qa-r01-${nonce}-definition";\nexport const qRenameUse_${nonce} = ${name}(41);\n`,
+});
+const uriFor=path=>`file:///workspace/repo/${path}`;
+let diagnosticStage='not_started',activeGateId=null;
+const diagnosticObservers={};
+function unchangedFiles(before,after,affected){
+  assert.equal(before.manifest.length,after.manifest.length);
+  for(const file of before.manifest)if(!affected.includes(file.id))assert.deepEqual(after.manifest.find(item=>item.id===file.id),file,'Unrelated authoritative file changed');
+}

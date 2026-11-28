@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json,hashlib; root=pathlib.Path(\"/tmp/canvas-bug061-q-plan-v1-independent-review\");p=pathlib.Path(\"/tmp/canvas-bug061-q-after-plan-v1/manifest.json\");m=json.loads(p.read_text());rows=[]\nfor a in m.get(\"files\",m.get(\"artifacts\",[])):\n f=pathlib.Path(a[\"path\"]);f=f if f.is_absolute() else p.parent/f;b=f.read_bytes();rows.append({\"path\":str(f),\"sha256\":hashlib.sha256(b).hexdigest(),\"bytes\":len(b),\"passed\":hashlib.sha256(b).hexdigest()==a[\"sha256\"] and (\"bytes\" not in a or len(b)==a[\"bytes\"])})\no={\"manifestSha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"entries\":rows};(root/\"input-checks.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps(o,indent=2));assert o[\"manifestSha256\"]==\"c29e233dda47418fa9efd7f7d6260ea341fdd4e0fd00ea761594b0ee31551a65\" and rows and all(x[\"passed\"] for x in rows)"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:11:13.766814+00:00",
+  "completed_at": "2026-11-28T03:11:13.785744+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "02-stdout.txt",
+  "stderr_file": "02-stderr.txt"
+}

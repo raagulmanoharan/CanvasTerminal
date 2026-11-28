@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,pathlib; p=pathlib.Path(\"/tmp/canvas-arch02-3aacd7c-r01-run1\"); d=json.loads((p/\"r01-race-unsafe-observation-state.json\").read_text()); print(json.dumps({\"mounted\":d[\"mounted\"],\"nativeEventExample\":d[\"clients\"][\"alice\"][\"native\"][\"events\"][-1],\"publicationExample\":d[\"clients\"][\"alice\"][\"native\"][\"publication\"][-1],\"callbackShape\":{name:{\"nativeCount\":len(cb[\"native\"]),\"nativeLastKinds\":[type(x).__name__ for x in cb[\"native\"][-1:]],\"pluginEventCount\":len(cb[\"plugin\"][\"events\"]),\"pluginLastEvent\":cb[\"plugin\"][\"events\"][-1],\"currentType\":type(cb[\"plugin\"][\"current\"]).__name__} for name,cb in d[\"callbacks\"].items()}},indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T02:57:45.480307+00:00",
+  "completed_at": "2026-11-28T02:57:45.505732+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "33-stdout.txt",
+  "stderr_file": "33-stderr.txt"
+}

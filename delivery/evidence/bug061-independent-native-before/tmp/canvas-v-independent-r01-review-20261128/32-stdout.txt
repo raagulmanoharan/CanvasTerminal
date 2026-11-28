@@ -1,0 +1,1059 @@
+[
+  {
+    "name": "r01-peer-state.json",
+    "keys": [
+      "authority",
+      "clients",
+      "mounted",
+      "callbacks",
+      "identities",
+      "consistency"
+    ],
+    "clients": {
+      "alice": {
+        "nativeKeys": [
+          "enabled",
+          "initialized",
+          "online",
+          "scope",
+          "role",
+          "revision",
+          "pending",
+          "draft",
+          "fault",
+          "files",
+          "models",
+          "runtimeIdentity",
+          "events",
+          "publication",
+          "proofControls"
+        ],
+        "pluginKeys": [
+          "observedAt",
+          "openUris",
+          "documents"
+        ],
+        "nativeModels": [
+          {
+            "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+            "modelId": "$model6",
+            "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+            "eol": "\n",
+            "dirty": false,
+            "version": 2,
+            "history": {
+              "undo": [
+                {
+                  "kind": "text"
+                },
+                {
+                  "kind": "barrier",
+                  "reason": "Multi-file semantic undo is unsupported"
+                }
+              ],
+              "redo": [],
+              "lineage": "d439230b-47c2-4c9c-9225-e3acf604324f",
+              "busy": false
+            }
+          },
+          {
+            "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+            "modelId": "$model8",
+            "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+            "eol": "\n",
+            "dirty": false,
+            "version": 3,
+            "history": {
+              "undo": [
+                {
+                  "kind": "text"
+                },
+                {
+                  "kind": "barrier",
+                  "reason": "Multi-file semantic undo is unsupported"
+                }
+              ],
+              "redo": [],
+              "lineage": "d439230b-47c2-4c9c-9225-e3acf604324f",
+              "busy": false
+            }
+          }
+        ],
+        "pluginDocuments": [
+          {
+            "path": "src/qa-r01-41620d939ee2-definition.ts",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+            "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+            "eol": 1,
+            "version": 2,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "typescript"
+          },
+          {
+            "path": "src/qa-r01-41620d939ee2-consumer.ts",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+            "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+            "eol": 1,
+            "version": 3,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "typescript"
+          }
+        ]
+      },
+      "bob": {
+        "nativeKeys": [
+          "enabled",
+          "initialized",
+          "online",
+          "scope",
+          "role",
+          "revision",
+          "pending",
+          "draft",
+          "fault",
+          "files",
+          "models",
+          "runtimeIdentity",
+          "events",
+          "publication",
+          "proofControls"
+        ],
+        "pluginKeys": [
+          "observedAt",
+          "openUris",
+          "documents"
+        ],
+        "nativeModels": [
+          {
+            "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+            "modelId": "$model5",
+            "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+            "eol": "\n",
+            "dirty": false,
+            "version": 2,
+            "history": {
+              "undo": [],
+              "redo": [],
+              "lineage": "d439230b-47c2-4c9c-9225-e3acf604324f",
+              "busy": false
+            }
+          },
+          {
+            "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+            "modelId": "$model7",
+            "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+            "eol": "\n",
+            "dirty": false,
+            "version": 3,
+            "history": {
+              "undo": [
+                {
+                  "kind": "text"
+                }
+              ],
+              "redo": [],
+              "lineage": "d439230b-47c2-4c9c-9225-e3acf604324f",
+              "busy": false
+            }
+          }
+        ],
+        "pluginDocuments": [
+          {
+            "path": "src/qa-r01-41620d939ee2-definition.ts",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+            "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+            "eol": 1,
+            "version": 2,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "typescript"
+          },
+          {
+            "path": "src/qa-r01-41620d939ee2-consumer.ts",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+            "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+            "eol": 1,
+            "version": 3,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "typescript"
+          }
+        ]
+      }
+    },
+    "identities": {
+      "alice": [
+        {
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sameYText": true,
+          "sameDocument": true,
+          "sameHistory": true,
+          "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n"
+        },
+        {
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sameYText": true,
+          "sameDocument": true,
+          "sameHistory": true,
+          "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n"
+        }
+      ],
+      "bob": [
+        {
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sameYText": true,
+          "sameDocument": true,
+          "sameHistory": true,
+          "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n"
+        },
+        {
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sameYText": true,
+          "sameDocument": true,
+          "sameHistory": true,
+          "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n"
+        }
+      ]
+    },
+    "callbacks": {
+      "alice": {
+        "nativeKeys": [
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model6",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model8",
+              "version": 2,
+              "text": "import { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model6",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model8",
+              "version": 2,
+              "text": "import { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model6",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model8",
+              "version": 3,
+              "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ]
+        ],
+        "pluginKeys": [
+          "nonce",
+          "vscodeVersion",
+          "events",
+          "current",
+          "frontend",
+          "reportPath"
+        ]
+      },
+      "bob": {
+        "nativeKeys": [
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model5",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model7",
+              "version": 2,
+              "text": "import { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model5",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model7",
+              "version": 2,
+              "text": "import { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model5",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model7",
+              "version": 3,
+              "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": true
+            }
+          ]
+        ],
+        "pluginKeys": [
+          "nonce",
+          "vscodeVersion",
+          "events",
+          "current",
+          "frontend",
+          "reportPath"
+        ]
+      }
+    }
+  },
+  {
+    "name": "r01-race-unsafe-observation-state.json",
+    "keys": [
+      "authority",
+      "clients",
+      "mounted",
+      "callbacks",
+      "identities",
+      "consistency"
+    ],
+    "clients": {
+      "alice": {
+        "nativeKeys": [
+          "enabled",
+          "initialized",
+          "online",
+          "scope",
+          "role",
+          "revision",
+          "pending",
+          "draft",
+          "fault",
+          "files",
+          "models",
+          "runtimeIdentity",
+          "events",
+          "publication",
+          "proofControls"
+        ],
+        "pluginKeys": [
+          "observedAt",
+          "openUris",
+          "documents"
+        ],
+        "nativeModels": [
+          {
+            "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+            "modelId": "$model6",
+            "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+            "eol": "\n",
+            "dirty": false,
+            "version": 3,
+            "history": {
+              "undo": [
+                {
+                  "kind": "text"
+                },
+                {
+                  "kind": "barrier",
+                  "reason": "Multi-file semantic undo is unsupported"
+                },
+                {
+                  "kind": "text"
+                },
+                {
+                  "kind": "barrier",
+                  "reason": "Multi-file semantic undo is unsupported"
+                }
+              ],
+              "redo": [],
+              "lineage": "d439230b-47c2-4c9c-9225-e3acf604324f",
+              "busy": false
+            }
+          },
+          {
+            "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+            "modelId": "$model8",
+            "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+            "eol": "\n",
+            "dirty": false,
+            "version": 4,
+            "history": {
+              "undo": [
+                {
+                  "kind": "text"
+                },
+                {
+                  "kind": "barrier",
+                  "reason": "Multi-file semantic undo is unsupported"
+                },
+                {
+                  "kind": "text"
+                },
+                {
+                  "kind": "barrier",
+                  "reason": "Multi-file semantic undo is unsupported"
+                }
+              ],
+              "redo": [],
+              "lineage": "d439230b-47c2-4c9c-9225-e3acf604324f",
+              "busy": false
+            }
+          }
+        ],
+        "pluginDocuments": [
+          {
+            "path": "src/qa-r01-41620d939ee2-definition.ts",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+            "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+            "eol": 1,
+            "version": 3,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "typescript"
+          },
+          {
+            "path": "src/qa-r01-41620d939ee2-consumer.ts",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+            "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+            "eol": 1,
+            "version": 4,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "typescript"
+          }
+        ]
+      },
+      "bob": {
+        "nativeKeys": [
+          "enabled",
+          "initialized",
+          "online",
+          "scope",
+          "role",
+          "revision",
+          "pending",
+          "draft",
+          "fault",
+          "files",
+          "models",
+          "runtimeIdentity",
+          "events",
+          "publication",
+          "proofControls"
+        ],
+        "pluginKeys": [
+          "observedAt",
+          "openUris",
+          "documents"
+        ],
+        "nativeModels": [
+          {
+            "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+            "modelId": "$model5",
+            "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+            "eol": "\n",
+            "dirty": false,
+            "version": 3,
+            "history": {
+              "undo": [],
+              "redo": [],
+              "lineage": "d439230b-47c2-4c9c-9225-e3acf604324f",
+              "busy": false
+            }
+          },
+          {
+            "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+            "modelId": "$model7",
+            "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+            "eol": "\n",
+            "dirty": false,
+            "version": 4,
+            "history": {
+              "undo": [
+                {
+                  "kind": "text"
+                }
+              ],
+              "redo": [],
+              "lineage": "d439230b-47c2-4c9c-9225-e3acf604324f",
+              "busy": false
+            }
+          }
+        ],
+        "pluginDocuments": [
+          {
+            "path": "src/qa-r01-41620d939ee2-definition.ts",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+            "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+            "eol": 1,
+            "version": 3,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "typescript"
+          },
+          {
+            "path": "src/qa-r01-41620d939ee2-consumer.ts",
+            "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+            "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+            "eol": 1,
+            "version": 4,
+            "isDirty": false,
+            "isClosed": false,
+            "languageId": "typescript"
+          }
+        ]
+      }
+    },
+    "identities": {
+      "alice": [
+        {
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sameYText": true,
+          "sameDocument": true,
+          "sameHistory": true,
+          "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n"
+        },
+        {
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sameYText": true,
+          "sameDocument": true,
+          "sameHistory": true,
+          "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n"
+        }
+      ],
+      "bob": [
+        {
+          "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "sameYText": true,
+          "sameDocument": true,
+          "sameHistory": true,
+          "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n"
+        },
+        {
+          "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+          "sameYText": true,
+          "sameDocument": true,
+          "sameHistory": true,
+          "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n"
+        }
+      ]
+    },
+    "callbacks": {
+      "alice": {
+        "nativeKeys": [
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model6",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model8",
+              "version": 2,
+              "text": "import { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model6",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model8",
+              "version": 2,
+              "text": "import { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model6",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model8",
+              "version": 3,
+              "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model6",
+              "version": 3,
+              "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model8",
+              "version": 4,
+              "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model6",
+              "version": 3,
+              "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model8",
+              "version": 4,
+              "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ]
+        ],
+        "pluginKeys": [
+          "nonce",
+          "vscodeVersion",
+          "events",
+          "current",
+          "frontend",
+          "reportPath"
+        ]
+      },
+      "bob": {
+        "nativeKeys": [
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model5",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model7",
+              "version": 2,
+              "text": "import { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model5",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model7",
+              "version": 2,
+              "text": "import { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model5",
+              "version": 2,
+              "text": "export function qRenameCurrent_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model7",
+              "version": 3,
+              "text": "// R01_PEER_41620d939ee2_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } from \"./qa-r01-41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": true
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model5",
+              "version": 3,
+              "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model7",
+              "version": 4,
+              "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ],
+          [
+            {
+              "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-definition.ts",
+              "modelId": "$model5",
+              "version": 3,
+              "text": "export function qRenameRaced_41620d939ee2(value: number): number {\n  return value + 1;\n}\n",
+              "eol": "\n",
+              "dirty": false
+            },
+            {
+              "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+              "uri": "file:///workspace/repo/src/qa-r01-41620d939ee2-consumer.ts",
+              "modelId": "$model7",
+              "version": 4,
+              "text": "// R01_PEqRenameRaced_41620d939ee2PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_41620d939ee2 } qRenameRaced_41620d939ee2-definition\";\nexport const qRenameUse_41620d939ee2 = qRenameCurrent_41620d939ee2(41);\n",
+              "eol": "\n",
+              "dirty": false
+            }
+          ]
+        ],
+        "pluginKeys": [
+          "nonce",
+          "vscodeVersion",
+          "events",
+          "current",
+          "frontend",
+          "reportPath"
+        ]
+      }
+    }
+  },
+  {
+    "name": "r01-before-release.json",
+    "keys": [
+      "gate",
+      "peerCommit",
+      "peer",
+      "selectedAfterPeer",
+      "intended",
+      "counterfactual",
+      "calculationBoundary"
+    ],
+    "selectedAfterPeer": [
+      {
+        "range": {
+          "startLineNumber": 1,
+          "startColumn": 10,
+          "endLineNumber": 1,
+          "endColumn": 37
+        },
+        "selected": "ER_41620d939ee2_PPPPPPPPPPP"
+      },
+      {
+        "range": {
+          "startLineNumber": 2,
+          "startColumn": 40,
+          "endLineNumber": 2,
+          "endColumn": 67
+        },
+        "selected": "from \"./qa-r01-41620d939ee2"
+      }
+    ]
+  },
+  {
+    "name": "r01-provider-before.json",
+    "keys": [
+      "installed",
+      "extension",
+      "runtime",
+      "processes",
+      "attributionLimit"
+    ],
+    "provider": {
+      "installed": [
+        {
+          "directory": "canvas-ide.source-collaboration-proof",
+          "id": "canvas-ide.source-collaboration-proof",
+          "version": "0.1.0",
+          "packageSha256": "3e31bdeff4a42832eb093340ed3c7b1cc622dcfb2a9697d3bba7660d6762d319"
+        },
+        {
+          "directory": "canvas-ide.workspace-routing-proof",
+          "id": "canvas-ide.workspace-routing-proof",
+          "version": "0.1.0",
+          "packageSha256": "c146b547f6c4f9f5817998f03d74f7a9d83f784b89c0ea74aca5ceaada25a7b4"
+        },
+        {
+          "directory": "vscode.typescript",
+          "id": "vscode.typescript",
+          "version": "1.108.2",
+          "packageSha256": "e9c5b52a2d4e3999ad815de568d8b4855c30147ab8b5617f4b2353f4991ac92c"
+        },
+        {
+          "directory": "vscode.typescript-language-features",
+          "id": "vscode.typescript-language-features",
+          "version": "1.108.2",
+          "packageSha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c"
+        }
+      ],
+      "extension": {
+        "id": "vscode.typescript-language-features",
+        "version": "1.108.2",
+        "path": "/opt/canvas/plugins/vscode.typescript-language-features",
+        "packageSha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c",
+        "main": "/opt/canvas/plugins/vscode.typescript-language-features/dist/extension.js",
+        "mainSha256": "841dea583bc1d1ffc0d9e2cf86fc6efede570f332d4872ddf7ba645614e880f0"
+      },
+      "runtime": {
+        "version": "5.9.3",
+        "packageSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+        "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js",
+        "scriptSha256": "e3ccfeec65ec5c470b8ffc5611878a31182650c7e8a062c38a719f83b523edcb"
+      },
+      "processes": [
+        {
+          "pid": 100,
+          "parentPid": 64,
+          "startTicks": "4281715",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 101,
+          "parentPid": 64,
+          "startTicks": "4281716",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 127,
+          "parentPid": 79,
+          "startTicks": "4281819",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 128,
+          "parentPid": 79,
+          "startTicks": "4281821",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        }
+      ],
+      "attributionLimit": "Actual installed curated extension/runtime and TS processes; native rename registration does not expose provider handle/ID in this gate."
+    }
+  },
+  {
+    "name": "r01-positive-provider.json",
+    "keys": [
+      "installed",
+      "extension",
+      "runtime",
+      "processes",
+      "attributionLimit",
+      "inventory",
+      "buildContext",
+      "imageId"
+    ],
+    "provider": {
+      "installed": [
+        {
+          "directory": "canvas-ide.source-collaboration-proof",
+          "id": "canvas-ide.source-collaboration-proof",
+          "version": "0.1.0",
+          "packageSha256": "3e31bdeff4a42832eb093340ed3c7b1cc622dcfb2a9697d3bba7660d6762d319"
+        },
+        {
+          "directory": "canvas-ide.workspace-routing-proof",
+          "id": "canvas-ide.workspace-routing-proof",
+          "version": "0.1.0",
+          "packageSha256": "c146b547f6c4f9f5817998f03d74f7a9d83f784b89c0ea74aca5ceaada25a7b4"
+        },
+        {
+          "directory": "vscode.typescript",
+          "id": "vscode.typescript",
+          "version": "1.108.2",
+          "packageSha256": "e9c5b52a2d4e3999ad815de568d8b4855c30147ab8b5617f4b2353f4991ac92c"
+        },
+        {
+          "directory": "vscode.typescript-language-features",
+          "id": "vscode.typescript-language-features",
+          "version": "1.108.2",
+          "packageSha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c"
+        }
+      ],
+      "extension": {
+        "id": "vscode.typescript-language-features",
+        "version": "1.108.2",
+        "path": "/opt/canvas/plugins/vscode.typescript-language-features",
+        "packageSha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c",
+        "main": "/opt/canvas/plugins/vscode.typescript-language-features/dist/extension.js",
+        "mainSha256": "841dea583bc1d1ffc0d9e2cf86fc6efede570f332d4872ddf7ba645614e880f0"
+      },
+      "runtime": {
+        "version": "5.9.3",
+        "packageSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+        "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js",
+        "scriptSha256": "e3ccfeec65ec5c470b8ffc5611878a31182650c7e8a062c38a719f83b523edcb"
+      },
+      "processes": [
+        {
+          "pid": 100,
+          "parentPid": 64,
+          "startTicks": "4281715",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 101,
+          "parentPid": 64,
+          "startTicks": "4281716",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 127,
+          "parentPid": 79,
+          "startTicks": "4281819",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        },
+        {
+          "pid": 128,
+          "parentPid": 79,
+          "startTicks": "4281821",
+          "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+        }
+      ],
+      "attributionLimit": "Actual installed curated extension/runtime and TS processes; native rename registration does not expose provider handle/ID in this gate.",
+      "buildContext": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+      "imageId": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf"
+    }
+  },
+  {
+    "name": "failure-alice-native.json",
+    "keys": [
+      "enabled",
+      "initialized",
+      "online",
+      "scope",
+      "role",
+      "revision",
+      "pending",
+      "draft",
+      "fault",
+      "files",
+      "models",
+      "runtimeIdentity",
+      "events",
+      "publication",
+      "proofControls"
+    ]
+  },
+  {
+    "name": "failure-final-consistency.json",
+    "keys": [
+      "revision",
+      "manifestHash",
+      "projection",
+      "db",
+      "files"
+    ]
+  }
+]

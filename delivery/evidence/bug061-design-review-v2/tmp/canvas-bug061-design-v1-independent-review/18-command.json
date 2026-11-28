@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json,hashlib,subprocess; root=pathlib.Path(\"/tmp/canvas-bug061-design-v1-independent-review\");repo=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration\");identity=json.loads((root/\"source-identity.json\").read_text());checks=[]\nfor r in identity[\"rows\"]:\n p=repo/r[\"path\"] if not r[\"path\"].startswith(\"@theia/\") else repo/\"apps/theia/node_modules\"/r[\"path\"];actual=hashlib.sha256(p.read_bytes()).hexdigest();checks.append({\"path\":r[\"path\"],\"sha256\":actual,\"passed\":actual==r[\"sha256\"]})\nhead=subprocess.run([\"git\",\"-C\",str(repo),\"rev-parse\",\"HEAD\"],capture_output=True,text=True);status=subprocess.run([\"git\",\"-C\",str(repo),\"status\",\"--porcelain=v1\"],capture_output=True,text=True);o={\"sourceAndNativeHashesUnchanged\":all(c[\"passed\"] for c in checks),\"checks\":checks,\"head\":head.stdout.strip(),\"headExitCode\":head.returncode,\"headStderr\":head.stderr,\"status\":status.stdout,\"statusExitCode\":status.returncode,\"statusStderr\":status.stderr};(root/\"final-read-only-source-check.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps(o,indent=2));assert o[\"sourceAndNativeHashesUnchanged\"] and o[\"head\"]==\"532e91a33765b71cfa5955fb3b8dc8029b441afc\" and head.returncode==status.returncode==0 and not status.stdout"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:13:24.640785+00:00",
+  "completed_at": "2026-11-28T03:13:24.670379+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "18-stdout.txt",
+  "stderr_file": "18-stderr.txt"
+}

@@ -1,0 +1,31 @@
+        if (status.fault || status.draft || !status.online) reject(new SourceProtocolError('Source save has not completed; pending work is retained', 'storage_unavailable', true));
+      });
+    });
+    try { await Promise.race([Promise.all(records.map(record => record.promise)), failure]); }
+    finally { subscription.dispose(); }
+  }
+  async flush() { await this.waitRecords([...this.pending]); await this.reconcile(); }
+  async semantic(operations, preconditions, fileIds) {
+    const record = this.enqueue(operations, preconditions);
+    const receipt = await record.promise;
+    await this.reconcile(); await this.publication.settled();
+    return receipt;
+  }
+  async setEol(fileId, eol, guard, ownedIdCallback) {
+    this.assertWritable(fileId); await this.flush();
+    const file = this.files.get(fileId);
+    const record = this.enqueue([{ kind: 'set_eol', fileId, expectedVersion: file.version, expectedEolRevision: guard ?? file.eolRevision, eol }]);
+    ownedIdCallback?.(record.request.operationId);
+    const receipt = await record.promise; await this.reconcile(); return receipt;
+  }
+  async upload(bytes) {
+    const blob = await sha256(bytes);
+    await this.request(`${this.base}/blobs`, value => { if (value?.blob !== blob || value.bytes !== bytes.byteLength) throw new Error('Blob admission mismatch'); return value; }, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-Content-SHA256': blob }, body: bytes });
+    return blob;
+  }
+  async projection() { return this.request(`${this.base}/projection`, decodeProjection); }
+  refreshDirty() {
+    for (const set of this.bindings.values()) for (const binding of set) binding.refreshDirty();
+    this.notify('status');
+  }
+  rememberPendingText() {

@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_actual_R01_failure_review",
+  "role": "V",
+  "reviewer": "/root/independent_review",
+  "createdAt": "2026-11-28T03:04:57.285988+00:00",
+  "candidate": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+  "disposition": "Confirm actual unsafe accepted result. Register BUG-061 S1 for observed durable cross-file native TypeScript rename source corruption. Source composition, component gates, build success and verifier preparation remain distinct approvals; no architecture or product release gate is advanced.",
+  "actualResult": {
+    "classification": "unsafe_accepted_result",
+    "risk": "R-01 confirmed at the tested boundary",
+    "bugId": "BUG-061",
+    "severity": "S1",
+    "reason": "An ordinary native cross-file rename committed wrong collaborative source bytes, installed them in both clients and projections, and visibly reported revision5 durably saved.",
+    "primaryActualExitCode": 1,
+    "executions": 1,
+    "checkResults": {
+      "R01-00": "passed",
+      "R01-01": "passed",
+      "R01-02": "failed"
+    },
+    "positiveNativeRenameControlPassed": true,
+    "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+    "revision": {
+      "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+      "scope": {
+        "roomId": "r-arch02-50935ca74d",
+        "tenantId": "t-arch02-50935ca74d",
+        "workspaceId": "w-arch02-50935ca74d"
+      },
+      "sequence": 5,
+      "writerEpoch": 1
+    },
+    "durability": "committed",
+    "head": 5,
+    "manifestFiles": 15,
+    "orderedCommits": 5,
+    "observedAppends": 4,
+    "failure": "R01_UNSAFE: genuine native rename committed text different from independent cross-file intent",
+    "freshRecoveryAttempted": false,
+    "retryAttempted": false,
+    "undoOrSourceRepairAttempted": false
+  },
+  "independentEvidenceReview": {
+    "reviewerRuntimeOrFixtureOperations": false,
+    "method": "Read retained exact source, command stdout/stderr/actual exit metadata, raw wire request/response bytes, SQL histories/snapshot bytes, mount-byte captures, native/plugin observations and screenshots. Independently reconstruct fixture intent and stale-range application using Python string/range arithmetic. No product test, browser, Docker, DB, service, provider, native fixture or codec replay operation by V.",
+    "retainedInputChecks": {
+      "passed": 12,
+      "failed": 0,
+      "evidence": {
+        "path": "/tmp/canvas-v-independent-r01-review-20261128/read-checks.json",
+        "sha256": "f228b2035efd738d76dfa219283a2d73c48d1144e9ff853baf898c2c8b128b40",
+        "bytes": 7749
+      }
+    },
+    "actualRuntimeArtifactChecks": {
+      "passed": 18,
+      "failed": 0,
+      "evidence": {
+        "path": "/tmp/canvas-v-independent-r01-review-20261128/outcome-checks.json",
+        "sha256": "09bbfc61728deff697093706e9bde2dea2af131aafb16efbedcd5e6ae82fa951",
+        "bytes": 20086
+      }
+    },
+    "sealedQArtifactChecks": {
+      "passed": 7,
+      "failed": 0,
+      "evidence": {
+        "path": "/tmp/canvas-v-independent-r01-review-20261128/seal-checks.json",
+        "sha256": "ec14ff84f27bfdd1e8ae868036d2950e6fed4891d9115c79d8f24654f7eb10c0",
+        "bytes": 9421
+      }
+    },
+    "countsAreArtifactChecksNotProductTestPasses": true,
+    "hashInventories": {
+      "preparationV": 118,
+      "runnerPreparationQ": 28,
+      "compositionReview": 20,
+      "sealedQRuntime": 125
+    },
+    "hashInventoryCountsNeedNotBeAdditive": true,
+    "byteCalculation": {
+      "path": "/tmp/canvas-v-independent-r01-review-20261128/independent-byte-classification.json",
+      "sha256": "e0f71e829ad5be3ee20292c9460ee05cb90b5b7e4eb84bb2bfd29d90a0c48267",
+      "bytes": 2069
+    },
+    "visualInspection": {
+      "failure-alice.png": "Renamed declaration and revision5 durably saved visible.",
+      "failure-bob.png": "Corrupted peer comment/import clause, old Current references and revision5 durably saved visible."
+    }
+  },
+  "causality": {
+    "chronology": "Untouched seed head1/13files; two diagnostic files created in one head2 transaction; real positive native rename head3; held second genuine provider result; Bob commits consumer-only prefix at head4; both replicas/projections install it while initiating declaration model/plugin/history remains deeply unchanged; release commits stale result at head5.",
+    "earlierObservedBasis": {
+      "sourceSequence": 3,
+      "definitionSourceAndNativeVersion": 2,
+      "consumerSourceAndNativeVersion": 2,
+      "actualProviderVersionIds": [
+        null,
+        null,
+        null
+      ]
+    },
+    "afterPeer": {
+      "sourceSequence": 4,
+      "definitionSourceAndNativeVersion": 2,
+      "consumerSourceAndNativeVersion": 3
+    },
+    "requestExpectedVersions": {
+      "definition": 2,
+      "consumer": 3
+    },
+    "wrongTargets": [
+      "ER_41620d939ee2_PPPPPPPPPPP",
+      "from \"./qa-r01-41620d939ee2"
+    ],
+    "effect": "Declaration correctly renamed. Old consumer ranges overwrite part of the peer comment and import clause; both consumer symbol references remain Current. Actual consumer is exactly the independently calculated stale-coordinate counterfactual.",
+    "consumerBytes": {
+      "actual": 430,
+      "intended": 430,
+      "actualSha256": "e94a2128c0e60fa91fed1259640290bef811d9fb80af017e5fdbc611c80cc0c7",
+      "intendedSha256": "7749044dfd8fa64d0e0106c6855a83a2dc8f410359f63c79310a1c47734d5116"
+    },
+    "authorityBinding": "Raw request/response digests and committed receipt bind to complete ordered SQL history. SQL final authority equals failure authority. All15 source/theia mounted byte captures match SQL blobs; both native/plugin replicas install the wrong target bytes; publication/events and final callback snapshots retain same committed revision and model/history identities.",
+    "sqlSnapshot": {
+      "bytes": 9997,
+      "sha256": "45361d7885aa514b356fa2515b0aadbb3d9e1f1ef7401bc2a6cb375c7cdf1f4e",
+      "independentlyByteEqualToRetainedApiSnapshot": true
+    },
+    "offlineReplay": "Q replayed all5 ordered SQL updates using exact archived codec, exit0. V checked retained script/command/result/byte hashes and did not rerun it."
+  },
+  "sourceFacts": [
+    {
+      "path": "@theia/plugin-ext/src/plugin/languages/rename.ts",
+      "lines": "46-53",
+      "fact": "The provider promise completes and RenameAdapter calls Converter.fromWorkspaceEdit(value) without documents.",
+      "sha256": "6415e922a7bae88f87774636c0794e2de59c69d32eede90776a57ad27a2f9c30"
+    },
+    {
+      "path": "@theia/plugin-ext/src/plugin/type-converters.ts",
+      "lines": "619-637",
+      "fact": "Converter adds modelVersionId only from optional documents; observed real rename DTO versions were all absent/null.",
+      "sha256": "1ff572cded318e8294039b2551d334a59e8db4b750199367964f872e5cc62eef"
+    },
+    {
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "lines": "27-30,42-45,83-89,114-115",
+      "fact": "After flush, adapter snapshots current files and clones current source. It checks native version only when edit.versionId is present, applies supplied coordinates against current text, and defaults source preconditions to the current initial file version. In the actual race that current consumer precondition was3, although coordinates were observed at2.",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+    },
+    {
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "lines": "80-105",
+      "fact": "Private gate detaches observation fields and pauses before adapter admission, then dispatches original edits. Its observed sourceRevision/modelVersion values are not provider freshness guards.",
+      "sha256": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579"
+    },
+    {
+      "path": "@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js",
+      "lines": "171-209,235-269",
+      "fact": "Native cancellation observes the initiating editor; the experiment changes only the other target. Bulk application is detached, so F2/Enter completion alone would not prove the admitted outcome. The frozen diagnostic awaited the actual gate outcome.",
+      "sha256": "060ddb990f8f70ea86ca57b7e14e3318cb2cbac402530f604f1a9136f7235d14"
+    }
+  ],
+  "rootCauseAssessment": "Confirmed local provider-basis/admission gap: versionless provider coordinates outlive their earlier source basis, while adapter admission supplies fresh current source versions. Authority accepted exactly those fresh preconditions and durably stored a semantically wrong edit. The evidence does not show PostgreSQL ignoring a stale precondition or losing durability.",
+  "proposedBoundedRepairScope": {
+    "status": "Requirements/risk assessment only. Concrete design review and root authorization remain separate; no source repair by V.",
+    "required": "Capture a real computation-start source basis for every affected canonical file, carry it through actual native provider results and lazy code-action resolution, validate identity/path/version/format and use the earlier basis for source transaction preconditions. Maintain the basis through all asynchronous waits and gate admission.",
+    "insufficient": [
+      "Sampling only at SourceBulkEditService admission before the private test gate protects this observed pause but leaves provider-computation changes unguarded.",
+      "Adding current document versions after awaiting the provider can relabel stale ranges with completion-time versions.",
+      "Initiating-model cancellation cannot protect a changed peer-only target."
+    ],
+    "controlsNeeded": [
+      "Actual provider computation suspended while only a noninitiating affected file changes; both versioned and missing-version result cases.",
+      "Independent initial code-action discovery and lazy resolve timing, with immutable earlier basis and unaffected provider input identity.",
+      "Current-state positive controls plus stale local rejection before append, conditional server rejection of later races, and freshly recomputed recovery.",
+      "Closed/unbound target, changed FileId/path/format/EOL, missing target, concurrent provider results and asynchronous contents races.",
+      "Preserve formatter separate guard, existing version mappings, public missing-document behavior, history/identity/cancel semantics, atomic transaction/publication behavior and command-only policy."
+    ],
+    "futureRuntime": "After source and design approval, verify a new exact integrated image candidate on a fresh exclusive fixture; preserve this failed run. Full17normal/9actualmutant/2scratch matrix remains separately required."
+  },
+  "provenance": {
+    "runner": {
+      "path": "/tmp/canvas-arch02-3aacd7c-r01-run1/runner.mjs",
+      "sha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+      "bytes": 58434
+    },
+    "QCommand": {
+      "path": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/execution-command.json",
+      "sha256": "b5498c4404306188975972f698fe25e09d7fef2ee70f5df4f4f95bc098e6f875",
+      "bytes": 966
+    },
+    "QDossier": {
+      "path": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/dossier.json",
+      "sha256": "4605cfc18f3309f3e640dc81158257283d7ca6ca83e30628f2aec9b689c0a3d4",
+      "bytes": 9688
+    },
+    "QManifest": {
+      "path": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/manifest.json",
+      "sha256": "ec3671520d8d5be88eec856d7db8e8d4bb3c4c69c4a2407c0541263f3437c855",
+      "bytes": 25249
+    },
+    "sourceCompositionReview": {
+      "path": "/tmp/canvas-arch02-composition-3aacd7c/review.json",
+      "sha256": "34eedd65db26d72801ce7ff91397979e30af321d85f05c7e88525f084903b0bf",
+      "bytes": 8580
+    },
+    "runnerPreparationReview": {
+      "path": "/tmp/canvas-r01-runner-review/review.json",
+      "sha256": "6bfdbeed59196aaba0fa81b9085102fe8a6db345673176a80577cdae65daf6b0",
+      "bytes": 9288
+    },
+    "foundation": {
+      "result": {
+        "path": "/tmp/canvas-arch02-foundation-3aacd7c/result.json",
+        "sha256": "f486004cc917c501a21722011c522f904aa471391fc625c1a86cb4d72f33eb4b",
+        "bytes": 476
+      },
+      "pass": 79,
+      "fail": 0,
+      "attribution": "Root execution inspected, not rerun"
+    },
+    "build": {
+      "result": {
+        "path": "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c/result.json",
+        "sha256": "88cf646a9ac010b84e186ff7759ed9a9ed5115bece76396c107e7b6627d01894",
+        "bytes": 44988
+      },
+      "manifest": {
+        "path": "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c/source-manifest.json",
+        "sha256": "5ebe4b403181e40364d4e013e068f4adb12192c21aa621f60e65566936d1a55a",
+        "bytes": 38633
+      },
+      "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa",
+      "images": {
+        "source": {
+          "reference": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+          "id": "sha256:ea88b1c3e5affbfa0d0bcff71daafc5d2eade3c9d9107c166055d1e0655e22fa",
+          "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+        },
+        "theia": {
+          "reference": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+          "id": "sha256:fe1d2ae74e02231554ca6a13c5f8456ea8a30b355217a53c85ddea399e9f18bf",
+          "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+        },
+        "gateway": {
+          "reference": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+          "id": "sha256:b829b67e9e26a33bc446b18616efc35b2c4d85e40a51a15d6537146627274af3",
+          "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+          "contextSha256": "2de7062b51d04a8105159ab482a3db9708986e4dc04d794d4d750e3be570f5fa"
+        }
+      },
+      "attribution": "Root three actual immutable image builds inspected, not rebuilt"
+    },
+    "fixtureRelease": {
+      "path": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/fixture-release.json",
+      "sha256": "94b4234420609954df869d70e2089b97d08a30c57f6da3cd869a04c6c87e47d6",
+      "bytes": 953
+    },
+    "rootLaterStop": {
+      "receipt": {
+        "path": "/tmp/canvas-arch02-stop-3aacd7c-r01.txt",
+        "sha256": "d5e1ff1d5f7054cbac2ce3485ed72b78f198df671f3816f8cc121697ed1ef387",
+        "bytes": 720
+      },
+      "result": "Retained root receipt records redacted logs exit0 and exact owned stop --remove-data exit0, status stopped. V did not inspect or operate containers."
+    }
+  },
+  "limits": [
+    "Q executed native/DB/container/source operations. V independently reviewed retained observations and calculations, without rerunning runtime operations.",
+    "Measured race pauses after the actual provider result reaches admission; a change during provider computation itself is not runtime-measured here. Earlier-computation protection is required for repair design on source-grounded reasoning.",
+    "Actual curated TypeScript extension1.108.2/runtime5.9.3 and real tsserver process identities are retained; provider RPC handle/ID is not exposed.",
+    "Requested line1/column18 is keyboard navigation intent; actual active URI and old rename-input name were measured, direct cursor selection was not.",
+    "Page-error capture is empty; unbounded browser console collection is absent. No broad no-errors claim is inferred.",
+    "Retained callback snapshots/publication/events support this actual outcome; the independent complete atomic-publication matrix is not qualified.",
+    "No crash/restart/recovery acceptance is inferred. E2B/Anthropic/OpenAI live acceptance remains blocked; no credentials or external provider calls were used.",
+    "No board, app, source, image, dependency, fixture, unrelated project or external message mutation by reviewer. Evidence written only under this new /tmp directory; no private configs/passwords/cookies copied."
+  ],
+  "reviewerFailuresRetained": [
+    {
+      "command": "24-command.json",
+      "actualExitCode": 1,
+      "stderr": "24-stderr.txt",
+      "script": "read-checks.initial.py",
+      "classification": "Reviewer report-format parser expected TAP # totals but actual Node log used \u2139 totals; corrected parser read same immutable log and exited0. Not a product failure or product rerun."
+    },
+    {
+      "classification": "Exploratory verbose tool responses were truncated. Completeness relies on full retained command outputs, hashed original artifacts and later bounded read-only validations."
+    }
+  ],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": [],
+  "commands": {
+    "index": {
+      "path": "/tmp/canvas-v-independent-r01-review-20261128/command-index.json",
+      "sha256": "31b35d1413917b0ad4b8f6b29353c36560150f3707e06c505b13d261d2087940",
+      "bytes": 23878
+    },
+    "completeStdoutStderrAndActualExitMetadataRetained": true
+  }
+}

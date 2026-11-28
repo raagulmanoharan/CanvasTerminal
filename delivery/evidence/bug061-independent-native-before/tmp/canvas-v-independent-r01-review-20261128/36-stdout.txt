@@ -1,0 +1,44 @@
+execution-command.json
+{
+  "schemaVersion": 1,
+  "command": [
+    "node",
+    "/tmp/canvas-arch02-independent-R01.mjs",
+    "--execute",
+    "--stage",
+    "risk",
+    "--repo",
+    "/workspace/canvas-ide-integration",
+    "--runtime",
+    "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime",
+    "--commit",
+    "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+    "--state",
+    "/workspace/canvas-ide-integration/.local/arch02-3aacd7c-r01/state.json",
+    "--run-id",
+    "arch02-50935ca74d",
+    "--build-dir",
+    "/workspace/canvas-ide-integration/.local/arch02-build-3aacd7c",
+    "--out",
+    "/tmp/canvas-arch02-3aacd7c-r01-run1"
+  ],
+  "cwd": "/workspace/canvas-ide-integration",
+  "startedAt": "2026-11-28T02:55:45.691523+00:00",
+  "runnerSha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+  "stdout": "execution.stdout",
+  "stderr": "execution.stderr",
+  "exitCode": 1,
+  "pid": 243860,
+  "finishedAt": "2026-11-28T02:56:25.011669+00:00"
+}
+
+execution.stdout
+START R01-00 Exact integrated artifacts and owned private topology
+PASS R01-00
+START R01-01 Two native browser identities and independent byte fixtures
+PASS R01-01
+START R01-02 Genuine TypeScript cross-file rename with exact peer installation
+{"result":"failed","riskDisposition":"unsafe_accepted_result","report":"/tmp/canvas-arch02-3aacd7c-r01-run1/report.json","architectureProofsVerified":[],"normalGroupsQualified":[],"mutantsQualified":[],"scratchQualified":[]}
+
+execution.stderr
+

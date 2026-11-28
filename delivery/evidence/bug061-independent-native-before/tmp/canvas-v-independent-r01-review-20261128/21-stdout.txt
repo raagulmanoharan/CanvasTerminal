@@ -1,0 +1,51 @@
+    }
+}
+
+export namespace SignatureHelp {
+
+    export function from(id: number, help: types.SignatureHelp): model.SignatureHelp {
+        return {
+            id,
+            activeSignature: help.activeSignature,
+            activeParameter: help.activeParameter,
+            signatures: help.signatures && help.signatures.map(SignatureInformation.from)
+        };
+    }
+
+    export function to(help: model.SignatureHelp): types.SignatureHelp {
+        return {
+            activeSignature: help.activeSignature,
+            activeParameter: help.activeParameter,
+            signatures: help.signatures && help.signatures.map(SignatureInformation.to)
+        };
+    }
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function fromWorkspaceEdit(value: theia.WorkspaceEdit, documents?: any): WorkspaceEditDto {
+    const result: WorkspaceEditDto = {
+        edits: []
+    };
+    for (const entry of (value as types.WorkspaceEdit)._allEntries()) {
+        if (entry?._type === types.FileEditType.Text) {
+            const doc = documents ? documents.getDocument(entry.uri.toString()) : undefined;
+            const workspaceTextEditDto: WorkspaceTextEditDto = {
+                resource: entry.uri,
+                modelVersionId: doc?.document.version,
+                textEdit: fromTextEdit(entry.edit),
+                metadata: entry.metadata
+            };
+            result.edits.push(workspaceTextEditDto);
+        } else if (entry?._type === types.FileEditType.Snippet) {
+            const doc = documents ? documents.getDocument(entry.uri.toString()) : undefined;
+            const workspaceTextEditDto: WorkspaceTextEditDto = {
+                resource: entry.uri,
+                modelVersionId: doc?.document.version,
+                textEdit: fromSnippetTextEdit(entry.edit),
+                metadata: entry.metadata
+            };
+            result.edits.push(workspaceTextEditDto);
+        } else if (entry?._type === types.FileEditType.File) {
+            const workspaceFileEditDto: WorkspaceFileEditDto = {
+                oldResource: entry.from,
+                newResource: entry.to,

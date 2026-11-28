@@ -28,8 +28,8 @@ let activeServer;
   const base = `http://127.0.0.1:${server.address().port}`;
   const source = await (await fetch(base + '/api/board')).text();
   const data = JSON.parse(source);
-  const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot; explicit mock cases for outages, empty/populated bug registers, and untrusted text. No IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
-  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot. Includes actual insecure HTTP origin tracker.test mapped to loopback; explicit mock cases for outages, empty/populated bug registers, sprint value reviews and untrusted text. No TLS, remote hosting or IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
+  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--no-proxy-server', '--host-resolver-rules=MAP tracker.test 127.0.0.1'] });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   page.on('pageerror', error => report.pageErrors.push(error.message));
@@ -115,6 +115,32 @@ let activeServer;
     assert.equal(await page.locator('#search').evaluate(element => element === document.activeElement), true);
     check('Gate details and sprint-to-board navigation');
 
+    const valueReviewFixture = structuredClone(data);
+    valueReviewFixture.gates[0].valueReview = {
+      decision: 'stop', actor: 'V', commit: 'a'.repeat(40),
+      answers: {
+        collaboration: { verdict: 'unproven', reason: 'Explicit fixture: collaboration needs user evidence.', evidenceIds: [] },
+        ux: { verdict: 'not_convincing', reason: 'Explicit fixture: workflow is too difficult.', evidenceIds: [] },
+        multiplayer: { verdict: 'convincing', reason: 'Explicit display fixture only, not a real review.', evidenceIds: [] },
+      },
+    };
+    await page.route('**/api/board', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(valueReviewFixture) }));
+    await page.click('#refresh');
+    await page.locator('#refresh:not([disabled])').waitFor();
+    await page.click('[data-view="gates"]');
+    await page.locator('.gate-card').first().click();
+    for (const question of ['Is this going to be a truly helpful tool for collaboration?', 'Is UX easy enough for people to use over Cursor or VSCode?', 'Is it truly enabling multiplayer development?']) await page.getByRole('heading', { name: question, exact: true }).waitFor({ state: 'visible' });
+    const valueText = await page.locator('#detail-content').innerText();
+    for (const content of ['Stop', 'Verdict: Unproven', 'Verdict: Not Convincing', 'Verdict: Convincing', 'Explicit fixture: workflow is too difficult.', 'a'.repeat(40)]) assert.ok(valueText.includes(content), content);
+    await page.keyboard.press('Escape');
+    await page.unroute('**/api/board');
+    await page.click('#refresh');
+    await page.locator('#refresh:not([disabled])').waitFor();
+    await page.locator('.gate-card').first().click();
+    if (!data.gates[0].valueReview) await page.getByText('Not reviewed; technical checks alone do not qualify this sprint.', { exact: true }).waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
+    check('Read-only sprint value review shows all questions, verdicts, reasons and pending state');
+
     await page.click('[data-view="register"]');
     if (!data.bugs.length) await page.getByText('No observed bugs logged', { exact: true }).waitFor({ state: 'visible' });
     assert.equal(await page.locator('#risk-list .register-card').count(), data.risks.length);
@@ -193,6 +219,34 @@ let activeServer;
     await mobilePage.keyboard.press('Escape');
     check('320px viewport has no page overflow; kanban scroll and details remain available');
     await mobile.close();
+
+    const insecureContext = await browser.newContext();
+    const insecurePage = await insecureContext.newPage();
+    insecurePage.on('pageerror', error => report.pageErrors.push(error.message));
+    await insecurePage.goto(base.replace('127.0.0.1', 'tracker.test'), { waitUntil: 'networkidle' });
+    await insecurePage.locator('#loaded-content').waitFor({ state: 'visible' });
+    const insecureEnvironment = await insecurePage.evaluate(() => ({ secureContext: isSecureContext, subtleAvailable: typeof globalThis.crypto?.subtle?.digest === 'function' }));
+    assert.deepEqual(insecureEnvironment, { secureContext: false, subtleAvailable: false });
+    assert.equal(await insecurePage.locator('.delivery-card').count(), data.cards.length);
+    assert.ok((await insecurePage.locator('#snapshot-attribution').innerText()).includes('SHA-256 unavailable in this browser context'));
+    assert.ok((await insecurePage.locator('#snapshot-attribution').innerText()).includes('local canonical file'));
+    assert.equal(await insecurePage.locator('#snapshot-attribution a').count(), 0);
+    await insecurePage.evaluate(() => { window.__originalLocalCard = document.querySelector('.delivery-card'); });
+    await insecurePage.click('#refresh');
+    await insecurePage.locator('#refresh:not([disabled])').waitFor();
+    assert.equal(await insecurePage.evaluate(() => window.__originalLocalCard === document.querySelector('.delivery-card')), true);
+    await insecurePage.route('**/api/board', route => route.fulfill({ status: 503, body: 'Explicit insecure-origin outage fixture' }));
+    await insecurePage.click('#refresh');
+    await insecurePage.locator('#load-error').waitFor({ state: 'visible' });
+    assert.ok((await insecurePage.locator('#load-error').innerText()).includes('last loaded record remains visible'));
+    assert.equal(await insecurePage.locator('.delivery-card').count(), data.cards.length);
+    await insecurePage.unroute('**/api/board');
+    await insecurePage.click('#refresh');
+    await insecurePage.locator('#refresh:not([disabled])').waitFor();
+    assert.equal(await insecurePage.locator('#load-error').isVisible(), false);
+    report.insecureHttp = { ...insecureEnvironment, transport: 'tracker.test HTTP mapped to loopback; real insecure browser context' };
+    await insecureContext.close();
+    check('BUG-063 actual non-localhost HTTP loads without SubtleCrypto and preserves refresh/error semantics');
 
     assert.equal(report.pageErrors.length, 0, report.pageErrors.join('\n'));
     check('No uncaught browser application errors');

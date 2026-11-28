@@ -1,0 +1,67 @@
+{
+  "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+  "request": {
+    "principal": "alice",
+    "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+    "digest": "1a7bddf554e6745e9165bf842fa7ecc2b21f7c2cd6aa49380571f3bc48788051",
+    "artifactPath": "source-append-request-3.json",
+    "kinds": [
+      "edit"
+    ],
+    "fileIds": [
+      "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+      "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+    ],
+    "at": 1795834578808
+  },
+  "wire": {
+    "schemaVersion": 2,
+    "scope": {
+      "tenantId": "t-arch02-50935ca74d",
+      "roomId": "r-arch02-50935ca74d",
+      "workspaceId": "w-arch02-50935ca74d"
+    },
+    "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+    "operations": [
+      {
+        "kind": "edit",
+        "fileIds": [
+          "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+          "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c"
+        ],
+        "update": "AQPa1Pv3AgDEv4mlggcas7aG5AwsGXFSZW5hbWVSYWNlZF80MTYyMGQ5MzllZTLEs7aG5AyfAbO2huQMoAEZcVJlbmFtZVJhY2VkXzQxNjIwZDkzOWVlMsTYv4neBiPYv4neBiQZcVJlbmFtZVJhY2VkXzQxNjIwZDkzOWVlMgOztobkDAGFARu/iaWCBwEAG9i/id4GAQkb"
+      }
+    ],
+    "preconditions": [
+      {
+        "fileId": "file-abbe9ab7-b361-4f56-9f79-a5b7ee9ec640",
+        "expectedVersion": 2
+      },
+      {
+        "fileId": "file-ccb4ebf9-a68c-4988-a503-0015dd8aec6c",
+        "expectedVersion": 3
+      }
+    ]
+  },
+  "response": {
+    "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+    "status": 200,
+    "sha256": "f5c314de4c5fd0a03f3bd761391e35c81a832c26abc42c0a72c7520a54c477de",
+    "artifactPath": "source-append-response-alice-3.json",
+    "ok": true,
+    "receipt": {
+      "operationId": "op-68c35fe4-9a74-4706-96c2-df21c0b4686e",
+      "revision": {
+        "id": "5194f873-b676-4568-9eb5-736b3e32aace",
+        "scope": {
+          "roomId": "r-arch02-50935ca74d",
+          "tenantId": "t-arch02-50935ca74d",
+          "workspaceId": "w-arch02-50935ca74d"
+        },
+        "sequence": 5,
+        "writerEpoch": 1
+      },
+      "durability": "committed"
+    }
+  }
+}

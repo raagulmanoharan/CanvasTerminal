@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-060",
+  "author": "I",
+  "increment": "version mappings",
+  "beforeCommit": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+  "candidateSourceUncommitted": true,
+  "repair": "Read the audited DocumentDataExt.document.version in Text/Snippet conversion, preserve DTO.modelVersionId as native versionId. Existing source preflight rejects stale versions before any upload/append; optional no-document/provider paths remain unversioned.",
+  "checks": {
+    "before": {
+      "command": "node --test --test-isolation=none packages/theia-source/test/public-workspace-version.test.mjs",
+      "passed": 4,
+      "failed": 7,
+      "exitCode": 1
+    },
+    "mappingAfter": {
+      "command": "node --test --test-isolation=none packages/theia-source/test/public-workspace-version.test.mjs packages/theia-source/test/public-workspace-eol.test.mjs",
+      "passed": 36,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "unchangedIndependentProbe": {
+      "path": "/tmp/canvas-workspace-version-review/version-probe-v2.mjs",
+      "sha256": "7762b7cade25c8d16daa4a9f42158120fdcb3194af7e875c706b12424b8ea948",
+      "dependencies": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules",
+      "before": {
+        "passed": 4,
+        "failed": 3,
+        "exitCode": 1
+      },
+      "after": {
+        "passed": 7,
+        "failed": 0,
+        "exitCode": 0
+      }
+    },
+    "packed": {
+      "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+      "passed": 121,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build --prefix apps/theia",
+      "exitCode": 0,
+      "yjs": [
+        "node_modules/yjs/dist/yjs.mjs"
+      ],
+      "monacoRoots": [
+        "node_modules/"
+      ]
+    },
+    "patches": {
+      "verified": 34,
+      "priorUnchanged": 30,
+      "changed": [
+        {
+          "package": "@theia/plugin-ext",
+          "path": "src/plugin/type-converters.ts",
+          "beforePinnedSha256": "6424444520668630ee8825e14ae27b7c5bf9e05283cd61e907c9d9c177a3365c",
+          "priorPatchedSha256": "7530cfe9092543777d05f115119b7ddb96b6320a3cc7b3709ba101cea25bfbb2",
+          "afterSha256": "1ff572cded318e8294039b2551d334a59e8db4b750199367964f872e5cc62eef"
+        },
+        {
+          "package": "@theia/plugin-ext",
+          "path": "src/main/browser/languages-main.ts",
+          "beforePinnedSha256": "6eb4744350ea8a26af0db02e926744818a28751d3e07e85de8ad020676cec302",
+          "priorPatchedSha256": null,
+          "afterSha256": "9247dbaa667def76180200014dc7bfc5cbd82334866774b3f26ad431c1ed9755"
+        },
+        {
+          "package": "@theia/plugin-ext",
+          "path": "lib/plugin/type-converters.js",
+          "beforePinnedSha256": "897c65ac70e4d50f26af4f947f8c886088ef27f6866e836117eff5d9b51fc871",
+          "priorPatchedSha256": "8c6a10d76aeb59c86469edcb0d4b446ffe2194bf6698cc17e3ad25b0761daa54",
+          "afterSha256": "b8121ba577e5e1edff18097b89c5b32349591bd37cfd67d8cc58c3c469120ada"
+        },
+        {
+          "package": "@theia/plugin-ext",
+          "path": "lib/main/browser/languages-main.js",
+          "beforePinnedSha256": "40ba7c6e40118925335227119769433ce7d73e660b8e1c3c164bdbd31ec9233b",
+          "priorPatchedSha256": null,
+          "afterSha256": "52c42e778ad00752d4f1d5ca0fb5b4703888a8a61f2047f5db78797d8b0b4ab4"
+        }
+      ]
+    }
+  },
+  "boundary": "Actual pinned public API/document manager/native conversions/ResourceEdit/source adapter and Yjs with controlled transport/native version/source-effect observers. No live source HTTP/database/browser or durable commit is exercised. Unchanged independent probe imports its preserved identical bulk adapter snapshot; no source adapter implementation changed here.",
+  "hashes": {
+    "test": "40d6ae8cfaab831f8e129e220b2096b0c2f1f0ec65aa47225279383acf0e3059",
+    "patchManifest": "4ee410e8d7ae834b6df010c84208e95fef99c49e3584229f133e739540598842",
+    "bulkUnchanged": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+    "packageLock": "a8566a537e01bc6897a626ad6c97bb76ef0d9c8d1cc0a8fde22fa5545bce55d3"
+  },
+  "artifacts": {
+    "BUG-060-before-review.json": "d1d008144ec62abdba658d072fcf8d072d374ba576b39f8d10d748bff64442e0",
+    "BUG-060-mapping-before.tap": "34121b3da24eed0320459602527fdc3e20a797670382832c435cd8f3b55513df",
+    "BUG-060-mapping-after.tap": "6a0d3e9a8dadeae9334cdb669b8d588558ef96a5e30eea12d10af728517c18a1",
+    "BUG-060-probe-before.json": "e42273a3d9a1d54910e92a2d27b8d573260fa5ae9c45635c148cafc543343ba1",
+    "BUG-060-probe-after-author.json": "8fd7d1618df80d22de86e8633183df506ceaef3880be676c78240d12e02001d3",
+    "BUG-060-mapping-packed.tap": "702f41a4403d25a44dcd9127415209fa8f5e7e1fb48d8061c80ed04049241d32",
+    "BUG-060-mapping-build.txt": "0075dc5526dd7e38393584ccc8e778d5eed2e7e5133b67d5b0678c96c731bf38",
+    "BUG-060-mapping-patches.json": "d3ce2599f3106d97fb22e751c3e766fe7950a1e44f6d17acff976b973e1575d5",
+    "BUG-060-before-sources.json": "1553308385a64a2a131315aee017d90549a0b50f1efcd1a965fcc929728aeb26"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-060",
+  "author": "I",
+  "increment": "private native admission observation",
+  "beforeCommit": "f173f2328ea0969596e01f6f37e7de1f411090cc",
+  "candidateSourceUncommitted": true,
+  "behavior": "A pause-only explicitly armed workspace-edit-admission gate observes actual single-file ResourceTextEdits after canonical routing/conversion immediately before the existing adapter. Payload is detached from request objects; original edits/options and original error/result are preserved. Structural/mixed/missing-file/unarmed/disabled paths delegate unchanged.",
+  "interface": {
+    "kind": "workspace-edit-admission",
+    "fileId": "required explicit nonempty FileId",
+    "mode": "pause only",
+    "stage": "SourceBulkEditService.before-source-admission",
+    "payload": [
+      "fileId",
+      "sourceRevision",
+      "modelId",
+      "modelVersion",
+      "edits[].uri",
+      "edits[].versionId (null if absent)",
+      "edits[].range (null if absent)",
+      "edits[].text (null if absent)",
+      "edits[].eol (only if present)"
+    ],
+    "outcome": "entry.outcome is {status:returned,isApplied,sourceRevision} or {status:rejected,code,message,sourceRevision}; actual adapter error is rethrown unchanged, leaving public applyEdit false behavior intact."
+  },
+  "checks": {
+    "focused": {
+      "command": "node --test --test-isolation=none packages/theia-source/test/workspace-admission-gate.test.mjs",
+      "passed": 15,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "packed": {
+      "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+      "passed": 136,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build --prefix apps/theia",
+      "exitCode": 0,
+      "yjs": [
+        "node_modules/yjs/dist/yjs.mjs"
+      ],
+      "monacoRoots": [
+        "node_modules/"
+      ]
+    },
+    "patchVerification": {
+      "command": "node packages/theia-source/patches/apply.mjs --node-modules=apps/theia/node_modules --verify",
+      "verified": 34,
+      "exitCode": 0
+    }
+  },
+  "boundary": "Exact SourceBulkEditService class body, actual ResourceEdit/SourceBulkAdapter/Yjs/SourceProofControls. Native model state, superclass fallback and source-effect observers are controlled inputs. No browser/source HTTP/SQL/real durable race or architecture gate result.",
+  "hashes": {
+    "src/browser/frontend-module.js": "30bb4af4972f33d9cd8f75949dbc752202c598ab4bff1c0a751cbb4d7fa71537",
+    "src/browser/proof-controls.js": "b0d871673b1d903b7e2e182997e7385b09aa25427885eaaf0716a7f4d5d06e7a",
+    "test/workspace-admission-gate.test.mjs": "3f357c8bbb8a09025d06dc37e2d129a1e0821f05de889817d3de4d4ee7a1b67c",
+    "patches/manifest.json": "4ee410e8d7ae834b6df010c84208e95fef99c49e3584229f133e739540598842",
+    "src/browser/bulk.js": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+  },
+  "artifacts": {
+    "BUG-060-gate-tests.tap": "c95fe029b7f25d629468e7770cf1f11057be28357c4704cc98fab63fc3594332",
+    "BUG-060-gate-packed.tap": "2980ad274afb770b12ab59d578e26749cea3743fa8e9f7442ca1d6b6de9e6f62",
+    "BUG-060-gate-build.txt": "0075dc5526dd7e38393584ccc8e778d5eed2e7e5133b67d5b0678c96c731bf38",
+    "BUG-060-gate-patches.json": "d3ce2599f3106d97fb22e751c3e766fe7950a1e44f6d17acff976b973e1575d5"
+  }
+}

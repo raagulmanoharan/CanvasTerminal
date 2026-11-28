@@ -1,0 +1,1058 @@
+{
+  "boundary": "Actual public WorkspaceEdit/TextEditorsExtImpl/DocumentDataExt, maintained converters, exact extracted native main and SourceBulkEditService class, real SourceProofControls/ResourceEdit/SourceBulkAdapter/Yjs. Controlled transport, native version getter, peer installation and source semantic effects. No browser, HTTP, database, durable commit or authorization test.",
+  "candidate": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+  "sourceHashes": {
+    "frontend": "30bb4af4972f33d9cd8f75949dbc752202c598ab4bff1c0a751cbb4d7fa71537",
+    "extractedService": "0f08e46d57aba17ed82d75ee811570c5f2f669be4449913b5e3be36aeaca49b7",
+    "nativeConverter": "52c42e778ad00752d4f1d5ca0fb5b4703888a8a61f2047f5db78797d8b0b4ab4",
+    "nativeMain": "e72c414a34f81067b654b3f6f8b2f32125dee9ce7c6a37f6fb01f0adc8ddfdc9",
+    "extractedMain": "9af87f5edac4db2a08a8e943b4671810bddde787117a8ee09551eb9970b0b5b5",
+    "probe": "e50b7fd07d9b8db8b512f205e4f50d17da050ed03e9589e9391f8a7765722c6f"
+  },
+  "passed": 3,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "real public request reaches actual gate, rejects after controlled peer installation, then fresh relocated edit succeeds",
+      "status": "pass"
+    },
+    {
+      "name": "current actual public version pauses and returns its real adapter success",
+      "status": "pass"
+    },
+    {
+      "name": "actual public missing-document path remains unversioned throughout observation",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "stale-and-fresh": {
+      "held": {
+        "requests": [
+          {
+            "edits": [
+              {
+                "resource": {
+                  "$mid": 1,
+                  "path": "/workspace/repo/a.ts",
+                  "scheme": "file"
+                },
+                "modelVersionId": 7,
+                "textEdit": {
+                  "text": "AFTER",
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "admissions": [],
+        "effects": [],
+        "errors": [],
+        "gate": {
+          "entries": [
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "fileId": "file-a",
+              "mode": "pause",
+              "state": "reached",
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              }
+            }
+          ],
+          "trace": [
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "event": "reached",
+              "at": 1795828415231,
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "currentNativeVersion": 7,
+        "pluginVersion": 7,
+        "pluginText": "before\n",
+        "sourceText": "before\n",
+        "revision": {
+          "id": "rev-0",
+          "sequence": 0,
+          "writerEpoch": 1,
+          "scope": {
+            "workspaceId": "workspace"
+          }
+        }
+      },
+      "rejected": {
+        "requests": [
+          {
+            "edits": [
+              {
+                "resource": {
+                  "$mid": 1,
+                  "path": "/workspace/repo/a.ts",
+                  "scheme": "file"
+                },
+                "modelVersionId": 7,
+                "textEdit": {
+                  "text": "AFTER",
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "admissions": [
+          {
+            "versions": [
+              7
+            ],
+            "options": {}
+          }
+        ],
+        "effects": [],
+        "errors": [
+          {
+            "code": "stale_source",
+            "message": "WorkspaceEdit model version is stale"
+          }
+        ],
+        "gate": {
+          "entries": [
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "fileId": "file-a",
+              "mode": "pause",
+              "state": "released",
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              },
+              "outcome": {
+                "status": "rejected",
+                "code": "stale_source",
+                "message": "WorkspaceEdit model version is stale",
+                "sourceRevision": {
+                  "id": "rev-1",
+                  "sequence": 1,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                }
+              }
+            }
+          ],
+          "trace": [
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "event": "reached",
+              "at": 1795828415231,
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "event": "released",
+              "at": 1795828415232,
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "event": "outcome",
+              "at": 1795828415234,
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              },
+              "outcome": {
+                "status": "rejected",
+                "code": "stale_source",
+                "message": "WorkspaceEdit model version is stale",
+                "sourceRevision": {
+                  "id": "rev-1",
+                  "sequence": 1,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "currentNativeVersion": 8,
+        "pluginVersion": 8,
+        "pluginText": "peer!!\nbefore\n",
+        "sourceText": "peer!!\nbefore\n",
+        "revision": {
+          "id": "rev-1",
+          "sequence": 1,
+          "writerEpoch": 1,
+          "scope": {
+            "workspaceId": "workspace"
+          }
+        }
+      },
+      "fresh": {
+        "requests": [
+          {
+            "edits": [
+              {
+                "resource": {
+                  "$mid": 1,
+                  "path": "/workspace/repo/a.ts",
+                  "scheme": "file"
+                },
+                "modelVersionId": 7,
+                "textEdit": {
+                  "text": "AFTER",
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "edits": [
+              {
+                "resource": {
+                  "$mid": 1,
+                  "path": "/workspace/repo/a.ts",
+                  "scheme": "file"
+                },
+                "modelVersionId": 8,
+                "textEdit": {
+                  "text": "AFTER",
+                  "range": {
+                    "startLineNumber": 2,
+                    "startColumn": 1,
+                    "endLineNumber": 2,
+                    "endColumn": 7
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "admissions": [
+          {
+            "versions": [
+              7
+            ],
+            "options": {}
+          },
+          {
+            "versions": [
+              8
+            ],
+            "options": {}
+          }
+        ],
+        "effects": [
+          {
+            "kind": "semantic-observer",
+            "preconditions": [
+              {
+                "fileId": "file-a",
+                "expectedVersion": 2
+              }
+            ],
+            "isolatedPreviewText": "peer!!\nAFTER\n"
+          }
+        ],
+        "errors": [
+          {
+            "code": "stale_source",
+            "message": "WorkspaceEdit model version is stale"
+          }
+        ],
+        "gate": {
+          "entries": [
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "fileId": "file-a",
+              "mode": "pause",
+              "state": "released",
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              },
+              "outcome": {
+                "status": "rejected",
+                "code": "stale_source",
+                "message": "WorkspaceEdit model version is stale",
+                "sourceRevision": {
+                  "id": "rev-1",
+                  "sequence": 1,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                }
+              }
+            }
+          ],
+          "trace": [
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "event": "reached",
+              "at": 1795828415231,
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "event": "released",
+              "at": 1795828415232,
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gate-ff290f30-496f-4c58-8e69-f04e025b1a09",
+              "kind": "workspace-edit-admission",
+              "event": "outcome",
+              "at": 1795828415234,
+              "payload": {
+                "fileId": "file-a",
+                "sourceRevision": {
+                  "id": "rev-0",
+                  "sequence": 0,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                },
+                "stage": "SourceBulkEditService.before-source-admission",
+                "modelId": "controlled-native-a",
+                "modelVersion": 7,
+                "edits": [
+                  {
+                    "uri": "file:///workspace/repo/a.ts",
+                    "versionId": 7,
+                    "range": {
+                      "startLineNumber": 1,
+                      "startColumn": 1,
+                      "endLineNumber": 1,
+                      "endColumn": 7
+                    },
+                    "text": "AFTER"
+                  }
+                ]
+              },
+              "outcome": {
+                "status": "rejected",
+                "code": "stale_source",
+                "message": "WorkspaceEdit model version is stale",
+                "sourceRevision": {
+                  "id": "rev-1",
+                  "sequence": 1,
+                  "writerEpoch": 1,
+                  "scope": {
+                    "workspaceId": "workspace"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "currentNativeVersion": 8,
+        "pluginVersion": 8,
+        "pluginText": "peer!!\nbefore\n",
+        "sourceText": "peer!!\nbefore\n",
+        "revision": {
+          "id": "rev-1",
+          "sequence": 1,
+          "writerEpoch": 1,
+          "scope": {
+            "workspaceId": "workspace"
+          }
+        }
+      }
+    },
+    "current-positive": {
+      "requests": [
+        {
+          "edits": [
+            {
+              "resource": {
+                "$mid": 1,
+                "path": "/workspace/repo/a.ts",
+                "scheme": "file"
+              },
+              "modelVersionId": 7,
+              "textEdit": {
+                "text": "AFTER",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 7
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "admissions": [
+        {
+          "versions": [
+            7
+          ],
+          "options": {}
+        }
+      ],
+      "effects": [
+        {
+          "kind": "semantic-observer",
+          "preconditions": [
+            {
+              "fileId": "file-a",
+              "expectedVersion": 1
+            }
+          ],
+          "isolatedPreviewText": "AFTER\n"
+        }
+      ],
+      "errors": [],
+      "gate": {
+        "entries": [
+          {
+            "id": "gate-01540060-c5b7-48be-8664-042f92e4038d",
+            "kind": "workspace-edit-admission",
+            "fileId": "file-a",
+            "mode": "pause",
+            "state": "released",
+            "payload": {
+              "fileId": "file-a",
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              },
+              "stage": "SourceBulkEditService.before-source-admission",
+              "modelId": "controlled-native-a",
+              "modelVersion": 7,
+              "edits": [
+                {
+                  "uri": "file:///workspace/repo/a.ts",
+                  "versionId": 7,
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  },
+                  "text": "AFTER"
+                }
+              ]
+            },
+            "outcome": {
+              "status": "returned",
+              "isApplied": true,
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              }
+            }
+          }
+        ],
+        "trace": [
+          {
+            "id": "gate-01540060-c5b7-48be-8664-042f92e4038d",
+            "kind": "workspace-edit-admission",
+            "event": "reached",
+            "at": 1795828415236,
+            "payload": {
+              "fileId": "file-a",
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              },
+              "stage": "SourceBulkEditService.before-source-admission",
+              "modelId": "controlled-native-a",
+              "modelVersion": 7,
+              "edits": [
+                {
+                  "uri": "file:///workspace/repo/a.ts",
+                  "versionId": 7,
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  },
+                  "text": "AFTER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "gate-01540060-c5b7-48be-8664-042f92e4038d",
+            "kind": "workspace-edit-admission",
+            "event": "released",
+            "at": 1795828415236,
+            "payload": {
+              "fileId": "file-a",
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              },
+              "stage": "SourceBulkEditService.before-source-admission",
+              "modelId": "controlled-native-a",
+              "modelVersion": 7,
+              "edits": [
+                {
+                  "uri": "file:///workspace/repo/a.ts",
+                  "versionId": 7,
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  },
+                  "text": "AFTER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "gate-01540060-c5b7-48be-8664-042f92e4038d",
+            "kind": "workspace-edit-admission",
+            "event": "outcome",
+            "at": 1795828415236,
+            "payload": {
+              "fileId": "file-a",
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              },
+              "stage": "SourceBulkEditService.before-source-admission",
+              "modelId": "controlled-native-a",
+              "modelVersion": 7,
+              "edits": [
+                {
+                  "uri": "file:///workspace/repo/a.ts",
+                  "versionId": 7,
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  },
+                  "text": "AFTER"
+                }
+              ]
+            },
+            "outcome": {
+              "status": "returned",
+              "isApplied": true,
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "currentNativeVersion": 7,
+      "pluginVersion": 7,
+      "pluginText": "before\n",
+      "sourceText": "before\n",
+      "revision": {
+        "id": "rev-0",
+        "sequence": 0,
+        "writerEpoch": 1,
+        "scope": {
+          "workspaceId": "workspace"
+        }
+      }
+    },
+    "unversioned-positive": {
+      "requests": [
+        {
+          "edits": [
+            {
+              "resource": {
+                "$mid": 1,
+                "path": "/workspace/repo/a.ts",
+                "scheme": "file"
+              },
+              "textEdit": {
+                "text": "AFTER",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 7
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "admissions": [
+        {
+          "versions": [
+            null
+          ],
+          "options": {}
+        }
+      ],
+      "effects": [
+        {
+          "kind": "semantic-observer",
+          "preconditions": [
+            {
+              "fileId": "file-a",
+              "expectedVersion": 1
+            }
+          ],
+          "isolatedPreviewText": "AFTER\n"
+        }
+      ],
+      "errors": [],
+      "gate": {
+        "entries": [
+          {
+            "id": "gate-15fbc7b7-d4bd-4057-a43a-7bd525a9b780",
+            "kind": "workspace-edit-admission",
+            "fileId": "file-a",
+            "mode": "pause",
+            "state": "released",
+            "payload": {
+              "fileId": "file-a",
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              },
+              "stage": "SourceBulkEditService.before-source-admission",
+              "modelId": "controlled-native-a",
+              "modelVersion": 7,
+              "edits": [
+                {
+                  "uri": "file:///workspace/repo/a.ts",
+                  "versionId": null,
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  },
+                  "text": "AFTER"
+                }
+              ]
+            },
+            "outcome": {
+              "status": "returned",
+              "isApplied": true,
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              }
+            }
+          }
+        ],
+        "trace": [
+          {
+            "id": "gate-15fbc7b7-d4bd-4057-a43a-7bd525a9b780",
+            "kind": "workspace-edit-admission",
+            "event": "reached",
+            "at": 1795828415237,
+            "payload": {
+              "fileId": "file-a",
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              },
+              "stage": "SourceBulkEditService.before-source-admission",
+              "modelId": "controlled-native-a",
+              "modelVersion": 7,
+              "edits": [
+                {
+                  "uri": "file:///workspace/repo/a.ts",
+                  "versionId": null,
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  },
+                  "text": "AFTER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "gate-15fbc7b7-d4bd-4057-a43a-7bd525a9b780",
+            "kind": "workspace-edit-admission",
+            "event": "released",
+            "at": 1795828415237,
+            "payload": {
+              "fileId": "file-a",
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              },
+              "stage": "SourceBulkEditService.before-source-admission",
+              "modelId": "controlled-native-a",
+              "modelVersion": 7,
+              "edits": [
+                {
+                  "uri": "file:///workspace/repo/a.ts",
+                  "versionId": null,
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  },
+                  "text": "AFTER"
+                }
+              ]
+            }
+          },
+          {
+            "id": "gate-15fbc7b7-d4bd-4057-a43a-7bd525a9b780",
+            "kind": "workspace-edit-admission",
+            "event": "outcome",
+            "at": 1795828415237,
+            "payload": {
+              "fileId": "file-a",
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              },
+              "stage": "SourceBulkEditService.before-source-admission",
+              "modelId": "controlled-native-a",
+              "modelVersion": 7,
+              "edits": [
+                {
+                  "uri": "file:///workspace/repo/a.ts",
+                  "versionId": null,
+                  "range": {
+                    "startLineNumber": 1,
+                    "startColumn": 1,
+                    "endLineNumber": 1,
+                    "endColumn": 7
+                  },
+                  "text": "AFTER"
+                }
+              ]
+            },
+            "outcome": {
+              "status": "returned",
+              "isApplied": true,
+              "sourceRevision": {
+                "id": "rev-0",
+                "sequence": 0,
+                "writerEpoch": 1,
+                "scope": {
+                  "workspaceId": "workspace"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "currentNativeVersion": 7,
+      "pluginVersion": null,
+      "pluginText": null,
+      "sourceText": "before\n",
+      "revision": {
+        "id": "rev-0",
+        "sequence": 0,
+        "writerEpoch": 1,
+        "scope": {
+          "workspaceId": "workspace"
+        }
+      }
+    }
+  }
+}

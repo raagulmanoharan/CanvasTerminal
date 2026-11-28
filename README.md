@@ -35,6 +35,7 @@ Open http://localhost:4310. The dashboard is loopback-only by default and is a r
 - [Collaborative implementation packet](docs/proofs/ARCH-02-implementation-packet.md): exact adapter seams, source-v2 prerequisite, ownership and real acceptance sequence.
 - [Source runtime packet](docs/proofs/ARCH-02-runtime-packet.md): shared document layout, authenticated proof routes, bounds and F/I implementation ownership.
 - [Crash-proof preparation](docs/proofs/ARCH-03-fault-seams.md): real database/filesystem fault boundaries to preserve for the next proof.
+- [Patch acceptance implementation packet](docs/proofs/ARCH-04-implementation-packet.md): independently reviewed planning, real concurrency cases and causal controls; implementation awaits accepted source/durability proofs.
 - [Accepted Theia routing proof](docs/proofs/ARCH-01.md): reproducible real IDE build, two isolated workspaces and independent runtime evidence.
 - [Evaluation protocol](docs/evaluation-protocol.md): 38 product scenarios and independent fixture verification.
 - [Canonical kanban](delivery/board.json): current status and exact evidence, including blocked live acceptance.

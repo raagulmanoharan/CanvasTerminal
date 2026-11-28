@@ -1,0 +1,90 @@
+{
+  "mode": "planning_only",
+  "packetRevision": 2,
+  "stage": "ready_for_independent_planning_review",
+  "runtimeImplementationAuthorized": false,
+  "trackedEdits": false,
+  "runtimeBaseline": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "sourceServiceBaseline": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+  "acceptedPatchContractIntegration": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+  "acceptedPatchBuilder": "355cae582fed508d790681314a895df871572516",
+  "leadReportedCanonicalEvidenceCommit": "9784a6770e5d376d6cadb6554793fc7629f8d3b3",
+  "leadReportedBoardRevision": 84,
+  "prerequisites": {
+    "CID-006": "accepted per lead; exact source bytes verified",
+    "ARCH-02": "not accepted; native repair/verification pending",
+    "ARCH-03": "reviewed planning packet; runtime not implemented/accepted"
+  },
+  "concretePublicContractGaps": [],
+  "plannedPrivateAndTransportAdditions": [
+    "separate patch codec subpath and scoped read/review/accept/content routes",
+    "immutable fixture/proposal/review/acceptance tables and patch_accept mutation kind",
+    "caller-owned single-candidate source transaction helper",
+    "bounded pinned diff worker and private fault points",
+    "native immutable diff resources, durable acceptance intent and publication-time history barrier"
+  ],
+  "sourceInventoryCount": 55,
+  "actualReadOnlyCommandChecks": 9,
+  "plannedAcceptanceCases": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12"
+  ],
+  "plannedNegativeControls": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09"
+  ],
+  "runtimeTestsExecuted": false,
+  "reviewChecks": [
+    "all source inventory objects are SHA-256 hashed from exact Git objects or inspected installed dependency files",
+    "source runtime delta 39a to 8e is empty for scoped service src and shared declarations/implementation",
+    "accepted patch508 versus builder355 delta is empty for the four named contract/package/doc inputs",
+    "three observed input worktrees clean at expected HEADs",
+    "all seven prior CID-006 planning artifacts preserved by hash",
+    "12 scenario IDs and nine negative control IDs present; source inventory unique; reviewed ARCH-03 hash exact"
+  ],
+  "limits": [
+    "no prerequisite acceptance, service/schema/contract implementation, dependency change or delivery status advancement",
+    "no build, runtime test, database/container/browser/Git fixture/provider operation",
+    "later implementation must reconcile accepted ARCH-02/03 source hashes and exact migration/helper names",
+    "installed dependency/Git observations are planning evidence, not proof of a future built runtime"
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/ARCH-04-implementation-packet.md",
+      "bytes": 55329,
+      "sha256": "bf6980081732123644de7233cb999d9f111a1d4dd24557cc5cf3730d50b426bf"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/ARCH-04-CHANGELOG.md",
+      "bytes": 3113,
+      "sha256": "4510919842b846f8f70b0186d82a54b1215ba0d7425b41e7523d862980f19392"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/sources.arch04.v2.json",
+      "bytes": 20356,
+      "sha256": "543185a9bed0beb502b8d85b521b4e5daa12fe3b84baaeda81971cefd956977b"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/prepare-arch04-inventory.py",
+      "bytes": 7698,
+      "sha256": "2dca0873d77569dd7c226666751070a05722878e91e13a12d44eff1554489e6f"
+    }
+  ]
+}

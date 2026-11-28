@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "riskId": "R-01",
+  "recordedAt": "2026-11-28T01:16:03.073229+00:00",
+  "result": "unproved_provider_freshness_risk",
+  "independentReviewer": "/root/product_research",
+  "reviewBoundary": "Read-only native framework and canonical adapter trace, not actual provider causal reproduction.",
+  "reviewerReportedCommand": {
+    "exitCode": 0,
+    "chunk_id": "b35e48",
+    "wall_time_seconds": 0.122357987,
+    "truncated": false,
+    "captureLimit": "V final message reported the bounded provenance check and result; no separate raw command script/output artifact was written."
+  },
+  "rootCapture": "Root independently copied and hashed exact Git/native source after the V report. Four adapter sources match8e/e1/f173; all four installed converter postimages matchf173 manifest.",
+  "established": [
+    "Native RenameController uses editor-state cancellation and raceCancellation for the initiating model.",
+    "Code-action discovery cancellation is bound to the queried model and discards cancelled results.",
+    "Selected lazy code-action resolution receives default CancellationToken.None from this controller route.",
+    "Rename and eager/resolved provider adapters omit the document manager in fromWorkspaceEdit.",
+    "Canonical bulk entry supplies no earlier expectedVersions map. Adapter flushes, then snapshots current files, applies ranges and checks submitted affected versions against the authority lock.",
+    "Only the curated formatter route supplies its earlier captured file version; that guard cannot be attributed to code action/rename."
+  ],
+  "unprovedSequence": "Provider computes ranges for A and B; peer changes B while A stays unchanged; result arrives after the new B state is reconciled; fresh preconditions may guard stale ranges interpreted against that new B.",
+  "limitations": [
+    "Optional versions alone do not prove a defect; native initiating/query-model protections do exist.",
+    "Curated TypeScript VSIX/provider-specific and tsserver safeguards were not established by this review.",
+    "No native browser, provider, service, durable commit or wrong-result reproduction. No new bug or BUG060 expansion.",
+    "No architecture gate approval."
+  ],
+  "nextEvidence": "Separate genuine TypeScript cross-file rename diagnostic with actual returned ranges, peer edit in another affected file, exact source/model/projection observations and a current-state control. Lazy-resolution coverage remains explicit until actual evidence resolves it.",
+  "inventory": [
+    {
+      "repositoryPath": "packages/theia-source/src/browser/bulk.js",
+      "identicalCommits": [
+        "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+        "f173f2328ea0969596e01f6f37e7de1f411090cc"
+      ],
+      "path": "/tmp/canvas-provider-freshness-review/sources/packages__theia-source__src__browser__bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/frontend-module.js",
+      "identicalCommits": [
+        "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+        "f173f2328ea0969596e01f6f37e7de1f411090cc"
+      ],
+      "path": "/tmp/canvas-provider-freshness-review/sources/packages__theia-source__src__browser__frontend-module.js",
+      "sha256": "4746945e90b64fb8e6db1edaa35ae70ffd973d3879d9eee2cf36ff1b1d179d55"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/model.js",
+      "identicalCommits": [
+        "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+        "f173f2328ea0969596e01f6f37e7de1f411090cc"
+      ],
+      "path": "/tmp/canvas-provider-freshness-review/sources/packages__theia-source__src__browser__model.js",
+      "sha256": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/session.js",
+      "identicalCommits": [
+        "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+        "f173f2328ea0969596e01f6f37e7de1f411090cc"
+      ],
+      "path": "/tmp/canvas-provider-freshness-review/sources/packages__theia-source__src__browser__session.js",
+      "sha256": "50c7fcbd9c2195b01bc1e0149e8d51732cf19c722db2dea464403fc526f71f1f"
+    },
+    {
+      "repositoryPath": "services/source/src/candidate.js",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "/tmp/canvas-provider-freshness-review/sources/services__source__src__candidate.js",
+      "sha256": "d2cd05ee4d30be66a9a327b9841adae298e92aa3b51fcde6607b6ba2b8eca4f8"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__monaco-editor-core__esm__vs__editor__contrib__rename__browser__rename.js",
+      "sha256": "060ddb990f8f70ea86ca57b7e14e3318cb2cbac402530f604f1a9136f7235d14"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/editorState/browser/editorState.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__monaco-editor-core__esm__vs__editor__contrib__editorState__browser__editorState.js",
+      "sha256": "5b5033521de0d87818cec7f3246a899a7a5c386e7690bf63414e321dd1e206d0"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeAction.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__monaco-editor-core__esm__vs__editor__contrib__codeAction__browser__codeAction.js",
+      "sha256": "85f7b3e665128457dbafea42d7182ff4af1707e675eaa2929e413ff38d136ca6"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeActionController.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__monaco-editor-core__esm__vs__editor__contrib__codeAction__browser__codeActionController.js",
+      "sha256": "b7039de26cf0793655f263c23f5a9479afafb2199e874276a47d83987ba175a2"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/common/types.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__monaco-editor-core__esm__vs__editor__contrib__codeAction__common__types.js",
+      "sha256": "61d5efe9966a93c46ef8483f129a99dc7200e2eb0994e31a1d0e73765a1fc1b6"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/languages/rename.ts",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__plugin-ext__src__plugin__languages__rename.ts",
+      "sha256": "6415e922a7bae88f87774636c0794e2de59c69d32eede90776a57ad27a2f9c30"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/languages/code-action.ts",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__plugin-ext__src__plugin__languages__code-action.ts",
+      "sha256": "9c8ecb7998776a09abfc961208c7e3d63988668852f90c9acfbb5084a1bef30b"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/languages/rename.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__plugin-ext__lib__plugin__languages__rename.js",
+      "sha256": "b5a1f14f48ab8b443f9b157194f30a2ea4a8b4cbc73ea3780f7b2f7f498552d7"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/languages/code-action.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__plugin-ext__lib__plugin__languages__code-action.js",
+      "sha256": "039b5d0a4c768f4fd93a3c9d86cf574e60d087c1387b0b6b95e7915f2f310fb0"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/type-converters.ts",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__plugin-ext__src__plugin__type-converters.ts",
+      "sha256": "1ff572cded318e8294039b2551d334a59e8db4b750199367964f872e5cc62eef"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/main/browser/languages-main.ts",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__plugin-ext__src__main__browser__languages-main.ts",
+      "sha256": "9247dbaa667def76180200014dc7bfc5cbd82334866774b3f26ad431c1ed9755"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/plugin/type-converters.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__plugin-ext__lib__plugin__type-converters.js",
+      "sha256": "b8121ba577e5e1edff18097b89c5b32349591bd37cfd67d8cc58c3c469120ada"
+    },
+    {
+      "installedPath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/lib/main/browser/languages-main.js",
+      "boundary": "Pinned installed native/library source only; not curated TypeScript VSIX provider execution",
+      "path": "/tmp/canvas-provider-freshness-review/sources/@theia__plugin-ext__lib__main__browser__languages-main.js",
+      "sha256": "52c42e778ad00752d4f1d5ca0fb5b4703888a8a61f2047f5db78797d8b0b4ab4"
+    }
+  ]
+}

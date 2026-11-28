@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 86,
+  "revision": 87,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T01:00:34.509815+00:00",
+    "updatedAt": "2026-11-28T01:24:45.855586+00:00",
     "releaseState": "not_ready",
     "summary": "Seven foundation and routing increments accepted. Compound-edit repair passes independent components; two native version-conversion gaps are confirmed and under repair. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
@@ -589,7 +589,12 @@
         "EV-BUG056-native-after-3923f69",
         "EV-BUG059-preparation-dc4da2b",
         "EV-BUG058-component-e1ba597",
-        "EV-BUG060-version-loss-before-e1ba597"
+        "EV-BUG060-version-loss-before-e1ba597",
+        "EV-BUG060-mappings-f173f23",
+        "EV-BUG060-gate-2924eb7",
+        "EV-BUG060-runner-e0d87d4",
+        "EV-R01-batch-gate-532e91a",
+        "EV-R01-provider-freshness-trace"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -624,7 +629,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Finish separately committed BUG-060 version mappings and the guarded pause-only native admission proof seam. Independently verify both converter repairs and the strengthened runner, then build and run the complete 17/9/2 matrix. No dependent architecture implementation or live provider tests.",
+      "nextAction": "Compose reviewed532 source with accepted contract/main records, freeze and build exact images, then verify real native behavior. Preserve required17/9/2 matrix and separately resolve R-01 provider freshness with genuine provider results. Live providers remain blocked.",
       "contributors": [
         "F",
         "I"
@@ -677,7 +682,9 @@
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
-      "evidence": [],
+      "evidence": [
+        "EV-ARCH04-packet-v2-review"
+      ],
       "type": "proof",
       "description": "Accept a patch while humans edit overlapping and nonoverlapping files; conflicts are explicit.",
       "priority": "P0",
@@ -694,7 +701,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete proof and attach independent evidence."
+      "nextAction": "Planning revision2 independently approved. Reconcile exact accepted ARCH02/03 interfaces before assigning implementation; no runtime work is authorized yet."
     },
     {
       "id": "ARCH-05",
@@ -2339,7 +2346,14 @@
       "blocks": [
         "ARCH-02"
       ],
-      "nextAction": "Accept source-v2 amendment, then prove actual collaborative writer adapters and enforced read-only projection under ARCH-02."
+      "nextAction": "Complete actual writer matrix and a separately reviewed genuine TypeScript cross-file provider diagnostic. Retain lazy-resolution freshness as explicit until evidence resolves it. Source-v2 is accepted; no runtime proof is inferred from types or component tests.",
+      "evidence": [
+        "EV-R01-provider-freshness-trace"
+      ],
+      "observations": [
+        "Native provider guards cover initiating/query models, but computation-time freshness of all affected files is not generically established. Curated provider-specific behavior needs causal runtime evidence.",
+        "Private single/batch pause instrumentation is independently approved for observation; it does not repair provider behavior."
+      ]
     },
     {
       "id": "R-02",
@@ -4407,7 +4421,7 @@
       "title": "Public WorkspaceEdit loses document-version guards at two conversion boundaries",
       "owner": "I",
       "severity": "S1",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
       "sourceUncommitted": false,
       "environment": "Actual pinned plugin public classes, native conversion, ResourceEdit and SourceBulkAdapter. RPC/source effects are controlled; no native browser or durable service commit claimed.",
@@ -4425,14 +4439,16 @@
         "delivery/evidence/bug060-version-loss-before/tmp/canvas-workspace-version-review/runner-clarification.json"
       ],
       "evidence": [
-        "EV-BUG060-version-loss-before-e1ba597"
+        "EV-BUG060-version-loss-before-e1ba597",
+        "EV-BUG060-mappings-f173f23"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-060",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "f173f2328ea0969596e01f6f37e7de1f411090cc"
     }
   ],
   "evidence": [
@@ -16749,6 +16765,229 @@
         }
       ],
       "bugId": "BUG-060"
+    },
+    {
+      "id": "EV-BUG060-mappings-f173f23",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "f173f2328ea0969596e01f6f37e7de1f411090cc",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-060"
+      ],
+      "command": "Independent exact source reconstruction and actual public version/EOL regression plus unchanged seven-case probe.",
+      "environment": "Four maintained src/lib mappings match causal controls. Public version tests4/11 before\u219211/11 after; EOL25/25; unchanged seven controls7/7. Bulk adapter and prior30 patches unchanged. No native/durable afterpass.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug060-mapping-review-f173f23/archive-index.json",
+          "sha256": "ea7cb3af19ccd159cebb60e5a3b0ccb5a5cf13963431e358adb218950adb8146"
+        },
+        {
+          "path": "delivery/evidence/bug060-mapping-review-f173f23/tmp/canvas-bug060-independent-f173f23/artifact-manifest.json",
+          "sha256": "0cf745afd1a0fe8f8bccb482c14dcd671e003017c2a8dbed565cf1b6f7526319"
+        },
+        {
+          "path": "delivery/evidence/bug060-mapping-review-f173f23/tmp/canvas-bug060-independent-f173f23/review.json",
+          "sha256": "62900a04077d8ba67a1727b9977e2428343451e73d4753eaf40e2cd351295a60"
+        }
+      ],
+      "bugId": "BUG-060"
+    },
+    {
+      "id": "EV-BUG060-gate-2924eb7",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "proof_gate_component"
+      ],
+      "command": "Independent gate15-case suite and three actual composed public API/admission/adapter controls.",
+      "environment": "Pause-only private instrumentation; copied observations and original inputs/result/error identity. Components pass; runtime still unverified.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug060-gate-review-2924eb7/archive-index.json",
+          "sha256": "f819f0c1c226901ee5b249354a7772b1d986d19ca735288ceeb9464e155cf647"
+        },
+        {
+          "path": "delivery/evidence/bug060-gate-review-2924eb7/tmp/canvas-bug060-gate-review-2924eb7/artifact-manifest.json",
+          "sha256": "90a0a401bbda08e84db9cef31a3931f55fb34d13243ce9b47f373d0605df2690"
+        },
+        {
+          "path": "delivery/evidence/bug060-gate-review-2924eb7/tmp/canvas-bug060-gate-review-2924eb7/review.json",
+          "sha256": "5b78d2fdd700ce979320bb9c4f2ab791cdca7843e05e29916c03775fab5ed540"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG060-runner-e0d87d4",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "verifier_preparation:BUG-060"
+      ],
+      "command": "Independent source_contract role-V review of Q authored runner; actual syntax/inert and exact baseline reconstruction checks.",
+      "environment": "Frozen e0d87 runner adds one real public current/stale/recovery case inside A06, preserving17/9/2 and dc4da bytes outside the addition. No runtime or source candidate approval. Initial manifest omission and correction retained.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug060-runner-review-e0d87d4/archive-index.json",
+          "sha256": "1ee9d619e294470ff425d613708f02f2322fd0a8eba3f3cf7f890eeb73824364"
+        },
+        {
+          "path": "delivery/evidence/bug060-runner-review-e0d87d4/tmp/canvas-arch02-BUG060-preparation.json",
+          "sha256": "b50cfb32da0ad83bfaabc26240304961e8c6a89080f8cc967536e1c83c209f06"
+        },
+        {
+          "path": "delivery/evidence/bug060-runner-review-e0d87d4/tmp/canvas-arch02-independent-BUG060.mjs",
+          "sha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c"
+        },
+        {
+          "path": "delivery/evidence/bug060-runner-review-e0d87d4/tmp/canvas-bug060-runner-review/manifest.json",
+          "sha256": "2c0ae83590be3b73bb3fa0673a7e203a6f689168e8460f987cd231ecb25f0e3f"
+        },
+        {
+          "path": "delivery/evidence/bug060-runner-review-e0d87d4/tmp/canvas-bug060-runner-review/review.json",
+          "sha256": "6e30de7b50c5f06a42cbec59d03bd11e9dafc45fbbf37b6ca56b100f51394acf"
+        }
+      ]
+    },
+    {
+      "id": "EV-R01-batch-gate-532e91a",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "proof_gate_component"
+      ],
+      "command": "Independent28-case batch/single gate suite and unchanged three-case composed public API probe.",
+      "environment": "Actual single/batch arm/request order matching and unchanged dispatch/identities pass.34patches/adapter/mappings/lock unchanged. Original composed probe metadata label2924 retained; outer command and captured exact532 source bind this execution. Instrumentation only; provider risk unproved.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/r01-batch-gate-review-532e91a/archive-index.json",
+          "sha256": "1d696c74a5c6b2606a2e0602bdcf22ce8eded9df8e96dcb9e0b7705dddc02f47"
+        },
+        {
+          "path": "delivery/evidence/r01-batch-gate-review-532e91a/tmp/canvas-r01-gate-review-532e91a/artifact-manifest.json",
+          "sha256": "1bc93116c6942f3178c98a4cf1f43a45007fa188a611d1b698d33a602e8b7991"
+        },
+        {
+          "path": "delivery/evidence/r01-batch-gate-review-532e91a/tmp/canvas-r01-gate-review-532e91a/review.json",
+          "sha256": "714c413cf300a617dac3b130ef6f0f5985e7e34b22aeb66c34a457189eb4c792"
+        }
+      ]
+    },
+    {
+      "id": "EV-R01-provider-freshness-trace",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "f173f2328ea0969596e01f6f37e7de1f411090cc",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "architecture_risk_inspection:R-01"
+      ],
+      "command": "Independent read-only native-provider/adapter trace, plus root exact Git/native source capture.",
+      "environment": "Native rename/discovery guard the initiating/query model; no generic all-affected-file computation-start version map is established. Lazy selected-action resolution has default None. Curated TS/tsserver safeguards and actual causal outcome remain unverified. This is a risk, not a product defect or runtime pass.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/provider-freshness-r01/archive-index.json",
+          "sha256": "7e27745ef4213e84cb281a290e28745288fda3833f53c43105a8a882c0ee03dd"
+        },
+        {
+          "path": "delivery/evidence/provider-freshness-r01/tmp/canvas-provider-freshness-review/artifact-manifest.json",
+          "sha256": "ddd4a763d5e5eaf11b5886b0e33ed5a90224fbed5814788b847f5c0820f4955f"
+        },
+        {
+          "path": "delivery/evidence/provider-freshness-r01/tmp/canvas-provider-freshness-review/review.json",
+          "sha256": "3c1c1c54c508f5ef2e71efa0f7ac35fb53f9dcae4bd4973c13a01142a0bdcdb3"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH04-packet-v2-review",
+      "cardId": "ARCH-04",
+      "actor": "V",
+      "kind": "review",
+      "commit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "implementation_packet_review"
+      ],
+      "command": "Independent planning/specification and exact55-input source/hash continuity review.",
+      "environment": "Accepted patch508 plus runtime8e/source39a planning baselines. Explicit pending ARCH03 interfaces; P01\u2013P12 and9control families, N07 requiring two actual variants. No implementation or runtime prerequisite advancement.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch04-packet-review-v2/archive-index.json",
+          "sha256": "c45c1f93f2699faefb768052383171336b7fa52eb79c0cc2084001ccc0abf916"
+        },
+        {
+          "path": "delivery/evidence/arch04-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/ARCH-04-CHANGELOG.md",
+          "sha256": "4510919842b846f8f70b0186d82a54b1215ba0d7425b41e7523d862980f19392"
+        },
+        {
+          "path": "delivery/evidence/arch04-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/ARCH-04-implementation-packet.md",
+          "sha256": "bf6980081732123644de7233cb999d9f111a1d4dd24557cc5cf3730d50b426bf"
+        },
+        {
+          "path": "delivery/evidence/arch04-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/handoff.arch04.v2.json",
+          "sha256": "eee738008044c048e3883faf19ed632b2f5948642a65469de03e9968a9c43e8c"
+        },
+        {
+          "path": "delivery/evidence/arch04-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/prepare-arch04-inventory.py",
+          "sha256": "2dca0873d77569dd7c226666751070a05722878e91e13a12d44eff1554489e6f"
+        },
+        {
+          "path": "delivery/evidence/arch04-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/sources.arch04.v2.json",
+          "sha256": "543185a9bed0beb502b8d85b521b4e5daa12fe3b84baaeda81971cefd956977b"
+        },
+        {
+          "path": "delivery/evidence/arch04-packet-review-v2/tmp/canvas-arch04-v-review.json",
+          "sha256": "f979e602f66ad9baca6f85c2868825fd3119832b57ec79a3941943252eafb746"
+        }
+      ]
     }
   ],
   "history": [
@@ -17344,6 +17583,12 @@
       "action": "version_guard_defect_recorded",
       "cardId": "ARCH-02",
       "reason": "Preserve independently passing BUG-058 component repair and exact two-seam BUG-060 before/causal evidence. Authorize bounded separate repair and real native capture/peer/reject/retry proof. No architecture gate advances."
+    },
+    {
+      "at": "2026-11-28T01:24:45.855586+00:00",
+      "actor": "L",
+      "action": "source_components_and_future_packet_reviewed",
+      "reason": "Preserve exact mapping/gate/runner reviews, unproved provider-freshness risk and approved ARCH04 planning packet. Environment continuity was rechecked; no work was lost and no runtime gate advances."
     }
   ]
 }

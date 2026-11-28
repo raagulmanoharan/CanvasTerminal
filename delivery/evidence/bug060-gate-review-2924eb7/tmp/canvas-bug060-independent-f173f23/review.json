@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-060",
+  "increment": "maintained version mappings",
+  "role": "V",
+  "reviewer": "source_feasibility",
+  "candidate": "f173f2328ea0969596e01f6f37e7de1f411090cc",
+  "baseline": "e1ba5975257f20c8b46b0a2e5b3602a1c457b08e",
+  "disposition": "Approve maintained source mappings and bounded component behavior only. Separate admission-gate and final integrated native acceptance remain pending.",
+  "changes": "Both Text and Snippet branches now read the audited DocumentDataExt.document.version; native text conversion preserves DTO.modelVersionId as versionId. No adapter or source-authority implementation changed. No-manager/missing-document behavior remains unversioned; snippet and participant writer support is unchanged.",
+  "sourceReview": {
+    "changedSrcLibFiles": [
+      {
+        "package": "@theia/plugin-ext",
+        "path": "src/plugin/type-converters.ts",
+        "beforeSha256": "6424444520668630ee8825e14ae27b7c5bf9e05283cd61e907c9d9c177a3365c",
+        "afterSha256": "1ff572cded318e8294039b2551d334a59e8db4b750199367964f872e5cc62eef"
+      },
+      {
+        "package": "@theia/plugin-ext",
+        "path": "src/main/browser/languages-main.ts",
+        "beforeSha256": "6eb4744350ea8a26af0db02e926744818a28751d3e07e85de8ad020676cec302",
+        "afterSha256": "9247dbaa667def76180200014dc7bfc5cbd82334866774b3f26ad431c1ed9755"
+      },
+      {
+        "package": "@theia/plugin-ext",
+        "path": "lib/plugin/type-converters.js",
+        "beforeSha256": "897c65ac70e4d50f26af4f947f8c886088ef27f6866e836117eff5d9b51fc871",
+        "afterSha256": "b8121ba577e5e1edff18097b89c5b32349591bd37cfd67d8cc58c3c469120ada"
+      },
+      {
+        "package": "@theia/plugin-ext",
+        "path": "lib/main/browser/languages-main.js",
+        "beforeSha256": "40ba7c6e40118925335227119769433ce7d73e660b8e1c3c164bdbd31ec9233b",
+        "afterSha256": "52c42e778ad00752d4f1d5ca0fb5b4703888a8a61f2047f5db78797d8b0b4ab4"
+      }
+    ],
+    "priorManifestEntriesIdentical": 30,
+    "allPostimagesVerified": 34,
+    "callerAuditInherited": {
+      "path": "/tmp/canvas-workspace-version-review/review.json",
+      "sha256": "d1d008144ec62abdba658d072fcf8d072d374ba576b39f8d10d748bff64442e0"
+    },
+    "all5ActualCallerShapesRemainCompatible": true,
+    "fourMaintainedChangesMatchEarlierCausalOverlays": true,
+    "sourceBulkAdapterSha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+  },
+  "independentExecutions": [
+    {
+      "scope": "new public-version assertions against exact earlier converter snapshot",
+      "result": [
+        4,
+        7,
+        1
+      ],
+      "command": {
+        "path": "/tmp/canvas-bug060-independent-f173f23/public-before-command.json",
+        "sha256": "7e22af98ecbec2615231cb2a2c92f1b9327abac99fd691bd9dfe1e06461ff222"
+      }
+    },
+    {
+      "scope": "maintained public-version and existing EOL compatibility assertions",
+      "result": [
+        36,
+        0,
+        0
+      ],
+      "command": {
+        "path": "/tmp/canvas-bug060-independent-f173f23/public-and-eol-after-command.json",
+        "sha256": "e74452d961de80228fab7639eef69e761dd601d2c31530ab1bf09445ab5ba7d3"
+      }
+    },
+    {
+      "scope": "unchanged seven-case independent probe against maintained postimages",
+      "result": [
+        7,
+        0,
+        0
+      ],
+      "command": {
+        "path": "/tmp/canvas-bug060-independent-f173f23/unchanged-probe-after-command.json",
+        "sha256": "a16649a37a879619f37a6831c4b9517d6892d468c514d19162805daec158fca3"
+      },
+      "probe": {
+        "path": "/tmp/canvas-workspace-version-review/version-probe-v2.mjs",
+        "sha256": "7762b7cade25c8d16daa4a9f42158120fdcb3194af7e875c706b12424b8ea948"
+      }
+    }
+  ],
+  "observedAfter": "The actual public request and native edit both carry version 7. With controlled current native version 8 the actual adapter returns stale_source; the exact extracted native main method returns false; no semantic/upload observer runs and the real fixture Yjs source retains peer text. Current-version and optional-unversioned cases remain accepted through the controlled semantic observer.",
+  "coveredControls": "Public Text/Snippet conversion, native explicit DTO stale guard, actual public stale/current versions, whole batch with earlier text plus create rejects before upload, missing document and omitted manager, unchanged file-edit metadata, unsupported source snippets, and all25 prior public EOL compatibility cases.",
+  "boundaries": [
+    "Actual pinned public API/manager/converters/native frontend method, ResourceEdit, SourceBulkAdapter and Yjs; controlled transport, native version getter and source effects.",
+    "No browser, live RPC, HTTP, PostgreSQL, durable receipt or runtime atomicity was exercised.",
+    "Existing original before probe and source findings are retained; author121-case/build results are not counted as reviewer execution.",
+    "Separate pause-only admission seam is not part of f173 and is not approved by this report. Final composition and real Q acceptance remain required."
+  ],
+  "setup": {
+    "path": "/tmp/canvas-bug060-independent-f173f23/setup.json",
+    "sha256": "8ed40a65b739e966faba89648a7edfd70eb03d5b3af91e21d624653af9401b91"
+  },
+  "postcheck": {
+    "path": "/tmp/canvas-bug060-independent-f173f23/postcheck.json",
+    "sha256": "d7a91d84a2e24e7278e1202bc6a44a2d35139cfcebd4fcecc730fa86b8f4d381"
+  },
+  "beforeIndependentBaseline": {
+    "path": "/tmp/canvas-workspace-version-review/baseline-result.json",
+    "sha256": "5114045e7a3b4142a4b4079b133caaf5588359f943c392c26873e8c162e86940"
+  },
+  "beforeIndependentCommand": {
+    "path": "/tmp/canvas-workspace-version-review/baseline-command.json",
+    "sha256": "24cbca2aa19f738dc6727dfa11b0df0514ad8e521ebdc681125f31fd6972a483"
+  },
+  "beforeCausalControls": {
+    "path": "/tmp/canvas-workspace-version-review/review.json",
+    "sha256": "d1d008144ec62abdba658d072fcf8d072d374ba576b39f8d10d748bff64442e0"
+  }
+}

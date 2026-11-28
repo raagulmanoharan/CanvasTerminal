@@ -1,0 +1,7 @@
+packages/theia-source/src/browser/frontend-module.js:92:    const id = await controls.reached('workspace-edit-admission', payload);
+packages/theia-source/src/browser/proof-controls.js:28:  async reached(kind, payload) {
+packages/theia-source/src/browser/history.js:32:        await this.session.proofControls?.reached('eol-receipt', { fileId: this.fileId, action: 'change', receipt });
+packages/theia-source/src/browser/history.js:65:        await this.session.proofControls?.reached('eol-receipt', { fileId: this.fileId, action: direction, receipt });
+packages/theia-source/src/browser/session.js:334:    await this.proofControls.reached('save-barrier', { fileId, operationIds: ids, watermark, revision: this.revision });
+packages/theia-source/src/browser/model.js:114:    await this.session.proofControls.reached('widget-before-init', { fileId: this.fileId, requestedUri: this.model.uri, modelId: native.id, modelVersion: native.getVersionId(), sourceRevision: this.session.revision, generation: this.session.lifecycle?.generations.get(this.fileId) ?? 0, stage: 'MonacoEditor.init-before-second-model-reference' });
+packages/theia-source/src/browser/model.js:185:    await this.session.proofControls.reached('formatter-response', { ...token, edits });

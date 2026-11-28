@@ -9,8 +9,10 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../../../..');
 const args = process.argv.slice(2);
-assert.equal(args.length, 2, 'Usage: node verify.mjs --output /tmp/unique-owned-directory');
+assert.ok(args.length === 2 || (args.length === 3 && args[2] === '--contracts-only'),
+  'Usage: node verify.mjs --output /tmp/unique-owned-directory [--contracts-only]');
 assert.equal(args[0], '--output');
+const contractsOnly = args[2] === '--contracts-only';
 const output = path.resolve(args[1]);
 assert.ok(output.startsWith('/tmp/'), 'Generated npm/cache/config artifacts belong under /tmp');
 await mkdir(output); // A run may not overwrite previous evidence.
@@ -27,6 +29,7 @@ const results = {
   approvedProposalSha256: '670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5',
   approvedDeclarationBlockSha256: 'e1a98df89052c99ce8c0229b8fcb4a3a053e79520e4e4032444fb2b0bf048604',
   commands, checks,
+  contractsOnly,
   limits: ['No source/SQL/Theia/provider runtime implemented or qualified',
     'No Docker, browser, database or provider calls', 'Builder evidence is not independent approval'],
 };
@@ -74,12 +77,23 @@ async function compile(name, file, expectedNegative = false) {
       assert.ok([2322, 2345, 2353, 2739, 2740, 2741, 2820].includes(diagnostic.code),
         `Expected type assignability/shape error, got ${diagnostic.code}: ${name}`);
     }
+    const expectation = diagnosticExpectations[name.replace(/^negative-/, '')];
+    assert.ok(expectation, `Missing named diagnostic oracle: ${name}`);
+    assert.equal(diagnostics.length, 1, `Unexpected additional diagnostic: ${name}`);
+    assert.equal(diagnostics[0].code, expectation.code, `Wrong diagnostic kind: ${name}`);
+    for (const required of expectation.requires ?? []) {
+      assert.ok((result.stdout + result.stderr).includes(required), `Wrong-reason diagnostic: ${name}; missing ${required}`);
+    }
+    if (expectation.weakeningControl) requiredWeakeningControls.add(expectation.weakeningControl);
   } else {
     assert.equal(result.exitCode, 0, `Valid compiler program failed: ${name}`);
     assert.equal(diagnostics.length, 0);
   }
   passed(name, { expectedNegative, diagnostics });
 }
+
+const diagnosticExpectations = JSON.parse(await readFile(path.join(here, 'bug-057/diagnostic-expectations.json'), 'utf8'));
+const requiredWeakeningControls = new Set();
 
 async function walk(directory) {
   const found = [];
@@ -126,6 +140,8 @@ try {
     ...frozen, 'packages/contracts/src/patch-v2.ts',
     'packages/contracts/type-tests/patch-v2.ts', 'docs/patch-protocol-v2.md',
     path.relative(root, fileURLToPath(import.meta.url)),
+    path.relative(root, path.join(here, 'bug-057/diagnostic-expectations.json')),
+    path.relative(root, path.join(here, 'bug-057/weakening-probe.mjs')),
     ...(await walk(path.join(here, 'programs'))).map(file => path.relative(root, file)),
   ];
   results.inputs = await Promise.all(inputFiles.map(async file => ({ file, sha256: sha(await readFile(path.join(root, file))) })));
@@ -152,6 +168,7 @@ try {
     assert.ok(!actual.includes('@ts-expect-error'), `Expected-error directive remains: ${name}`);
   }
   assert.equal(caseNames.length, 47);
+  assert.deepEqual(Object.keys(diagnosticExpectations).sort(), [...caseNames].sort());
   passed('47-isolated-programs-match-fixture', { count: caseNames.length });
   const ordinary = await run('contract-fixtures', process.execPath, [tsc, '--pretty', 'false', '-p', 'packages/contracts/tsconfig.json']);
   assert.equal(ordinary.exitCode, 0);
@@ -161,6 +178,18 @@ try {
     await compile(`negative-${name}`, path.join(here, 'programs', `negative-${name}.mts`), true);
   }
   console.log('Passed positive and all 47 isolated negative compiler programs.');
+
+  const controlOutput = path.join(output, 'weakening');
+  const controlRun = await run('targeted-weakening', process.execPath,
+    [path.join(here, 'bug-057/weakening-probe.mjs'), 'after', controlOutput]);
+  assert.equal(controlRun.exitCode, 0);
+  const controls = JSON.parse(await readFile(path.join(controlOutput, 'report.json'), 'utf8'));
+  assert.equal(controls.passed, true);
+  for (const name of requiredWeakeningControls) {
+    const control = controls.scenarios.find(scenario => scenario.name === name);
+    assert.ok(control && control.baseline.length === 1 && control.weakened.length === 0, `Unproved named guard: ${name}`);
+  }
+  passed('targeted-guard-weakening-controls', { cases: controls.scenarios.map(scenario => scenario.name) });
 
   const cache = path.join(output, 'npm-cache');
   const pack = await run('npm-pack', 'npm', ['--cache', cache, 'pack', '--json', '--ignore-scripts', '--pack-destination', output], path.join(root, 'packages/contracts'));
@@ -186,9 +215,13 @@ try {
   assert.equal(runtime.exitCode, 0);
   passed('packed-exports-type-only', { copiedPackageNotSymlink: true, runtimeEntriesRejected: 3 });
 
-  const rootCheck = await run('root-check', 'npm', ['run', 'check']);
-  assert.equal(rootCheck.exitCode, 0);
-  passed('root-check');
+  if (contractsOnly) {
+    results.omittedChecks = ['Broad root suite not rerun for BUG-057 test-only repair; original exact-commit result remains retained'];
+  } else {
+    const rootCheck = await run('root-check', 'npm', ['run', 'check']);
+    assert.equal(rootCheck.exitCode, 0);
+    passed('root-check');
+  }
   for (const input of results.inputs) assert.equal(sha(await readFile(path.join(root, input.file))), input.sha256, `Input changed during verification: ${input.file}`);
   const finalStatus = await run('status-after', 'git', ['status', '--short']);
   assert.equal(finalStatus.exitCode, 0);

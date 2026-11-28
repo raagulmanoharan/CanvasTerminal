@@ -34,11 +34,12 @@ declare const legacyCheckpoint: Checkpoint;
 declare const checkpoint: CheckpointV2;
 
 // Frozen v1 still accepts all its original variants, without v2 format fields.
-const legacyCreate: FileChange = { kind: 'create', path, blob, executable: false };
-const legacyUpdate: FileChange = { kind: 'update', fileId, beforeBlob: blob, afterBlob };
-const legacyDelete: FileChange = { kind: 'delete', fileId, beforeBlob: blob };
-const legacyMode: FileChange = { kind: 'mode', fileId, beforeBlob: blob, beforeExecutable: false, afterExecutable: true };
-const legacyRename: FileChange = { kind: 'rename', fileId, beforePath: path, afterPath: destination, beforeBlob: blob };
+// Keep each exported fixture's discriminant narrow across module boundaries.
+const legacyCreate: Extract<FileChange, { kind: 'create' }> = { kind: 'create', path, blob, executable: false };
+const legacyUpdate: Extract<FileChange, { kind: 'update' }> = { kind: 'update', fileId, beforeBlob: blob, afterBlob };
+const legacyDelete: Extract<FileChange, { kind: 'delete' }> = { kind: 'delete', fileId, beforeBlob: blob };
+const legacyMode: Extract<FileChange, { kind: 'mode' }> = { kind: 'mode', fileId, beforeBlob: blob, beforeExecutable: false, afterExecutable: true };
+const legacyRename: Extract<FileChange, { kind: 'rename' }> = { kind: 'rename', fileId, beforePath: path, afterPath: destination, beforeBlob: blob };
 const legacyProposal: PatchProposal = {
   id: patchId, scope, producerAttemptId: attemptId, baseCheckpoint: checkpointId,
   executionRevision, proposalHash: blob,

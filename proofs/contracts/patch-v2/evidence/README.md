@@ -2,6 +2,8 @@
 
 This is a type/spec candidate, not independent acceptance. The implementation is the exact declaration block from reviewed proposal revision 2, SHA-256 `670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5`. The block's SHA-256 (with a trailing newline, without the module header) is `e1a98df89052c99ce8c0229b8fcb4a3a053e79520e4e4032444fb2b0bf048604`.
 
+BUG-057 identified wrong-reason diagnostics in the original isolated EOL/BOM tests. That original evidence is retained and superseded by the [test-only repair](bug-057/README.md); it does not imply a public contract defect. The current runner requires a named diagnostic oracle for every negative and targeted guard-weakening controls where union diagnostic wording is ambiguous.
+
 ## Reproduce
 
 Use the repository's existing Node 24 and TypeScript 5.9.3 dependencies, with a real `node_modules` directory. From the repository root:
@@ -9,6 +11,8 @@ Use the repository's existing Node 24 and TypeScript 5.9.3 dependencies, with a 
 ```sh
 node proofs/contracts/patch-v2/evidence/verify.mjs --output /tmp/cid006-unique-builder-run
 ```
+
+For the bounded BUG-057 repair, append `--contracts-only`: this reruns contract fixtures, all 47 named negatives, six weakening controls and real packed consumers, without repeating unrelated root/runtime checks. The original full root suite remains historical evidence at its recorded revision.
 
 The output directory must not already exist. The runner retains every command and its complete output, signal/exit status, input hashes, frozen-file comparisons, compiler diagnostics and package inventory. Generated configs, npm cache, a tarball and the fresh installed consumer stay in that owned `/tmp` directory. Root delivery tests need loopback networking; no remote service call is part of these checks. The local tarball installs offline with scripts disabled. No dependency or lockfile is modified.
 

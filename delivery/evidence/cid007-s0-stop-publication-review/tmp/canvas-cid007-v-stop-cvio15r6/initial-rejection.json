@@ -1,0 +1,44 @@
+{
+  "canonicalCommit": "0dbd513e4bd99619cc5720322d68f90ad69c48f0",
+  "sourceCommit": "a2dd96b7f99dff70de195aaef408437d8bb5e2ab",
+  "boardRevision": 99,
+  "valueDecision": "stop",
+  "archive": "/tmp/canvas-tracker-site-s0-stop-a2dd96b.tar.gz",
+  "archiveSha256": "d276a5e55f5586c043b33a320d5e086bac008cc541a7ff124b959a8354fda226",
+  "nativeResult": {
+    "error": "Parameters failed connector schema validation: project_id [required]: Missing required property; project_id [required]: Missing required property",
+    "error_code": "INVALID_ARGUMENT",
+    "error_data": {
+      "reason": "INVALID_PARAMETERS",
+      "clamp_errors": [
+        {
+          "path": [
+            "project_id"
+          ],
+          "message": "Missing required property",
+          "keyword": "required"
+        },
+        {
+          "path": [
+            "project_id"
+          ],
+          "message": "Missing required property",
+          "keyword": "required"
+        }
+      ],
+      "clamp_rewrites": [
+        {
+          "path": [
+            "_meta"
+          ],
+          "message": "Removed additional property '_meta'",
+          "original_value": {
+            "openai/codex_client_type": "CODEX_UNKNOWN_DEFAULT"
+          },
+          "new_value": null,
+          "keyword": "additionalProperties"
+        }
+      ]
+    }
+  }
+}

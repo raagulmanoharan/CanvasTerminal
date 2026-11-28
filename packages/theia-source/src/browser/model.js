@@ -95,6 +95,9 @@ export class SourceBinding {
       reportFormat: error => this.report(error),
       beforeWidgetInit: () => this.beforeWidgetInit(),
       applyFormat: (edits, token) => this.applyFormat(edits, token),
+      beginWorkspaceEdit: () => session.bulkAdapter.providerEdits.begin(this),
+      guardWorkspaceEdit: (capture, result) => session.bulkAdapter.providerEdits.wrapWorkspaceEdit(capture, result),
+      guardCodeAction: (item, capture) => session.bulkAdapter.providerEdits.bindCodeAction(item, capture),
     };
     const file = session.files.get(this.fileId);
     this.applying = true;

@@ -1,0 +1,25 @@
+{
+  "name": "binary_create_has_eol_variable",
+  "program": "/tmp/canvas-cid006-q-0a269dd/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts",
+  "programSha256": "892329b34ed5cd6cafe7614924b18865ce0d1e0f082c0875097587ce7fc2f09c",
+  "target": "/tmp/canvas-cid006-q-0a269dd/snapshot/packages/contracts/src/source-v2.ts",
+  "kind": "allow_only_source_binary_create_eol",
+  "replacements": [
+    [
+      "  | { readonly encoding: 'binary'; readonly eol?: never }",
+      "  | { readonly encoding: 'binary'; readonly eol?: TextEolV2 }"
+    ]
+  ],
+  "originalSourceSha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed",
+  "overlaySha256": "90c66f885ea5e726d0d7c8efd1d21d9cd5dc2a0731097da3c7090ca28655c987",
+  "baseline": [
+    {
+      "file": "/tmp/canvas-cid006-q-0a269dd/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts",
+      "line": 6,
+      "code": 2322,
+      "message": "Type '{ eol: \"lf\"; encoding: \"utf8\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: undefined; fileId?: undefined; } | { eol: \"lf\"; encoding: \"binary\"; ... 5 more ...; fileId?: undefined; }' is not assignable to type 'PatchCreateV2'.\n  Type '{ eol: \"lf\"; encoding: \"binary\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; fileId?: never; }' is not assignable to type 'PatchCreateV2'.\n    Type '{ eol: \"lf\"; encoding: \"binary\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; fileId?: never; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n      Type '{ eol: \"lf\"; encoding: \"binary\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; fileId?: never; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'.\n        Types of property 'encoding' are incompatible.\n          Type '\"binary\"' is not assignable to type '\"utf8\"'."
+    }
+  ],
+  "weakeningDiagnostics": [],
+  "passed": true
+}

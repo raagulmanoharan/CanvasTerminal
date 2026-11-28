@@ -1,0 +1,17 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["git","show","d859152a2791338c0a506a79e41c620feacfb59f:packages/contracts/package.json"]
+
+{
+  "name": "@canvas/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Private type-only contract exports; use import type, no runtime package entry point",
+  "type": "module",
+  "exports": {
+    "./index.js": { "types": "./src/index.ts" },
+    "./source-v2.js": { "types": "./src/source-v2.ts" },
+    "./patch-v2.js": { "types": "./src/patch-v2.ts" }
+  }
+}
+
+result: {"exitCode":0,"signal":null}

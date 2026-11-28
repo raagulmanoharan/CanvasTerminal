@@ -1,0 +1,8 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-bug057-0a269dd/configs/negative-eol_bom_variable.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-eol_bom_variable.mts(6,9): error TS2322: Type '{ utf8Bom: boolean; kind: "set_eol"; fileId: FileId; beforeBlob: Sha256; beforeEol: TextEolV2; afterEol: TextEolV2; encoding?: never; }' is not assignable to type 'PatchEolChangeV2'.
+  Types of property 'utf8Bom' are incompatible.
+    Type 'boolean' is not assignable to type 'undefined'.
+
+result: {"exitCode":2,"signal":null}

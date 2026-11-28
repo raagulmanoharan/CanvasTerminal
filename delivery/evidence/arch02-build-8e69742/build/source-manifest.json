@@ -1,0 +1,770 @@
+{
+  "proof": "ARCH-02",
+  "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "sourceUncommitted": false,
+  "sourceMode": "Exact captured Git commit archive",
+  "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+  "buildRunnerSha256": "195392f78f9e3490446cd77deeb0bea91b1c3cb222335c7408744220761f6f1a",
+  "files": [
+    {
+      "path": "apps/theia/.gitignore",
+      "sha256": "29a3e60100e37f939f7d92a67495c2248fdc68dfaa95df75a091426015f94f25"
+    },
+    {
+      "path": "apps/theia/.npmrc",
+      "sha256": "a3808811efb8eaaf0e961f058b4e3084f7410610745651769e3ee29fe25aab2f"
+    },
+    {
+      "path": "apps/theia/Dockerfile",
+      "sha256": "d0c73205d985787b46011c30e249906c8dcb62ddacaffef654cb2f21e91c58a0"
+    },
+    {
+      "path": "apps/theia/Dockerfile.dockerignore",
+      "sha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205"
+    },
+    {
+      "path": "apps/theia/esbuild.mjs",
+      "sha256": "3489e5533202ac50a3d4a5f672faa8ebb95661a14fbbac077de19973d81e4b66"
+    },
+    {
+      "path": "apps/theia/package-lock.json",
+      "sha256": "a8566a537e01bc6897a626ad6c97bb76ef0d9c8d1cc0a8fde22fa5545bce55d3"
+    },
+    {
+      "path": "apps/theia/package.json",
+      "sha256": "84a4ffeb30843d9abe7a1d9c6a15f004d9c996ef317033561f9f1b7be95228e1"
+    },
+    {
+      "path": "apps/theia/source-entrypoint.mjs",
+      "sha256": "bf92708793f637e4757558c47e890d919532ed0940ed96c3b995d1b85be8c696"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "sha256": "6126d5e66c1194ada022b1a0bdb3505b8400891b13307fdc7fbb81c10b192e3f"
+    },
+    {
+      "path": "packages/contracts/src/index.ts",
+      "sha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c"
+    },
+    {
+      "path": "packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+    },
+    {
+      "path": "packages/contracts/tsconfig.json",
+      "sha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56"
+    },
+    {
+      "path": "packages/contracts/type-tests/identities.ts",
+      "sha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5"
+    },
+    {
+      "path": "packages/contracts/type-tests/source-v2.ts",
+      "sha256": "42850c5d5758fe58a86b0dc7d161a09004f013edb7c123b9ce5b10fa6de85070"
+    },
+    {
+      "path": "packages/contracts/type-tests/transactions.ts",
+      "sha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4"
+    },
+    {
+      "path": "packages/source-runtime/README.md",
+      "sha256": "307f7582903f79597009c6de266688ef355cfad733f9eb7d5ce04a9e2ebba7fc"
+    },
+    {
+      "path": "packages/source-runtime/index.d.ts",
+      "sha256": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836"
+    },
+    {
+      "path": "packages/source-runtime/index.js",
+      "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5"
+    },
+    {
+      "path": "packages/source-runtime/package-lock.json",
+      "sha256": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    {
+      "path": "packages/source-runtime/package.json",
+      "sha256": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88"
+    },
+    {
+      "path": "packages/source-runtime/test/runtime.test.mjs",
+      "sha256": "449453dd0f04d6a46bba670bdfbae32d57a2aaf5f8fafcbf0d3f6d171d18db4b"
+    },
+    {
+      "path": "packages/theia-source/.gitignore",
+      "sha256": "bfb16fc2dc3b7f24e20981aa586e31d66293c81eb7c2e5d0a9bbb252b13c6271"
+    },
+    {
+      "path": "packages/theia-source/package.json",
+      "sha256": "b14ef7694c0965df51a52916204e0a2f469f28c0560c78a063fa4ea42e3e505b"
+    },
+    {
+      "path": "packages/theia-source/patches/NOTICE.md",
+      "sha256": "533c6eaf7cbd53df300822e101109c4150a922771d0e213f3f065f60b9a97946"
+    },
+    {
+      "path": "packages/theia-source/patches/apply.mjs",
+      "sha256": "798945c9e0723b01cf87fcd1b9e00a9d0cf9375a46035c7a2f5c505421570b22"
+    },
+    {
+      "path": "packages/theia-source/patches/generate.mjs",
+      "sha256": "6c93bc72a6c7e68fd53f4d3f08cd6163aba28b678e704522153544995683458f"
+    },
+    {
+      "path": "packages/theia-source/patches/manifest.json",
+      "sha256": "5e0252f190fe0ea395118a0359311083872e146fc64ef158900552545a6b77d8"
+    },
+    {
+      "path": "packages/theia-source/patches/publication-receiver.js",
+      "sha256": "8a4ac889156365f73c07d8aac51c880858f0792ee0a0ea615c867ba88cbc5be1"
+    },
+    {
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+    },
+    {
+      "path": "packages/theia-source/src/browser/file-service.js",
+      "sha256": "c5d89e01bfddd3e2456b7f0f2eb1de6863a07320d0deab91902441dccba5dabf"
+    },
+    {
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "sha256": "4746945e90b64fb8e6db1edaa35ae70ffd973d3879d9eee2cf36ff1b1d179d55"
+    },
+    {
+      "path": "packages/theia-source/src/browser/history.js",
+      "sha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6"
+    },
+    {
+      "path": "packages/theia-source/src/browser/lifecycle.js",
+      "sha256": "966d6764905ef0132a260b8e3bfcbba70974b4ebf6dcda725d58974d0c086efd"
+    },
+    {
+      "path": "packages/theia-source/src/browser/model.js",
+      "sha256": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d"
+    },
+    {
+      "path": "packages/theia-source/src/browser/pending-store.js",
+      "sha256": "540dad125a789dfef52489c5a4cf6eaa30c655513043e0480c1992eaa4f530c5"
+    },
+    {
+      "path": "packages/theia-source/src/browser/proof-controls.js",
+      "sha256": "ccedeac783fd5120f3519421fe24da7fe0ed7f84c1325463fbd157b19d4ff5c8"
+    },
+    {
+      "path": "packages/theia-source/src/browser/proof-observer.js",
+      "sha256": "fed72dfc58e561445b03349781f41785d57ac7a6642b7dd994c9160900ce59ab"
+    },
+    {
+      "path": "packages/theia-source/src/browser/publication.js",
+      "sha256": "3584eefe6350a2b6ad1801ddea320fdb4c968599abef6c1b72ceb5c7467cc26b"
+    },
+    {
+      "path": "packages/theia-source/src/browser/session.js",
+      "sha256": "50c7fcbd9c2195b01bc1e0149e8d51732cf19c722db2dea464403fc526f71f1f"
+    },
+    {
+      "path": "packages/theia-source/src/common/positions.js",
+      "sha256": "6ed332bf80fe7489a5867d29395f20d03f2a8b353d102cdafc8806465ac2c0c8"
+    },
+    {
+      "path": "packages/theia-source/src/common/proof-variants.js",
+      "sha256": "22000c4afff64958571392e82143ddb917d2c44792b6b12ba079e40978d106ca"
+    },
+    {
+      "path": "packages/theia-source/src/node/backend-module.js",
+      "sha256": "f3e1f3e91c2748b1bd0e32fc287bd50e3f7f40b4c1e48faced982cffabdfe485"
+    },
+    {
+      "path": "packages/theia-source/test/bulk-admission.test.mjs",
+      "sha256": "3ed2be7fc40d72fd7c5f224543aa81eb26fd509d35033623975cd5ebbad017ba"
+    },
+    {
+      "path": "packages/theia-source/test/connection-status.test.mjs",
+      "sha256": "9e7650a185767acb82c2f4b6cf638d1d37a6923d862525bccf4230b1ffd7cb70"
+    },
+    {
+      "path": "packages/theia-source/test/draft-recovery.test.mjs",
+      "sha256": "e77cae085fe575acd7b5b8f1d6486b714202d7ffb6d74bb4862b6410d435c27f"
+    },
+    {
+      "path": "packages/theia-source/test/formatter-rejection.test.mjs",
+      "sha256": "e2b438610fe8502aa934749fef7679269adf6ae5b4ed0a047ef1ca0c6785374b"
+    },
+    {
+      "path": "packages/theia-source/test/history.test.mjs",
+      "sha256": "3cce1cda2279a83ccf9f282488eccd6d77c6ef3211b4dd7d7e128877922ac281"
+    },
+    {
+      "path": "packages/theia-source/test/lifecycle-pending.test.mjs",
+      "sha256": "098e074137ea87dd68836f7f4a769e1bcaeb3c2b2bb56a34727933c210c2dfcf"
+    },
+    {
+      "path": "packages/theia-source/test/model-reservations.test.mjs",
+      "sha256": "2522b44acfa336d816ae60b5c716aa394640d488f76ef390c0039b10cd54fea3"
+    },
+    {
+      "path": "packages/theia-source/test/native-disposal.test.mjs",
+      "sha256": "00cc39a644468f544bf8e65715d35d36b8e0921a05548a1bfbe2e63f9f863317"
+    },
+    {
+      "path": "packages/theia-source/test/plugin-metadata.test.mjs",
+      "sha256": "d97146baa1e90593a85cda0a2717a51c8fedd72f214331280171fd8026154599"
+    },
+    {
+      "path": "packages/theia-source/test/plugin-publication.test.mjs",
+      "sha256": "7a27839568ae68584b7dc1bcf77d8ce7db7784db6fb0847286a4a57915f0cc70"
+    },
+    {
+      "path": "packages/theia-source/test/positions.test.mjs",
+      "sha256": "ce5af55b92033866c537dda05d93e074a6b475bd3cec97543dcaa1ecb54da299"
+    },
+    {
+      "path": "packages/theia-source/test/proof-observer.test.mjs",
+      "sha256": "e35f45beea464836960d554d110a0e93b982f08892fe7855aa676f0eb577e931"
+    },
+    {
+      "path": "packages/theia-source/test/reference-lifecycle.test.mjs",
+      "sha256": "4ea536714b44090c13f51fdcee9a55296a6be5fb816d245b442095d8338d6876"
+    },
+    {
+      "path": "packages/theia-source/test/replicas.test.mjs",
+      "sha256": "a39757da9a935490c63cca87a858c031736419f24de61904f858eac671f209e8"
+    },
+    {
+      "path": "packages/theia-source/test/semantic-updates.test.mjs",
+      "sha256": "be78a12d2cc3c620016f820e904e7cbc31234fc014e66e46e246c1df417d4d6d"
+    },
+    {
+      "path": "packages/theia-source/test/widget-acquisition.test.mjs",
+      "sha256": "e00e1753d8ecd5f510481c69149178c930b5fdde643cec1bb89bdcc0ae0b7072"
+    },
+    {
+      "path": "proofs/source-collaboration/README.md",
+      "sha256": "0b56d38c05453c92401c1d3f4bd02cd85b9456747a582b3785b85d0b063f8a92"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/.gitattributes",
+      "sha256": "8b3b028429cce95af257a5e379d0f1771c6a5a942914f3095b186cccff930031"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/README.md",
+      "sha256": "d624a705510dc0d3cf7a00b07c07fad986d0af48ab438310491c4a494158d043"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/check-native-view.mjs",
+      "sha256": "3e147e6aa0e22b1faa201c5b8af9e14cc36d88d3a1f4ac7af6441c65849770b7"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-045-after-author.json",
+      "sha256": "e66c4cfa6385abd34baff53d0f2ea774c055d499226eea05ca67227784796110"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-045-author.json",
+      "sha256": "0755566379181d9e10d06bb220fcbf7892f7fb0e09f119da252c1d9eec01015b"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-045-before.json",
+      "sha256": "415fc11e183488068589e7b83e6ada2ae146c2e29a9ce11a4cf0589e58f9541c"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-045-packed.tap",
+      "sha256": "c15ec6f4797c0591a32ad4f7e71fe4d34e21f40c8f6d6ceafb6157ba99add816"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-046-author.json",
+      "sha256": "682dd9d643e6db6cf32a669b65fc2c3e73914b7f89e8d2f14f0600c8d331f83a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-046-component-after.tap",
+      "sha256": "42ab2fdc52af6f6c08c823df8619027401ab9c905650d88227030837f0635a20"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-046-component-before.tap",
+      "sha256": "a2ac52d10e6cc4fdb0fbf744be6187495fe45608210d302582018e3e494cc75d"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-046-packed.tap",
+      "sha256": "fb1e8dfe518bc28803d88fedc382dac916b702f83b01f6660dcb2b6d92a634fe"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-after-author.json",
+      "sha256": "7b53df209309c410a2127b5844c166ddfae21a4fe65dafade45e1d2e2ce3266f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-author.json",
+      "sha256": "6cee2f94da3dec03280ae52bab227af6d3437a72757ed3fbac0482e7269a0f3e"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-before.json",
+      "sha256": "1ab12ed91a3903f3e6a9721d3b7a488d8c766c0140784f81659b6b9aa853f3eb"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-component-after.tap",
+      "sha256": "ade9479252873577b3f8e9386d147cdfb0f8bcda81e67cd3350cd068620f42f8"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-component-before.tap",
+      "sha256": "c8b63103c05313a0157627dfcccf0d007950ef0f78f04ec08f1e0dfdbd4c0fdd"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-047-packed.tap",
+      "sha256": "7747f3018eac85d722bf8971a94b3a70bcaf6d8447abd9d0aa232f52608d028a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-admission-after-author.json",
+      "sha256": "daecc7dc662b76a0476585bb2713a99a174538ca2c9d7814c41276171c2fd818"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-admission-before.json",
+      "sha256": "b68d733b5b235432bf2f4c25834a4fd8674491c500088b37de5d02c1e6888dc2"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-author.json",
+      "sha256": "d880e9b45c3e613cc02f6200c141655c97dddad18f30bc2111f98020e82fceca"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-captured-wire.json",
+      "sha256": "b3e6956e3ae5ca1c0f806d97fa54e72507dfa17a93a638ddbecd96570292f66c"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-component-after.tap",
+      "sha256": "47c99321604072865c5883f68ba316e929e5ee13066c611dd3d523b89c7e6f60"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-component-before.tap",
+      "sha256": "f138b84273aae1205d35737004b2beec00478ceaf36b54fce32692d9d8967fe1"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-native-base-after.json",
+      "sha256": "5b6f12c01f20c73faf76ba804afca748d07053db604d9f90b5be86f90a608070"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-noop-after-author.json",
+      "sha256": "047e3aa5da7dd436157ef319d1ea5c2138e8c7cd3b8854b6ebb5eb47358d2d15"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-048-packed.tap",
+      "sha256": "0f492cf5c2d0a0a0a317c58be8fb81f47c6691b4421f930935788b6ec4456b13"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-author.json",
+      "sha256": "032bd3d7162f6b4b0b8445d8ed0c529950afb36756dcf919ccc423ae7b49b473"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-component-after.tap",
+      "sha256": "00730f1d75add9ee87f7dfc4fc4107865cf7ce4f2dcc29e3a215046767efc922"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-component-before.tap",
+      "sha256": "32cee37874d268d3560834ab26d2347c5902b0a1003c4a5561d2b5545d3cc9ed"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-native-artifact-map.json",
+      "sha256": "266bd5caeec7659ca221654c7478d6621e7d1fe0b8c586ea888127baa74c671f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-packed.tap",
+      "sha256": "6eba18bb529b8f55c8ec26863339d6599bfe1ff3d9acbf3f5d2ef487c70fc7e9"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-reviewer-probe-after-author.json",
+      "sha256": "42da2c0295dce4655dbba706de6b3e9787aecbcf949e273edfb21864ff015ed2"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-049-reviewer-probe-before.json",
+      "sha256": "d9bf6df54a6e61d5ecc6f265c867e9325a940046abfd6b2619851cb71ef61ab6"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-author.json",
+      "sha256": "d6d7dc279de9cc8f7afb23cc9aaf1166142798affbbde4ac2268d429211589af"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-before-source-hashes.json",
+      "sha256": "f708afc06c0a560f98be1bf9b9c7e768fc8406003b47607dde4bdd1fa6a4dad9"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-component-after.tap",
+      "sha256": "dad425cd374f75d9097aebd4b5b13c07b2bcfbb4c550928a59b0d97015e36d5f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-component-before.tap",
+      "sha256": "f7021721092892784339955c1f0eab0b1b0f6b829f899a9a3ca49050424abe28"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-native-before.json",
+      "sha256": "01674d97e6c4676d8382288e383bbb4108dbbe7b4143175b07800c2f4f9972b7"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-050-packed-after.tap",
+      "sha256": "a3a010d8c849758f4948515c97ca62336f09a684a0dccd7f1a5a389c66625150"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-author.json",
+      "sha256": "07b17d662a4a5ac1a0b5934c2ef6212bc6b2d1df1a16c95fb4525b0f908de250"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-component-after.tap",
+      "sha256": "3186edf69e6430240c79c27ae7e19846007289f080af4acb0623ebb5b5b02cd7"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-component-before.tap",
+      "sha256": "89014910e95898446ed6c761d63a9fa7d8d5179e250c948aa9f810c200970c1a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-delete-probe-after.json",
+      "sha256": "e44539296b2d51d54a07f5cbae0765bbf34305ecc2ab811bd261f3a99f1715ad"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-packed-after.tap",
+      "sha256": "c5554851d56e37cec9ac812d8c606360ed4aff5349392c4bb0b04dc3efeaedac"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-reviewer-before.json",
+      "sha256": "d295f755508aaaf1020a84bfed91719d37501231e4b8890ba43c1ba9ecb1efbc"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-051-reviewer-probe-after.json",
+      "sha256": "ade36a7f485e4c8b194892d2dc8a880cd81757654b9b2b3ec53a3d536a443e8c"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-052-author.json",
+      "sha256": "fb87d738fac5103214e0fa0069f041990e5f3c20bebf259aafef5149fcb29c2a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-052-browser-after.json",
+      "sha256": "7270c63d34438ca9e305e20a988d8a76d19bea906f792c50bcf842cbc198430f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-052-browser-before.json",
+      "sha256": "16b825fbe408df0483a7cfb2463f21d805304f0f82f5e7223708130beeca4d5f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-052-harness-setup-failure.json",
+      "sha256": "4a0d7b82bc807435d83fbd62b827c0996b40478a675a0c4bd1a47bfb2bde5f24"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-052-model-before.js",
+      "sha256": "ee714b2cc9f8f26e353c1580687c2377a2057bca88bba7fc6ffe79c10d7bdffe"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-052-native-artifact-map.json",
+      "sha256": "9a37442c5784585bc1e6b93c43b5fe34d87b29bb8e05803f2ff542abcbe62ec4"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-052-packed-after.tap",
+      "sha256": "fd281a3f3d978b137acc3c8e4e7ae3cf05fd3556de9cd36c844282dc0cdafecf"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-053-author.json",
+      "sha256": "8d007f9248f7f4ca2aa6285e6325620db974024477335fff42e5bfe26cbd20cd"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-053-default-after.json",
+      "sha256": "7270c63d34438ca9e305e20a988d8a76d19bea906f792c50bcf842cbc198430f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-053-default-after.txt",
+      "sha256": "fb5ffcceceb9f8129b1eaa0db7aa6f0559b9f14ff6eb240ba8b8cb60b047e304"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/BUG-053-default-before.txt",
+      "sha256": "4c5b734615d327be6bdf81e16cdf51ceaf03e559a900862e942a56cddf58c17a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/checkpoint-tests.tap",
+      "sha256": "7032c6f77ce6fbe872d4233a35ee85dca7f7f365dd94425ae0cb438964eaff5d"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/checkpoint.json",
+      "sha256": "fc2b5d0ae237e69a1d1e184dc4fe4c51b5982f4f014412f6e2be6a8b36ed493a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/compound-eol-after-author.json",
+      "sha256": "cf95a0240ae13c6ed8cd4e9987f92142026c5b88bf36cfe4b732c39519716157"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/eol-lineage-after-author.json",
+      "sha256": "3e90b55d4afa177ecf552d1722c504105c1d1db9c12c5cf67a2f6a5acf4444ec"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/history-typing-after-author.json",
+      "sha256": "db2dff6333e6a54b5148fed6ee896254e4cf1ac7f83be4b6c41dc24b896c42f9"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/lifecycle-author.json",
+      "sha256": "9352f3409e8efc7fe10077bb9aa6789101472fb6cf8836613e67dfe7676c2ef6"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/lifecycle-packed.tap",
+      "sha256": "7a6101b8619f0b3b960bacf279d4b433f9d6f812f879bb8a4ff3f5473e0a5c7f"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/position-regression-after.json",
+      "sha256": "ee8f120571f38fbe37c99a8e01ecbcb93ebab6b5475c0c720561b605ae7914c8"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/position-regression-after.tap",
+      "sha256": "2a4e45786d05298ac5e0f9442446a3f2b45af3b2a60bf0bc2909ed4e8ed75d50"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/position-regression-before.json",
+      "sha256": "2bceb14a65fdc40c79c250b948283d4d587db9b28fd7df6ec22c68525aa30a8e"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/position-regression-before.tap",
+      "sha256": "c46c573939ec9e9a0170125271c14c5786df0b2d3c5ef286e58465612dad3fb4"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/proof-observer-author.json",
+      "sha256": "f9c45dfb203e0cd40c96f97321e5e4950ce57fb9a5537411f9f07fc682eb20ea"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/proof-observer-ordinary.json",
+      "sha256": "b36606b650a1ea906ac37156b8476ffccc0c9ea1308ecaf33a42e8f10332c379"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/proof-observer-packed.tap",
+      "sha256": "0276dadb2acb36062c8aed5fd6761e645ab749556f265eab6de49e67c2b3c213"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/repeated-quarantine-after-author.json",
+      "sha256": "3e778d3e7758f562fcc9e6b3969fd3862d67f225b5f7d5da43eeb86bd8d47dc2"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/repeated-quarantine-before.json",
+      "sha256": "b4e3f28b2bb8762790aa166129f27e12908e1bb2f4a747385faefbd5a809dd45"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/repeated-quarantine-before.tap",
+      "sha256": "5e38f09700282d01e18f0044e51b8e3456c72c0fec008f31beb84d3f9e6cb25e"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/retention-author.json",
+      "sha256": "baa3c0b5a2ed196f51ac77829893c98e3636909d2195f9fdf5f460edddcfeafc"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/retention-packed.tap",
+      "sha256": "f29a53609691fc4b26e91e7bd035665cee2e5a921d765405b403c0f91b82e36d"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/review-repairs-packed.tap",
+      "sha256": "86ce3c9f8f1b44d6a57ace1ad427177a92c13e9437785616d3c559fd56cea3da"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/review-repairs.json",
+      "sha256": "9be4fcec3c605b5adb8cf33e8a3be1047ea4fba94af8dc343ae5af02c39ce5cb"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/variants-author.json",
+      "sha256": "0636686cbeb8fc1b18c0a54277ea355a42445afeceaf909ef89e8ea4ccecbb44"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/variants-packed.tap",
+      "sha256": "cf0f5023497d05ef0653cf708f9a927d09bc9d5cac3dbf3cad1d3075d58741f0"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/widget-author.json",
+      "sha256": "7c37efedc9dd9cbd14a936f43b409bd773aef056d4f79550d3a00e3bf652b8ee"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/widget-ordinary-attempt1.json",
+      "sha256": "26b087bafd47e62751e27728e6836d408f7ae142afd5763a2334bfc40d1fb41e"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/widget-ordinary-attempt2.json",
+      "sha256": "72ae876b20fe0583420c99a5141a616baa2bd13fd8046e98e527f6410b9d3c80"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/evidence/widget-packed.tap",
+      "sha256": "7c275d4c76d084f75ca02ba41889865268ab6f2bf9294b371490dc4be4540b4a"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/proof-extension/extension.cjs",
+      "sha256": "85e4b6dd3dc79ddf7deef2ecf9ca4fd880e435d7b359b1caf47f2322d7c3aebd"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/proof-extension/package.json",
+      "sha256": "3e31bdeff4a42832eb093340ed3c7b1cc622dcfb2a9697d3bba7660d6762d319"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/Dockerfile",
+      "sha256": "7217a1c0d18f223da53d4770e42a1193d56a5ed98ab97396d60d17762f35523e"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/README.md",
+      "sha256": "5c2e6cbc1bd6fa395d24974acd1d438c286613793300663aea3316fc93cedc1d"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/gateway.mjs",
+      "sha256": "e9ba3293fb568055228aceb33d9f6bda4c819a328105ff0c30c225316b2629e3"
+    },
+    {
+      "path": "proofs/source-collaboration/gateway/gateway.test.mjs",
+      "sha256": "f81504b88eba5e8e06735951f6ba1d6a688dd8cab684c90db04bb40947b108e0"
+    },
+    {
+      "path": "proofs/workspace-routing/.dockerignore",
+      "sha256": "893acb91643519428715a11994e3ddb7dadf9a0bd834438fbc5f1420c453e49b"
+    },
+    {
+      "path": "proofs/workspace-routing/.gitattributes",
+      "sha256": "06ceb7c2368c50e9708ebd0693ad45eb89226254c68334258052e96607cad9d6"
+    },
+    {
+      "path": "proofs/workspace-routing/Gateway.Dockerfile",
+      "sha256": "ed8775805917d6a47102d0d4adddc927a1ec6f5334ab981689517fee19bb7a07"
+    },
+    {
+      "path": "proofs/workspace-routing/browser.mjs",
+      "sha256": "4c122b9ba3b7d179ccf162ec9a16197390f8e1d77819ff4f1e54b24354d2e6fa"
+    },
+    {
+      "path": "proofs/workspace-routing/entrypoint.mjs",
+      "sha256": "ed23425468bcfe392e84bb620f8519cdab08b822b0e38cd56284d1e3c089e72f"
+    },
+    {
+      "path": "proofs/workspace-routing/extension-inventory.json",
+      "sha256": "577e72a9c8f883dc233b62ee00671481d1e8dba98a4d7b9e51a92d26b7ef29b5"
+    },
+    {
+      "path": "proofs/workspace-routing/fetch-extensions.py",
+      "sha256": "715dfab4b9619a0c9f8a8c2bab91fab306592d47b927a74538559a6dd516116b"
+    },
+    {
+      "path": "proofs/workspace-routing/fixture/.theia/settings.json",
+      "sha256": "e36232df9c3475d836900fa709723e70f667e46d9da64b38db0fa26d6d5265df"
+    },
+    {
+      "path": "proofs/workspace-routing/fixture/README.md",
+      "sha256": "a01d2f1a67f04100c508696a4ef3737e46d1f4700a5a960a96c6844444ff1570"
+    },
+    {
+      "path": "proofs/workspace-routing/fixture/app.mjs",
+      "sha256": "e8cfff3098f1a848016a303095679f6635f6486336e289f1193b401aeeb07e10"
+    },
+    {
+      "path": "proofs/workspace-routing/fixture/tsconfig.json",
+      "sha256": "4f55c614f990d0ff7b6c8ecbf6140ed50167e4c9c67acb5535a21963a2b9e4d0"
+    },
+    {
+      "path": "proofs/workspace-routing/gateway.mjs",
+      "sha256": "80b47354f14bd9e9c50bcb5fc7aa1d05789e6c758582a73bb736acd28f1db54b"
+    },
+    {
+      "path": "proofs/workspace-routing/logged-process.mjs",
+      "sha256": "94f13c3b6a2d46a9695d3fdc2fe06e069fc9bc4c5f5c708c4cb643ceb715797e"
+    },
+    {
+      "path": "proofs/workspace-routing/notices/typescript-LICENSE.txt",
+      "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+    },
+    {
+      "path": "proofs/workspace-routing/notices/typescript-ThirdPartyNoticeText.txt",
+      "sha256": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c"
+    },
+    {
+      "path": "proofs/workspace-routing/proof-extension/extension.cjs",
+      "sha256": "2c6e985902d8684db7e78987918018776ed32149de1f5e4253c2f3094ed24653"
+    },
+    {
+      "path": "proofs/workspace-routing/proof-extension/package.json",
+      "sha256": "c146b547f6c4f9f5817998f03d74f7a9d83f784b89c0ea74aca5ceaada25a7b4"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-build.mjs",
+      "sha256": "195392f78f9e3490446cd77deeb0bea91b1c3cb222335c7408744220761f6f1a"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-fixtures.mjs",
+      "sha256": "bcc05c3f04368b0826abcff639c7f243a185ca4cca03c1d020e08247a0bd2229"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration-ownership.test.mjs",
+      "sha256": "6825ecdbfdd900f6c9fdcf0950de8f7f03714d534d8d5618e916eb31a675addc"
+    },
+    {
+      "path": "scripts/proofs/source-collaboration.mjs",
+      "sha256": "d9cae095d91fb8763d849af656b70f5c3bab34885d6e97af548cada91c5df17a"
+    },
+    {
+      "path": "services/source/.npmrc",
+      "sha256": "0ed44e7d606cd7a9eba915a10f13a13a09ea85e4b2bb4415bb0c481dbdcded51"
+    },
+    {
+      "path": "services/source/Dockerfile",
+      "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+    },
+    {
+      "path": "services/source/Dockerfile.dockerignore",
+      "sha256": "8843559f22f679383f61934fadf09bb48220377fe9b78082788bb1d7da741f57"
+    },
+    {
+      "path": "services/source/README.md",
+      "sha256": "e8f44d7f10d7b63753dc6ddf6e821e83acb10e0933facf3977588503101c8c4e"
+    },
+    {
+      "path": "services/source/package-lock.json",
+      "sha256": "4ade49a139214455e8804f58c40b739798de3fe5c356352294abe87036475048"
+    },
+    {
+      "path": "services/source/package.json",
+      "sha256": "07f0989c28797139a6175edf33977fe9ccaab90c49aa5076e1fafd280819103c"
+    },
+    {
+      "path": "services/source/src/authority.js",
+      "sha256": "6d87c67f859a7b083a62ab0301d9a5256a5e7a4e7e2a5a0ba5eac9d3e8c54ec9"
+    },
+    {
+      "path": "services/source/src/candidate.js",
+      "sha256": "d2cd05ee4d30be66a9a327b9841adae298e92aa3b51fcde6607b6ba2b8eca4f8"
+    },
+    {
+      "path": "services/source/src/cas.js",
+      "sha256": "77d0c3c949602f3f831ef077a219039c6aa52fc981f2fc12ea14c00e7a397dcf"
+    },
+    {
+      "path": "services/source/src/errors.js",
+      "sha256": "6e86e9b94bf0096a2f0f37c2a38e4ffde3f3555fba3acc378755822935fc6a3c"
+    },
+    {
+      "path": "services/source/src/main.js",
+      "sha256": "1ddd37dae2399b7f1e950c33f8f49caf2056deb37d173447c6c49b06c02a633d"
+    },
+    {
+      "path": "services/source/src/projector.js",
+      "sha256": "731c0a8209ca3f95207c102bcb111e46684fab24a58038c54c26ce23ba94c199"
+    },
+    {
+      "path": "services/source/src/schema.sql",
+      "sha256": "900eb583463a6aa38f25b599606b40b8f019d614decae7eb20599821173534fb"
+    },
+    {
+      "path": "services/source/src/server.js",
+      "sha256": "0e983f99328d155f8dbd52b5b9e235c004cb2dfe0632928ea41a0d05d986d72a"
+    },
+    {
+      "path": "services/source/test/candidate.test.mjs",
+      "sha256": "f86acf46c3e0750b6a3b45a90433020444d5ecb8005ecbd94b60b628947c90f9"
+    },
+    {
+      "path": "services/source/test/consumer-types.mts",
+      "sha256": "eeca1d2cba85530c49b07011eafded303ed619a3984ccf1cde368368b2b795d3"
+    },
+    {
+      "path": "services/source/test/integration.mjs",
+      "sha256": "d6421440f36adec7a80fae7284f4e59bdd5e6eff1a08d770898f4aa97b4c2d8e"
+    },
+    {
+      "path": "services/source/test/packaging.test.mjs",
+      "sha256": "f89f948a319c14d138a737f121722d8dfdeba32e58750efdbd4b61a6c531f3e6"
+    },
+    {
+      "path": "services/source/test/page-budget.test.mjs",
+      "sha256": "e71b747cecc56fd6b4356dbb734e7768d825f97dd71e385e3723a65097c82a64"
+    },
+    {
+      "path": "services/source/test/run-owned-proof.mjs",
+      "sha256": "6abc7649a50a1480726a36eb968f6e4fc825884108dc55a848631b9df02af6c0"
+    }
+  ]
+}

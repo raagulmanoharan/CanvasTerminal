@@ -1,0 +1,168 @@
+{
+  "changedPaths": [
+    "tests/delivery-policy.test.mjs"
+  ],
+  "onlyCountLiteralChanged": true,
+  "files": [
+    {
+      "snapshot": "before",
+      "commit": "db9e178cbe80b6269c1728203bbe55176886ba8b",
+      "path": "/tmp/canvas-bug054-independent/before/tests/delivery-policy.test.mjs",
+      "gitBlob": "5eee1a57b76a80d3200b11d2a72c0aa951440043",
+      "sha256": "d22b08e116f4f8044db43197a3d74753d6ed8fc89519a669b21c10b489cc5e64"
+    },
+    {
+      "snapshot": "before",
+      "commit": "db9e178cbe80b6269c1728203bbe55176886ba8b",
+      "path": "/tmp/canvas-bug054-independent/before/scripts/lib/delivery-policy.mjs",
+      "gitBlob": "f5c836ac38f8d63c0b3c024117ae1b8be8089c5a",
+      "sha256": "f98c2f8a03946c8e21d1c0ecfbf4c744935b75fe6ca3b142ef6060dfe7f5df52"
+    },
+    {
+      "snapshot": "before",
+      "commit": "db9e178cbe80b6269c1728203bbe55176886ba8b",
+      "path": "/tmp/canvas-bug054-independent/before/delivery/board.json",
+      "gitBlob": "f7bcb50575fc6f660bcce0679ff18852901664b0",
+      "sha256": "59d366d444ca762e3a2a81285ffa5e5f8ee9b6e2e42b38f5bb6b5d34b08d8bbf"
+    },
+    {
+      "snapshot": "after",
+      "commit": "2296e7848c2ecd2714fcf0350f06d471163347e5",
+      "path": "/tmp/canvas-bug054-independent/after/tests/delivery-policy.test.mjs",
+      "gitBlob": "b93a9a7d8db9c817b57d284baebc9a86bf8b19ea",
+      "sha256": "da48bac1fae3b7a3b6390a46fcdea99a2401836b060c4a54df39f72fea1db76e"
+    },
+    {
+      "snapshot": "after",
+      "commit": "2296e7848c2ecd2714fcf0350f06d471163347e5",
+      "path": "/tmp/canvas-bug054-independent/after/scripts/lib/delivery-policy.mjs",
+      "gitBlob": "f5c836ac38f8d63c0b3c024117ae1b8be8089c5a",
+      "sha256": "f98c2f8a03946c8e21d1c0ecfbf4c744935b75fe6ca3b142ef6060dfe7f5df52"
+    },
+    {
+      "snapshot": "after",
+      "commit": "2296e7848c2ecd2714fcf0350f06d471163347e5",
+      "path": "/tmp/canvas-bug054-independent/after/delivery/board.json",
+      "gitBlob": "f7bcb50575fc6f660bcce0679ff18852901664b0",
+      "sha256": "59d366d444ca762e3a2a81285ffa5e5f8ee9b6e2e42b38f5bb6b5d34b08d8bbf"
+    }
+  ],
+  "priorBoard": {
+    "commit": "1a43489de353289889c8334b68a913ea99f9bedb",
+    "sha256": "ebd9505685998c0975886998db6308224648a4dd06401435aafcf3407f0ef42e",
+    "count": 52
+  },
+  "addedCardIds": [
+    "CID-006"
+  ],
+  "removedCardIds": [],
+  "beforeAfterBoardIdentical": true,
+  "cardCount": 53,
+  "gateCount": 10,
+  "releaseState": "not_ready",
+  "cid006": {
+    "id": "CID-006",
+    "sprint": "S0",
+    "title": "Version patch format and acceptance contracts",
+    "owner": "F",
+    "contributors": [
+      "L"
+    ],
+    "dependsOn": [
+      "CID-005"
+    ],
+    "status": "building",
+    "reviewer": "V",
+    "verifier": "Q",
+    "gateStatus": "not_run",
+    "evidence": [
+      "EV-CID006-packet-v2-review"
+    ],
+    "type": "foundation",
+    "description": "Add the independently reviewed patch-v2 type/spec boundary for create formats, explicit EOL intent, trusted review separation and storage-capable results while preserving frozen contracts.",
+    "priority": "P0",
+    "acceptanceCriteria": [
+      "Exact reviewed patch-v2 declarations preserve frozen v1/source-v2 and reuse existing source format/error types.",
+      "Type-positive and negative cases prove create discrimination, trusted-field separation, identity brands and unchanged v1 imports.",
+      "Packed type-only export resolves with actual TypeScript; no runtime entry or service implementation is fabricated.",
+      "Independent exact-commit specification and compiler verification pass; ARCH03/04 runtime prerequisites remain intact."
+    ],
+    "requiredChecks": [
+      "acceptance:CID-006"
+    ],
+    "liveRequirements": [],
+    "scope": [
+      "packages/contracts/src/patch-v2.ts",
+      "packages/contracts/type-tests/patch-v2.ts",
+      "packages/contracts/package.json",
+      "docs/patch-protocol-v2.md"
+    ],
+    "blocked": null,
+    "review": null,
+    "verification": null,
+    "integratedCommit": null,
+    "nextAction": "F implements reviewed revision2 in isolated patch-contract worktree; root owns exact type-only export. V/Q review and verify compiler/spec boundaries before accepting. No runtime services or source-v2 changes."
+  },
+  "g0AddedDependencies": [
+    "CID-006"
+  ],
+  "g0Status": "blocked",
+  "proposalReview": {
+    "id": "EV-CID006-packet-v2-review",
+    "cardId": "CID-006",
+    "actor": "V",
+    "kind": "review",
+    "commit": "6afa8d5dd2cb09e0c93a2c84df918a7f152d1672",
+    "result": "passed",
+    "exitCode": 0,
+    "signal": null,
+    "truncated": false,
+    "boundary": "local",
+    "liveBoundaries": [],
+    "sourceDirty": false,
+    "checks": [
+      "implementation_packet_review"
+    ],
+    "command": "Independent read-only exact proposal/type declaration, frozen contract, source inventory and hash review",
+    "environment": "All15 inventory objects and handoff bytes match. Type/spec-only assignment approved; implementation/compiler/runtime acceptance not performed. Frozen v1/source-v2 remain unchanged.",
+    "artifacts": [
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/archive-index.json",
+        "sha256": "8ea79842eca83c1789971b2d6c7c94a29107b09707be6745fcf251d435cee128"
+      },
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/CHANGELOG.md",
+        "sha256": "c934d3ab003411c82c6fee6685d5787def3d7f9a56403711008ae0266abe5c54"
+      },
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/CID-006-patch-v2-proposal.md",
+        "sha256": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5"
+      },
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/CID-006-patch-v2-proposal.v1.md",
+        "sha256": "d2046ae298654c6eb54f73a2229d5a716d248e71621cfb336d764c7f5d7d7595"
+      },
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/handoff.json",
+        "sha256": "ddd532639965bf48d4bd50299fed3935749084bcfdd89849cb073d8e620e5442"
+      },
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/handoff.v1.json",
+        "sha256": "61caeed64905256a3cdcc36d1d8f031e70cf76da25a388d66e2ea3ce3d5f17be"
+      },
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/sources.json",
+        "sha256": "0f12e985c154aebc39577c92f666cc592ecad072d67980971320d8b1d051e297"
+      },
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-arch04-packet-39a22f5/sources.tsv",
+        "sha256": "fdf26bc417127d6cff281736b760c28a211375552aa5d6d9ba15ea73a0092229"
+      },
+      {
+        "path": "delivery/evidence/cid006-packet-review-v2/tmp/canvas-cid006-planning-review-v2.json",
+        "sha256": "38fec3212f123500c77940c14629b7fd046c9b82b9ffd4bf29e80635aee0b0d6"
+      }
+    ]
+  },
+  "proposalGitBytesVerified": true
+}

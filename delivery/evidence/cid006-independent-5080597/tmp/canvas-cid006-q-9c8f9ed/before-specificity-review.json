@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "card": "CID-006",
+  "relatedIssue": "BUG-057",
+  "reviewer": "/root/source_feasibility",
+  "role": "Q",
+  "candidate": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+  "recordedAt": "2026-11-28T00:25:14.658527+00:00",
+  "disposition": "positive_boundaries_verified_negative_specificity_pending_repair",
+  "actualRun": {
+    "resultPath": "/tmp/canvas-cid006-q-9c8f9ed/positive-packed/result.json",
+    "resultSha256": "0316d751b9a0ec1d6e4b6a61c2498caf0deaca397547fb5f9e844b7fd5f5ae27",
+    "commands": 9,
+    "allContractFixturesExit": 0,
+    "positiveCompilerExit": 0,
+    "packedConsumerExit": 0,
+    "threeRuntimeImportsRejected": true,
+    "twoOriginalNegativeCompilerExits": 2
+  },
+  "findings": [
+    "All67 exact inputs match final9c and source/program6a. All12 frozen boundaries match d859152; approved proposal/declaration hashes match.",
+    "Actual TypeScript5.9.3 compiles all contract fixtures, the positive support program and real offline installed tarball consumer. All3 runtime exports reject import with ERR_PACKAGE_PATH_NOT_EXPORTED; installed package bytes match snapshot and package directory is not a symlink.",
+    "The unchanged isolated update_eol_variable and update_bom_variable programs each return actual TS2322 exit2, but diagnostics select a hypothetical create arm missing encoding because imported legacyUpdate retains broad FileChange type. These do not independently prove their named format prohibition.",
+    "The raw bounded runner counts expected shape rejection as passed; this reviewer explicitly withholds named-oracle credit for the two flawed programs and withholds complete CID-006 verification pending BUG-057. Full fixture still compiles with expected-error directives; no public declaration defect is inferred."
+  ],
+  "notRun": [
+    "Remaining45 isolated programs pending narrowed fixture",
+    "Whole-root73 test suite",
+    "Architecture, browser, Docker, database, network/provider or active8e fixture tests"
+  ],
+  "sourceMutation": false,
+  "topLevelNodeModulesSymlinkCreated": false,
+  "next": "Verify the frozen F test-only repair using actual compiler and targeted weakening controls, then seal a separate exact-candidate Q result."
+}

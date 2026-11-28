@@ -1,0 +1,71 @@
+{
+  "reason": "Exact three unused obsolete658 Theia build cache records, bounded by old build timestamps and parent chain. Preserve current8e/acceptedARCH01. No global prune.",
+  "recordedAt": "2026-11-27T23:58:27.008748+00:00",
+  "selection": [
+    {
+      "CreatedAt": "2026-11-27 23:31:39.52315396 +0000 UTC",
+      "Description": "[stage-0 5/5] WORKDIR /opt/canvas/apps/theia",
+      "ID": "myra40t2t9jpx0cj9hry3xgpb",
+      "LastUsedAt": "26 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "ai4qbal8iivvqv3ulnbzsylir"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "0B",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 23:31:34.315366188 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'apt-get update  && apt-get install -y --no-install-recommends python3 make g++ pkg-config libsecret-1-dev libx11-dev libxkbfile-dev  && ln -s apps/theia /opt/canvas/theia  && ln -s proofs/workspace-routing /opt/canvas/proof  && cd /opt/canvas/apps/theia  && npm ci --strict-ssl=true --no-audit --no-fund  && npm run rebuild  && npm run build  && python3 /opt/canvas/proof/fetch-extensions.py /opt/canvas/plugins  && cp -R /opt/canvas/proof/proof-extension /opt/canvas/plugins/canvas-ide.workspace-routing-proof  && cp -R /opt/canvas/proofs/source-collaboration/adapter/proof-extension /opt/canvas/plugins/canvas-ide.source-collaboration-proof  && chmod -R a+rX /opt/canvas  && mkdir -p /workspace/repo  && chown -R node:node /workspace /home/node  && rm -rf /var/lib/apt/lists/* /tmp/canvas-npm-cache'",
+      "ID": "ai4qbal8iivvqv3ulnbzsylir",
+      "LastUsedAt": "26 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "kyk0k679opjvpu0jcxlpkxhlj"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "782.9MB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 23:30:48.605508169 +0000 UTC",
+      "Description": "[stage-0 3/5] COPY . /opt/canvas",
+      "ID": "kyk0k679opjvpu0jcxlpkxhlj",
+      "LastUsedAt": "26 minutes ago",
+      "Mutable": false,
+      "Parents": [
+        "tvmm0w15hf31u3dnqx09wfuj8"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "1.289MB",
+      "Type": "regular",
+      "UsageCount": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "myra40t2t9jpx0cj9hry3xgpb",
+      "exitCode": 0,
+      "stdout": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\nmyra40t2t9jpx0cj9hry3xgpb               \ttrue \t\t0B        \t26 minutes ago\nTotal:\t0B\n",
+      "stderr": ""
+    },
+    {
+      "id": "ai4qbal8iivvqv3ulnbzsylir",
+      "exitCode": 0,
+      "stdout": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\nai4qbal8iivvqv3ulnbzsylir               \ttrue \t\t782.9MB   \t26 minutes ago\nTotal:\t782.9MB\n",
+      "stderr": ""
+    },
+    {
+      "id": "kyk0k679opjvpu0jcxlpkxhlj",
+      "exitCode": 0,
+      "stdout": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\nkyk0k679opjvpu0jcxlpkxhlj               \ttrue \t\t1.289MB   \t26 minutes ago\nTotal:\t1.289MB\n",
+      "stderr": ""
+    }
+  ]
+}

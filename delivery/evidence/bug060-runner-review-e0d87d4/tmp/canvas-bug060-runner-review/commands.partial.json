@@ -1,0 +1,284 @@
+[
+  {
+    "name": "source-head",
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/source-head.stdout.log",
+      "bytes": 41,
+      "sha256": "6a45dbf1bbd4df06bd78ef08634d09c743208f636df6d30fbaf79565ac630321"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/source-head.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "source-status-before",
+    "argv": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/source-status-before.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/source-status-before.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "node-version",
+    "argv": [
+      "node",
+      "--version"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/node-version.stdout.log",
+      "bytes": 9,
+      "sha256": "249baf635bb43877fcb9422efa1a4904b702d0ddf14d3949b7cd0950d5229c81"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/node-version.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "baseline-syntax",
+    "argv": [
+      "node",
+      "--check",
+      "/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/baseline-syntax.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/baseline-syntax.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "baseline-inert",
+    "argv": [
+      "node",
+      "/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/baseline-inert.stdout.log",
+      "bytes": 2392,
+      "sha256": "9cc6bd685ed03ee2d0ce90ef2cc2e45c211b1dfcb0769b4544ae9616172c9f18"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/baseline-inert.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "candidate-syntax",
+    "argv": [
+      "node",
+      "--check",
+      "/tmp/canvas-arch02-independent-BUG060.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/candidate-syntax.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/candidate-syntax.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "candidate-inert",
+    "argv": [
+      "node",
+      "/tmp/canvas-arch02-independent-BUG060.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/candidate-inert.stdout.log",
+      "bytes": 2392,
+      "sha256": "9cc6bd685ed03ee2d0ce90ef2cc2e45c211b1dfcb0769b4544ae9616172c9f18"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/candidate-inert.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "scratch-syntax",
+    "argv": [
+      "node",
+      "--check",
+      "/tmp/canvas-arch02-scratch-regressions.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/scratch-syntax.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/scratch-syntax.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "scratch-inert",
+    "argv": [
+      "node",
+      "/tmp/canvas-arch02-scratch-regressions.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/scratch-inert.stdout.log",
+      "bytes": 446,
+      "sha256": "f840bf34dfe86431e35598431358ff3aebc6f5e5095da317be85c9fb166aab71"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/scratch-inert.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "aggregator-syntax",
+    "argv": [
+      "node",
+      "--check",
+      "/tmp/canvas-arch02-aggregate.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/aggregator-syntax.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/aggregator-syntax.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "aggregator-inert",
+    "argv": [
+      "node",
+      "/tmp/canvas-arch02-aggregate.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/aggregator-inert.stdout.log",
+      "bytes": 561,
+      "sha256": "12808af927b7b241dba0eb074d4f813798c5646ca9166061fb9a8a4d1e14b22e"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/aggregator-inert.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "bounded-runner-diff",
+    "argv": [
+      "diff",
+      "-u",
+      "/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs",
+      "/tmp/canvas-arch02-independent-BUG060.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/bounded-runner-diff.stdout.log",
+      "bytes": 15253,
+      "sha256": "f997ab8bb6636aea475033f9803bff4a00d3d459ca11d8dd4d151ec8832baa64"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/bounded-runner-diff.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "source-status-after",
+    "argv": [
+      "git",
+      "status",
+      "--short"
+    ],
+    "cwd": "/workspace/canvas-ide-theia-collaboration",
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "signal": null,
+    "stdout": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/source-status-after.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "path": "/tmp/canvas-bug060-runner-review/logs/source-status-after.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

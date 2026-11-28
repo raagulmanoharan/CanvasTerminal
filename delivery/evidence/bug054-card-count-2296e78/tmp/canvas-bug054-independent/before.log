@@ -1,0 +1,32 @@
+TAP version 13
+# Subtest: canonical board has complete references and an honest initial release state
+not ok 1 - canonical board has complete references and an honest initial release state
+  ---
+  duration_ms: 18.319761
+  type: 'test'
+  location: '/tmp/canvas-bug054-independent/before/tests/delivery-policy.test.mjs:27:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    53 !== 52
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 52
+  actual: 53
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/canvas-bug054-independent/before/tests/delivery-policy.test.mjs:29:48)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43.699826

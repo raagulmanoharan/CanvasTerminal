@@ -1,0 +1,20 @@
+diff --git a/tmp/canvas-arch02-independent-BUG059-corrected.mjs b/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs
+index 2cef7ee..4baa825 100644
+--- a/tmp/canvas-arch02-independent-BUG059-corrected.mjs
++++ b/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs
+@@ -451,7 +451,14 @@ async function rejectHistory(client,path){
+   const oldMessages=client.page.locator('.theia-notification-list-item-container').filter({hasText:pattern}).filter({visible:true});
+   // Clear only an already-observed matching notification through its real UI,
+   // so an earlier rejection cannot satisfy the next native Undo's visibility.
+-  while(await oldMessages.count()){assert.ok(dismissed.length<16,'Bounded prior history notifications');const old=oldMessages.first(),clear=old.locator('[title="Clear"][data-message-id]');dismissed.push({message:await old.innerText(),messageId:await clear.getAttribute('data-message-id')});await clear.click();}
++  while(await oldMessages.count()){
++    assert.ok(dismissed.length<16,'Bounded prior history notifications');const old=oldMessages.first(),clear=old.locator('[title="Clear"][data-message-id]'),messageId=await clear.getAttribute('data-message-id');assert.equal(typeof messageId,'string');assert.ok(messageId);
++    const escapedId=await client.page.evaluate(id=>CSS.escape(id),messageId),exactOld=client.page.locator('.theia-notification-list-item-container').filter({has:client.page.locator(`[data-message-id="${escapedId}"]`)});
++    const observed={message:await old.innerText(),messageId};dismissed.push(observed);await clear.click();
++    // The pinned native manager throttles DOM updates. Observe this exact ID
++    // leaving every visible notification surface before inspecting the next one.
++    await poll(()=>exactOld.filter({visible:true}).count(),count=>count===0,`prior history notification ${messageId} hidden or detached after native Clear`);observed.hiddenOrDetached=true;
++  }
+   assert.equal(await client.page.locator('.theia-notification-message').filter({hasText:pattern}).filter({visible:true}).count(),0);
+   const before=database(),stateBefore=await inspect(client),modelBefore=stateBefore.models.find(m=>m.uri.endsWith('/'+path)),eventsBefore=stateBefore.events.filter(e=>e.kind==='writer-rejected').length;
+   await historyKey(client,path,'undo');await poll(()=>inspect(client),s=>s.events.filter(e=>e.kind==='writer-rejected').length>eventsBefore,'guarded history rejection event');

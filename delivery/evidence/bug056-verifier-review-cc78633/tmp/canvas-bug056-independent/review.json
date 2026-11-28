@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "issue": "BUG-056",
+  "reviewer": "/root/source_feasibility",
+  "reviewerRole": "V",
+  "reviewedAt": "2026-11-28T00:24:05.374417+00:00",
+  "productCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "disposition": "approved_verifier_preparation_only",
+  "classification": "verifier_incorrect_lifecycle_assumption",
+  "originalRunner": {
+    "path": "/tmp/canvas-arch02-independent-8e69742-run2.mjs",
+    "sha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836"
+  },
+  "correctedRunner": {
+    "path": "/tmp/canvas-arch02-independent-BUG056-corrected.mjs",
+    "sha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6"
+  },
+  "sourceFindings": [
+    "Pinned Theia @theia/monaco1.77.0 MonacoEditorProvider.createMonacoEditorOptions explicitly sets options.model=null (src/browser/monaco-editor-provider.ts:244).",
+    "MonacoEditor constructor creates the real StandaloneEditor before static create awaits init. Exact8e patched init calls sourceAdapter.beforeWidgetInit before the second model reference; the source adapter pauses at the captured gate using the already-acquired source model identity.",
+    "MonacoEditor.handleVisibilityChanged(true) later attaches baseModel with setModel. A constructed native control with no attached model is valid at this pre-registration gate.",
+    "Both patched src/browser/monaco-editor.ts and lib/browser/monaco-editor.js were reconstructed from the audited published source and the exact8e manifest; their SHA256 values match the pinned postimages. SourceBinding and frontend observer copies match exact8e Git bytes."
+  ],
+  "retainedEvidence": [
+    "All15 original map artifact hashes match. Actual run2 used unchanged b658 runner and failed the attached-model assertion at a reached, unreleased widget gate.",
+    "Captured acquired binding $model22 matches payload FileId/URI/version; no native control has $model22 attached. This is consistent with the pinned initialization order, not evidence of missing native construction.",
+    "Original local initial/during arrays were not persisted. The exact before/during ID delta and identity of one newly created control cannot be retroactively proved.",
+    "No peer rename/delete or gate release occurred for this first widget interval before failure. Browser teardown is not adapter-disposal proof. Original run/report/map remain unchanged."
+  ],
+  "correctionFindings": [
+    "Only the widget loop changed; all remaining runner bytes including formatter, Undo/draft checkpoints,17groups and9mutant definitions are identical.",
+    "Before opening, the correction persists exact state and requires no pre-existing binding/URI for the unique fixture. It uses the same real native Quick Open.",
+    "At the reached gate it persists before/during IDs and requires exactly one new actual control with null model/URI; matching acquired binding must have exact FileId/URI/modelId/version/text and registry membership. The control is not fabricated or directly disposed.",
+    "After the real peer command, it requires the exact authority revision and operation-specific commit notification plus changed path/absence before release. In exact8e session.js, commit notification follows publication.completed and persistence.",
+    "It preserves the visible stale-acquisition rejection and now waits for the same captured control.editorId, acquired model and old URI to disappear; normal renamed-path opening/file identity and deleted-file absence assertions remain."
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/tmp/canvas-bug056-independent/inspect-evidence.py"
+      ],
+      "startedAt": "2026-11-28T00:21:33.651138+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "log": "/tmp/canvas-bug056-independent/evidence-inspection.log",
+      "logSha256": "b3208c0b0e0ab26b89d2120cc6cf78f8ec8d37461008c04fa239c5e8c2be207a",
+      "truncated": false
+    },
+    {
+      "argv": [
+        "node",
+        "--check",
+        "/tmp/canvas-arch02-independent-BUG056-corrected.mjs"
+      ],
+      "sourceSha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+      "startedAt": "2026-11-28T00:23:29.978230+00:00",
+      "finishedAt": "2026-11-28T00:23:30.022273+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "log": "/tmp/canvas-bug056-independent/syntax.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "boundary": "syntax/inert only; no --execute"
+    },
+    {
+      "argv": [
+        "node",
+        "/tmp/canvas-arch02-independent-BUG056-corrected.mjs"
+      ],
+      "sourceSha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+      "startedAt": "2026-11-28T00:23:30.022450+00:00",
+      "finishedAt": "2026-11-28T00:23:30.082881+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "log": "/tmp/canvas-bug056-independent/inert.log",
+      "logSha256": "9cc6bd685ed03ee2d0ce90ef2cc2e45c211b1dfcb0769b4544ae9616172c9f18",
+      "boundary": "syntax/inert only; no --execute"
+    }
+  ],
+  "supportingReports": [
+    {
+      "path": "/tmp/canvas-bug056-independent/evidence-inspection.json",
+      "sha256": "2610a8ffa317234921ac786c3c87d79b778be9be8abb93b4027083f08682e77b"
+    },
+    {
+      "path": "/tmp/canvas-bug056-independent/static-correction-review.json",
+      "sha256": "6ddc2cf95e114784062ded8bcf87333ae4b5bb638af5b4b09e3814f805c958f8"
+    },
+    {
+      "path": "/tmp/canvas-bug056-independent/runner.diff",
+      "sha256": "602f562326744631cb650988fc314999935c7c3bb70cc68a621248c8701cfeaa"
+    }
+  ],
+  "limits": [
+    "No browser, Docker, database, network, provider or Q fixture operations were performed by this reviewer.",
+    "Syntax/inert checks and source inspection approve only verifier preparation. A fresh actual native run must establish corrected widget cleanup and later acceptance.",
+    "No BUG-056 runtime closure, ARCH-02 or later architecture gate approval is granted; no product source change or image rebuild is justified by this verifier finding."
+  ]
+}

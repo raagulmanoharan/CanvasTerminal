@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_native_acceptance_preparation",
+  "createdAt": "2026-11-28T01:11:48.910751+00:00",
+  "bugId": "BUG-060",
+  "sourceInterfaceCommit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+  "sourceInterfaceWorktreeClean": true,
+  "integratedRuntimeCandidate": null,
+  "baselineRunner": {
+    "path": "/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs",
+    "sha256": "dc4da2bb6364bc5c9416a5273d5055af1078d792e414c2cff935f5152a861d80",
+    "bytes": 154309
+  },
+  "frozenRunner": {
+    "path": "/tmp/canvas-arch02-independent-BUG060.mjs",
+    "sha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c",
+    "bytes": 167277
+  },
+  "diff": {
+    "path": "/tmp/canvas-arch02-BUG060-runner.diff",
+    "sha256": "eaa0738c096d520bad0edd3f8d28d1e4d2cdb4420426221350d6046ab932ae9a",
+    "bytes": 15368
+  },
+  "continuity": {
+    "path": "/tmp/canvas-arch02-BUG060-continuity.json",
+    "sha256": "306b9fba6bfa8fa881061d4153f500f9f20a694dc8ed78dbaa951a13dfb0fceb",
+    "bytes": 884
+  },
+  "placement": "One bounded helper invoked inside A02-06 immediately after the original unchanged compound-EOL rejection/no-change assertions; every other prior byte is preserved after removing this helper, invocation and result field.",
+  "approvedGateContract": {
+    "command": "canvas.source.proof.arm",
+    "arguments": {
+      "kind": "workspace-edit-admission",
+      "mode": "pause",
+      "fileId": "actual existing fixture FileId"
+    },
+    "stage": "SourceBulkEditService.before-source-admission",
+    "location": "Real SourceBulkEditService.apply after ResourceEdit conversion/canonical routing, directly before original SourceBulkAdapter.apply",
+    "payload": [
+      "fileId",
+      "sourceRevision",
+      "stage",
+      "modelId",
+      "modelVersion",
+      "edits[].uri",
+      "edits[].versionId (actual number or null)",
+      "edits[].range",
+      "edits[].text",
+      "edits[].eol when present"
+    ],
+    "constraints": [
+      "Private existing proofInstrumentation configuration; only an explicitly armed single existing FileId",
+      "Original ResourceTextEdits/options reach adapter unchanged; observer must never supply versions/ranges",
+      "Pause only; no synthetic writer or DTO injection",
+      "Ordinary/unarmed/nonmatching paths delegate unchanged"
+    ],
+    "outcomes": [
+      {
+        "status": "returned",
+        "fields": [
+          "isApplied",
+          "sourceRevision"
+        ]
+      },
+      {
+        "status": "rejected",
+        "fields": [
+          "code",
+          "message",
+          "sourceRevision"
+        ],
+        "behavior": "Record actual adapter exception and rethrow that same exception; stock TextEditorsMain maps rejection to public false"
+      }
+    ]
+  },
+  "nativeProtocol": [
+    {
+      "step": 1,
+      "title": "Current-version public positive",
+      "action": "Create a dedicated UTF-8 LF fixture, open it via the existing native UI in both browsers, and independently require public VS Code document and actual native model version/text equality. Invoke existing canvasSourceProof.apply with a current range.",
+      "oracle": "isApplied true; exactly one captured Alice source operation and matching durable receipt; exact source/file revision and ready projection; both plugin/native models and both mounted bytes equal intended text."
+    },
+    {
+      "step": 2,
+      "title": "Capture actual old public range/version",
+      "action": "Arm the named FileId gate, then asynchronously call existing real public WorkspaceEdit with a fixed old range.",
+      "oracle": "Promise still pending, gate reached; actual converted versionId equals independently captured public document/native version; URI/FileId/modelId/range/text/source revision exact; no source append or source state change."
+    },
+    {
+      "step": 3,
+      "title": "Real peer prefix before release",
+      "action": "Bob uses the existing actual keyboard/clipboard paste at the beginning of the file, moving the old range onto different text.",
+      "oracle": "Unique real Bob request and matching receipt; source head/file version advance once; both plugin/native model versions advance once and contain exact prefix; Alice actual commit/publication observed; ready projection and both mounted hashes exact; retained gate range/version unchanged and no Alice append."
+    },
+    {
+      "step": 4,
+      "title": "Reject stale public edit without side effect",
+      "action": "Release the genuine gate, retaining original edit objects/options.",
+      "oracle": "Public isApplied false (not a toast expectation); real gate outcome rejected/stale_source/WorkspaceEdit model version is stale. Authority/head/manifest/receipt log/outbox count, ready projection and both mounted hashes remain at peer-only checkpoint; no Alice append, draft or pending state; native/plugin content versions, target callbacks and history descriptions unchanged; actual Y.Text/doc/history objects preserved."
+    },
+    {
+      "step": 5,
+      "title": "Fresh public recovery",
+      "action": "Make a fresh public WorkspaceEdit at the relocated current range.",
+      "oracle": "isApplied true; exactly one matching receipt; intended fresh text preserves peer prefix; exact ready projection and both native/plugin models; same actual text/document/history identities."
+    }
+  ],
+  "preparedEvidenceFiles": [
+    "workspace-version-before.json",
+    "workspace-version-current-result.json",
+    "workspace-version-current-success.json",
+    "workspace-version-held.json",
+    "workspace-version-peer-installed.json",
+    "workspace-version-before-release.json",
+    "workspace-version-public-rejection-result.json",
+    "workspace-version-rejection.json",
+    "workspace-version-fresh-result.json",
+    "workspace-version-recovery.json",
+    "workspace-version-failure.json on failure",
+    "existing raw source request/response captures and normal failure callback/draft/state captures"
+  ],
+  "checks": [
+    {
+      "command": "node --check /tmp/canvas-arch02-independent-BUG060.mjs",
+      "exitCode": 0,
+      "boundary": "syntax only"
+    },
+    {
+      "command": "node /tmp/canvas-arch02-independent-BUG060.mjs",
+      "exitCode": 0,
+      "boundary": "inert invocation; executionStatus not_run"
+    },
+    {
+      "command": "static original-byte reconstruction",
+      "result": "passed",
+      "boundary": "Only helper/invocation/result-field addition; all original assertions and remaining group bytes preserved"
+    }
+  ],
+  "matrix": {
+    "normalGroups": 17,
+    "unchangedActualMutantTargets": 9,
+    "externalScratchCases": [
+      "mode600",
+      "interrupt-cleanup"
+    ],
+    "scratchRunner": {
+      "path": "/tmp/canvas-arch02-scratch-regressions.mjs",
+      "sha256": "6fadcc802a92cf51fe3d975ad697ae706de5e5b87a5b902a3867df253bf42d86",
+      "bytes": 17260
+    },
+    "aggregation": {
+      "path": "/tmp/canvas-arch02-aggregate.mjs",
+      "sha256": "b2518c5b967f151cba5692630ec1aead9e61627c712950e1100366da27ba925e",
+      "bytes": 5744
+    }
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-BUG060-syntax.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG060-inert.txt",
+      "sha256": "9cc6bd685ed03ee2d0ce90ef2cc2e45c211b1dfcb0769b4544ae9616172c9f18",
+      "bytes": 2392
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/frontend-module.js",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "path": "/tmp/canvas-arch02-BUG060-source-contract/packages__theia-source__src__browser__frontend-module.js",
+      "sha256": "30bb4af4972f33d9cd8f75949dbc752202c598ab4bff1c0a751cbb4d7fa71537",
+      "bytes": 16880
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/proof-controls.js",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "path": "/tmp/canvas-arch02-BUG060-source-contract/packages__theia-source__src__browser__proof-controls.js",
+      "sha256": "b0d871673b1d903b7e2e182997e7385b09aa25427885eaaf0716a7f4d5d06e7a",
+      "bytes": 2829
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/bulk.js",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "path": "/tmp/canvas-arch02-BUG060-source-contract/packages__theia-source__src__browser__bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+      "bytes": 9045
+    },
+    {
+      "repositoryPath": "packages/theia-source/patches/generate.mjs",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "path": "/tmp/canvas-arch02-BUG060-source-contract/packages__theia-source__patches__generate.mjs",
+      "sha256": "49cc7205d357799a3963f2bf21d13b36b63eac3452d60c3d2ae090035ed3db01",
+      "bytes": 21462
+    },
+    {
+      "repositoryPath": "packages/theia-source/patches/manifest.json",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "path": "/tmp/canvas-arch02-BUG060-source-contract/packages__theia-source__patches__manifest.json",
+      "sha256": "4ee410e8d7ae834b6df010c84208e95fef99c49e3584229f133e739540598842",
+      "bytes": 53126
+    },
+    {
+      "repositoryPath": "proofs/source-collaboration/adapter/proof-extension/extension.cjs",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "path": "/tmp/canvas-arch02-BUG060-source-contract/proofs__source-collaboration__adapter__proof-extension__extension.cjs",
+      "sha256": "85e4b6dd3dc79ddf7deef2ecf9ca4fd880e435d7b359b1caf47f2322d7c3aebd",
+      "bytes": 8988
+    },
+    {
+      "repositoryPath": "proofs/source-collaboration/adapter/README.md",
+      "commit": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+      "path": "/tmp/canvas-arch02-BUG060-source-contract/proofs__source-collaboration__adapter__README.md",
+      "sha256": "3d4ef6020fe2e5274bc5fd196c29285d40cb74b1e7e0c67ef37ae69c8681f8c1",
+      "bytes": 21782
+    }
+  ],
+  "limitations": [
+    "This is preparation only. Neither this native regression nor any additional runtime probe has run.",
+    "Source/gate2924eb7 is an interface dependency for review, not an integrated runtime candidate or a source approval by Q. Root must compose/review/build and explicitly hand off fresh exact resources.",
+    "The gate observes actual ResourceTextEdit objects after the real public converters; it is not a capture of raw serialized RPC bytes. Public argument and real document snapshots are retained independently.",
+    "Public rejection is isApplied:false. The private error outcome is supplemental actual observer evidence; no user-visible toast is required or claimed.",
+    "All17 normal,9 actual mutant and2 scratch requirements remain. No architecture or release gate is passed."
+  ],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": []
+}

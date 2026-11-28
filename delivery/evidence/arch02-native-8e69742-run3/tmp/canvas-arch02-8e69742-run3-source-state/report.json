@@ -1,0 +1,34 @@
+{
+  "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runId": "arch02-be822367e4",
+  "sourceDirty": false,
+  "actualReadOnlySourceRequests": true,
+  "authenticatedRole": "viewer",
+  "head": {
+    "id": "4e23c734-f5a2-4bba-9e0f-2694c551fc9b",
+    "scope": {
+      "roomId": "r-arch02-be822367e4",
+      "tenantId": "t-arch02-be822367e4",
+      "workspaceId": "w-arch02-be822367e4"
+    },
+    "sequence": 26,
+    "writerEpoch": 1
+  },
+  "sourceStateUnchanged": true,
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-8e69742-run3-source-state/snapshot-wire.json",
+      "sha256": "2d695a7a52bade280f6bd7aa406ef04d31b19535ef7dbe4d90d36941ae2d30fe"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-run3-source-state/commit-page-0.json",
+      "sha256": "e2a816ff81f58c01c24b298a64ff2ec8c6d1a3f6d9d710bc916ec613bfbd3618"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-run3-source-state/projection-wire.json",
+      "sha256": "e2bf8338ef14b9741d38abaf41b68753a1034c4bf3267d02daccaa7c0bb7ff65"
+    }
+  ],
+  "limitation": "This captures actual authoritative head26 and contiguous commit replay including the successful structural batch, both widget lifecycle interleavings, and the unexpected compound text-only commit; it does not reconstruct a prior complete snapshot. Original native/plugin callback buffers were captured separately before browser closure; this capture adds no browser recovery or full lifecycle group pass.",
+  "architectureProofsVerified": []
+}

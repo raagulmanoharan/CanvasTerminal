@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-11-28T00:10:08.733Z",
+  "owner": "Q",
+  "bug": "BUG-055",
+  "severity": "S3",
+  "executionStatus": "not_run",
+  "sourceEdits": false,
+  "boardEdits": false,
+  "fixtureReleased": true,
+  "independentReview": "pending",
+  "files": [
+    {
+      "path": "/tmp/canvas-arch02-independent-BUG055-corrected.mjs",
+      "sha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836"
+    },
+    {
+      "path": "/tmp/canvas-arch02-independent-8e69742.mjs",
+      "sha256": "4dc41d11eef88d8652a5a365ba4cc3edfba73b62e1865aaa8fa9a6591554cd07"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/report.json",
+      "sha256": "e52c385e307b44e7b2c3c317af034b6ffbd70651778c8e5581f477bb786eb8f8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG055-artifact-map.json",
+      "sha256": "af647ac5cd8194b88a08850d568d97c9057352daa14c7a184f8e521d0b5442d8"
+    },
+    {
+      "path": "/tmp/canvas-arch02-preparation-BUG055.json",
+      "sha256": "9cc6bd685ed03ee2d0ce90ef2cc2e45c211b1dfcb0769b4544ae9616172c9f18"
+    }
+  ],
+  "change": "Both A02-04 native setup and peer insertions now bind to their unique new actual append, real durable response, exact source head/file version/CAS text and both exact native model versions/text/publication/operation-specific commit. The held formatter must still be reached before release; unchanged cancellation text and no formatter append required afterward.",
+  "scope": "Verifier A02-04 synchronization only. All17 groups, nine actual mutants and two scratch cases remain required; native Undo and draft recovery checkpoints unchanged.",
+  "checks": [
+    {
+      "command": "node --check /tmp/canvas-arch02-independent.mjs",
+      "exitCode": 0,
+      "boundary": "syntax only"
+    },
+    {
+      "command": "node /tmp/canvas-arch02-independent.mjs",
+      "exitCode": 0,
+      "boundary": "inert preparation only"
+    },
+    {
+      "command": "Static original-hash/oracle-preservation assertions",
+      "exitCode": 0,
+      "boundary": "Frozen4dc41d11 unchanged; cancellation regex and Undo/draft scenarios retained"
+    }
+  ],
+  "limits": [
+    "No corrected native formatter run",
+    "No new product defect inferred from original authority rejection",
+    "Exact old clean() sampled head unavailable; mechanism explicitly inferred from retained predicate and same-Alice trace"
+  ]
+}

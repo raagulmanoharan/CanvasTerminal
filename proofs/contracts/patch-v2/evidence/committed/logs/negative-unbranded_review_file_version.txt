@@ -1,0 +1,9 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-builder-6a656b8/configs/negative-unbranded_review_file_version.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-unbranded_review_file_version.mts(5,47): error TS2322: Type '{ [fileId]: number; }' is not assignable to type 'Readonly<Record<string, FileVersion>>'.
+  'string' index signatures are incompatible.
+    Type 'number' is not assignable to type 'FileVersion'.
+      Type 'number' is not assignable to type '{ readonly [identity]: "file-version"; }'.
+
+result: {"exitCode":2,"signal":null}

@@ -1,0 +1,70 @@
+[
+  {
+    "variant": "baseline",
+    "command": [
+      "node",
+      "/tmp/canvas-workspace-version-review/version-probe-v2.mjs",
+      "--dependencies=/tmp/canvas-bug058-independent/after/node_modules",
+      "--out=/tmp/canvas-workspace-version-review/baseline-result.json"
+    ],
+    "cwd": "/tmp/canvas-workspace-version-review",
+    "started": "2026-11-28T00:53:36.158679+00:00",
+    "exitCode": 1,
+    "signal": null,
+    "log": "/tmp/canvas-workspace-version-review/baseline.log",
+    "sha256": "5114045e7a3b4142a4b4079b133caaf5588359f943c392c26873e8c162e86940",
+    "stdoutBytes": 14027,
+    "stderrBytes": 0
+  },
+  {
+    "variant": "public-only",
+    "command": [
+      "node",
+      "/tmp/canvas-workspace-version-review/version-probe-v2.mjs",
+      "--dependencies=/tmp/canvas-workspace-version-review/public-only/node_modules",
+      "--out=/tmp/canvas-workspace-version-review/public-only-result.json"
+    ],
+    "cwd": "/tmp/canvas-workspace-version-review",
+    "started": "2026-11-28T00:53:36.436025+00:00",
+    "exitCode": 1,
+    "signal": null,
+    "log": "/tmp/canvas-workspace-version-review/public-only.log",
+    "sha256": "24a2c1dbb1c8fd014c70afa8293870e7e1c5598c0e81b87a23ae67ad803d3c31",
+    "stdoutBytes": 13735,
+    "stderrBytes": 0
+  },
+  {
+    "variant": "frontend-only",
+    "command": [
+      "node",
+      "/tmp/canvas-workspace-version-review/version-probe-v2.mjs",
+      "--dependencies=/tmp/canvas-workspace-version-review/frontend-only/node_modules",
+      "--out=/tmp/canvas-workspace-version-review/frontend-only-result.json"
+    ],
+    "cwd": "/tmp/canvas-workspace-version-review",
+    "started": "2026-11-28T00:53:36.694355+00:00",
+    "exitCode": 1,
+    "signal": null,
+    "log": "/tmp/canvas-workspace-version-review/frontend-only.log",
+    "sha256": "ee9b89f43ffbf6709f82a4d674dd4dbeceabd8544df54c87bf920d25be1ee5f2",
+    "stdoutBytes": 13422,
+    "stderrBytes": 0
+  },
+  {
+    "variant": "both",
+    "command": [
+      "node",
+      "/tmp/canvas-workspace-version-review/version-probe-v2.mjs",
+      "--dependencies=/tmp/canvas-workspace-version-review/both/node_modules",
+      "--out=/tmp/canvas-workspace-version-review/both-result.json"
+    ],
+    "cwd": "/tmp/canvas-workspace-version-review",
+    "started": "2026-11-28T00:53:36.920218+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "log": "/tmp/canvas-workspace-version-review/both.log",
+    "sha256": "e87c2d76dc9234dcbdef65fdac446804c207017d76d88937af50535c620b7687",
+    "stdoutBytes": 12382,
+    "stderrBytes": 0
+  }
+]

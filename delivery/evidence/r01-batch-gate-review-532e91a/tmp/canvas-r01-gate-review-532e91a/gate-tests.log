@@ -1,0 +1,36 @@
+✔ matching admission pauses before the actual adapter and forwards the original inputs/result (8.503571ms)
+✔ real ResourceEdit conversion is complete before the held payload is sampled (1.446957ms)
+✔ an intervening version change records and rethrows the same real stale_source error (2.631737ms)
+✔ a genuinely unversioned edit is observed as null and is never populated from the current model (5.581856ms)
+✔ unarmed source path delegates without adding an async gate (0.892459ms)
+✔ disabled source path delegates without adding an async gate (0.909434ms)
+✔ mismatched-file source path delegates without adding an async gate (0.954943ms)
+✔ disabled-after-arm source path delegates without adding an async gate (0.518664ms)
+✔ structural bypasses the narrow gate and keeps actual adapter behavior (0.745577ms)
+✔ multiple-files bypasses the narrow gate and keeps actual adapter behavior (0.58875ms)
+✔ mixed-external bypasses the narrow gate and keeps actual adapter behavior (0.434016ms)
+✔ missing-file bypasses the narrow gate and keeps actual adapter behavior (0.41699ms)
+✔ noncanonical keeps original superclass inputs/result (0.234995ms)
+✔ source-disabled keeps original superclass inputs/result (0.353515ms)
+✔ admission gate requires enabled instrumentation, valid optional FileId and pause mode (0.531183ms)
+✔ whole-batch observation retains actual per-file identities and unchanged dispatch (0.765807ms)
+✔ real native multi-file conversion precedes the batch gate and original stale errors propagate (1.339885ms)
+✔ gate scopes remain separate with batch-first arming and batch-first requests (0.847501ms)
+✔ gate scopes remain separate with batch-first arming and single-first requests (0.65466ms)
+✔ gate scopes remain separate with single-first arming and batch-first requests (0.521088ms)
+✔ gate scopes remain separate with single-first arming and single-first requests (0.485133ms)
+✔ an unarmed multi-file request preserves immediate adapter dispatch (0.491383ms)
+✔ whole-batch arm leaves single-file dispatch unchanged (0.973311ms)
+✔ whole-batch arm leaves structural dispatch unchanged (0.733889ms)
+✔ whole-batch arm leaves mixed-external dispatch unchanged (0.501368ms)
+✔ whole-batch arm leaves missing-file dispatch unchanged (1.244832ms)
+✔ whole-batch arm leaves disabled dispatch unchanged (0.80089ms)
+✔ whole-batch arm still denies fail mode and private-disabled use (0.653277ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.088213

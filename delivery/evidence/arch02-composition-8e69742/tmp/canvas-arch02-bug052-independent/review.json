@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "source_feasibility (independent supporting native component review)",
+  "bug": "BUG-052",
+  "recordedAt": "2026-11-27T23:52:44.482281+00:00",
+  "baseline": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
+  "productCandidate": "1f6a65fa830edb388c30449d46fd6fe1087ef262",
+  "laterRunnerOnlyCandidate": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
+  "disposition": "product_component_approval_only",
+  "architectureGateApproval": false,
+  "bugClosure": false,
+  "cause": "beginCanvasSourceUpdate delays both fast/internal raw content and outward content callbacks. SourceBinding previously called native setSelections while the shortened TextModel had2 lines and its real ViewModel still projected3. The selection-triggered TextEditorMain visible-range reader then accessed an invalid old line. The identical ordinary valid undo succeeds, so this is ordering rather than malformed edit ranges.",
+  "repair": "Only product model.js changes: enqueue selection restoration through existing SourcePublication.deferNotification, which runs after every model content deferral and native lifecycle release. Re-resolve relative positions against current logical text, skip disposed bindings/models and genuinely rebound controls. There is no broad catch, range clamping or suppression of an invalid-state exception.",
+  "independentRegression": {
+    "runnerPath": "/tmp/canvas-arch02-bug052-independent/standalone-regression.mjs",
+    "runnerSha256": "f55650edf9186642e93a50c49db7ce1a035b5955f1d55ef0a4fdbb764c6d93fc",
+    "unchangedBeforeAfter": true,
+    "before": {
+      "passed": 1,
+      "failed": 1,
+      "exitCode": 1,
+      "sourceTrace": [
+        "restore-selection (TextModel2/ViewModel3)",
+        "raw-content"
+      ]
+    },
+    "after": {
+      "passed": 2,
+      "failed": 0,
+      "exitCode": 0,
+      "sourceTrace": [
+        "raw-content",
+        "restore-selection (TextModel2/ViewModel2)"
+      ]
+    },
+    "details": "Actual Y.UndoManager reversal plus real StandaloneEditor/TextModel/ViewModel and exact evaluated SourceBinding.install/TextEditorMain/Properties. Controlled Theia identity/session/dirty-refresh interfaces. The reader stack matches the Q stack."
+  },
+  "sixCaseRegression": {
+    "runnerPath": "/tmp/canvas-arch02-bug052-independent/after/proofs/source-collaboration/adapter/check-native-view.mjs",
+    "runnerSha256": "b472325b520d2dbb70c8b55bacfb56603297a1a75e928d97bdb585933355f0f9",
+    "sameRunnerAndAssertionsBeforeAfter": true,
+    "before": {
+      "passed": 1,
+      "failed": 5,
+      "exitCode": 1
+    },
+    "after": {
+      "passed": 6,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "cases": [
+      "shrink",
+      "grow",
+      "two actual editors sharing the native model",
+      "ordinary installation outside publication",
+      "disposed control/binding skipped",
+      "rebound native control preserves its new selection"
+    ],
+    "invocation": "Explicit ESM Playwright path in both runs. Default CJS runner issue is tracked separately as BUG-053."
+  },
+  "totalDistinctAfterControls": 8,
+  "environmentFailure": "First independent command failed before browser creation with sandbox loopback EPERM. Log/exit retained; it is not product evidence. Parent authorized isolated standalone browser/loopback use, and the unchanged permitted command then reproduced the real failure.",
+  "QEvidenceBoundary": "Q original error is associated with renamed-file native undo sequence17 before the later structural batch sequence21. Original accumulated A02-06 assertion used the prior BUG-050 label. Host receipt/browser publication clocks differ; no precise latency inference. Later batch callback/projection consistency does not disprove the earlier undo failure.",
+  "sourceIdentity": {
+    "modelBeforeSha256": "ee714b2cc9f8f26e353c1580687c2377a2057bca88bba7fc6ffe79c10d7bdffe",
+    "modelAfterSha256": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d",
+    "publicationSha256": "3584eefe6350a2b6ad1801ddea320fdb4c968599abef6c1b72ceb5c7467cc26b",
+    "nativePatchFilesVerifiedUnchanged": 30
+  },
+  "commands": [
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug052-independent/standalone-regression.mjs",
+        "/tmp/canvas-arch02-bug052-independent/after",
+        "/tmp/canvas-arch02-bug052-independent/after-independent"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug052-independent",
+      "startedAt": "2026-11-27T23:47:12.643375+00:00",
+      "finishedAt": "2026-11-27T23:47:16.468885+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug052-independent/after-independent.log",
+      "logSha256": "e9fe97c499a7ec2b3464659376cd5d95297f18e9625fd795a6531d0cdf8de7e1",
+      "boundary": "fresh owned standalone browser and loopback server; no Q fixture",
+      "recordPath": "/tmp/canvas-arch02-bug052-independent/after-independent-command.json",
+      "recordSha256": "06dd64a4c117aa9092a8989bfcbad65fad594dbccf7add6a4d001f128f1481f8"
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug052-independent/after/proofs/source-collaboration/adapter/check-native-view.mjs",
+        "--out=/tmp/canvas-arch02-bug052-independent/after-six-controls",
+        "--playwright=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug052-independent",
+      "startedAt": "2026-11-27T23:49:24.483737+00:00",
+      "finishedAt": "2026-11-27T23:49:30.749056+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug052-independent/after-six-controls.log",
+      "logSha256": "81a57fb744f4256121e5bc68ee5a4934bf2081d81fef5d507b58eac7ba5f3837",
+      "boundary": "fresh owned standalone browser and loopback server; no Q fixture",
+      "recordPath": "/tmp/canvas-arch02-bug052-independent/after-six-controls-command.json",
+      "recordSha256": "361ab4851e9ec7413c4fd6c50a06db35df1c5aedc15a62f1be9a3135d6698efa"
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug052-independent/standalone-regression.mjs",
+        "/tmp/canvas-arch02-bug052-independent/before",
+        "/tmp/canvas-arch02-bug052-independent/before-run"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug052-independent",
+      "startedAt": "2026-11-27T23:43:50.978488+00:00",
+      "finishedAt": "2026-11-27T23:43:51.562816+00:00",
+      "exitCode": 1,
+      "log": "/tmp/canvas-arch02-bug052-independent/before-run.log",
+      "logSha256": "697c05f3befebc765d011cf7653feb9ab10b14cf7e03f2cb3471e534bbed0f20",
+      "recordPath": "/tmp/canvas-arch02-bug052-independent/before-command.json",
+      "recordSha256": "5000c31f8d608bb9761a58e85b0302ba7c1dc3148da3f67129809822ab54018a"
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug052-independent/standalone-regression.mjs",
+        "/tmp/canvas-arch02-bug052-independent/before",
+        "/tmp/canvas-arch02-bug052-independent/before-permitted"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug052-independent",
+      "startedAt": "2026-11-27T23:44:13.724305+00:00",
+      "finishedAt": "2026-11-27T23:44:16.834814+00:00",
+      "exitCode": 1,
+      "log": "/tmp/canvas-arch02-bug052-independent/before-permitted.log",
+      "logSha256": "4eed2d2a54ed878594809a6fa27fba1dfd9279cd1cccd33ec0e059fba79dae27",
+      "permission": "isolated loopback server and fresh standalone browser authorized by root",
+      "recordPath": "/tmp/canvas-arch02-bug052-independent/before-permitted-command.json",
+      "recordSha256": "34a4cae2345244790a6eda430e6c5a15330bbb54e57ee41b0da4ff79ce42a0f7"
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug052-independent/after/proofs/source-collaboration/adapter/check-native-view.mjs",
+        "--out=/tmp/canvas-arch02-bug052-independent/before-six-controls",
+        "--model-source=/tmp/canvas-arch02-bug052-independent/after/proofs/source-collaboration/adapter/evidence/BUG-052-model-before.js",
+        "--playwright=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug052-independent",
+      "startedAt": "2026-11-27T23:47:10.099192+00:00",
+      "finishedAt": "2026-11-27T23:47:17.318825+00:00",
+      "exitCode": 1,
+      "log": "/tmp/canvas-arch02-bug052-independent/before-six-controls.log",
+      "logSha256": "1c391cad14aa1190425c82d9c691516867a5d304d1813c83497055206a1f2dda",
+      "boundary": "fresh owned standalone browser and loopback server; no Q fixture",
+      "recordPath": "/tmp/canvas-arch02-bug052-independent/before-six-controls-command.json",
+      "recordSha256": "faa839d811a2d0e947ec217bbdf9d5d49ce0c38efb4383726219edb27352f104"
+    }
+  ],
+  "runtimeReports": [
+    {
+      "path": "/tmp/canvas-arch02-bug052-independent/before-permitted/report.json",
+      "sha256": "df1fe5bc055c15642d3761701f65ab1a9b00baba5420aaca5233ede5f92af84f"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug052-independent/after-independent/report.json",
+      "sha256": "b9ad38ef5e9b72fc047c81f3e2d56b8c36ddfa108b15fa20a04433431ac6b2f9"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug052-independent/before-six-controls/report.json",
+      "sha256": "c79a1a7bdd5295ec8937b3edc7154188aa1b620677ad2674f3bd48f6c8d3569b"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug052-independent/after-six-controls/report.json",
+      "sha256": "4b21931bc6e39ce55c36bc58f15a3fa9550d31aae39d92b606e19e34c85f8c35"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/canvas-arch02-bug052-independent/before-review.json",
+      "sha256": "f1d0f7980cc446ae8943939686e08d83883502f428139665970dca149285b931"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug052-independent/before-source-manifest.json",
+      "sha256": "4ddf93282872ebab5ceea2d312f79024fb2b68a6e084953a73cfa8df11564147"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug052-independent/after-source-manifest.json",
+      "sha256": "326dff071768cebaa6d2766225cdf0e8eeabea0a9fd9788770c52aa31aab34f7"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug052-independent/after-dependency-verification.json",
+      "sha256": "1cc368031200a505991944d0d3713251ba8e0839e2cc25b62b661f1656bfeb0f"
+    }
+  ],
+  "remainingAcceptance": [
+    "Q must rerun the actual native undo checkpoint and complete the full workbench acceptance sequence on exact integrated images.",
+    "No source-service/DB/durable receipt, multiplayer convergence, whole ARCH-02 acceptance or provider acceptance is inferred from these standalone components."
+  ],
+  "restrictionsObserved": [
+    "Only new owned standalone Chromium instances and temporary localhost servers used; each runner closes its contexts/browser/server in finally",
+    "No Q origin, existing browser session, Docker, database or provider service accessed",
+    "No repository or installed dependency edits; only /tmp snapshots/test assets/evidence written"
+  ]
+}

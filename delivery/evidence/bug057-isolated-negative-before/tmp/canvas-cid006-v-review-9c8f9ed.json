@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/product_research",
+  "role": "V",
+  "reviewedCommit": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
+  "decision": "request_changes",
+  "bug": "BUG-057",
+  "sourceDirty": false,
+  "approvedScope": [
+    "Public declarations match approved revision2 block.",
+    "Protocol/spec/export/frozen compatibility and scope accepted.",
+    "All203 inventoried artifacts,67 tested inputs and12 frozen comparisons match."
+  ],
+  "blockingFinding": "Imported legacy variants in isolated support retain broad FileChange annotations, losing local discriminant narrowing. Two named update negatives reject hypothetical CREATE missing encoding rather than their intended update fields.",
+  "actualCompilerAnalysis": {
+    "compiler": "TypeScript5.9.3",
+    "method": "In-memory CompilerHost overlays, strict NodeNext and noEmit; no source changes",
+    "cases": [
+      {
+        "weaken": "Remove only ExistingPatchChangeV2.eol?:never",
+        "isolated": "negative-update_eol_variable.mts:6:9 stillTS2322, hypotheticalCREATE missingencoding",
+        "inline": "TS2578 unused@ts-expect-error atline163"
+      },
+      {
+        "weaken": "Remove only ExistingPatchChangeV2.utf8Bom?:never",
+        "isolated": "negative-update_bom_variable.mts:6:9 stillTS2322, hypotheticalCREATE missingencoding",
+        "inline": "TS2578 unused@ts-expect-error atline157"
+      }
+    ],
+    "inference": "Isolated false signals; inline guards detect both weakenings. No public type defect or missing overall guard coverage established."
+  },
+  "requiredRepair": [
+    "Narrow exported variant fixtures; regenerate isolated/packed programs.",
+    "Show affected negatives reject intended guards and compile when only that guard is weakened.",
+    "Audit other broad variants, particularlyupdate_eol_pair_variable/create_missing_encoding; retain originaldiagnostics.",
+    "Do not change approved public declarations to repair tests."
+  ],
+  "hashes": {
+    "proposal": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5",
+    "declarationBlock": "e1a98df89052c99ce8c0229b8fcb4a3a053e79520e4e4032444fb2b0bf048604",
+    "declarationFile": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+    "typeFixture": "47af9076dc1c1417903e3648894f82d4bd53f5e1b0b7ecaae947b04595151254",
+    "protocol": "edcd600e36747bc9c9142fabd837fd38072f2969ee3ca7904c4319a8fa35711f",
+    "export": "2a0fa0ec2bf8a52c7b5eccff39e52d34587f1a77c49235fd932dcc695f455259"
+  },
+  "boundaries": "RoleV review plus targeted compiler API analysis, not full independent qualification. Reviewer wrote nofiles or used runtime/browser/DB/Docker/provider services. Root transcribed returned disposition. CompilerHost program/raw mutation output was not retained; exact original programs/logs are preserved fromGit and independent Q has separate actual-command evidence.",
+  "sourceSnapshots": [
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/packages/contracts/src/patch-v2.ts",
+      "sourcePath": "packages/contracts/src/patch-v2.ts",
+      "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169"
+    },
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/packages/contracts/type-tests/patch-v2.ts",
+      "sourcePath": "packages/contracts/type-tests/patch-v2.ts",
+      "sha256": "47af9076dc1c1417903e3648894f82d4bd53f5e1b0b7ecaae947b04595151254"
+    },
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/support.mts",
+      "sourcePath": "proofs/contracts/patch-v2/evidence/programs/support.mts",
+      "sha256": "03bd4e221117ae51a8599258e36f395c5aaa1669a528d0f617cf1a8f96378fac"
+    },
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+      "sourcePath": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+      "sha256": "153021e143b7d5d2defa2da56684e185e8d0ee4e0fdc58adc7840496261e1434"
+    },
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "sourcePath": "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "sha256": "92c19db8be2819804d187207699ad0bc7a32e0ca0994d4c7c9a1dbc862c8f511"
+    },
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+      "sourcePath": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+      "sha256": "c47312e43df36bb397bf1f09077cc35daec80267bd3d96bf0be566d113159517"
+    },
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+      "sourcePath": "proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+      "sha256": "8eef609f5541d8a0ff694fc8aad2c77b3409ba42bc012c56a785fb5d9f75fba7"
+    },
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/committed/logs/negative-update_eol_variable.txt",
+      "sourcePath": "proofs/contracts/patch-v2/evidence/committed/logs/negative-update_eol_variable.txt",
+      "sha256": "3e41f9bc6c3422c8b5e067d343e85f79ef84a01d86eca839d9da336fd9e343d4"
+    },
+    {
+      "path": "/tmp/canvas-bug057-before-snapshot/proofs/contracts/patch-v2/evidence/committed/logs/negative-update_bom_variable.txt",
+      "sourcePath": "proofs/contracts/patch-v2/evidence/committed/logs/negative-update_bom_variable.txt",
+      "sha256": "f721ac2be8454f32906199cfc38948ff0fa9137249037c015e95e0390cca4757"
+    }
+  ]
+}

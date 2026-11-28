@@ -1,0 +1,9 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-bug057-0a269dd/configs/negative-patch_as_review_identity.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-patch_as_review_identity.mts(5,65): error TS2322: Type 'PatchId' is not assignable to type 'Id<"patch-review">'.
+  Type 'PatchId' is not assignable to type '{ readonly [identity]: "patch-review"; }'.
+    Types of property '[identity]' are incompatible.
+      Type '"patch"' is not assignable to type '"patch-review"'.
+
+result: {"exitCode":2,"signal":null}

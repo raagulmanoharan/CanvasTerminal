@@ -1,0 +1,485 @@
+{
+  "boundary": "Actual pinned public API objects, document manager, public extension method, exact extracted frontend method/converter, ResourceEdit and SourceBulkAdapter/Yjs. Transport, intervening native version getter and source effects are controlled. No browser, HTTP, database, durable commit or authorization behavior is exercised.",
+  "dependencyRoot": "/tmp/canvas-workspace-version-review/public-only/node_modules",
+  "converterPath": "/tmp/canvas-workspace-version-review/public-only/node_modules/@theia/plugin-ext/lib/main/browser/languages-main.js",
+  "converterSha256": "40ba7c6e40118925335227119769433ce7d73e660b8e1c3c164bdbd31ec9233b",
+  "publicConverterPath": "/tmp/canvas-workspace-version-review/public-only/node_modules/@theia/plugin-ext/lib/plugin/type-converters.js",
+  "publicConverterSha256": "b8121ba577e5e1edff18097b89c5b32349591bd37cfd67d8cc58c3c469120ada",
+  "extractedConverterSha256": "a6c3a7a224b501e506aa94bf3b7fcce9a545d125a2fa6b6b9f10ff4906393c63",
+  "mainPath": "/tmp/canvas-workspace-version-review/public-only/node_modules/@theia/plugin-ext/lib/main/browser/text-editors-main.js",
+  "mainSha256": "e72c414a34f81067b654b3f6f8b2f32125dee9ce7c6a37f6fb01f0adc8ddfdc9",
+  "extractedMainSha256": "9af87f5edac4db2a08a8e943b4671810bddde787117a8ee09551eb9970b0b5b5",
+  "probeSha256": "7762b7cade25c8d16daa4a9f42158120fdcb3194af7e875c706b12424b8ea948",
+  "passed": 5,
+  "failed": 2,
+  "tests": [
+    {
+      "name": "actual public document version is preserved in its serialized WorkspaceEdit DTO",
+      "status": "pass"
+    },
+    {
+      "name": "stale actual public WorkspaceEdit rejects before any semantic observer",
+      "status": "fail",
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///tmp/canvas-workspace-version-review/version-probe-v2.mjs:41:248\n    at async check (file:///tmp/canvas-workspace-version-review/version-probe-v2.mjs:37:35)\n    at async file:///tmp/canvas-workspace-version-review/version-probe-v2.mjs:41:1"
+    },
+    {
+      "name": "explicit incoming DTO version 7 survives frontend conversion and rejects current native version 8",
+      "status": "fail",
+      "message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+      "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///tmp/canvas-workspace-version-review/version-probe-v2.mjs:42:395\n    at async check (file:///tmp/canvas-workspace-version-review/version-probe-v2.mjs:37:35)\n    at async file:///tmp/canvas-workspace-version-review/version-probe-v2.mjs:42:1"
+    },
+    {
+      "name": "direct native ResourceTextEdit retaining version 7 rejects current native version 8",
+      "status": "pass"
+    },
+    {
+      "name": "current actual public text edit reaches exactly one semantic observer",
+      "status": "pass"
+    },
+    {
+      "name": "explicit current DTO version 7 retains valid behavior",
+      "status": "pass"
+    },
+    {
+      "name": "absent optional document version remains a distinct unversioned path",
+      "status": "pass"
+    }
+  ],
+  "observations": {
+    "public-capture": {
+      "publicResult": true,
+      "requests": [
+        {
+          "edits": [
+            {
+              "resource": {
+                "$mid": 1,
+                "path": "/workspace/repo/a.ts",
+                "scheme": "file"
+              },
+              "modelVersionId": 7,
+              "textEdit": {
+                "text": "AFTER",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 7
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "nativeEdits": [
+        [
+          {
+            "resource": "file:///workspace/repo/a.ts",
+            "versionId": null,
+            "range": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 7
+            },
+            "text": "AFTER"
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "kind": "semantic-observer",
+          "operationKinds": [
+            "edit"
+          ],
+          "preconditions": [
+            {
+              "fileId": "file-a",
+              "expectedVersion": 1
+            }
+          ],
+          "fileIds": [
+            "file-a"
+          ],
+          "isolatedPreviewText": "AFTER\n"
+        }
+      ],
+      "errors": [],
+      "trace": [
+        "actual-public-dto-captured",
+        "assertWritable",
+        "flush"
+      ],
+      "documentWrapperVersion": null,
+      "actualPublicDocumentVersion": 7,
+      "currentNativeVersion": 7,
+      "currentSourceVersion": 1,
+      "currentSourceText": "before\n"
+    },
+    "stale-public": {
+      "publicResult": true,
+      "requests": [
+        {
+          "edits": [
+            {
+              "resource": {
+                "$mid": 1,
+                "path": "/workspace/repo/a.ts",
+                "scheme": "file"
+              },
+              "modelVersionId": 7,
+              "textEdit": {
+                "text": "AFTER",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 7
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "nativeEdits": [
+        [
+          {
+            "resource": "file:///workspace/repo/a.ts",
+            "versionId": null,
+            "range": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 7
+            },
+            "text": "AFTER"
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "kind": "semantic-observer",
+          "operationKinds": [
+            "edit"
+          ],
+          "preconditions": [
+            {
+              "fileId": "file-a",
+              "expectedVersion": 2
+            }
+          ],
+          "fileIds": [
+            "file-a"
+          ],
+          "isolatedPreviewText": "AFTER\nbefore\n"
+        }
+      ],
+      "errors": [],
+      "trace": [
+        "actual-public-dto-captured",
+        "controlled-intervening-change",
+        "assertWritable",
+        "flush"
+      ],
+      "documentWrapperVersion": null,
+      "actualPublicDocumentVersion": 7,
+      "currentNativeVersion": 8,
+      "currentSourceVersion": 2,
+      "currentSourceText": "peer!!\nbefore\n"
+    },
+    "explicit-stale-dto": {
+      "incomingDto": {
+        "edits": [
+          {
+            "resource": {
+              "$mid": 1,
+              "path": "/workspace/repo/a.ts",
+              "scheme": "file"
+            },
+            "modelVersionId": 7,
+            "textEdit": {
+              "range": {
+                "startLineNumber": 1,
+                "startColumn": 1,
+                "endLineNumber": 1,
+                "endColumn": 7
+              },
+              "text": "AFTER"
+            }
+          }
+        ]
+      },
+      "publicResult": true,
+      "requests": [],
+      "nativeEdits": [
+        [
+          {
+            "resource": "file:///workspace/repo/a.ts",
+            "versionId": null,
+            "range": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 7
+            },
+            "text": "AFTER"
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "kind": "semantic-observer",
+          "operationKinds": [
+            "edit"
+          ],
+          "preconditions": [
+            {
+              "fileId": "file-a",
+              "expectedVersion": 2
+            }
+          ],
+          "fileIds": [
+            "file-a"
+          ],
+          "isolatedPreviewText": "AFTER\nbefore\n"
+        }
+      ],
+      "errors": [],
+      "trace": [
+        "controlled-intervening-change",
+        "assertWritable",
+        "flush"
+      ],
+      "documentWrapperVersion": null,
+      "actualPublicDocumentVersion": 7,
+      "currentNativeVersion": 8,
+      "currentSourceVersion": 2,
+      "currentSourceText": "peer!!\nbefore\n"
+    },
+    "direct-native-stale": {
+      "guardOutcome": "stale_source",
+      "requests": [],
+      "nativeEdits": [],
+      "effects": [],
+      "errors": [],
+      "trace": [
+        "controlled-intervening-change",
+        "assertWritable",
+        "flush"
+      ],
+      "documentWrapperVersion": null,
+      "actualPublicDocumentVersion": 7,
+      "currentNativeVersion": 8,
+      "currentSourceVersion": 2,
+      "currentSourceText": "peer!!\nbefore\n"
+    },
+    "current-public": {
+      "publicResult": true,
+      "requests": [
+        {
+          "edits": [
+            {
+              "resource": {
+                "$mid": 1,
+                "path": "/workspace/repo/a.ts",
+                "scheme": "file"
+              },
+              "modelVersionId": 7,
+              "textEdit": {
+                "text": "AFTER",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 7
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "nativeEdits": [
+        [
+          {
+            "resource": "file:///workspace/repo/a.ts",
+            "versionId": null,
+            "range": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 7
+            },
+            "text": "AFTER"
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "kind": "semantic-observer",
+          "operationKinds": [
+            "edit"
+          ],
+          "preconditions": [
+            {
+              "fileId": "file-a",
+              "expectedVersion": 1
+            }
+          ],
+          "fileIds": [
+            "file-a"
+          ],
+          "isolatedPreviewText": "AFTER\n"
+        }
+      ],
+      "errors": [],
+      "trace": [
+        "actual-public-dto-captured",
+        "assertWritable",
+        "flush"
+      ],
+      "documentWrapperVersion": null,
+      "actualPublicDocumentVersion": 7,
+      "currentNativeVersion": 7,
+      "currentSourceVersion": 1,
+      "currentSourceText": "before\n"
+    },
+    "explicit-current-dto": {
+      "incomingDto": {
+        "edits": [
+          {
+            "resource": {
+              "$mid": 1,
+              "path": "/workspace/repo/a.ts",
+              "scheme": "file"
+            },
+            "modelVersionId": 7,
+            "textEdit": {
+              "range": {
+                "startLineNumber": 1,
+                "startColumn": 1,
+                "endLineNumber": 1,
+                "endColumn": 7
+              },
+              "text": "AFTER"
+            }
+          }
+        ]
+      },
+      "publicResult": true,
+      "requests": [],
+      "nativeEdits": [
+        [
+          {
+            "resource": "file:///workspace/repo/a.ts",
+            "versionId": null,
+            "range": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 7
+            },
+            "text": "AFTER"
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "kind": "semantic-observer",
+          "operationKinds": [
+            "edit"
+          ],
+          "preconditions": [
+            {
+              "fileId": "file-a",
+              "expectedVersion": 1
+            }
+          ],
+          "fileIds": [
+            "file-a"
+          ],
+          "isolatedPreviewText": "AFTER\n"
+        }
+      ],
+      "errors": [],
+      "trace": [
+        "assertWritable",
+        "flush"
+      ],
+      "documentWrapperVersion": null,
+      "actualPublicDocumentVersion": 7,
+      "currentNativeVersion": 7,
+      "currentSourceVersion": 1,
+      "currentSourceText": "before\n"
+    },
+    "unversioned-public": {
+      "publicResult": true,
+      "requests": [
+        {
+          "edits": [
+            {
+              "resource": {
+                "$mid": 1,
+                "path": "/workspace/repo/a.ts",
+                "scheme": "file"
+              },
+              "textEdit": {
+                "text": "AFTER",
+                "range": {
+                  "startLineNumber": 1,
+                  "startColumn": 1,
+                  "endLineNumber": 1,
+                  "endColumn": 7
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "nativeEdits": [
+        [
+          {
+            "resource": "file:///workspace/repo/a.ts",
+            "versionId": null,
+            "range": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 7
+            },
+            "text": "AFTER"
+          }
+        ]
+      ],
+      "effects": [
+        {
+          "kind": "semantic-observer",
+          "operationKinds": [
+            "edit"
+          ],
+          "preconditions": [
+            {
+              "fileId": "file-a",
+              "expectedVersion": 1
+            }
+          ],
+          "fileIds": [
+            "file-a"
+          ],
+          "isolatedPreviewText": "AFTER\n"
+        }
+      ],
+      "errors": [],
+      "trace": [
+        "actual-public-dto-captured",
+        "assertWritable",
+        "flush"
+      ],
+      "documentWrapperVersion": null,
+      "actualPublicDocumentVersion": null,
+      "currentNativeVersion": 7,
+      "currentSourceVersion": 1,
+      "currentSourceText": "before\n"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+--- /tmp/canvas-arch02-independent-8e69742-run2.mjs
++++ /tmp/canvas-arch02-independent-BUG056-corrected.mjs
+@@ -710,15 +710,28 @@
+     const widget=[];
+     for(const action of['rename','delete']){
+       const path=`qa-widget-${action}-${nonce}.txt`,target=`qa-widget-${action}-new-${nonce}.txt`,file=await createFixture(path,'widget fixture\n');
+-      const initial=await inspect(a),gate=await native(a,'canvas.source.proof.arm',{kind:'widget-before-init',mode:'pause',fileId:file.id});await beginNativeOpen(a,path);const gateState=await reached(a,gate),payload=gateState.entries.find(e=>e.id===gate).payload;
++      const initial=await inspect(a),gate=await native(a,'canvas.source.proof.arm',{kind:'widget-before-init',mode:'pause',fileId:file.id});
++      await artifact(`widget-${action}-before.json`,{file,gate,native:initial,authority:database()});
++      assert.equal(initial.models.some(model=>model.fileId===file.id),false,'Widget fixture must have no pre-existing native binding');assert.equal(initial.runtimeIdentity.canonicalUris.includes(`file:///workspace/repo/${path}`),false);
++      await beginNativeOpen(a,path);const gateState=await reached(a,gate),payload=gateState.entries.find(e=>e.id===gate).payload,during=await inspect(a);
++      const initialIds=new Set(initial.runtimeIdentity.nativeEditors.map(editor=>editor.editorId)),constructed=during.runtimeIdentity.nativeEditors.filter(editor=>!initialIds.has(editor.editorId));
++      await artifact(`widget-${action}-reached.json`,{gateState,payload,initial,during,constructed,authority:database()});
+       assert.equal(payload.fileId,file.id);assert.equal(payload.requestedUri,`file:///workspace/repo/${path}`);assert.equal(payload.stage,'MonacoEditor.init-before-second-model-reference');assert.equal(typeof payload.modelId,'string');assert.ok(Number.isInteger(payload.modelVersion));
+-      const during=await inspect(a);assert.ok(during.runtimeIdentity.nativeEditors.some(e=>e.modelId===payload.modelId),'Gate must observe an actual constructed native editor');
+-      const mutation=await native(b,'canvasSourceProof.apply',{operations:[action==='rename'?{kind:action,path,newPath:target}:{kind:action,path}]});assert.equal(mutation.isApplied,true);await clean(b);await poll(()=>inspect(a),s=>s.files.find(f=>f.id===file.id)?.path===(action==='rename'?target:undefined),'peer lifecycle committed during actual widget interval');
++      // The pinned provider intentionally constructs with options.model=null;
++      // visibility attaches the model only after this pre-registration seam.
++      // Identify the exact real control created by this one native Quick Open,
++      // independently from the already-acquired source binding/model identity.
++      assert.equal(constructed.length,1,'One real native control must be constructed by the isolated Quick Open');const control=constructed[0];assert.equal(typeof control.editorId,'string');assert.equal(control.modelId,null);assert.equal(control.uri,null);
++      const acquired=during.models.filter(model=>model.fileId===file.id);assert.equal(acquired.length,1);assert.equal(acquired[0].modelId,payload.modelId);assert.equal(acquired[0].uri,payload.requestedUri);assert.equal(acquired[0].version,payload.modelVersion);assert.equal(acquired[0].text,'widget fixture\n');assert.equal(during.runtimeIdentity.canonicalUris.filter(uri=>uri===payload.requestedUri).length,1);assert.equal(during.runtimeIdentity.everyBoundModelInNativeRegistry,true);assert.equal(during.runtimeIdentity.sameMonacoRegistry,true);assert.equal(during.revision.id,payload.sourceRevision.id);assert.equal(gateState.entries.find(entry=>entry.id===gate).state,'reached');
++      const mutation=await native(b,'canvasSourceProof.apply',{operations:[action==='rename'?{kind:action,path,newPath:target}:{kind:action,path}]});assert.equal(mutation.isApplied,true);await clean(b);const peerAuthority=database(),peerCommit=peerAuthority.commits.at(-1);
++      const peerInstalled=await poll(()=>inspect(a),s=>s.revision.id===peerAuthority.revision.id&&s.events.some(event=>event.kind==='commit'&&event.operationId===peerCommit.operationId)&&s.files.find(f=>f.id===file.id)?.path===(action==='rename'?target:undefined),'peer lifecycle committed and published during actual widget interval');
++      await artifact(`widget-${action}-peer-installed.json`,{control,payload,mutation,authority:peerAuthority,native:peerInstalled});
+       await native(a,'canvas.source.proof.release',gate);const rejection=await visibleRejection(a,/renamed, deleted or replaced while opening/);
+-      const settled=await poll(()=>inspect(a),s=>!s.runtimeIdentity.nativeEditors.some(e=>e.modelId===payload.modelId)&&!s.runtimeIdentity.canonicalUris.includes(`file:///workspace/repo/${path}`),'failed original native control/model disposed');
+-      assert.equal(settled.runtimeIdentity.nativeEditors.some(e=>e.uri===`file:///workspace/repo/${path}`),false);assert.equal(settled.models.some(m=>m.modelId===payload.modelId),false);
++      const settled=await poll(()=>inspect(a),s=>!s.runtimeIdentity.nativeEditors.some(e=>e.editorId===control.editorId)&&!s.runtimeIdentity.nativeEditors.some(e=>e.modelId===payload.modelId)&&!s.runtimeIdentity.canonicalUris.includes(`file:///workspace/repo/${path}`),'exact failed native control and acquired model disposed');
++      await artifact(`widget-${action}-settled.json`,{control,payload,rejection,native:settled,authority:database()});
++      assert.equal(settled.runtimeIdentity.nativeEditors.some(e=>e.editorId===control.editorId),false);assert.equal(settled.runtimeIdentity.nativeEditors.some(e=>e.uri===`file:///workspace/repo/${path}`),false);assert.equal(settled.models.some(m=>m.modelId===payload.modelId),false);
+       if(action==='rename'){await open(a,target);assert.equal((await currentFile(target)).id,file.id);}else assert.equal((await snapshot()).files.some(f=>f.id===file.id),false);
+-      widget.push({action,payload,rejection,initialEditors:initial.runtimeIdentity.nativeEditors,finalEditors:settled.runtimeIdentity.nativeEditors});
++      widget.push({action,payload,constructedControl:control,rejection,initialEditors:initial.runtimeIdentity.nativeEditors,duringEditors:during.runtimeIdentity.nativeEditors,finalEditors:settled.runtimeIdentity.nativeEditors});
+     }
+     const before=database(),beforeBytes=projectedBytes('theia','src/identity.ts');let result,error;
+     try{result=await native(a,'canvasSourceProof.apply',{operations:[{kind:'text',path:'src/identity.ts',startLine:0,startCharacter:0,endLine:0,endCharacter:0,text:`// MUST_NOT_APPLY_${nonce}\n`},{kind:'rename',path:'src/consumer.ts',newPath:'src/identity.ts'}]});}catch(e){error=e.message;}

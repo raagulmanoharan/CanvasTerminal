@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_acceptance_runner_preparation",
+  "createdAt": "2026-11-28T00:46:24.499998+00:00",
+  "sourceInspectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runtimeCandidate": null,
+  "originalRunner": {
+    "path": "/tmp/canvas-arch02-independent-8e69742-run3.mjs",
+    "sha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+    "bytes": 140691
+  },
+  "frozenCandidateRunner": {
+    "path": "/tmp/canvas-arch02-independent-BUG059-corrected.mjs",
+    "sha256": "75f76ad0cb179e26f838e364171feab55cc1c38b362a5b5515715902a121a7d1",
+    "bytes": 153632
+  },
+  "diff": {
+    "path": "/tmp/canvas-arch02-BUG059-final-runner.diff",
+    "sha256": "59086418ab68fe613f8d848b15911b78fa326e37bbdb41982c4d08edcb9231ac",
+    "bytes": 26508
+  },
+  "confirmedVerifierDefect": {
+    "bugId": "BUG-059",
+    "severity": "S3",
+    "owner": "Q",
+    "classification": "static_api_expectation_mismatch",
+    "originalRunnerLine": 477,
+    "observation": "The unexecuted session-row-lock expiry case expected403. Authority throws forbidden / Authentication required after the lock and server explicitly maps that error to401; the existing integration expiry test also asserts401.",
+    "runtimeReproduction": false,
+    "correction": "Require401 plus the same forbidden error and exact Authentication required message. Keep actual blocked-row observation, real database clock expiry, original operation identity and unchanged authoritative state checks."
+  },
+  "preventiveOrderingRepairs": [
+    {
+      "case": "A02-07 text-before-EOL race",
+      "dependency": "Peer insertion must durably commit and install in both actual models before releasing the original held EOL append.",
+      "observations": [
+        "Exact original EOL operation remains the only reader pending operation and its history stays busy",
+        "New peer request body, its actual200receipt, exactSQLrevision/fileversion, matchingblobbytes and both native text/version/publication/commit events",
+        "No receipt or authoritative commit for held EOL before release"
+      ],
+      "classification": "unexecuted_test_risk"
+    },
+    {
+      "case": "A02-08 focused Undo setup",
+      "labels": [
+        "history-local-a",
+        "history-local-b",
+        "history-peer-a"
+      ],
+      "dependency": "Each initial local A/B edit and the later peer A edit must commit before native focused Undo; peer edit must install in Alice.",
+      "classification": "unexecuted_test_risk"
+    },
+    {
+      "case": "A02-08 peer text before EOL Undo",
+      "labels": [
+        "history-peer-text"
+      ],
+      "dependency": "Peer text commits and installs in both native CRLF models before Alice inverses her earlier EOL change; preserve LF/CRLF policy and existing history grouping.",
+      "classification": "unexecuted_test_risk"
+    },
+    {
+      "case": "A02-08 older local typing before held Undo",
+      "labels": [
+        "history-before-held-undo"
+      ],
+      "dependency": "The old local text operation must commit and install before the native Undo is started and held.",
+      "classification": "unexecuted_test_risk"
+    },
+    {
+      "case": "A02-08 newer typing during held Undo",
+      "dependency": "Observe exact new text/version plus a distinct queued operation and strict persisted request bodies while the same Undo is still held; do not wait for an impossible receipt.",
+      "classification": "unexecuted_test_risk"
+    },
+    {
+      "case": "A02-15 downgraded reader payload",
+      "labels": [
+        "downgraded-read-marker"
+      ],
+      "dependency": "Bind Alice marker to its exact source receipt/model before sampling the head used by actual downgraded Hocus/SSE payload assertions; never require the blocked Bob native workbench.",
+      "classification": "unexecuted_test_risk"
+    }
+  ],
+  "visibilityStrengthening": {
+    "case": "rejectHistory in A02-08/A02-09",
+    "change": "Require actual native visible A peer EOL operation blocks this history action message after Undo in addition to unchanged writer-rejected/event-code/history/no-write assertions. Clear only an old visible matching notification through its actual native Clear action before the next Undo so prior text cannot satisfy the new observation.",
+    "sourceBasis": [
+      "packages/theia-source/src/browser/history.js FileHistory.perform",
+      "packages/theia-source/src/browser/model.js SourceBinding.report",
+      "pinned @theia/messages1.77.0 notification-component.tsx title=Clear/data-message-id"
+    ],
+    "runtimeResult": "not_run"
+  },
+  "readOnlyInspectionCoverage": [
+    {
+      "groups": [
+        "A02-07",
+        "A02-08"
+      ],
+      "inspected": "Native EOL label/handler, same-value guarded history, receipt gate, model history fields and local text queue; API route agrees apart from named ordering/visibility repairs."
+    },
+    {
+      "groups": [
+        "A02-09"
+      ],
+      "inspected": "Opaque opening rejection and leading-FEFF retained-draft fields; native dirty/recovery paths still require execution."
+    },
+    {
+      "groups": [
+        "A02-10"
+      ],
+      "inspected": "terminal:new return and real native terminal copy path, documented task event/result shape, plugin writer API and multipart uri/file endpoint."
+    },
+    {
+      "groups": [
+        "A02-11",
+        "A02-12"
+      ],
+      "inspected": "Existing real-service Hocus framing/auth/read-only subtype denial, actual SSE commit payloads, source retry and durable replay paths."
+    },
+    {
+      "groups": [
+        "A02-13"
+      ],
+      "inspected": "Exact private IndexedDB database/store/schema, pendingRendered restore, same-origin replica storage, real Alt+W save protection and beforeunload distinction."
+    },
+    {
+      "groups": [
+        "A02-14"
+      ],
+      "inspected": "Nonsuperuser application-role permission denial, retryable storage errors, real trigger point and source save barrier; neither trigger nor permission control proves disk failure."
+    },
+    {
+      "groups": [
+        "A02-15",
+        "A02-16"
+      ],
+      "inspected": "Session-row-lock SQL, expiry HTTP mapping, downgrade/read/revoke distinction, gateway native closure and fresh authenticated browser source restoration."
+    }
+  ],
+  "checks": [
+    {
+      "command": "node --check /tmp/canvas-arch02-independent-BUG059-corrected.mjs",
+      "exitCode": 0,
+      "boundary": "syntax only"
+    },
+    {
+      "command": "node /tmp/canvas-arch02-independent-BUG059-corrected.mjs",
+      "exitCode": 0,
+      "boundary": "inert usage; executionStatus not_run; no fixture read or browser operation"
+    },
+    {
+      "command": "static original/candidate preservation assertions",
+      "result": "passed",
+      "boundary": "Original cc786330, formatter synchronization helper, native insert/history helpers, generic clean/hold semantics and17-group/9-mutant declarations preserved"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-BUG059-final-syntax.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/canvas-arch02-BUG059-final-inert.txt",
+      "sha256": "9cc6bd685ed03ee2d0ce90ef2cc2e45c211b1dfcb0769b4544ae9616172c9f18",
+      "bytes": 2392
+    },
+    {
+      "repositoryPath": "services/source/src/authority.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/services__source__src__authority.js",
+      "sha256": "6d87c67f859a7b083a62ab0301d9a5256a5e7a4e7e2a5a0ba5eac9d3e8c54ec9",
+      "bytes": 19140,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "services/source/src/server.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/services__source__src__server.js",
+      "sha256": "0e983f99328d155f8dbd52b5b9e235c004cb2dfe0632928ea41a0d05d986d72a",
+      "bytes": 11087,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "services/source/src/errors.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/services__source__src__errors.js",
+      "sha256": "6e86e9b94bf0096a2f0f37c2a38e4ffde3f3555fba3acc378755822935fc6a3c",
+      "bytes": 853,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "services/source/test/integration.mjs",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/services__source__test__integration.mjs",
+      "sha256": "d6421440f36adec7a80fae7284f4e59bdd5e6eff1a08d770898f4aa97b4c2d8e",
+      "bytes": 33479,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/session.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/packages__theia-source__src__browser__session.js",
+      "sha256": "50c7fcbd9c2195b01bc1e0149e8d51732cf19c722db2dea464403fc526f71f1f",
+      "bytes": 29689,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/history.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/packages__theia-source__src__browser__history.js",
+      "sha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6",
+      "bytes": 6190,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/model.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/packages__theia-source__src__browser__model.js",
+      "sha256": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d",
+      "bytes": 11760,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/frontend-module.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/packages__theia-source__src__browser__frontend-module.js",
+      "sha256": "4746945e90b64fb8e6db1edaa35ae70ffd973d3879d9eee2cf36ff1b1d179d55",
+      "bytes": 14965,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/browser/pending-store.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/packages__theia-source__src__browser__pending-store.js",
+      "sha256": "540dad125a789dfef52489c5a4cf6eaa30c655513043e0480c1992eaa4f530c5",
+      "bytes": 1306,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "packages/theia-source/src/node/backend-module.js",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/packages__theia-source__src__node__backend-module.js",
+      "sha256": "f3e1f3e91c2748b1bd0e32fc287bd50e3f7f40b4c1e48faced982cffabdfe485",
+      "bytes": 3586,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "proofs/source-collaboration/adapter/proof-extension/extension.cjs",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/proofs__source-collaboration__adapter__proof-extension__extension.cjs",
+      "sha256": "85e4b6dd3dc79ddf7deef2ecf9ca4fd880e435d7b359b1caf47f2322d7c3aebd",
+      "bytes": 8988,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "proofs/source-collaboration/adapter/README.md",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/proofs__source-collaboration__adapter__README.md",
+      "sha256": "d624a705510dc0d3cf7a00b07c07fad986d0af48ab438310491c4a494158d043",
+      "bytes": 18574,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "repositoryPath": "scripts/proofs/source-collaboration-fixtures.mjs",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/scripts__proofs__source-collaboration-fixtures.mjs",
+      "sha256": "bcc05c3f04368b0826abcff639c7f243a185ca4cca03c1d020e08247a0bd2229",
+      "bytes": 1817,
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    },
+    {
+      "package": "@theia/messages",
+      "version": "1.77.0",
+      "path": "/tmp/canvas-arch02-BUG059-static-sources/pinned-theia-messages-1.77.0-notification-component.tsx",
+      "sha256": "eadf9dbcd1c7c4d67cc546d8bb82837c7f287b4e6d13ad3c18e5f57125bda827",
+      "bytes": 6678,
+      "role": "Native visible-message and Clear UI selectors; installed pinned source inspection, not runtime observation"
+    }
+  ],
+  "limitations": [
+    "Source inspection found one definite API expectation mismatch; absence of another static mismatch is not a native pass.",
+    "Preventive ordering changes concern groups not yet executed and are not product defects or claimed runtime reproductions.",
+    "No source repository, image, fixture, container, database or board was changed during this preparation; only /tmp runner/evidence artifacts changed.",
+    "The corrected runner is frozen for independent SF preparation review and remains unqualified until root provides a reviewed exact integrated candidate and exclusive fresh runtime handoff.",
+    "The complete17normal/9actualmutant/2scratch matrix is unchanged."
+  ],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": []
+}

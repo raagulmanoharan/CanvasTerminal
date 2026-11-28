@@ -1,0 +1,6 @@
+import pathlib,subprocess,json,datetime,hashlib
+r=pathlib.Path('/tmp/canvas-workspace-version-review');records=[]
+for variant,expected in [('baseline',(4,3)),('public-only',(5,2)),('frontend-only',(6,1)),('both',(7,0))]:
+ deps='/tmp/canvas-bug058-independent/after/node_modules' if variant=='baseline' else str(r/variant/'node_modules');cmd=['node',str(r/'version-probe-v2.mjs'),'--dependencies='+deps,'--out='+str(r/f'{variant}-result.json')];started=datetime.datetime.now(datetime.timezone.utc).isoformat();p=subprocess.run(cmd,cwd=r,capture_output=True);log=r/f'{variant}.log';log.write_bytes(p.stdout+p.stderr);record={'variant':variant,'command':cmd,'cwd':str(r),'started':started,'exitCode':p.returncode,'signal':None if p.returncode>=0 else -p.returncode,'log':str(log),'sha256':hashlib.sha256(log.read_bytes()).hexdigest(),'stdoutBytes':len(p.stdout),'stderrBytes':len(p.stderr)};(r/f'{variant}-command.json').write_text(json.dumps(record,indent=2)+'\n');records.append(record);data=json.loads((r/f'{variant}-result.json').read_text());print(json.dumps({'variant':variant,'exitCode':p.returncode,'passed':data['passed'],'failed':data['failed']}));
+ # Keep all actual records even if an expected result is wrong; assertions are checked after every variant executes.
+(r/'commands.json').write_text(json.dumps(records,indent=2)+'\n')

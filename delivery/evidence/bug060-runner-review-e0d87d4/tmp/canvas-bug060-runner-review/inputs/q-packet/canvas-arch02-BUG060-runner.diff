@@ -1,0 +1,94 @@
+diff --git a/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs b/tmp/canvas-arch02-independent-BUG060.mjs
+index 4baa825..715a1ce 100644
+--- a/tmp/canvas-arch02-independent-BUG059-corrected-v2.mjs
++++ b/tmp/canvas-arch02-independent-BUG060.mjs
+@@ -571,6 +571,79 @@ async function revokedInsertFailure(){
+   assert.equal(canInsert(),true);await native(a,'canvas.source.reconcile');await clean(a);assert.equal(database().commits.filter(c=>c.operationId===captured.operationId).length,1);await consistent('revoked-insert-recovered');return{role,operationId:captured.operationId,actualRevokedInsertRejected:true,exactPrivilegeRestored:true,oneRecoveredCommit:true};
+ }
+ 
++async function publicWorkspaceEditVersionRegression(){
++  // BUG-060: use the real public API and both native conversion steps. The gate
++  // observes their output; the verifier never supplies or repairs version DTOs.
++  const a=clients.get('alice'),b=clients.get('bob'),path=`qa-workspace-version-${nonce}.txt`,uri=`file:///workspace/repo/${path}`;
++  const initialToken=`ORIGINAL_${nonce}`,currentToken=`CURRENT_${nonce}`,staleToken=`STALE_${nonce}`,freshToken=`FRESH_${nonce}`,tail=`TAIL_${nonce}\n`;
++  const file=await createFixture(path,initialToken+'\n'+tail);await open(a,path);await open(b,path);
++  const observers={alice:await observe(a,[path],'workspace-version'),bob:await observe(b,[path],'workspace-version')};
++  let stage='initial',gateId,publicOutcome={state:'not_started'};
++  const model=s=>s.models.find(m=>m.fileId===file.id),document=s=>s.documents.find(d=>d.path===path);
++  async function stateAt(authority,text,prior,delta,label){
++    const states={};
++    for(const client of[a,b]){
++      states[client.principal]=await poll(async()=>({native:await inspect(client),plugin:await native(client,'canvasSourceProof.snapshot',[path])}),value=>{
++        const m=model(value.native),d=document(value.plugin),expectedFile=authority.manifest.find(f=>f.id===file.id);
++        return value.native.initialized&&value.native.online&&!value.native.pending.length&&!value.native.draft&&!value.native.fault&&value.native.revision.id===authority.revision.id&&value.native.revision.sequence===authority.head&&value.native.files.find(f=>f.id===file.id)?.version===expectedFile.version&&m?.uri===uri&&m.text===text&&!m.dirty&&d?.uri===uri&&d.text===text&&!d.isClosed&&!d.isDirty&&d.version===m.version&&(!prior||(m.modelId===model(prior[client.principal].native).modelId&&m.version===model(prior[client.principal].native).version+delta));
++      },`${label}: ${client.principal} exact plugin/native source installation`);
++    }
++    const projection=await poll(()=>value(a,`${base}/projection`,source.decodeProjection),p=>p.state==='ready'&&p.acknowledgment.revision.id===authority.revision.id&&p.acknowledgment.manifestHash===authority.manifestHash,`${label}: exact committed projection ready`);
++    const sourceBytes=projectedBytes('source',path),theiaBytes=projectedBytes('theia',path),expectedFile=authority.manifest.find(f=>f.id===file.id);
++    assert.equal(sourceBytes.toString('utf8'),text);assert.deepEqual(theiaBytes,sourceBytes);assert.equal(sha(sourceBytes),expectedFile.blob);assert.equal(sourceBytes.length,expectedFile.bytes);assert.deepEqual(database(),authority);
++    return{clients:states,mounted:{sourceSha256:sha(sourceBytes),theiaSha256:sha(theiaBytes),bytes:sourceBytes.length},projection,authority};
++  }
++  async function admitted(client,networkStart,before,label){
++    const captured=await poll(()=>report.networkOperations.slice(networkStart).filter(entry=>entry.principal===client.principal),rows=>rows.length>0,`${label}: actual source append`);
++    const ids=[...new Set(captured.map(entry=>entry.operationId))];assert.equal(ids.length,1);const operationId=ids[0],wire=JSON.parse(await readFile(join(out,captured[0].artifactPath)));
++    assert.equal(wire.operationId,operationId);assert.equal(wire.operations.length,1);assert.equal(wire.operations[0].kind,'edit');assert.deepEqual(wire.operations[0].fileIds,[file.id]);
++    const rows=await poll(()=>client.appendResponses.filter(row=>row.operationId===operationId),values=>values.length>0,`${label}: matching source receipt`),response=rows[0];assert.equal(response.status,200);assert.equal(response.ok,true);assert.equal(response.receipt.operationId,operationId);assert.equal(response.receipt.durability,'committed');
++    const authority=database();assert.equal(authority.head,before.head+1);assert.equal(authority.revision.id,response.receipt.revision.id);assert.equal(response.receipt.revision.sequence,authority.head);assert.equal(authority.commits.filter(c=>c.operationId===operationId).length,1);assert.deepEqual(authority.commits.find(c=>c.operationId===operationId).receipt,response.receipt);assert.equal(authority.manifest.find(f=>f.id===file.id).version,before.manifest.find(f=>f.id===file.id).version+1);
++    return{operationId,wire,request:captured[0],response,authority};
++  }
++  const replacement=(line,length,text)=>({kind:'text',path,startLine:line,startCharacter:0,endLine:line,endCharacter:length,text});
++  try{
++    const initialAuthority=database(),initial=await stateAt(initialAuthority,initialToken+'\n'+tail,null,0,'workspace-version initial');
++    const identityBefore=await rememberTextIdentity(a,file.id);await artifact('workspace-version-before.json',{file,initial,identityBefore});
++    stage='current-version-positive';const positiveStart=report.networkOperations.length,positive=await native(a,'canvasSourceProof.apply',{operations:[replacement(0,initialToken.length,currentToken)]});
++    await artifact('workspace-version-current-result.json',{result:positive});assert.equal(positive.isApplied,true);
++    const positiveCommit=await admitted(a,positiveStart,initialAuthority,'workspace-version current positive'),positiveState=await stateAt(positiveCommit.authority,currentToken+'\n'+tail,initial.clients,1,'workspace-version current positive');
++    await artifact('workspace-version-current-success.json',{result:positive,commit:positiveCommit,state:positiveState,identity:await compareTextIdentity(a,file.id)});
++
++    stage='captured-public-apply';gateId=await native(a,'canvas.source.proof.arm',{kind:'workspace-edit-admission',mode:'pause',fileId:file.id});
++    const oldVersion=document(positiveState.clients.alice.plugin).version,staleArgs={operations:[replacement(0,currentToken.length,staleToken)]},staleNetworkStart=report.networkOperations.length;
++    publicOutcome={state:'pending'};
++    const pendingApply=native(a,'canvasSourceProof.apply',staleArgs).then(result=>(publicOutcome={state:'resolved',result,at:Date.now()}),error=>(publicOutcome={state:'rejected',error:{name:error.name,message:error.message,stack:error.stack},at:Date.now()}));
++    const reachedState=await reached(a,gateId),capturedGate=reachedState.entries.find(entry=>entry.id===gateId);
++    await artifact('workspace-version-held.json',{gate:capturedGate,args:staleArgs,publicOutcome,before:positiveState,oldPublicVersion:oldVersion});
++    assert.equal(publicOutcome.state,'pending');assert.equal(capturedGate.state,'reached');assert.equal(capturedGate.payload.fileId,file.id);assert.equal(capturedGate.payload.stage,'SourceBulkEditService.before-source-admission');assert.deepEqual(capturedGate.payload.sourceRevision,positiveCommit.authority.revision);assert.equal(capturedGate.payload.modelId,model(positiveState.clients.alice.native).modelId);assert.equal(capturedGate.payload.modelVersion,oldVersion);
++    assert.equal(capturedGate.payload.edits.length,1);assert.equal(capturedGate.payload.edits[0].uri,uri);assert.equal(capturedGate.payload.edits[0].versionId,oldVersion);assert.deepEqual(capturedGate.payload.edits[0].range,{startLineNumber:1,startColumn:1,endLineNumber:1,endColumn:currentToken.length+1});assert.equal(capturedGate.payload.edits[0].text,staleToken);
++    assert.deepEqual(database(),positiveCommit.authority);assert.equal(report.networkOperations.slice(staleNetworkStart).filter(entry=>entry.principal==='alice').length,0);
++
++    stage='peer-prefix-installed';const prefix=`PEER_PREFIX_${nonce}\n`,peerStart=report.networkOperations.length;await insert(b,path,prefix,'start');
++    const peerCommit=await admitted(b,peerStart,positiveCommit.authority,'workspace-version peer prefix'),peerText=prefix+currentToken+'\n'+tail,peerState=await stateAt(peerCommit.authority,peerText,positiveState.clients,1,'workspace-version peer prefix');
++    for(const client of[a,b]){const state=peerState.clients[client.principal].native;assert.ok(state.publication.some(item=>item.id===peerCommit.response.receipt.revision.id));assert.ok(state.events.some(event=>event.kind==='commit'&&event.operationId===peerCommit.operationId&&event.sequence===peerCommit.authority.head));}
++    const heldAfterPeer=(await native(a,'canvas.source.proof.inspect')).entries.find(entry=>entry.id===gateId),callbacksBefore={alice:await observations(a,observers.alice),bob:await observations(b,observers.bob)},identityAfterPeer=await compareTextIdentity(a,file.id);
++    await artifact('workspace-version-peer-installed.json',{commit:peerCommit,state:peerState,gate:heldAfterPeer,callbacks:callbacksBefore,identity:identityAfterPeer});
++    assert.equal(publicOutcome.state,'pending');assert.equal(heldAfterPeer.state,'reached');assert.deepEqual(heldAfterPeer.payload,capturedGate.payload);assert.equal(model(peerState.clients.alice.native).version,oldVersion+1);assert.equal(document(peerState.clients.alice.plugin).version,oldVersion+1);assert.equal(report.networkOperations.slice(staleNetworkStart).filter(entry=>entry.principal==='alice').length,0);assert.equal(identityAfterPeer.sameYText,true);assert.equal(identityAfterPeer.sameDocument,true);assert.equal(identityAfterPeer.sameHistory,true);
++
++    stage='released-stale-public-result';await artifact('workspace-version-before-release.json',{gate:heldAfterPeer,authority:database(),publicOutcome,aliceHistory:model(peerState.clients.alice.native).history});
++    await native(a,'canvas.source.proof.release',gateId);await poll(()=>publicOutcome,value=>value.state!=='pending','actual captured public WorkspaceEdit result after release');const outcome=await pendingApply;
++    const finalGate=(await native(a,'canvas.source.proof.inspect')).entries.find(entry=>entry.id===gateId);
++    await artifact('workspace-version-public-rejection-result.json',{outcome,gate:finalGate});assert.equal(outcome.state,'resolved');assert.equal(outcome.result.isApplied,false,'A captured stale public WorkspaceEdit must return false');assert.equal(finalGate.outcome?.status,'rejected');assert.equal(finalGate.outcome.code,'stale_source');assert.equal(finalGate.outcome.message,'WorkspaceEdit model version is stale');assert.deepEqual(finalGate.outcome.sourceRevision,peerCommit.authority.revision);
++    const rejectedState=await stateAt(peerCommit.authority,peerText,peerState.clients,0,'workspace-version rejected unchanged'),callbacksAfter={alice:await observations(a,observers.alice),bob:await observations(b,observers.bob)},identityAfterRejection=await compareTextIdentity(a,file.id);
++    assert.equal(report.networkOperations.slice(staleNetworkStart).filter(entry=>entry.principal==='alice').length,0,'Rejected stale WorkspaceEdit must submit no Alice source append');
++    for(const client of[a,b]){assert.deepEqual(model(rejectedState.clients[client.principal].native).history,model(peerState.clients[client.principal].native).history);assert.deepEqual(document(rejectedState.clients[client.principal].plugin),document(peerState.clients[client.principal].plugin));assert.deepEqual(callbacksAfter[client.principal].events,callbacksBefore[client.principal].events);}
++    assert.equal(identityAfterRejection.sameYText,true);assert.equal(identityAfterRejection.sameDocument,true);assert.equal(identityAfterRejection.sameHistory,true);assert.equal(finalGate.state,'released');assert.deepEqual(finalGate.payload,capturedGate.payload);
++    await artifact('workspace-version-rejection.json',{outcome,gate:finalGate,state:rejectedState,callbacks:callbacksAfter,identity:identityAfterRejection,noAliceAppend:true,historyUnchanged:true});
++
++    stage='fresh-public-recovery';const recoveryStart=report.networkOperations.length,recovery=await native(a,'canvasSourceProof.apply',{operations:[replacement(1,currentToken.length,freshToken)]});await artifact('workspace-version-fresh-result.json',{result:recovery});assert.equal(recovery.isApplied,true);
++    const recoveryCommit=await admitted(a,recoveryStart,peerCommit.authority,'workspace-version fresh recovery'),recovered=await stateAt(recoveryCommit.authority,prefix+freshToken+'\n'+tail,rejectedState.clients,1,'workspace-version fresh recovery');
++    const identityFinal=await compareTextIdentity(a,file.id);assert.equal(identityFinal.sameYText,true);assert.equal(identityFinal.sameDocument,true);assert.equal(identityFinal.sameHistory,true);await artifact('workspace-version-recovery.json',{result:recovery,commit:recoveryCommit,state:recovered,identity:identityFinal});
++    return{fileId:file.id,currentVersionPositive:positiveCommit.response.receipt,capturedPublicVersion:oldVersion,capturedGate,peerReceipt:peerCommit.response.receipt,publicStaleResult:false,noAliceAppendForStaleEdit:true,peerAuthorityProjectionAndHistoryPreserved:true,freshRecoveryReceipt:recoveryCommit.response.receipt,actualGateOutcome:finalGate.outcome??null};
++  }catch(error){await artifact('workspace-version-failure.json',{stage,gateId,publicOutcome,error:{name:error.name,message:error.message,stack:error.stack}});throw error;}
++}
++
+ try {
+   await check('A02-00', 'Exact integrated artifacts and owned private topology', async () => {
+     // BUG-041: working-tree presence is not committed evidence portability.
+@@ -786,7 +859,8 @@ try {
+     const compoundBefore=database();let compoundResult,compoundError;
+     try{compoundResult=await native(a,'canvasSourceProof.apply',{operations:[{kind:'eol',path:'src/consumer.ts',eol:2},{kind:'text',path:'src/identity.ts',startLine:0,startCharacter:0,endLine:0,endCharacter:0,text:`// UNSUPPORTED_COMPOUND_${nonce}\n`}]});}catch(e){compoundError=e.message;}
+     assert.ok(compoundError||compoundResult?.isApplied===false,'Compound text/structural plus EOL must be visibly unsupported');assert.deepEqual(database(),compoundBefore);assert.deepEqual(projectedBytes('theia','src/identity.ts'),beforeBytes);
+-    await consistent('lifecycle-final');return{singleRename:{identityBefore,identityAfter,priorLocalHistorySurvived:true,nativeUndoAfterRename:true},successfulAtomicLifecycle:true,callbacks,barrierMessage,actualWidgetIntervals:widget,rejected:true,error,compoundEolRejected:true,compoundError};
++    const publicWorkspaceEditVersion=await publicWorkspaceEditVersionRegression();
++    await consistent('lifecycle-final');return{singleRename:{identityBefore,identityAfter,priorLocalHistorySurvived:true,nativeUndoAfterRename:true},successfulAtomicLifecycle:true,callbacks,barrierMessage,actualWidgetIntervals:widget,rejected:true,error,compoundEolRejected:true,compoundError,publicWorkspaceEditVersion};
+   });
+   await check('A02-07','Native EOL metadata and both peer-text race orders',async()=>{
+     let a=clients.get('alice');const b=clients.get('bob'),path='no-newline-crlf.txt',before=await currentFile(path),bytes=projectedBytes('theia',path);

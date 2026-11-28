@@ -1,0 +1,2924 @@
+{
+  "result": {
+    "isApplied": true,
+    "snapshot": {
+      "observedAt": 1795824897349,
+      "openUris": [
+        "file:///workspace/repo/qa-lifecycle-edit-0e4826ab152d.txt",
+        "file:///workspace/repo/qa-renamed-0e4826ab152d.txt",
+        "file:///workspace/repo/qa-single-renamed-0e4826ab152d.txt",
+        "file:///workspace/repo/src/consumer.ts",
+        "file:///workspace/repo/src/crlf.ts",
+        "file:///workspace/repo/src/identity.ts"
+      ],
+      "documents": [
+        {
+          "path": "qa-lifecycle-edit-0e4826ab152d.txt",
+          "uri": "file:///workspace/repo/qa-lifecycle-edit-0e4826ab152d.txt",
+          "text": "batch_0e4826ab152d\nedit base\n",
+          "eol": 1,
+          "version": 2,
+          "isDirty": false,
+          "isClosed": false,
+          "languageId": "plaintext"
+        },
+        {
+          "path": "qa-rename-0e4826ab152d.txt",
+          "uri": "file:///workspace/repo/qa-rename-0e4826ab152d.txt",
+          "absent": true
+        },
+        {
+          "path": "qa-renamed-0e4826ab152d.txt",
+          "uri": "file:///workspace/repo/qa-renamed-0e4826ab152d.txt",
+          "text": "rename base\n",
+          "eol": 1,
+          "version": 1,
+          "isDirty": false,
+          "isClosed": false,
+          "languageId": "plaintext"
+        },
+        {
+          "path": "qa-delete-0e4826ab152d.txt",
+          "uri": "file:///workspace/repo/qa-delete-0e4826ab152d.txt",
+          "absent": true
+        },
+        {
+          "path": "qa-created-0e4826ab152d.txt",
+          "uri": "file:///workspace/repo/qa-created-0e4826ab152d.txt",
+          "absent": true
+        }
+      ]
+    }
+  },
+  "authority": {
+    "head": 21,
+    "revision": {
+      "id": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1",
+      "scope": {
+        "roomId": "r-arch02-a835a94dc8",
+        "tenantId": "t-arch02-a835a94dc8",
+        "workspaceId": "w-arch02-a835a94dc8"
+      },
+      "sequence": 21,
+      "writerEpoch": 1
+    },
+    "manifest": [
+      {
+        "id": "fixture-1",
+        "eol": "lf",
+        "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+        "path": "README.md",
+        "bytes": 101,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      },
+      {
+        "id": "fixture-8",
+        "eol": "crlf",
+        "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "path": "bom-only.txt",
+        "bytes": 3,
+        "utf8Bom": true,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      },
+      {
+        "id": "fixture-6",
+        "eol": "crlf",
+        "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "empty-crlf.txt",
+        "bytes": 0,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      },
+      {
+        "id": "fixture-11",
+        "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+        "path": "lone-cr.txt",
+        "bytes": 7,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-10",
+        "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+        "path": "mixed.txt",
+        "bytes": 9,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-7",
+        "eol": "crlf",
+        "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+        "path": "no-newline-crlf.txt",
+        "bytes": 5,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      },
+      {
+        "id": "file-d61e6dbe-4293-4d0c-91b2-f9c3bc7303de",
+        "eol": "lf",
+        "blob": "960885962b0a96870baa8a4981a3f7d98034f605aefe090b6bb50f5ba54d0541",
+        "path": "qa-created-0e4826ab152d.txt",
+        "bytes": 19,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1"
+      },
+      {
+        "id": "file-715d44bf-aae6-48a5-a016-8f568146e3f0",
+        "eol": "lf",
+        "blob": "6737e62cfce2a1488f1ef22cf6648519241f22f2f79654a1ae9f3ae61506a320",
+        "path": "qa-lifecycle-edit-0e4826ab152d.txt",
+        "bytes": 29,
+        "utf8Bom": false,
+        "version": 2,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "89755d30-44c8-4ab3-987d-94f3c9d224ef"
+      },
+      {
+        "id": "file-fa460613-8837-43dc-99f0-e606c84ff352",
+        "eol": "lf",
+        "blob": "99b5b82dec191e48fc9b584768c988f4aa03f3b9aa41f7504d77d247d2ebfbc1",
+        "path": "qa-renamed-0e4826ab152d.txt",
+        "bytes": 12,
+        "utf8Bom": false,
+        "version": 2,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "376eb3c5-5c24-4e62-b5da-ac1b68e84985"
+      },
+      {
+        "id": "file-d5d3d575-b7f3-4a70-b35d-c39f2d83acb9",
+        "eol": "lf",
+        "blob": "1220963de33646c1e7ba823f264dc6ae59ff67ae87b63897ac735e8eeb0c0aba",
+        "path": "qa-single-renamed-0e4826ab152d.txt",
+        "bytes": 12,
+        "utf8Bom": false,
+        "version": 4,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "5052f884-a28f-4988-86fb-747a855fa387"
+      },
+      {
+        "id": "fixture-12",
+        "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+        "path": "repeated-bom.txt",
+        "bytes": 10,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-13",
+        "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+        "path": "sample.bin",
+        "bytes": 4,
+        "version": 1,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-9",
+        "eol": "crlf",
+        "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+        "path": "src/bom.ts",
+        "bytes": 30,
+        "utf8Bom": true,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      },
+      {
+        "id": "fixture-4",
+        "eol": "lf",
+        "blob": "0ca5b50c92f5a2d97677848438e1246cc9430b38e278b51169e55af007a8e528",
+        "path": "src/consumer.ts",
+        "bytes": 100,
+        "utf8Bom": false,
+        "version": 2,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      },
+      {
+        "id": "fixture-5",
+        "eol": "crlf",
+        "blob": "dd5628416cd8732f751144716df9db070c35b88cfeeed698691270816e802785",
+        "path": "src/crlf.ts",
+        "bytes": 143,
+        "utf8Bom": false,
+        "version": 3,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      },
+      {
+        "id": "fixture-3",
+        "eol": "lf",
+        "blob": "bcdb7fafd748137b2cae233c49c1d136a9af3751bf7d454f6df95a859bceb253",
+        "path": "src/identity.ts",
+        "bytes": 295,
+        "utf8Bom": false,
+        "version": 11,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      },
+      {
+        "id": "fixture-2",
+        "eol": "lf",
+        "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+        "path": "tsconfig.json",
+        "bytes": 168,
+        "utf8Bom": false,
+        "version": 1,
+        "encoding": "utf8",
+        "executable": false,
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae"
+      }
+    ],
+    "manifestHash": "f0a5f63a8975df63de17784f25b1288a02890f5c5476efe2774bd9030b5e40c0",
+    "commits": [
+      {
+        "sequence": 1,
+        "operationId": "seed-arch02-a835a94dc8",
+        "receipt": {
+          "revision": {
+            "id": "916cba23-40db-414b-9f39-d5d1836b59ae",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 1,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "seed-arch02-a835a94dc8"
+        },
+        "manifestHash": "62807b57d680f493a10eff7d3917051268fd397a0c04346b770ff7f77ac7215f"
+      },
+      {
+        "sequence": 2,
+        "operationId": "op-7d42318a-4bde-468b-b4bb-203e84d49c33",
+        "receipt": {
+          "revision": {
+            "id": "b2661768-9a12-4b4b-bb31-590fe4184bf6",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 2,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-7d42318a-4bde-468b-b4bb-203e84d49c33"
+        },
+        "manifestHash": "993b654af55505ef7b77e0c8c3a7ba411419bea00464357268644ebe31249509"
+      },
+      {
+        "sequence": 3,
+        "operationId": "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4",
+        "receipt": {
+          "revision": {
+            "id": "590cceef-e446-4e30-ba1a-8277a7d85827",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 3,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4"
+        },
+        "manifestHash": "9be95da85909043ec5481f993a332facd066c228e1560bf7fe2f47634007132e"
+      },
+      {
+        "sequence": 4,
+        "operationId": "op-09d55de8-dfca-449b-b450-be64bf335195",
+        "receipt": {
+          "revision": {
+            "id": "3dd52951-9baf-4f68-8a32-c5453e15a83b",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 4,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-09d55de8-dfca-449b-b450-be64bf335195"
+        },
+        "manifestHash": "7ca65c2762bf264e8b4242d119fa373eb80bed256336726229999bf4690089a0"
+      },
+      {
+        "sequence": 5,
+        "operationId": "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8",
+        "receipt": {
+          "revision": {
+            "id": "62b15080-e92f-4eee-a859-868d70f17f7f",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8"
+        },
+        "manifestHash": "4bd072f85b3c22f0df157f297e6fb83e90b963033523aa208f3be75858b8aa40"
+      },
+      {
+        "sequence": 6,
+        "operationId": "op-09190edf-549b-484c-8249-5dff1677c909",
+        "receipt": {
+          "revision": {
+            "id": "c5347e02-654f-465a-9f67-e6d42dd92dcf",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 6,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-09190edf-549b-484c-8249-5dff1677c909"
+        },
+        "manifestHash": "92d6d643f7ff62f773efc4774a6e549bc198e00bb3deda4e31a5bce57626b734"
+      },
+      {
+        "sequence": 7,
+        "operationId": "op-1a0da473-5f3e-4553-add0-ee637b64c4df",
+        "receipt": {
+          "revision": {
+            "id": "b1a73728-5fcb-4f5b-b198-c51264ae5c67",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 7,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-1a0da473-5f3e-4553-add0-ee637b64c4df"
+        },
+        "manifestHash": "6397984a48a340dde939ba960eaa6dce53a52327e0d286e8a8ad409e0840b0e0"
+      },
+      {
+        "sequence": 8,
+        "operationId": "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6",
+        "receipt": {
+          "revision": {
+            "id": "698cdbef-5f77-48a2-bb39-2b4ade1e9c70",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6"
+        },
+        "manifestHash": "3fca56b41a31dc4e402181b5d44cb1052b9f088a9bc7971f9cc3333e241f09a4"
+      },
+      {
+        "sequence": 9,
+        "operationId": "op-9a578f48-7da2-4a0a-9317-dcb6a6ff7291",
+        "receipt": {
+          "revision": {
+            "id": "19437f1e-bae2-438d-bd7d-7ca5f2ce7a01",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 9,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-9a578f48-7da2-4a0a-9317-dcb6a6ff7291"
+        },
+        "manifestHash": "5c488f37b059ab014e287952856789b9e42698d7984821487f81a4196ad3b650"
+      },
+      {
+        "sequence": 10,
+        "operationId": "op-41aade4e-a9ad-4899-b350-b8de29a0d35d",
+        "receipt": {
+          "revision": {
+            "id": "a67b2682-5e3d-496a-9bb2-b850bacac5ab",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 10,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-41aade4e-a9ad-4899-b350-b8de29a0d35d"
+        },
+        "manifestHash": "54be5fd0a8df4b78a6f471fafd0e2bea69afad86d972be995b6a6e6db2a259f0"
+      },
+      {
+        "sequence": 11,
+        "operationId": "op-5e7485eb-f5b7-49c2-8bdc-f1dcee8227ab",
+        "receipt": {
+          "revision": {
+            "id": "d5d79e3c-4d83-4f9d-9da4-54dedeab3670",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 11,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-5e7485eb-f5b7-49c2-8bdc-f1dcee8227ab"
+        },
+        "manifestHash": "6e86be0f94e528f5acc33b7db9ba9dd41e70f8d97cbb4f4aef34c70b6d682fba"
+      },
+      {
+        "sequence": 12,
+        "operationId": "op-2f66aae6-af10-442f-a753-34cd71ae59df",
+        "receipt": {
+          "revision": {
+            "id": "9a2d28b8-ea50-4bd4-a8ab-6eea77f8faae",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 12,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-2f66aae6-af10-442f-a753-34cd71ae59df"
+        },
+        "manifestHash": "ebe7ba82873c62255ad147e510677d4824327331011492b86b979c5d6e706420"
+      },
+      {
+        "sequence": 13,
+        "operationId": "op-c2397dcd-d422-4493-956d-30827c11e828",
+        "receipt": {
+          "revision": {
+            "id": "62e33946-1305-4e9b-bab1-6e8a3a4b559a",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 13,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-c2397dcd-d422-4493-956d-30827c11e828"
+        },
+        "manifestHash": "2eb877d5f49965cfeb3978d7fbf1a544015c0b3f0955d4ccd2d8b367b4ec3bc9"
+      },
+      {
+        "sequence": 14,
+        "operationId": "op-a29d8be4-1f3c-42e0-91bd-9c53513b6ff9",
+        "receipt": {
+          "revision": {
+            "id": "5052f884-a28f-4988-86fb-747a855fa387",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 14,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-a29d8be4-1f3c-42e0-91bd-9c53513b6ff9"
+        },
+        "manifestHash": "576776f1622ebb399bac78ee817e6f01295052035447a550dde2c272c483af9e"
+      },
+      {
+        "sequence": 15,
+        "operationId": "op-89950f5f-0ce6-40e0-b784-dde0a0a7974b",
+        "receipt": {
+          "revision": {
+            "id": "bf425067-d0c8-4105-aba4-49f9871472d6",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 15,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-89950f5f-0ce6-40e0-b784-dde0a0a7974b"
+        },
+        "manifestHash": "349ad2225bdcd1de647e542598a9d64ee2a81f324ccae270123c8696268272ac"
+      },
+      {
+        "sequence": 16,
+        "operationId": "op-941105cc-37ca-49a5-aa69-91f0ff200f46",
+        "receipt": {
+          "revision": {
+            "id": "382d8a11-1442-47e9-8dae-b369831ba670",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 16,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-941105cc-37ca-49a5-aa69-91f0ff200f46"
+        },
+        "manifestHash": "5b3ce3ad9f47113008329267fac89ea9f6e1c75629b2b4659c1b8106272d4ca6"
+      },
+      {
+        "sequence": 17,
+        "operationId": "op-76f4d8ca-1675-4435-9dd2-6c2fb9658c0a",
+        "receipt": {
+          "revision": {
+            "id": "c6c25005-7709-4436-a6f0-c231012fc782",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 17,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-76f4d8ca-1675-4435-9dd2-6c2fb9658c0a"
+        },
+        "manifestHash": "595e610f3b436d745771ded06247c76dabbb3d47717d64940112b062a5af206f"
+      },
+      {
+        "sequence": 18,
+        "operationId": "op-4ea201f9-9f7e-47df-b255-f394330008c2",
+        "receipt": {
+          "revision": {
+            "id": "376eb3c5-5c24-4e62-b5da-ac1b68e84985",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 18,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-4ea201f9-9f7e-47df-b255-f394330008c2"
+        },
+        "manifestHash": "55ea9d9a1e518c65b2eb88fb6a4d6c09c2e087ed2418d328f795c4d042b55d06"
+      },
+      {
+        "sequence": 19,
+        "operationId": "op-5fa7ae33-e598-4748-a072-a9378a1fa3dd",
+        "receipt": {
+          "revision": {
+            "id": "258e589f-07a9-4fa3-b724-3eb4e47e8f67",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 19,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-5fa7ae33-e598-4748-a072-a9378a1fa3dd"
+        },
+        "manifestHash": "0dc04438f009e4d3ad7ccdbdb073222361017d2f4f3ecdeaca85ad9e329f4418"
+      },
+      {
+        "sequence": 20,
+        "operationId": "op-188dab06-280f-4245-93b6-f2143fe85d85",
+        "receipt": {
+          "revision": {
+            "id": "89755d30-44c8-4ab3-987d-94f3c9d224ef",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 20,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-188dab06-280f-4245-93b6-f2143fe85d85"
+        },
+        "manifestHash": "51623f3f911ed1d0bd062e54bd0ae423d94a245d2cd784261eaae81badf022ea"
+      },
+      {
+        "sequence": 21,
+        "operationId": "op-d2272d60-7ca5-4b22-aa74-505670a695b6",
+        "receipt": {
+          "revision": {
+            "id": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1",
+            "scope": {
+              "roomId": "r-arch02-a835a94dc8",
+              "tenantId": "t-arch02-a835a94dc8",
+              "workspaceId": "w-arch02-a835a94dc8"
+            },
+            "sequence": 21,
+            "writerEpoch": 1
+          },
+          "durability": "committed",
+          "operationId": "op-d2272d60-7ca5-4b22-aa74-505670a695b6"
+        },
+        "manifestHash": "f0a5f63a8975df63de17784f25b1288a02890f5c5476efe2774bd9030b5e40c0"
+      }
+    ],
+    "outbox": 21
+  },
+  "alice": {
+    "enabled": true,
+    "initialized": true,
+    "online": true,
+    "scope": {
+      "tenantId": "t-arch02-a835a94dc8",
+      "roomId": "r-arch02-a835a94dc8",
+      "workspaceId": "w-arch02-a835a94dc8"
+    },
+    "role": "owner",
+    "revision": {
+      "id": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1",
+      "scope": {
+        "tenantId": "t-arch02-a835a94dc8",
+        "roomId": "r-arch02-a835a94dc8",
+        "workspaceId": "w-arch02-a835a94dc8"
+      },
+      "sequence": 21,
+      "writerEpoch": 1
+    },
+    "pending": [],
+    "draft": null,
+    "fault": null,
+    "files": [
+      {
+        "id": "fixture-1",
+        "path": "README.md",
+        "version": 1,
+        "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+        "bytes": 101,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-8",
+        "path": "bom-only.txt",
+        "version": 1,
+        "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "bytes": 3,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": true
+      },
+      {
+        "id": "fixture-6",
+        "path": "empty-crlf.txt",
+        "version": 1,
+        "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-11",
+        "path": "lone-cr.txt",
+        "version": 1,
+        "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+        "bytes": 7,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-10",
+        "path": "mixed.txt",
+        "version": 1,
+        "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+        "bytes": 9,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-7",
+        "path": "no-newline-crlf.txt",
+        "version": 1,
+        "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+        "bytes": 5,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "file-d61e6dbe-4293-4d0c-91b2-f9c3bc7303de",
+        "path": "qa-created-0e4826ab152d.txt",
+        "version": 1,
+        "blob": "960885962b0a96870baa8a4981a3f7d98034f605aefe090b6bb50f5ba54d0541",
+        "bytes": 19,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1",
+        "utf8Bom": false
+      },
+      {
+        "id": "file-715d44bf-aae6-48a5-a016-8f568146e3f0",
+        "path": "qa-lifecycle-edit-0e4826ab152d.txt",
+        "version": 2,
+        "blob": "6737e62cfce2a1488f1ef22cf6648519241f22f2f79654a1ae9f3ae61506a320",
+        "bytes": 29,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "89755d30-44c8-4ab3-987d-94f3c9d224ef",
+        "utf8Bom": false
+      },
+      {
+        "id": "file-fa460613-8837-43dc-99f0-e606c84ff352",
+        "path": "qa-renamed-0e4826ab152d.txt",
+        "version": 2,
+        "blob": "99b5b82dec191e48fc9b584768c988f4aa03f3b9aa41f7504d77d247d2ebfbc1",
+        "bytes": 12,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "376eb3c5-5c24-4e62-b5da-ac1b68e84985",
+        "utf8Bom": false
+      },
+      {
+        "id": "file-d5d3d575-b7f3-4a70-b35d-c39f2d83acb9",
+        "path": "qa-single-renamed-0e4826ab152d.txt",
+        "version": 4,
+        "blob": "1220963de33646c1e7ba823f264dc6ae59ff67ae87b63897ac735e8eeb0c0aba",
+        "bytes": 12,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "5052f884-a28f-4988-86fb-747a855fa387",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-12",
+        "path": "repeated-bom.txt",
+        "version": 1,
+        "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+        "bytes": 10,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-13",
+        "path": "sample.bin",
+        "version": 1,
+        "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+        "bytes": 4,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-9",
+        "path": "src/bom.ts",
+        "version": 1,
+        "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+        "bytes": 30,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": true
+      },
+      {
+        "id": "fixture-4",
+        "path": "src/consumer.ts",
+        "version": 2,
+        "blob": "0ca5b50c92f5a2d97677848438e1246cc9430b38e278b51169e55af007a8e528",
+        "bytes": 100,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-5",
+        "path": "src/crlf.ts",
+        "version": 3,
+        "blob": "dd5628416cd8732f751144716df9db070c35b88cfeeed698691270816e802785",
+        "bytes": 143,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-3",
+        "path": "src/identity.ts",
+        "version": 11,
+        "blob": "bcdb7fafd748137b2cae233c49c1d136a9af3751bf7d454f6df95a859bceb253",
+        "bytes": 295,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-2",
+        "path": "tsconfig.json",
+        "version": 1,
+        "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+        "bytes": 168,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      }
+    ],
+    "models": [
+      {
+        "fileId": "fixture-3",
+        "uri": "file:///workspace/repo/src/identity.ts",
+        "modelId": "$model3",
+        "text": "// atomic_0e4826ab152d\n// Q_B_0e4826ab152d 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_0e4826ab152d 👩🏽‍💻 café\n// before_save_0e4826ab152d\n// after_barrier_0e4826ab152d\nexport const qFormat_0e4826ab152d = { one: 1, two: 2 };\n// formatter_peer_0e4826ab152d\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 11,
+        "history": {
+          "undo": [
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "barrier",
+              "reason": "Multi-file semantic undo is unsupported"
+            }
+          ],
+          "redo": [],
+          "lineage": "916cba23-40db-414b-9f39-d5d1836b59ae",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "fixture-5",
+        "uri": "file:///workspace/repo/src/crlf.ts",
+        "modelId": "$model6",
+        "text": "// Q_B_0e4826ab152d 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_0e4826ab152d 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+        "eol": "\r\n",
+        "dirty": false,
+        "version": 3,
+        "history": {
+          "undo": [
+            {
+              "kind": "text"
+            }
+          ],
+          "redo": [],
+          "lineage": "916cba23-40db-414b-9f39-d5d1836b59ae",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "fixture-4",
+        "uri": "file:///workspace/repo/src/consumer.ts",
+        "modelId": "$model8",
+        "text": "// atomic_0e4826ab152d\nimport { greeting } from \"./identity\";\nexport const message = greeting.text;\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 2,
+        "history": {
+          "undo": [
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "barrier",
+              "reason": "Multi-file semantic undo is unsupported"
+            }
+          ],
+          "redo": [],
+          "lineage": "916cba23-40db-414b-9f39-d5d1836b59ae",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "file-d5d3d575-b7f3-4a70-b35d-c39f2d83acb9",
+        "uri": "file:///workspace/repo/qa-single-renamed-0e4826ab152d.txt",
+        "modelId": "$model12",
+        "text": "single base\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 2,
+        "history": {
+          "undo": [],
+          "redo": [
+            {
+              "kind": "text"
+            }
+          ],
+          "lineage": "5052f884-a28f-4988-86fb-747a855fa387",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "file-fa460613-8837-43dc-99f0-e606c84ff352",
+        "uri": "file:///workspace/repo/qa-renamed-0e4826ab152d.txt",
+        "modelId": "$model20",
+        "text": "rename base\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 1,
+        "history": {
+          "undo": [
+            {
+              "kind": "barrier",
+              "reason": "Multi-file semantic undo is unsupported"
+            }
+          ],
+          "redo": [],
+          "lineage": "376eb3c5-5c24-4e62-b5da-ac1b68e84985",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "file-715d44bf-aae6-48a5-a016-8f568146e3f0",
+        "uri": "file:///workspace/repo/qa-lifecycle-edit-0e4826ab152d.txt",
+        "modelId": "$model18",
+        "text": "batch_0e4826ab152d\nedit base\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 2,
+        "history": {
+          "undo": [
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "barrier",
+              "reason": "Multi-file semantic undo is unsupported"
+            }
+          ],
+          "redo": [],
+          "lineage": "89755d30-44c8-4ab3-987d-94f3c9d224ef",
+          "busy": false
+        }
+      }
+    ],
+    "runtimeIdentity": {
+      "sharedDocConstructor": true,
+      "sharedTextConstructor": true,
+      "applicationReplicasUseSharedConstructor": true,
+      "replicasAreDistinct": true,
+      "sameMonacoRegistry": true,
+      "uniqueCanonicalUris": true,
+      "everyBoundModelInNativeRegistry": true,
+      "canonicalUris": [
+        "file:///workspace/repo/src/identity.ts",
+        "file:///workspace/repo/src/crlf.ts",
+        "file:///workspace/repo/src/consumer.ts",
+        "file:///workspace/repo/qa-single-renamed-0e4826ab152d.txt",
+        "file:///workspace/repo/qa-lifecycle-edit-0e4826ab152d.txt",
+        "file:///workspace/repo/qa-renamed-0e4826ab152d.txt"
+      ],
+      "nativeEditors": [
+        {
+          "editorId": "vs.editor.ICodeEditor:1",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:2",
+          "modelId": "$model4",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A1"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:3",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:4",
+          "modelId": "$model7",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A3"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:5",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:6",
+          "modelId": "$model9",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A5"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:9",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:10",
+          "modelId": "$model13",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A9"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:15",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:16",
+          "modelId": "$model19",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A15"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:17",
+          "modelId": "$model20",
+          "uri": "file:///workspace/repo/qa-renamed-0e4826ab152d.txt"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:18",
+          "modelId": "$model21",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A17"
+        }
+      ]
+    },
+    "events": [
+      {
+        "kind": "connected",
+        "at": 1795824855263
+      },
+      {
+        "kind": "ready",
+        "at": 1795824855535
+      },
+      {
+        "kind": "pending",
+        "at": 1795824866041,
+        "operationId": "op-7d42318a-4bde-468b-b4bb-203e84d49c33"
+      },
+      {
+        "kind": "status",
+        "at": 1795824866055
+      },
+      {
+        "kind": "commit",
+        "at": 1795824866189,
+        "sequence": 2,
+        "operationId": "op-7d42318a-4bde-468b-b4bb-203e84d49c33"
+      },
+      {
+        "kind": "status",
+        "at": 1795824866191
+      },
+      {
+        "kind": "pending",
+        "at": 1795824868948,
+        "operationId": "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4"
+      },
+      {
+        "kind": "status",
+        "at": 1795824868967
+      },
+      {
+        "kind": "commit",
+        "at": 1795824869001,
+        "sequence": 3,
+        "operationId": "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4"
+      },
+      {
+        "kind": "status",
+        "at": 1795824869001
+      },
+      {
+        "kind": "pending",
+        "at": 1795824872078,
+        "operationId": "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8"
+      },
+      {
+        "kind": "status",
+        "at": 1795824872106
+      },
+      {
+        "kind": "commit",
+        "at": 1795824872323,
+        "sequence": 4,
+        "operationId": "op-09d55de8-dfca-449b-b450-be64bf335195"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824872342,
+        "sequence": 5,
+        "operationId": "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8"
+      },
+      {
+        "kind": "status",
+        "at": 1795824872342
+      },
+      {
+        "kind": "pending",
+        "at": 1795824876147,
+        "operationId": "op-1a0da473-5f3e-4553-add0-ee637b64c4df"
+      },
+      {
+        "kind": "status",
+        "at": 1795824876153
+      },
+      {
+        "kind": "commit",
+        "at": 1795824876370,
+        "sequence": 6,
+        "operationId": "op-09190edf-549b-484c-8249-5dff1677c909"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824876389,
+        "sequence": 7,
+        "operationId": "op-1a0da473-5f3e-4553-add0-ee637b64c4df"
+      },
+      {
+        "kind": "status",
+        "at": 1795824876389
+      },
+      {
+        "kind": "pending",
+        "at": 1795824879385,
+        "operationId": "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6"
+      },
+      {
+        "kind": "status",
+        "at": 1795824879402
+      },
+      {
+        "kind": "commit",
+        "at": 1795824879436,
+        "sequence": 8,
+        "operationId": "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6"
+      },
+      {
+        "kind": "status",
+        "at": 1795824879437
+      },
+      {
+        "kind": "save-barrier",
+        "at": 1795824879543,
+        "fileId": "fixture-3",
+        "operations": [
+          "op-7d42318a-4bde-468b-b4bb-203e84d49c33",
+          "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4",
+          "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8",
+          "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6"
+        ]
+      },
+      {
+        "kind": "pending",
+        "at": 1795824879666,
+        "operationId": "op-9a578f48-7da2-4a0a-9317-dcb6a6ff7291"
+      },
+      {
+        "kind": "status",
+        "at": 1795824879684
+      },
+      {
+        "kind": "commit",
+        "at": 1795824879845,
+        "sequence": 9,
+        "operationId": "op-9a578f48-7da2-4a0a-9317-dcb6a6ff7291"
+      },
+      {
+        "kind": "status",
+        "at": 1795824879849
+      },
+      {
+        "kind": "pending",
+        "at": 1795824882786,
+        "operationId": "op-41aade4e-a9ad-4899-b350-b8de29a0d35d"
+      },
+      {
+        "kind": "status",
+        "at": 1795824882801
+      },
+      {
+        "kind": "commit",
+        "at": 1795824882837,
+        "sequence": 10,
+        "operationId": "op-41aade4e-a9ad-4899-b350-b8de29a0d35d"
+      },
+      {
+        "kind": "status",
+        "at": 1795824882838
+      },
+      {
+        "kind": "formatter-request",
+        "at": 1795824883222,
+        "id": "format-89d61208-1330-4bc5-8577-bee5917b823a",
+        "fileId": "fixture-3",
+        "fileVersion": 8,
+        "modelVersion": 8,
+        "provider": "vscode.typescript-language-features"
+      },
+      {
+        "kind": "formatter-response",
+        "at": 1795824883265,
+        "id": "format-89d61208-1330-4bc5-8577-bee5917b823a",
+        "fileId": "fixture-3",
+        "fileVersion": 8,
+        "modelVersion": 8,
+        "provider": "vscode.typescript-language-features",
+        "edits": 7
+      },
+      {
+        "kind": "commit",
+        "at": 1795824883791,
+        "sequence": 11,
+        "operationId": "op-5e7485eb-f5b7-49c2-8bdc-f1dcee8227ab"
+      },
+      {
+        "kind": "writer-rejected",
+        "at": 1795824884108,
+        "code": "stale_source",
+        "fileId": "fixture-3"
+      },
+      {
+        "kind": "formatter-request",
+        "at": 1795824884654,
+        "id": "format-97bc5c08-e9fc-4e1c-b667-c80912134cf5",
+        "fileId": "fixture-3",
+        "fileVersion": 9,
+        "modelVersion": 9,
+        "provider": "vscode.typescript-language-features"
+      },
+      {
+        "kind": "formatter-response",
+        "at": 1795824884669,
+        "id": "format-97bc5c08-e9fc-4e1c-b667-c80912134cf5",
+        "fileId": "fixture-3",
+        "fileVersion": 9,
+        "modelVersion": 9,
+        "provider": "vscode.typescript-language-features",
+        "edits": 7
+      },
+      {
+        "kind": "writer-rejected",
+        "at": 1795824884670,
+        "code": "unsupported_writer",
+        "fileId": "fixture-3"
+      },
+      {
+        "kind": "formatter-request",
+        "at": 1795824884937,
+        "id": "format-d864d68a-1755-49c6-a5c0-0bf69d21250a",
+        "fileId": "fixture-3",
+        "fileVersion": 9,
+        "modelVersion": 9,
+        "provider": "vscode.typescript-language-features"
+      },
+      {
+        "kind": "formatter-response",
+        "at": 1795824884953,
+        "id": "format-d864d68a-1755-49c6-a5c0-0bf69d21250a",
+        "fileId": "fixture-3",
+        "fileVersion": 9,
+        "modelVersion": 9,
+        "provider": "vscode.typescript-language-features",
+        "edits": 7
+      },
+      {
+        "kind": "pending",
+        "at": 1795824884962,
+        "operationId": "op-2f66aae6-af10-442f-a753-34cd71ae59df"
+      },
+      {
+        "kind": "status",
+        "at": 1795824884965
+      },
+      {
+        "kind": "commit",
+        "at": 1795824885005,
+        "sequence": 12,
+        "operationId": "op-2f66aae6-af10-442f-a753-34cd71ae59df"
+      },
+      {
+        "kind": "status",
+        "at": 1795824885006
+      },
+      {
+        "kind": "formatter-committed",
+        "at": 1795824885010,
+        "fileId": "fixture-3",
+        "provider": "vscode.typescript-language-features"
+      },
+      {
+        "kind": "pending",
+        "at": 1795824888358,
+        "operationId": "op-c2397dcd-d422-4493-956d-30827c11e828"
+      },
+      {
+        "kind": "status",
+        "at": 1795824888364
+      },
+      {
+        "kind": "commit",
+        "at": 1795824888424,
+        "sequence": 13,
+        "operationId": "op-c2397dcd-d422-4493-956d-30827c11e828"
+      },
+      {
+        "kind": "status",
+        "at": 1795824888427
+      },
+      {
+        "kind": "pending",
+        "at": 1795824891264,
+        "operationId": "op-a29d8be4-1f3c-42e0-91bd-9c53513b6ff9"
+      },
+      {
+        "kind": "status",
+        "at": 1795824891267
+      },
+      {
+        "kind": "commit",
+        "at": 1795824891290,
+        "sequence": 14,
+        "operationId": "op-a29d8be4-1f3c-42e0-91bd-9c53513b6ff9"
+      },
+      {
+        "kind": "status",
+        "at": 1795824891293
+      },
+      {
+        "kind": "pending",
+        "at": 1795824891636,
+        "operationId": "op-89950f5f-0ce6-40e0-b784-dde0a0a7974b"
+      },
+      {
+        "kind": "status",
+        "at": 1795824891653
+      },
+      {
+        "kind": "commit",
+        "at": 1795824891687,
+        "sequence": 15,
+        "operationId": "op-89950f5f-0ce6-40e0-b784-dde0a0a7974b"
+      },
+      {
+        "kind": "status",
+        "at": 1795824891688
+      },
+      {
+        "kind": "pending",
+        "at": 1795824891977,
+        "operationId": "op-941105cc-37ca-49a5-aa69-91f0ff200f46"
+      },
+      {
+        "kind": "status",
+        "at": 1795824891980
+      },
+      {
+        "kind": "model-renamed",
+        "at": 1795824892030,
+        "fileId": "file-d5d3d575-b7f3-4a70-b35d-c39f2d83acb9",
+        "path": "qa-single-renamed-0e4826ab152d.txt",
+        "generation": 1
+      },
+      {
+        "kind": "commit",
+        "at": 1795824892157,
+        "sequence": 16,
+        "operationId": "op-941105cc-37ca-49a5-aa69-91f0ff200f46"
+      },
+      {
+        "kind": "status",
+        "at": 1795824892193
+      },
+      {
+        "kind": "pending",
+        "at": 1795824892441,
+        "operationId": "op-76f4d8ca-1675-4435-9dd2-6c2fb9658c0a"
+      },
+      {
+        "kind": "status",
+        "at": 1795824892463
+      },
+      {
+        "kind": "commit",
+        "at": 1795824892562,
+        "sequence": 17,
+        "operationId": "op-76f4d8ca-1675-4435-9dd2-6c2fb9658c0a"
+      },
+      {
+        "kind": "status",
+        "at": 1795824892564
+      },
+      {
+        "kind": "pending",
+        "at": 1795824895558,
+        "operationId": "op-4ea201f9-9f7e-47df-b255-f394330008c2"
+      },
+      {
+        "kind": "status",
+        "at": 1795824895559
+      },
+      {
+        "kind": "commit",
+        "at": 1795824895582,
+        "sequence": 18,
+        "operationId": "op-4ea201f9-9f7e-47df-b255-f394330008c2"
+      },
+      {
+        "kind": "status",
+        "at": 1795824895584
+      },
+      {
+        "kind": "pending",
+        "at": 1795824895746,
+        "operationId": "op-5fa7ae33-e598-4748-a072-a9378a1fa3dd"
+      },
+      {
+        "kind": "status",
+        "at": 1795824895747
+      },
+      {
+        "kind": "commit",
+        "at": 1795824895768,
+        "sequence": 19,
+        "operationId": "op-5fa7ae33-e598-4748-a072-a9378a1fa3dd"
+      },
+      {
+        "kind": "status",
+        "at": 1795824895770
+      },
+      {
+        "kind": "pending",
+        "at": 1795824895931,
+        "operationId": "op-188dab06-280f-4245-93b6-f2143fe85d85"
+      },
+      {
+        "kind": "status",
+        "at": 1795824895933
+      },
+      {
+        "kind": "commit",
+        "at": 1795824895953,
+        "sequence": 20,
+        "operationId": "op-188dab06-280f-4245-93b6-f2143fe85d85"
+      },
+      {
+        "kind": "status",
+        "at": 1795824895954
+      },
+      {
+        "kind": "pending",
+        "at": 1795824897216,
+        "operationId": "op-d2272d60-7ca5-4b22-aa74-505670a695b6"
+      },
+      {
+        "kind": "status",
+        "at": 1795824897218
+      },
+      {
+        "kind": "model-deleted",
+        "at": 1795824897256,
+        "fileId": "file-910e787a-413b-4b46-9c5f-b20aa6e9fd71",
+        "path": "qa-delete-0e4826ab152d.txt"
+      },
+      {
+        "kind": "model-renamed",
+        "at": 1795824897260,
+        "fileId": "file-fa460613-8837-43dc-99f0-e606c84ff352",
+        "path": "qa-renamed-0e4826ab152d.txt",
+        "generation": 1
+      },
+      {
+        "kind": "commit",
+        "at": 1795824897331,
+        "sequence": 21,
+        "operationId": "op-d2272d60-7ca5-4b22-aa74-505670a695b6"
+      },
+      {
+        "kind": "status",
+        "at": 1795824897336
+      }
+    ],
+    "publication": [
+      {
+        "id": "b2661768-9a12-4b4b-bb31-590fe4184bf6",
+        "models": 1,
+        "at": 1795824866129
+      },
+      {
+        "id": "590cceef-e446-4e30-ba1a-8277a7d85827",
+        "models": 1,
+        "at": 1795824868996
+      },
+      {
+        "id": "3dd52951-9baf-4f68-8a32-c5453e15a83b",
+        "models": 1,
+        "at": 1795824872312
+      },
+      {
+        "id": "62b15080-e92f-4eee-a859-868d70f17f7f",
+        "models": 1,
+        "at": 1795824872335
+      },
+      {
+        "id": "c5347e02-654f-465a-9f67-e6d42dd92dcf",
+        "models": 2,
+        "at": 1795824876362
+      },
+      {
+        "id": "b1a73728-5fcb-4f5b-b198-c51264ae5c67",
+        "models": 2,
+        "at": 1795824876379
+      },
+      {
+        "id": "698cdbef-5f77-48a2-bb39-2b4ade1e9c70",
+        "models": 2,
+        "at": 1795824879432
+      },
+      {
+        "id": "19437f1e-bae2-438d-bd7d-7ca5f2ce7a01",
+        "models": 2,
+        "at": 1795824879838
+      },
+      {
+        "id": "a67b2682-5e3d-496a-9bb2-b850bacac5ab",
+        "models": 2,
+        "at": 1795824882826
+      },
+      {
+        "id": "d5d79e3c-4d83-4f9d-9da4-54dedeab3670",
+        "models": 2,
+        "at": 1795824883783
+      },
+      {
+        "id": "9a2d28b8-ea50-4bd4-a8ab-6eea77f8faae",
+        "models": 2,
+        "at": 1795824884997
+      },
+      {
+        "id": "62e33946-1305-4e9b-bab1-6e8a3a4b559a",
+        "models": 3,
+        "at": 1795824888410
+      },
+      {
+        "id": "5052f884-a28f-4988-86fb-747a855fa387",
+        "models": 3,
+        "at": 1795824891285
+      },
+      {
+        "id": "bf425067-d0c8-4105-aba4-49f9871472d6",
+        "models": 4,
+        "at": 1795824891680
+      },
+      {
+        "id": "382d8a11-1442-47e9-8dae-b369831ba670",
+        "models": 4,
+        "at": 1795824892032
+      },
+      {
+        "id": "local-history:op-76f4d8ca-1675-4435-9dd2-6c2fb9658c0a",
+        "models": 1,
+        "at": 1795824892445
+      },
+      {
+        "id": "c6c25005-7709-4436-a6f0-c231012fc782",
+        "models": 4,
+        "at": 1795824892553
+      },
+      {
+        "id": "376eb3c5-5c24-4e62-b5da-ac1b68e84985",
+        "models": 4,
+        "at": 1795824895581
+      },
+      {
+        "id": "258e589f-07a9-4fa3-b724-3eb4e47e8f67",
+        "models": 4,
+        "at": 1795824895766
+      },
+      {
+        "id": "89755d30-44c8-4ab3-987d-94f3c9d224ef",
+        "models": 4,
+        "at": 1795824895951
+      },
+      {
+        "id": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1",
+        "models": 7,
+        "at": 1795824897262
+      }
+    ],
+    "proofControls": {
+      "entries": [
+        {
+          "id": "gate-bb86d649-f611-4bdb-a819-17246e8a3565",
+          "kind": "save-barrier",
+          "fileId": "fixture-3",
+          "mode": "pause",
+          "state": "released",
+          "payload": {
+            "fileId": "fixture-3",
+            "operationIds": [
+              "op-7d42318a-4bde-468b-b4bb-203e84d49c33",
+              "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4",
+              "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8",
+              "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6"
+            ],
+            "watermark": 5,
+            "revision": {
+              "id": "698cdbef-5f77-48a2-bb39-2b4ade1e9c70",
+              "scope": {
+                "tenantId": "t-arch02-a835a94dc8",
+                "roomId": "r-arch02-a835a94dc8",
+                "workspaceId": "w-arch02-a835a94dc8"
+              },
+              "sequence": 8,
+              "writerEpoch": 1
+            }
+          }
+        },
+        {
+          "id": "gate-fae18578-3005-4bc2-a059-2f86e8055cae",
+          "kind": "formatter-response",
+          "fileId": "fixture-3",
+          "mode": "pause",
+          "state": "released",
+          "payload": {
+            "id": "format-89d61208-1330-4bc5-8577-bee5917b823a",
+            "fileId": "fixture-3",
+            "fileVersion": 8,
+            "modelVersion": 8,
+            "provider": "vscode.typescript-language-features",
+            "edits": [
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 34,
+                  "endLineNumber": 6,
+                  "endColumn": 34
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 35,
+                  "endLineNumber": 6,
+                  "endColumn": 35
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 36,
+                  "endLineNumber": 6,
+                  "endColumn": 36
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 40,
+                  "endLineNumber": 6,
+                  "endColumn": 40
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 42,
+                  "endLineNumber": 6,
+                  "endColumn": 42
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 46,
+                  "endLineNumber": 6,
+                  "endColumn": 46
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 47,
+                  "endLineNumber": 6,
+                  "endColumn": 47
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "gate-ffca8a48-5f70-4555-b505-4788f8e3b8bb",
+          "kind": "formatter-response",
+          "fileId": "fixture-3",
+          "mode": "fail",
+          "state": "failed",
+          "payload": {
+            "id": "format-97bc5c08-e9fc-4e1c-b667-c80912134cf5",
+            "fileId": "fixture-3",
+            "fileVersion": 9,
+            "modelVersion": 9,
+            "provider": "vscode.typescript-language-features",
+            "edits": [
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 34,
+                  "endLineNumber": 6,
+                  "endColumn": 34
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 35,
+                  "endLineNumber": 6,
+                  "endColumn": 35
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 36,
+                  "endLineNumber": 6,
+                  "endColumn": 36
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 40,
+                  "endLineNumber": 6,
+                  "endColumn": 40
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 42,
+                  "endLineNumber": 6,
+                  "endColumn": 42
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 46,
+                  "endLineNumber": 6,
+                  "endColumn": 46
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 47,
+                  "endLineNumber": 6,
+                  "endColumn": 47
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "trace": [
+        {
+          "id": "gate-bb86d649-f611-4bdb-a819-17246e8a3565",
+          "kind": "save-barrier",
+          "event": "reached",
+          "at": 1795824879543,
+          "payload": {
+            "fileId": "fixture-3",
+            "operationIds": [
+              "op-7d42318a-4bde-468b-b4bb-203e84d49c33",
+              "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4",
+              "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8",
+              "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6"
+            ],
+            "watermark": 5,
+            "revision": {
+              "id": "698cdbef-5f77-48a2-bb39-2b4ade1e9c70",
+              "scope": {
+                "tenantId": "t-arch02-a835a94dc8",
+                "roomId": "r-arch02-a835a94dc8",
+                "workspaceId": "w-arch02-a835a94dc8"
+              },
+              "sequence": 8,
+              "writerEpoch": 1
+            }
+          }
+        },
+        {
+          "id": "gate-bb86d649-f611-4bdb-a819-17246e8a3565",
+          "kind": "save-barrier",
+          "event": "released",
+          "at": 1795824879794,
+          "payload": {
+            "fileId": "fixture-3",
+            "operationIds": [
+              "op-7d42318a-4bde-468b-b4bb-203e84d49c33",
+              "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4",
+              "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8",
+              "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6"
+            ],
+            "watermark": 5,
+            "revision": {
+              "id": "698cdbef-5f77-48a2-bb39-2b4ade1e9c70",
+              "scope": {
+                "tenantId": "t-arch02-a835a94dc8",
+                "roomId": "r-arch02-a835a94dc8",
+                "workspaceId": "w-arch02-a835a94dc8"
+              },
+              "sequence": 8,
+              "writerEpoch": 1
+            }
+          }
+        },
+        {
+          "id": "gate-fae18578-3005-4bc2-a059-2f86e8055cae",
+          "kind": "formatter-response",
+          "event": "reached",
+          "at": 1795824883265,
+          "payload": {
+            "id": "format-89d61208-1330-4bc5-8577-bee5917b823a",
+            "fileId": "fixture-3",
+            "fileVersion": 8,
+            "modelVersion": 8,
+            "provider": "vscode.typescript-language-features",
+            "edits": [
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 34,
+                  "endLineNumber": 6,
+                  "endColumn": 34
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 35,
+                  "endLineNumber": 6,
+                  "endColumn": 35
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 36,
+                  "endLineNumber": 6,
+                  "endColumn": 36
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 40,
+                  "endLineNumber": 6,
+                  "endColumn": 40
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 42,
+                  "endLineNumber": 6,
+                  "endColumn": 42
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 46,
+                  "endLineNumber": 6,
+                  "endColumn": 46
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 47,
+                  "endLineNumber": 6,
+                  "endColumn": 47
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "gate-fae18578-3005-4bc2-a059-2f86e8055cae",
+          "kind": "formatter-response",
+          "event": "released",
+          "at": 1795824884066,
+          "payload": {
+            "id": "format-89d61208-1330-4bc5-8577-bee5917b823a",
+            "fileId": "fixture-3",
+            "fileVersion": 8,
+            "modelVersion": 8,
+            "provider": "vscode.typescript-language-features",
+            "edits": [
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 34,
+                  "endLineNumber": 6,
+                  "endColumn": 34
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 35,
+                  "endLineNumber": 6,
+                  "endColumn": 35
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 36,
+                  "endLineNumber": 6,
+                  "endColumn": 36
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 40,
+                  "endLineNumber": 6,
+                  "endColumn": 40
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 42,
+                  "endLineNumber": 6,
+                  "endColumn": 42
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 46,
+                  "endLineNumber": 6,
+                  "endColumn": 46
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 47,
+                  "endLineNumber": 6,
+                  "endColumn": 47
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "gate-ffca8a48-5f70-4555-b505-4788f8e3b8bb",
+          "kind": "formatter-response",
+          "event": "reached",
+          "at": 1795824884669,
+          "payload": {
+            "id": "format-97bc5c08-e9fc-4e1c-b667-c80912134cf5",
+            "fileId": "fixture-3",
+            "fileVersion": 9,
+            "modelVersion": 9,
+            "provider": "vscode.typescript-language-features",
+            "edits": [
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 34,
+                  "endLineNumber": 6,
+                  "endColumn": 34
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 35,
+                  "endLineNumber": 6,
+                  "endColumn": 35
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 36,
+                  "endLineNumber": 6,
+                  "endColumn": 36
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 40,
+                  "endLineNumber": 6,
+                  "endColumn": 40
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 42,
+                  "endLineNumber": 6,
+                  "endColumn": 42
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 46,
+                  "endLineNumber": 6,
+                  "endColumn": 46
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 47,
+                  "endLineNumber": 6,
+                  "endColumn": 47
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "gate-ffca8a48-5f70-4555-b505-4788f8e3b8bb",
+          "kind": "formatter-response",
+          "event": "failed",
+          "at": 1795824884669,
+          "payload": {
+            "id": "format-97bc5c08-e9fc-4e1c-b667-c80912134cf5",
+            "fileId": "fixture-3",
+            "fileVersion": 9,
+            "modelVersion": 9,
+            "provider": "vscode.typescript-language-features",
+            "edits": [
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 34,
+                  "endLineNumber": 6,
+                  "endColumn": 34
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 35,
+                  "endLineNumber": 6,
+                  "endColumn": 35
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 36,
+                  "endLineNumber": 6,
+                  "endColumn": 36
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 40,
+                  "endLineNumber": 6,
+                  "endColumn": 40
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 42,
+                  "endLineNumber": 6,
+                  "endColumn": 42
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 46,
+                  "endLineNumber": 6,
+                  "endColumn": 46
+                }
+              },
+              {
+                "text": " ",
+                "range": {
+                  "startLineNumber": 6,
+                  "startColumn": 47,
+                  "endLineNumber": 6,
+                  "endColumn": 47
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "bob": {
+    "enabled": true,
+    "initialized": true,
+    "online": true,
+    "scope": {
+      "tenantId": "t-arch02-a835a94dc8",
+      "roomId": "r-arch02-a835a94dc8",
+      "workspaceId": "w-arch02-a835a94dc8"
+    },
+    "role": "editor",
+    "revision": {
+      "id": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1",
+      "scope": {
+        "tenantId": "t-arch02-a835a94dc8",
+        "roomId": "r-arch02-a835a94dc8",
+        "workspaceId": "w-arch02-a835a94dc8"
+      },
+      "sequence": 21,
+      "writerEpoch": 1
+    },
+    "pending": [],
+    "draft": null,
+    "fault": null,
+    "files": [
+      {
+        "id": "fixture-1",
+        "path": "README.md",
+        "version": 1,
+        "blob": "5e8909e28adbe54df7549d7b12c16e62ee3ec43af91134931c9408eb8da77472",
+        "bytes": 101,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-8",
+        "path": "bom-only.txt",
+        "version": 1,
+        "blob": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+        "bytes": 3,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": true
+      },
+      {
+        "id": "fixture-6",
+        "path": "empty-crlf.txt",
+        "version": 1,
+        "blob": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-11",
+        "path": "lone-cr.txt",
+        "version": 1,
+        "blob": "000ca3aaad6840e985fb577a877f9504b65885b5b16e0662304526f94dbcb945",
+        "bytes": 7,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-10",
+        "path": "mixed.txt",
+        "version": 1,
+        "blob": "611912c05d6113dd9932610cf2d5876c6f05324e05f326a40620dd4f3fd4ac0d",
+        "bytes": 9,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-7",
+        "path": "no-newline-crlf.txt",
+        "version": 1,
+        "blob": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e",
+        "bytes": 5,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "file-d61e6dbe-4293-4d0c-91b2-f9c3bc7303de",
+        "path": "qa-created-0e4826ab152d.txt",
+        "version": 1,
+        "blob": "960885962b0a96870baa8a4981a3f7d98034f605aefe090b6bb50f5ba54d0541",
+        "bytes": 19,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1",
+        "utf8Bom": false
+      },
+      {
+        "id": "file-715d44bf-aae6-48a5-a016-8f568146e3f0",
+        "path": "qa-lifecycle-edit-0e4826ab152d.txt",
+        "version": 2,
+        "blob": "6737e62cfce2a1488f1ef22cf6648519241f22f2f79654a1ae9f3ae61506a320",
+        "bytes": 29,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "89755d30-44c8-4ab3-987d-94f3c9d224ef",
+        "utf8Bom": false
+      },
+      {
+        "id": "file-fa460613-8837-43dc-99f0-e606c84ff352",
+        "path": "qa-renamed-0e4826ab152d.txt",
+        "version": 2,
+        "blob": "99b5b82dec191e48fc9b584768c988f4aa03f3b9aa41f7504d77d247d2ebfbc1",
+        "bytes": 12,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "376eb3c5-5c24-4e62-b5da-ac1b68e84985",
+        "utf8Bom": false
+      },
+      {
+        "id": "file-d5d3d575-b7f3-4a70-b35d-c39f2d83acb9",
+        "path": "qa-single-renamed-0e4826ab152d.txt",
+        "version": 4,
+        "blob": "1220963de33646c1e7ba823f264dc6ae59ff67ae87b63897ac735e8eeb0c0aba",
+        "bytes": 12,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "5052f884-a28f-4988-86fb-747a855fa387",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-12",
+        "path": "repeated-bom.txt",
+        "version": 1,
+        "blob": "f2e2da6dd5c2f63048b24038ebc36cd54e85928dc3a21452384c82883a857130",
+        "bytes": 10,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-13",
+        "path": "sample.bin",
+        "version": 1,
+        "blob": "be394d39a66477481e654853d62b525e8b50eb822ee428304b3eba365cc86cfb",
+        "bytes": 4,
+        "encoding": "binary",
+        "executable": false
+      },
+      {
+        "id": "fixture-9",
+        "path": "src/bom.ts",
+        "version": 1,
+        "blob": "d959cd25bb69f1d611c457c24ca75801b4fb963217fb2b684a0172209a9c8b69",
+        "bytes": 30,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": true
+      },
+      {
+        "id": "fixture-4",
+        "path": "src/consumer.ts",
+        "version": 2,
+        "blob": "0ca5b50c92f5a2d97677848438e1246cc9430b38e278b51169e55af007a8e528",
+        "bytes": 100,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-5",
+        "path": "src/crlf.ts",
+        "version": 3,
+        "blob": "dd5628416cd8732f751144716df9db070c35b88cfeeed698691270816e802785",
+        "bytes": 143,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "crlf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-3",
+        "path": "src/identity.ts",
+        "version": 11,
+        "blob": "bcdb7fafd748137b2cae233c49c1d136a9af3751bf7d454f6df95a859bceb253",
+        "bytes": 295,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      },
+      {
+        "id": "fixture-2",
+        "path": "tsconfig.json",
+        "version": 1,
+        "blob": "52f91bbb67e10a8565607ba6f2728c3d56b8d2dc5bb7b835ad5aa05a150bc9ee",
+        "bytes": 168,
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf",
+        "eolRevision": "916cba23-40db-414b-9f39-d5d1836b59ae",
+        "utf8Bom": false
+      }
+    ],
+    "models": [
+      {
+        "fileId": "fixture-3",
+        "uri": "file:///workspace/repo/src/identity.ts",
+        "modelId": "$model2",
+        "text": "// atomic_0e4826ab152d\n// Q_B_0e4826ab152d 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_0e4826ab152d 👩🏽‍💻 café\n// before_save_0e4826ab152d\n// after_barrier_0e4826ab152d\nexport const qFormat_0e4826ab152d = { one: 1, two: 2 };\n// formatter_peer_0e4826ab152d\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 11,
+        "history": {
+          "undo": [
+            {
+              "kind": "text"
+            },
+            {
+              "kind": "text"
+            }
+          ],
+          "redo": [],
+          "lineage": "916cba23-40db-414b-9f39-d5d1836b59ae",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "fixture-5",
+        "uri": "file:///workspace/repo/src/crlf.ts",
+        "modelId": "$model5",
+        "text": "// Q_B_0e4826ab152d 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_0e4826ab152d 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+        "eol": "\r\n",
+        "dirty": false,
+        "version": 3,
+        "history": {
+          "undo": [
+            {
+              "kind": "text"
+            }
+          ],
+          "redo": [],
+          "lineage": "916cba23-40db-414b-9f39-d5d1836b59ae",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "fixture-4",
+        "uri": "file:///workspace/repo/src/consumer.ts",
+        "modelId": "$model7",
+        "text": "// atomic_0e4826ab152d\nimport { greeting } from \"./identity\";\nexport const message = greeting.text;\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 2,
+        "history": {
+          "undo": [],
+          "redo": [],
+          "lineage": "916cba23-40db-414b-9f39-d5d1836b59ae",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "file-d5d3d575-b7f3-4a70-b35d-c39f2d83acb9",
+        "uri": "file:///workspace/repo/qa-single-renamed-0e4826ab152d.txt",
+        "modelId": "$model11",
+        "text": "single base\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 2,
+        "history": {
+          "undo": [],
+          "redo": [],
+          "lineage": "5052f884-a28f-4988-86fb-747a855fa387",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "file-fa460613-8837-43dc-99f0-e606c84ff352",
+        "uri": "file:///workspace/repo/qa-renamed-0e4826ab152d.txt",
+        "modelId": "$model19",
+        "text": "rename base\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 1,
+        "history": {
+          "undo": [],
+          "redo": [],
+          "lineage": "376eb3c5-5c24-4e62-b5da-ac1b68e84985",
+          "busy": false
+        }
+      },
+      {
+        "fileId": "file-715d44bf-aae6-48a5-a016-8f568146e3f0",
+        "uri": "file:///workspace/repo/qa-lifecycle-edit-0e4826ab152d.txt",
+        "modelId": "$model17",
+        "text": "batch_0e4826ab152d\nedit base\n",
+        "eol": "\n",
+        "dirty": false,
+        "version": 2,
+        "history": {
+          "undo": [],
+          "redo": [],
+          "lineage": "89755d30-44c8-4ab3-987d-94f3c9d224ef",
+          "busy": false
+        }
+      }
+    ],
+    "runtimeIdentity": {
+      "sharedDocConstructor": true,
+      "sharedTextConstructor": true,
+      "applicationReplicasUseSharedConstructor": true,
+      "replicasAreDistinct": true,
+      "sameMonacoRegistry": true,
+      "uniqueCanonicalUris": true,
+      "everyBoundModelInNativeRegistry": true,
+      "canonicalUris": [
+        "file:///workspace/repo/src/identity.ts",
+        "file:///workspace/repo/src/crlf.ts",
+        "file:///workspace/repo/src/consumer.ts",
+        "file:///workspace/repo/qa-single-renamed-0e4826ab152d.txt",
+        "file:///workspace/repo/qa-lifecycle-edit-0e4826ab152d.txt",
+        "file:///workspace/repo/qa-renamed-0e4826ab152d.txt"
+      ],
+      "nativeEditors": [
+        {
+          "editorId": "vs.editor.ICodeEditor:1",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:2",
+          "modelId": "$model3",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A1"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:3",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:4",
+          "modelId": "$model6",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A3"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:5",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:6",
+          "modelId": "$model8",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A5"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:9",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:10",
+          "modelId": "$model12",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A9"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:15",
+          "modelId": null,
+          "uri": null
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:16",
+          "modelId": "$model18",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A15"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:17",
+          "modelId": "$model19",
+          "uri": "file:///workspace/repo/qa-renamed-0e4826ab152d.txt"
+        },
+        {
+          "editorId": "vs.editor.ICodeEditor:18",
+          "modelId": "$model20",
+          "uri": "breakpointinput:vs.editor.ICodeEditor%3A17"
+        }
+      ]
+    },
+    "events": [
+      {
+        "kind": "connected",
+        "at": 1795824858294
+      },
+      {
+        "kind": "ready",
+        "at": 1795824858602
+      },
+      {
+        "kind": "commit",
+        "at": 1795824866185,
+        "sequence": 2,
+        "operationId": "op-7d42318a-4bde-468b-b4bb-203e84d49c33"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824869056,
+        "sequence": 3,
+        "operationId": "op-78a73e22-ef35-4843-b579-8f0ff9d7cde4"
+      },
+      {
+        "kind": "pending",
+        "at": 1795824872156,
+        "operationId": "op-09d55de8-dfca-449b-b450-be64bf335195"
+      },
+      {
+        "kind": "status",
+        "at": 1795824872178
+      },
+      {
+        "kind": "commit",
+        "at": 1795824872223,
+        "sequence": 4,
+        "operationId": "op-09d55de8-dfca-449b-b450-be64bf335195"
+      },
+      {
+        "kind": "status",
+        "at": 1795824872224
+      },
+      {
+        "kind": "commit",
+        "at": 1795824872411,
+        "sequence": 5,
+        "operationId": "op-d0fa3993-9df9-4d34-bd3d-3704f36240d8"
+      },
+      {
+        "kind": "pending",
+        "at": 1795824876185,
+        "operationId": "op-09190edf-549b-484c-8249-5dff1677c909"
+      },
+      {
+        "kind": "status",
+        "at": 1795824876213
+      },
+      {
+        "kind": "commit",
+        "at": 1795824876263,
+        "sequence": 6,
+        "operationId": "op-09190edf-549b-484c-8249-5dff1677c909"
+      },
+      {
+        "kind": "status",
+        "at": 1795824876264
+      },
+      {
+        "kind": "commit",
+        "at": 1795824876482,
+        "sequence": 7,
+        "operationId": "op-1a0da473-5f3e-4553-add0-ee637b64c4df"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824879470,
+        "sequence": 8,
+        "operationId": "op-6c78a941-ed3d-4fc8-a3ad-24745594cfd6"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824879872,
+        "sequence": 9,
+        "operationId": "op-9a578f48-7da2-4a0a-9317-dcb6a6ff7291"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824882879,
+        "sequence": 10,
+        "operationId": "op-41aade4e-a9ad-4899-b350-b8de29a0d35d"
+      },
+      {
+        "kind": "pending",
+        "at": 1795824883680,
+        "operationId": "op-5e7485eb-f5b7-49c2-8bdc-f1dcee8227ab"
+      },
+      {
+        "kind": "status",
+        "at": 1795824883685
+      },
+      {
+        "kind": "commit",
+        "at": 1795824883716,
+        "sequence": 11,
+        "operationId": "op-5e7485eb-f5b7-49c2-8bdc-f1dcee8227ab"
+      },
+      {
+        "kind": "status",
+        "at": 1795824883717
+      },
+      {
+        "kind": "commit",
+        "at": 1795824885098,
+        "sequence": 12,
+        "operationId": "op-2f66aae6-af10-442f-a753-34cd71ae59df"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824888519,
+        "sequence": 13,
+        "operationId": "op-c2397dcd-d422-4493-956d-30827c11e828"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824891367,
+        "sequence": 14,
+        "operationId": "op-a29d8be4-1f3c-42e0-91bd-9c53513b6ff9"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824891714,
+        "sequence": 15,
+        "operationId": "op-89950f5f-0ce6-40e0-b784-dde0a0a7974b"
+      },
+      {
+        "kind": "model-renamed",
+        "at": 1795824892036,
+        "fileId": "file-d5d3d575-b7f3-4a70-b35d-c39f2d83acb9",
+        "path": "qa-single-renamed-0e4826ab152d.txt",
+        "generation": 1
+      },
+      {
+        "kind": "commit",
+        "at": 1795824892137,
+        "sequence": 16,
+        "operationId": "op-941105cc-37ca-49a5-aa69-91f0ff200f46"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824892650,
+        "sequence": 17,
+        "operationId": "op-76f4d8ca-1675-4435-9dd2-6c2fb9658c0a"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824895654,
+        "sequence": 18,
+        "operationId": "op-4ea201f9-9f7e-47df-b255-f394330008c2"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824895841,
+        "sequence": 19,
+        "operationId": "op-5fa7ae33-e598-4748-a072-a9378a1fa3dd"
+      },
+      {
+        "kind": "commit",
+        "at": 1795824896042,
+        "sequence": 20,
+        "operationId": "op-188dab06-280f-4245-93b6-f2143fe85d85"
+      },
+      {
+        "kind": "model-deleted",
+        "at": 1795824897316,
+        "fileId": "file-910e787a-413b-4b46-9c5f-b20aa6e9fd71",
+        "path": "qa-delete-0e4826ab152d.txt"
+      },
+      {
+        "kind": "model-renamed",
+        "at": 1795824897321,
+        "fileId": "file-fa460613-8837-43dc-99f0-e606c84ff352",
+        "path": "qa-renamed-0e4826ab152d.txt",
+        "generation": 1
+      },
+      {
+        "kind": "commit",
+        "at": 1795824897424,
+        "sequence": 21,
+        "operationId": "op-d2272d60-7ca5-4b22-aa74-505670a695b6"
+      }
+    ],
+    "publication": [
+      {
+        "id": "b2661768-9a12-4b4b-bb31-590fe4184bf6",
+        "models": 1,
+        "at": 1795824866166
+      },
+      {
+        "id": "590cceef-e446-4e30-ba1a-8277a7d85827",
+        "models": 1,
+        "at": 1795824869045
+      },
+      {
+        "id": "3dd52951-9baf-4f68-8a32-c5453e15a83b",
+        "models": 1,
+        "at": 1795824872210
+      },
+      {
+        "id": "62b15080-e92f-4eee-a859-868d70f17f7f",
+        "models": 1,
+        "at": 1795824872405
+      },
+      {
+        "id": "c5347e02-654f-465a-9f67-e6d42dd92dcf",
+        "models": 2,
+        "at": 1795824876257
+      },
+      {
+        "id": "b1a73728-5fcb-4f5b-b198-c51264ae5c67",
+        "models": 2,
+        "at": 1795824876464
+      },
+      {
+        "id": "698cdbef-5f77-48a2-bb39-2b4ade1e9c70",
+        "models": 2,
+        "at": 1795824879465
+      },
+      {
+        "id": "19437f1e-bae2-438d-bd7d-7ca5f2ce7a01",
+        "models": 2,
+        "at": 1795824879868
+      },
+      {
+        "id": "a67b2682-5e3d-496a-9bb2-b850bacac5ab",
+        "models": 2,
+        "at": 1795824882874
+      },
+      {
+        "id": "d5d79e3c-4d83-4f9d-9da4-54dedeab3670",
+        "models": 2,
+        "at": 1795824883712
+      },
+      {
+        "id": "9a2d28b8-ea50-4bd4-a8ab-6eea77f8faae",
+        "models": 2,
+        "at": 1795824885086
+      },
+      {
+        "id": "62e33946-1305-4e9b-bab1-6e8a3a4b559a",
+        "models": 3,
+        "at": 1795824888508
+      },
+      {
+        "id": "5052f884-a28f-4988-86fb-747a855fa387",
+        "models": 3,
+        "at": 1795824891353
+      },
+      {
+        "id": "bf425067-d0c8-4105-aba4-49f9871472d6",
+        "models": 3,
+        "at": 1795824891711
+      },
+      {
+        "id": "382d8a11-1442-47e9-8dae-b369831ba670",
+        "models": 4,
+        "at": 1795824892037
+      },
+      {
+        "id": "c6c25005-7709-4436-a6f0-c231012fc782",
+        "models": 4,
+        "at": 1795824892643
+      },
+      {
+        "id": "376eb3c5-5c24-4e62-b5da-ac1b68e84985",
+        "models": 4,
+        "at": 1795824895649
+      },
+      {
+        "id": "258e589f-07a9-4fa3-b724-3eb4e47e8f67",
+        "models": 4,
+        "at": 1795824895839
+      },
+      {
+        "id": "89755d30-44c8-4ab3-987d-94f3c9d224ef",
+        "models": 4,
+        "at": 1795824896039
+      },
+      {
+        "id": "a75d9e19-3e71-456e-a40c-1f00dfaaabd1",
+        "models": 7,
+        "at": 1795824897324
+      }
+    ],
+    "proofControls": {
+      "entries": [],
+      "trace": []
+    }
+  }
+}

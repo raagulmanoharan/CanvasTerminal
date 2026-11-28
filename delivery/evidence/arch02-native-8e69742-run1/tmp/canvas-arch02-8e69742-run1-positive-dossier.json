@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runId": "arch02-b299a699dd",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    }
+  },
+  "sourceContextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+  "runnerSha256": "4dc41d11eef88d8652a5a365ba4cc3edfba73b62e1865aaa8fa9a6591554cd07",
+  "sourceDirty": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "result": "bounded_groups_passed",
+  "groups": [
+    {
+      "id": "A02-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-28T00:00:08.038Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "91c027eb2d80e5390b3a1f5d94b4c5d3e5a1576a863629655459c406c7e0c353",
+            "image": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-b299a699dd-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-b299a699dd-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-b299a699dd-internal"
+            ]
+          },
+          "theia": {
+            "id": "60da7bed0562f275d14835fe5626bb076a914ee986261f30ccef402307f1dd4b",
+            "image": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-b299a699dd-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-b299a699dd-internal"
+            ]
+          },
+          "gateway": {
+            "id": "30258098bc7984aa6fbbb089d8d0cfa7f13d6ab0902a3875cad907f007c1f67f",
+            "image": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-b299a699dd-edge",
+              "arch02-b299a699dd-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "applicationRole": {
+          "role": {
+            "currentUser": "canvas_source",
+            "sessionUser": "canvas_source",
+            "rolsuper": false,
+            "rolcreatedb": false,
+            "rolcreaterole": false
+          },
+          "authority": [
+            {
+              "user": "canvas_source",
+              "applicationName": "canvas-source-arch02-b299a699dd"
+            }
+          ]
+        },
+        "committedEvidenceArtifacts": 2263
+      },
+      "finishedAt": "2026-11-28T00:00:13.544Z"
+    },
+    {
+      "id": "A02-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-28T00:00:13.547Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          177377,
+          177523
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "fixtures": 13,
+        "revision": {
+          "id": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+          "scope": {
+            "tenantId": "t-arch02-b299a699dd",
+            "roomId": "r-arch02-b299a699dd",
+            "workspaceId": "w-arch02-b299a699dd"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        }
+      },
+      "finishedAt": "2026-11-28T00:00:32.878Z"
+    },
+    {
+      "id": "A02-02",
+      "title": "Actual interleaved Unicode editor deltas preserve both people",
+      "startedAt": "2026-11-28T00:00:32.880Z",
+      "result": "passed",
+      "observation": [
+        {
+          "path": "src/identity.ts",
+          "heldOperationId": "op-dc7f1000-e8f9-46a5-a350-37f44490ba4e",
+          "revision": {
+            "id": "61a26282-a884-4bf6-b7a8-704376ffa48a",
+            "scope": {
+              "tenantId": "t-arch02-b299a699dd",
+              "roomId": "r-arch02-b299a699dd",
+              "workspaceId": "w-arch02-b299a699dd"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "peerMarkersPreserved": true
+        },
+        {
+          "path": "src/crlf.ts",
+          "heldOperationId": "op-397060cb-7d9e-43b1-9e0c-3a13a12adb1d",
+          "revision": {
+            "id": "e825221f-34c7-4227-a156-b0abaa3604fb",
+            "scope": {
+              "tenantId": "t-arch02-b299a699dd",
+              "roomId": "r-arch02-b299a699dd",
+              "workspaceId": "w-arch02-b299a699dd"
+            },
+            "sequence": 7,
+            "writerEpoch": 1
+          },
+          "peerMarkersPreserved": true
+        }
+      ],
+      "finishedAt": "2026-11-28T00:00:44.573Z"
+    },
+    {
+      "id": "A02-03",
+      "title": "Real save barrier cannot clear a later unsaved edit",
+      "startedAt": "2026-11-28T00:00:44.573Z",
+      "result": "passed",
+      "observation": {
+        "gate": {
+          "fileId": "fixture-3",
+          "operationIds": [
+            "op-22d2977a-b215-40c6-98ed-f455effc2797",
+            "op-6e5d0ff6-de04-4fa9-a8c8-08dc45d0652b",
+            "op-dc7f1000-e8f9-46a5-a350-37f44490ba4e",
+            "op-684644bb-8feb-463b-a86e-98417eb223fb"
+          ],
+          "watermark": 5,
+          "revision": {
+            "id": "ad7026a8-f770-41a4-9457-625b48313564",
+            "scope": {
+              "tenantId": "t-arch02-b299a699dd",
+              "roomId": "r-arch02-b299a699dd",
+              "workspaceId": "w-arch02-b299a699dd"
+            },
+            "sequence": 8,
+            "writerEpoch": 1
+          }
+        },
+        "laterOperationId": "op-19ff08b2-e733-43e5-ad6f-520706bb7c34",
+        "pluginDirtyAtOlderSave": true
+      },
+      "finishedAt": "2026-11-28T00:00:47.470Z"
+    }
+  ],
+  "boundary": "A02-00 through A02-03 only. This attempt failed the A02-04 verifier precondition and did not reach the post-rename Undo checkpoint.",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/report.json",
+      "sha256": "e52c385e307b44e7b2c3c317af034b6ffbd70651778c8e5581f477bb786eb8f8",
+      "bytes": 14247
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/application-database-role.json",
+      "sha256": "31d829a39f5903313d452886fe83c790b8824d3bb1f70c44734ea538d8325130",
+      "bytes": 292
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/topology.json",
+      "sha256": "c7ee49f7f08a4fdb87cc233b3cf5f07d8319c86923a566efa33acb6cc807ded3",
+      "bytes": 1705
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/bootstrap-consistency.json",
+      "sha256": "0b52785957f5ad1c83358f6e5f0fe55564abda2e5787e6c6ad14d16630d4c16b",
+      "bytes": 9914
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/save-barrier-consistency.json",
+      "sha256": "4f9f78621781f4ab76d7a4f87c3831e52a000b5bf8214649976f4f1de4c34888",
+      "bytes": 15270
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/concurrent-crlf.ts-consistency.json",
+      "sha256": "b4f8adea8a6ec7184460f57336cb563397ec1132e284271f2e1d45eb98b41a2e",
+      "bytes": 13932
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/concurrent-identity.ts-consistency.json",
+      "sha256": "790b30ca36e9f691a18868601e0f05773fc857aff0643d1751a0734df9c40265",
+      "bytes": 12592
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-alice-plugin-q_bc7d85e58449_alice_save.json",
+      "sha256": "b6b88c0be07404a6784259814d36f7280a34d9790519798a1a38d4cee73d5103",
+      "bytes": 35749
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/q_bc7d85e58449_alice_save.json",
+      "sha256": "082cb21bbef264986c877e76fe64d2f1eeeb8136b9963aa9ea070736552581b7",
+      "bytes": 19904
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/single-keystroke-consistency.json",
+      "sha256": "c4073251213ec258bc6b29b5de8592777298001152a7bc8f1f807e72f0c2b698",
+      "bytes": 10583
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/single-keystroke-undo-input-consistency.json",
+      "sha256": "3546f891eae7abf572e158919d65ff8501ef1f7b94f1f734f1fe1582ac908565",
+      "bytes": 11252
+    }
+  ]
+}

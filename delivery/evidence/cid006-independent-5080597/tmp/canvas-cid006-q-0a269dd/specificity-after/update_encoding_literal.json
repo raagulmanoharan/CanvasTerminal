@@ -1,0 +1,25 @@
+{
+  "name": "update_encoding_literal",
+  "program": "/tmp/canvas-cid006-q-0a269dd/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_literal.mts",
+  "programSha256": "c86ce8cfb18ebf85e3c8bd98f6a0a94176deb54deaafd28bfbea4f76045abd43",
+  "target": "/tmp/canvas-cid006-q-0a269dd/snapshot/packages/contracts/src/patch-v2.ts",
+  "kind": "explicitly_allow_only_literal_encoding_property",
+  "replacements": [
+    [
+      "  readonly encoding?: never;",
+      "  readonly encoding?: 'utf8' | 'binary';"
+    ]
+  ],
+  "originalSourceSha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+  "overlaySha256": "ab5f9772ad9e7df61312c294282c65cd82f5b09e234eed6123dd2b077b22b6ab",
+  "baseline": [
+    {
+      "file": "/tmp/canvas-cid006-q-0a269dd/snapshot/proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_literal.mts",
+      "line": 5,
+      "code": 2322,
+      "message": "Type '{ encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n    Type '{ encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is missing the following properties from type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">': path, blob, executable"
+    }
+  ],
+  "weakeningDiagnostics": [],
+  "passed": true
+}

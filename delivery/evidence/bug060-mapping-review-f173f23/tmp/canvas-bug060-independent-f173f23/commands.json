@@ -1,0 +1,68 @@
+[
+  {
+    "name": "public-before",
+    "command": [
+      "node",
+      "--test",
+      "--test-isolation=none",
+      "packages/theia-source/test/public-workspace-version.test.mjs"
+    ],
+    "cwd": "/tmp/canvas-bug060-independent-f173f23/before",
+    "started": "2026-11-28T01:06:48.072901+00:00",
+    "exitCode": 1,
+    "signal": null,
+    "log": "/tmp/canvas-bug060-independent-f173f23/public-before.log",
+    "sha256": "acf73296567c2303aca8858d95956b9e784cbda628a85f28c5370242dc9ffa48",
+    "stdoutBytes": 6588,
+    "stderrBytes": 0,
+    "counts": {
+      "tests": 11,
+      "pass": 4,
+      "fail": 7
+    }
+  },
+  {
+    "name": "public-and-eol-after",
+    "command": [
+      "node",
+      "--test",
+      "--test-isolation=none",
+      "packages/theia-source/test/public-workspace-version.test.mjs",
+      "packages/theia-source/test/public-workspace-eol.test.mjs"
+    ],
+    "cwd": "/tmp/canvas-bug060-independent-f173f23/after",
+    "started": "2026-11-28T01:06:48.366897+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "log": "/tmp/canvas-bug060-independent-f173f23/public-and-eol-after.log",
+    "sha256": "cf0baded0350f4b260cb83b48ac5cd9f761e6d792f928ad0f97753791791099e",
+    "stdoutBytes": 3131,
+    "stderrBytes": 0,
+    "counts": {
+      "tests": 36,
+      "pass": 36,
+      "fail": 0
+    }
+  },
+  {
+    "name": "unchanged-probe-after",
+    "command": [
+      "node",
+      "/tmp/canvas-workspace-version-review/version-probe-v2.mjs",
+      "--dependencies=/tmp/canvas-bug060-independent-f173f23/after/node_modules",
+      "--out=/tmp/canvas-bug060-independent-f173f23/unchanged-probe-after-result.json"
+    ],
+    "cwd": "/tmp/canvas-bug060-independent-f173f23",
+    "started": "2026-11-28T01:06:48.581250+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "log": "/tmp/canvas-bug060-independent-f173f23/unchanged-probe-after.log",
+    "sha256": "f2424e43757828fa7568b1ceeb7380b332edff141c193ea9e186f52bcdd7645e",
+    "stdoutBytes": 12394,
+    "stderrBytes": 0,
+    "counts": {
+      "pass": 7,
+      "fail": 0
+    }
+  }
+]

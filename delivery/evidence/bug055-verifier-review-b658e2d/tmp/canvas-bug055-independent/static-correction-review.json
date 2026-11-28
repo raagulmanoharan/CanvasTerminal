@@ -1,0 +1,25 @@
+{
+  "before": {
+    "path": "/tmp/canvas-arch02-independent-8e69742.mjs",
+    "sha256": "4dc41d11eef88d8652a5a365ba4cc3edfba73b62e1865aaa8fa9a6591554cd07"
+  },
+  "after": {
+    "path": "/tmp/canvas-arch02-independent-BUG055-corrected.mjs",
+    "sha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836"
+  },
+  "onlyChangedRegions": [
+    "new formatterInsertionBarrier helper",
+    "A02-04"
+  ],
+  "allOtherRunnerBytesIdentical": true,
+  "nativeInsertionPreserved": true,
+  "bothSetupAndPeerUseReceiptInstallationBarrier": true,
+  "cancellationRegexUnchanged": "/stale_source|formatter result was cancelled|Formatter result used a stale model/",
+  "authorityMessageNotAddedToCancellationOracle": true,
+  "preReleaseEvidencePrecedesRelease": true,
+  "postReleaseNoFormatterAppendAssertion": true,
+  "limitations": [
+    "Static review establishes intended barrier requirements, not successful native execution.",
+    "Exact +1 native model version assumes this bounded LF/no-BOM fixture receives one native paste change; a mismatch will fail rather than silently accept different ordering."
+  ]
+}

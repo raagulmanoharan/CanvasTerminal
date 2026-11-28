@@ -1,0 +1,46 @@
+[
+  {
+    "name": "gate-tests",
+    "actualCandidate": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+    "command": [
+      "node",
+      "--test",
+      "--test-isolation=none",
+      "packages/theia-source/test/workspace-admission-gate.test.mjs"
+    ],
+    "cwd": "/tmp/canvas-r01-gate-review-532e91a/snapshot",
+    "started": "2026-11-28T01:21:32.936751+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "log": "/tmp/canvas-r01-gate-review-532e91a/gate-tests.log",
+    "sha256": "110792a04c2aab06d27d19585d2e05ddac275c1a3cacc05c1d52cae39e556767",
+    "stdoutBytes": 2566,
+    "stderrBytes": 0,
+    "counts": {
+      "tests": 28,
+      "pass": 28,
+      "fail": 0
+    }
+  },
+  {
+    "name": "unchanged-composed",
+    "actualCandidate": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+    "command": [
+      "node",
+      "composed-public-gate.mjs"
+    ],
+    "cwd": "/tmp/canvas-r01-gate-review-532e91a/snapshot",
+    "started": "2026-11-28T01:21:33.088547+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "log": "/tmp/canvas-r01-gate-review-532e91a/unchanged-composed.log",
+    "sha256": "1dc1d4431e3ad461dc3f1d2e7f83abcef2fd86ebb175ec06dbd6801b081ab70f",
+    "stdoutBytes": 32354,
+    "stderrBytes": 0,
+    "counts": {
+      "pass": 3,
+      "fail": 0
+    },
+    "unchangedProbeLabelNote": "Probe intentionally retains its original2924 candidate label; sourceHashes.frontend and this exact snapshot identify the532 run."
+  }
+]

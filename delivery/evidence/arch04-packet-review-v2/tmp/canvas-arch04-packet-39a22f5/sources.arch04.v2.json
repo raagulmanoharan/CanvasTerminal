@@ -1,0 +1,564 @@
+{
+  "mode": "planning_only",
+  "packetRevision": 2,
+  "runtimeImplementationAuthorized": false,
+  "runtimeRevision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "sourceServiceRevision": "39a22f5a543c89a1972574bd86530177a6b80a8f",
+  "acceptedPatchRevision": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+  "patchBuilderRevision": "355cae582fed508d790681314a895df871572516",
+  "arch03PacketSha256": "757cf8b29f120e514cae6b022235451d20c00ca105b43ec176492a108fa1289d",
+  "arch03Status": "planning reviewed; runtime prerequisite remains unaccepted",
+  "sources": [
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "AGENTS.md",
+      "bytes": 2157,
+      "sha256": "40e6931bef52a5b8bc95e027a58eaa23a80236379b5de17b09c7554a781fdc6d"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "docs/build-specification.md",
+      "bytes": 26908,
+      "sha256": "ce91ecd7529d9b37c77076ca113ab04bc2cad0ecdc3d19c412574b55676809a8"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "docs/architecture-contracts.md",
+      "bytes": 17713,
+      "sha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "docs/source-protocol-v2.md",
+      "bytes": 32654,
+      "sha256": "4e153c599a886ced8d15a2cb795bec857d727b0e54b3c7e48340d8cee2e1aef4"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "docs/proofs/ARCH-02-implementation-packet.md",
+      "bytes": 31057,
+      "sha256": "3fd6c1d0dc2df6b026cf8d4ef2e95133fcc55a0dbcb08edd913a2915e95d61e0"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "docs/proofs/ARCH-02-runtime-packet.md",
+      "bytes": 14471,
+      "sha256": "423178ea1fcced7719b8a90ed906db1baca527752492f0c3153da10769755860"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "docs/proofs/ARCH-03-fault-seams.md",
+      "bytes": 20743,
+      "sha256": "8c09cb6f66ae30df85d43dd713ca06ed0cfc58741f1e16f724a14c1d68d7b6ce"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "docs/proofs/ARCH-03-implementation-packet.md",
+      "bytes": 43906,
+      "sha256": "757cf8b29f120e514cae6b022235451d20c00ca105b43ec176492a108fa1289d"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "evals/acceptance.v1.json",
+      "bytes": 52110,
+      "sha256": "c603034c050e6ffb5624740fb2c8e2d6d8045c68dee2af469a06676a21d5e531"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/contracts/src/index.ts",
+      "bytes": 14410,
+      "sha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/contracts/src/source-v2.ts",
+      "bytes": 8472,
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/source-runtime/index.js",
+      "bytes": 17769,
+      "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/source-runtime/index.d.ts",
+      "bytes": 3893,
+      "sha256": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/source-runtime/package.json",
+      "bytes": 479,
+      "sha256": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/source-runtime/package-lock.json",
+      "bytes": 2371,
+      "sha256": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/src/authority.js",
+      "bytes": 19140,
+      "sha256": "6d87c67f859a7b083a62ab0301d9a5256a5e7a4e7e2a5a0ba5eac9d3e8c54ec9"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/src/candidate.js",
+      "bytes": 9858,
+      "sha256": "d2cd05ee4d30be66a9a327b9841adae298e92aa3b51fcde6607b6ba2b8eca4f8"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/src/cas.js",
+      "bytes": 2584,
+      "sha256": "77d0c3c949602f3f831ef077a219039c6aa52fc981f2fc12ea14c00e7a397dcf"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/src/errors.js",
+      "bytes": 853,
+      "sha256": "6e86e9b94bf0096a2f0f37c2a38e4ffde3f3555fba3acc378755822935fc6a3c"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/src/schema.sql",
+      "bytes": 2725,
+      "sha256": "900eb583463a6aa38f25b599606b40b8f019d614decae7eb20599821173534fb"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/src/server.js",
+      "bytes": 11087,
+      "sha256": "0e983f99328d155f8dbd52b5b9e235c004cb2dfe0632928ea41a0d05d986d72a"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/src/projector.js",
+      "bytes": 3657,
+      "sha256": "731c0a8209ca3f95207c102bcb111e46684fab24a58038c54c26ce23ba94c199"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/src/main.js",
+      "bytes": 704,
+      "sha256": "1ddd37dae2399b7f1e950c33f8f49caf2056deb37d173447c6c49b06c02a633d"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/package.json",
+      "bytes": 553,
+      "sha256": "07f0989c28797139a6175edf33977fe9ccaab90c49aa5076e1fafd280819103c"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/package-lock.json",
+      "bytes": 10991,
+      "sha256": "4ade49a139214455e8804f58c40b739798de3fe5c356352294abe87036475048"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/Dockerfile",
+      "bytes": 969,
+      "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "services/source/README.md",
+      "bytes": 7826,
+      "sha256": "e8f44d7f10d7b63753dc6ddf6e821e83acb10e0933facf3977588503101c8c4e"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "bytes": 14965,
+      "sha256": "4746945e90b64fb8e6db1edaa35ae70ffd973d3879d9eee2cf36ff1b1d179d55"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/session.js",
+      "bytes": 29689,
+      "sha256": "50c7fcbd9c2195b01bc1e0149e8d51732cf19c722db2dea464403fc526f71f1f"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "bytes": 9045,
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/history.js",
+      "bytes": 6190,
+      "sha256": "bc4dd186c39181722e5abb5095c2f9cc2e95b51a38d24e891f87e6e512a9f6e6"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/lifecycle.js",
+      "bytes": 7229,
+      "sha256": "966d6764905ef0132a260b8e3bfcbba70974b4ebf6dcda725d58974d0c086efd"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/model.js",
+      "bytes": 11760,
+      "sha256": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/pending-store.js",
+      "bytes": 1306,
+      "sha256": "540dad125a789dfef52489c5a4cf6eaa30c655513043e0480c1992eaa4f530c5"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/publication.js",
+      "bytes": 7776,
+      "sha256": "3584eefe6350a2b6ad1801ddea320fdb4c968599abef6c1b72ceb5c7467cc26b"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/src/browser/proof-controls.js",
+      "bytes": 2018,
+      "sha256": "ccedeac783fd5120f3519421fe24da7fe0ed7f84c1325463fbd157b19d4ff5c8"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "packages/theia-source/package.json",
+      "bytes": 692,
+      "sha256": "b14ef7694c0965df51a52916204e0a2f469f28c0560c78a063fa4ea42e3e505b"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "apps/theia/package.json",
+      "bytes": 2148,
+      "sha256": "84a4ffeb30843d9abe7a1d9c6a15f004d9c996ef317033561f9f1b7be95228e1"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "apps/theia/package-lock.json",
+      "bytes": 458269,
+      "sha256": "a8566a537e01bc6897a626ad6c97bb76ef0d9c8d1cc0a8fde22fa5545bce55d3"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "proofs/source-collaboration/gateway/gateway.mjs",
+      "bytes": 15657,
+      "sha256": "e9ba3293fb568055228aceb33d9f6bda4c819a328105ff0c30c225316b2629e3"
+    },
+    {
+      "kind": "git_object",
+      "revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "path": "scripts/proofs/source-collaboration-build.mjs",
+      "bytes": 8105,
+      "sha256": "195392f78f9e3490446cd77deeb0bea91b1c3cb222335c7408744220761f6f1a"
+    },
+    {
+      "kind": "git_object",
+      "revision": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "path": "packages/contracts/src/patch-v2.ts",
+      "bytes": 3110,
+      "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169"
+    },
+    {
+      "kind": "git_object",
+      "revision": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "path": "packages/contracts/type-tests/patch-v2.ts",
+      "bytes": 15037,
+      "sha256": "bf7341b98c20182dec9a0e446d7edcce2d53d35a6bb1af442a4b9241c4a3eea3"
+    },
+    {
+      "kind": "git_object",
+      "revision": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "path": "packages/contracts/package.json",
+      "bytes": 379,
+      "sha256": "2a0fa0ec2bf8a52c7b5eccff39e52d34587f1a77c49235fd932dcc695f455259"
+    },
+    {
+      "kind": "git_object",
+      "revision": "50805979a8d4990c4ff0bb773a8018944769b3c3",
+      "path": "docs/patch-protocol-v2.md",
+      "bytes": 21803,
+      "sha256": "edcd600e36747bc9c9142fabd837fd38072f2969ee3ca7904c4319a8fa35711f"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/diff/package.json",
+      "path": "diff/package.json",
+      "bytes": 2426,
+      "sha256": "ee916c7daabf7b0e4cd51db1060a6a0208e30d25c3ec8540f056226b16853b47"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/diff/LICENSE",
+      "path": "diff/LICENSE",
+      "bytes": 1546,
+      "sha256": "eda81a415869e67809f6a9f3fd6056062cb83a462118e07eec5e92b2e0c40ce9"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/diff/lib/diff/base.js",
+      "path": "diff/lib/diff/base.js",
+      "bytes": 38478,
+      "sha256": "7d196946b7fba434a225161a52cc7167ae49d1687dd8021ad947f7a2801e942f"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/diff/lib/diff/array.js",
+      "path": "diff/lib/diff/array.js",
+      "bytes": 2300,
+      "sha256": "9a5e26c81b1c78441f443c350761148e006995fb88a8b750be20415208f1e91e"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/scm/package.json",
+      "path": "@theia/scm/package.json",
+      "bytes": 1761,
+      "sha256": "c244be568a8117fcf32636796508a07e3595e2aaef75be46dabc6e3b591d3f3b"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/scm/src/browser/dirty-diff/diff-computer.ts",
+      "path": "@theia/scm/src/browser/dirty-diff/diff-computer.ts",
+      "bytes": 7085,
+      "sha256": "231e1d40854e1dc7bffd2fff00a3a9e1d9aab3b55f011b507c8b84d9720c66f6"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/workspace/package.json",
+      "path": "@theia/workspace/package.json",
+      "bytes": 1863,
+      "sha256": "c5b7c7aec5ac6e83c855fc2c8517779f2a422410dd1bffe03c86722727d8eee1"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/workspace/src/browser/diff-service.ts",
+      "path": "@theia/workspace/src/browser/diff-service.ts",
+      "bytes": 3063,
+      "sha256": "63b351ce28efa1e24ec6b85476108cb7fe79be13f0970bc02b8473628ef409b0"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/core/package.json",
+      "path": "@theia/core/package.json",
+      "bytes": 10077,
+      "sha256": "80e619460081da0853548f2850d47fa379db53f3fb0459b22c4081c63eea2a91"
+    },
+    {
+      "kind": "installed_dependency",
+      "absolutePath": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/core/src/common/resource.ts",
+      "path": "@theia/core/src/common/resource.ts",
+      "bytes": 16142,
+      "sha256": "0eb0f009537082547c3873d29c640fd1a424e296156e3089c637600668c2fcb9"
+    }
+  ],
+  "sourceCount": 55,
+  "checks": [
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--name-only",
+        "39a22f5a543c89a1972574bd86530177a6b80a8f",
+        "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "--",
+        "services/source/src",
+        "packages/source-runtime/index.js",
+        "packages/source-runtime/index.d.ts"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--name-only",
+        "355cae582fed508d790681314a895df871572516",
+        "50805979a8d4990c4ff0bb773a8018944769b3c3",
+        "--",
+        "packages/contracts/src/patch-v2.ts",
+        "packages/contracts/type-tests/patch-v2.ts",
+        "packages/contracts/package.json",
+        "docs/patch-protocol-v2.md"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "stdout": "8e6974217d9221b4913f21bf6ee43fb64746a36a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "exitCode": 0,
+      "stdout": "355cae582fed508d790681314a895df871572516\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-source-authority",
+      "exitCode": 0,
+      "stdout": "39a22f5a543c89a1972574bd86530177a6b80a8f\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "cwd": "/workspace/canvas-ide-source-authority",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "exitCode": 0,
+      "stdout": "git version 2.52.0\n",
+      "stderr": ""
+    }
+  ],
+  "preservedProposalArtifacts": [
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/CID-006-patch-v2-proposal.md",
+      "bytes": 28191,
+      "sha256": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/CID-006-patch-v2-proposal.v1.md",
+      "bytes": 27288,
+      "sha256": "d2046ae298654c6eb54f73a2229d5a716d248e71621cfb336d764c7f5d7d7595"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/CHANGELOG.md",
+      "bytes": 1279,
+      "sha256": "c934d3ab003411c82c6fee6685d5787def3d7f9a56403711008ae0266abe5c54"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/handoff.json",
+      "bytes": 973,
+      "sha256": "ddd532639965bf48d4bd50299fed3935749084bcfdd89849cb073d8e620e5442"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/handoff.v1.json",
+      "bytes": 520,
+      "sha256": "61caeed64905256a3cdcc36d1d8f031e70cf76da25a388d66e2ea3ce3d5f17be"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/sources.json",
+      "bytes": 3290,
+      "sha256": "0f12e985c154aebc39577c92f666cc592ecad072d67980971320d8b1d051e297"
+    },
+    {
+      "path": "/tmp/canvas-arch04-packet-39a22f5/sources.tsv",
+      "bytes": 2039,
+      "sha256": "fdf26bc417127d6cff281736b760c28a211375552aa5d6d9ba15ea73a0092229"
+    }
+  ],
+  "dependencyObservation": {
+    "gitVersion": "git version 2.52.0",
+    "installedDiffVersion": "5.2.2",
+    "diffLockIntegrity": "sha512-vtcDfH3TOjP8UekytvnHH1o1P4FcUdt4eQ1Y+Abap1tk/OB2MWQvcwS2ClCd1zuIhc3JKOx6p3kod8Vfys3E+A==",
+    "futureRuntimeMustRecordActualGitBinaryAndObjectFormat": true
+  },
+  "inspectionNotes": [
+    "Only read-only repository/dependency inspection and /tmp planning artifacts were performed.",
+    "No build, test, database, container, browser, fixture, provider or network operation was performed for this packet.",
+    "One read used nonexistent source-frontend-module.js; rg resolved frontend-module.js. This was an inspection pathname error, not a product defect.",
+    "An initial /tmp document patch failed context matching before applying; the corrected bounded patches succeeded.",
+    "No additional public contract gap was found; exact ARCH-03 implementation symbols and accepted native fixes must be reconciled before runtime assignment."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "classification": "Builder commit preflight whitespace failure, not a runtime/type defect",
+  "command": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exitCode": 2,
+  "observed": "Extra blank line at EOF in new protocol and packed compiler consumer",
+  "retainedBeforeSnapshots": [
+    "../preliminary/before-inputs.json (base64; exact source bytes and hashes)"
+  ],
+  "repair": "Remove only the extra EOF blank lines and keep packed-consumer derivation check consistent",
+  "after": "Source commit 6a656b8 succeeded only after git diff --cached --check exited 0; clean-commit compiler/package/root checks also passed",
+  "noHiddenRetry": "Original preflight failure and exact failing input snapshots remain retained",
+  "retainedLogEncodingCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exitCode": 2,
+    "output": "proofs/contracts/patch-v2/evidence/baseline/npm-check.txt:116: trailing whitespace.\n+  \nproofs/contracts/patch-v2/evidence/baseline/npm-check.txt:118: trailing whitespace.\n+  \n",
+    "classification": "Formatting checker flags original Node assertion log whitespace, not changed product source",
+    "resolution": "Retain identical full original log in a JSON string; verify decoded SHA-256, without trimming the failed output"
+  }
+}

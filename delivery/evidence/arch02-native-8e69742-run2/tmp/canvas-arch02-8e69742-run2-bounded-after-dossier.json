@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runId": "arch02-a835a94dc8",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    }
+  },
+  "sourceContextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+  "runnerSha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836",
+  "sourceDirty": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "result": "bounded_native_after_observations",
+  "BUG055": {
+    "result": "corrected_native_synchronization_and_original_formatter_oracle_passed",
+    "observation": "Both setup and peer insertions bound to exact actual requests, durable receipts, source/CAS state and both installed models before the held formatter was released. Original local cancellation, injected provider failure and stable formatting cases passed."
+  },
+  "BUG052": {
+    "result": "actual_native_rename_undo_checkpoint_passed",
+    "observation": "Actual Ctrl+Z after rename shortened the file from three lines to two, committed once, retained actual Y.Text/document/history identities, moved undo to redo and emitted no unhandled error through publication/animation-frame settlement. Full before/after native/plugin callbacks and history retained."
+  },
+  "lifecycle": {
+    "result": "supported_batch_and_history_barrier_passed_before_widget_precondition",
+    "observation": "Supported create/text/rename/delete committed once at head21 with complete native/plugin callbacks and clean client state; explicit multi-file undo barrier observed. No widget-race outcome is claimed."
+  },
+  "BUG051": "not_reached",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/single-rename-identity-before.json",
+      "sha256": "0c8f1ef97e74ea5d6c36f7ee78e9bfa7e47e23c457d0eef9e52a89ffcd71c70f",
+      "bytes": 664
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/single-rename-identity-after.json",
+      "sha256": "a32207caa825f43b8ef2436f24732fd66c0bbe56f4326ab684f9f6f8a2a697fb",
+      "bytes": 665
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/single-rename-undo-before.json",
+      "sha256": "4cba5afed29aa3a5fac24c68712ad0a4625411d7e1f44a7c9d65ddf071251255",
+      "bytes": 77945
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/single-rename-undo-after.json",
+      "sha256": "efd2847e25af7038e8214f3706dedbb3e76f1cc63d1046f006abf3a8407e8620",
+      "bytes": 154961
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/single-rename-history-consistency.json",
+      "sha256": "f4c7d9bee062253e407924a7e1666d0a6a0217d8c5a309716e61795c12f652d9",
+      "bytes": 21363
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/lifecycle-before.json",
+      "sha256": "7506dcf14564c8f53fe7fcdb1a5be3928542c1ae974ca1f0a8ffd381079dff60",
+      "bytes": 91234
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/lifecycle-batch-result.json",
+      "sha256": "25de73c6aa8da41672edbaa576910f711d8a487b1930e2459249965831ad20d2",
+      "bytes": 85892
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/lifecycle-batch-consistency.json",
+      "sha256": "dba2698fbb7ec6d143388f647c7f59c23a8c3218e77349cd2fb21a054cdeaa07",
+      "bytes": 26167
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/native-lifecycle-alice.json",
+      "sha256": "ba53d874bd59181499df99ca7771f71ab94ddfc3c8cff8a0376ac255a0845f4c",
+      "bytes": 653
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/native-lifecycle-bob.json",
+      "sha256": "3ac4b6fd9bddbdc7b4e10ccdd6cef945a72fcf4722eb177ab90db87978afd58d",
+      "bytes": 653
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/failure-alice-plugin-q_0e4826ab152d_alice_lifecycle.json",
+      "sha256": "402674f22847eeecdf36750560a19800456693f08b9af1e812defdede89ad92c",
+      "bytes": 79405
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/failure-alice-plugin-q_0e4826ab152d_alice_post-rename-undo.json",
+      "sha256": "eeee95951d11781f03c08ee73482f237aa76808dd6795b8ba55642815b1f9f30",
+      "bytes": 74272
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/failure-bob-plugin-q_0e4826ab152d_bob_lifecycle.json",
+      "sha256": "06b223b64a1f391a9de695082d57d25ea199a6d5bedfc96c5ebbf9c50cc990af",
+      "bytes": 43022
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/failure-bob-plugin-q_0e4826ab152d_bob_post-rename-undo.json",
+      "sha256": "5567ff3ec959e67ea5de439969ba94747e075aacd3537e6930fbe224c64ab902",
+      "bytes": 40861
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-after-release.json",
+      "sha256": "c2322ff39a50900e91234622851145f973e5061278cc81c3ed2fd9733ae3a88d",
+      "bytes": 37617
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-before-release.json",
+      "sha256": "9d4a8d7e866e7165e5380f5935086ab464fafdf0d98cd86f2f1e25bf56ff1dae",
+      "bytes": 51895
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-consistency.json",
+      "sha256": "8960496a4a6376c106e0baa94696364ac9783ba843cf2eca3fa3adb58894df32",
+      "bytes": 17290
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-peer-before.json",
+      "sha256": "ce9702bb999c72d16e0d3a3ac6600d23290c3a2aa9ae69efd3be904ee17f5807",
+      "bytes": 47354
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-peer-installed.json",
+      "sha256": "1fcde19c2c70657eda937ba4afbe13f40503b44e1c9eeae306ea4a426cd6d1de",
+      "bytes": 93165
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-peer-response.json",
+      "sha256": "742d27d6e55d03d17a7a6b948461c19713e4b8ca08d35eedf79c7721d5d8a1b6",
+      "bytes": 1077
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-setup-before.json",
+      "sha256": "8cbcfc9247788143eca64f6178e6c7ad83d2b29c89ca5063e815963b57b47b8e",
+      "bytes": 38545
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-setup-installed.json",
+      "sha256": "2ec35ff18c25be4bff5a314df4a5a737ca9d877f14b76f2758df175e9075bd7a",
+      "bytes": 78640
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/formatter-setup-response.json",
+      "sha256": "de51ae0ded172d8c7ee11495ee1a28313c7e3a3738fb2834c23f34cef096bfa9",
+      "bytes": 1081
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/q_0e4826ab152d_alice_lifecycle.json",
+      "sha256": "2869849d7d3e388bb6b9f1911a5275bfb001da5191c1ab82a2d48cd746796978",
+      "bytes": 72177
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/q_0e4826ab152d_alice_post-rename-undo.json",
+      "sha256": "bb542b215a6d3f6666386d662923a490bb467e51ed47851dd202bcf638456e75",
+      "bytes": 41489
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/q_0e4826ab152d_bob_lifecycle.json",
+      "sha256": "6c55085b293c13475add0a6c08f8cbcfcafcd729584432a84d69a57aac0a9374",
+      "bytes": 40595
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal-run2/q_0e4826ab152d_bob_post-rename-undo.json",
+      "sha256": "9abdfb86fb99b25429a506381af19ceae4abd7e0723d4c1899f00feaf5598061",
+      "bytes": 17256
+    }
+  ]
+}

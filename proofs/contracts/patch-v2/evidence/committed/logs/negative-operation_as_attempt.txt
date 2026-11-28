@@ -1,0 +1,9 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-builder-6a656b8/configs/negative-operation_as_attempt.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-operation_as_attempt.mts(5,51): error TS2322: Type 'OperationId' is not assignable to type 'AttemptId'.
+  Type 'OperationId' is not assignable to type '{ readonly [identity]: "attempt"; }'.
+    Types of property '[identity]' are incompatible.
+      Type '"operation"' is not assignable to type '"attempt"'.
+
+result: {"exitCode":2,"signal":null}

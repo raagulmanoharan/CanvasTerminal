@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "source_feasibility (independent runner review)",
+  "bug": "BUG-053",
+  "recordedAt": "2026-11-27T23:52:44.485657+00:00",
+  "baseline": "1f6a65fa830edb388c30449d46fd6fe1087ef262",
+  "candidate": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
+  "disposition": "runner_component_approval_only",
+  "architectureGateApproval": false,
+  "bugClosure": false,
+  "cause": "Default requireRoot.resolve selects actual Playwright index.js. Dynamic import exposes its CommonJS export object under default, so destructuring chromium from the namespace alone yields undefined and launch fails before cases.",
+  "repair": "Select imported.default ?? imported before destructuring chromium. Exact source comparison confirms this import is the only change between runner programs; test scenarios and assertions are byte-identical. Product model and pinned native patches remain unchanged.",
+  "checks": {
+    "defaultResolution": {
+      "resolved": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js",
+      "node": "v24.22.1"
+    },
+    "noDefaultPlaywrightOverride": true,
+    "beforeDefaultCjs": {
+      "exitCode": 1,
+      "classifiedFailure": "TypeError reading launch from undefined chromium before browser creation",
+      "productTestFailure": false
+    },
+    "afterDefaultCjs": {
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0
+    },
+    "afterExplicitEsm": {
+      "exitCode": 0,
+      "passed": 6,
+      "failed": 0
+    },
+    "sameSixCasesAcrossModuleFormats": true
+  },
+  "source": {
+    "schemaVersion": 1,
+    "commit": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
+    "priorCommit": "1f6a65fa830edb388c30449d46fd6fe1087ef262",
+    "worktreeClean": true,
+    "archiveSha256": "ae5afd2b0c75a4135c75d03751e522f08292f828e5726aacbe23ed390fa82d72",
+    "runnerBefore": {
+      "path": "/tmp/canvas-arch02-bug052-independent/after/proofs/source-collaboration/adapter/check-native-view.mjs",
+      "sha256": "b472325b520d2dbb70c8b55bacfb56603297a1a75e928d97bdb585933355f0f9"
+    },
+    "runnerAfter": {
+      "path": "/tmp/canvas-arch02-bug053-independent/after/proofs/source-collaboration/adapter/check-native-view.mjs",
+      "sha256": "3e147e6aa0e22b1faa201c5b8af9e14cc36d88d3a1f4ac7af6441c65849770b7"
+    },
+    "productModelUnchanged": true,
+    "productModelSha256": "5814b587ebe33951b0d7cceb1da16d99f18ad83dfbca91029e23d9774e54525d",
+    "defaultResolution": {
+      "resolved": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js",
+      "node": "v24.22.1"
+    },
+    "resolutionCommand": [
+      "node",
+      "-e",
+      "const {createRequire}=require(\"node:module\"); const r=createRequire(process.argv[1]); console.log(JSON.stringify({resolved:r.resolve(\"playwright\"),node:process.version}));",
+      "/tmp/canvas-arch02-bug053-independent/after/package.json"
+    ],
+    "noPlaywrightOverride": true,
+    "recordedAt": "2026-11-27T23:50:58.684102+00:00"
+  },
+  "commands": [
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug053-independent/after/proofs/source-collaboration/adapter/check-native-view.mjs",
+        "--out=/tmp/canvas-arch02-bug053-independent/after-default-cjs"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug053-independent",
+      "startedAt": "2026-11-27T23:51:14.611064+00:00",
+      "finishedAt": "2026-11-27T23:51:22.303705+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug053-independent/after-default-cjs.log",
+      "logSha256": "af5fc213640a3a95ac7f61b3d3301eaea06bd7ed410286aff0cddb09d2656705",
+      "boundary": "fresh owned standalone component browser/loopback; no Q fixture",
+      "recordPath": "/tmp/canvas-arch02-bug053-independent/after-default-cjs-command.json",
+      "recordSha256": "04616367d2d1e761c5b7164f0dde0028cb7874a824ab412a96cc2764372d77e3"
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug053-independent/after/proofs/source-collaboration/adapter/check-native-view.mjs",
+        "--out=/tmp/canvas-arch02-bug053-independent/after-explicit-esm",
+        "--playwright=/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug053-independent",
+      "startedAt": "2026-11-27T23:51:14.833144+00:00",
+      "finishedAt": "2026-11-27T23:51:22.461890+00:00",
+      "exitCode": 0,
+      "log": "/tmp/canvas-arch02-bug053-independent/after-explicit-esm.log",
+      "logSha256": "60c0b4af1759194492e10919c21b5d5f078e31b22f1a49d07f04567aeac31751",
+      "boundary": "fresh owned standalone component browser/loopback; no Q fixture",
+      "recordPath": "/tmp/canvas-arch02-bug053-independent/after-explicit-esm-command.json",
+      "recordSha256": "5d12ea731de100985e2978c876e330cbb407de69fc3c0b01e4211e3e6873f736"
+    },
+    {
+      "command": [
+        "node",
+        "/tmp/canvas-arch02-bug052-independent/after/proofs/source-collaboration/adapter/check-native-view.mjs",
+        "--out=/tmp/canvas-arch02-bug053-independent/before-default-cjs"
+      ],
+      "cwd": "/tmp/canvas-arch02-bug053-independent",
+      "startedAt": "2026-11-27T23:51:16.888781+00:00",
+      "finishedAt": "2026-11-27T23:51:18.280305+00:00",
+      "exitCode": 1,
+      "log": "/tmp/canvas-arch02-bug053-independent/before-default-cjs.log",
+      "logSha256": "14af5e96e5cdf81d77512eaad8add8a4de132dbe5d1e2699546636d5752ac74e",
+      "boundary": "fresh owned standalone component browser/loopback; no Q fixture",
+      "recordPath": "/tmp/canvas-arch02-bug053-independent/before-default-cjs-command.json",
+      "recordSha256": "08b431edd010152da63bd9e2fc09b98e99c37c8f3edbbc93fe1c08a32f4834a6"
+    }
+  ],
+  "runtimeReports": [
+    {
+      "path": "/tmp/canvas-arch02-bug053-independent/after-default-cjs/report.json",
+      "sha256": "ae6a02957db07da9fc04aaaf14790c6b12493ce2fb70c38fba1be4d497a9fa90"
+    },
+    {
+      "path": "/tmp/canvas-arch02-bug053-independent/after-explicit-esm/report.json",
+      "sha256": "ae6a02957db07da9fc04aaaf14790c6b12493ce2fb70c38fba1be4d497a9fa90"
+    }
+  ],
+  "scope": "Actual CLI/module interoperability plus owned standalone browser components only. No Q/full-workbench/DB/provider operation or architectural acceptance. Root package command wiring has not yet been reviewed.",
+  "restriction": "No repository or installed dependency mutation; /tmp snapshot/assets/evidence only; each successful runner owns fresh contexts/browser/loopback server and closes them."
+}

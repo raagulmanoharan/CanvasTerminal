@@ -1,0 +1,43 @@
+{
+  "scope": "Repeat local-only child stdout/stderr diagnostic after initial environment observation; not product verification",
+  "commands": [
+    {
+      "cmd": "node /tmp/canvas-cid006-subprocess-output-probe.mjs",
+      "workdir": "/workspace/canvas-ide-patch-contract",
+      "max_output_tokens": 2000
+    },
+    {
+      "cmd": "node /tmp/canvas-cid006-subprocess-output-probe.mjs",
+      "workdir": "/workspace/canvas-ide-patch-contract",
+      "max_output_tokens": 2000,
+      "sandbox_permissions": "with_additional_permissions",
+      "additional_permissions": {
+        "network": {
+          "enabled": true
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "1fa4fe",
+        "wall_time_seconds": 0.000020561,
+        "exit_code": 0,
+        "original_token_count": 36,
+        "output": "{\"command\":\"console.log('probe-output');console.error('probe-error');process.exitCode=7\",\"stdout\":\"\",\"stderr\":\"\",\"exitCode\":7,\"signal\":null}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "50d919",
+        "wall_time_seconds": 0.000027912,
+        "exit_code": 0,
+        "original_token_count": 42,
+        "output": "{\"command\":\"console.log('probe-output');console.error('probe-error');process.exitCode=7\",\"stdout\":\"probe-output\\n\",\"stderr\":\"probe-error\\n\",\"exitCode\":7,\"signal\":null}\n"
+      }
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/source_feasibility",
+  "reviewerRole": "V",
+  "reviewedAt": "2026-11-28T00:40:04.675674+00:00",
+  "result": "passed_for_bounded_verifier_bug_closure",
+  "productCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "fixEvidenceCommit": "3923f690b4bf752c6633f716f91908a8159e2135",
+  "dispositions": [
+    {
+      "issue": "BUG-055",
+      "recommendation": "Sufficient independent real after-evidence to close the verifier synchronization defect",
+      "evidence": "Run2 b658 and run3 cc786 each pass the unchanged A02-04 cancellation/failure/stable-format oracles. Exact setup/peer operation requests, committed receipts, source heads/file versions, text hashes and both native model version/text/publication/commit identities are retained before gate release. Same-Alice peer commit precedes release. Authority remains unchanged through local cancellation, no draft/pending work remains, and stable formatting then commits the next revision.",
+      "boundary": "Closes the test synchronization error only. Original run1 stale authority rejection remains preserved, and both later runs still exit1."
+    },
+    {
+      "issue": "BUG-056",
+      "recommendation": "Sufficient independent real after-evidence to close the verifier widget-lifecycle assumption defect",
+      "evidence": "Run3 cc786 retains before/reached/peer-installed/settled state for both rename and delete. Each real Quick Open introduces exactly one new null-model control and a matching acquired FileId/URI/modelId/version/text binding. Real peer lifecycle commits install before release; original visible stale-acquisition rejection appears; the exact captured control ID, old model ID and old URI disappear from the observed native registries.",
+      "boundary": "Closes the incorrect attached-model test assumption only. Run2 original missing before/during arrays and failed assertion remain unchanged. The successful subcases do not pass A02-06, which later fails BUG-058."
+    }
+  ],
+  "verifiedRunSummaries": [
+    {
+      "run": 2,
+      "runId": "arch02-a835a94dc8",
+      "runnerSha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836",
+      "originalOverallExit": 1,
+      "originalOverallFailure": "Gate must observe an actual constructed native editor",
+      "formatter": {
+        "setupAndPeer": [
+          {
+            "label": "setup",
+            "operationId": "op-41aade4e-a9ad-4899-b350-b8de29a0d35d",
+            "sequence": 10,
+            "fileVersion": 8,
+            "textBlob": "db29b558f224a51491ec4879f48ca6847538e91e94617c9429b1f8ec437d6c13"
+          },
+          {
+            "label": "peer",
+            "operationId": "op-5e7485eb-f5b7-49c2-8bdc-f1dcee8227ab",
+            "sequence": 11,
+            "fileVersion": 9,
+            "textBlob": "97bd4d6c02698fd7c1b1de57852ecefd5988013714a23085e8b1c4aaff513dba"
+          }
+        ],
+        "sameAlicePeerCommitAt": 1795824883791,
+        "sameAliceGateReleaseAt": 1795824884066,
+        "preReleaseExactInstalledState": true,
+        "unchangedAuthorityThroughLocalCancellation": true,
+        "originalLocalCancellationAndInjectedFailureObserved": true,
+        "stableFormatterCommittedNextRevision": 12
+      },
+      "widgets": []
+    },
+    {
+      "run": 3,
+      "runId": "arch02-be822367e4",
+      "runnerSha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+      "originalOverallExit": 1,
+      "originalOverallFailure": "Compound text/structural plus EOL must be visibly unsupported",
+      "formatter": {
+        "setupAndPeer": [
+          {
+            "label": "setup",
+            "operationId": "op-36bd696e-35b8-4225-b309-0697b886ff9f",
+            "sequence": 10,
+            "fileVersion": 8,
+            "textBlob": "b9a705cd9fbf3008ac27c607222a6e89ef37a6684dc32fd119d0ce90b13fb9d1"
+          },
+          {
+            "label": "peer",
+            "operationId": "op-f33b50a8-51b2-4c8b-9d26-67d93b612fcf",
+            "sequence": 11,
+            "fileVersion": 9,
+            "textBlob": "e1e95944dbfbbfb3bdafe66b3272f65a2a5fb4ba4a41c5f377ec9148a4201f13"
+          }
+        ],
+        "sameAlicePeerCommitAt": 1795825643975,
+        "sameAliceGateReleaseAt": 1795825644282,
+        "preReleaseExactInstalledState": true,
+        "unchangedAuthorityThroughLocalCancellation": true,
+        "originalLocalCancellationAndInjectedFailureObserved": true,
+        "stableFormatterCommittedNextRevision": 12
+      },
+      "widgets": [
+        {
+          "action": "rename",
+          "controlEditorId": "vs.editor.ICodeEditor:19",
+          "acquiredModelId": "$model22",
+          "fileId": "file-4c32a9dd-676a-48a8-aa35-3628dd994a08",
+          "peerOperationId": "op-10643af8-308c-4224-a4c0-8193f689a239",
+          "peerSequence": 23,
+          "visibleStaleRejection": "The requested source file was renamed, deleted or replaced while opening; open its current path",
+          "exactControlAndAcquiredModelRemoved": true,
+          "sameAlicePeerCommitAt": 1795825663143,
+          "sameAliceReleaseAt": 1795825663264
+        },
+        {
+          "action": "delete",
+          "controlEditorId": "vs.editor.ICodeEditor:22",
+          "acquiredModelId": "$model25",
+          "fileId": "file-7d341935-9c75-43b4-870b-b25f2dba6e83",
+          "peerOperationId": "op-f9bacdda-2ace-458c-b2e2-5955f6195fa9",
+          "peerSequence": 25,
+          "visibleStaleRejection": "The requested source file was renamed, deleted or replaced while opening; open its current path",
+          "exactControlAndAcquiredModelRemoved": true,
+          "sameAlicePeerCommitAt": 1795825664246,
+          "sameAliceReleaseAt": 1795825664311
+        }
+      ]
+    }
+  ],
+  "unchangedSourceImages": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    }
+  },
+  "runnerContinuity": [
+    {
+      "bug": "BUG-055",
+      "fixEvidenceCommit": "3923f690b4bf752c6633f716f91908a8159e2135",
+      "path": "delivery/evidence/bug055-verifier-review-b658e2d/tmp/canvas-arch02-independent-BUG055-corrected.mjs",
+      "sha256": "b658e2d52971fb37cad7d38f9f7caace2a3032904e8d8ed97b037d1ccea36836",
+      "matchesActuallyExecutedRunner": true
+    },
+    {
+      "bug": "BUG-056",
+      "fixEvidenceCommit": "3923f690b4bf752c6633f716f91908a8159e2135",
+      "path": "delivery/evidence/bug056-verifier-review-cc78633/tmp/canvas-arch02-independent-BUG056-corrected.mjs",
+      "sha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+      "matchesActuallyExecutedRunner": true
+    }
+  ],
+  "verification": "94 retained files/dossier references were hash-checked; actual execution records retain exit1/signalnull/one attempt each. This reviewer ran only local read-only artifact assertions, not another native test.",
+  "command": {
+    "argv": [
+      "python3",
+      "/tmp/canvas-bug055-056-after-review/inspect-after.py"
+    ],
+    "startedAt": "2026-11-28T00:37:23.697786+00:00",
+    "finishedAt": "2026-11-28T00:37:23.740835+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "log": "/tmp/canvas-bug055-056-after-review/inspection.log",
+    "logSha256": "84e720e3d524e3f6e4246cd3ed76a6ffcbfcb699bd9763a5cfcd3493fab18c68",
+    "truncated": false,
+    "boundary": "read-only retained evidence assertions"
+  },
+  "evidenceReports": [
+    {
+      "path": "/tmp/canvas-bug055-056-after-review/evidence-checks.json",
+      "sha256": "82cc8e13e4a8ee01aeba517b665888df40fee6d84405d402cc15e73165e618bc"
+    },
+    {
+      "path": "/tmp/canvas-bug055-056-after-review/committed-runner-continuity.json",
+      "sha256": "321b114f8ed4748e09eaf1debae147b30736435b4137f9396bbb006712ad1110"
+    },
+    {
+      "path": "/tmp/canvas-bug055-independent/review.json",
+      "sha256": "69a7f47831c7a6995380b3110805abcb1d575ffc4cda3f48ffc9dd9f737236d6"
+    },
+    {
+      "path": "/tmp/canvas-bug056-independent/review.json",
+      "sha256": "17bde3edd43cafac201bc4a235130a488e9212dd266ddaeed5910334e88c2f30"
+    }
+  ],
+  "limits": [
+    "Root owns board/bug closure. This report itself changes no delivery state.",
+    "A02-06 remains failed: run2 invalid widget assumption; run3 actual compound EOL/text partial application BUG-058. A02-07..16, all actual mutants and scratch regressions remain unverified in these runs.",
+    "No ARCH-02 or other architecture/product release gate is approved. BUG-051 native reload/draft scenario was not reached.",
+    "No browser, Docker, database, provider, network or fixture operations were performed for this review.",
+    "Observed registry removal is the retained disposal oracle; no additional direct disposed-object probe is claimed."
+  ]
+}

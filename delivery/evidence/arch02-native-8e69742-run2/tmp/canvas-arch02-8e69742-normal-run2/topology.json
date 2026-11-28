@@ -1,0 +1,69 @@
+{
+  "source": {
+    "id": "36264b7ce51e6f843cf76a6d72cc05a65f6b685dcf65d9ad170bc95750d7319a",
+    "image": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+    "user": "1000:1000",
+    "mounts": [
+      {
+        "Type": "volume",
+        "Name": "arch02-a835a94dc8-projection",
+        "Destination": "/workspace/repo",
+        "RW": true
+      },
+      {
+        "Type": "bind",
+        "Destination": "/run/canvas/source.json",
+        "RW": false
+      },
+      {
+        "Type": "volume",
+        "Name": "arch02-a835a94dc8-cas",
+        "Destination": "/var/lib/canvas/cas",
+        "RW": true
+      }
+    ],
+    "ports": [],
+    "networks": [
+      "arch02-a835a94dc8-internal"
+    ]
+  },
+  "theia": {
+    "id": "f2fb699d94f4970da722c67c33cdb50b3b2e596cefb589318aaf039ea6e3640f",
+    "image": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+    "user": "node",
+    "mounts": [
+      {
+        "Type": "volume",
+        "Name": "arch02-a835a94dc8-projection",
+        "Destination": "/workspace/repo",
+        "RW": false
+      }
+    ],
+    "ports": [],
+    "networks": [
+      "arch02-a835a94dc8-internal"
+    ]
+  },
+  "gateway": {
+    "id": "784ab7eaf57b95d9f0e1cfab974002a7bd685d5713a643ef3f64fc5c10054234",
+    "image": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+    "user": "node",
+    "mounts": [
+      {
+        "Type": "bind",
+        "Destination": "/run/canvas/gateway.json",
+        "RW": false
+      }
+    ],
+    "ports": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "4342"
+      }
+    ],
+    "networks": [
+      "arch02-a835a94dc8-edge",
+      "arch02-a835a94dc8-internal"
+    ]
+  }
+}

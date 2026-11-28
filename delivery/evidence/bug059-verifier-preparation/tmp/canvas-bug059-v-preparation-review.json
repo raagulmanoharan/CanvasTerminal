@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_runner_preparation_review",
+  "reviewer": "/root/product_research",
+  "role": "V",
+  "result": "approved_preparation_only",
+  "recordKind": "Lead transcription of independent V final message and explicitly observed tool metadata; not a raw filesystem log.",
+  "sourceInspectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runtimeCandidate": null,
+  "originalRunnerSha256": "cc786330478410aa208412ce7ae29d03ab7e76037e52b435bdad2a41e0919bc6",
+  "firstCorrection": {
+    "sha256": "75f76ad0cb179e26f838e364171feab55cc1c38b362a5b5515715902a121a7d1",
+    "decision": "request_changes",
+    "finding": "Notification Clear loop recounted the same rendered message before the pinned 250 ms throttled update. Static preparation defect, not an observed native failure."
+  },
+  "approvedRunnerSha256": "dc4da2bb6364bc5c9416a5273d5055af1078d792e414c2cff935f5152a861d80",
+  "approvedPacketSha256": "0f0ccefca6586d7b88cccfe772ac9ad8759bd6e491814c84b5fbce87ad085768",
+  "findings": [
+    "Successor changes only prior-notification cleanup: capture exact ID, escape it, perform real Clear, wait for all matching containers to be hidden/detached. New visible rejection and source/history assertions remain unchanged.",
+    "Expired authentication after the row-lock wait maps to HTTP 401 in the pinned authority/server and existing integration tests; corrected oracle preserves exact error, operation and unchanged authority.",
+    "Named A02-07/08/15 barriers bind actual request/receipt/revision/blob/model/publication. Held EOL remains pending until the peer installs; downgraded native workbench is not required.",
+    "Later typing while Undo is held must create a distinct queued operation and changed native text/version with exact persisted requests; no impossible receipt or history boundary is inserted.",
+    "All 17 normal groups, nine mutant targets and two external scratch requirements remain unchanged."
+  ],
+  "observedCommand": {
+    "description": "Read-only Python stdin script using pathlib/SHA assertions, git show of pinned captures and git diff --no-index of frozen runner pairs. No separate raw script artifact was written by V.",
+    "exitCode": 0,
+    "signal": null,
+    "truncated": false,
+    "metadata": {
+      "chunk_id": "7edc48",
+      "wall_time_seconds": 3.1458e-05,
+      "exit_code": 0,
+      "original_token_count": 167
+    },
+    "stdout": {
+      "result": "passed",
+      "reviewBoundary": "static_preparation_only",
+      "artifactHashEntriesMatched": 22,
+      "pinnedGitSourceFilesMatched": 13,
+      "exactGitDiffsMatched": 3,
+      "successorOnlyChangedPriorNotificationLoop": true,
+      "unchangedHelperBodies": 13,
+      "unchangedNormalGroupBodies": 14,
+      "normalGroups": 17,
+      "mutantTargets": 9,
+      "externalScratchRequirements": [
+        "mode600",
+        "interrupt-cleanup"
+      ],
+      "inheritedInertLogsIdentical": true,
+      "runtimeCandidate": null,
+      "runtimeExecutedByReviewer": false
+    }
+  },
+  "preservedReviewToolObservations": [
+    "Two exploratory diff comparisons exited 1 because GNU diff framing was compared to retained Git diff; subsequent exact git --no-index output comparisons passed.",
+    "One broad search exited 2 for an absent optional path and produced truncated output; targeted reads resolved it. These are inspection-tool observations, not product/runner failures.",
+    "Each exact git show completed 0; each no-index diff completed expected 1 because differences existed, and its output matched the retained diff."
+  ],
+  "limitations": [
+    "Syntax/inert exit0 claims belong to Q hash-verified preparation packets, not reruns by V.",
+    "No source, runner, fixture, database, container, browser or network mutation.",
+    "No runtime, source/image candidate binding, architecture or release gate approval."
+  ]
+}

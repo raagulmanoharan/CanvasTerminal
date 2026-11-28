@@ -6,7 +6,7 @@ The first milestone is an evidence-backed architecture foundation. Production fe
 
 ## Delivery
 
-The implementation plan contains 52 delivery cards, 10 sprint gates, and 8 architectural risks. `delivery/board.json` is authoritative. Source inspection added a bounded source-v2 contract amendment before collaborative editing. No prior project's implementation or test evidence is inherited.
+The implementation plan contains 53 delivery cards, 10 sprint gates, and 8 architectural risks. `delivery/board.json` is authoritative. Source inspection added a bounded source-v2 contract amendment before collaborative editing. No prior project's implementation or test evidence is inherited.
 
 ## Run the delivery board
 
@@ -28,12 +28,14 @@ Open http://localhost:4310. The dashboard is loopback-only by default and is a r
 - [Detailed build specification](docs/build-specification.md): complete journeys, feature/sprint handoffs, service ownership, failure states and team quality gates.
 - [Architecture contracts](docs/architecture-contracts.md): source, execution, context, review and lifecycle boundaries.
 - [Accepted source protocol v2](docs/source-protocol-v2.md): guarded EOL/BOM behavior, semantic preconditions, durable replay and internal projection authority; types and specification only.
+- [Accepted patch protocol v2](docs/patch-protocol-v2.md): explicit file formats, reviewed acceptance and type-only package exports; runtime patch acceptance remains a separate proof.
 - [Delivery policy](docs/delivery-operating-system.md): agent ownership, gates, evidence and bug closure.
 - [Foundation audit](docs/foundation-audit.md): pinned Theia, collaboration, sandbox and harness dependencies and compatibility gaps.
 - [Source integration review](docs/proofs/ARCH-02-source-review.md): inspected Theia and collaboration extension points, writer gaps and the next local proof.
 - [Collaborative implementation packet](docs/proofs/ARCH-02-implementation-packet.md): exact adapter seams, source-v2 prerequisite, ownership and real acceptance sequence.
 - [Source runtime packet](docs/proofs/ARCH-02-runtime-packet.md): shared document layout, authenticated proof routes, bounds and F/I implementation ownership.
 - [Crash-proof preparation](docs/proofs/ARCH-03-fault-seams.md): real database/filesystem fault boundaries to preserve for the next proof.
+- [Patch acceptance implementation packet](docs/proofs/ARCH-04-implementation-packet.md): independently reviewed planning, real concurrency cases and causal controls; implementation awaits accepted source/durability proofs.
 - [Accepted Theia routing proof](docs/proofs/ARCH-01.md): reproducible real IDE build, two isolated workspaces and independent runtime evidence.
 - [Evaluation protocol](docs/evaluation-protocol.md): 38 product scenarios and independent fixture verification.
 - [Canonical kanban](delivery/board.json): current status and exact evidence, including blocked live acceptance.

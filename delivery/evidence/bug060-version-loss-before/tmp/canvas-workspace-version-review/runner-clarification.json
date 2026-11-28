@@ -1,0 +1,6 @@
+{
+  "note": "run-v2.py retains an unused expected tuple (6,1) for frontend-only. The wrapper does not assert or score that tuple. Actual unchanged JS assertions and retained result/exit are 5 pass, 2 fail, exit 1; seal-support.py postcheck explicitly asserts (5,2,1) for this variant. The sealed report correctly uses 5/2/1. No original probe, result, command, report or manifest was rewritten.",
+  "affectedFile": "/tmp/canvas-workspace-version-review/run-v2.py",
+  "correctValidation": "/tmp/canvas-workspace-version-review/seal-support.py",
+  "correctActualResult": "/tmp/canvas-workspace-version-review/frontend-only-result.json"
+}

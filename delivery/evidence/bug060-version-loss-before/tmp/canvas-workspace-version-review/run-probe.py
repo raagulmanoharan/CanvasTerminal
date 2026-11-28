@@ -1,0 +1,3 @@
+import subprocess,json,pathlib,hashlib,datetime
+root=pathlib.Path('/tmp/canvas-workspace-version-review');cmd=['node',str(root/'version-probe.mjs')];started=datetime.datetime.now(datetime.timezone.utc).isoformat();p=subprocess.run(cmd,cwd=root,capture_output=True);log=root/'before.log';log.write_bytes(p.stdout+p.stderr)
+r={'command':cmd,'cwd':str(root),'started':started,'exitCode':p.returncode,'signal':None if p.returncode>=0 else -p.returncode,'log':str(log),'sha256':hashlib.sha256(log.read_bytes()).hexdigest(),'stdoutBytes':len(p.stdout),'stderrBytes':len(p.stderr)};(root/'before-command.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r));print((p.stdout+p.stderr).decode()[-1400:])

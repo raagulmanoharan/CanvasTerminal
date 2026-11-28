@@ -1,0 +1,8 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-bug057-repair-draft3/configs/negative-text_create_missing_eol.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol.mts(5,9): error TS2322: Type '{ kind: "create"; path: RelativePath; blob: Sha256; executable: false; encoding: "utf8"; }' is not assignable to type 'PatchCreateV2'.
+  Type '{ kind: "create"; path: RelativePath; blob: Sha256; executable: false; encoding: "utf8"; }' is not assignable to type 'Omit<Omit<{ readonly kind: "create"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: "utf8" | "binary"; readonly executable: boolean; }, "encoding"> & { ...; } & { ...; }, "fileId"> & { ...; }'.
+    Property 'eol' is missing in type '{ kind: "create"; path: RelativePath; blob: Sha256; executable: false; encoding: "utf8"; }' but required in type 'Omit<Omit<{ readonly kind: "create"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: "utf8" | "binary"; readonly executable: boolean; }, "encoding"> & { ...; } & { ...; }, "fileId">'.
+
+result: {"exitCode":2,"signal":null}

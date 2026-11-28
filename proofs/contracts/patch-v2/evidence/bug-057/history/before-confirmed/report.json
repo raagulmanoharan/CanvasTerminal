@@ -1,0 +1,183 @@
+{
+  "mode": "before",
+  "node": "v24.22.1",
+  "typescript": "5.9.3",
+  "root": "/workspace/canvas-ide-patch-contract",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/workspace/canvas-ide-patch-contract/proofs/contracts/patch-v2/evidence/bug-057/weakening-probe.mjs",
+    "before",
+    "/tmp/canvas-cid006-bug057-before-confirmed"
+  ],
+  "scope": "Actual TypeScript compiler with in-memory declaration weakening only",
+  "inputs": [
+    {
+      "file": "packages/contracts/src/patch-v2.ts",
+      "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169"
+    },
+    {
+      "file": "packages/contracts/type-tests/patch-v2.ts",
+      "sha256": "47af9076dc1c1417903e3648894f82d4bd53f5e1b0b7ecaae947b04595151254"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/support.mts",
+      "sha256": "03bd4e221117ae51a8599258e36f395c5aaa1669a528d0f617cf1a8f96378fac"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+      "sha256": "153021e143b7d5d2defa2da56684e185e8d0ee4e0fdc58adc7840496261e1434"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "sha256": "92c19db8be2819804d187207699ad0bc7a32e0ca0994d4c7c9a1dbc862c8f511"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_variable.mts",
+      "sha256": "729f2d790fcbffe497d69be3d86fd06c807b7299a6e9c0fe97dd5246c0c76ac6"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+      "sha256": "c47312e43df36bb397bf1f09077cc35daec80267bd3d96bf0be566d113159517"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "update_eol_variable",
+      "fields": [
+        "eol"
+      ],
+      "misleadingBefore": true,
+      "originalDeclarationSha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+      "overlayDeclarationSha256": "c4467db72caa0f66a1a27af5dcba7c67ee99730151fbad6599b630ce8a13b719",
+      "baseline": [
+        {
+          "code": 2322,
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+          "line": 6,
+          "column": 9,
+          "message": "Type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { eol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n      Property 'encoding' is missing in type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' but required in type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'."
+        }
+      ],
+      "weakened": [
+        {
+          "code": 2322,
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+          "line": 6,
+          "column": 9,
+          "message": "Type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { eol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n      Property 'encoding' is missing in type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' but required in type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'."
+        }
+      ],
+      "inlineWeakened": [
+        {
+          "code": 2578,
+          "file": "packages/contracts/type-tests/patch-v2.ts",
+          "line": 163,
+          "column": 3,
+          "message": "Unused '@ts-expect-error' directive."
+        }
+      ]
+    },
+    {
+      "name": "update_bom_variable",
+      "fields": [
+        "utf8Bom"
+      ],
+      "misleadingBefore": true,
+      "originalDeclarationSha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+      "overlayDeclarationSha256": "bdf7d2a70ef0b61cb4dcdcbf91dfa2cfe75159483da9bfe03ffcb7d160ee4438",
+      "baseline": [
+        {
+          "code": 2322,
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+          "line": 6,
+          "column": 9,
+          "message": "Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { utf8Bom: boolean; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type '(Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }) | (Omit<...> & { ...; })'.\n      Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n        Property 'encoding' is missing in type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' but required in type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'."
+        }
+      ],
+      "weakened": [
+        {
+          "code": 2322,
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+          "line": 6,
+          "column": 9,
+          "message": "Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { utf8Bom: boolean; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type '(Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }) | (Omit<...> & { ...; })'.\n      Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n        Property 'encoding' is missing in type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' but required in type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'."
+        }
+      ],
+      "inlineWeakened": [
+        {
+          "code": 2578,
+          "file": "packages/contracts/type-tests/patch-v2.ts",
+          "line": 157,
+          "column": 3,
+          "message": "Unused '@ts-expect-error' directive."
+        }
+      ]
+    },
+    {
+      "name": "update_encoding_variable",
+      "fields": [
+        "encoding"
+      ],
+      "misleadingBefore": false,
+      "originalDeclarationSha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+      "overlayDeclarationSha256": "7096e148ed7e9fef4fc40e739fa5b0d0330ac32c771a620b36423522d9afe69d",
+      "baseline": [
+        {
+          "code": 2322,
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_variable.mts",
+          "line": 6,
+          "column": 9,
+          "message": "Type '{ encoding: \"binary\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n      Type '{ encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; }' is missing the following properties from type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">': path, blob, executable"
+        }
+      ],
+      "weakened": [],
+      "inlineWeakened": [
+        {
+          "code": 2578,
+          "file": "packages/contracts/type-tests/patch-v2.ts",
+          "line": 151,
+          "column": 3,
+          "message": "Unused '@ts-expect-error' directive."
+        }
+      ]
+    },
+    {
+      "name": "update_eol_pair_variable",
+      "fields": [
+        "beforeEol",
+        "afterEol"
+      ],
+      "misleadingBefore": true,
+      "originalDeclarationSha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169",
+      "overlayDeclarationSha256": "191730f92dbe60b99acb346a22e2cdf8ac3861557fb86a35b5c4ef51016b212b",
+      "baseline": [
+        {
+          "code": 2322,
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+          "line": 6,
+          "column": 9,
+          "message": "Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type '(Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }) | (Omit<...> & { ...; })'.\n      Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n        Property 'encoding' is missing in type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' but required in type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'."
+        }
+      ],
+      "weakened": [
+        {
+          "code": 2322,
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+          "line": 6,
+          "column": 9,
+          "message": "Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'.\n  Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'PatchFileChangeV2'.\n    Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type '(Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }) | (Omit<...> & { ...; })'.\n      Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' is not assignable to type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\"> & { ...; }'.\n        Property 'encoding' is missing in type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; }' but required in type 'Omit<Omit<{ readonly kind: \"create\"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: \"utf8\" | \"binary\"; readonly executable: boolean; }, \"encoding\"> & { ...; } & { ...; }, \"fileId\">'."
+        }
+      ],
+      "inlineWeakened": [
+        {
+          "code": 2578,
+          "file": "packages/contracts/type-tests/patch-v2.ts",
+          "line": 169,
+          "column": 3,
+          "message": "Unused '@ts-expect-error' directive."
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

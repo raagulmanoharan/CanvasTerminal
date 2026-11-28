@@ -1,0 +1,9 @@
+proofs/contracts/patch-v2/evidence/programs/negative-v1_service_no_silent_upgrade.mts(5,9): error TS2322: Type 'PatchService' is not assignable to type 'PatchServiceV2'.
+  The types returned by 'review(...)' are incompatible between these types.
+    Type 'Promise<Result<PatchReview>>' is not assignable to type 'Promise<PatchResultV2<PatchReviewV2>>'.
+      Type 'Result<PatchReview>' is not assignable to type 'PatchResultV2<PatchReviewV2>'.
+        Type '{ readonly ok: false; readonly error: BoundaryError; }' is not assignable to type 'PatchResultV2<PatchReviewV2>'.
+          Type '{ readonly ok: false; readonly error: BoundaryError; }' is not assignable to type '{ readonly ok: false; readonly error: PatchErrorV2; }'.
+            The types of 'error.code' are incompatible between these types.
+              Type 'BoundaryErrorCode' is not assignable to type 'PatchErrorCodeV2'.
+                Type '"capture_unstable"' is not assignable to type 'PatchErrorCodeV2'.

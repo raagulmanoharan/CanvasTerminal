@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runId": "arch02-b299a699dd",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    }
+  },
+  "sourceContextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+  "runnerSha256": "4dc41d11eef88d8652a5a365ba4cc3edfba73b62e1865aaa8fa9a6591554cd07",
+  "sourceDirty": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "bug": "BUG-055",
+  "severity": "S3",
+  "owner": "Q",
+  "classification": "verifier_synchronization_error",
+  "failedGroup": "A02-04",
+  "rawFailure": {
+    "name": "Error",
+    "message": "Timed out: visible stale formatter rejection",
+    "stack": "Error: Timed out: visible stale formatter rejection\n    at poll (file:///tmp/canvas-arch02-independent-8e69742.mjs:101:9)\n    at async file:///tmp/canvas-arch02-independent-8e69742.mjs:601:5\n    at async check (file:///tmp/canvas-arch02-independent-8e69742.mjs:108:29)\n    at async file:///tmp/canvas-arch02-independent-8e69742.mjs:592:3"
+  },
+  "sameAliceClock": {
+    "formatterRelease": {
+      "id": "gate-40e5a3ec-61b7-411e-8075-3ec27fe8a6bd",
+      "kind": "formatter-response",
+      "event": "released",
+      "at": 1795824048218,
+      "payload": {
+        "id": "format-8bf661b7-06bc-4f0b-8cd6-bd5a0a18952b",
+        "fileId": "fixture-3",
+        "fileVersion": 8,
+        "modelVersion": 8,
+        "provider": "vscode.typescript-language-features",
+        "edits": [
+          {
+            "text": " ",
+            "range": {
+              "startLineNumber": 6,
+              "startColumn": 34,
+              "endLineNumber": 6,
+              "endColumn": 34
+            }
+          },
+          {
+            "text": " ",
+            "range": {
+              "startLineNumber": 6,
+              "startColumn": 35,
+              "endLineNumber": 6,
+              "endColumn": 35
+            }
+          },
+          {
+            "text": " ",
+            "range": {
+              "startLineNumber": 6,
+              "startColumn": 36,
+              "endLineNumber": 6,
+              "endColumn": 36
+            }
+          },
+          {
+            "text": " ",
+            "range": {
+              "startLineNumber": 6,
+              "startColumn": 40,
+              "endLineNumber": 6,
+              "endColumn": 40
+            }
+          },
+          {
+            "text": " ",
+            "range": {
+              "startLineNumber": 6,
+              "startColumn": 42,
+              "endLineNumber": 6,
+              "endColumn": 42
+            }
+          },
+          {
+            "text": " ",
+            "range": {
+              "startLineNumber": 6,
+              "startColumn": 46,
+              "endLineNumber": 6,
+              "endColumn": 46
+            }
+          },
+          {
+            "text": " ",
+            "range": {
+              "startLineNumber": 6,
+              "startColumn": 47,
+              "endLineNumber": 6,
+              "endColumn": 47
+            }
+          }
+        ]
+      }
+    },
+    "peerNativePublication": {
+      "id": "a8a7ab75-d9d8-40b7-a11e-fb11f8ae9f40",
+      "models": 2,
+      "at": 1795824048244
+    },
+    "peerCommitNotification": {
+      "kind": "commit",
+      "at": 1795824048256,
+      "sequence": 11,
+      "operationId": "op-20b44528-1f4d-42d4-8c82-f7e2720249e9"
+    }
+  },
+  "evidenceLimit": "The old clean() helper did not persist its sampled snapshot/head or local stableBefore value. No exact sampled-old-head response is available. The exact frozen helper predicate and same-Alice-clock release-before-native-publication prove the intended installed-peer condition was not established; an old sampled head is the supported helper mechanism, not a separately captured response.",
+  "oldHelper": "async function clean(client) { const target=await snapshot(client);return poll(() => inspect(client), s => s.initialized && s.online && !s.pending.length && !s.draft && !s.fault && s.revision.sequence>=target.revision.sequence, ...); }",
+  "actualAuthorityOutcome": {
+    "formatterOperationId": "op-7045c079-bf54-4a7f-947b-d8296df1b697",
+    "peerOperationId": "op-20b44528-1f4d-42d4-8c82-f7e2720249e9",
+    "peerReceipt": {
+      "revision": {
+        "id": "a8a7ab75-d9d8-40b7-a11e-fb11f8ae9f40",
+        "scope": {
+          "roomId": "r-arch02-b299a699dd",
+          "tenantId": "t-arch02-b299a699dd",
+          "workspaceId": "w-arch02-b299a699dd"
+        },
+        "sequence": 11,
+        "writerEpoch": 1
+      },
+      "durability": "committed",
+      "operationId": "op-20b44528-1f4d-42d4-8c82-f7e2720249e9"
+    },
+    "formatterResponse": {
+      "ok": false,
+      "error": {
+        "code": "stale_source",
+        "retryable": false,
+        "message": "File version changed"
+      }
+    },
+    "formatterCommitted": false,
+    "authorityHead": 11,
+    "visibleNativeNotification": "File version changed",
+    "visibleEvidence": "Q inspected actual failure-alice.png; this is not a missing-error-UI finding.",
+    "renderedPeerTextPreserved": true,
+    "draftReason": "stale_source",
+    "draftRejected": "op-7045c079-bf54-4a7f-947b-d8296df1b697",
+    "draftOperationIds": [
+      "op-7045c079-bf54-4a7f-947b-d8296df1b697"
+    ]
+  },
+  "correctionRequired": "Bind the new Bob operation and its real durable receipt; wait for both exact native model text/version and the actual peer commit/publication before releasing the still-reached formatter gate. Preserve the cancellation regex; no broader authority-message shortcut.",
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/report.json",
+      "sha256": "e52c385e307b44e7b2c3c317af034b6ffbd70651778c8e5581f477bb786eb8f8",
+      "bytes": 14247
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-alice.png",
+      "sha256": "359e0b9f4ee9bbe0d91eb997c870631e00cdcd1fdcd31167536503174e98549f",
+      "bytes": 58468
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-alice-native.json",
+      "sha256": "e5ba367e5f87c740e06f6703321c515ee8a8f92a96d6912b86fd18d988979b48",
+      "bytes": 22282
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-bob-native.json",
+      "sha256": "9cdd8422f4653352b94cef931d8f9104340fc2c60c80925dca7026e80bb946c4",
+      "bytes": 10538
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-alice-draft.json",
+      "sha256": "b8b07adccea390b8dd1d89a786f43458a321529392848ea10bb7f23ed585ace8",
+      "bytes": 2505
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/failure-database.json",
+      "sha256": "f0dd4625d32ece441e2abccea37fcd0c5429f4f6edfda5f14360d54a6c5d1b24",
+      "bytes": 11421
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/source-append-request-9.json",
+      "sha256": "af62990fd1b4df02742ee001a8e61ee3c077f36bbcc09fd81112c8be3062fc39",
+      "bytes": 316
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/source-append-response-bob-9.json",
+      "sha256": "16d429eda1e86f6310b77ccf8e41ee745dd3ab30ed58a47819f205e556801355",
+      "bytes": 299
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/source-append-request-10.json",
+      "sha256": "aeb21fcd5531aca00db479b52101d6a32e5055baf3cb6c7c73543a49cb36107f",
+      "bytes": 465
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-normal/source-append-response-alice-10.json",
+      "sha256": "72d730ddf8eaa34205483f44b5b103884ef8b347f6b52431d4cfd33e4b3c08df",
+      "bytes": 95
+    },
+    {
+      "path": "/tmp/canvas-arch02-independent-8e69742.mjs",
+      "sha256": "4dc41d11eef88d8652a5a365ba4cc3edfba73b62e1865aaa8fa9a6591554cd07",
+      "bytes": 132480
+    }
+  ]
+}

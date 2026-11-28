@@ -6,7 +6,7 @@
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
     "updatedAt": "2026-11-28T00:28:21.743284+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted. NativeUndo andstructural publication pass; corrected widgetoracle is under fresh verification. Patchcontract declarations are reviewed, with isolatednegative-test evidence underrepair. Liveprovider acceptance staysdeferred.",
+    "summary": "Six foundation and proof increments accepted. Native Undo and structural publication pass; the corrected widget verifier is running. Patch-contract declarations are reviewed, with isolated negative-test evidence under repair. Live provider acceptance stays deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -448,7 +448,7 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Repair BUG057 isolatednegative fixture narrowing and targetedweakening controls; preserve original diagnostics. Independent V/Q type/spec andcompiler qualification remain pending."
+      "nextAction": "Repair BUG-057 by narrowing isolated negative fixtures and adding targeted weakening controls. Preserve original diagnostics. Independent specification review and compiler verification remain pending."
     },
     {
       "id": "ARCH-01",
@@ -604,7 +604,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Fresh same8e run3 uses independently reviewed exact-control widgetoraclecc786330. Complete17baselinegroups/9actualmutants/2scratch; retain allpriorfailedattempts andboundedafterobservations. No dependent architecture implementation.",
+      "nextAction": "Complete fresh run 3 on unchanged 8e images with the independently reviewed widget verifier. Require all 17 baseline groups, 9 actual negative controls and 2 scratch regressions. Retain prior failures and bounded after-observations; dependent architecture implementation stays blocked.",
       "contributors": [
         "F",
         "I"
@@ -4219,12 +4219,12 @@
       "status": "fixed_pending_verification",
       "affectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
       "sourceUncommitted": false,
-      "environment": "Real paused nativewidget init on pinnedTheia1.77;source/images unchanged.",
+      "environment": "Real paused native widget initialization on pinned Theia 1.77; source and images are unchanged.",
       "reproductionSteps": [
-        "Pause actual widget-before-init and compare acquired$modeI22 against nativecontrol.getModel().id before visibility/widget registration."
+        "Pause the actual widget-before-init gate and compare acquired model $model22 with native control.getModel().id before visibility initialization and widget registration."
       ],
-      "expected": "Verify actual constructed control identity and acquiredbinding at the correct native seam, then exact control/model disposal after real rejected peer-race initialization.",
-      "observed": "Pinnedprovider sets options.model=null; visibility attachesbaseModel later. Reachedgate and acquiredmodel/binding are valid, but theearlyoracle demands attachment. Originalbefore/duringcontrolIDarraysnotretained, so no retrospective exact-control ordisposal claim.",
+      "expected": "Verify the constructed control identity and acquired binding at the correct native lifecycle stage, then verify exact control and model disposal after a rejected initialization during a peer edit.",
+      "observed": "The pinned provider sets options.model to null; visibility initialization attaches baseModel later. The gate and acquired model/binding are valid, but the early assertion requires attachment. Original before/during control ID arrays were not retained, so no retrospective exact-control or disposal claim is made.",
       "failureArtifacts": [
         "delivery/evidence/arch02-native-8e69742-run2/archive-index.json",
         "delivery/evidence/arch02-native-8e69742-run2/tmp/canvas-arch02-8e69742-run2-authority-dossier.json",
@@ -4256,12 +4256,12 @@
       "status": "open",
       "affectedCommit": "9c8f9ed0a125a1c82c75b4bd635a3b72850a5ea0",
       "sourceUncommitted": false,
-      "environment": "ActualTypeScript5.9.3 isolatednegative programs andindependent in-memory guardweakening.",
+      "environment": "Actual TypeScript 5.9.3 isolated negative programs and independent in-memory guard weakening.",
       "reproductionSteps": [
-        "Compile imported legacyUpdate-basedEOL/BOM invalidprograms from broadFileChange support; remove only eachintendedneverguard in memory and repeat."
+        "Compile EOL/BOM invalid programs that import legacyUpdate from broad FileChange support; remove only each intended never guard in memory and repeat."
       ],
-      "expected": "Eachnamednegative isolates itsintendedrestriction and ceases failing when only thatrestriction isremoved.",
-      "observed": "Bothisolatedprograms retainTS2322 for hypotheticalCREATE missingencoding. Inline@ts-expect-error fixture correctlyreportsTS2578 underweakening, so publicguardcoverage exists; onlyisolatedevidence specificity isdefective.",
+      "expected": "Each named negative isolates its intended restriction and stops failing when only that restriction is removed.",
+      "observed": "Both isolated programs retain TS2322 for a hypothetical CREATE missing encoding. The inline @ts-expect-error fixture correctly reports TS2578 under weakening, so public guard coverage exists. Only the isolated evidence lacks specificity.",
       "failureArtifacts": [
         "delivery/evidence/bug057-isolated-negative-before/archive-index.json",
         "delivery/evidence/bug057-isolated-negative-before/tmp/canvas-bug057-before-snapshot/packages/contracts/src/patch-v2.ts",
@@ -16105,7 +16105,7 @@
         "regression:BUG-057"
       ],
       "command": "Read-only exact implementation/evidence review and targeted in-memory TypeScript CompilerHost analysis",
-      "environment": "Publicdeclarations/spec/export/frozencompatibility approved;isolatednegative specificity blocks acceptance. Twoinvalidprograms retain unrelatedCREATE-missingencoding errors under intendedguardremoval while inline fixture correctly detects weakening. No fullQqualification or runtimeclaim; compilerAPIanalysis hasno separately retained childexit.",
+      "environment": "Public declarations, specification, export and frozen compatibility are approved. Isolated negative-test specificity blocks acceptance: two invalid programs retain an unrelated CREATE/missing-encoding error when the intended guard is removed, while the inline fixture detects the weakening. No full qualification or runtime claim; compiler API analysis has no separately retained child exit.",
       "artifacts": [
         {
           "path": "delivery/evidence/bug057-isolated-negative-before/archive-index.json",
@@ -16690,7 +16690,7 @@
       "actor": "L",
       "action": "native_widget_and_compiler_oracle_defects_recorded",
       "cardId": "ARCH-02",
-      "reason": "Preserve complete8e run2 and bounded052/055 observations; recordreviewed056 correction without runtimeclosure. Logseparate057 compiler-oracle false signal;publictype contract unchanged."
+      "reason": "Preserve complete 8e run 2 and bounded BUG-052/055 observations. Record reviewed BUG-056 verifier correction without runtime closure. Log separate BUG-057 compiler-oracle false signals; the public type contract is unchanged."
     }
   ]
 }

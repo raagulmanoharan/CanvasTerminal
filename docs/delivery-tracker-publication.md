@@ -38,3 +38,9 @@ During author implementation, a progress-generator syntax check rejected two mis
 The refresh clock advances virtually in the static browser checks, and hidden state is explicitly overridden as a fixture. A subsequent deployment and attribution mismatch are HTTP route fixtures, not an observed GitHub Pages deployment. The code publishes no promise of a live URL. An actual Pages response, main-branch deployment and policy acceptance remain lead-owned follow-up checks.
 
 No native Theia/Monaco source behavior, runtime images, provider fixtures or application dependencies were changed. BUG-061 remains a source-integrity blocker; live-provider acceptance stays blocked where the canonical board records it.
+
+## BUG-062 workflow review correction
+
+Independent V review requested changes to frozen `2b493632ef1199867f580d260f23a9042483699a`: an operator could choose a non-main branch for `workflow_dispatch`, and top-level Pages/OIDC write permissions were inherited by dependency/build/browser steps. This is an S2 static configuration defect; no remote workflow or deployment failure was observed.
+
+The successor constrains both build and deploy jobs to `github.ref == 'refs/heads/main'`. Global permissions are `contents: read`; build has only `contents: read` and `pages: read` for read-only Pages configuration, while Pages/OIDC writes are explicit only on deploy. The focused workflow test rejects the original inherited-write/manual-dispatch configuration and checks the successor's branch, permission and artifact boundaries. No tracker application or browser behavior changes in this correction, and the original V request-changes finding remains preserved.

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "risk": "R-01",
+  "increment": "multi-file private observation only",
+  "role": "V",
+  "reviewer": "source_feasibility",
+  "candidate": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+  "base": "2924eb7e68c5c903ff90c34e4528cb242c50655d",
+  "disposition": "Approve bounded batch-observation source/component extension and preservation of the reviewed single-file path. R-01 provider freshness remains unproved; no provider guard implementation or runtime/architecture acceptance is approved.",
+  "interfaceAmendment": "Omitted fileId now arms batch-only observation for canonical ResourceTextEdits spanning at least two existing FileIds. Explicit nonempty fileId remains single-file only. Both forms remain private proofInstrumentation-gated and pause-only.",
+  "sourceReview": [
+    "hasArmed distinguishes no filter from an explicitly supplied undefined filter. Service single-file calls select that FileId; multi-file calls select only an omitted-fileId arm. reached uses the same exact matching only for WorkspaceEdit gates. Existing other gate matching is unchanged.",
+    "Payload retains first-appearance FileId order and every actual edit in original order, with its own URI/FileId/modelId/modelVersion/range/text/eol/versionId. Batch payload has no fabricated representative top-level file or model.",
+    "Range and source revision objects are detached. Missing versions remain null in observations and undefined in the original request. No provider/source freshness fields are manufactured.",
+    "Original edit array/options/result/error and existing adapter are preserved. Structural, external, missing-file, single-file versus batch mismatch, unarmed and private-disabled requests retain direct ordinary dispatch.",
+    "Converter mappings, native patch manifest/generator, bulk adapter, lockfile, public version tests and EOL tests remain byte-identical to the previously reviewed base. Installed34 native postimages and packed source files matched before/after tests."
+  ],
+  "independentExecution": [
+    {
+      "scope": "bounded actual service/gate/ResourceEdit/adapter component cases",
+      "pass": 28,
+      "fail": 0,
+      "exitCode": 0,
+      "command": {
+        "path": "/tmp/canvas-r01-gate-review-532e91a/gate-tests-command.json",
+        "sha256": "29d00a419f25411c56eca9a4eb66f1a73b36c87497d1afe1f2d58d4272dacda7"
+      }
+    },
+    {
+      "scope": "byte-identical composed public single-file API\u2192gate\u2192adapter compatibility probe",
+      "pass": 3,
+      "fail": 0,
+      "exitCode": 0,
+      "command": {
+        "path": "/tmp/canvas-r01-gate-review-532e91a/unchanged-composed-command.json",
+        "sha256": "0167daaf42c2c97a4ca50247b17b8bd69236863c4e9f3c420d9da7e3cca4753d"
+      },
+      "result": {
+        "path": "/tmp/canvas-r01-gate-review-532e91a/composed-result.json",
+        "sha256": "1dc1d4431e3ad461dc3f1d2e7f83abcef2fd86ebb175ec06dbd6801b081ab70f"
+      },
+      "probe": {
+        "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/composed-public-gate.mjs",
+        "sha256": "e50b7fd07d9b8db8b512f205e4f50d17da050ed03e9589e9391f8a7765722c6f"
+      }
+    }
+  ],
+  "coverage": "Both arm orders \u00d7 both request orders, exact single/batch matching, real native ResourceEdit conversion before sampling, per-file identities and missing-version observation, detached payload, unchanged inputs/result/error, stale guard propagation, bypass paths and pause/private-enable restrictions. The unchanged composed single-file probe retains stale rejection, actual public-document fresh relocated recovery and missing-document compatibility.",
+  "priorEvidence": "Original2924 15-case evidence remains byte-identical. Fourteen old test bodies/fixtures are byte-identical; the final validation test intentionally removes only undefined from invalid FileIds and updates its title for the approved optional FileId interface. No earlier failure or evidence was rewritten.",
+  "unchangedProbeMetadataNote": "The byte-identical composed probe retains its old hardcoded2924 candidate label. That is not the candidate attribution for this execution: the outer command/setup bind532e91a, and the captured frontend source hash54887ae8\u2026 is verified against exact532 source. Assertions and all probe bytes were unchanged.",
+  "environmentResume": {
+    "path": "/tmp/canvas-r01-gate-review-532e91a/environment-resume-check.json",
+    "sha256": "7ce3a6682d4c7d8913dde68bf1978da901abfee921cb19fbb78d266cde6ea7fa"
+  },
+  "setup": {
+    "path": "/tmp/canvas-r01-gate-review-532e91a/setup.json",
+    "sha256": "f696395616023f33d3c3cd96f8081d0c203551769811dd4ea2a2dfc66f22fd51"
+  },
+  "postcheck": {
+    "path": "/tmp/canvas-r01-gate-review-532e91a/postcheck.json",
+    "sha256": "63cee87465dc1a58bb9082b0b41646b4cc378b29a4a2a7048abdf125c16551ed"
+  },
+  "sourceInputs": [
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/package.json",
+      "sha256": "b14ef7694c0965df51a52916204e0a2f469f28c0560c78a063fa4ea42e3e505b"
+    },
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/frontend-module.js",
+      "sha256": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579"
+    },
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/proof-controls.js",
+      "sha256": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f"
+    },
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/browser/bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
+    },
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/src/common/positions.js",
+      "sha256": "6ed332bf80fe7489a5867d29395f20d03f2a8b353d102cdafc8806465ac2c0c8"
+    },
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/test/workspace-admission-gate.test.mjs",
+      "sha256": "960a80e8332a5b1db021d44955de1d1df74754fcb8b985e13fc59936dee195ea"
+    },
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/packages/theia-source/patches/manifest.json",
+      "sha256": "4ee410e8d7ae834b6df010c84208e95fef99c49e3584229f133e739540598842"
+    },
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/proofs/source-collaboration/adapter/README.md",
+      "sha256": "7eb628a3b048e5d04581a52dae77d338607a54cc387992f3d3cd720f309417a4"
+    },
+    {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/snapshot/proofs/source-collaboration/adapter/evidence/R-01-batch-gate-author.json",
+      "sha256": "2fce719189e6d05da6519b7602a6f65ca2335685f249bd126a60ff8b0e206b13"
+    }
+  ],
+  "priorCompositionReview": {
+    "path": "/tmp/canvas-bug060-gate-review-2924eb7/review.json",
+    "sha256": "5b78d2fdd700ce979320bb9c4f2ab791cdca7843e05e29916c03775fab5ed540"
+  },
+  "limits": [
+    "Actual pinned service class/methods, public API/document manager, ResourceEdit, SourceProofControls, SourceBulkAdapter and Yjs; controlled superclass fallback, native binding/version state, peer installation, transport and source-effect observers.",
+    "No actual TypeScript rename/code-action provider result, browser/editor runtime, source HTTP, PostgreSQL or durable commit was exercised. These tests cannot establish or dismiss R-01.",
+    "Author149-case/full Theia build claims are retained author evidence, not independent reviewer execution.",
+    "No tracked or installed files, Q runner/fixture, DB, container, provider or external network state was modified. Integrated composition and genuine native provider diagnostic remain separate."
+  ]
+}

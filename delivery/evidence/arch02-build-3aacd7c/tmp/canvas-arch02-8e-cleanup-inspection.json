@@ -1,0 +1,89 @@
+{
+  "recordedAt": "2026-11-28T01:31:51.169329+00:00",
+  "oldImages": [
+    {
+      "role": "source",
+      "id": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+      "exists": true,
+      "labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "source",
+        "org.canvas-ide.source-context-sha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+        "org.canvas-ide.source-revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "org.canvas-ide.source-uncommitted": "false"
+      }
+    },
+    {
+      "role": "theia",
+      "id": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+      "exists": true,
+      "labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "theia",
+        "org.canvas-ide.source-context-sha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+        "org.canvas-ide.source-revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "org.canvas-ide.source-uncommitted": "false"
+      }
+    },
+    {
+      "role": "gateway",
+      "id": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+      "exists": true,
+      "labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.role": "gateway",
+        "org.canvas-ide.source-context-sha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+        "org.canvas-ide.source-revision": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "org.canvas-ide.source-uncommitted": "false"
+      }
+    }
+  ],
+  "candidateCacheRecords": [
+    {
+      "CreatedAt": "2026-11-27 23:55:58.904033635 +0000 UTC",
+      "Description": "[stage-0 5/5] WORKDIR /opt/canvas/apps/theia",
+      "ID": "5eratnoetukfwork4iwbkw8ui",
+      "LastUsedAt": "2 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "y2i2jigvj79n8qmj42g992mzu"
+      ],
+      "Reclaimable": true,
+      "Shared": true,
+      "Size": "0B",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 23:55:06.627703235 +0000 UTC",
+      "Description": "[stage-0 3/5] COPY . /opt/canvas",
+      "ID": "n6nxaxq06wmy3z1n3l755zxnz",
+      "LastUsedAt": "2 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "tvmm0w15hf31u3dnqx09wfuj8"
+      ],
+      "Reclaimable": true,
+      "Shared": true,
+      "Size": "1.39MB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-27 23:55:52.890797645 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'apt-get update  && apt-get install -y --no-install-recommends python3 make g++ pkg-config libsecret-1-dev libx11-dev libxkbfile-dev  && ln -s apps/theia /opt/canvas/theia  && ln -s proofs/workspace-routing /opt/canvas/proof  && cd /opt/canvas/apps/theia  && npm ci --strict-ssl=true --no-audit --no-fund  && npm run rebuild  && npm run build  && python3 /opt/canvas/proof/fetch-extensions.py /opt/canvas/plugins  && cp -R /opt/canvas/proof/proof-extension /opt/canvas/plugins/canvas-ide.workspace-routing-proof  && cp -R /opt/canvas/proofs/source-collaboration/adapter/proof-extension /opt/canvas/plugins/canvas-ide.source-collaboration-proof  && chmod -R a+rX /opt/canvas  && mkdir -p /workspace/repo  && chown -R node:node /workspace /home/node  && rm -rf /var/lib/apt/lists/* /tmp/canvas-npm-cache'",
+      "ID": "y2i2jigvj79n8qmj42g992mzu",
+      "LastUsedAt": "2 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "n6nxaxq06wmy3z1n3l755zxnz"
+      ],
+      "Reclaimable": true,
+      "Shared": true,
+      "Size": "782.9MB",
+      "Type": "regular",
+      "UsageCount": 1
+    }
+  ],
+  "readOnly": true
+}

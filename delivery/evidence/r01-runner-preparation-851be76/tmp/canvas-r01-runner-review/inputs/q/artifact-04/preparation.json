@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "kind": "architecture_risk_diagnostic_preparation",
+  "riskId": "R-01",
+  "classification": "unproved_risk",
+  "createdAt": "2026-11-28T01:24:02.252922+00:00",
+  "executionStatus": "not_run",
+  "sourceInterfaceCommit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+  "integratedRuntimeCandidate": null,
+  "executableDiagnosticRunner": null,
+  "coreRunner": {
+    "path": "/tmp/canvas-arch02-independent-BUG060.mjs",
+    "sha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c",
+    "unchanged": true
+  },
+  "plan": {
+    "path": "/tmp/canvas-arch02-R01-preparation/plan.md",
+    "sha256": "9fc43cb1b66360efe62faf424b3d66ea556e29a7c0e64b191ed3f2725c4e0207",
+    "bytes": 12917
+  },
+  "sourceManifest": {
+    "path": "/tmp/canvas-arch02-R01-preparation/source-manifest.json",
+    "sha256": "c0994b4e2fe7ab2c2eccf65faf82953fea4190ee25186ddbf062a715121317e7",
+    "bytes": 7505
+  },
+  "fixtureOraclePreparation": {
+    "path": "/tmp/canvas-arch02-R01-preparation/fixture-analysis.json",
+    "sha256": "97b7f9cebb2b953fc11fff7ce79cc366b0fb1cfda96bedd719fc571c4afc35de",
+    "bytes": 3105
+  },
+  "sourceReviewReference": {
+    "path": "/tmp/canvas-r01-gate-review-532e91a/review.json",
+    "sha256": "714c413cf300a617dac3b130ef6f0f5985e7e34b22aeb66c34a457189eb4c792",
+    "bytes": 7672
+  },
+  "coreRunnerReviewReference": {
+    "path": "/tmp/canvas-bug060-runner-review/review.json",
+    "sha256": "6e30de7b50c5f06a42cbec59d03bd11e9dafc45fbbf37b6ca56b100f51394acf",
+    "bytes": 7468
+  },
+  "preparedChecks": [
+    {
+      "name": "14 retained source captures hash verification",
+      "result": "passed",
+      "boundary": "local source provenance only"
+    },
+    {
+      "name": "core e0d87 unchanged",
+      "result": "passed",
+      "boundary": "hash continuity"
+    },
+    {
+      "name": "literal fixture/range counterfactual",
+      "result": "passed",
+      "boundary": "pure preparation; no actual provider output or native runtime"
+    }
+  ],
+  "executionOrdering": "Awaiting root choice: diagnostic-first fresh fixture versus separately recorded post-baseline checkpoint; no runtime authorization inferred.",
+  "requiredBeforeExecution": [
+    "Independent protocol/runner review",
+    "Exact integrated clean candidate and successful frozen image build",
+    "Root explicit diagnostic execution authorization and ready exclusive handoff"
+  ],
+  "requiredMatrixUnchanged": {
+    "normalGroups": 17,
+    "actualMutants": 9,
+    "externalScratchCases": 2
+  },
+  "architectureProofsVerified": [],
+  "releaseGatesPassed": [],
+  "artifacts": [
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/packages/theia-source/src/browser/frontend-module.js",
+      "sha256": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
+      "bytes": 17364,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "repo": "/workspace/canvas-ide-theia-collaboration",
+        "path": "packages/theia-source/src/browser/frontend-module.js"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/packages/theia-source/src/browser/proof-controls.js",
+      "sha256": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+      "bytes": 2947,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "repo": "/workspace/canvas-ide-theia-collaboration",
+        "path": "packages/theia-source/src/browser/proof-controls.js"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/packages/theia-source/src/browser/bulk.js",
+      "sha256": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+      "bytes": 9045,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "repo": "/workspace/canvas-ide-theia-collaboration",
+        "path": "packages/theia-source/src/browser/bulk.js"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/proofs/source-collaboration/adapter/proof-extension/extension.cjs",
+      "sha256": "85e4b6dd3dc79ddf7deef2ecf9ca4fd880e435d7b359b1caf47f2322d7c3aebd",
+      "bytes": 8988,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "repo": "/workspace/canvas-ide-theia-collaboration",
+        "path": "proofs/source-collaboration/adapter/proof-extension/extension.cjs"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/proofs/workspace-routing/extension-inventory.json",
+      "sha256": "577e72a9c8f883dc233b62ee00671481d1e8dba98a4d7b9e51a92d26b7ef29b5",
+      "bytes": 2077,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "repo": "/workspace/canvas-ide-theia-collaboration",
+        "path": "proofs/workspace-routing/extension-inventory.json"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/proofs/workspace-routing/fetch-extensions.py",
+      "sha256": "715dfab4b9619a0c9f8a8c2bab91fab306592d47b927a74538559a6dd516116b",
+      "bytes": 1783,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "repo": "/workspace/canvas-ide-theia-collaboration",
+        "path": "proofs/workspace-routing/fetch-extensions.py"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/apps/theia/source-entrypoint.mjs",
+      "sha256": "bf92708793f637e4757558c47e890d919532ed0940ed96c3b995d1b85be8c696",
+      "bytes": 751,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "repo": "/workspace/canvas-ide-theia-collaboration",
+        "path": "apps/theia/source-entrypoint.mjs"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/apps/theia/Dockerfile",
+      "sha256": "d0c73205d985787b46011c30e249906c8dcb62ddacaffef654cb2f21e91c58a0",
+      "bytes": 1501,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+        "repo": "/workspace/canvas-ide-theia-collaboration",
+        "path": "apps/theia/Dockerfile"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/source/scripts/proofs/source-collaboration-fixtures.mjs",
+      "sha256": "bcc05c3f04368b0826abcff639c7f243a185ca4cca03c1d020e08247a0bd2229",
+      "bytes": 1817,
+      "origin": {
+        "kind": "git_blob",
+        "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "repo": "/workspace/canvas-ide-integration",
+        "path": "scripts/proofs/source-collaboration-fixtures.mjs"
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/installed/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js",
+      "sha256": "060ddb990f8f70ea86ca57b7e14e3318cb2cbac402530f604f1a9136f7235d14",
+      "bytes": 22438,
+      "origin": {
+        "kind": "installed_pinned_package_inspection",
+        "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js",
+        "limitation": "Read-only local installed bytes; final runtime image contents must be independently bound at execution."
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/installed/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/renameWidget.js",
+      "sha256": "18642d1a5617d23b9a03ba353842a9c1f9220e0bb47cc7daa2d0f4668969685e",
+      "bytes": 36619,
+      "origin": {
+        "kind": "installed_pinned_package_inspection",
+        "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/renameWidget.js",
+        "limitation": "Read-only local installed bytes; final runtime image contents must be independently bound at execution."
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/installed/@theia/plugin-ext/src/plugin/languages/rename.ts",
+      "sha256": "6415e922a7bae88f87774636c0794e2de59c69d32eede90776a57ad27a2f9c30",
+      "bytes": 4955,
+      "origin": {
+        "kind": "installed_pinned_package_inspection",
+        "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/languages/rename.ts",
+        "limitation": "Read-only local installed bytes; final runtime image contents must be independently bound at execution."
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/installed/@theia/plugin-ext/src/main/browser/languages-main.ts",
+      "sha256": "9247dbaa667def76180200014dc7bfc5cbd82334866774b3f26ad431c1ed9755",
+      "bytes": 71117,
+      "origin": {
+        "kind": "installed_pinned_package_inspection",
+        "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/main/browser/languages-main.ts",
+        "limitation": "Read-only local installed bytes; final runtime image contents must be independently bound at execution."
+      }
+    },
+    {
+      "path": "/tmp/canvas-arch02-R01-preparation/installed/@theia/plugin-ext/src/plugin/type-converters.ts",
+      "sha256": "1ff572cded318e8294039b2551d334a59e8db4b750199367964f872e5cc62eef",
+      "bytes": 71477,
+      "origin": {
+        "kind": "installed_pinned_package_inspection",
+        "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules/@theia/plugin-ext/src/plugin/type-converters.ts",
+        "limitation": "Read-only local installed bytes; final runtime image contents must be independently bound at execution."
+      }
+    }
+  ]
+}

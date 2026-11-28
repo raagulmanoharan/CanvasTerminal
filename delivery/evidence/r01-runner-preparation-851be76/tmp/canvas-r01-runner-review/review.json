@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_native_risk_runner_preparation_review",
+  "reviewer": "/root/source_contract",
+  "role": "V",
+  "riskId": "R-01",
+  "createdAt": "2026-11-28T01:45:08.694465+00:00",
+  "disposition": "approved_preparation_only",
+  "runtimeExecuted": false,
+  "runner": {
+    "path": "/tmp/canvas-arch02-independent-R01.mjs",
+    "sha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+    "bytes": 58434
+  },
+  "packet": {
+    "path": "/tmp/canvas-arch02-R01-preparation/runner-preparation.json",
+    "sha256": "5e48b7fb25afa500d94f12b84c38d41c10fba018d0a1cd965d047a263eb23b12"
+  },
+  "qManifest": {
+    "path": "/tmp/canvas-arch02-R01-preparation/runner-manifest.json",
+    "sha256": "d2e22828bef9079d934f9bd2eb737ca820e30f6c1351aeed8ea4e16ecf9c37de",
+    "entriesVerified": 28
+  },
+  "sourceInterface": {
+    "commit": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+    "originsVerified": 14,
+    "scope": "Exact observed interface comparison, not independent source implementation approval. SF owns component qualification.",
+    "sfReport": {
+      "path": "/tmp/canvas-r01-gate-review-532e91a/review.json",
+      "sha256": "714c413cf300a617dac3b130ef6f0f5985e7e34b22aeb66c34a457189eb4c792"
+    }
+  },
+  "checks": {
+    "path": "/tmp/canvas-r01-runner-review/checks.json",
+    "sha256": "817fca3172772630b824f5cb11e36d18fc6691e9d49676ab24149d3aa9cedd6e",
+    "inputCount": 48,
+    "commands": 29,
+    "exitZero": 28,
+    "expectedDiffExitOne": 1,
+    "qVerifierControls": {
+      "pass": 10,
+      "fail": 0
+    },
+    "independentVerifierControls": {
+      "pass": 9,
+      "fail": 0
+    },
+    "nodeVersion": "v24.22.1",
+    "sourceBeforeAfter": {
+      "head": "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+      "clean": true
+    }
+  },
+  "matrixContinuity": {
+    "coreRunnerSha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c",
+    "normalGroupsUnchanged": 17,
+    "actualMutantsUnchanged": 9,
+    "externalScratchUnchanged": [
+      "mode600",
+      "interrupt-cleanup"
+    ],
+    "riskRunnerGroups": [
+      "R01-00",
+      "R01-01",
+      "R01-02"
+    ],
+    "normalGroupsQualified": [],
+    "mutantsQualified": [],
+    "scratchQualified": []
+  },
+  "reviewedBoundaries": [
+    {
+      "boundary": "Exact candidate and authentication bootstrap",
+      "runnerLines": "23-55,118-145,361-415",
+      "assessment": "The default path exits before private state, imports, or runtime access. Future explicit execution requires a clean exact commit, matching build/context/image provenance, owned containers, loopback gateway and read-only projection, enabled private instrumentation with none variant, real durable PG settings and application-role checks. Two separately authenticated native Chromium processes and 13 independently specified byte fixtures precede the diagnostic. Untouched seed head=1, one commit and 13 files are required before dedicated fixture creation."
+    },
+    {
+      "boundary": "Real provider trigger and detached observation",
+      "runnerLines": "203-220,266-289",
+      "assessment": "Native F2 and the visible old-name input drive the installed rename controller. The runner holds the actual two-existing-file batch and validates exactly one declaration and two consumer edits against current source/native models; missing versionId stays null, present numeric versions must match, and no synthetic range or version reaches the product. Gate payload fields match exact 532e91a. F2/Enter completion is not treated as admission completion; the actual released outcome is awaited."
+    },
+    {
+      "boundary": "Peer-only causal transition",
+      "runnerLines": "293-317",
+      "assessment": "The positive rename commits first through a real source request and receipt. The second actual provider result is held before admission. Bob pastes one exact long comment prefix in the consumer through native UI. One committed consumer-only operation/version increase and unchanged unrelated metadata are required; both native/plugin replicas and projection must install it. The initiating declaration model/history and plugin document remain deeply identical, held payload remains identical, and Alice has no append before release. Independently calculated stale counterfactual ranges stay in bounds but select incorrect semantic targets."
+    },
+    {
+      "boundary": "Receipt, model, plugin, source and projection evidence",
+      "runnerLines": "124-127,169-185,222-255,292",
+      "assessment": "Raw request bodies and response bytes are retained. SQL observations bind the receipt to the complete ordered source history, head and manifest. CAS content hashes and both projection mounts are checked. Native/plugin versions, file identities, dirty state, publication/event records and retained Y.Text/document/history identities are observed. Existing native/plugin callback observations are retained; this bounded diagnostic does not replace the independent full atomic-publication matrix."
+    },
+    {
+      "boundary": "Three-way classification and stop policy",
+      "runnerLines": "319-352,419-443",
+      "assessment": "Protected rejection requires zero Alice append, exact peer authority, and unchanged model/plugin/history/callback observations. Correct acceptance requires one exact complete two-file transaction and independently intended text preserving the prefix. Matching committed structural or metadata violations, or incorrect committed bytes, are classified unsafe before downstream polling can obscure them. Missing or unbound evidence is incomplete. Unsafe and incomplete branches stop before recovery. Only a fully observed safe branch may perform one fresh native rename with newly observed ranges. Failure handling captures evidence and closes browsers without source repair, undo, retry, gate release fallback or fixture deletion."
+    },
+    {
+      "boundary": "Provider attribution and matrix isolation",
+      "runnerLines": "18-22,203-220,355-443",
+      "assessment": "Installed curated extension/runtime manifests and entrypoint hashes plus actual tsserver process identities are required, bound to image/build provenance. Attribution is limited because provider RPC handle/ID is not exposed. R-01 is a separate diagnostic-first runner; it cannot qualify any of the preserved 17 normal, 9 mutant or 2 scratch requirements. Full normal qualification must start on another fresh fixture."
+    }
+  ],
+  "resolvedPreparationObservations": [
+    {
+      "id": "R01-V-DRAFT-1",
+      "status": "resolved_before_freeze",
+      "classification": "verifier preparation gap, not product runtime bug",
+      "original": {
+        "path": "/tmp/canvas-r01-runner-review/draft-observed.mjs",
+        "sha256": "5ddfd8d54099662649c23430f539847cb81674648e910cee1573191a70cfac34"
+      },
+      "observation": "The original accepted branch could throw on a confirmed accepted file/metadata/transaction mismatch before classifying the unsafe authority result.",
+      "resolution": "Raw authority is saved before invariants. A violation is tagged only if matching operation and identical committed receipt exist independently in authority. The race branch records unsafe and throws before recovery. Missing matching authority remains incomplete. Four confirmed-violation and two uncertain controls pass in the author verifier suite; exact draft/final diff is retained."
+    },
+    {
+      "id": "R01-V-DRAFT-2",
+      "status": "measurement_limit_explicit",
+      "classification": "evidence wording",
+      "observation": "Keyboard line 1/column 18 is a requested navigation target, not a measured native selection.",
+      "resolution": "Successor packet explicitly states this limit. Active URI and actual old native rename-input value are observed; no direct cursor-selection measurement is claimed."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "No native rename, browser, Docker, database, source service, live provider, fixture or network operation was executed during this review.",
+    "The 19 literal/synthetic controls exercise verifier logic only and do not establish any product protection or failure.",
+    "No integrated runtime candidate or exclusive fixture has yet been assigned by this packet. Image/source/auth checks are requirements inspected in code, not outcomes observed here.",
+    "No claim is made that the TypeScript provider emits version IDs or that the actual race will reject or succeed; this is deliberately diagnostic-first.",
+    "Provider RPC identity and directly measured native cursor selection are not exposed and are not claimed.",
+    "Page-error collection is present; unbounded browser console collection is not part of this frozen runner. Actual admission outcomes and visible notifications are retained.",
+    "Approval applies only to runner preparation at the frozen SHA. SF source-component approval and later exact integrated runtime results remain separate."
+  ],
+  "requiredNextAction": "Root may authorize the separate diagnostic on a fresh exact integrated none-variant fixture after exclusive ready handoff; stop and preserve any unsafe or incomplete outcome. A later fresh full qualification must retain all 17/9/2 requirements.",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": []
+}

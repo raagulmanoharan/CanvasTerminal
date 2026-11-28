@@ -1,0 +1,76 @@
+--- /tmp/canvas-r01-runner-review/draft-observed.mjs	2026-11-28 01:34:11.431912906 +0000
++++ /tmp/canvas-arch02-independent-R01.mjs	2026-11-28 01:37:16.272874923 +0000
+@@ -10,6 +10,7 @@
+ import { resolve, join, basename } from 'node:path';
+ import { pathToFileURL } from 'node:url';
+ import http from 'node:http';
++import { isDeepStrictEqual } from 'node:util';
+ 
+ 
+ const flags = new Map();
+@@ -37,7 +38,7 @@
+ const variant='none',checkpoint=null;
+ await mkdir(out,{recursive:false});
+ const report={schemaVersion:1,scenario:'R-01',verifier:'Q',stage:'risk',ordering:'diagnostic-first',testedCommit:expectedCommit,variant,startedAt:new Date().toISOString(),sourceDirty:false,result:'running',riskDisposition:'unproved',architectureProofsVerified:[],productReleaseGatesPassed:[],normalGroupsQualified:[],mutantsQualified:[],scratchQualified:[],
+- runId:state.runId,origin:state.origin,images:state.images,sourceContextSha256:manifest.contextSha256,runnerSha256:sha(await readFile(new URL(import.meta.url))),checks:[],browserErrors:[],consoleErrors:[],networkOperations:[],
++ runId:state.runId,origin:state.origin,images:state.images,sourceContextSha256:manifest.contextSha256,runnerSha256:sha(await readFile(new URL(import.meta.url))),checks:[],browserErrors:[],networkOperations:[],
+  boundary:usage.boundary,unchangedRequiredMatrix:usage.unchangedRequiredMatrix};
+ await writeFile(join(out,'runner.mjs'),await readFile(new URL(import.meta.url)));
+ const clients=new Map(),browsers=new Set();let responseCaptureCounter=0;
+@@ -122,7 +123,6 @@
+   const page = await context.newPage(); page.setDefaultTimeout(30000);
+   const client = { principal, clientKey, browser, context, page, appendResponses:[],responseCaptureTasks:[],observerNames:[] }; clients.set(clientKey, client);
+   page.on('pageerror', error => report.browserErrors.push({ principal, at:Date.now(), group:report.checks.at(-1)?.id??null, message: error.message, stack:error.stack }));
+-  page.on('console',message=>{if(message.type()==='error')report.consoleErrors.push({principal,at:Date.now(),text:message.text(),location:message.location()});});
+   page.on('request', req => { if (req.method() === 'POST' && new URL(req.url()).pathname === `${base}/append`) { const bytes=req.postData(),body = req.postDataJSON();assert.deepEqual(body.scope,state.scope);const index=report.networkOperations.length,artifactPath=`source-append-request-${index}.json`;appendFileSync(join(out,artifactPath),bytes,{flag:'wx'});const entry={ principal, operationId: body.operationId, digest: sha(bytes), artifactPath, kinds:body.operations.map(op=>op.kind), fileIds: body.operations.flatMap(op => op.kind === 'edit' ? op.fileIds : [op.fileId]), at: Date.now() };report.networkOperations.push(entry);appendFileSync(join(out,'network-operations.ndjson'),JSON.stringify(entry)+'\n'); } });
+   page.on('response',res=>{if(res.request().method()==='POST'&&new URL(res.url()).pathname===`${base}/append`){const task=(async()=>{const bytes=await res.body(),body=JSON.parse(bytes),index=responseCaptureCounter++,artifactPath=`source-append-response-${clientKey}-${index}.json`;await writeFile(join(out,artifactPath),bytes,{flag:'wx'});client.appendResponses.push({operationId:res.request().postDataJSON().operationId,status:res.status(),sha256:sha(bytes),artifactPath,ok:body.ok,receipt:body.ok?body.value:undefined,error:body.ok?undefined:body.error});})();client.responseCaptureTasks.push(task);task.catch(error=>{report.captureErrors??=[];report.captureErrors.push({principal,boundary:'source-response',message:error.message});});}});
+   await page.goto(`${state.origin}/__source-proof/login`);
+@@ -239,12 +239,19 @@
+ }
+ async function admitted(client,networkStart,before,expectedIds,label){
+   const captured=await poll(()=>report.networkOperations.slice(networkStart).filter(item=>item.principal===client.principal),items=>items.length>0,`${label}: actual source append`);
+-  const ids=[...new Set(captured.map(item=>item.operationId))];assert.equal(ids.length,1);const operationId=ids[0],wire=JSON.parse(await readFile(join(out,captured[0].artifactPath)));
++  const ids=[...new Set(captured.map(item=>item.operationId))];const operationId=ids[0],wire=JSON.parse(await readFile(join(out,captured[0].artifactPath)));
+   const response=await poll(()=>client.appendResponses.find(item=>item.operationId===operationId),Boolean,`${label}: exact durable source response`);
+   await artifact(`${label}-response.json`,{operationId,request:captured[0],wire,response});assert.equal(response.status,200);assert.equal(response.ok,true);assert.equal(response.receipt.operationId,operationId);assert.equal(response.receipt.durability,'committed');
+-  const authority=database();assert.equal(authority.head,before.head+1);assert.equal(authority.revision.id,response.receipt.revision.id);assert.equal(response.receipt.revision.sequence,authority.head);assert.equal(authority.commits.length,before.commits.length+1);assert.deepEqual(authority.commits.slice(0,-1),before.commits);assert.equal(authority.commits.filter(commit=>commit.operationId===operationId).length,1);assert.deepEqual(authority.commits.at(-1).receipt,response.receipt);
+-  const result={operationId,wire,request:captured[0],response,authority};await artifact(`${label}-raw-commit.json`,result);
+-  if(expectedIds){assert.equal(wire.operations.length,1);assert.equal(wire.operations[0].kind,'edit');assert.deepEqual([...wire.operations[0].fileIds].sort(),[...expectedIds].sort());unchangedFiles(before,authority,expectedIds);for(const id of expectedIds){const old=before.manifest.find(file=>file.id===id),after=authority.manifest.find(file=>file.id===id);assert.equal(after.version,old.version+1);for(const key of['path','encoding','eol','eolRevision','utf8Bom','executable'])assert.deepEqual(after[key],old[key]);}}
++  const authority=database(),result={operationId,capturedOperationIds:ids,wire,request:captured[0],response,authority};await artifact(`${label}-raw-commit.json`,result);
++  try{
++    assert.equal(ids.length,1);assert.equal(authority.head,before.head+1);assert.equal(authority.revision.id,response.receipt.revision.id);assert.equal(response.receipt.revision.sequence,authority.head);assert.equal(authority.commits.length,before.commits.length+1);assert.deepEqual(authority.commits.slice(0,-1),before.commits);assert.equal(authority.commits.filter(commit=>commit.operationId===operationId).length,1);assert.deepEqual(authority.commits.at(-1).receipt,response.receipt);
++    if(expectedIds){assert.equal(wire.operations.length,1);assert.equal(wire.operations[0].kind,'edit');assert.deepEqual([...wire.operations[0].fileIds].sort(),[...expectedIds].sort());unchangedFiles(before,authority,expectedIds);for(const id of expectedIds){const old=before.manifest.find(file=>file.id===id),after=authority.manifest.find(file=>file.id===id);assert.ok(after,'An intended file disappeared from accepted authority');assert.equal(after.version,old.version+1);for(const key of['path','encoding','eol','eolRevision','utf8Bom','executable'])assert.deepEqual(after[key],old[key]);}}
++  }catch(error){
++    // A matching durable receipt in authority distinguishes a real accepted
++    // invariant violation from missing/uncertain transport evidence.
++    if(authority.commits.some(commit=>commit.operationId===operationId&&isDeepStrictEqual(commit.receipt,response.receipt)))error.acceptedAuthorityViolation={result,expectedIds,message:error.message};
++    throw error;
++  }
+   await artifact(`${label}-commit.json`,result);return result;
+ }
+ function rangeOffsets(text,range){
+@@ -286,6 +293,7 @@
+ async function diagnostic(){
+   const a=clients.get('alice'),b=clients.get('bob'),original=symbol('Original'),current=symbol('Current'),raced=symbol('Raced'),recovered=symbol('Recovered');
+   diagnosticStage='create-dedicated-fixtures';const beforeCreation=database(),creationStart=report.networkOperations.length;
++  assert.equal(beforeCreation.head,1,'Diagnostic-first run requires untouched one-transaction seed');assert.equal(beforeCreation.commits.length,1);assert.equal(beforeCreation.manifest.length,13);
+   assert.ok(diagnosticPaths.every(path=>!beforeCreation.manifest.some(file=>file.path===path)));const originalTexts=fixtureTexts(original);
+   const created=await native(a,'canvasSourceProof.apply',{operations:diagnosticPaths.flatMap(path=>[{kind:'create',path},{kind:'text',path,startLine:0,startCharacter:0,endLine:0,endCharacter:0,text:originalTexts[path]}])});await artifact('r01-created-public-result.json',created);assert.equal(created.isApplied,true);
+   const creation=await admitted(a,creationStart,beforeCreation,null,'r01-created');assert.equal(creation.wire.operations.length,2);assert.ok(creation.wire.operations.every(operation=>operation.kind==='create'));assert.deepEqual(creation.wire.operations.map(operation=>operation.path).sort(),diagnosticPaths.toSorted());assert.equal(creation.authority.manifest.length,beforeCreation.manifest.length+2);for(const file of beforeCreation.manifest)assert.deepEqual(creation.authority.manifest.find(item=>item.id===file.id),file);
+@@ -315,7 +323,15 @@
+     for(const principal of['alice','bob']){for(const path of diagnosticPaths){assert.deepEqual(modelAt(raceState.clients[principal],path),modelAt(peer.clients[principal],path));assert.deepEqual(docAt(raceState.clients[principal],path),docAt(peer.clients[principal],path));}assert.deepEqual(raceState.callbacks[principal].native,peer.callbacks[principal].native);assert.deepEqual(raceState.callbacks[principal].plugin.events,peer.callbacks[principal].plugin.events);}
+     report.riskDisposition='protected_rejection_at_tested_boundary';renameFrom=current;
+   }else if(raceOutcome.outcome.status==='returned'&&raceOutcome.outcome.isApplied===true){
+-    raceCommit=await admitted(a,racedHeld.networkStart,peer.authority,racedHeld.validation.expectedIds,'r01-race-accepted');
++    try{raceCommit=await admitted(a,racedHeld.networkStart,peer.authority,racedHeld.validation.expectedIds,'r01-race-accepted');}
++    catch(error){
++      if(error.acceptedAuthorityViolation){
++        const violation=error.acceptedAuthorityViolation;report.riskDisposition='unsafe_accepted_result';report.finding={kind:'actual_accepted_rename_violated_complete_authority_invariants',operationId:violation.result.operationId,revision:violation.result.authority.revision,message:violation.message,freshRecoveryAttempted:false};
++        await artifact('r01-unsafe-authority-violation.json',{finding:report.finding,violation,peerAuthority:peer.authority,gate:raceOutcome});await artifact('report.partial.json',report);
++        throw Error('R01_UNSAFE: a matching committed rename violates complete intended file/transaction/metadata invariants');
++      }
++      throw error;
++    }
+     const actualTexts={};for(const path of diagnosticPaths){const file=raceCommit.authority.manifest.find(file=>file.path===path),blob=await request(a,`${base}/blobs/${file.blob}`);assert.equal(blob.status,200);assert.equal(sha(blob.bytes),file.blob);actualTexts[path]=blob.bytes.toString('utf8');}
+     await artifact('r01-race-comparison.json',{actualTexts,intended,counterfactual,actualMatchesIntended:diagnosticPaths.every(path=>actualTexts[path]===intended[path]),actualMatchesStaleCounterfactual:diagnosticPaths.every(path=>actualTexts[path]===counterfactual[path]),raceCommit,raceOutcome});
+     if(!diagnosticPaths.every(path=>actualTexts[path]===intended[path])){

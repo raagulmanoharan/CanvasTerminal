@@ -1,0 +1,67 @@
+{
+  "boundary": "Pure fixture/oracle preparation only; ranges below were calculated from literal sample text, not returned by any provider. Native diagnostic must validate actual provider output independently.",
+  "runtimeStatus": "not_run",
+  "nonce": "012345abcdef",
+  "paths": {
+    "definition": "src/qa-r01-012345abcdef-definition.ts",
+    "consumer": "src/qa-r01-012345abcdef-consumer.ts"
+  },
+  "before": {
+    "definition": "export function qRenameCurrent_012345abcdef(value: number): number {\n  return value + 1;\n}\n",
+    "consumer": "import { qRenameCurrent_012345abcdef } from \"./qa-r01-012345abcdef-definition\";\nexport const qRenameUse_012345abcdef = qRenameCurrent_012345abcdef(41);\n"
+  },
+  "prefix": "// R01_PEER_012345abcdef_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\n",
+  "sampleRanges": {
+    "definition": [
+      {
+        "range": {
+          "startLineNumber": 1,
+          "startColumn": 17,
+          "endLineNumber": 1,
+          "endColumn": 44
+        },
+        "text": "qRenameRaced_012345abcdef"
+      }
+    ],
+    "consumer": [
+      {
+        "range": {
+          "startLineNumber": 1,
+          "startColumn": 10,
+          "endLineNumber": 1,
+          "endColumn": 37
+        },
+        "text": "qRenameRaced_012345abcdef"
+      },
+      {
+        "range": {
+          "startLineNumber": 2,
+          "startColumn": 40,
+          "endLineNumber": 2,
+          "endColumn": 67
+        },
+        "text": "qRenameRaced_012345abcdef"
+      }
+    ]
+  },
+  "observedAfterSyntheticPrefix": [
+    {
+      "start": 9,
+      "end": 36,
+      "selectedAfterPeer": "ER_012345abcdef_PPPPPPPPPPP"
+    },
+    {
+      "start": 321,
+      "end": 348,
+      "selectedAfterPeer": "from \"./qa-r01-012345abcdef"
+    }
+  ],
+  "intendedConsumer": "// R01_PEER_012345abcdef_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameRaced_012345abcdef } from \"./qa-r01-012345abcdef-definition\";\nexport const qRenameUse_012345abcdef = qRenameRaced_012345abcdef(41);\n",
+  "staleCounterfactualConsumer": "// R01_PEqRenameRaced_012345abcdefPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { qRenameCurrent_012345abcdef } qRenameRaced_012345abcdef-definition\";\nexport const qRenameUse_012345abcdef = qRenameCurrent_012345abcdef(41);\n",
+  "checks": {
+    "threeKnownSymbolOccurrences": true,
+    "oldRangesStillInBoundsAfterPrefix": true,
+    "atLeastOneOldRangeNoLongerSelectsSymbol": true,
+    "wrongRangesDifferFromIndependentIntent": true
+  }
+}

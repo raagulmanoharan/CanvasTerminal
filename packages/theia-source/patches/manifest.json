@@ -5,6 +5,19 @@
     {
       "package": "@theia/plugin-ext",
       "version": "1.77.0",
+      "path": "src/plugin/type-converters.ts",
+      "beforeSha256": "6424444520668630ee8825e14ae27b7c5bf9e05283cd61e907c9d9c177a3365c",
+      "afterSha256": "7530cfe9092543777d05f115119b7ddb96b6320a3cc7b3709ba101cea25bfbb2",
+      "replacements": [
+        {
+          "before": "export function fromTextEdit(edit: theia.TextEdit): model.TextEdit {\n    return {\n        text: edit.newText,\n        range: fromRange(edit.range)\n    };\n}",
+          "after": "export function fromTextEdit(edit: theia.TextEdit): model.TextEdit {\n    const result: model.TextEdit = {\n        text: edit.newText,\n        range: fromRange(edit.range)\n    };\n    const newEol = edit.newEol;\n    if (newEol !== undefined) {\n        if (newEol !== types.EndOfLine.LF && newEol !== types.EndOfLine.CRLF) throw new Error('Invalid TextEdit EOL');\n        // VS Code EndOfLine is 1/2; the native EndOfLineSequence is 0/1.\n        result.eol = newEol === types.EndOfLine.LF ? 0 : 1;\n    }\n    return result;\n}"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
       "path": "src/main/browser/main-context.ts",
       "beforeSha256": "06581062156e815c47ef268ef8fb09c5ba3065b6b6379e4561274fe89d478b9c",
       "afterSha256": "021c304ddda1fb2e46818b0ac57b511f2f5e6d907913b7cc636eb10857ab1300",
@@ -100,6 +113,19 @@
         {
           "before": "export class DocumentsExtImpl implements DocumentsExt {",
           "after": "import { applyDocumentPublication } from './document-publication.js';\n\nexport class DocumentsExtImpl implements DocumentsExt {\n    $acceptDocumentBatch(batch: any): void {\n        applyDocumentPublication(this, batch);\n    }"
+        }
+      ]
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/plugin/type-converters.js",
+      "beforeSha256": "897c65ac70e4d50f26af4f947f8c886088ef27f6866e836117eff5d9b51fc871",
+      "afterSha256": "8c6a10d76aeb59c86469edcb0d4b446ffe2194bf6698cc17e3ad25b0761daa54",
+      "replacements": [
+        {
+          "before": "export function fromTextEdit(edit) {\n    return {\n        text: edit.newText,\n        range: fromRange(edit.range)\n    };\n}",
+          "after": "export function fromTextEdit(edit) {\n    const result = {\n        text: edit.newText,\n        range: fromRange(edit.range)\n    };\n    const newEol = edit.newEol;\n    if (newEol !== undefined) {\n        if (newEol !== types.EndOfLine.LF && newEol !== types.EndOfLine.CRLF) throw new Error('Invalid TextEdit EOL');\n        // VS Code EndOfLine is 1/2; the native EndOfLineSequence is 0/1.\n        result.eol = newEol === types.EndOfLine.LF ? 0 : 1;\n    }\n    return result;\n}"
         }
       ]
     },

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 91,
+  "revision": 92,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T03:16:30.665685+00:00",
+    "updatedAt": "2026-11-28T03:21:25.533472+00:00",
     "releaseState": "not_ready",
     "summary": "Seven foundation and routing increments accepted. Native TypeScript rename exposed a real source-integrity defect; computation-time freshness repair is under design review. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
@@ -470,7 +470,8 @@
       "title": "Publish module tracker and repository checkpoints",
       "owner": "W",
       "contributors": [
-        "L"
+        "L",
+        "F"
       ],
       "dependsOn": [
         "CID-001"
@@ -487,13 +488,15 @@
         "All delivery cards belong to exactly one named module; module progress and blockers derive from the canonical board.",
         "The dashboard works under a nested repository site path and preserves its local read-only behavior, keyboard/mobile flows and refresh failures.",
         "A hosted tracker exposes the verified saved revision; GitHub remote commit IDs match the pushed main and work branches.",
-        "Process instructions require safe committed checkpoints, module updates and independent checks; no unaccepted IDE capability is represented as shipped."
+        "Process instructions require safe committed checkpoints, module updates and independent checks; no unaccepted IDE capability is represented as shipped.",
+        "Every sprint requires convincing recorded answers about collaboration value, UX versus Cursor or VS Code, and real multiplayer development. Missing or unconvincing answers stop advancement and are flagged to the user."
       ],
       "requiredChecks": [
         "tracker_module_coverage",
         "tracker_nested_path_browser",
         "tracker_hosted",
-        "repository_checkpoint"
+        "repository_checkpoint",
+        "value_gate_policy"
       ],
       "liveRequirements": [],
       "scope": [
@@ -506,13 +509,14 @@
         "docs/delivery-operating-system.md",
         "README.md",
         "AGENTS.md",
-        "package.json"
+        "package.json",
+        "docs/sprint-value-review.md"
       ],
       "blocked": null,
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete static module tracker/build and independent local/browser checks, publish a verified hosted view, then save the exact checkpoint and update the module summary."
+      "nextAction": "Finish module hosting and checkpointing, integrate the enforced sprint-value review policy and its negative controls, independently verify the exact candidate, then publish a verified saved tracker revision."
     },
     {
       "id": "ARCH-01",
@@ -2227,7 +2231,8 @@
         "owner": "L",
         "nextAction": "Complete unblocked local proofs; retain live boundaries as blocked.",
         "since": "2026-11-27"
-      }
+      },
+      "valueReview": null
     },
     {
       "id": "G1",
@@ -2245,7 +2250,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     },
     {
       "id": "G2",
@@ -2264,7 +2270,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     },
     {
       "id": "G3",
@@ -2283,7 +2290,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     },
     {
       "id": "G4",
@@ -2302,7 +2310,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     },
     {
       "id": "G5",
@@ -2320,7 +2329,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     },
     {
       "id": "G6",
@@ -2339,7 +2349,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     },
     {
       "id": "G7",
@@ -2359,7 +2370,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     },
     {
       "id": "G8",
@@ -2375,7 +2387,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     },
     {
       "id": "G9",
@@ -2392,7 +2405,8 @@
       ],
       "liveRequirements": [],
       "evidence": [],
-      "decision": null
+      "decision": null,
+      "valueReview": null
     }
   ],
   "risks": [
@@ -18074,6 +18088,12 @@
       "action": "native_failure_and_fix_design_reviewed",
       "cardId": "ARCH-02",
       "reason": "Retain independently confirmed S1 native failure, five design amendments and distinct after-evidence requirements. Root authorized bounded dormant API then native wiring implementation. No acceptance or architecture gate advances."
+    },
+    {
+      "at": "2026-11-28T03:21:25.533472+00:00",
+      "actor": "L",
+      "action": "mandatory_sprint_value_review_added",
+      "reason": "User explicitly requires every sprint review to prove collaboration usefulness, approachable UX versus Cursor/VS Code and true multiplayer work. All reviews begin unproven; no technical evidence is treated as a usability study. An unconvincing review must be flagged and stops affected advancement."
     }
   ]
 }

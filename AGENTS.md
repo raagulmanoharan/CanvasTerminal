@@ -26,6 +26,13 @@ This is a standalone multiplayer canvas IDE. Do not change Jarwiz or Folio.
 - Give progress updates by module: completed change, checks observed, current blocker, and next step. Include the repository/tracker link at meaningful checkpoints. Hosted tracker publication must be verified before calling its URL live.
 - Only the lead publishes remote branches or deploys the tracker. Builders report their local commit and check results to the lead.
 
+## Sprint value review
+- At every sprint review, answer with recorded evidence: Will this be a truly helpful collaboration tool? Is its UX easy enough for people to choose it over Cursor or VS Code? Does it truly enable multiplayer development?
+- Technical checks alone cannot answer these questions. Do not invent user observations, comparisons, adoption, or usability results; keep unproven claims explicit.
+- A sprint gate may pass only when all three answers are convincing for that exact revision and linked to review evidence.
+- If any answer is unconvincing or unproven at the review, flag it to the user and pause the affected build and next sprint. Preserve the work and prepare the evidence/revised plan; do not quietly proceed or treat elapsed time as approval.
+- A pending future review does not prevent necessary work within the current unreviewed sprint. No sprint is complete until its value review and engineering checks both pass.
+
 ## Product boundaries
 - Reuse Theia as the IDE foundation and native provider harnesses for agents.
 - Source revision, execution revision, context revision, and provider session identity are distinct.

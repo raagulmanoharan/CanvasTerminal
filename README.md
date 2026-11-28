@@ -8,6 +8,8 @@ The first milestone is an evidence-backed architecture foundation. Production fe
 
 The implementation plan contains 54 delivery cards, 10 sprint gates, and 8 architectural risks. `delivery/board.json` is authoritative. Source inspection added a bounded source-v2 contract amendment before collaborative editing. No prior project's implementation or test evidence is inherited.
 
+Project checkpoints are saved to [CanvasTerminal](https://github.com/raagulmanoharan/CanvasTerminal). Accepted foundations and the canonical delivery record live on `main`. The collaborative editor implementation is saved on [work/theia-collaboration](https://github.com/raagulmanoharan/CanvasTerminal/tree/work/theia-collaboration), and the frozen runtime candidate is saved on [work/source-collaboration](https://github.com/raagulmanoharan/CanvasTerminal/tree/work/source-collaboration). Their verification states remain explicit in the kanban.
+
 ## Run the delivery board
 
 Use Node 24.22.1, then:

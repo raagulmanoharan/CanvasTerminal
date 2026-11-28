@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 89,
+  "revision": 90,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T03:04:22.721260+00:00",
+    "updatedAt": "2026-11-28T03:15:16.565252+00:00",
     "releaseState": "not_ready",
     "summary": "Seven foundation and routing increments accepted. Native TypeScript rename exposed a real source-integrity defect; computation-time freshness repair is under design review. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
@@ -463,6 +463,56 @@
       },
       "integratedCommit": "50805979a8d4990c4ff0bb773a8018944769b3c3",
       "nextAction": "Accepted type/spec prerequisite. ARCH-03/04 runtime implementation and real patch concurrency remain gated on their separate prerequisites."
+    },
+    {
+      "id": "CID-007",
+      "sprint": "S0",
+      "title": "Publish module tracker and repository checkpoints",
+      "owner": "W",
+      "contributors": [
+        "L"
+      ],
+      "dependsOn": [
+        "CID-001"
+      ],
+      "status": "building",
+      "reviewer": "V",
+      "verifier": "Q",
+      "gateStatus": "not_run",
+      "evidence": [],
+      "type": "foundation",
+      "description": "Save bounded module increments to CanvasTerminal and publish the existing read-only kanban with an exact module inventory and saved revision attribution.",
+      "priority": "P0",
+      "acceptanceCriteria": [
+        "All delivery cards belong to exactly one named module; module progress and blockers derive from the canonical board.",
+        "The dashboard works under a nested repository site path and preserves its local read-only behavior, keyboard/mobile flows and refresh failures.",
+        "A hosted tracker exposes the verified saved revision; GitHub remote commit IDs match the pushed main and work branches.",
+        "Process instructions require safe committed checkpoints, module updates and independent checks; no unaccepted IDE capability is represented as shipped."
+      ],
+      "requiredChecks": [
+        "tracker_module_coverage",
+        "tracker_nested_path_browser",
+        "tracker_hosted",
+        "repository_checkpoint"
+      ],
+      "liveRequirements": [],
+      "scope": [
+        "apps/delivery/",
+        "delivery/modules.json",
+        "scripts/",
+        "tests/",
+        ".github/workflows/",
+        "docs/PROGRESS.md",
+        "docs/delivery-operating-system.md",
+        "README.md",
+        "AGENTS.md",
+        "package.json"
+      ],
+      "blocked": null,
+      "review": null,
+      "verification": null,
+      "integratedCommit": null,
+      "nextAction": "Complete static module tracker/build and independent local/browser checks, publish a verified hosted view, then save the exact checkpoint and update the module summary."
     },
     {
       "id": "ARCH-01",
@@ -17886,6 +17936,13 @@
       "fromState": "verification",
       "to": "building",
       "reason": "Record genuine unsafe native rename as S1 BUG-061 and preserve the complete one-attempt failure before cleanup. Add explicit final-candidate regression requirement without replacing17/9/2. No downstream implementation or gate advances."
+    },
+    {
+      "at": "2026-11-28T03:15:16.565252+00:00",
+      "actor": "L",
+      "action": "tracker_publication_assigned",
+      "cardId": "CID-007",
+      "reason": "User explicitly requested repository saving as part of the process, periodic module updates and a live kanban. Add the independent delivery-tooling increment; architecture/native integrity prerequisites remain intact."
     }
   ]
 }

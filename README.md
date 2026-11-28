@@ -6,7 +6,7 @@ The first milestone is an evidence-backed architecture foundation. Production fe
 
 ## Delivery
 
-The implementation plan contains 53 delivery cards, 10 sprint gates, and 8 architectural risks. `delivery/board.json` is authoritative. Source inspection added a bounded source-v2 contract amendment before collaborative editing. No prior project's implementation or test evidence is inherited.
+The implementation plan contains 54 delivery cards, 10 sprint gates, and 8 architectural risks. `delivery/board.json` is authoritative. Source inspection added a bounded source-v2 contract amendment before collaborative editing. No prior project's implementation or test evidence is inherited.
 
 ## Run the delivery board
 

@@ -26,7 +26,7 @@ const contains=(board,pattern)=>assert.ok(validateBoard(board).some(e=>pattern.t
 
 test('canonical board has complete references and an honest initial release state',async()=>{
  const b=JSON.parse(await readFile(new URL('../delivery/board.json',import.meta.url),'utf8'));
- assert.deepEqual(validateBoard(b),[]); assert.equal(b.cards.length,53); assert.equal(b.gates.length,10);
+ assert.deepEqual(validateBoard(b),[]); assert.equal(b.cards.length,54); assert.equal(b.gates.length,10);
  assert.equal(b.metadata.releaseState,'not_ready');
 });
 test('valid independently reviewed integrated increment is accepted',()=>assert.deepEqual(validateBoard(completed()),[]));

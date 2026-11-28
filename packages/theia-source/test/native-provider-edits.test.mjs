@@ -89,7 +89,7 @@ function fixture() {
     subscriptions: () => subscriptions,
     advance(id, content = true) {
       const file = { ...session.files.get(id), version: session.files.get(id).version + 1 }; session.files = new Map(session.files); session.files.set(id, file); doc.getMap('manifest').set(id, file);
-      if (content) { getFileText(doc, id).insert(0, 'PEER\n'); bindings.get(id).model.textEditorModel.version++; events.get(id).fire({}); }
+      if (content) { getFileText(doc, id).insert(0, 'PEER-PREFIX\n'); bindings.get(id).model.textEditorModel.version++; events.get(id).fire({}); }
       trace.push({ kind: 'peer', fileId: id });
     },
     close() { for (const event of events.values()) event.dispose(); doc.destroy(); },
@@ -116,6 +116,21 @@ test('native multi-file guard survives actual conversion and held source admissi
     assert.equal(f.controls.inspect().entries.find(entry => entry.id === id).state, 'reached');
     f.advance('b'); f.controls.release(id);
     await assert.rejects(pending, error => error.code === 'stale_source'); assert.deepEqual(f.effects, []);
+  } finally { f.close(); }
+});
+test('native provider runs after an own optimistic edit is confirmed without losing its bytes', async () => {
+  const f = fixture(); let providerText;
+  try {
+    getFileText(f.session.doc, 'a').insert(0, 'LOCAL\n'); f.model.version = 8;
+    f.session.pending.push({ fileIds: ['a'], request: { operations: [] } });
+    f.session.flush = async () => { if (f.session.pending.length) { f.advance('a', false); f.session.pending = []; } };
+    const result = await f.rename({ provideRenameEdits() {
+      providerText = getFileText(f.session.doc, 'a').toString();
+      const edit = text('a.ts'); edit.textEdit.range = new Range(2, 1, 2, 7); return { edits: [edit] };
+    } });
+    assert.equal(providerText, 'LOCAL\nbefore\n'); assert.equal(f.trace.find(event => event.kind === 'basis').a, 2);
+    await f.service.apply(result, { code: 'undoredo.rename' });
+    assert.deepEqual(f.effects[0].preconditions, [{ fileId: 'a', expectedVersion: 2 }]); assert.equal(f.effects[0].texts.a, 'LOCAL\nAFTER\n');
   } finally { f.close(); }
 });
 test('native eager code-action captures before compute and stops attached command with a visible rejection', async () => {
@@ -148,6 +163,25 @@ test('native same-candidate lazy resolution accepts unrelated changes and execut
     assert.deepEqual(f.commands, [['after.success', 'held']]); assert.deepEqual(f.messages, []);
   } finally { set?.dispose(); f.close(); }
 });
+test('native stale lazy initiating state rejects before provider or attached command under None', async () => {
+  const f = fixture(); let set, calls = 0;
+  try {
+    set = await f.actions({ provideCodeActions: () => ({ actions: [{ title: 'Lazy stale initiator', command: { id: 'must.not.run' } }], dispose() {} }), resolveCodeAction() { calls++; return { edit: { edits: [text('b.ts')] } }; } });
+    f.advance('a');
+    await assert.rejects(f.apply(set.validActions[0]), error => error.code === 'stale_source');
+    assert.equal(calls, 0); assert.deepEqual(f.commands, []); assert.deepEqual(f.effects, []); assert.equal(f.messages.length, 1);
+  } finally { set?.dispose(); f.close(); }
+});
+test('native reused candidate/cache/edit cannot turn a held action into a newer operation', async () => {
+  const f = fixture(), original = { title: 'Old action', cacheId: 1 }; let first, second;
+  try {
+    const provider = { provideCodeActions: () => ({ actions: [original], dispose() {} }), resolveCodeAction: candidate => ({ ...candidate, edit: { edits: [text('b.ts')] } }) };
+    first = await f.actions(provider); original.title = 'New action'; original.cacheId = 2; original.edit = { edits: [text('b.ts')] };
+    second = await f.actions(provider);
+    await assert.rejects(f.apply(first.validActions[0]), error => error.code === 'stale_source'); assert.deepEqual(f.effects, []);
+    await f.apply(second.validActions[0]); assert.equal(f.effects.length, 1);
+  } finally { first?.dispose(); second?.dispose(); f.close(); }
+});
 test('native discovery cancellation during setup never invokes provider and releases subscriptions', async () => {
   const f = fixture(), flush = deferred(), started = deferred(); let calls = 0, set;
   try {
@@ -156,6 +190,23 @@ test('native discovery cancellation during setup never invokes provider and rele
     await started.promise; f.advance('a'); flush.resolve(); set = await pending;
     assert.equal(calls, 0); assert.equal(set.validActions.length, 0); assert.equal(f.subscriptions(), 0);
   } finally { set?.dispose(); f.close(); }
+});
+test('native discovery parent-token cancellation during stable setup skips provider work', async () => {
+  const f = fixture(), flush = deferred(), started = deferred(), parent = new CancellationTokenSource(); let calls = 0, set;
+  try {
+    f.session.flush = async () => { started.resolve(); await flush.promise; };
+    const pending = f.actions({ provideCodeActions() { calls++; return { actions: [], dispose() {} }; } }, parent.token);
+    await started.promise; parent.cancel(); flush.resolve(); set = await pending;
+    assert.equal(calls, 0); assert.equal(set.validActions.length, 0); assert.equal(f.subscriptions(), 0);
+  } finally { set?.dispose(); parent.dispose(); f.close(); }
+});
+test('ordinary noncanonical native provider and fallback keep original result identity', async () => {
+  const f = fixture(), result = { edits: [{ resource: URI.file('/tmp/external.ts'), textEdit: text('a.ts').textEdit }] };
+  try {
+    delete f.model.canvasSourceAdapter; f.model.uri = URI.file('/tmp/query.ts');
+    assert.equal(await f.rename({ provideRenameEdits: () => result }), result);
+    assert.deepEqual(f.service.apply(result, { code: 'undoredo.rename' }), { fallback: true }); assert.deepEqual(f.effects, []);
+  } finally { f.close(); }
 });
 test('native unregistered or concatenated provider results reject, ordinary public input remains supported', async () => {
   const f = fixture();

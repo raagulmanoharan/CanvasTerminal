@@ -43,7 +43,7 @@ function fixture() {
   function advance(id, changes = {}, content = true) {
     const file = { ...session.files.get(id), version: session.files.get(id).version + 1, ...changes };
     session.files = new Map(session.files); session.files.set(id, file); doc.getMap('manifest').set(id, file);
-    if (content) { getFileText(doc, id).insert(0, 'PEER\n'); bindings.get(id).model.textEditorModel.version++; }
+    if (content) { getFileText(doc, id).insert(0, 'PEER-PREFIX\n'); bindings.get(id).model.textEditorModel.version++; }
   }
   return { session, adapter, guard, bindings, effects, doc, advance,
     begin: () => guard.begin(bindings.get('a')),
@@ -59,7 +59,7 @@ test('compute capture protects the second affected file without an initiating mo
     f.advance('b');
     await assert.rejects(f.adapter.apply(input), error => error.code === 'stale_source');
     assert.equal(f.bindings.get('a').model.textEditorModel.version, initiatingVersion); assert.deepEqual(f.effects, []);
-    assert.equal(getFileText(f.doc, 'b').toString(), 'PEER\nbefore\n');
+    assert.equal(getFileText(f.doc, 'b').toString(), 'PEER-PREFIX\nbefore\n');
     const fresh = await f.wrap([text('a.ts')]);
     assert.equal((await f.adapter.apply(fresh)).isApplied, true);
     assert.deepEqual(f.effects[0].preconditions, [{ fileId: 'a', expectedVersion: 1 }]);
@@ -70,20 +70,23 @@ test('unrelated committed changes after compute are accepted with affected-only 
   try {
     const input = await f.wrap(); f.advance('c'); await f.adapter.apply(input);
     assert.deepEqual(f.effects[0].preconditions, [{ fileId: 'a', expectedVersion: 1 }, { fileId: 'b', expectedVersion: 1 }]);
-    assert.equal(f.effects[0].texts.c, 'PEER\nbefore\n');
+    assert.equal(f.effects[0].texts.c, 'PEER-PREFIX\nbefore\n');
   } finally { f.close(); }
 });
 test('own optimistic text is flushed before capture without resampling the native model', async () => {
   const f = fixture();
   try {
     f.session.pending.push({ fileIds: ['a'], request: { operations: [] } });
+    getFileText(f.doc, 'a').insert(0, 'LOCAL\n');
     f.bindings.get('a').model.textEditorModel.version = 8;
     f.session.flush = async () => { f.advance('a', {}, false); f.session.pending = []; };
     const capture = await f.begin();
     assert.equal(capture.files.get('a').version, 2); assert.equal(capture.modelVersion, 8);
     f.session.flush = async () => {};
-    await f.adapter.apply(f.guard.wrapWorkspaceEdit(capture, { edits: [text('a.ts')] }));
+    const edit = text('a.ts'); edit.textEdit.range.startLineNumber = 2; edit.textEdit.range.endLineNumber = 2;
+    await f.adapter.apply(f.guard.wrapWorkspaceEdit(capture, { edits: [edit] }));
     assert.equal(f.effects[0].preconditions[0].expectedVersion, 2);
+    assert.equal(f.effects[0].texts.a, 'LOCAL\nAFTER\n');
   } finally { f.close(); }
 });
 for (const change of ['model', 'publication-map', 'pending']) test(`provider setup rejects ${change} changes before computation`, async () => {
@@ -176,6 +179,37 @@ test('late stale contents rejects before first upload or semantic append', async
     const pending = f.adapter.apply(input); await new Promise(resolve => setImmediate(resolve));
     f.advance('b'); content.resolve(new Uint8Array());
     await assert.rejects(pending, error => error.code === 'stale_source'); assert.deepEqual(f.effects, []);
+  } finally { f.close(); }
+});
+for (const change of ['delete', 'replace-id', 'rename', 'destination']) test(`captured endpoint ${change} rejects before effects`, async () => {
+  const f = fixture();
+  try {
+    const input = await f.wrap(change === 'destination' ? [{ newResource: uri('new.ts') }] : [{ oldResource: uri('b.ts') }]);
+    if (change === 'rename') f.advance('b', { path: 'moved.ts' }, false);
+    else {
+      const next = new Map(f.session.files);
+      if (change === 'destination') next.set('new', { ...next.get('b'), id: 'new', path: 'new.ts' });
+      else { const old = next.get('b'); next.delete('b'); if (change === 'replace-id') next.set('replacement', { ...old, id: 'replacement' }); }
+      f.session.files = next;
+    }
+    await assert.rejects(f.adapter.apply(input), error => error.code === 'stale_source'); assert.deepEqual(f.effects, []);
+  } finally { f.close(); }
+});
+test('a peer change during blob upload prevents the later semantic append', async () => {
+  const f = fixture();
+  try {
+    const input = await f.wrap([text('b.ts'), { newResource: uri('new.ts') }]);
+    f.session.upload = async () => { f.effects.push({ kind: 'upload' }); f.advance('b'); return 'a'.repeat(64); };
+    await assert.rejects(f.adapter.apply(input), error => error.code === 'stale_source');
+    assert.deepEqual(f.effects, [{ kind: 'upload' }]);
+  } finally { f.close(); }
+});
+test('the formatter expected source version still rejects before a compound upload', async () => {
+  const f = fixture();
+  try {
+    f.advance('a', {}, false);
+    await assert.rejects(f.adapter.apply({ edits: [text('a.ts'), { newResource: uri('new.ts') }] }, {}, new Map([['a', 1]])), error => error.code === 'stale_source');
+    assert.deepEqual(f.effects, []);
   } finally { f.close(); }
 });
 test('guarded EOL nested-flush staleness preserves undo and redo', async () => {

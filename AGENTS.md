@@ -18,6 +18,14 @@ This is a standalone multiplayer canvas IDE. Do not change Jarwiz or Folio.
 - Do not merge other branches, edit delivery status, deploy, publish, or message outside the team.
 - Do not include secrets, raw environment dumps, or private customer data in evidence.
 
+## Save and report progress
+- Save project checkpoints to `https://github.com/raagulmanoharan/CanvasTerminal`.
+- After each bounded module increment and before a handoff, commit its source and safe evidence. The lead pushes the committed checkpoint and verifies the remote commit IDs. Never force-push or publish uncommitted private runtime files.
+- Keep accepted work and the canonical delivery record on `main`. Save unaccepted implementation and integration candidates on their separate `work/*` remote branches; a saved branch is not an acceptance decision.
+- The lead updates `delivery/board.json`, regenerates `docs/PROGRESS.md` when module status changes, and validates the record before pushing. Preserve all failures and blocked live tests.
+- Give progress updates by module: completed change, checks observed, current blocker, and next step. Include the repository/tracker link at meaningful checkpoints. Hosted tracker publication must be verified before calling its URL live.
+- Only the lead publishes remote branches or deploys the tracker. Builders report their local commit and check results to the lead.
+
 ## Product boundaries
 - Reuse Theia as the IDE foundation and native provider harnesses for agents.
 - Source revision, execution revision, context revision, and provider session identity are distinct.

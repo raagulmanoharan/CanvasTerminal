@@ -1,0 +1,164 @@
+{
+  "count": 10,
+  "helper": 6,
+  "native": 4,
+  "controls": [
+    {
+      "id": "Q61-NC1",
+      "targetCase": "Q61-D01",
+      "group": "helper",
+      "actualExitCode": 1,
+      "classification": "operational stale/owner/conversion rejection assertion",
+      "failureMessage": "Missing expected rejection (isStale).",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "inputs.json",
+        "source/packages/theia-source/src/browser/provider-edits.js"
+      ],
+      "exactDerivedSlices": []
+    },
+    {
+      "id": "Q61-NC2",
+      "targetCase": "Q61-D01",
+      "group": "helper",
+      "actualExitCode": 1,
+      "classification": "operational stale/owner/conversion rejection assertion",
+      "failureMessage": "Missing expected rejection (isStale).",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "inputs.json",
+        "source/packages/theia-source/src/browser/provider-edits.js"
+      ],
+      "exactDerivedSlices": []
+    },
+    {
+      "id": "Q61-NC3",
+      "targetCase": "Q61-D03-before-resolve",
+      "group": "helper",
+      "actualExitCode": 1,
+      "classification": "operational stale/owner/conversion rejection assertion",
+      "failureMessage": "Missing expected rejection (isStale).",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "inputs.json",
+        "source/packages/theia-source/src/browser/provider-edits.js"
+      ],
+      "exactDerivedSlices": []
+    },
+    {
+      "id": "Q61-NC4",
+      "targetCase": "Q61-D08",
+      "group": "helper",
+      "actualExitCode": 1,
+      "classification": "operational stale/owner/conversion rejection assertion",
+      "failureMessage": "Missing expected rejection (isStale).",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "inputs.json",
+        "source/packages/theia-source/src/browser/provider-edits.js"
+      ],
+      "exactDerivedSlices": []
+    },
+    {
+      "id": "Q61-NC5",
+      "targetCase": "Q61-D11",
+      "group": "helper",
+      "actualExitCode": 1,
+      "classification": "operational stale/owner/conversion rejection assertion",
+      "failureMessage": "Missing expected rejection (isStale).",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "inputs.json",
+        "source/packages/theia-source/src/browser/provider-edits.js"
+      ],
+      "exactDerivedSlices": []
+    },
+    {
+      "id": "Q61-NC6",
+      "targetCase": "Q61-D09",
+      "group": "helper",
+      "actualExitCode": 1,
+      "classification": "selected command container mutation assertion",
+      "failureMessage": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "inputs.json",
+        "source/packages/theia-source/src/browser/provider-edits.js"
+      ],
+      "exactDerivedSlices": []
+    },
+    {
+      "id": "Q61-NC-NATIVE-RENAME-LATE",
+      "targetCase": "Q61-N00",
+      "group": "native",
+      "actualExitCode": 1,
+      "classification": "provider/capture temporal assertion",
+      "failureMessage": "Actual native capture must precede held provider invocation and peer mutation",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "RenameSkeleton.slice.js",
+        "inputs.json",
+        "source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js"
+      ],
+      "exactDerivedSlices": [
+        "RenameSkeleton.slice.js"
+      ]
+    },
+    {
+      "id": "Q61-NC-NATIVE-EAGER-LATE",
+      "targetCase": "Q61-N02",
+      "group": "native",
+      "actualExitCode": 1,
+      "classification": "provider/capture temporal assertion",
+      "failureMessage": "Actual native capture must precede held provider invocation and peer mutation",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "getCodeActions.slice.js",
+        "inputs.json",
+        "source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeAction.js"
+      ],
+      "exactDerivedSlices": [
+        "getCodeActions.slice.js",
+        "applyCodeAction.slice.js"
+      ]
+    },
+    {
+      "id": "Q61-NC-LAZY-DISCOVERY",
+      "targetCase": "Q61-N04-before-resolve",
+      "group": "native",
+      "actualExitCode": 1,
+      "classification": "operational stale/owner/conversion rejection assertion",
+      "failureMessage": "Missing expected rejection (stale).",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "inputs.json",
+        "source/packages/theia-source/src/browser/provider-edits.js"
+      ],
+      "exactDerivedSlices": []
+    },
+    {
+      "id": "Q61-NC-OWNER-REUSE",
+      "targetCase": "Q61-N08",
+      "group": "native",
+      "actualExitCode": 1,
+      "classification": "operational stale/owner/conversion rejection assertion",
+      "failureMessage": "Missing expected rejection (stale).",
+      "assertionsAndHarnessUnchanged": true,
+      "onlyDeclaredSubjectMetadataAndDerivedSlicesDiffer": true,
+      "differences": [
+        "inputs.json",
+        "source/packages/theia-source/src/browser/provider-edits.js"
+      ],
+      "exactDerivedSlices": []
+    }
+  ]
+}

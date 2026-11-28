@@ -1,0 +1,167 @@
+
+> canvas-ide@0.1.0 check
+> npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build
+
+
+> canvas-ide@0.1.0 board:validate
+> node scripts/board.mjs validate
+
+Board valid: 54 cards, 10 gates. Evidence digests verified. This is delivery-policy validation, not product acceptance.
+
+> canvas-ide@0.1.0 eval:catalog
+> node evals/validate-catalog.mjs
+
+{
+  "valid": true,
+  "scope": "catalog_structure_only",
+  "scenarioCount": 38,
+  "productScenariosVerified": [],
+  "errors": []
+}
+
+> canvas-ide@0.1.0 typecheck:contracts
+> tsc -p packages/contracts/tsconfig.json
+
+
+> canvas-ide@0.1.0 test
+> node --test --test-isolation=none tests/*.test.mjs tests/contracts/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs scripts/proofs/*.test.mjs
+
+✔ serves the configured board unchanged with no-store and defensive headers (95.657189ms)
+✔ only allowlisted static assets are served; traversal cannot reveal repository files (12.357819ms)
+✔ mutation methods are rejected and leave canonical bytes unchanged (4.733642ms)
+✔ module data is fixed, read-only and unavailable on malformed source (5.001737ms)
+✔ missing or malformed board returns an unavailable state without path disclosure (4.904149ms)
+✔ server options require valid ports and an explicit board path (0.35121ms)
+✔ versioned catalog covers all 8 architecture and 30 platform definitions without execution claims (1.754501ms)
+✔ missing and duplicate scenarios are rejected (3.169919ms)
+✔ definitions cannot masquerade as passed execution evidence (5.556424ms)
+✔ negative controls and independent evidence requirements cannot be removed (3.998661ms)
+✔ live runtime and provider requirements cannot silently disappear (4.053444ms)
+✔ malformed catalog data is rejected without throwing (6.971663ms)
+✔ known-good reference passes the independent fixture oracle (51.441678ms)
+✔ task baseline preserves JSON but is correctly rejected for absent CSV behavior (1.531293ms)
+✔ oracle rejects a candidate that bypasses export authorization (1.055665ms)
+✔ oracle rejects a candidate that ignores filters (50.929784ms)
+✔ oracle rejects malformed escaping (92.641602ms)
+✔ oracle rejects eager buffering even when returned CSV bytes are otherwise correct (55.544887ms)
+✔ valid quoted header fields remain acceptable under the task contract (155.564686ms)
+✔ valid streaming can split the header across chunks before reading records (61.405902ms)
+✔ oracle rejects imposing read permission on a user authorized to export (40.033742ms)
+✔ oracle rejects consuming records between partial header chunks (64.649552ms)
+✔ independent parser accepts quoted newlines and rejects ambiguous malformed CSV (0.35724ms)
+✔ health is available without authentication (0.110087ms)
+✔ listing requires authentication and read permission (0.05983ms)
+✔ listing retains filtering, ordering, and pagination (0.159722ms)
+✔ query validation and unknown routes return explicit errors (0.088364ms)
+✔ a signal-terminated build tool cannot become success, and its output is flushed (6.752161ms)
+✔ spawn failure is non-success and an ordinary success retains its exit code (6.671329ms)
+✔ refuses a renamed recorded ID when another object occupies its fixed name (0.805737ms)
+✔ refuses a renamed recorded ID even when the fixed name is absent (0.29811ms)
+✔ recovers an exact owned fixed-name object after its state entry was lost (0.252512ms)
+✔ accepts an unchanged exact name, ID and ownership tuple (0.163517ms)
+✔ recognizes a removed object only when both fixed name and recorded ID are absent (0.169155ms)
+✔ refuses replacement objects and foreign labels without persisting state (0.544633ms)
+✔ a request cannot inherit a workspace from current browser focus (0.22524ms)
+✔ cross-workspace context can retain provenance within a room without retargeting execution (0.091839ms)
+✔ viewer access never grants execution, mutation or approval; editor cannot manage secrets (0.142325ms)
+✔ logical paths reject traversal, platform ambiguity, control characters and Git internals (0.520316ms)
+✔ run completion or unknown outcome cannot trigger automatic re-execution (0.114814ms)
+✔ Pages build and deploy are main-only, with write credentials confined to deploy (0.556591ms)
+✔ BUG-062 original manual-dispatch and inherited-write configuration is rejected (0.222506ms)
+✔ canonical board has complete references and an honest initial release state (9.616729ms)
+✔ valid independently reviewed integrated increment is accepted (0.249317ms)
+✔ does not mutate the source board when transitioning (0.33748ms)
+✔ rejects stale concurrent board updates (0.095424ms)
+✔ only the lead can change canonical delivery state (0.064057ms)
+✔ cannot skip review and verification (0.076856ms)
+✔ unverified prerequisites block dependent work (0.133371ms)
+✔ reports missing references (0.070597ms)
+✔ unbounded assignments cannot become active work (0.055354ms)
+✔ reports dependency cycles (0.094723ms)
+✔ rejects self review and verification (0.085169ms)
+✔ rejects completion without review and verifier evidence (0.109696ms)
+✔ cannot attach another cards evidence (0.159131ms)
+✔ requires exact integrated-revision acceptance evidence (0.255666ms)
+✔ different reviewed and verified revisions invalidate approval (0.083927ms)
+✔ dirty source cannot qualify as committed evidence (0.086861ms)
+✔ mocked provider cannot satisfy a live boundary (0.09914ms)
+✔ failed acceptance cannot be retried away in evidence (0.095705ms)
+✔ blocked state preserves the workflow position and requires a next action (0.113321ms)
+✔ work-in-progress limits are enforced (0.057517ms)
+✔ an open critical defect stops new implementation (0.096475ms)
+✔ a gate cannot pass merely because it has a label (0.281145ms)
+✔ rejects unsafe evidence artifact paths (0.148754ms)
+✔ evidence artifacts are checked for existence, corruption and symlink escape (3.281337ms)
+✔ invalid top-level data gives useful errors instead of crashing (0.075314ms)
+✔ status summary distinguishes blocked cards from completed ones (0.134153ms)
+✔ eleven explicit modules cover every canonical card exactly once (0.335807ms)
+✔ missing, duplicate and unknown card IDs cannot produce a module summary (0.305812ms)
+✔ module state separates backlog, prerequisites, explicit blockers and acceptance defects (10.675378ms)
+✔ progress report derives counts, current blocker and next action from its inputs (2.536722ms)
+✔ static publication has a strict file allowlist and byte-bound commit attribution (58.847736ms)
+✔ invalid module coverage fails before replacing an existing publication (9.008279ms)
+✔ BUG-002: any discarded bytes are reported, including a chunk crossing the limit (0.343028ms)
+✔ BUG-009: output directory symlinks cannot redirect evidence outside the repository (1.640859ms)
+✔ positive control: a consistent reviewed, verified, integrated increment remains valid (0.243749ms)
+✔ BUG-002: passed evidence cannot contain a nonzero exit code (0.164909ms)
+✔ BUG-002: truncated output cannot qualify as complete passing evidence (0.150798ms)
+✔ BUG-003: an unclassified same-revision failure cannot be retried away (0.147042ms)
+✔ BUG-003: omitting a known failed record from attachments cannot hide it (0.081223ms)
+✔ BUG-004: mock acceptance plus an unrelated live heartbeat does not satisfy live acceptance (0.134483ms)
+✔ BUG-005: arbitrary unreviewed integrated source cannot reuse approvals from another revision (0.146722ms)
+✔ BUG-006: critical bug closure requires registered independent verification tied to fix evidence (0.13892ms)
+✔ BUG-007: omitted or empty gate checks cannot pass vacuously (0.287094ms)
+✔ BUG-003: a failed run remains visible after independent classified verification (0.143227ms)
+✔ BUG-006: fix-matching independent bug verification is accepted, stale proof is not (0.142295ms)
+✔ a duplicate bug cannot discard severity or its blocked dependency (0.089004ms)
+✔ sprint value policy: technical checks alone cannot advance the next sprint (0.559575ms)
+✔ sprint value policy: three recorded convincing reports permit normal progression (0.213002ms)
+✔ sprint value policy: a usable local review is permitted (0.115184ms)
+✔ sprint value policy: a usable live review is permitted (0.071789ms)
+✔ sprint value policy: a usable inspection review is permitted (0.146641ms)
+✔ sprint value policy rejects stop decision (0.161264ms)
+✔ sprint value policy rejects missing review (0.109255ms)
+✔ sprint value policy rejects unproven collaboration (0.111899ms)
+✔ sprint value policy rejects unconvincing UX (0.276207ms)
+✔ sprint value policy rejects missing multiplayer answer (0.2051ms)
+✔ sprint value policy rejects empty reason (0.121013ms)
+✔ sprint value policy rejects missing evidence references (0.10602ms)
+✔ sprint value policy rejects malformed evidence references (0.103907ms)
+✔ sprint value policy rejects different registered decision actor (0.113251ms)
+✔ sprint value policy rejects unregistered decision actor (0.237218ms)
+✔ sprint value policy rejects stale review decision commit (0.176707ms)
+✔ sprint value policy rejects missing review decision commit (0.121233ms)
+✔ sprint value policy rejects missing sprint identity (0.124348ms)
+✔ sprint value policy rejects missing report (0.138469ms)
+✔ sprint value policy rejects report attached to another gate (0.119501ms)
+✔ sprint value policy rejects report omitted from gate attachments (0.163217ms)
+✔ sprint value policy rejects non-review report (0.212441ms)
+✔ sprint value policy rejects mock report (0.273343ms)
+✔ sprint value policy rejects stale report (0.151579ms)
+✔ sprint value policy rejects report for another sprint (0.23201ms)
+✔ sprint value policy rejects technical report without value review check (0.126912ms)
+✔ sprint value policy rejects failed report (0.120862ms)
+✔ sprint value policy rejects blocked report (0.148704ms)
+✔ sprint value policy rejects unrun report (0.103066ms)
+✔ sprint value policy rejects dirty report (0.095654ms)
+✔ sprint value policy rejects nonzero exit (0.093301ms)
+✔ sprint value policy rejects signalled report (0.090006ms)
+✔ sprint value policy rejects truncated report (0.091668ms)
+✔ sprint value policy: a valid report cannot hide another referenced mock report (0.128474ms)
+✔ sprint value policy: one unproven answer leaves the prerequisite chain closed for every later sprint (1.220464ms)
+✔ sprint value policy: a pending future review permits necessary work within the current sprint (0.187213ms)
+✔ sprint value policy: pending S0 review permits necessary architecture repair (0.104949ms)
+✔ sprint value policy: referenced report files use the existing artifact verifier (2.897318ms)
+ℹ tests 126
+ℹ suites 0
+ℹ pass 126
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 970.607495
+
+> canvas-ide@0.1.0 build
+> node scripts/build.mjs
+
+Delivery UI built in dist/delivery. This is the delivery dashboard, not the IDE product build.

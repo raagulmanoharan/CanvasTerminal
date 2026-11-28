@@ -1,0 +1,11 @@
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -108,7 +108,7 @@
+   bindCodeAction(item, capture) {
+     const original = item.action;
+     const previous = this.actionOwners.get(original);
+-    if (previous && previous.capture !== capture) previous.active = false;
++    if (false) previous.active = false;
+     const owner = previous?.capture === capture ? previous : {
+       active: true, capture, view: actionView(original), nonEditView: actionView(original, false), rawEdit: original.edit,
+     };

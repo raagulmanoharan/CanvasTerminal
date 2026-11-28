@@ -1,0 +1,11 @@
+--- /tmp/canvas-arch02-independent-BUG060.mjs
++++ /tmp/canvas-arch02-independent-core-f9866e9.mjs
+@@ -31,7 +31,7 @@
+ };
+ const usage = {
+   scenario: 'ARCH-02', executionStatus: 'not_run', preparedCoreGroups: prepared, remainingGroups: pending,
+-  invocation: 'node /tmp/canvas-arch02-independent.mjs --execute --stage core --variant none --repo PATH --runtime /tmp/EXACT_ARCHIVED_CODEC_WITH_LOCKED_DEPS --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
++  invocation: 'node /tmp/canvas-arch02-independent-core-f9866e9.mjs --execute --stage core --variant none --repo PATH --runtime /tmp/EXACT_ARCHIVED_CODEC_WITH_LOCKED_DEPS --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
+   variantOracles,
+   groupSelection:'Optional --groups A02-02,A02-03 selects named candidate groups plus mandatory A02-00/A02-01; every omitted group stays unverified. Mutants always use their fixed behavioral target.',
+   mandatoryHandoff: 'Exact clean commit, successful source/Theia/gateway image build manifest, fresh exclusively handed-off run and private state. Preparation grants no runtime handoff.',

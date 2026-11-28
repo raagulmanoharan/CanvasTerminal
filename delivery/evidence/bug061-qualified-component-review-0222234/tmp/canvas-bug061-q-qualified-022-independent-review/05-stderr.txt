@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/tmp/canvas-bug061-q-qualified-022-independent-review/check-results.py", line 71, in <module>
+    assert (d/n).read_bytes()==(raw/'controls'/id/n).read_bytes()
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/mutant-subject.js'

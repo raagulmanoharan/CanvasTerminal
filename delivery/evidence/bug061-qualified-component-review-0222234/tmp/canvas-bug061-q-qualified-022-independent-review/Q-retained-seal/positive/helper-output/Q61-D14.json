@@ -1,0 +1,139 @@
+{
+  "id": "Q61-D14",
+  "title": "staleness during contents wait starts no new upload or semantic append",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 2,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 3,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 5,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 6,
+      "event": "helper-capture",
+      "versions": [
+        {
+          "fileId": "A",
+          "version": 11
+        },
+        {
+          "fileId": "B",
+          "version": 17
+        },
+        {
+          "fileId": "C",
+          "version": 23
+        }
+      ],
+      "initiatingModelVersion": 31
+    },
+    {
+      "sequence": 7,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 8,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 9,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 10,
+      "event": "controlled-commit",
+      "fileId": "B",
+      "version": 18,
+      "path": "src/compute-consumer.ts"
+    }
+  ],
+  "effects": [],
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 18,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 122,
+        "blob": "826fa327e4e40fa810461247dbc5ae615155687db5086eddf661dc2292369ce2"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 48,
+        "value": "// changed while content waited\nimport { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "0c9e856d9dfea01adf9fb46f8fa29d03ccf41a03edff3ff2c070e771dad109ce",
+    "histories": []
+  },
+  "scope": "controlled helper component; native integration tested separately"
+}

@@ -1,0 +1,11 @@
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -92,7 +92,7 @@
+   context(input) { return this.contexts.get(input) ?? (input && this.contexts.get(input.edits)); }
+   transfer(input, edits) {
+     const context = this.context(input);
+-    if (context) this.contexts.set(edits, context);
++    if (context) { /* verifier control drops conversion transfer */ }
+     return edits;
+   }
+   convert(input) { return this.transfer(input, Array.isArray(input) ? input : ResourceEdit.convert(input)); }

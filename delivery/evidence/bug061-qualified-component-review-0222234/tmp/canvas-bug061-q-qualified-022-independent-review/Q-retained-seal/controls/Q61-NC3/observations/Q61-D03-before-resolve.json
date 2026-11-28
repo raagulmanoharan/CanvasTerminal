@@ -1,0 +1,291 @@
+{
+  "id": "Q61-D03-before-resolve",
+  "title": "lazy discovery cannot be refreshed by a later resolve capture",
+  "result": "failed",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (isStale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs:140:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 2,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 3,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 5,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 6,
+      "event": "helper-capture",
+      "versions": [
+        {
+          "fileId": "A",
+          "version": 11
+        },
+        {
+          "fileId": "B",
+          "version": 17
+        },
+        {
+          "fileId": "C",
+          "version": 23
+        }
+      ],
+      "initiatingModelVersion": 31
+    },
+    {
+      "sequence": 7,
+      "event": "controlled-commit",
+      "fileId": "B",
+      "version": 18,
+      "path": "src/compute-consumer.ts"
+    },
+    {
+      "sequence": 8,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 9,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 10,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 11,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 12,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 13,
+      "event": "controlled-resolver-enter"
+    },
+    {
+      "sequence": 14,
+      "event": "controlled-resolver-return"
+    },
+    {
+      "sequence": 15,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 16,
+      "event": "flush-enter",
+      "ordinal": 3
+    },
+    {
+      "sequence": 17,
+      "event": "flush-return",
+      "ordinal": 3
+    },
+    {
+      "sequence": 18,
+      "event": "semantic-enqueue",
+      "preconditions": [
+        {
+          "fileId": "B",
+          "expectedVersion": 18
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "kind": "semantic",
+      "operations": [
+        {
+          "kind": "edit",
+          "fileIds": [
+            "B"
+          ],
+          "update": {
+            "0": 1,
+            "1": 2,
+            "2": 183,
+            "3": 211,
+            "4": 176,
+            "5": 246,
+            "6": 9,
+            "7": 0,
+            "8": 196,
+            "9": 152,
+            "10": 128,
+            "11": 243,
+            "12": 168,
+            "13": 14,
+            "14": 255,
+            "15": 3,
+            "16": 152,
+            "17": 128,
+            "18": 243,
+            "19": 168,
+            "20": 14,
+            "21": 128,
+            "22": 4,
+            "23": 12,
+            "24": 114,
+            "25": 101,
+            "26": 110,
+            "27": 97,
+            "28": 109,
+            "29": 101,
+            "30": 100,
+            "31": 86,
+            "32": 97,
+            "33": 108,
+            "34": 117,
+            "35": 101,
+            "36": 196,
+            "37": 152,
+            "38": 128,
+            "39": 243,
+            "40": 168,
+            "41": 14,
+            "42": 224,
+            "43": 1,
+            "44": 152,
+            "45": 128,
+            "46": 243,
+            "47": 168,
+            "48": 14,
+            "49": 225,
+            "50": 1,
+            "51": 12,
+            "52": 114,
+            "53": 101,
+            "54": 110,
+            "55": 97,
+            "56": 109,
+            "57": 101,
+            "58": 100,
+            "59": 86,
+            "60": 97,
+            "61": 108,
+            "62": 117,
+            "63": 101,
+            "64": 1,
+            "65": 152,
+            "66": 128,
+            "67": 243,
+            "68": 168,
+            "69": 14,
+            "70": 2,
+            "71": 214,
+            "72": 1,
+            "73": 11,
+            "74": 245,
+            "75": 3,
+            "76": 11
+          }
+        }
+      ],
+      "preconditions": [
+        {
+          "fileId": "B",
+          "expectedVersion": 18
+        }
+      ],
+      "fileIds": [
+        "B"
+      ],
+      "texts": {
+        "A": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "B": "// Q61_LOrenamedValuePPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { adjustValue }renamedValuempute-definition\";\nexport const answer = adjustValue(8);\n",
+        "C": "export const unrelated = \"separate\";\n"
+      }
+    }
+  ],
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 18,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 364,
+        "blob": "84608589b50d3071b85471717820b6fa030cdb859cc60e725320cea02ea76501"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 48,
+        "value": "// Q61_LONG_PEER_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "f39aa404012e8883bf6c579429958f67907241bf7eca5c98b53ad086b34fa089",
+    "histories": []
+  },
+  "scope": "controlled helper component; native integration tested separately"
+}

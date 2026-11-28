@@ -1,0 +1,190 @@
+{
+  "id": "Q61-N04-before-resolve",
+  "title": "actual lazy resolve retains discovery under CancellationToken.None",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "discovery-timer-start",
+      "delay": 1250
+    },
+    {
+      "sequence": 2,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 3,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 5,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 6,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 7,
+      "event": "native-capture-complete",
+      "versions": [
+        {
+          "id": "A",
+          "version": 11
+        },
+        {
+          "id": "B",
+          "version": 17
+        },
+        {
+          "id": "C",
+          "version": 23
+        }
+      ],
+      "modelVersion": 31
+    },
+    {
+      "sequence": 8,
+      "event": "discovery-timer-cleared"
+    },
+    {
+      "sequence": 9,
+      "event": "controlled-commit",
+      "fileId": "B",
+      "version": 18,
+      "path": "src/compute-consumer.ts"
+    },
+    {
+      "sequence": 10,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 11,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 12,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 13,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 14,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 15,
+      "event": "actual-lazy-resolver-enter"
+    },
+    {
+      "sequence": 16,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 17,
+      "event": "flush-enter",
+      "ordinal": 3
+    },
+    {
+      "sequence": 18,
+      "event": "flush-return",
+      "ordinal": 3
+    },
+    {
+      "sequence": 19,
+      "event": "native-notification",
+      "message": "Source provider result is stale for src/compute-consumer.ts"
+    }
+  ],
+  "effects": [],
+  "commands": [],
+  "messages": [
+    "Source provider result is stale for src/compute-consumer.ts"
+  ],
+  "unexpectedNativeErrors": [],
+  "counters": {
+    "modelSubscriptions": 0,
+    "registrySubscriptions": 0,
+    "discoveryTimers": 0
+  },
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 18,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 364,
+        "blob": "84608589b50d3071b85471717820b6fa030cdb859cc60e725320cea02ea76501"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 48,
+        "value": "// Q61_LONG_PEER_PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\nimport { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "f7f1e9596603b71b21a54dc6b4fc909101ac5da01085e99c797ab1233f143ca7",
+    "histories": []
+  },
+  "scope": "Exact extracted native functions + real source helper/service/conversion/gate with controlled providers/models/transport"
+}

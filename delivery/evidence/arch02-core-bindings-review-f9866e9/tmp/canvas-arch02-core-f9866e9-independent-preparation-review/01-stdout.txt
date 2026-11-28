@@ -1,0 +1,311 @@
+FILE report.json SHA256 072675e99fbcf3c90be5f9b51fe0476bc28c9196a208496c38723b75ff1430a8
+{
+  "schemaVersion": 1,
+  "verifier": "Q /root/runtime_verification",
+  "status": "frozen_core_successor_preparation_pending_V",
+  "binding": {
+    "schemaVersion": 1,
+    "kind": "core_exact_candidate_attribution_only_successor",
+    "preparedCandidate": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+    "original": {
+      "path": "/tmp/canvas-arch02-independent-BUG060.mjs",
+      "sha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c"
+    },
+    "successor": {
+      "path": "/tmp/canvas-arch02-independent-core-f9866e9.mjs",
+      "sha256": "2fdeb464ed79f49b0005aca4298740b5bab0d5f09ab4c20704c3bec6e00c0c4f"
+    },
+    "allowedChanges": [
+      {
+        "kind": "inert usage invocation filename attribution only",
+        "before": "node /tmp/canvas-arch02-independent.mjs --execute",
+        "after": "node /tmp/canvas-arch02-independent-core-f9866e9.mjs --execute",
+        "occurrences": 1
+      }
+    ],
+    "byteExactOutsideAllowedReplacement": true,
+    "allLiteralCommitOrContentHashesUnchanged": true,
+    "candidateBindingMechanism": "Original core has no old fixed source-interface digest/commit literals to replace. It already checks operator --commit against clean Git HEAD, build manifest/context hashes, committed evidence, runtime codec Git blobs and image/fixture ownership. Execute only with exact f986 flags plus fresh root handoff; no context/source check weakened.",
+    "requiredMatrix": {
+      "normalGroups": [
+        "A02-00",
+        "A02-01",
+        "A02-02",
+        "A02-03",
+        "A02-04",
+        "A02-05",
+        "A02-06",
+        "A02-07",
+        "A02-08",
+        "A02-09",
+        "A02-10",
+        "A02-11",
+        "A02-12",
+        "A02-13",
+        "A02-14",
+        "A02-15",
+        "A02-16"
+      ],
+      "actualMutants": {
+        "whole-file-overwrite": {
+          "group": "A02-02",
+          "oracle": "concurrent-intent"
+        },
+        "wrong-crlf-offset": {
+          "group": "A02-02",
+          "oracle": "concurrent-intent"
+        },
+        "native-immediate": {
+          "group": "A02-05",
+          "oracle": "native-atomicity"
+        },
+        "plugin-per-file": {
+          "group": "A02-05",
+          "oracle": "plugin-atomicity"
+        },
+        "partial-bulk": {
+          "group": "A02-05",
+          "oracle": "single-transaction"
+        },
+        "saved-clean": {
+          "group": "A02-03",
+          "oracle": "later-save-dirty"
+        },
+        "global-undo": {
+          "group": "A02-08",
+          "oracle": "focused-history"
+        },
+        "premature-save": {
+          "group": "A02-14",
+          "oracle": "durable-save"
+        },
+        "writable-mount": {
+          "group": "A02-10",
+          "oracle": "canonical-write"
+        }
+      },
+      "externalScratch": [
+        "mode600",
+        "interrupt-cleanup"
+      ],
+      "externalScratchScope": "Original external2 requirements and original artifacts remain required and untouched; no scratch test authored or executed here."
+    },
+    "qualification": "Core execution is explicitly partial; architectureProofsVerified stays empty even if every implemented group passes.",
+    "groupSelection": "Optional --groups A02-02,A02-03 selects named candidate groups plus mandatory A02-00/A02-01; every omitted group stays unverified. Mutants always use their fixed behavioral target.",
+    "syntaxAndInertExitCodes": [
+      0,
+      0
+    ],
+    "runtimeExecuted": false,
+    "fixtureOrStateOrBrowserRead": false,
+    "originalCorePreserved": true,
+    "original851AndCf98R01Preserved": true
+  },
+  "sourceCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "sourceClean": true,
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": [],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "boundary": "Preparation only; root has not handed off a core fixture. No fixture/state/log/container/database/browser/provider operation."
+}
+
+FILE exact-diff.patch SHA256 9a9ed57a3d0ca10bde0a58d9509ab75c9e2be096366adaa1128b85167ad9cfe7
+--- /tmp/canvas-arch02-independent-BUG060.mjs
++++ /tmp/canvas-arch02-independent-core-f9866e9.mjs
+@@ -31,7 +31,7 @@
+ };
+ const usage = {
+   scenario: 'ARCH-02', executionStatus: 'not_run', preparedCoreGroups: prepared, remainingGroups: pending,
+-  invocation: 'node /tmp/canvas-arch02-independent.mjs --execute --stage core --variant none --repo PATH --runtime /tmp/EXACT_ARCHIVED_CODEC_WITH_LOCKED_DEPS --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
++  invocation: 'node /tmp/canvas-arch02-independent-core-f9866e9.mjs --execute --stage core --variant none --repo PATH --runtime /tmp/EXACT_ARCHIVED_CODEC_WITH_LOCKED_DEPS --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
+   variantOracles,
+   groupSelection:'Optional --groups A02-02,A02-03 selects named candidate groups plus mandatory A02-00/A02-01; every omitted group stays unverified. Mutants always use their fixed behavioral target.',
+   mandatoryHandoff: 'Exact clean commit, successful source/Theia/gateway image build manifest, fresh exclusively handed-off run and private state. Preparation grants no runtime handoff.',
+
+FILE binding-proof.json SHA256 6db51546bd173f8c7168f1f90d0c1e5c750b8166ab2c084d1a9ccbb9ab469cf6
+{
+  "schemaVersion": 1,
+  "kind": "core_exact_candidate_attribution_only_successor",
+  "preparedCandidate": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "original": {
+    "path": "/tmp/canvas-arch02-independent-BUG060.mjs",
+    "sha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c"
+  },
+  "successor": {
+    "path": "/tmp/canvas-arch02-independent-core-f9866e9.mjs",
+    "sha256": "2fdeb464ed79f49b0005aca4298740b5bab0d5f09ab4c20704c3bec6e00c0c4f"
+  },
+  "allowedChanges": [
+    {
+      "kind": "inert usage invocation filename attribution only",
+      "before": "node /tmp/canvas-arch02-independent.mjs --execute",
+      "after": "node /tmp/canvas-arch02-independent-core-f9866e9.mjs --execute",
+      "occurrences": 1
+    }
+  ],
+  "byteExactOutsideAllowedReplacement": true,
+  "allLiteralCommitOrContentHashesUnchanged": true,
+  "candidateBindingMechanism": "Original core has no old fixed source-interface digest/commit literals to replace. It already checks operator --commit against clean Git HEAD, build manifest/context hashes, committed evidence, runtime codec Git blobs and image/fixture ownership. Execute only with exact f986 flags plus fresh root handoff; no context/source check weakened.",
+  "requiredMatrix": {
+    "normalGroups": [
+      "A02-00",
+      "A02-01",
+      "A02-02",
+      "A02-03",
+      "A02-04",
+      "A02-05",
+      "A02-06",
+      "A02-07",
+      "A02-08",
+      "A02-09",
+      "A02-10",
+      "A02-11",
+      "A02-12",
+      "A02-13",
+      "A02-14",
+      "A02-15",
+      "A02-16"
+    ],
+    "actualMutants": {
+      "whole-file-overwrite": {
+        "group": "A02-02",
+        "oracle": "concurrent-intent"
+      },
+      "wrong-crlf-offset": {
+        "group": "A02-02",
+        "oracle": "concurrent-intent"
+      },
+      "native-immediate": {
+        "group": "A02-05",
+        "oracle": "native-atomicity"
+      },
+      "plugin-per-file": {
+        "group": "A02-05",
+        "oracle": "plugin-atomicity"
+      },
+      "partial-bulk": {
+        "group": "A02-05",
+        "oracle": "single-transaction"
+      },
+      "saved-clean": {
+        "group": "A02-03",
+        "oracle": "later-save-dirty"
+      },
+      "global-undo": {
+        "group": "A02-08",
+        "oracle": "focused-history"
+      },
+      "premature-save": {
+        "group": "A02-14",
+        "oracle": "durable-save"
+      },
+      "writable-mount": {
+        "group": "A02-10",
+        "oracle": "canonical-write"
+      }
+    },
+    "externalScratch": [
+      "mode600",
+      "interrupt-cleanup"
+    ],
+    "externalScratchScope": "Original external2 requirements and original artifacts remain required and untouched; no scratch test authored or executed here."
+  },
+  "qualification": "Core execution is explicitly partial; architectureProofsVerified stays empty even if every implemented group passes.",
+  "groupSelection": "Optional --groups A02-02,A02-03 selects named candidate groups plus mandatory A02-00/A02-01; every omitted group stays unverified. Mutants always use their fixed behavioral target.",
+  "syntaxAndInertExitCodes": [
+    0,
+    0
+  ],
+  "runtimeExecuted": false,
+  "fixtureOrStateOrBrowserRead": false,
+  "originalCorePreserved": true,
+  "original851AndCf98R01Preserved": true
+}
+
+FILE commands.json SHA256 7ce3b96f1cc127c6508665fe3e65489459ebb33f0016396539dfc49075f3ab5c
+[
+  {
+    "command": [
+      "node",
+      "--check",
+      "/tmp/canvas-arch02-independent-core-f9866e9.mjs"
+    ],
+    "cwd": "/workspace",
+    "startedAt": "2026-11-28T04:15:13.859065+00:00",
+    "finishedAt": "2026-11-28T04:15:13.898089+00:00",
+    "exitCode": 0,
+    "stdout": "syntax.stdout",
+    "stderr": "syntax.stderr"
+  },
+  {
+    "command": [
+      "node",
+      "/tmp/canvas-arch02-independent-core-f9866e9.mjs"
+    ],
+    "cwd": "/workspace",
+    "startedAt": "2026-11-28T04:15:13.898104+00:00",
+    "finishedAt": "2026-11-28T04:15:13.984667+00:00",
+    "exitCode": 0,
+    "stdout": "inert.stdout",
+    "stderr": "inert.stderr"
+  }
+]
+
+MANIFEST {
+  "schemaVersion": 1,
+  "sealedAt": "2026-11-28T04:15:13.989763+00:00",
+  "files": [
+    {
+      "path": "binding-proof.json",
+      "bytes": 3247,
+      "sha256": "6db51546bd173f8c7168f1f90d0c1e5c750b8166ab2c084d1a9ccbb9ab469cf6"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 648,
+      "sha256": "7ce3b96f1cc127c6508665fe3e65489459ebb33f0016396539dfc49075f3ab5c"
+    },
+    {
+      "path": "exact-diff.patch",
+      "bytes": 1196,
+      "sha256": "9a9ed57a3d0ca10bde0a58d9509ab75c9e2be096366adaa1128b85167ad9cfe7"
+    },
+    {
+      "path": "inert.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inert.stdout",
+      "bytes": 2405,
+      "sha256": "7c6abbba2f9d97433fa65de4997b005cc93189cde414544dbefb664371ba3810"
+    },
+    {
+      "path": "original-runner.mjs",
+      "bytes": 167277,
+      "sha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c"
+    },
+    {
+      "path": "report.json",
+      "bytes": 3967,
+      "sha256": "072675e99fbcf3c90be5f9b51fe0476bc28c9196a208496c38723b75ff1430a8"
+    },
+    {
+      "path": "successor-runner.mjs",
+      "bytes": 167290,
+      "sha256": "2fdeb464ed79f49b0005aca4298740b5bab0d5f09ab4c20704c3bec6e00c0c4f"
+    },
+    {
+      "path": "syntax.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "syntax.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

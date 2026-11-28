@@ -1,0 +1,1221 @@
+FILE positive/positive-command.json
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "/tmp/canvas-bug061-q-probes-022-v2/q-helper-probe.test.mjs",
+    "/tmp/canvas-bug061-q-probes-022-v2/q-native-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-probes-022-v2",
+  "environmentOverrides": {
+    "Q61_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/helper-output",
+    "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/native-output"
+  },
+  "startedAt": "2026-11-28T03:58:59.751088+00:00",
+  "exitCode": 0,
+  "stdout": "positive.stdout",
+  "stderr": "positive.stderr",
+  "authorization": "Root one qualified37-case component run after V explicit exact022probe approval; no livefixture.",
+  "pid": 275247,
+  "finishedAt": "2026-11-28T03:59:00.978940+00:00"
+}
+
+FILE positive/positive-result.json
+{
+  "primaryExitCode": 0,
+  "frozenInputFilesUnchanged": true,
+  "sourceCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+  "helper": {
+    "pass": 22,
+    "fail": 0
+  },
+  "native": {
+    "pass": 15,
+    "fail": 0
+  },
+  "negativeControlsExecuted": false,
+  "nativeFixtureExecuted": false
+}
+
+FILE positive/positive.stdout
+✔ Q61-D00 fresh exact helper and real conversion preserve one complete intended edit (9.867139ms)
+✔ Q61-D01 helper capture held across controlled provider delay rejects changed second file (1.662212ms)
+✔ Q61-D02 eager action retains discovery while waiting for application (1.519216ms)
+✔ Q61-D03-before-resolve lazy discovery cannot be refreshed by a later resolve capture (1.201064ms)
+✔ Q61-D03-during-resolve lazy discovery cannot be refreshed by a later resolve capture (0.815623ms)
+✔ Q61-D04 own optimistic text is acknowledged before helper computation basis (2.29696ms)
+✔ Q61-D05-model setup change rejects instead of silently sampling a new basis (0.794481ms)
+✔ Q61-D05-publication-map setup change rejects instead of silently sampling a new basis (0.680568ms)
+✔ Q61-D06 unrelated source commit after capture remains acceptable (2.305914ms)
+✔ Q61-D07 reused WorkspaceEdit and edit array cannot mutate or refresh an old wrapper (2.824588ms)
+✔ Q61-D08 same original lazy candidate reused without source or payload change invalidates old owner (2.557644ms)
+✔ Q61-D09 same-source mutated original candidate/edit/command gets a fresh immutable projection (2.638777ms)
+✔ Q61-D10 lazy original identity survives legitimate resolve and later command mutation invalidates edit (1.315007ms)
+✔ Q61-D11 actual ResourceEdit conversion rejects stale peer state before structural context checks (1.720149ms)
+✔ Q61-D12-create pending absent destination conflicts even without an existing target ID (1.172912ms)
+✔ Q61-D12-rename pending absent destination conflicts even without an existing target ID (1.116937ms)
+✔ Q61-D13-create virtual structural destination remains valid for following text edit (3.066042ms)
+✔ Q61-D13-rename virtual structural destination remains valid for following text edit (1.942044ms)
+✔ Q61-D14 staleness during contents wait starts no new upload or semantic append (1.944358ms)
+✔ Q61-D15 change during started upload may leave transfer but prevents semantic append (1.167655ms)
+✔ Q61-D16 guarded EOL inner flush rejects before enqueue without undo/redo mutation (1.389008ms)
+✔ Q61-D17 replacement initiating native model at equal URI/text/version remains stale (0.495278ms)
+✔ Q61-N00 actual RenameSkeleton captures before delayed provider and rejects second-file staleness (10.655981ms)
+✔ Q61-N01 source admission proof gate preserves earlier actual native provenance (2.281728ms)
+✔ Q61-N02 actual eager discovery captures before provider and stops command with notification (2.347207ms)
+✔ Q61-N03 eager returned menu item retains original discovery basis (1.1317ms)
+✔ Q61-N04-before-resolve actual lazy resolve retains discovery under CancellationToken.None (1.181054ms)
+✔ Q61-N04-during-resolve actual lazy resolve retains discovery under CancellationToken.None (1.071068ms)
+✔ Q61-N05 actual lazy same-candidate resolve allows unrelated change and runs command after edit (1.802574ms)
+✔ Q61-N06 actual native rename waits own pending acknowledgement before compute capture (1.505745ms)
+✔ Q61-N07 actual discovery canceled while setup waits invokes no provider and clears timers (0.797364ms)
+✔ Q61-N08 actual same original lazy action reused at unchanged source rejects old owner (1.583463ms)
+✔ Q61-N09-cache-edit-before-registration actual action ownership rejects mutated selected invocation without executing command (2.729744ms)
+✔ Q61-N09-command-after-resolve actual action ownership rejects mutated selected invocation without executing command (2.497914ms)
+✔ Q61-N10 actual native bulk activation rejects lost/mixed provenance and preserves public input (3.872601ms)
+✔ Q61-N11 canonical edit from noncanonical query must visibly reject even without an item guard (1.40332ms)
+✔ Q61-N12 ordinary noncanonical bulk Error retains stock no-notification propagation (1.639928ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1177.873064
+
+FILE positive/positive.stderr
+
+FILE controls-executor-command.json
+{
+  "command": [
+    "python3",
+    "/tmp/canvas-bug061-q-controls-runner-022.py"
+  ],
+  "stdout": "controls-executor.stdout",
+  "stderr": "controls-executor.stderr",
+  "startedAt": "2026-11-28T04:01:04.623730+00:00",
+  "completedNoLaterThanObservedToolCompletion": true,
+  "lastChildFinishedAt": "2026-11-28T04:01:11.065439+00:00",
+  "actualExecutorExitCode": 0,
+  "actualToolCompletionChunk": "df0779",
+  "processesStillRunning": false
+}
+
+FILE controls-result.json
+{
+  "result": "all_declared_component_verifier_controls_detected_by_behavior",
+  "executions": 10,
+  "helper": 6,
+  "native": 4,
+  "allActualExitCodes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "allDetectedByBehavior": true,
+  "frozen4281InputFilesUnchanged": true,
+  "architectureMutantCredit": 0,
+  "fixtureExecuted": false,
+  "results": [
+    {
+      "id": "Q61-NC1",
+      "group": "helper",
+      "targetCase": "Q61-D01",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Missing expected rejection (isStale).",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/candidate/q-helper-probe.test.mjs:117:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "sha256": "eff698a1b105b7cab52f4728a0eab974aff18d3a441ae0422b4217cb2cb4e337"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC2",
+      "group": "helper",
+      "targetCase": "Q61-D01",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Missing expected rejection (isStale).",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/candidate/q-helper-probe.test.mjs:117:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "sha256": "acaa82ecbb22e9eede43b7c24b78d9e6a185eeb96e34351c54e6c58c6bcd941a"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC3",
+      "group": "helper",
+      "targetCase": "Q61-D03-before-resolve",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Missing expected rejection (isStale).",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs:140:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "sha256": "382eb74c07653e6cefa165f38596c785105a54d312ebedd81e97f650be2f5e12"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC4",
+      "group": "helper",
+      "targetCase": "Q61-D08",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Missing expected rejection (isStale).",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs:172:86\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "sha256": "0424c7fc3f4fbbe57379287b2034f76f8df567f9c402b68d9579aa3d0fb37178"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC5",
+      "group": "helper",
+      "targetCase": "Q61-D11",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Missing expected rejection (isStale).",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/candidate/q-helper-probe.test.mjs:195:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "sha256": "29d641e2677b4e23af7ab99a55ce99e942539fef6fc9948268cc956fed0e6a60"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC6",
+      "group": "helper",
+      "targetCase": "Q61-D09",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Mutated argument-array container violated selected invocation snapshot",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs:179:195\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "sha256": "39ba14fbf1a11b75b7e1ee44c9cb9ca572b12065d42ee07db11e0851f8f8cb84"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC-NATIVE-RENAME-LATE",
+      "group": "native",
+      "targetCase": "Q61-N00",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Actual native capture/provider/mutation order assertion detected late capture",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Actual native capture must precede held provider invocation and peer mutation",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation\n    at assertCaptureBefore (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:22:230)\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:25:206\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "RenameSkeleton.slice.js",
+          "sha256": "3b8ffdc8ff8c2b3949953b2b887d347139e8e37961e4fee1d5ce192f69e27018"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC-NATIVE-EAGER-LATE",
+      "group": "native",
+      "targetCase": "Q61-N02",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Actual native capture/provider/mutation order assertion detected late capture",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Actual native capture must precede held provider invocation and peer mutation",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation\n    at assertCaptureBefore (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:22:230)\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:35:164\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "getCodeActions.slice.js",
+          "sha256": "1c03c0406a82e07253f1f0a2fcac667eadb7e0472ee41b9025eaca65c103df86"
+        },
+        {
+          "path": "applyCodeAction.slice.js",
+          "sha256": "9d50d28f67044fbfcca106cbc11083cf8618642d6c6dc965710714b676fbe785"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC-LAZY-DISCOVERY",
+      "group": "native",
+      "targetCase": "Q61-N04-before-resolve",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Missing expected rejection (stale).",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (stale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/candidate/q-native-probe.test.mjs:43:329\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "sha256": "382eb74c07653e6cefa165f38596c785105a54d312ebedd81e97f650be2f5e12"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    },
+    {
+      "id": "Q61-NC-OWNER-REUSE",
+      "group": "native",
+      "targetCase": "Q61-N08",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Missing expected rejection (stale).",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (stale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/candidate/q-native-probe.test.mjs:61:70\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      },
+      "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/observations/report.json",
+      "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/declared-mutant.diff",
+      "sourceBindings": [
+        {
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "sha256": "0424c7fc3f4fbbe57379287b2034f76f8df567f9c402b68d9579aa3d0fb37178"
+        }
+      ],
+      "probeAndHarnessUnchanged": true
+    }
+  ]
+}
+
+FILE controls-executor.py
+from pathlib import Path
+import json,hashlib,subprocess,datetime,shutil,os,re,difflib,sys
+frozen=Path('/tmp/canvas-bug061-q-probes-022-v2');out=Path('/tmp/canvas-bug061-q-qualified-022-run1');positive=json.loads((out/'positive-result.json').read_text());assert positive['primaryExitCode']==0 and positive['helper']=={'pass':22,'fail':0}and positive['native']=={'pass':15,'fail':0};controls=json.loads((frozen/'negative-controls.json').read_text());results=[]
+assert not (out/'controls-started.json').exists();(out/'controls-started.json').write_text(json.dumps({'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'Root one6helper+4native execution after37positivecases andV exactapproval; no retries/assertion edits'},indent=2)+'\n')
+for group in ['helper','native']:
+ for control in controls[group]['controls']:
+  name=control['id'];case=control.get('target',control.get('targetCase'));directory=out/'controls'/name;directory.mkdir(parents=True,exist_ok=False);candidate=directory/'candidate';shutil.copytree(frozen,candidate)
+  if group=='helper':path=control['path'];target=candidate/'source'/path;changes=[{'old':control['old'],'new':control['new']}];nativeRelative=None
+  elif 'targetSource'in control:path=control['targetSource'];target=candidate/'source'/path;changes=control['mutations'];nativeRelative=None
+  else:nativeRelative=control['targetNative'];target=candidate/'source/node_modules/@theia/monaco-editor-core'/nativeRelative;path=None;changes=control['mutations']
+  before=target.read_text();after=before
+  for c in changes:assert after.count(c['old'])==1,(name,'ambiguous mutation');after=after.replace(c['old'],c['new'],1)
+  target.write_text(after);diff=''.join(difflib.unified_diff(before.splitlines(keepends=True),after.splitlines(keepends=True),fromfile='production022/'+str(target.relative_to(candidate)),tofile='intentional-control/'+str(target.relative_to(candidate))));(directory/'declared-mutant.diff').write_text(diff)
+  inputs=json.loads((candidate/'inputs.json').read_text());bindings=[]
+  if path:
+   inputs['gitFiles'][path]={'sha256':hashlib.sha256(after.encode()).hexdigest(),'bytes':len(after.encode()),'mutant':True};bindings.append({'path':path,'sha256':inputs['gitFiles'][path]['sha256']})
+  else:
+   entries=inputs['privateNative']['entries'];entries[nativeRelative]=hashlib.sha256(after.encode()).hexdigest();inputs['privateNative']['treeSha256']=hashlib.sha256(json.dumps(entries,separators=(',',':')).encode()).hexdigest();inputs['privateNative']['productionPostimagesNotClaimed']=True
+   for item in inputs['privateNative']['manifestPostimagesVerified']:
+    if item['path']==nativeRelative:item['afterSha256']=entries[nativeRelative];item['basis']='intentional_verifier_mutant_not_production_postimage'
+   for key,item in inputs['extractions'].items():
+    if item['origin']==target.relative_to(candidate).as_posix():
+     a=after.index(item['startMarker']);b=after.index(item['endMarker'],a);raw=after[a:b];text=raw
+     if item['transformation']:text=text.replace(item['transformation']['old'],item['transformation']['new'],1)
+     (candidate/item['output']).write_text(text);item.update(originSha256=hashlib.sha256(after.encode()).hexdigest(),rawSha256=hashlib.sha256(raw.encode()).hexdigest(),outputSha256=hashlib.sha256(text.encode()).hexdigest(),mutant=True);bindings.append({'path':item['output'],'sha256':item['outputSha256']})
+  inputs['controlledMutant']={'id':name,'baseSourceCommit':inputs['sourceCommit'],'sourceDirty':True,'productionAcceptance':False,'declaredMutation':changes,'subject':str(target.relative_to(candidate)),'diffSha256':hashlib.sha256(diff.encode()).hexdigest()};(candidate/'inputs.json').write_text(json.dumps(inputs,indent=2)+'\n')
+  probe='q-helper-probe.test.mjs'if group=='helper'else'q-native-probe.test.mjs';assert (candidate/probe).read_bytes()==(frozen/probe).read_bytes();assert (candidate/'native-harness.mjs').read_bytes()==(frozen/'native-harness.mjs').read_bytes()
+  # Same independently approved assertions/harness, with declared subject-only
+  # mutation and truthful mutant input identities. No preflight hash failure credit.
+  cmd=['node','--test','--test-isolation=none','--test-name-pattern=^'+re.escape(case)+'(?:\\s|$)',str(candidate/probe)];env=os.environ.copy();envName='Q61_OUT'if group=='helper'else'Q61_NATIVE_OUT';env[envName]=str(directory/'observations');meta={'id':name,'group':group,'targetCase':case,'command':cmd,'cwd':str(candidate),'environmentOverrides':{envName:env[envName]},'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exitCode':None,'stdout':'stdout','stderr':'stderr','bindings':bindings};(directory/'command.json').write_text(json.dumps(meta,indent=2)+'\n')
+  with (directory/'stdout').open('xb')as stdout,(directory/'stderr').open('xb')as stderr:r=subprocess.run(cmd,cwd=candidate,env=env,stdout=stdout,stderr=stderr)
+  meta.update(exitCode=r.returncode,finishedAt=datetime.datetime.now(datetime.timezone.utc).isoformat());(directory/'command.json').write_text(json.dumps(meta,indent=2)+'\n');reportPath=directory/'observations/report.json';report=json.loads(reportPath.read_text())if reportPath.exists()else None;matching=[x for x in (report or{}).get('checks',[])if x['id']==case];failure=matching[0].get('failure')if len(matching)==1 else None
+  detected=False;reason='Not an intended behavioral assertion failure'
+  if r.returncode==1 and report and report['fail']==1 and report['pass']==0 and len(matching)==1 and failure and failure['name']=='AssertionError'and failure.get('code')=='ERR_ASSERTION':
+   message=failure['message']
+   if name=='Q61-NC6':detected='selected'in message and 'new'in message and 'deep-equal'in message;reason='Mutated argument-array container violated selected invocation snapshot'
+   elif name in ['Q61-NC-NATIVE-RENAME-LATE','Q61-NC-NATIVE-EAGER-LATE']:detected='Actual native capture must precede held provider invocation and peer mutation'in message;reason='Actual native capture/provider/mutation order assertion detected late capture'
+   else:detected='Missing expected rejection'in message;reason='Operational stale/owner rejection was missing; intended guarded behavior detected'
+  result={'id':name,'group':group,'targetCase':case,'actualExitCode':r.returncode,'detectedByBehavior':detected,'reason':reason,'failure':failure,'report':str(reportPath),'mutantDiff':str(directory/'declared-mutant.diff'),'sourceBindings':bindings,'probeAndHarnessUnchanged':True};(directory/'result.json').write_text(json.dumps(result,indent=2)+'\n');results.append(result);(out/'controls-partial.json').write_text(json.dumps(results,indent=2)+'\n');print(json.dumps({'control':name,'exit':r.returncode,'behaviorDetected':detected,'reason':reason}),flush=True)
+  if not detected:
+   (out/'controls-unexpected-stop.json').write_text(json.dumps(result,indent=2)+'\n');raise SystemExit(2)
+manifest=json.loads((frozen/'manifest.json').read_text());assert hashlib.sha256((frozen/'manifest.json').read_bytes()).hexdigest()=='02d73a600466c5708b14c64984f2cde7e0a050ad16cc257d7198dd4e7ec53385'
+for item in manifest['files']:
+ data=Path(item['path']).read_bytes();assert len(data)==item['bytes']and hashlib.sha256(data).hexdigest()==item['sha256'],item['path']
+summary={'result':'all_declared_component_verifier_controls_detected_by_behavior','executions':len(results),'helper':sum(x['group']=='helper'for x in results),'native':sum(x['group']=='native'for x in results),'allActualExitCodes':[x['actualExitCode']for x in results],'allDetectedByBehavior':all(x['detectedByBehavior']for x in results),'frozen4281InputFilesUnchanged':True,'architectureMutantCredit':0,'fixtureExecuted':False,'results':results};(out/'controls-result.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps({'completed':10,'helper':6,'native':4,'allDetectedByBehavior':True,'originalUnchanged':True}),flush=True)
+
+CONTROL Q61-NC-LAZY-DISCOVERY
+FILE command.json
+{
+  "id": "Q61-NC-LAZY-DISCOVERY",
+  "group": "native",
+  "targetCase": "Q61-N04-before-resolve",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-N04\\-before\\-resolve(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/candidate/q-native-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/candidate",
+  "environmentOverrides": {
+    "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/observations"
+  },
+  "startedAt": "2026-11-28T04:01:08.556223+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "382eb74c07653e6cefa165f38596c785105a54d312ebedd81e97f650be2f5e12"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:09.648772+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC-LAZY-DISCOVERY",
+  "group": "native",
+  "targetCase": "Q61-N04-before-resolve",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (stale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (stale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/candidate/q-native-probe.test.mjs:43:329\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "382eb74c07653e6cefa165f38596c785105a54d312ebedd81e97f650be2f5e12"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -101,7 +101,7 @@
+     if (!Array.isArray(result.edits)) throw new SourceProtocolError('Invalid native provider WorkspaceEdit', 'unsupported_writer');
+     const wrapped = project(result, ['rejectReason']);
+     wrapped.edits = result.edits.map(projectEdit);
+-    const context = { captures: earlier ? [earlier, capture] : [capture], checkOwner };
++    const context = { captures: [capture], checkOwner };
+     this.contexts.set(wrapped, context); this.contexts.set(wrapped.edits, context);
+     return wrapped;
+   }
+
+STDOUT_FAILURE ✖ Q61-N04-before-resolve actual lazy resolve retains discovery under CancellationToken.None (13.901225ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-N04-before-resolve actual lazy resolve retains discovery under CancellationToken.None (13.901225ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (stale).
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function: stale],
+STDERR 
+CONTROL Q61-NC-NATIVE-EAGER-LATE
+FILE command.json
+{
+  "id": "Q61-NC-NATIVE-EAGER-LATE",
+  "group": "native",
+  "targetCase": "Q61-N02",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-N02(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate",
+  "environmentOverrides": {
+    "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/observations"
+  },
+  "startedAt": "2026-11-28T04:01:08.089777+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "getCodeActions.slice.js",
+      "sha256": "1c03c0406a82e07253f1f0a2fcac667eadb7e0472ee41b9025eaca65c103df86"
+    },
+    {
+      "path": "applyCodeAction.slice.js",
+      "sha256": "9d50d28f67044fbfcca106cbc11083cf8618642d6c6dc965710714b676fbe785"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:08.249684+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC-NATIVE-EAGER-LATE",
+  "group": "native",
+  "targetCase": "Q61-N02",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Actual native capture/provider/mutation order assertion detected late capture",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Actual native capture must precede held provider invocation and peer mutation",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation\n    at assertCaptureBefore (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:22:230)\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:35:164\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "getCodeActions.slice.js",
+      "sha256": "1c03c0406a82e07253f1f0a2fcac667eadb7e0472ee41b9025eaca65c103df86"
+    },
+    {
+      "path": "applyCodeAction.slice.js",
+      "sha256": "9d50d28f67044fbfcca106cbc11083cf8618642d6c6dc965710714b676fbe785"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeAction.js
++++ intentional-control/source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeAction.js
+@@ -98,9 +98,10 @@
+         const handle = setTimeout(() => progress.report(provider), 1250);
+         try {
+             const sourceAdapter = model.canvasSourceAdapter;
+-            const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;
++            let sourceCapture;
+             if (sourceAdapter && cts.token.isCancellationRequested) return emptyCodeActionsResponse;
+             const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);
++            if (sourceAdapter) sourceCapture = await sourceAdapter.beginWorkspaceEdit();
+             if (cts.token.isCancellationRequested) {
+                 providedCodeActions?.dispose();
+                 return emptyCodeActionsResponse;
+
+STDOUT_FAILURE ✖ Q61-N02 actual eager discovery captures before provider and stops command with notification (9.009373ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-N02 actual eager discovery captures before provider and stops command with notification (9.009373ms)
+  AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+STDERR 
+CONTROL Q61-NC-NATIVE-RENAME-LATE
+FILE command.json
+{
+  "id": "Q61-NC-NATIVE-RENAME-LATE",
+  "group": "native",
+  "targetCase": "Q61-N00",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-N00(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate",
+  "environmentOverrides": {
+    "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/observations"
+  },
+  "startedAt": "2026-11-28T04:01:07.642746+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "RenameSkeleton.slice.js",
+      "sha256": "3b8ffdc8ff8c2b3949953b2b887d347139e8e37961e4fee1d5ce192f69e27018"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:07.770249+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC-NATIVE-RENAME-LATE",
+  "group": "native",
+  "targetCase": "Q61-N00",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Actual native capture/provider/mutation order assertion detected late capture",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Actual native capture must precede held provider invocation and peer mutation",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation\n    at assertCaptureBefore (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:22:230)\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:25:206\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "RenameSkeleton.slice.js",
+      "sha256": "3b8ffdc8ff8c2b3949953b2b887d347139e8e37961e4fee1d5ce192f69e27018"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js
++++ intentional-control/source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js
+@@ -98,7 +98,7 @@
+             };
+         }
+         const sourceAdapter = this.model.canvasSourceAdapter;
+-        const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;
++        let sourceCapture;
+         if (sourceAdapter && token.isCancellationRequested) throw new CancellationError();
+         const result = await provider.provideRenameEdits(this.model, this.position, newName, token);
+         if (!result) {
+@@ -107,6 +107,7 @@
+         else if (result.rejectReason) {
+             return this._provideRenameEdits(newName, i + 1, rejects.concat(result.rejectReason), token);
+         }
++        if (sourceAdapter) sourceCapture = await sourceAdapter.beginWorkspaceEdit();
+         return sourceAdapter ? sourceAdapter.guardWorkspaceEdit(sourceCapture, result) : result;
+     }
+ }
+
+STDOUT_FAILURE ✖ Q61-N00 actual RenameSkeleton captures before delayed provider and rejects second-file staleness (8.937585ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-N00 actual RenameSkeleton captures before delayed provider and rejects second-file staleness (8.937585ms)
+  AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+STDERR 
+CONTROL Q61-NC-OWNER-REUSE
+FILE command.json
+{
+  "id": "Q61-NC-OWNER-REUSE",
+  "group": "native",
+  "targetCase": "Q61-N08",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-N08(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/candidate/q-native-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/candidate",
+  "environmentOverrides": {
+    "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/observations"
+  },
+  "startedAt": "2026-11-28T04:01:09.972419+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "0424c7fc3f4fbbe57379287b2034f76f8df567f9c402b68d9579aa3d0fb37178"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:11.065439+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC-OWNER-REUSE",
+  "group": "native",
+  "targetCase": "Q61-N08",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (stale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (stale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/candidate/q-native-probe.test.mjs:61:70\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "0424c7fc3f4fbbe57379287b2034f76f8df567f9c402b68d9579aa3d0fb37178"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -108,7 +108,7 @@
+   bindCodeAction(item, capture) {
+     const original = item.action;
+     const previous = this.actionOwners.get(original);
+-    if (previous && previous.capture !== capture) previous.active = false;
++    if (false) previous.active = false;
+     const owner = previous?.capture === capture ? previous : {
+       active: true, capture, view: actionView(original), nonEditView: actionView(original, false), rawEdit: original.edit,
+     };
+
+STDOUT_FAILURE ✖ Q61-N08 actual same original lazy action reused at unchanged source rejects old owner (13.12377ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-N08 actual same original lazy action reused at unchanged source rejects old owner (13.12377ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (stale).
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function: stale],
+STDERR 
+CONTROL Q61-NC1
+FILE command.json
+{
+  "id": "Q61-NC1",
+  "group": "helper",
+  "targetCase": "Q61-D01",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-D01(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/candidate/q-helper-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/candidate",
+  "environmentOverrides": {
+    "Q61_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/observations"
+  },
+  "startedAt": "2026-11-28T04:01:04.984786+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "eff698a1b105b7cab52f4728a0eab974aff18d3a441ae0422b4217cb2cb4e337"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:05.138435+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC1",
+  "group": "helper",
+  "targetCase": "Q61-D01",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (isStale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/candidate/q-helper-probe.test.mjs:117:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC1/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "eff698a1b105b7cab52f4728a0eab974aff18d3a441ae0422b4217cb2cb4e337"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -101,7 +101,7 @@
+     if (!Array.isArray(result.edits)) throw new SourceProtocolError('Invalid native provider WorkspaceEdit', 'unsupported_writer');
+     const wrapped = project(result, ['rejectReason']);
+     wrapped.edits = result.edits.map(projectEdit);
+-    const context = { captures: earlier ? [earlier, capture] : [capture], checkOwner };
++    const context = { captures: (earlier ? [earlier, capture] : [capture]).map(c => ({ ...c, files: this.session.files, paths: this.paths(this.session.files), file: this.session.files.get(c.binding.fileId) })), checkOwner };
+     this.contexts.set(wrapped, context); this.contexts.set(wrapped.edits, context);
+     return wrapped;
+   }
+
+STDOUT_FAILURE ✖ Q61-D01 helper capture held across controlled provider delay rejects changed second file (14.165394ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-D01 helper capture held across controlled provider delay rejects changed second file (14.165394ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function: isStale],
+STDERR 
+CONTROL Q61-NC2
+FILE command.json
+{
+  "id": "Q61-NC2",
+  "group": "helper",
+  "targetCase": "Q61-D01",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-D01(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/candidate/q-helper-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/candidate",
+  "environmentOverrides": {
+    "Q61_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/observations"
+  },
+  "startedAt": "2026-11-28T04:01:05.450630+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "acaa82ecbb22e9eede43b7c24b78d9e6a185eeb96e34351c54e6c58c6bcd941a"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:05.591565+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC2",
+  "group": "helper",
+  "targetCase": "Q61-D01",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (isStale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/candidate/q-helper-probe.test.mjs:117:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC2/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "acaa82ecbb22e9eede43b7c24b78d9e6a185eeb96e34351c54e6c58c6bcd941a"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -146,7 +146,7 @@
+     const currentPaths = this.paths(this.session.files), relevantIds = new Set(), relevantPaths = new Set(paths);
+     for (const capture of context.captures) {
+       this.assertInitiator(capture); relevantIds.add(capture.binding.fileId); relevantPaths.add(capture.path);
+-      for (const path of paths) {
++      for (const path of []) {
+         const expected = capture.paths.get(path), current = currentPaths.get(path);
+         if (!sameFile(expected, current)) throw stale(`Source provider result is stale for ${path}`);
+         if (expected) relevantIds.add(expected.id);
+
+STDOUT_FAILURE ✖ Q61-D01 helper capture held across controlled provider delay rejects changed second file (12.534099ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-D01 helper capture held across controlled provider delay rejects changed second file (12.534099ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function: isStale],
+STDERR 
+CONTROL Q61-NC3
+FILE command.json
+{
+  "id": "Q61-NC3",
+  "group": "helper",
+  "targetCase": "Q61-D03-before-resolve",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-D03\\-before\\-resolve(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate",
+  "environmentOverrides": {
+    "Q61_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/observations"
+  },
+  "startedAt": "2026-11-28T04:01:05.909371+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "382eb74c07653e6cefa165f38596c785105a54d312ebedd81e97f650be2f5e12"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:06.002890+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC3",
+  "group": "helper",
+  "targetCase": "Q61-D03-before-resolve",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (isStale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs:140:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "382eb74c07653e6cefa165f38596c785105a54d312ebedd81e97f650be2f5e12"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -101,7 +101,7 @@
+     if (!Array.isArray(result.edits)) throw new SourceProtocolError('Invalid native provider WorkspaceEdit', 'unsupported_writer');
+     const wrapped = project(result, ['rejectReason']);
+     wrapped.edits = result.edits.map(projectEdit);
+-    const context = { captures: earlier ? [earlier, capture] : [capture], checkOwner };
++    const context = { captures: [capture], checkOwner };
+     this.contexts.set(wrapped, context); this.contexts.set(wrapped.edits, context);
+     return wrapped;
+   }
+
+STDOUT_FAILURE ✖ Q61-D03-before-resolve lazy discovery cannot be refreshed by a later resolve capture (11.157298ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-D03-before-resolve lazy discovery cannot be refreshed by a later resolve capture (11.157298ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function: isStale],
+STDERR 
+CONTROL Q61-NC4
+FILE command.json
+{
+  "id": "Q61-NC4",
+  "group": "helper",
+  "targetCase": "Q61-D08",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-D08(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate",
+  "environmentOverrides": {
+    "Q61_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/observations"
+  },
+  "startedAt": "2026-11-28T04:01:06.341927+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "0424c7fc3f4fbbe57379287b2034f76f8df567f9c402b68d9579aa3d0fb37178"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:06.443605+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC4",
+  "group": "helper",
+  "targetCase": "Q61-D08",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (isStale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs:172:86\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "0424c7fc3f4fbbe57379287b2034f76f8df567f9c402b68d9579aa3d0fb37178"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -108,7 +108,7 @@
+   bindCodeAction(item, capture) {
+     const original = item.action;
+     const previous = this.actionOwners.get(original);
+-    if (previous && previous.capture !== capture) previous.active = false;
++    if (false) previous.active = false;
+     const owner = previous?.capture === capture ? previous : {
+       active: true, capture, view: actionView(original), nonEditView: actionView(original, false), rawEdit: original.edit,
+     };
+
+STDOUT_FAILURE ✖ Q61-D08 same original lazy candidate reused without source or payload change invalidates old owner (11.97227ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-D08 same original lazy candidate reused without source or payload change invalidates old owner (11.97227ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function: isStale],
+STDERR 
+CONTROL Q61-NC5
+FILE command.json
+{
+  "id": "Q61-NC5",
+  "group": "helper",
+  "targetCase": "Q61-D11",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-D11(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/candidate/q-helper-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/candidate",
+  "environmentOverrides": {
+    "Q61_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/observations"
+  },
+  "startedAt": "2026-11-28T04:01:06.737616+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "29d641e2677b4e23af7ab99a55ce99e942539fef6fc9948268cc956fed0e6a60"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:06.825794+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC5",
+  "group": "helper",
+  "targetCase": "Q61-D11",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (isStale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/candidate/q-helper-probe.test.mjs:195:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "29d641e2677b4e23af7ab99a55ce99e942539fef6fc9948268cc956fed0e6a60"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -92,7 +92,7 @@
+   context(input) { return this.contexts.get(input) ?? (input && this.contexts.get(input.edits)); }
+   transfer(input, edits) {
+     const context = this.context(input);
+-    if (context) this.contexts.set(edits, context);
++    if (context) { /* verifier control drops conversion transfer */ }
+     return edits;
+   }
+   convert(input) { return this.transfer(input, Array.isArray(input) ? input : ResourceEdit.convert(input)); }
+
+STDOUT_FAILURE ✖ Q61-D11 actual ResourceEdit conversion rejects stale peer state before structural context checks (14.974216ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-D11 actual ResourceEdit conversion rejects stale peer state before structural context checks (14.974216ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function: isStale],
+STDERR 
+CONTROL Q61-NC6
+FILE command.json
+{
+  "id": "Q61-NC6",
+  "group": "helper",
+  "targetCase": "Q61-D09",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-D09(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate",
+  "environmentOverrides": {
+    "Q61_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/observations"
+  },
+  "startedAt": "2026-11-28T04:01:07.212676+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "39ba14fbf1a11b75b7e1ee44c9cb9ca572b12065d42ee07db11e0851f8f8cb84"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:07.310562+00:00"
+}
+
+FILE result.json
+{
+  "id": "Q61-NC6",
+  "group": "helper",
+  "targetCase": "Q61-D09",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Mutated argument-array container violated selected invocation snapshot",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs:179:195\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "39ba14fbf1a11b75b7e1ee44c9cb9ca572b12065d42ee07db11e0851f8f8cb84"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}
+
+FILE declared-mutant.diff
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -21,7 +21,7 @@
+ function projectCommand(command) {
+   if (!command) return command;
+   const result = project(command, ['id', 'title', 'arguments']);
+-  if (command.arguments) result.arguments = [...command.arguments];
++  if (false) result.arguments = [...command.arguments];
+   return result;
+ }
+ function projectEdit(edit) {
+
+STDOUT_FAILURE ✖ Q61-D09 same-source mutated original candidate/edit/command gets a fresh immutable projection (8.174862ms)
+ℹ tests 1
+ℹ pass 0
+ℹ fail 1
+✖ failing tests:
+✖ Q61-D09 same-source mutated original candidate/edit/command gets a fresh immutable projection (8.174862ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+STDERR 

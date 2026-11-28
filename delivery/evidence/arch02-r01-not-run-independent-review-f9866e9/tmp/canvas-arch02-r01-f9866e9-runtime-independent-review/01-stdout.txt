@@ -1,0 +1,100 @@
+FROZENRUNNERLINES 284 353
+284:   await artifact(`${label}-held.json`,{gate,validation,positionUI,oldName,newName,networkStart});return{gateId,gate,validation,networkStart};
+285: }
+286: async function releaseGate(held,label){
+287:   const a=clients.get('alice');await native(a,'canvas.source.proof.release',held.gateId);
+288:   const data=await poll(()=>native(a,'canvas.source.proof.inspect'),data=>data.entries.some(entry=>entry.id===held.gateId&&entry.state==='released'&&entry.outcome),`${label}: actual released adapter outcome`,60000);
+289:   const gate=data.entries.find(entry=>entry.id===held.gateId);assert.deepEqual(gate.payload,held.gate.payload);activeGateId=null;await artifact(`${label}-outcome.json`,{gate});return gate;
+290: }
+291: async function visibleUI(client){return{visibleNotifications:await client.page.locator('.theia-notification-message,.theia-message-container,.theia-notification-content,.dialogBlock').filter({visible:true}).allTextContents(),activeUri:await client.page.evaluate(()=>document.activeElement?.closest('.monaco-editor')?.getAttribute('data-uri')??null)};}
+292: async function assertInstalledCommit(commit,states){for(const principal of['alice','bob']){const nativeState=states.clients[principal].native;assert.ok(nativeState.publication.some(item=>item.id===commit.response.receipt.revision.id));assert.ok(nativeState.events.some(event=>event.kind==='commit'&&event.operationId===commit.operationId&&event.sequence===commit.authority.head));}}
+293: async function diagnostic(){
+294:   const a=clients.get('alice'),b=clients.get('bob'),original=symbol('Original'),current=symbol('Current'),raced=symbol('Raced'),recovered=symbol('Recovered');
+295:   diagnosticStage='create-dedicated-fixtures';const beforeCreation=database(),creationStart=report.networkOperations.length;
+296:   assert.equal(beforeCreation.head,1,'Diagnostic-first run requires untouched one-transaction seed');assert.equal(beforeCreation.commits.length,1);assert.equal(beforeCreation.manifest.length,13);
+297:   assert.ok(diagnosticPaths.every(path=>!beforeCreation.manifest.some(file=>file.path===path)));const originalTexts=fixtureTexts(original);
+298:   const created=await native(a,'canvasSourceProof.apply',{operations:diagnosticPaths.flatMap(path=>[{kind:'create',path},{kind:'text',path,startLine:0,startCharacter:0,endLine:0,endCharacter:0,text:originalTexts[path]}])});await artifact('r01-created-public-result.json',created);assert.equal(created.isApplied,true);
+299:   const creation=await admitted(a,creationStart,beforeCreation,null,'r01-created');assert.equal(creation.wire.operations.length,2);assert.ok(creation.wire.operations.every(operation=>operation.kind==='create'));assert.deepEqual(creation.wire.operations.map(operation=>operation.path).sort(),diagnosticPaths.toSorted());assert.equal(creation.authority.manifest.length,beforeCreation.manifest.length+2);for(const file of beforeCreation.manifest)assert.deepEqual(creation.authority.manifest.find(item=>item.id===file.id),file);
+300:   for(const client of[a,b])for(const path of diagnosticPaths)await open(client,path);
+301:   const initial=await captureState(creation.authority,originalTexts,'r01-initial');
+302:   for(const client of[a,b]){diagnosticObservers[client.principal]=await observe(client,diagnosticPaths,'r01');await native(client,'canvas.source.observeNative',diagnosticPaths);for(const path of diagnosticPaths)await rememberTextIdentity(client,creation.authority.manifest.find(file=>file.path===path).id);}
+303:   const provider=await poll(()=>providerIdentity(null),identity=>identity.processes.length>0,'real curated TS server activation',60000);await artifact('r01-provider-before.json',provider);
+304:   diagnosticStage='current-state-positive';const positiveHeld=await interactiveRename(original,current,initial,'r01-positive');const positiveOutcome=await releaseGate(positiveHeld,'r01-positive');
+305:   assert.equal(positiveOutcome.outcome.status,'returned');assert.equal(positiveOutcome.outcome.isApplied,true);
+306:   const positiveCommit=await admitted(a,positiveHeld.networkStart,initial.authority,positiveHeld.validation.expectedIds,'r01-positive'),positive=await captureState(positiveCommit.authority,fixtureTexts(current),'r01-positive',initial,diagnosticPaths);await assertInstalledCommit(positiveCommit,positive);assert.equal(report.browserErrors.length,0,'Unexpected browser error during positive control');await providerIdentity('r01-positive');
+307:   await artifact('r01-positive-checkpoint.json',{positiveControlPassed:true,positiveCommit,positive,positiveOutcome});report.positiveControlPassed=true;
+308: 
+309:   diagnosticStage='capture-raced-provider-result';const racedHeld=await interactiveRename(current,raced,positive,'r01-race');
+310:   diagnosticStage='peer-prefix';const prefix=`// R01_PEER_${nonce}_`+'P'.repeat(256)+'\n',peerStart=report.networkOperations.length;await insert(b,diagnosticPaths[1],prefix,'start');
+311:   const consumerId=positive.authority.manifest.find(file=>file.path===diagnosticPaths[1]).id,peerCommit=await admitted(b,peerStart,positive.authority,[consumerId],'r01-peer'),peerTexts={...fixtureTexts(current),[diagnosticPaths[1]]:prefix+fixtureTexts(current)[diagnosticPaths[1]]};
+312:   const peer=await captureState(peerCommit.authority,peerTexts,'r01-peer',positive,[diagnosticPaths[1]]);await assertInstalledCommit(peerCommit,peer);
+313:   for(const principal of['alice','bob']){const old=modelAt(positive.clients[principal],diagnosticPaths[0]),now=modelAt(peer.clients[principal],diagnosticPaths[0]);assert.deepEqual(now,old,'Initiating declaration model/history changed during peer edit');assert.deepEqual(docAt(peer.clients[principal],diagnosticPaths[0]),docAt(positive.clients[principal],diagnosticPaths[0]));}
+314:   const gateAfterPeer=(await native(a,'canvas.source.proof.inspect')).entries.find(entry=>entry.id===racedHeld.gateId);assert.equal(gateAfterPeer.state,'reached');assert.deepEqual(gateAfterPeer.payload,racedHeld.gate.payload);assert.equal(report.networkOperations.slice(racedHeld.networkStart).filter(item=>item.principal==='alice').length,0);
+315:   const consumerEdits=gateAfterPeer.payload.edits.filter(edit=>edit.fileId===consumerId),selectedAfterPeer=consumerEdits.map(edit=>{const span=rangeOffsets(peerTexts[diagnosticPaths[1]],edit.range);return{range:edit.range,selected:peerTexts[diagnosticPaths[1]].slice(span.start,span.end)};});assert.ok(selectedAfterPeer.some(item=>item.selected!==current));
+316:   const intended={...fixtureTexts(raced),[diagnosticPaths[1]]:prefix+fixtureTexts(raced)[diagnosticPaths[1]]},counterfactual={};for(const path of diagnosticPaths){const file=peer.authority.manifest.find(file=>file.path===path);counterfactual[path]=applyObservedRanges(peerTexts[path],gateAfterPeer.payload.edits.filter(edit=>edit.fileId===file.id));}assert.notEqual(counterfactual[diagnosticPaths[1]],intended[diagnosticPaths[1]]);
+317:   await artifact('r01-before-release.json',{gate:gateAfterPeer,peerCommit,peer,selectedAfterPeer,intended,counterfactual,calculationBoundary:'Actual retained ranges applied only to immutable verifier strings; never supplied to the product.'});
+318: 
+319:   diagnosticStage='observe-race-release';const raceOutcome=await releaseGate(racedHeld,'r01-race'),ui=await visibleUI(a);await artifact('r01-race-visible-ui.json',ui);let raceState,raceCommit=null,renameFrom;
+320:   if(raceOutcome.outcome.status==='rejected'||(raceOutcome.outcome.status==='returned'&&raceOutcome.outcome.isApplied===false)){
+321:     assert.equal(report.networkOperations.slice(racedHeld.networkStart).filter(item=>item.principal==='alice').length,0,'Rejected race submitted an Alice source append: preserve and classify before further mutation');assert.deepEqual(database(),peer.authority);
+322:     raceState=await captureState(peer.authority,peerTexts,'r01-race-rejected',peer,[]);
+323:     for(const principal of['alice','bob']){for(const path of diagnosticPaths){assert.deepEqual(modelAt(raceState.clients[principal],path),modelAt(peer.clients[principal],path));assert.deepEqual(docAt(raceState.clients[principal],path),docAt(peer.clients[principal],path));}assert.deepEqual(raceState.callbacks[principal].native,peer.callbacks[principal].native);assert.deepEqual(raceState.callbacks[principal].plugin.events,peer.callbacks[principal].plugin.events);}
+324:     report.riskDisposition='protected_rejection_at_tested_boundary';renameFrom=current;
+325:   }else if(raceOutcome.outcome.status==='returned'&&raceOutcome.outcome.isApplied===true){
+326:     try{raceCommit=await admitted(a,racedHeld.networkStart,peer.authority,racedHeld.validation.expectedIds,'r01-race-accepted');}
+327:     catch(error){
+328:       if(error.acceptedAuthorityViolation){
+329:         const violation=error.acceptedAuthorityViolation;report.riskDisposition='unsafe_accepted_result';report.finding={kind:'actual_accepted_rename_violated_complete_authority_invariants',operationId:violation.result.operationId,revision:violation.result.authority.revision,message:violation.message,freshRecoveryAttempted:false};
+330:         await artifact('r01-unsafe-authority-violation.json',{finding:report.finding,violation,peerAuthority:peer.authority,gate:raceOutcome});await artifact('report.partial.json',report);
+331:         throw Error('R01_UNSAFE: a matching committed rename violates complete intended file/transaction/metadata invariants');
+332:       }
+333:       throw error;
+334:     }
+335:     const actualTexts={};for(const path of diagnosticPaths){const file=raceCommit.authority.manifest.find(file=>file.path===path),blob=await request(a,`${base}/blobs/${file.blob}`);assert.equal(blob.status,200);assert.equal(sha(blob.bytes),file.blob);actualTexts[path]=blob.bytes.toString('utf8');}
+336:     await artifact('r01-race-comparison.json',{actualTexts,intended,counterfactual,actualMatchesIntended:diagnosticPaths.every(path=>actualTexts[path]===intended[path]),actualMatchesStaleCounterfactual:diagnosticPaths.every(path=>actualTexts[path]===counterfactual[path]),raceCommit,raceOutcome});
+337:     if(!diagnosticPaths.every(path=>actualTexts[path]===intended[path])){
+338:       report.riskDisposition='unsafe_accepted_result';report.finding={kind:'actual_committed_rename_differs_from_intent',operationId:raceCommit.operationId,revision:raceCommit.authority.revision,matchesStaleCounterfactual:diagnosticPaths.every(path=>actualTexts[path]===counterfactual[path]),freshRecoveryAttempted:false};await artifact('r01-unsafe-finding.json',report.finding);await artifact('report.partial.json',report);
+339:       // Classify authoritative corruption before downstream projection/client
+340:       // observations. Their failure must never replace this actual finding.
+341:       try{raceState=await captureState(raceCommit.authority,actualTexts,'r01-race-unsafe-observation',peer,diagnosticPaths);await assertInstalledCommit(raceCommit,raceState);}catch(error){await artifact('r01-unsafe-followup-capture-error.json',{message:error.message,stack:error.stack});}
+342:       throw Error('R01_UNSAFE: genuine native rename committed text different from independent cross-file intent');
+343:     }
+344:     raceState=await captureState(raceCommit.authority,actualTexts,'r01-race-accepted',peer,diagnosticPaths);await assertInstalledCommit(raceCommit,raceState);
+345:     report.riskDisposition='correct_accepted_result_at_tested_boundary';renameFrom=raced;
+346:   }else throw Error('R01_UNCERTAIN: unexpected actual adapter outcome');
+347:   assert.equal(report.browserErrors.length,0,'Unexpected browser errors require classification before any recovery edit');
+348:   for(const principal of['alice','bob'])for(const identity of raceState.identities[principal]){assert.equal(identity.sameYText,true);assert.equal(identity.sameDocument,true);assert.equal(identity.sameHistory,true);}
+349:   await artifact('r01-safe-race-checkpoint.json',{riskDisposition:report.riskDisposition,raceOutcome,raceCommit,raceState,ui});
+350:   diagnosticStage='fresh-current-state-control';const recoveryHeld=await interactiveRename(renameFrom,recovered,raceState,'r01-recovery'),recoveryOutcome=await releaseGate(recoveryHeld,'r01-recovery');assert.equal(recoveryOutcome.outcome.status,'returned');assert.equal(recoveryOutcome.outcome.isApplied,true);
+351:   const recoveryCommit=await admitted(a,recoveryHeld.networkStart,raceState.authority,recoveryHeld.validation.expectedIds,'r01-recovery'),recoveryTexts={...fixtureTexts(recovered),[diagnosticPaths[1]]:prefix+fixtureTexts(recovered)[diagnosticPaths[1]]},recovery=await captureState(recoveryCommit.authority,recoveryTexts,'r01-recovery',raceState,diagnosticPaths);await assertInstalledCommit(recoveryCommit,recovery);assert.equal(report.browserErrors.length,0);await providerIdentity('r01-final');
+352:   diagnosticStage='complete';return{riskDisposition:report.riskDisposition,positiveControlPassed:true,positiveReceipt:positiveCommit.response.receipt,actualRaceOutcome:raceOutcome.outcome,peerReceipt:peerCommit.response.receipt,renameReceipt:raceCommit?.response.receipt??null,freshControlReceipt:recoveryCommit.response.receipt,providerAttributionLimit:provider.attributionLimit,doesNotQualifyArchitecture:true};
+353: }
+FROZENRUNNERLINES 416 443
+416:   await check('R01-02','Genuine TypeScript cross-file rename with exact peer installation',diagnostic);
+417:   assert.equal(report.browserErrors.length,0);assert.equal((report.captureErrors??[]).length,0);
+418:   report.result='diagnostic_safe_at_tested_boundary';
+419: }catch(error){
+420:   report.result='failed';if(report.riskDisposition!=='unsafe_accepted_result')report.riskDisposition='incomplete_diagnostic';
+421:   report.failure={stage:diagnosticStage,activeGateId,name:error.name,message:error.message,stack:error.stack};process.exitCode=1;
+422:   await artifact('report.failure.json',report);
+423:   for(const [name,client]of clients){
+424:     const bounded=async(label,action)=>{try{let timer;try{const value=await Promise.race([action(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Failure capture timeout: '+label)),12000);})]);await artifact(`failure-${name}-${label}.json`,value);}finally{clearTimeout(timer);}}catch(failure){report.captureErrors??=[];report.captureErrors.push({principal:name,boundary:label,message:failure.message,stack:failure.stack});}};
+425:     try{if(!(await client.page.locator('input[type=password]').isVisible()))await client.page.screenshot({path:join(out,`failure-${name}.png`)});}catch{}
+426:     await bounded('native',()=>inspect(client));await bounded('draft',()=>native(client,'canvas.source.exportDraft',false));await bounded('native-callbacks',()=>native(client,'canvas.source.nativeObservations'));
+427:     for(const observer of client.observerNames)await bounded(`plugin-${observer}`,()=>native(client,'canvasSourceProof.observations',observer));
+428:     await bounded('visible-ui',()=>visibleUI(client));await Promise.allSettled(client.responseCaptureTasks);await artifact(`failure-${name}-responses.json`,client.appendResponses);
+429:   }
+430:   try{await artifact('failure-authority.json',database());}catch(error){report.captureErrors??=[];report.captureErrors.push({boundary:'database',message:error.message});}
+431:   try{await consistent('failure-final');}catch(error){report.captureErrors??=[];report.captureErrors.push({boundary:'source-projection-consistency',message:error.message});}
+432: }finally{
+433:   // No source repair, retry, gate-release fallback, or fixture cleanup here.
+434:   // Pending gates belong to the captured failed attempt and remain preserved.
+435:   for(const client of clients.values())await Promise.allSettled(client.responseCaptureTasks);
+436:   for(const browser of browsers)try{await browser.close();}catch(error){report.cleanupErrors??=[];report.cleanupErrors.push({kind:'browser-close',message:error.message});}
+437:   report.finalCommit=git('rev-parse','HEAD');report.sourceDirtyAfter=git('status','--porcelain')!=='';
+438:   if(report.finalCommit!==expectedCommit||report.sourceDirtyAfter){report.result='failed';report.stateFailure='Frozen source changed';process.exitCode=1;}
+439:   if((report.captureErrors??[]).length){report.result='failed';process.exitCode=1;}
+440:   report.finishedAt=new Date().toISOString();report.finalStage=diagnosticStage;report.activeGateId=activeGateId;
+441:   await artifact('report.json',report);
+442:   console.log(JSON.stringify({result:report.result,riskDisposition:report.riskDisposition,report:join(out,'report.json'),architectureProofsVerified:[],normalGroupsQualified:[],mutantsQualified:[],scratchQualified:[]}));
+443: }

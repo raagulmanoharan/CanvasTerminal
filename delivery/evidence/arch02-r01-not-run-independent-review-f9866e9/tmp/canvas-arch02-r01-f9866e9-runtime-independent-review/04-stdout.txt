@@ -1,0 +1,314 @@
+PREFLIGHT_COMMANDS
+[
+  {
+    "label": "head",
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.567259+00:00",
+    "finishedAt": "2026-11-28T04:20:54.568802+00:00",
+    "exitCode": 0,
+    "stdout": "head.stdout",
+    "stderr": "head.stderr"
+  },
+  {
+    "label": "clean",
+    "command": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.568885+00:00",
+    "finishedAt": "2026-11-28T04:20:54.584671+00:00",
+    "exitCode": 0,
+    "stdout": "clean.stdout",
+    "stderr": "clean.stderr"
+  },
+  {
+    "label": "codec-git-index-js",
+    "command": [
+      "git",
+      "show",
+      "f9866e9b40188a6a9fc54d24749502afd60bbd9a:packages/source-runtime/index.js"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.591280+00:00",
+    "finishedAt": "2026-11-28T04:20:54.592929+00:00",
+    "exitCode": 0,
+    "stdout": "codec-git-index-js.stdout",
+    "stderr": "codec-git-index-js.stderr"
+  },
+  {
+    "label": "codec-git-index-d-ts",
+    "command": [
+      "git",
+      "show",
+      "f9866e9b40188a6a9fc54d24749502afd60bbd9a:packages/source-runtime/index.d.ts"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.593216+00:00",
+    "finishedAt": "2026-11-28T04:20:54.594442+00:00",
+    "exitCode": 0,
+    "stdout": "codec-git-index-d-ts.stdout",
+    "stderr": "codec-git-index-d-ts.stderr"
+  },
+  {
+    "label": "codec-git-package-json",
+    "command": [
+      "git",
+      "show",
+      "f9866e9b40188a6a9fc54d24749502afd60bbd9a:packages/source-runtime/package.json"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.594657+00:00",
+    "finishedAt": "2026-11-28T04:20:54.596923+00:00",
+    "exitCode": 0,
+    "stdout": "codec-git-package-json.stdout",
+    "stderr": "codec-git-package-json.stderr"
+  },
+  {
+    "label": "codec-git-package-lock-json",
+    "command": [
+      "git",
+      "show",
+      "f9866e9b40188a6a9fc54d24749502afd60bbd9a:packages/source-runtime/package-lock.json"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.597161+00:00",
+    "finishedAt": "2026-11-28T04:20:54.598286+00:00",
+    "exitCode": 0,
+    "stdout": "codec-git-package-lock-json.stdout",
+    "stderr": "codec-git-package-lock-json.stderr"
+  },
+  {
+    "label": "codec-and-toolchain",
+    "command": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import{createRequire}from\"node:module\";import{pathToFileURL}from\"node:url\";const r=createRequire(process.cwd()+\"/package.json\"),c=createRequire(process.argv[1]+\"/package.json\");let local;try{local=r.resolve(\"./packages/source-runtime/node_modules/yjs/package.json\")}catch(e){local=e.code}await import(pathToFileURL(process.argv[1]+\"/index.js\"));console.log(JSON.stringify({node:process.version,playwright:r(\"playwright/package.json\").version,codecYjs:c(\"yjs/package.json\").version,codecLib0:c(\"lib0/package.json\").version,codecIsomorphic:c(\"isomorphic.js/package.json\").version,localYjsLookup:local}));",
+      "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.598518+00:00",
+    "finishedAt": "2026-11-28T04:20:54.698751+00:00",
+    "exitCode": 0,
+    "stdout": "codec-and-toolchain.stdout",
+    "stderr": "codec-and-toolchain.stderr"
+  },
+  {
+    "label": "chromium-version",
+    "command": [
+      "/usr/bin/chromium",
+      "--version"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.699005+00:00",
+    "finishedAt": "2026-11-28T04:20:54.738163+00:00",
+    "exitCode": 0,
+    "stdout": "chromium-version.stdout",
+    "stderr": "chromium-version.stderr"
+  },
+  {
+    "label": "container-postgres",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"Running\":{{json .State.Running}},\"Labels\":{{json .Config.Labels}},\"User\":{{json .Config.User}},\"Mounts\":[{{range $i,$m := .Mounts}}{{if $i}},{{end}}{\"Type\":{{json $m.Type}},\"Name\":{{json $m.Name}},\"Destination\":{{json $m.Destination}},\"RW\":{{json $m.RW}}}{{end}}],\"Ports\":{{json .NetworkSettings.Ports}},\"SelectedFlags\":\"{{range .Config.Env}}{{if eq . \"CANVAS_SOURCE_PROOF_INSTRUMENTATION=1\"}}INSTRUMENTATION_ENABLED{{end}}{{if eq . \"CANVAS_SOURCE_PROOF_VARIANT=none\"}}VARIANT_NONE{{end}}{{end}}\"}",
+      "a3528adbdba3a5eab8465bec59b5a062071ca5e47afad5954c4614f7a011f958"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-28T04:20:54.738361+00:00",
+    "finishedAt": "2026-11-28T04:20:54.751699+00:00",
+    "exitCode": 1,
+    "stdout": "container-postgres.stdout",
+    "stderr": "container-postgres.stderr"
+  }
+]
+
+QUERY_DOMAINS {
+  "argvBytes": 541,
+  "argvSha256": "481bed03f972cc7e0ff9ff35745870a6e68ac4430d50e0944c85e0bad7b92b37",
+  "retainedFileBytes": 542,
+  "retainedFileSha256": "9c7814ffcbe9c45e0a1032fb426f99931894607d94f3c6ec7db1af4987c42c5a",
+  "fileEqualsArgvPlusOneLF": true
+}
+ROOTRECORD /tmp/canvas-arch02-f9866e9-r01-ready.json SHA256 032769138a4afd3db535dc94fd1123243ca35a8ed50d1313e6003f8708034e12 KEYS ['at', 'command', 'exitCode', 'status', 'disk']
+{
+  "at": "2026-11-28T04:18:35.524375+00:00",
+  "command": [
+    "node",
+    "scripts/proofs/source-collaboration.mjs",
+    "status",
+    "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json"
+  ],
+  "exitCode": 0,
+  "status": {
+    "runId": "arch02-b5fef34ac7",
+    "status": "ready",
+    "variant": "none",
+    "origin": "http://arch02-b5fef34ac7.ide.localhost:4342",
+    "scope": {
+      "tenantId": "t-arch02-b5fef34ac7",
+      "roomId": "r-arch02-b5fef34ac7",
+      "workspaceId": "w-arch02-b5fef34ac7"
+    },
+    "images": {
+      "source": {
+        "reference": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+        "id": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+        "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+        "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+      },
+      "theia": {
+        "reference": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+        "id": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+        "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+        "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+      },
+      "gateway": {
+        "reference": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+        "id": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+        "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+        "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+      }
+    },
+    "containers": {
+      "postgres": {
+        "id": "a3528adbdba3a5eab8465bec59b5a062071ca5e47afad5954c4614f7a011f958",
+        "image": "sha256:b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3",
+        "running": true,
+        "pid": 278809,
+        "mounts": [
+          {
+            "Type": "bind",
+            "Destination": "/run/canvas/postgres-password",
+            "RW": false
+          },
+          {
+            "Type": "volume",
+            "Name": "arch02-b5fef34ac7-postgres",
+            "Destination": "/var/lib/postgresql",
+            "RW": true
+          }
+        ],
+        "ports": {
+          "5432/tcp": null
+        },
+        "networks": [
+          "arch02-b5fef34ac7-internal"
+        ]
+      },
+      "source": {
+        "id": "2a213837ae515fa06e9e3339af9335d01ced055d5da203053c8a73bb663437aa",
+        "image": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+        "running": true,
+        "pid": 279061,
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "arch02-b5fef34ac7-projection",
+            "Destination": "/workspace/repo",
+            "RW": true
+          },
+          {
+            "Type": "bind",
+            "Destination": "/run/canvas/source.json",
+            "RW": false
+          },
+          {
+            "Type": "volume",
+            "Name": "arch02-b5fef34ac7-cas",
+            "Destination": "/var/lib/canvas/cas",
+            "RW": true
+          }
+        ],
+        "ports": {
+          "8080/tcp": null
+        },
+        "networks": [
+          "arch02-b5fef34ac7-internal"
+        ]
+      },
+      "gateway": {
+        "id": "e7e43203d0b7aa29ef4ddd5d0cea4d9d1747433f48d82607e6df2596466e3d80",
+        "image": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+        "running": true,
+        "pid": 279218,
+        "mounts": [
+          {
+            "Type": "bind",
+            "Destination": "/run/canvas/gateway.json",
+            "RW": false
+          }
+        ],
+        "ports": {
+          "4312/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "4342"
+            }
+          ]
+        },
+        "networks": [
+          "arch02-b5fef34ac7-edge",
+          "arch02-b5fef34ac7-internal"
+        ]
+      },
+      "theia": {
+        "id": "7cca8c418f691ac953524eb97832aca677864eaa59ccbc20e8123939da793ea8",
+        "image": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+        "running": true,
+        "pid": 279384,
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "arch02-b5fef34ac7-projection",
+            "Destination": "/workspace/repo",
+            "RW": false
+          }
+        ],
+        "ports": {
+          "3000/tcp": null,
+          "3001/tcp": null
+        },
+        "networks": [
+          "arch02-b5fef34ac7-internal"
+        ]
+      }
+    }
+  },
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          63G   54G  5.9G  91% /workspace\n"
+}
+ROOTRECORD /tmp/canvas-arch02-start-f9866e9-r01-execution.json SHA256 88cc735a488f502387e2d036212c8da377bcd598c5b80cf9e167972fd5e8f8a7 KEYS ['command', 'commit', 'variant', 'startedAt', 'finishedAt', 'exitCode', 'signal', 'log', 'statePath', 'frozenImageEnvironment', 'runId', 'origin', 'status']
+{
+  "command": [
+    "node",
+    "scripts/proofs/source-collaboration.mjs",
+    "start",
+    "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json"
+  ],
+  "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "variant": "none",
+  "startedAt": "2026-11-28T04:13:49.621174+00:00",
+  "finishedAt": "2026-11-28T04:14:33.976895+00:00",
+  "exitCode": 0,
+  "signal": null,
+  "log": "/tmp/canvas-arch02-start-f9866e9-r01.txt",
+  "statePath": "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json",
+  "frozenImageEnvironment": {
+    "ARCH02_VARIANT": "none",
+    "ARCH02_PORT": "4342",
+    "ARCH02_SOURCE_IMAGE": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+    "ARCH02_THEIA_IMAGE": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+    "ARCH02_GATEWAY_IMAGE": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4"
+  },
+  "runId": "arch02-b5fef34ac7",
+  "origin": "http://arch02-b5fef34ac7.ide.localhost:4342",
+  "status": "ready"
+}

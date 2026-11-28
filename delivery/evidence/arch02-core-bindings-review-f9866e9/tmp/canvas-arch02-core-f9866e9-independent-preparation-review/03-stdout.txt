@@ -1,0 +1,35 @@
+{
+  "candidate": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "originalSha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c",
+  "originalBytes": 167277,
+  "successorSha256": "2fdeb464ed79f49b0005aca4298740b5bab0d5f09ab4c20704c3bec6e00c0c4f",
+  "successorBytes": 167290,
+  "singleAllowedUsageFilenameReplacement": true,
+  "forwardReverseAllOtherBytesEqual": true,
+  "all40and64HexLiteralsIdentical": true,
+  "QPreparationFilesVerified": 10,
+  "dynamicExactSourceContextCodecAndImageChecksUnchanged": [
+    "assert.equal(git('rev-parse','HEAD'), expectedCommit)",
+    "assert.equal(manifest.commit, expectedCommit)",
+    "assert.equal(sha(JSON.stringify(manifest.files)), manifest.contextSha256)",
+    "`${expectedCommit}:packages/source-runtime/${file}`",
+    "assert.equal(state.images[role].commit, expectedCommit)",
+    "assert.equal(image.Config.Labels['org.canvas-ide.source-context-sha256'], manifest.contextSha256)"
+  ],
+  "requiredNormalGroups": 17,
+  "requiredActualMutants": 9,
+  "requiredExternalScratch": [
+    "mode600",
+    "interrupt-cleanup"
+  ],
+  "pendingOriginalRequirements": [
+    "all actual negative-control executions",
+    "same-image scratch ownership/interruption regressions"
+  ],
+  "QSyntaxActualExitCode": 0,
+  "QInertActualExitCode": 0,
+  "QInertExecutionStatus": "not_run",
+  "VRunnerExecuted": false,
+  "fixtureAccessByV": false,
+  "currentSourceClean": true
+}

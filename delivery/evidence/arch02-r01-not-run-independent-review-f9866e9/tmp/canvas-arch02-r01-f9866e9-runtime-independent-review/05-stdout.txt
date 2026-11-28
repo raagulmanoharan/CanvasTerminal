@@ -1,0 +1,135 @@
+FILE collection.json
+{
+  "runId": "arch02-b5fef34ac7",
+  "streamsSeparated": true,
+  "observations": [
+    {
+      "role": "postgres",
+      "containerId": "a3528adbdba3a5eab8465bec59b5a062071ca5e47afad5954c4614f7a011f958",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "complete": true
+    },
+    {
+      "role": "source",
+      "containerId": "2a213837ae515fa06e9e3339af9335d01ced055d5da203053c8a73bb663437aa",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "complete": true
+    },
+    {
+      "role": "gateway",
+      "containerId": "e7e43203d0b7aa29ef4ddd5d0cea4d9d1747433f48d82607e6df2596466e3d80",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "complete": true
+    },
+    {
+      "role": "theia",
+      "containerId": "7cca8c418f691ac953524eb97832aca677864eaa59ccbc20e8123939da793ea8",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "complete": true
+    }
+  ]
+}
+
+FILE gateway.stderr.log
+
+FILE gateway.stdout.log
+2026-11-28T04:14:05.352643761Z {"service":"ARCH-02 private gateway","runId":"arch02-b5fef34ac7","port":4312}
+
+FILE postgres.stderr.log
+2026-11-28T04:13:59.271057282Z initdb: warning: enabling "trust" authentication for local connections
+2026-11-28T04:13:59.271072094Z initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-11-28T04:13:59.595250200Z 2026-11-28 04:13:59.595 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-28T04:13:59.595621771Z 2026-11-28 04:13:59.595 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-11-28T04:13:59.595627119Z 2026-11-28 04:13:59.595 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-11-28T04:13:59.596541060Z 2026-11-28 04:13:59.596 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-28T04:13:59.599627523Z 2026-11-28 04:13:59.599 UTC [87] LOG:  database system was shut down at 2026-11-28 04:13:59 UTC
+2026-11-28T04:13:59.601041360Z 2026-11-28 04:13:59.600 UTC [1] LOG:  database system is ready to accept connections
+2026-11-28T04:18:59.622520209Z 2026-11-28 04:18:59.622 UTC [85] LOG:  checkpoint starting: time
+2026-11-28T04:19:14.913309189Z 2026-11-28 04:19:14.913 UTC [85] LOG:  checkpoint complete: wrote 152 buffers (0.9%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=15.237 s, sync=0.010 s, total=15.292 s; sync files=90, longest=0.001 s, average=0.001 s; distance=848 kB, estimate=848 kB; lsn=0/1C8E6A0, redo lsn=0/1C8E610
+
+FILE postgres.stdout.log
+2026-11-28T04:13:58.659375491Z The files belonging to this database system will be owned by user "postgres".
+2026-11-28T04:13:58.659417694Z This user must also own the server process.
+2026-11-28T04:13:58.659420699Z 
+2026-11-28T04:13:58.659422291Z The database cluster will be initialized with locale "en_US.utf8".
+2026-11-28T04:13:58.659423824Z The default database encoding has accordingly been set to "UTF8".
+2026-11-28T04:13:58.659425466Z The default text search configuration will be set to "english".
+2026-11-28T04:13:58.659426908Z 
+2026-11-28T04:13:58.659428020Z Data page checksums are enabled.
+2026-11-28T04:13:58.659429602Z 
+2026-11-28T04:13:58.659430975Z fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+2026-11-28T04:13:58.659769937Z creating subdirectories ... ok
+2026-11-28T04:13:58.659774914Z selecting dynamic shared memory implementation ... posix
+2026-11-28T04:13:58.699164216Z selecting default "max_connections" ... 100
+2026-11-28T04:13:58.727297505Z selecting default "shared_buffers" ... 128MB
+2026-11-28T04:13:58.731434666Z selecting default time zone ... Etc/UTC
+2026-11-28T04:13:58.731749131Z creating configuration files ... ok
+2026-11-28T04:13:58.842200300Z running bootstrap script ... ok
+2026-11-28T04:13:59.096906304Z performing post-bootstrap initialization ... ok
+2026-11-28T04:13:59.271128138Z syncing data to disk ... ok
+2026-11-28T04:13:59.271146206Z 
+2026-11-28T04:13:59.271147808Z 
+2026-11-28T04:13:59.271148980Z Success. You can now start the database server using:
+2026-11-28T04:13:59.271149991Z 
+2026-11-28T04:13:59.271150722Z     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+2026-11-28T04:13:59.271152074Z 
+2026-11-28T04:13:59.307683053Z waiting for server to start....2026-11-28 04:13:59.307 UTC [65] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg12+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-11-28T04:13:59.308761842Z 2026-11-28 04:13:59.308 UTC [65] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-11-28T04:13:59.313038745Z 2026-11-28 04:13:59.311 UTC [71] LOG:  database system was shut down at 2026-11-28 04:13:59 UTC
+2026-11-28T04:13:59.315321144Z 2026-11-28 04:13:59.315 UTC [65] LOG:  database system is ready to accept connections
+2026-11-28T04:13:59.396500153Z  done
+2026-11-28T04:13:59.396568066Z server started
+2026-11-28T04:13:59.481057357Z CREATE DATABASE
+2026-11-28T04:13:59.481625065Z 
+2026-11-28T04:13:59.481730805Z 
+2026-11-28T04:13:59.481733138Z /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-11-28T04:13:59.481734250Z 
+2026-11-28T04:13:59.482518695Z waiting for server to shut down....2026-11-28 04:13:59.482 UTC [65] LOG:  received fast shutdown request
+2026-11-28T04:13:59.482954324Z 2026-11-28 04:13:59.482 UTC [65] LOG:  aborting any active transactions
+2026-11-28T04:13:59.485155509Z 2026-11-28 04:13:59.484 UTC [65] LOG:  background worker "logical replication launcher" (PID 74) exited with exit code 1
+2026-11-28T04:13:59.485163321Z 2026-11-28 04:13:59.485 UTC [69] LOG:  shutting down
+2026-11-28T04:13:59.485440240Z 2026-11-28 04:13:59.485 UTC [69] LOG:  checkpoint starting: shutdown immediate
+2026-11-28T04:13:59.539544850Z 2026-11-28 04:13:59.539 UTC [69] LOG:  checkpoint complete: wrote 950 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.038 s, total=0.055 s; sync files=303, longest=0.001 s, average=0.001 s; distance=4410 kB, estimate=4410 kB; lsn=0/1BBA2D0, redo lsn=0/1BBA2D0
+2026-11-28T04:13:59.544157811Z 2026-11-28 04:13:59.544 UTC [65] LOG:  database system is shut down
+2026-11-28T04:13:59.582610191Z  done
+2026-11-28T04:13:59.582618203Z server stopped
+2026-11-28T04:13:59.583516090Z 
+2026-11-28T04:13:59.583518473Z PostgreSQL init process complete; ready for start up.
+2026-11-28T04:13:59.583519625Z 
+
+FILE source.stderr.log
+
+FILE source.stdout.log
+2026-11-28T04:14:01.993666003Z {"event":"source-listening","runId":"arch02-b5fef34ac7","port":8080}
+
+FILE theia.stderr.log
+2026-11-28T04:14:33.190383786Z 2026-11-28T04:14:33.190Z core:Stopwatch WARN Backend PluginLocalizationServer.initialize took longer than the expected maximum 50 milliseconds: 191.2 ms [0.937 s since backend process start]
+2026-11-28T04:14:33.202159479Z 2026-11-28T04:14:33.202Z core:Stopwatch WARN Backend ShellIntegrationInjector.initialize took longer than the expected maximum 50 milliseconds: 202.9 ms [0.949 s since backend process start]
+2026-11-28T04:14:33.211449435Z 2026-11-28T04:14:33.210Z plugin-ext:LocalPluginDeployerResolver WARN The local plugin referenced by local-dir:/home/node/.theia/plugins does not exist.
+2026-11-28T04:14:33.211452250Z 2026-11-28T04:14:33.211Z plugin-ext:LocalPluginDeployerResolver WARN The local plugin referenced by local-dir:/home/node/.theia/deployedPlugins does not exist.
+
+FILE theia.stdout.log
+2026-11-28T04:14:32.674169632Z Backend main: entry point loaded [0.421 s since backend process start]
+2026-11-28T04:14:32.674916200Z Backend server: loading modules... [0.422 s since backend process start]
+2026-11-28T04:14:32.873756637Z Backend server: container created [0.619 s since backend process start]
+2026-11-28T04:14:32.963192983Z Backend server: modules loaded [0.710 s since backend process start]
+2026-11-28T04:14:32.979843312Z Backend server: resolving application [0.726 s since backend process start]
+2026-11-28T04:14:33.076626015Z 2026-11-28T04:14:33.075Z plugin-ext:PluginApiContribution INFO Configuring to accept webviews on '^.+\.webview\..+$' hostname.
+2026-11-28T04:14:33.201715378Z 2026-11-28T04:14:33.201Z core:EnvVariablesServerImpl INFO Configuration directory URI: 'file:///home/node/.theia'
+2026-11-28T04:14:33.206265352Z 2026-11-28T04:14:33.206Z core:BackendApplication INFO configured all backend app contributions
+2026-11-28T04:14:33.209258385Z 2026-11-28T04:14:33.209Z core:BackendApplication INFO Theia app listening on http://0.0.0.0:3001.
+2026-11-28T04:14:33.209995068Z 2026-11-28T04:14:33.209Z core:SettingServiceImpl INFO Settings file not found at '/home/node/.theia/backend-settings.json'. Falling back to defaults.
+2026-11-28T04:14:33.210808948Z 2026-11-28T04:14:33.210Z core:Stopwatch INFO Backend application startup sequence completed (async work may still be pending): 6.2 ms [0.957 s since backend process start]
+2026-11-28T04:14:33.210811021Z 2026-11-28T04:14:33.210Z core:Stopwatch INFO All backend contributions settled: 229.9 ms [0.957 s since backend process start]
+2026-11-28T04:14:33.217238012Z 2026-11-28T04:14:33.217Z core:Stopwatch INFO Resolve plugins list: 6.8 ms [0.964 s since backend process start]
+2026-11-28T04:14:33.225119000Z 2026-11-28T04:14:33.225Z core:Stopwatch INFO Deploy batch of 4 accepted plugins: 8.0 ms [0.972 s since backend process start]
+2026-11-28T04:14:33.225127152Z 2026-11-28T04:14:33.225Z core:Stopwatch INFO Deploy plugins list: 15.0 ms [0.972 s since backend process start]
+

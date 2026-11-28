@@ -1,0 +1,11 @@
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -21,7 +21,7 @@
+ function projectCommand(command) {
+   if (!command) return command;
+   const result = project(command, ['id', 'title', 'arguments']);
+-  if (command.arguments) result.arguments = [...command.arguments];
++  if (false) result.arguments = [...command.arguments];
+   return result;
+ }
+ function projectEdit(edit) {

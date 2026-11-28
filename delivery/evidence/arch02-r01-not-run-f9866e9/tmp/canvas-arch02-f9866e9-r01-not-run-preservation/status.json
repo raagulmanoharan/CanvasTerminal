@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "kind": "immutable_status_only_preflight_failure_preservation",
+  "createdAt": "2026-11-28T04:24:23.154395+00:00",
+  "verifier": "Q /root/runtime_verification",
+  "risk": "R-01",
+  "executionStatus": "not_run",
+  "disposition": "verifier_preflight_metadata_query_failed_before_R01_launch",
+  "verifierIssue": {
+    "id": "BUG-066",
+    "severity": "S3",
+    "owner": "Q",
+    "status": "open (root records canonical status)",
+    "classification": "Verifier evidence/introspection query defect; no product/runtime result inferred.",
+    "observed": "Docker inspect Go-template directly accessed optional Mount.Name on a bind mount; the daemon returned missing-map-key error.",
+    "faultExpression": "$m.Name",
+    "queryFile": "failing-query.txt",
+    "exactQuerySha256": "481bed03f972cc7e0ff9ff35745870a6e68ac4430d50e0944c85e0bad7b92b37",
+    "actualCommand": {
+      "label": "container-postgres",
+      "command": [
+        "docker",
+        "inspect",
+        "--format",
+        "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"Running\":{{json .State.Running}},\"Labels\":{{json .Config.Labels}},\"User\":{{json .Config.User}},\"Mounts\":[{{range $i,$m := .Mounts}}{{if $i}},{{end}}{\"Type\":{{json $m.Type}},\"Name\":{{json $m.Name}},\"Destination\":{{json $m.Destination}},\"RW\":{{json $m.RW}}}{{end}}],\"Ports\":{{json .NetworkSettings.Ports}},\"SelectedFlags\":\"{{range .Config.Env}}{{if eq . \"CANVAS_SOURCE_PROOF_INSTRUMENTATION=1\"}}INSTRUMENTATION_ENABLED{{end}}{{if eq . \"CANVAS_SOURCE_PROOF_VARIANT=none\"}}VARIANT_NONE{{end}}{{end}}\"}",
+        "a3528adbdba3a5eab8465bec59b5a062071ca5e47afad5954c4614f7a011f958"
+      ],
+      "cwd": "/workspace/canvas-ide-integration",
+      "startedAt": "2026-11-28T04:20:54.738361+00:00",
+      "finishedAt": "2026-11-28T04:20:54.751699+00:00",
+      "exitCode": 1,
+      "stdout": "container-postgres.stdout",
+      "stderr": "container-postgres.stderr"
+    },
+    "originalErrorSha256": "8949554e3be2634afff9442c42866869a828793cdd968bd41b9512364995a060",
+    "originalErrorText": "template parsing error: template: :1:233: executing \"\" at <$m.Name>: map has no entry for key \"Name\"\n",
+    "queryCorrected": false,
+    "queryRetested": false
+  },
+  "alreadyCompletedPreflight": {
+    "commands": 9,
+    "exitZero": 8,
+    "exitOne": 1,
+    "actualOuterPreflightToolExit": 1,
+    "actualOuterToolChunk": "bb4a67",
+    "lastStep": "container-postgres read-only docker inspect",
+    "sourceCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+    "cleanGitStatusObserved": true,
+    "sourceRunner": {
+      "path": "/tmp/canvas-arch02-independent-R01-f9866e9.mjs",
+      "sha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914",
+      "retention": "Hash only, no execution or source change."
+    },
+    "sourcePreparationBinding": {
+      "path": "/tmp/canvas-arch02-R01-f9866e9-preparation/binding-proof.json",
+      "sha256": "e26fda6b650ae95e3288c69418184d7b92cc89b7bcd10d453911abb07884115c",
+      "sourcePins": {
+        "packages/theia-source/src/browser/frontend-module.js": "07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c",
+        "packages/theia-source/src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+        "packages/theia-source/src/browser/bulk.js": "e38dc5d373d91d640452e50f6f60befaa7df3bef3f1c19136c8058331e4c05b5"
+      },
+      "sourceContextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77",
+      "statement": "Previously prepared source bindings only; no runtime/image/container qualification in this interrupted preflight."
+    },
+    "codecGitSourceBytesHashOnly": [
+      {
+        "commandLabel": "codec-git-index-js",
+        "stream": "stdout",
+        "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-index-js.stdout",
+        "bytes": 17769,
+        "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+        "retention": "Source-code/source-package bytes stay unchanged at original path; hash-only reference in this compact status seal."
+      },
+      {
+        "commandLabel": "codec-git-index-d-ts",
+        "stream": "stdout",
+        "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-index-d-ts.stdout",
+        "bytes": 3893,
+        "sha256": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+        "retention": "Source-code/source-package bytes stay unchanged at original path; hash-only reference in this compact status seal."
+      },
+      {
+        "commandLabel": "codec-git-package-json",
+        "stream": "stdout",
+        "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-package-json.stdout",
+        "bytes": 479,
+        "sha256": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+        "retention": "Source-code/source-package bytes stay unchanged at original path; hash-only reference in this compact status seal."
+      },
+      {
+        "commandLabel": "codec-git-package-lock-json",
+        "stream": "stdout",
+        "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-package-lock-json.stdout",
+        "bytes": 2371,
+        "sha256": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6",
+        "retention": "Source-code/source-package bytes stay unchanged at original path; hash-only reference in this compact status seal."
+      }
+    ],
+    "toolchainObservation": {
+      "node": "v24.22.1",
+      "playwright": "1.62.1",
+      "codecYjs": "13.6.33",
+      "codecLib0": "0.2.120",
+      "codecIsomorphic": "0.2.5",
+      "localYjsLookup": "MODULE_NOT_FOUND"
+    },
+    "chromiumVersionOnlyObservation": "Chromium 155.0.8059.79 built on Debian GNU/Linux 13 (trixie)"
+  },
+  "zeroExecutionBoundary": {
+    "authorizedCf98R01Started": false,
+    "R01CommandMetadataCreated": false,
+    "R01StdoutCreated": false,
+    "R01StderrCreated": false,
+    "R01OutputDirectoryCreated": false,
+    "intendedButNeverCreatedOutputDirectory": "/tmp/canvas-arch02-f9866e9-r01-run1",
+    "R01Pid": null,
+    "R01SessionId": null,
+    "SQLQueriesExecutedByQ": 0,
+    "browserSessionsOrContextsLaunchedByQ": 0,
+    "R01TestProcessesLaunchedByQ": 0,
+    "runningQOwnedBrowserOrTestProcesses": 0,
+    "versionOnlyChromiumCLIExecuted": true,
+    "versionOnlyChromiumCLIExit": 0,
+    "qualification": "Version-only CLI and runtime-codec import are preflight identity observations, not a browser/test launch."
+  },
+  "fixtureOwnership": {
+    "runId": "arch02-b5fef34ac7",
+    "explicitlyReleasedTo": "root L",
+    "releasedPreviously": true,
+    "releaseReference": "Q explicit release message following status-only inspection tool chunk812bc0; root was told no R01 launch and no further Q fixture/network action.",
+    "fixtureMutationByQ": false,
+    "fixtureStateOrPrivateConfigModifiedByQ": false,
+    "SQLFinalHeadObservedByQ": false,
+    "finalHeadRevisionClaim": "None. SQL was never reached; no new seed/head/revision observation is claimed.",
+    "rootHandlesAnyOwnedLogsStopCleanup": true
+  },
+  "stopPolicy": {
+    "S0ValueReview": "STOP acknowledged",
+    "newTestOrFixtureOrNetworkActionDuringPreservation": false,
+    "repairRecoveryRetryOrQueryCorrection": false,
+    "implementationOrSourceOrRunnerMutation": false,
+    "allOriginalFilesPreservedUnchanged": true
+  },
+  "secretPolicy": "Private source.json/gateway.json/configuration/password/cookie/credential contents and actual Env values are excluded. The exact query contains only static instrumentation-selector literals; it emitted no actual Env data. Source-code outputs are hash-only references in this compact seal.",
+  "originalEvidenceInventory": [
+    {
+      "path": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/preflight-commands.json",
+      "bytes": 4963,
+      "sha256": "34bfe337532aa135a49bb83d4f83536f27184f2e95d7cece475c99f7f1537498"
+    },
+    {
+      "commandLabel": "head",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/head.stdout",
+      "bytes": 41,
+      "sha256": "2b54dd334ed562ed7ca3789dc64f2a7da170e8089d0ff2167911fc106656937a",
+      "retainedPath": "retained-output/head.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "head",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/head.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "clean",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/clean.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/clean.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "clean",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/clean.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/clean.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-index-js",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-index-js.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-git-index-js.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-index-d-ts",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-index-d-ts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-git-index-d-ts.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-package-json",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-package-json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-git-package-json.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-package-lock-json",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-package-lock-json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-git-package-lock-json.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-and-toolchain",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-and-toolchain.stdout",
+      "bytes": 147,
+      "sha256": "09b1e38c032f483e42e9e9021fab225180788e91b13f8cb7000308defa35e419",
+      "retainedPath": "retained-output/codec-and-toolchain.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-and-toolchain",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-and-toolchain.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-and-toolchain.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "chromium-version",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/chromium-version.stdout",
+      "bytes": 61,
+      "sha256": "917dda72b9072cb0d40fad45e5e82d10b6d3f461d2939591ee501a6a19a9cdc2",
+      "retainedPath": "retained-output/chromium-version.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "chromium-version",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/chromium-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/chromium-version.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "container-postgres",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/container-postgres.stdout",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "retainedPath": "retained-output/container-postgres.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "container-postgres",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/container-postgres.stderr",
+      "bytes": 101,
+      "sha256": "8949554e3be2634afff9442c42866869a828793cdd968bd41b9512364995a060",
+      "retainedPath": "retained-output/container-postgres.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-index-js",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-index-js.stdout",
+      "bytes": 17769,
+      "sha256": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "retention": "Source-code/source-package bytes stay unchanged at original path; hash-only reference in this compact status seal."
+    },
+    {
+      "commandLabel": "codec-git-index-d-ts",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-index-d-ts.stdout",
+      "bytes": 3893,
+      "sha256": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "retention": "Source-code/source-package bytes stay unchanged at original path; hash-only reference in this compact status seal."
+    },
+    {
+      "commandLabel": "codec-git-package-json",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-package-json.stdout",
+      "bytes": 479,
+      "sha256": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "retention": "Source-code/source-package bytes stay unchanged at original path; hash-only reference in this compact status seal."
+    },
+    {
+      "commandLabel": "codec-git-package-lock-json",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-package-lock-json.stdout",
+      "bytes": 2371,
+      "sha256": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6",
+      "retention": "Source-code/source-package bytes stay unchanged at original path; hash-only reference in this compact status seal."
+    }
+  ],
+  "retainedOutputFiles": [
+    {
+      "commandLabel": "head",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/head.stdout",
+      "bytes": 41,
+      "sha256": "2b54dd334ed562ed7ca3789dc64f2a7da170e8089d0ff2167911fc106656937a",
+      "retainedPath": "retained-output/head.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "head",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/head.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "clean",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/clean.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/clean.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "clean",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/clean.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/clean.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-index-js",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-index-js.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-git-index-js.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-index-d-ts",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-index-d-ts.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-git-index-d-ts.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-package-json",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-package-json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-git-package-json.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-git-package-lock-json",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-git-package-lock-json.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-git-package-lock-json.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-and-toolchain",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-and-toolchain.stdout",
+      "bytes": 147,
+      "sha256": "09b1e38c032f483e42e9e9021fab225180788e91b13f8cb7000308defa35e419",
+      "retainedPath": "retained-output/codec-and-toolchain.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "codec-and-toolchain",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/codec-and-toolchain.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/codec-and-toolchain.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "chromium-version",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/chromium-version.stdout",
+      "bytes": 61,
+      "sha256": "917dda72b9072cb0d40fad45e5e82d10b6d3f461d2939591ee501a6a19a9cdc2",
+      "retainedPath": "retained-output/chromium-version.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "chromium-version",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/chromium-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "retainedPath": "retained-output/chromium-version.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "container-postgres",
+      "stream": "stdout",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/container-postgres.stdout",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "retainedPath": "retained-output/container-postgres.stdout",
+      "retention": "Exact existing bytes copied without transformation."
+    },
+    {
+      "commandLabel": "container-postgres",
+      "stream": "stderr",
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-q-evidence/container-postgres.stderr",
+      "bytes": 101,
+      "sha256": "8949554e3be2634afff9442c42866869a828793cdd968bd41b9512364995a060",
+      "retainedPath": "retained-output/container-postgres.stderr",
+      "retention": "Exact existing bytes copied without transformation."
+    }
+  ],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": [],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": []
+}

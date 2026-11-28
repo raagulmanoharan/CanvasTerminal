@@ -1,0 +1,31 @@
+{
+  "id": "Q61-NC-NATIVE-EAGER-LATE",
+  "group": "native",
+  "targetCase": "Q61-N02",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-N02(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate",
+  "environmentOverrides": {
+    "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/observations"
+  },
+  "startedAt": "2026-11-28T04:01:08.089777+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "getCodeActions.slice.js",
+      "sha256": "1c03c0406a82e07253f1f0a2fcac667eadb7e0472ee41b9025eaca65c103df86"
+    },
+    {
+      "path": "applyCodeAction.slice.js",
+      "sha256": "9d50d28f67044fbfcca106cbc11083cf8618642d6c6dc965710714b676fbe785"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:08.249684+00:00"
+}

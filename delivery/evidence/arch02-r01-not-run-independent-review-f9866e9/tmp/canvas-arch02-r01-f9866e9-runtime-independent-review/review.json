@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_R01_not_run_preflight_and_root_cleanup_preservation_review",
+  "role": "V",
+  "reviewer": "/root/independent_review",
+  "createdAt": "2026-11-28T04:27:47.177016+00:00",
+  "candidate": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "runId": "arch02-b5fef34ac7",
+  "disposition": "Accept retained status/preservation evidence only. R01cf98 was never started; read-only verifier preflight failed before SQL/browser/test steps. No safe rejection, accepted intended edit, unsafe accepted effect or fresh retry was observed atf986. Runtime qualification is not_run/incomplete, BUG061 after remains unresolved, and the S0 value STOP continues.",
+  "preservationEvidenceAccepted": true,
+  "executionStatus": "not_run",
+  "diagnosticClassification": "incomplete_preflight_not_product_result",
+  "R01RuntimeExecuted": false,
+  "primaryR01ExitCode": null,
+  "runtimeApproved": false,
+  "QActualPreflight": {
+    "statusSeal": {
+      "path": "/tmp/canvas-arch02-f9866e9-r01-not-run-preservation/status.json",
+      "sha256": "6b8376792caeaacd829435325b56a108ed231441f28b726330d2f61b154e1ef0"
+    },
+    "manifestSha256": "35a64f6d4d6688e3146175657ae2f8a984fd709d8799a4e2eda9940bf8ff1663",
+    "manifestEntriesVerified": 17,
+    "totalSealFilesIncludingManifest": 18,
+    "commands": 9,
+    "actualSubprocessExitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "actualOuterPreflightExitCode": 1,
+    "outerToolChunk": "bb4a67",
+    "runnerInvoked": false,
+    "R01MetadataOrOutputDirectoryPresent": false,
+    "QSQLQueries": 0,
+    "QBrowserSessionsOrContexts": 0,
+    "QR01Processes": 0,
+    "chromiumVersionOnlyExitCode": 0,
+    "interpretation": "Git source/toolchain identity import and Chromium --version are preflight observations. They are not R01/native provider/browser test execution. The immutable Q status explicitly attests no R01 process/session/command/output and release; retained nine-command history and absent intended output corroborate that boundary."
+  },
+  "BUG066": {
+    "id": "BUG-066",
+    "severity": "S3",
+    "owner": "Q",
+    "classification": "Verifier metadata/introspection query defect",
+    "rootCause": "Read-only docker inspect Go-template accesses optional $m.Name directly. The exact owned postgres READY receipt includes a bind mount with no Name field, and the original inspect stderr says map has no entry for key Name.",
+    "failingExpression": "{{json $m.Name}}",
+    "errorSha256": "8949554e3be2634afff9442c42866869a828793cdd968bd41b9512364995a060",
+    "actualExitCode": 1,
+    "queryArgumentSha256": "481bed03f972cc7e0ff9ff35745870a6e68ac4430d50e0944c85e0bad7b92b37",
+    "retainedFileWithOneLFSha256": "9c7814ffcbe9c45e0a1032fb426f99931894607d94f3c6ec7db1af4987c42c5a",
+    "hashDomainClarification": "Q exactQuerySha256 hashes the541-byte argv string. failing-query.txt contains the same bytes plus one LF and is542bytes; its different manifest hash is expected and independently verified.",
+    "queryRepaired": false,
+    "queryRetested": false,
+    "scope": "Verifier-only failure. No app repair, source defect or fresh native runtime outcome is inferred; any future correction/retest remains paused."
+  },
+  "rootPreservationInspectedNotExecutedByV": {
+    "startupActualExitCode": 0,
+    "READYActualExitCode": 0,
+    "variant": "none",
+    "sourceImageBinding": "All three immutablef986image IDs/context match previously reviewed build metadata in retained READY receipt.",
+    "postReleaseSQLActualExitCode": 0,
+    "finalSQLHead": {
+      "workspaceId": "w-arch02-b5fef34ac7",
+      "headSequence": 1,
+      "headRevision": {
+        "id": "14c48552-fe76-41e5-a613-29223cf2542b",
+        "scope": {
+          "roomId": "r-arch02-b5fef34ac7",
+          "tenantId": "t-arch02-b5fef34ac7",
+          "workspaceId": "w-arch02-b5fef34ac7"
+        },
+        "sequence": 1,
+        "writerEpoch": 1
+      },
+      "manifestHash": "60f9c13eb2e421b81d113d5460ee5d3c79a0a1219443008914e46f5929d3923b",
+      "commitCount": 1,
+      "operationIds": [
+        "seed-arch02-b5fef34ac7"
+      ]
+    },
+    "rootFinalSQLRecord": {
+      "path": "/tmp/canvas-arch02-r01-f9866e9-runtime-independent-review/root-preservation/canvas-arch02-f9866e9-r01-root-final-head.json",
+      "sha256": "0cda5ab2bd9af1dc02decb18ff50ba0da4ff3ee54877d55e3f49fdfed8ad2074"
+    },
+    "meaning": "At root post-release read-only query, only the owned seed operation exists. This corroborates no diagnostic source append. The exact current seed revision is observed here; no unretained initial SQL snapshot is fabricated.",
+    "redactedLogs": "Four exact READYcontainer IDs; all collection operations exit0, signalnull, complete true. Startup warnings remain retained; no browser or TypeScript activity is inferred from server startup.",
+    "logCollection": {
+      "path": "/tmp/canvas-arch02-r01-f9866e9-runtime-independent-review/root-preservation/redacted-logs/collection.json",
+      "sha256": "164c2896b03fcce51c1e9f41355d82af8d92d890f8fb307e58e566756874b2d4"
+    },
+    "ownedStopActualExitCode": 0,
+    "ownedStopStatus": "stopped",
+    "removeData": true,
+    "stopReceipt": {
+      "path": "/tmp/canvas-arch02-r01-f9866e9-runtime-independent-review/root-preservation/canvas-arch02-f9866e9-r01-root-stop.json",
+      "sha256": "ffdd3c054dbf9117419c8dcf98fe854a159c07ee2e7e9023b769747175ee5def"
+    },
+    "cleanupBoundary": "Root executed logs/stop/remove-data after Qrelease. V read/copies receipts only; no daemon query or resource cleanup by V, no claim based on new process/volume inventory."
+  },
+  "ownershipAndStop": {
+    "QExplicitReleaseToRoot": true,
+    "QReportedNoOwnedProcessRunning": true,
+    "rootOwnedFixtureStopped": true,
+    "S0ValueStopContinues": true,
+    "productImplementationAndNextSprintPaused": true,
+    "reason": "Root reported actual S0 value checkpoint STOP: comparativeUX unproven, without observed two-person workflow or demonstrated benefit over added mental model versus Cursor/VSCode. This preservation review advances no user-value judgment or gate.",
+    "matrixOrNextFixtureAuthorized": false
+  },
+  "evidenceIntegrity": {
+    "checks": {
+      "path": "/tmp/canvas-arch02-r01-f9866e9-runtime-independent-review/preservation-checks.json",
+      "sha256": "ced05d47b39646daab287d688f48cb3e126d3140d582615b2fd655156c59f82b"
+    },
+    "allOriginalReferencedQBytesVerified": {
+      "path": "/tmp/canvas-arch02-r01-f9866e9-runtime-independent-review/Q-original-artifact-checks.json",
+      "sha256": "2b57fdb89d327499b914d8ac31c554ec2a42120f8d00f93a4512523cc6196264"
+    },
+    "safeQSealCopy": "Q-not-run-status-seal",
+    "safeRootPreservationCopy": "root-preservation",
+    "original851Cf98E0AndUnsafe3aacDossierUnchanged": true,
+    "sourceAndBuildComponentPreparationReviewsRemainImmutable": true
+  },
+  "captureLimits": [
+    "No R01 execution exists, so there are no genuine native edit requests/receipts, stale rejection/acceptance result, retry, callbacks, mounted diagnostic bytes or provider observations to review atf986. Their absence cannot be converted to a pass.",
+    "Q status attestation supplies process/browser never-started negatives; V did not inspect processes, private state or daemon. The retained command sequence and missing intended output support those claims without an independent global process inventory.",
+    "Q compact seal hashes four source stdout files rather than copying them; every original referenced file remains available and was independently rehashed. Full originalpreflight9command metadata and non-source stdout/stderr are copied exactly.",
+    "Outer preflight tool chunk/actualexit is retained byQ attribution; a standalone outer orchestration script/process trace was not provided. No replacement trace was reconstructed.",
+    "RootSQL and stop/log receipts are actual root execution evidence; V performed only retained-file inspection and new/tmpcopy/hash work."
+  ],
+  "BUG061Status": {
+    "before": "Original3aac genuine TypeScript rename produced durable wrong source; original unsafe dossier unchanged.",
+    "after": "No genuine repaired-native outcome atf986; source/component/build/probe preparation accepted only at their earlier bounded scopes.",
+    "runtimeResolved": false,
+    "sourceNativeFixProductAccepted": false
+  },
+  "restrictionsObserved": [
+    "No fixture/private state/DB/browser/Docker/service/provider/test operation byV; no query correction, re-execution, implementation or source mutation.",
+    "Only safe already-retained status/metadata/redacted logs and review artifacts copied. No private configuration/password/cookie/certificate content read or copied."
+  ],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": [],
+  "commands": {
+    "path": "/tmp/canvas-arch02-r01-f9866e9-runtime-independent-review/command-index.json",
+    "binding": "Flat manifest covers final complete V retained-file inspection stdout/stderr and actual exits, scripts, safeQseal and root preserved records including nested manifests."
+  }
+}

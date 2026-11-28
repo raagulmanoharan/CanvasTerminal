@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_qualified_BUG061_BUG064_component_and_verifier_controls",
+  "verifier": "Q /root/runtime_verification",
+  "sealedAt": "2026-11-28T04:05:17.921903+00:00",
+  "subjectCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+  "disposition": "passed37positive_components_and10behavioral_fault_injection_controls",
+  "VPreparationApproval": {
+    "path": "/tmp/canvas-bug061-q-probes-022-independent-review/review.json",
+    "sha256": "3f5dbaa8f80f4e611d7795338bf840fc4c0d7b13194410c48a264ff855ff3136"
+  },
+  "rootAuthorization": "One37case+6helper/4native temporary control execution, after V exactprobe approval; no fixture execution.",
+  "exactInputHashes": {
+    "manifest": "02d73a600466c5708b14c64984f2cde7e0a050ad16cc257d7198dd4e7ec53385",
+    "helperProbe": "1e698a7c66d25491a7c22824de5a197a9b097fde209892fdaae56ec865574038",
+    "nativeProbe": "2547f15dba531487c4345edcb2a8a560b19c0c95d408be3b4573feab43887076",
+    "harness": "ea6fcadc4225e9e468d0c23118c0714cf7a5d8c76214c4e9f371a229e872337b",
+    "providerEdits022": "5b56a9f8adf30660b0993c5c8d7940f5ffb869cb96e02a52189b59fe520145b3",
+    "sourceArchive": "5cf60fd48d60ee08cbd039dcf4be394b201b39da5b992466fa3a35726d1d50fc",
+    "privateNativeTree": "2747d70ae536a99eabc50d46f1f5d6fec2a9a57b3f72cd4cec3a7e2e69314a15"
+  },
+  "positive": {
+    "schemaVersion": 1,
+    "kind": "positive_component_run_seal",
+    "sourceCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+    "inputManifestSha256": "02d73a600466c5708b14c64984f2cde7e0a050ad16cc257d7198dd4e7ec53385",
+    "helperProbeSha256": "1e698a7c66d25491a7c22824de5a197a9b097fde209892fdaae56ec865574038",
+    "nativeProbeSha256": "2547f15dba531487c4345edcb2a8a560b19c0c95d408be3b4573feab43887076",
+    "harnessSha256": "ea6fcadc4225e9e468d0c23118c0714cf7a5d8c76214c4e9f371a229e872337b",
+    "primaryCommand": {
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "/tmp/canvas-bug061-q-probes-022-v2/q-helper-probe.test.mjs",
+        "/tmp/canvas-bug061-q-probes-022-v2/q-native-probe.test.mjs"
+      ],
+      "cwd": "/tmp/canvas-bug061-q-probes-022-v2",
+      "environmentOverrides": {
+        "Q61_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/helper-output",
+        "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/native-output"
+      },
+      "startedAt": "2026-11-28T03:58:59.751088+00:00",
+      "exitCode": 0,
+      "stdout": "positive.stdout",
+      "stderr": "positive.stderr",
+      "authorization": "Root one qualified37-case component run after V explicit exact022probe approval; no livefixture.",
+      "pid": 275247,
+      "finishedAt": "2026-11-28T03:59:00.978940+00:00"
+    },
+    "actualExitCode": 0,
+    "tests": 37,
+    "pass": 37,
+    "fail": 0,
+    "helper": 22,
+    "native": 15,
+    "executions": 1,
+    "all4281FrozenInputFilesUnchangedBeforeAndAfter": true,
+    "boundary": "Controlled helper and exact extracted native-function components only; no actual TypeScript/F2/browser/DB/image/live IDE fixture."
+  },
+  "controlExecutions": [
+    {
+      "id": "Q61-NC1",
+      "group": "helper",
+      "targetCase": "Q61-D01",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected"
+    },
+    {
+      "id": "Q61-NC2",
+      "group": "helper",
+      "targetCase": "Q61-D01",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected"
+    },
+    {
+      "id": "Q61-NC3",
+      "group": "helper",
+      "targetCase": "Q61-D03-before-resolve",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected"
+    },
+    {
+      "id": "Q61-NC4",
+      "group": "helper",
+      "targetCase": "Q61-D08",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected"
+    },
+    {
+      "id": "Q61-NC5",
+      "group": "helper",
+      "targetCase": "Q61-D11",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected"
+    },
+    {
+      "id": "Q61-NC6",
+      "group": "helper",
+      "targetCase": "Q61-D09",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Mutated argument-array container violated selected invocation snapshot"
+    },
+    {
+      "id": "Q61-NC-NATIVE-RENAME-LATE",
+      "group": "native",
+      "targetCase": "Q61-N00",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Actual native capture/provider/mutation order assertion detected late capture"
+    },
+    {
+      "id": "Q61-NC-NATIVE-EAGER-LATE",
+      "group": "native",
+      "targetCase": "Q61-N02",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Actual native capture/provider/mutation order assertion detected late capture"
+    },
+    {
+      "id": "Q61-NC-LAZY-DISCOVERY",
+      "group": "native",
+      "targetCase": "Q61-N04-before-resolve",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected"
+    },
+    {
+      "id": "Q61-NC-OWNER-REUSE",
+      "group": "native",
+      "targetCase": "Q61-N08",
+      "actualExitCode": 1,
+      "detectedByBehavior": true,
+      "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected"
+    }
+  ],
+  "controlsSummary": {
+    "ran": 10,
+    "helper": 6,
+    "native": 4,
+    "expectedNodeExitCodes": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "executorExitCode": 0,
+    "behaviorDetected": 10,
+    "setupImportHashSyntaxFailuresCredited": 0,
+    "controlsIncomplete": 0,
+    "assertionOrHarnessEdits": 0,
+    "retries": 0,
+    "arch02ActualMutantCredit": 0
+  },
+  "processState": {
+    "positiveNodePid": 275247,
+    "positiveNodeProcPresent": false,
+    "allControlChildrenCompleted": true,
+    "controlExecutorCompletedExit0": true,
+    "ownRunningProcessOrSession": false
+  },
+  "BUG064": {
+    "before": "BUG064-before-20b.json",
+    "beforeSha256": "491598935f8369fe47f7a88df5ea62f6640b85722ed11403da3dd04b602f3b01",
+    "beforeAttribution": "Independent V actual-native-function controlled observation at20b, retained unchanged.",
+    "after": "BUG064-after-022.json",
+    "afterAttribution": "Q actual native applyCodeAction / activated source service controlled component Q61-N11; no guard on input item, canonicalstale rejection visible, no command/effect."
+  },
+  "originalUnsafeR01": {
+    "dossier": "/tmp/canvas-arch02-3aacd7c-r01-q-evidence/dossier.json",
+    "sha256": "4605cfc18f3309f3e640dc81158257283d7ca6ca83e30628f2aec9b689c0a3d4",
+    "status": "Preserved unsafe actualF2 result; not resolved by this component packet alone."
+  },
+  "preservedPreparations": [
+    "/tmp/canvas-bug061-q-probes-022-v2/manifest.json",
+    "/tmp/canvas-bug061-q-probe-c291-v1/manifest.json",
+    "/tmp/canvas-bug061-q-native-20b-v1/manifest.json"
+  ],
+  "boundary": {
+    "controlledInputs": [
+      "Providers, models, source commits, transport, notification/command sinks"
+    ],
+    "actualSubjects": "Exact helper/adapter/conversion/history and extracted patched native rename/discovery/lazy/apply functions, actual SourceBinding hook slice and source bulk proof gate.",
+    "actualTSProviderOrF2OrBrowserOrDurableDB": false,
+    "nativeFixtureStarted": false,
+    "externalCallsOrCredentialsInComponentRuns": false,
+    "normal17GroupsQualified": [],
+    "actual9MutantsQualified": [],
+    "scratch2Qualified": [],
+    "architectureProofsVerified": [],
+    "productReleaseGatesPassed": [],
+    "humanValueOrG0Review": false,
+    "liveE2BAnthropicOpenAI": "BLOCKED"
+  },
+  "fullRawRunPreserved": "/tmp/canvas-bug061-q-qualified-022-run1",
+  "compactSealOmits": "Physical unchanged dependency trees and10full temporary mutant package copies remain at rawrun/frozen paths. Compact seal retains original source archive/input/dependency hashes, exact extracted subjects, changed source/slices, mutant input bindings/diffs and complete observed stdout/stderr/exit/effects."
+}

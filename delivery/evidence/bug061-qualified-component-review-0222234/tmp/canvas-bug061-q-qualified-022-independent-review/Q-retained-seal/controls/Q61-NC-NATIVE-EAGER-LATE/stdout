@@ -1,0 +1,27 @@
+✖ Q61-N02 actual eager discovery captures before provider and stops command with notification (9.009373ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.829366
+
+✖ failing tests:
+
+test at q-native-probe.test.mjs:21:35
+✖ Q61-N02 actual eager discovery captures before provider and stops command with notification (9.009373ms)
+  AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation
+      at assertCaptureBefore (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:22:230)
+      at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:35:164
+      at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:21:150)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,119 @@
+{
+  "helper": {
+    "status": "authored_not_executed",
+    "scope": "Controlled temporary component verifier copies only, not the nine actual architecture mutants. Requires independent review and later execution authority.",
+    "controls": [
+      {
+        "id": "Q61-NC1",
+        "path": "packages/theia-source/src/browser/provider-edits.js",
+        "old": "const context = { captures: earlier ? [earlier, capture] : [capture], checkOwner };",
+        "new": "const context = { captures: (earlier ? [earlier, capture] : [capture]).map(c => ({ ...c, files: this.session.files, paths: this.paths(this.session.files), file: this.session.files.get(c.binding.fileId) })), checkOwner };",
+        "target": "Q61-D01",
+        "meaning": "Resampling basis at result must be detected by a changed second file during the held call."
+      },
+      {
+        "id": "Q61-NC2",
+        "path": "packages/theia-source/src/browser/provider-edits.js",
+        "old": "for (const path of paths) {",
+        "new": "for (const path of []) {",
+        "target": "Q61-D01",
+        "meaning": "Omitting affected endpoint freshness must fail."
+      },
+      {
+        "id": "Q61-NC3",
+        "path": "packages/theia-source/src/browser/provider-edits.js",
+        "old": "captures: earlier ? [earlier, capture] : [capture]",
+        "new": "captures: [capture]",
+        "target": "Q61-D03-before-resolve",
+        "meaning": "Losing discovery basis must be detected independently of fresh resolve basis."
+      },
+      {
+        "id": "Q61-NC4",
+        "path": "packages/theia-source/src/browser/provider-edits.js",
+        "old": "if (previous && previous.capture !== capture) previous.active = false;",
+        "new": "if (false) previous.active = false;",
+        "target": "Q61-D08",
+        "meaning": "Same original candidate/source/payload reused must invalidate old owner even without a source-version change."
+      },
+      {
+        "id": "Q61-NC5",
+        "path": "packages/theia-source/src/browser/provider-edits.js",
+        "old": "if (context) this.contexts.set(edits, context);",
+        "new": "if (context) { /* verifier control drops conversion transfer */ }",
+        "target": "Q61-D11",
+        "meaning": "Actual conversion provenance transfer cannot silently disappear."
+      },
+      {
+        "id": "Q61-NC6",
+        "path": "packages/theia-source/src/browser/provider-edits.js",
+        "old": "if (command.arguments) result.arguments = [...command.arguments];",
+        "new": "if (false) result.arguments = [...command.arguments];",
+        "target": "Q61-D09",
+        "meaning": "Per-invocation command argument array must remain independent of provider mutation."
+      }
+    ]
+  },
+  "native": {
+    "state": "authored_not_executed",
+    "controls": [
+      {
+        "id": "Q61-NC-NATIVE-RENAME-LATE",
+        "targetNative": "esm/vs/editor/contrib/rename/browser/rename.js",
+        "targetCase": "Q61-N00",
+        "mutations": [
+          {
+            "old": "const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;",
+            "new": "let sourceCapture;"
+          },
+          {
+            "old": "return sourceAdapter ? sourceAdapter.guardWorkspaceEdit(sourceCapture, result) : result;",
+            "new": "if (sourceAdapter) sourceCapture = await sourceAdapter.beginWorkspaceEdit();\n        return sourceAdapter ? sourceAdapter.guardWorkspaceEdit(sourceCapture, result) : result;"
+          }
+        ],
+        "mustFail": "Actual native provider/capture order or stale-result rejection behavioral assertion; not identity/import/syntax error."
+      },
+      {
+        "id": "Q61-NC-NATIVE-EAGER-LATE",
+        "targetNative": "esm/vs/editor/contrib/codeAction/browser/codeAction.js",
+        "targetCase": "Q61-N02",
+        "mutations": [
+          {
+            "old": "const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;",
+            "new": "let sourceCapture;"
+          },
+          {
+            "old": "const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);",
+            "new": "const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);\n            if (sourceAdapter) sourceCapture = await sourceAdapter.beginWorkspaceEdit();"
+          }
+        ],
+        "mustFail": "Native eager computation order or zero command/effect assertion."
+      },
+      {
+        "id": "Q61-NC-LAZY-DISCOVERY",
+        "targetSource": "packages/theia-source/src/browser/provider-edits.js",
+        "targetCase": "Q61-N04-before-resolve",
+        "mutations": [
+          {
+            "old": "captures: earlier ? [earlier, capture] : [capture]",
+            "new": "captures: [capture]"
+          }
+        ],
+        "mustFail": "Old discovery cannot be refreshed by new resolve capture."
+      },
+      {
+        "id": "Q61-NC-OWNER-REUSE",
+        "targetSource": "packages/theia-source/src/browser/provider-edits.js",
+        "targetCase": "Q61-N08",
+        "mutations": [
+          {
+            "old": "if (previous && previous.capture !== capture) previous.active = false;",
+            "new": "if (false) previous.active = false;"
+          }
+        ],
+        "mustFail": "Unchanged-source old original action owner must reject before command/effect."
+      }
+    ],
+    "executionPolicy": "Only independently approved later temporary copies. Preserve original package and source archives. Mutate exact product postimage/source then regenerate extracted slice and explicitly bind temporary mutant input hashes/metadata; require intended behavior assertion failure, never count preflight/hash/import/syntax failure. These are verifier component controls, not the nine architecture mutants."
+  },
+  "scope": "Authored-only temporary verifier control specifications. Original frozen files, source/archives/dependencies are never mutated. Before execution, mutant copy gets explicit mutant metadata and updated source/slice identity binding, preserving exact original inputs. Count only intended behavioral/order assertions, never identity/import/syntax failures. No architecture mutant credit."
+}

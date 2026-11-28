@@ -1,0 +1,104 @@
+{
+  "at": "2026-11-28T04:17:36.148084+00:00",
+  "reason": "Only exact three immutable obsolete3aac Theia build cache IDs, tied by original build window/steps/parent chain, unused and unshared. Original unsafe run/evidence released and archived; currentf986 and acceptedARCH01 protected. No global prune, no image or active fixture mutation.",
+  "selection": [
+    {
+      "CreatedAt": "2026-11-28 01:30:31.293869211 +0000 UTC",
+      "Description": "[stage-0 5/5] WORKDIR /opt/canvas/apps/theia",
+      "ID": "knz5pxcxdhuvubk0rdh5kwe3o",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "mjlxpujcoi68xm1pj701tzamw"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "0B",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-28 01:30:26.174941737 +0000 UTC",
+      "Description": "mount / from exec /bin/sh -c NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca SSL_CERT_FILE=/run/secrets/combined_ca REQUESTS_CA_BUNDLE=/run/secrets/combined_ca GIT_SSL_CAINFO=/run/secrets/combined_ca /bin/sh -c 'apt-get update  && apt-get install -y --no-install-recommends python3 make g++ pkg-config libsecret-1-dev libx11-dev libxkbfile-dev  && ln -s apps/theia /opt/canvas/theia  && ln -s proofs/workspace-routing /opt/canvas/proof  && cd /opt/canvas/apps/theia  && npm ci --strict-ssl=true --no-audit --no-fund  && npm run rebuild  && npm run build  && python3 /opt/canvas/proof/fetch-extensions.py /opt/canvas/plugins  && cp -R /opt/canvas/proof/proof-extension /opt/canvas/plugins/canvas-ide.workspace-routing-proof  && cp -R /opt/canvas/proofs/source-collaboration/adapter/proof-extension /opt/canvas/plugins/canvas-ide.source-collaboration-proof  && chmod -R a+rX /opt/canvas  && mkdir -p /workspace/repo  && chown -R node:node /workspace /home/node  && rm -rf /var/lib/apt/lists/* /tmp/canvas-npm-cache'",
+      "ID": "mjlxpujcoi68xm1pj701tzamw",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "i0y5yad9389oxivoh8papqqx6"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "782.9MB",
+      "Type": "regular",
+      "UsageCount": 1
+    },
+    {
+      "CreatedAt": "2026-11-28 01:29:42.86729321 +0000 UTC",
+      "Description": "[stage-0 3/5] COPY . /opt/canvas",
+      "ID": "i0y5yad9389oxivoh8papqqx6",
+      "LastUsedAt": "3 hours ago",
+      "Mutable": false,
+      "Parents": [
+        "tvmm0w15hf31u3dnqx09wfuj8"
+      ],
+      "Reclaimable": true,
+      "Shared": false,
+      "Size": "1.649MB",
+      "Type": "regular",
+      "UsageCount": 1
+    }
+  ],
+  "results": [
+    {
+      "id": "knz5pxcxdhuvubk0rdh5kwe3o",
+      "command": [
+        "docker",
+        "buildx",
+        "prune",
+        "--force",
+        "--filter",
+        "id=knz5pxcxdhuvubk0rdh5kwe3o"
+      ],
+      "exitCode": 0,
+      "stdout": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\nknz5pxcxdhuvubk0rdh5kwe3o               \ttrue \t\t0B        \t3 hours ago\nTotal:\t0B\n",
+      "stderr": ""
+    },
+    {
+      "id": "mjlxpujcoi68xm1pj701tzamw",
+      "command": [
+        "docker",
+        "buildx",
+        "prune",
+        "--force",
+        "--filter",
+        "id=mjlxpujcoi68xm1pj701tzamw"
+      ],
+      "exitCode": 0,
+      "stdout": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\nmjlxpujcoi68xm1pj701tzamw               \ttrue \t\t782.9MB   \t3 hours ago\nTotal:\t782.9MB\n",
+      "stderr": ""
+    },
+    {
+      "id": "i0y5yad9389oxivoh8papqqx6",
+      "command": [
+        "docker",
+        "buildx",
+        "prune",
+        "--force",
+        "--filter",
+        "id=i0y5yad9389oxivoh8papqqx6"
+      ],
+      "exitCode": 0,
+      "stdout": "ID\t\t\t\t\t\tRECLAIMABLE\tSIZE\t\tLAST ACCESSED\ni0y5yad9389oxivoh8papqqx6               \ttrue \t\t1.649MB   \t3 hours ago\nTotal:\t1.649MB\n",
+      "stderr": ""
+    }
+  ],
+  "exactSelectedRecordsRemoved": true,
+  "protectedImagesVerified": [
+    "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+    "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+    "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+    "sha256:cb57a959e29a7c6e111318bb476fe90557a048ebf47f79d661df14926373e195",
+    "sha256:c7e082838378fd30f092bd2354f0aca10ee22efdcc940cd3c3b3b1a0697a864b"
+  ],
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          63G   54G  5.9G  91% /workspace\n"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "Q61-NC-NATIVE-RENAME-LATE",
+  "group": "native",
+  "targetCase": "Q61-N00",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Actual native capture/provider/mutation order assertion detected late capture",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Actual native capture must precede held provider invocation and peer mutation",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation\n    at assertCaptureBefore (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:22:230)\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:25:206\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-RENAME-LATE/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "RenameSkeleton.slice.js",
+      "sha256": "3b8ffdc8ff8c2b3949953b2b887d347139e8e37961e4fee1d5ce192f69e27018"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}

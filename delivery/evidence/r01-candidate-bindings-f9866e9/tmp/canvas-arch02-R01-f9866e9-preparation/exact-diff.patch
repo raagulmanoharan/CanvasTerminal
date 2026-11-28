@@ -1,0 +1,29 @@
+--- /tmp/canvas-arch02-independent-R01.mjs
++++ /tmp/canvas-arch02-independent-R01-f9866e9.mjs
+@@ -16,7 +16,7 @@
+ const flags = new Map();
+ for (let i=2;i<process.argv.length;i++) { const key=process.argv[i]; assert.ok(key.startsWith('--')); flags.set(key.slice(2),process.argv[i+1]?.startsWith('--')||i+1===process.argv.length?true:process.argv[++i]); }
+ const usage={scenario:'R-01',executionStatus:'not_run',ordering:'diagnostic-first; fresh none-variant fixture; subsequent full qualification starts fresh',
+- invocation:'node /tmp/canvas-arch02-independent-R01.mjs --execute --stage risk --repo PATH --runtime EXACT_ARCHIVED_CODEC --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
++ invocation:'node /tmp/canvas-arch02-independent-R01-f9866e9.mjs --execute --stage risk --repo PATH --runtime EXACT_ARCHIVED_CODEC --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
+  requires:'Root explicit diagnostic authorization plus clean frozen integrated source/images and ready exclusive handoff',
+  boundary:'Real F2 TypeScript cross-file rename diagnostic only. No normal group, mutant, scratch, architecture or release gate is passed by this runner.',
+  unchangedRequiredMatrix:{normal:17,actualMutants:9,externalScratch:2},frozenCoreSha256:'e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c'};
+@@ -353,14 +353,14 @@
+ }
+ 
+ const sourceInterfacePins={
+-  "packages/theia-source/src/browser/frontend-module.js": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
++  "packages/theia-source/src/browser/frontend-module.js": "07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c",
+   "packages/theia-source/src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+-  "packages/theia-source/src/browser/bulk.js": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
++  "packages/theia-source/src/browser/bulk.js": "e38dc5d373d91d640452e50f6f60befaa7df3bef3f1c19136c8058331e4c05b5"
+ };
+ 
+ try {
+   for(const [path,hash]of Object.entries(sourceInterfacePins)){assert.equal(sha(await readFile(join(repo,path))),hash,'Reviewed R-01 source interface changed: '+path);}
+-  report.sourceInterface={commit:'532e91a33765b71cfa5955fb3b8dc8029b441afc',pins:sourceInterfacePins};
++  report.sourceInterface={commit:'f9866e9b40188a6a9fc54d24749502afd60bbd9a',pins:sourceInterfacePins};
+   await check('R01-00', 'Exact integrated artifacts and owned private topology', async () => {
+     // BUG-041: working-tree presence is not committed evidence portability.
+     const board=JSON.parse(await readFile(join(repo,'delivery/board.json'),'utf8'));let committedEvidence=0;

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "docker",
+    "exec",
+    "a3528adbdba3a5eab8465bec59b5a062071ca5e47afad5954c4614f7a011f958",
+    "psql",
+    "-X",
+    "-v",
+    "ON_ERROR_STOP=1",
+    "-U",
+    "canvas_admin",
+    "-d",
+    "canvas_source",
+    "-Atc",
+    "SELECT json_build_object('workspaceId',workspace_id,'headSequence',head_sequence,'headRevision',head_revision,'manifestHash',manifest_hash,'commitCount',(SELECT count(*) FROM source_commits WHERE workspace_id=w.workspace_id),'operationIds',(SELECT json_agg(operation_id ORDER BY sequence) FROM source_commits WHERE workspace_id=w.workspace_id)) FROM source_workspaces w WHERE workspace_id='w-arch02-b5fef34ac7';"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"workspaceId\" : \"w-arch02-b5fef34ac7\", \"headSequence\" : 1, \"headRevision\" : {\"id\": \"14c48552-fe76-41e5-a613-29223cf2542b\", \"scope\": {\"roomId\": \"r-arch02-b5fef34ac7\", \"tenantId\": \"t-arch02-b5fef34ac7\", \"workspaceId\": \"w-arch02-b5fef34ac7\"}, \"sequence\": 1, \"writerEpoch\": 1}, \"manifestHash\" : \"60f9c13eb2e421b81d113d5460ee5d3c79a0a1219443008914e46f5929d3923b\", \"commitCount\" : 1, \"operationIds\" : [\"seed-arch02-b5fef34ac7\"]}\n",
+  "stderr": "",
+  "boundary": "Root read-only postrelease preservation; R01 never ran."
+}

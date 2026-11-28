@@ -1,0 +1,80 @@
+{
+  "candidate": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77",
+  "sourceContextFiles": 228,
+  "allExactGitWorktreeAndAvailableContext": true,
+  "contextAvailable": true,
+  "sourceManifestSha256": "59afb9f22aa4da7fe7b4c91fef0cffd060eccd6e0eef8ff5d4843bd9d62c74cd",
+  "resultSha256": "cf007598a3cc06d60d29caa5bfb4eca612b894d290a6c56bcfaf0e615d167b13",
+  "images": [
+    {
+      "role": "source",
+      "id": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+      "actualExitCode": 0,
+      "rawExitCode": 0,
+      "signal": null,
+      "dockerfile": {
+        "source": "services/source/Dockerfile",
+        "used": "services/source/Dockerfile",
+        "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129",
+        "ignoreSha256": "8843559f22f679383f61934fadf09bb48220377fe9b78082788bb1d7da741f57",
+        "sessionTrust": true
+      },
+      "sourceMatchesOrExactReviewedTrustAdaptation": true,
+      "imageIdRecordedInActualLog": true,
+      "cachedSteps": 10
+    },
+    {
+      "role": "theia",
+      "id": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+      "actualExitCode": 0,
+      "rawExitCode": 0,
+      "signal": null,
+      "dockerfile": {
+        "source": "apps/theia/Dockerfile",
+        "used": "Dockerfile.theia.session",
+        "sha256": "cb7b490e74739d47a12f8ad8bc50b068de489ae00cfe7431aec6ec146c2d9744",
+        "ignoreSha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205",
+        "sessionTrust": true
+      },
+      "sourceMatchesOrExactReviewedTrustAdaptation": true,
+      "imageIdRecordedInActualLog": true,
+      "cachedSteps": 1
+    },
+    {
+      "role": "gateway",
+      "id": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+      "actualExitCode": 0,
+      "rawExitCode": 0,
+      "signal": null,
+      "dockerfile": {
+        "source": "proofs/source-collaboration/gateway/Dockerfile",
+        "used": "Dockerfile.gateway.session",
+        "sha256": "0c5d331a609a5d304d9138bef50c7d712961a8e127f9acee6a3516ad418f1264",
+        "ignoreSha256": null,
+        "sessionTrust": true
+      },
+      "sourceMatchesOrExactReviewedTrustAdaptation": true,
+      "imageIdRecordedInActualLog": true,
+      "cachedSteps": 7
+    }
+  ],
+  "buildActualExitCode": 0,
+  "foundation": {
+    "executedBy": "root",
+    "actualExitCode": 0,
+    "tests": 126,
+    "pass": 126,
+    "fail": 0,
+    "otherChecks": [
+      "board/evidence policy",
+      "catalog structure",
+      "contracts typecheck",
+      "delivery dashboard build"
+    ],
+    "resultSha256": "710d8a9cbbfb6679b39cb47a13e1e2674e2aec83914c076b3db28d7c64965209"
+  },
+  "remoteCheckpoint": "retained root push/ls-remote receipt inspected; no network call by V",
+  "allReadOnlyByV": true,
+  "runtimeExecutedByV": false
+}

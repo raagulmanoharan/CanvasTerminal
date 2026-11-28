@@ -1,0 +1,188 @@
+{
+  "id": "Q61-D08",
+  "title": "same original lazy candidate reused without source or payload change invalidates old owner",
+  "result": "failed",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (isStale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs:172:86\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 2,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 3,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 5,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 6,
+      "event": "helper-capture",
+      "versions": [
+        {
+          "fileId": "A",
+          "version": 11
+        },
+        {
+          "fileId": "B",
+          "version": 17
+        },
+        {
+          "fileId": "C",
+          "version": 23
+        }
+      ],
+      "initiatingModelVersion": 31
+    },
+    {
+      "sequence": 7,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 8,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 9,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 10,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 11,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 12,
+      "event": "helper-capture",
+      "versions": [
+        {
+          "fileId": "A",
+          "version": 11
+        },
+        {
+          "fileId": "B",
+          "version": 17
+        },
+        {
+          "fileId": "C",
+          "version": 23
+        }
+      ],
+      "initiatingModelVersion": 31
+    },
+    {
+      "sequence": 13,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 14,
+      "event": "flush-enter",
+      "ordinal": 3
+    },
+    {
+      "sequence": 15,
+      "event": "flush-return",
+      "ordinal": 3
+    },
+    {
+      "sequence": 16,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 17,
+      "event": "publication-return"
+    }
+  ],
+  "effects": [],
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 17,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 90,
+        "blob": "987b763448e396a353caef359753aabd7555f51d25ba39dcfc075a724ee151b9"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 47,
+        "value": "import { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "6a0cddf127771e15d738d33abe2fcb82dcf19e1dad57d41f32ef8f5a8045c4e0",
+    "histories": []
+  },
+  "scope": "controlled helper component; native integration tested separately"
+}

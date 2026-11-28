@@ -1,0 +1,105 @@
+{
+  "id": "Q61-D05-publication-map",
+  "title": "setup change rejects instead of silently sampling a new basis",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 2,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 3,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 5,
+      "event": "controlled-commit",
+      "fileId": "C",
+      "version": 24,
+      "path": "src/unrelated.ts"
+    },
+    {
+      "sequence": 6,
+      "event": "publication-return"
+    }
+  ],
+  "effects": [],
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 17,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 90,
+        "blob": "987b763448e396a353caef359753aabd7555f51d25ba39dcfc075a724ee151b9"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 24,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 61,
+        "blob": "962aae227aa9f83ff237d8f68a514b71019749bbd344585ed4d2db64fc14760c"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 47,
+        "value": "import { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 60,
+        "value": "// new map during setup\nexport const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "ec202d4ed2aeefedb94f2e4150bce9434bc61570b7be5c6c68f4e05b9f25922f",
+    "histories": []
+  },
+  "scope": "controlled helper component; native integration tested separately"
+}

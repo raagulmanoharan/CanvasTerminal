@@ -4,6 +4,10 @@ A standalone multiplayer development environment built around Eclipse Theia, iso
 
 The first milestone is an evidence-backed architecture foundation. Production feature work remains gated until the source, execution, and isolation proofs pass.
 
+**IDE build paused at the S0 value review.** Collaboration value, UX versus Cursor or VS Code, and useful multiplayer work remain unproven. Read the [checkpoint decision and evidence](docs/sprint-reviews/S0-architecture-checkpoint.md). Further implementation and next-sprint builds await the recorded resumption basis.
+
+Track modules, bugs and review decisions in the [live owner-private kanban](https://canvas-terminal-progress-raagul.raagulmanoharan.chatgpt.site).
+
 ## Delivery
 
 The implementation plan contains 54 delivery cards, 10 sprint gates, and 8 architectural risks. `delivery/board.json` is authoritative. Source inspection added a bounded source-v2 contract amendment before collaborative editing. No prior project's implementation or test evidence is inherited.
@@ -24,7 +28,7 @@ npm run dev
 
 Open http://localhost:4310. The dashboard is loopback-only by default and is a read-only engineering tracker. It is not yet the multiplayer IDE.
 
-`npm run test:browser` runs real Chromium checks. Install a browser with `npx playwright install chromium` when system Chromium is unavailable. CI also runs these browser checks; no hosted CI run is claimed until the repository is connected to a remote.
+`npm run test:browser` runs real Chromium checks. Install a browser with `npx playwright install chromium` when system Chromium is unavailable. The CI workflow includes these checks; no successful hosted CI run is claimed here.
 
 ## Implementation records
 

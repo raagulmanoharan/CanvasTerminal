@@ -1,0 +1,27 @@
+{
+  "id": "Q61-NC-OWNER-REUSE",
+  "group": "native",
+  "targetCase": "Q61-N08",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-N08(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/candidate/q-native-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/candidate",
+  "environmentOverrides": {
+    "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-OWNER-REUSE/observations"
+  },
+  "startedAt": "2026-11-28T04:01:09.972419+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "0424c7fc3f4fbbe57379287b2034f76f8df567f9c402b68d9579aa3d0fb37178"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:11.065439+00:00"
+}

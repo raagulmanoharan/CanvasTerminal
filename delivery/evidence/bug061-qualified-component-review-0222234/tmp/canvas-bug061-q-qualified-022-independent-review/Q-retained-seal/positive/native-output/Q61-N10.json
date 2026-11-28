@@ -1,0 +1,308 @@
+{
+  "id": "Q61-N10",
+  "title": "actual native bulk activation rejects lost/mixed provenance and preserves public input",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 2,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 3,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 5,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 6,
+      "event": "native-capture-complete",
+      "versions": [
+        {
+          "id": "A",
+          "version": 11
+        },
+        {
+          "id": "B",
+          "version": 17
+        },
+        {
+          "id": "C",
+          "version": 23
+        }
+      ],
+      "modelVersion": 31
+    },
+    {
+      "sequence": 7,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 8,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 9,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 10,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 11,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 12,
+      "event": "native-capture-complete",
+      "versions": [
+        {
+          "id": "A",
+          "version": 11
+        },
+        {
+          "id": "B",
+          "version": 17
+        },
+        {
+          "id": "C",
+          "version": 23
+        }
+      ],
+      "modelVersion": 31
+    },
+    {
+      "sequence": 13,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 14,
+      "event": "flush-enter",
+      "ordinal": 3
+    },
+    {
+      "sequence": 15,
+      "event": "flush-return",
+      "ordinal": 3
+    },
+    {
+      "sequence": 16,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 17,
+      "event": "flush-enter",
+      "ordinal": 4
+    },
+    {
+      "sequence": 18,
+      "event": "flush-return",
+      "ordinal": 4
+    },
+    {
+      "sequence": 19,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 20,
+      "event": "flush-enter",
+      "ordinal": 5
+    },
+    {
+      "sequence": 21,
+      "event": "flush-return",
+      "ordinal": 5
+    },
+    {
+      "sequence": 22,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 23,
+      "event": "flush-enter",
+      "ordinal": 6
+    },
+    {
+      "sequence": 24,
+      "event": "flush-return",
+      "ordinal": 6
+    },
+    {
+      "sequence": 25,
+      "event": "semantic-enqueue",
+      "preconditions": [
+        {
+          "fileId": "A",
+          "expectedVersion": 11
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "kind": "semantic",
+      "operations": [
+        {
+          "kind": "edit",
+          "fileIds": [
+            "A"
+          ],
+          "update": {
+            "0": 1,
+            "1": 1,
+            "2": 136,
+            "3": 238,
+            "4": 172,
+            "5": 164,
+            "6": 6,
+            "7": 0,
+            "8": 196,
+            "9": 229,
+            "10": 218,
+            "11": 145,
+            "12": 162,
+            "13": 11,
+            "14": 27,
+            "15": 229,
+            "16": 218,
+            "17": 145,
+            "18": 162,
+            "19": 11,
+            "20": 28,
+            "21": 12,
+            "22": 114,
+            "23": 101,
+            "24": 110,
+            "25": 97,
+            "26": 109,
+            "27": 101,
+            "28": 100,
+            "29": 86,
+            "30": 97,
+            "31": 108,
+            "32": 117,
+            "33": 101,
+            "34": 1,
+            "35": 229,
+            "36": 218,
+            "37": 145,
+            "38": 162,
+            "39": 11,
+            "40": 1,
+            "41": 17,
+            "42": 11
+          }
+        }
+      ],
+      "preconditions": [
+        {
+          "fileId": "A",
+          "expectedVersion": 11
+        }
+      ],
+      "fileIds": [
+        "A"
+      ],
+      "texts": {
+        "A": "export function renamedValue(value: number): number {\n  return value + 9;\n}\n",
+        "B": "import { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "C": "export const unrelated = \"separate\";\n"
+      }
+    }
+  ],
+  "commands": [],
+  "messages": [],
+  "unexpectedNativeErrors": [],
+  "counters": {
+    "modelSubscriptions": 0,
+    "registrySubscriptions": 0,
+    "discoveryTimers": 0
+  },
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 17,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 90,
+        "blob": "987b763448e396a353caef359753aabd7555f51d25ba39dcfc075a724ee151b9"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 47,
+        "value": "import { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "2e22e08f314ac0f3656ac9c528cfcf1f4b9329adc592b4493e044a2ffc691317",
+    "histories": []
+  },
+  "scope": "Exact extracted native functions + real source helper/service/conversion/gate with controlled providers/models/transport"
+}

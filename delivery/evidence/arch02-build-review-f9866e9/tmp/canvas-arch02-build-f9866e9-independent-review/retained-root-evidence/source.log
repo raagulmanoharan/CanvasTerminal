@@ -1,0 +1,54 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.54kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1.7
+#2 DONE 2.2s
+
+#3 docker-image://docker.io/docker/dockerfile:1.7@sha256:a57df69d0ea827fb7266491f2813635de6f17269be881f696fbfdf2d83dda33e
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c
+#4 DONE 0.0s
+
+#5 [stage-0  1/10] FROM docker.io/library/node:24.22.1-bookworm-slim@sha256:be8204d4bd327363357f532187b752ff62759c31bedf98e9e18fc08c9cbd605c
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 112.05kB done
+#6 DONE 0.0s
+
+#7 [stage-0  3/10] COPY packages/contracts/package.json /app/packages/contracts/package.json
+#7 CACHED
+
+#8 [stage-0  8/10] RUN --mount=type=secret,id=npm_ca,required=false     if [ -f /run/secrets/npm_ca ]; then NODE_EXTRA_CA_CERTS=/run/secrets/npm_ca npm ci --ignore-scripts --no-audit --no-fund; else npm ci --ignore-scripts --no-audit --no-fund; fi
+#8 CACHED
+
+#9 [stage-0  6/10] COPY services/source/package.json services/source/package-lock.json services/source/.npmrc /app/services/source/
+#9 CACHED
+
+#10 [stage-0  7/10] WORKDIR /app/services/source
+#10 CACHED
+
+#11 [stage-0  5/10] COPY packages/source-runtime/package.json packages/source-runtime/index.js packages/source-runtime/index.d.ts /app/packages/source-runtime/
+#11 CACHED
+
+#12 [stage-0  2/10] WORKDIR /app
+#12 CACHED
+
+#13 [stage-0  4/10] COPY packages/contracts/src /app/packages/contracts/src
+#13 CACHED
+
+#14 [stage-0  9/10] COPY services/source/src /app/services/source/src
+#14 CACHED
+
+#15 [stage-0 10/10] RUN mkdir -p /data/cas /data/projection && chown -R node:node /app /data
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 writing image sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188 done
+#16 naming to docker.io/library/canvas-arch02-source:local done
+#16 DONE 0.0s

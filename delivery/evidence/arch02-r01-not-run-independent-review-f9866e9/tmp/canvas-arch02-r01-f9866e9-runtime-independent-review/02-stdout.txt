@@ -1,0 +1,123 @@
+RECORD /tmp/canvas-arch02-f9866e9-r01-root-final-head.json SHA256 0cda5ab2bd9af1dc02decb18ff50ba0da4ff3ee54877d55e3f49fdfed8ad2074 KEYS ['command', 'exitCode', 'stdout', 'stderr', 'boundary']
+{
+  "command": [
+    "docker",
+    "exec",
+    "a3528adbdba3a5eab8465bec59b5a062071ca5e47afad5954c4614f7a011f958",
+    "psql",
+    "-X",
+    "-v",
+    "ON_ERROR_STOP=1",
+    "-U",
+    "canvas_admin",
+    "-d",
+    "canvas_source",
+    "-Atc",
+    "SELECT json_build_object('workspaceId',workspace_id,'headSequence',head_sequence,'headRevision',head_revision,'manifestHash',manifest_hash,'commitCount',(SELECT count(*) FROM source_commits WHERE workspace_id=w.workspace_id),'operationIds',(SELECT json_agg(operation_id ORDER BY sequence) FROM source_commits WHERE workspace_id=w.workspace_id)) FROM source_workspaces w WHERE workspace_id='w-arch02-b5fef34ac7';"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"workspaceId\" : \"w-arch02-b5fef34ac7\", \"headSequence\" : 1, \"headRevision\" : {\"id\": \"14c48552-fe76-41e5-a613-29223cf2542b\", \"scope\": {\"roomId\": \"r-arch02-b5fef34ac7\", \"tenantId\": \"t-arch02-b5fef34ac7\", \"workspaceId\": \"w-arch02-b5fef34ac7\"}, \"sequence\": 1, \"writerEpoch\": 1}, \"manifestHash\" : \"60f9c13eb2e421b81d113d5460ee5d3c79a0a1219443008914e46f5929d3923b\", \"commitCount\" : 1, \"operationIds\" : [\"seed-arch02-b5fef34ac7\"]}\n",
+  "stderr": "",
+  "boundary": "Root read-only postrelease preservation; R01 never ran."
+}
+RECORD /tmp/canvas-arch02-f9866e9-r01-root-stop.json SHA256 ffdd3c054dbf9117419c8dcf98fe854a159c07ee2e7e9023b769747175ee5def KEYS ['at', 'runId', 'reason', 'head', 'results', 'statePath', 'stopped', 'disk']
+{
+  "at": "2026-11-28T04:23:36.946014+00:00",
+  "runId": "arch02-b5fef34ac7",
+  "reason": "Q explicitly released; preflight failed before R01 launch; S0 value STOP forbids newtest/build. Preserve exactunchangedseed and redactownedlogs before stopping only exacttaskownedresources.",
+  "head": {
+    "workspaceId": "w-arch02-b5fef34ac7",
+    "headSequence": 1,
+    "headRevision": {
+      "id": "14c48552-fe76-41e5-a613-29223cf2542b",
+      "scope": {
+        "roomId": "r-arch02-b5fef34ac7",
+        "tenantId": "t-arch02-b5fef34ac7",
+        "workspaceId": "w-arch02-b5fef34ac7"
+      },
+      "sequence": 1,
+      "writerEpoch": 1
+    },
+    "manifestHash": "60f9c13eb2e421b81d113d5460ee5d3c79a0a1219443008914e46f5929d3923b",
+    "commitCount": 1,
+    "operationIds": [
+      "seed-arch02-b5fef34ac7"
+    ]
+  },
+  "results": [
+    {
+      "command": [
+        "node",
+        "scripts/proofs/source-collaboration.mjs",
+        "logs",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json",
+        "/tmp/canvas-arch02-f9866e9-r01-root-final-logs"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"runId\":\"arch02-b5fef34ac7\",\"logs\":\"/tmp/canvas-arch02-f9866e9-r01-root-final-logs\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "scripts/proofs/source-collaboration.mjs",
+        "stop",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json",
+        "--remove-data"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"runId\":\"arch02-b5fef34ac7\",\"status\":\"stopped\",\"retainedData\":false,\"statePath\":\"/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json\"}\n",
+      "stderr": ""
+    }
+  ],
+  "statePath": "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json",
+  "stopped": "stopped",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          63G   49G   12G  81% /workspace\n"
+}
+LOGDIRECTORY True [
+  {
+    "name": "collection.json",
+    "bytes": 941,
+    "sha256": "164c2896b03fcce51c1e9f41355d82af8d92d890f8fb307e58e566756874b2d4"
+  },
+  {
+    "name": "gateway.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "gateway.stdout.log",
+    "bytes": 109,
+    "sha256": "1bba6fba19f8852619241ecb2bc75c91d6d90c7f2c97481d67be99740d56a51e"
+  },
+  {
+    "name": "postgres.stderr.log",
+    "bytes": 1520,
+    "sha256": "25e88d23102076401b92cc4ed4d7959525dace1d1ca2d9812687f86fc61d6902"
+  },
+  {
+    "name": "postgres.stdout.log",
+    "bytes": 3892,
+    "sha256": "ea38dad16f15a6205e85fc85e0902a012e78d96b9c9dc2a375225716d36fccfa"
+  },
+  {
+    "name": "source.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "name": "source.stdout.log",
+    "bytes": 100,
+    "sha256": "1ceb35d3e8a6b3569ce1f698d49d77f9408990e303bdfb0828a3fa9655d3cc0d"
+  },
+  {
+    "name": "theia.stderr.log",
+    "bytes": 818,
+    "sha256": "74b52063dce6ccd3fe08f5712d691f1644adcd4a12030151cf4b6d95785ccea4"
+  },
+  {
+    "name": "theia.stdout.log",
+    "bytes": 2059,
+    "sha256": "8de91b70a110c3d88d8068b77a654ca245cce9a73c82387467003ba42a948109"
+  }
+]

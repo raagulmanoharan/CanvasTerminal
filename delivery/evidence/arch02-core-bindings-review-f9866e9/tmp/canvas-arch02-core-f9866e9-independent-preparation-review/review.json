@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_core_attribution_only_successor_preparation_review",
+  "role": "V",
+  "reviewer": "/root/independent_review",
+  "createdAt": "2026-11-28T04:17:34.270474+00:00",
+  "preparedCandidate": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "disposition": "Approve exact2fdeb core successor PREPARATION. Only one inert usage invocation filename literal differs from originale0d87. Every runtime, hash, assertion, oracle, group, selection, evidence/identity and failure/stop behavior byte remains unchanged. This review grants no fixture access, execution, runtime acceptance or architecture qualification.",
+  "preparationApproved": true,
+  "original": {
+    "path": "/tmp/canvas-arch02-independent-BUG060.mjs",
+    "sha256": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c",
+    "bytes": 167277,
+    "unchanged": true
+  },
+  "successor": {
+    "path": "/tmp/canvas-arch02-independent-core-f9866e9.mjs",
+    "sha256": "2fdeb464ed79f49b0005aca4298740b5bab0d5f09ab4c20704c3bec6e00c0c4f",
+    "bytes": 167290
+  },
+  "exactComparison": {
+    "singleAllowedChange": "Inert usage invocation filename /tmp/canvas-arch02-independent.mjs -> /tmp/canvas-arch02-independent-core-f9866e9.mjs",
+    "uniqueOccurrences": 1,
+    "forwardReverseAllOtherBytesEqual": true,
+    "all40And64HexLiteralsIdentical": true,
+    "fixedOldSourceInterfacePinsToReplace": false,
+    "runtimeSourceContextCodecImageChecksUnchanged": [
+      "assert.equal(git('rev-parse','HEAD'), expectedCommit)",
+      "assert.equal(manifest.commit, expectedCommit)",
+      "assert.equal(sha(JSON.stringify(manifest.files)), manifest.contextSha256)",
+      "`${expectedCommit}:packages/source-runtime/${file}`",
+      "assert.equal(state.images[role].commit, expectedCommit)",
+      "assert.equal(image.Config.Labels['org.canvas-ide.source-context-sha256'], manifest.contextSha256)"
+    ],
+    "checks": {
+      "path": "/tmp/canvas-arch02-core-f9866e9-independent-preparation-review/binding-checks.json",
+      "sha256": "cec7c13250a49114f86b1a803919a8205f387bd0b974ecdc1a424e3ea813311d"
+    },
+    "diff": {
+      "path": "/tmp/canvas-arch02-core-f9866e9-independent-preparation-review/Q-preparation-copy/exact-diff.patch",
+      "sha256": "9a9ed57a3d0ca10bde0a58d9509ab75c9e2be096366adaa1128b85167ad9cfe7"
+    }
+  },
+  "QActualPreparation": {
+    "allFilesHashVerified": 10,
+    "syntaxActualExitCode": 0,
+    "inertActualExitCode": 0,
+    "inertStatus": "not_run",
+    "commands": {
+      "path": "/tmp/canvas-arch02-core-f9866e9-independent-preparation-review/Q-preparation-copy/commands.json",
+      "sha256": "7ce3b96f1cc127c6508665fe3e65489459ebb33f0016396539dfc49075f3ab5c"
+    },
+    "executedByV": false
+  },
+  "matrixBoundary": {
+    "normalRequired": 17,
+    "actualMutantsRequired": 9,
+    "externalScratchRequired": [
+      "mode600",
+      "interrupt-cleanup"
+    ],
+    "originalPendingRequirements": [
+      "all actual negative-control executions",
+      "same-image scratch ownership/interruption regressions"
+    ],
+    "allOraclesAndRequirementsUnchanged": true,
+    "interpretation": "Named subsets remain partial, omitted groups remain unverified, mutants retain fixed target and behavioral oracle. This core runner keeps architectureProofsVerified empty; successful normal execution alone cannot qualify actual mutants, scratch, full ARCH02 or a release."
+  },
+  "prerequisiteReviews": {
+    "sourceComposition": {
+      "path": "/tmp/canvas-arch02-composition-f9866e9/review.json",
+      "sha256": "b7f1684e4959dc463e422c4999ff13b29de4e4945efcbd7cc07ad5d9e80854bf"
+    },
+    "buildProvenance": {
+      "path": "/tmp/canvas-arch02-build-f9866e9-independent-review/review.json",
+      "sha256": "71d44c93090899ebe51d055315670167069730fb409b0b77d02746247f9197d0"
+    },
+    "R01SuccessorPreparation": {
+      "path": "/tmp/canvas-arch02-r01-f9866e9-independent-preparation-review/review.json",
+      "sha256": "2f068def036b652b61fcc9bb68d8cfc0096768587f2c7bd00ca9655c11ef5acb"
+    }
+  },
+  "preservation": {
+    "originalE0And851AndCf98AndUnsafeDossierHashVerified": true,
+    "sourceCleanAtExactF986": true,
+    "QPreparationCopiedSafely": "Q-preparation-copy"
+  },
+  "executionConditions": [
+    "Root must separately assign exact source/images/codec, named groups/variant and a fresh owned READY fixture with explicit exclusiveQhandoff before any execution. Active R01fixture is not authorized for core by this preparation review.",
+    "Bind exact reviewed successor digest, commit, fixture identity, state path, build evidence and new output path in retained actual command. Preserve all actual exits/stdout/stderr/observations and unexpected failures without assertion/source repair.",
+    "Record every omitted/unrun/failed group honestly; count actual variant controls only at declared behavioral oracle, never setup/import/hash/syntax failures. Required independent external scratch outcomes stay separate.",
+    "V must remain read-only; no fixture/state/browser/container/service/database/provider or source operations by V. Later actual execution requires a separate retained evidence review."
+  ],
+  "limits": [
+    "Preparation only. No runner invocation by V, no fixture access, no active-fixture readiness/disk/recovery judgment and no unchanged UI/tracker revalidation.",
+    "Genuine BUG061 after outcome remains pending; original unsafe result is preserved.",
+    "No normal17/actualmutant9/scratch2, architecture/release/G0, user-value/UX/multiplayer or live E2B/Anthropic/OpenAI qualification."
+  ],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": [],
+  "commands": {
+    "path": "/tmp/canvas-arch02-core-f9866e9-independent-preparation-review/command-index.json",
+    "binding": "Flat manifest covers final complete inspection stdout/stderr/actual exits and exact check source plus safeQpreparation copies/nested manifest."
+  }
+}

@@ -1,0 +1,4 @@
+import pathlib,json,hashlib
+b=pathlib.Path('/tmp/canvas-arch02-f9866e9-r01-not-run-preservation');print('PREFLIGHT_COMMANDS');print((b/'preflight-commands.json').read_text());query=(b/'failing-query.txt').read_bytes();status=json.loads((b/'status.json').read_text());actual=status['verifierIssue']['actualCommand']['command'][3].encode();print('QUERY_DOMAINS',json.dumps({'argvBytes':len(actual),'argvSha256':hashlib.sha256(actual).hexdigest(),'retainedFileBytes':len(query),'retainedFileSha256':hashlib.sha256(query).hexdigest(),'fileEqualsArgvPlusOneLF':query==actual+b'\n'},indent=2))
+for name in ['/tmp/canvas-arch02-f9866e9-r01-ready.json','/tmp/canvas-arch02-start-f9866e9-r01-execution.json']:
+ p=pathlib.Path(name);data=p.read_bytes();d=json.loads(data);print('ROOTRECORD',name,'SHA256',hashlib.sha256(data).hexdigest(),'KEYS',list(d));print(json.dumps(d,indent=2))

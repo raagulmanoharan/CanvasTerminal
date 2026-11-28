@@ -1,0 +1,53 @@
+{
+  "at": "2026-11-28T04:23:36.946014+00:00",
+  "runId": "arch02-b5fef34ac7",
+  "reason": "Q explicitly released; preflight failed before R01 launch; S0 value STOP forbids newtest/build. Preserve exactunchangedseed and redactownedlogs before stopping only exacttaskownedresources.",
+  "head": {
+    "workspaceId": "w-arch02-b5fef34ac7",
+    "headSequence": 1,
+    "headRevision": {
+      "id": "14c48552-fe76-41e5-a613-29223cf2542b",
+      "scope": {
+        "roomId": "r-arch02-b5fef34ac7",
+        "tenantId": "t-arch02-b5fef34ac7",
+        "workspaceId": "w-arch02-b5fef34ac7"
+      },
+      "sequence": 1,
+      "writerEpoch": 1
+    },
+    "manifestHash": "60f9c13eb2e421b81d113d5460ee5d3c79a0a1219443008914e46f5929d3923b",
+    "commitCount": 1,
+    "operationIds": [
+      "seed-arch02-b5fef34ac7"
+    ]
+  },
+  "results": [
+    {
+      "command": [
+        "node",
+        "scripts/proofs/source-collaboration.mjs",
+        "logs",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json",
+        "/tmp/canvas-arch02-f9866e9-r01-root-final-logs"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"runId\":\"arch02-b5fef34ac7\",\"logs\":\"/tmp/canvas-arch02-f9866e9-r01-root-final-logs\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "scripts/proofs/source-collaboration.mjs",
+        "stop",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json",
+        "--remove-data"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"runId\":\"arch02-b5fef34ac7\",\"status\":\"stopped\",\"retainedData\":false,\"statePath\":\"/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json\"}\n",
+      "stderr": ""
+    }
+  ],
+  "statePath": "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01/state.json",
+  "stopped": "stopped",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          63G   49G   12G  81% /workspace\n"
+}

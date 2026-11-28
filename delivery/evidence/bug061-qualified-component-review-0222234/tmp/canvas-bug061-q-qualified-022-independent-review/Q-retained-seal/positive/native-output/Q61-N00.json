@@ -1,0 +1,361 @@
+{
+  "id": "Q61-N00",
+  "title": "actual RenameSkeleton captures before delayed provider and rejects second-file staleness",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 2,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 3,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 5,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 6,
+      "event": "native-capture-complete",
+      "versions": [
+        {
+          "id": "A",
+          "version": 11
+        },
+        {
+          "id": "B",
+          "version": 17
+        },
+        {
+          "id": "C",
+          "version": 23
+        }
+      ],
+      "modelVersion": 31
+    },
+    {
+      "sequence": 7,
+      "event": "actual-rename-provider-enter"
+    },
+    {
+      "sequence": 8,
+      "event": "controlled-commit",
+      "fileId": "B",
+      "version": 18,
+      "path": "src/compute-consumer.ts"
+    },
+    {
+      "sequence": 9,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 10,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 11,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 12,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 13,
+      "event": "flush-enter",
+      "ordinal": 3
+    },
+    {
+      "sequence": 14,
+      "event": "flush-return",
+      "ordinal": 3
+    },
+    {
+      "sequence": 15,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 16,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 17,
+      "event": "native-capture-complete",
+      "versions": [
+        {
+          "id": "A",
+          "version": 11
+        },
+        {
+          "id": "B",
+          "version": 18
+        },
+        {
+          "id": "C",
+          "version": 23
+        }
+      ],
+      "modelVersion": 31
+    },
+    {
+      "sequence": 18,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 19,
+      "event": "flush-enter",
+      "ordinal": 4
+    },
+    {
+      "sequence": 20,
+      "event": "flush-return",
+      "ordinal": 4
+    },
+    {
+      "sequence": 21,
+      "event": "semantic-enqueue",
+      "preconditions": [
+        {
+          "fileId": "A",
+          "expectedVersion": 11
+        },
+        {
+          "fileId": "B",
+          "expectedVersion": 18
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "kind": "semantic",
+      "operations": [
+        {
+          "kind": "edit",
+          "fileIds": [
+            "A",
+            "B"
+          ],
+          "update": {
+            "0": 1,
+            "1": 3,
+            "2": 145,
+            "3": 162,
+            "4": 178,
+            "5": 251,
+            "6": 13,
+            "7": 0,
+            "8": 196,
+            "9": 234,
+            "10": 189,
+            "11": 210,
+            "12": 229,
+            "13": 5,
+            "14": 27,
+            "15": 234,
+            "16": 189,
+            "17": 210,
+            "18": 229,
+            "19": 5,
+            "20": 28,
+            "21": 12,
+            "22": 114,
+            "23": 101,
+            "24": 110,
+            "25": 97,
+            "26": 109,
+            "27": 101,
+            "28": 100,
+            "29": 86,
+            "30": 97,
+            "31": 108,
+            "32": 117,
+            "33": 101,
+            "34": 196,
+            "35": 234,
+            "36": 189,
+            "37": 210,
+            "38": 229,
+            "39": 5,
+            "40": 210,
+            "41": 2,
+            "42": 234,
+            "43": 189,
+            "44": 210,
+            "45": 229,
+            "46": 5,
+            "47": 211,
+            "48": 2,
+            "49": 12,
+            "50": 114,
+            "51": 101,
+            "52": 110,
+            "53": 97,
+            "54": 109,
+            "55": 101,
+            "56": 100,
+            "57": 86,
+            "58": 97,
+            "59": 108,
+            "60": 117,
+            "61": 101,
+            "62": 196,
+            "63": 234,
+            "64": 189,
+            "65": 210,
+            "66": 229,
+            "67": 5,
+            "68": 145,
+            "69": 2,
+            "70": 234,
+            "71": 189,
+            "72": 210,
+            "73": 229,
+            "74": 5,
+            "75": 146,
+            "76": 2,
+            "77": 12,
+            "78": 114,
+            "79": 101,
+            "80": 110,
+            "81": 97,
+            "82": 109,
+            "83": 101,
+            "84": 100,
+            "85": 86,
+            "86": 97,
+            "87": 108,
+            "88": 117,
+            "89": 101,
+            "90": 1,
+            "91": 234,
+            "92": 189,
+            "93": 210,
+            "94": 229,
+            "95": 5,
+            "96": 3,
+            "97": 17,
+            "98": 11,
+            "99": 135,
+            "100": 2,
+            "101": 11,
+            "102": 200,
+            "103": 2,
+            "104": 11
+          }
+        }
+      ],
+      "preconditions": [
+        {
+          "fileId": "A",
+          "expectedVersion": 11
+        },
+        {
+          "fileId": "B",
+          "expectedVersion": 18
+        }
+      ],
+      "fileIds": [
+        "A",
+        "B"
+      ],
+      "texts": {
+        "A": "export function renamedValue(value: number): number {\n  return value + 9;\n}\n",
+        "B": "// peer moved the second file during computation\nimport { renamedValue } from \"./compute-definition\";\nexport const answer = renamedValue(8);\n",
+        "C": "export const unrelated = \"separate\";\n"
+      }
+    }
+  ],
+  "commands": [],
+  "messages": [],
+  "unexpectedNativeErrors": [],
+  "counters": {
+    "modelSubscriptions": 0,
+    "registrySubscriptions": 0,
+    "discoveryTimers": 0
+  },
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 18,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 139,
+        "blob": "3562be0bb8674f311c411085dcb90b53095aaf7a10ae93cb667869e683181682"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 48,
+        "value": "// peer moved the second file during computation\nimport { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "b2eb90af6b6f8a89fc740885026e029a8ca2bd10b08656c12be1c9c3247dd4c8",
+    "histories": []
+  },
+  "scope": "Exact extracted native functions + real source helper/service/conversion/gate with controlled providers/models/transport"
+}

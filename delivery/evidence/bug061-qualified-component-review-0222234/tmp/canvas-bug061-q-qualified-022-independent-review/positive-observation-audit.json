@@ -1,0 +1,2851 @@
+{
+  "count": 37,
+  "cases": [
+    {
+      "id": "Q61-D00",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D01",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "controlled-provider-enter"
+        },
+        {
+          "sequence": 8,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 9,
+          "event": "controlled-provider-return"
+        },
+        {
+          "sequence": 10,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 11,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 13,
+          "event": "boundary-limit"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D02",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 8,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 9,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "flush-return",
+          "ordinal": 2
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D03-before-resolve",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 8,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 9,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 12,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 13,
+          "event": "controlled-resolver-enter"
+        },
+        {
+          "sequence": 14,
+          "event": "controlled-resolver-return"
+        },
+        {
+          "sequence": 15,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 16,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 17,
+          "event": "flush-return",
+          "ordinal": 3
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D03-during-resolve",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 11,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 12,
+          "event": "controlled-resolver-enter"
+        },
+        {
+          "sequence": 13,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 14,
+          "event": "controlled-resolver-return"
+        },
+        {
+          "sequence": 15,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 16,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 17,
+          "event": "flush-return",
+          "ordinal": 3
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D04",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "controlled-commit",
+          "fileId": "A",
+          "version": 12
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 8,
+          "event": "controlled-provider-enter"
+        },
+        {
+          "sequence": 9,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 10,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D05-model",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D05-publication-map",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "controlled-commit",
+          "fileId": "C",
+          "version": 24
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D06",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "controlled-commit",
+          "fileId": "C",
+          "version": 24
+        },
+        {
+          "sequence": 8,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 9,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D07",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 8,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 9,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 12,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 13,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 14,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 15,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 16,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 17,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 18,
+          "event": "flush-enter",
+          "ordinal": 4
+        },
+        {
+          "sequence": 19,
+          "event": "flush-return",
+          "ordinal": 4
+        },
+        {
+          "sequence": 20,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D08",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 11,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 12,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 13,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 14,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 15,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 16,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 17,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 18,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 19,
+          "event": "flush-enter",
+          "ordinal": 4
+        },
+        {
+          "sequence": 20,
+          "event": "flush-return",
+          "ordinal": 4
+        },
+        {
+          "sequence": 21,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D09",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 11,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 12,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 13,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 14,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 15,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 16,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 17,
+          "event": "flush-enter",
+          "ordinal": 4
+        },
+        {
+          "sequence": 18,
+          "event": "flush-return",
+          "ordinal": 4
+        },
+        {
+          "sequence": 19,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D10",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 11,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 12,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 13,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 14,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 15,
+          "event": "boundary-limit"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D11",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 11,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 12,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 13,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 14,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 15,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 16,
+          "event": "flush-return",
+          "ordinal": 3
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D12-create",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D12-rename",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D13-create",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "upload-enter"
+        },
+        {
+          "sequence": 11,
+          "event": "upload-return"
+        },
+        {
+          "sequence": 12,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 2,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D13-rename",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D14",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D15",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "upload-enter"
+        },
+        {
+          "sequence": 11,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 12,
+          "event": "upload-return"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D16",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 10,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 13,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 14,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 15,
+          "event": "inner-setEol-flush-held"
+        },
+        {
+          "sequence": 16,
+          "event": "controlled-commit",
+          "fileId": "A",
+          "version": 12
+        },
+        {
+          "sequence": 17,
+          "event": "flush-return",
+          "ordinal": 3
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-D17",
+      "group": "helper",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "helper-capture"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": null,
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N00",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 7,
+          "event": "actual-rename-provider-enter"
+        },
+        {
+          "sequence": 8,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 9,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 10,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 13,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 14,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 15,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 16,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 17,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 18,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 19,
+          "event": "flush-enter",
+          "ordinal": 4
+        },
+        {
+          "sequence": 20,
+          "event": "flush-return",
+          "ordinal": 4
+        },
+        {
+          "sequence": 21,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N01",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 7,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 8,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 9,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "flush-return",
+          "ordinal": 2
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N02",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "actual-eager-provider-enter"
+        },
+        {
+          "sequence": 9,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 10,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 11,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 12,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 13,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 14,
+          "event": "native-notification"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 1,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N03",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 9,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 10,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 11,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 13,
+          "event": "native-notification"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 1,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N04-before-resolve",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 9,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 10,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 11,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 13,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 14,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 15,
+          "event": "actual-lazy-resolver-enter"
+        },
+        {
+          "sequence": 16,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 17,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 18,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 19,
+          "event": "native-notification"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 1,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N04-during-resolve",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 9,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 10,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 13,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 14,
+          "event": "actual-lazy-resolver-enter"
+        },
+        {
+          "sequence": 15,
+          "event": "controlled-commit",
+          "fileId": "B",
+          "version": 18
+        },
+        {
+          "sequence": 16,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 17,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 18,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 19,
+          "event": "native-notification"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 1,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N05",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 9,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 10,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 13,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 14,
+          "event": "actual-lazy-resolver-enter"
+        },
+        {
+          "sequence": 15,
+          "event": "controlled-commit",
+          "fileId": "C",
+          "version": 24
+        },
+        {
+          "sequence": 16,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 17,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 18,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 19,
+          "event": "semantic-enqueue"
+        },
+        {
+          "sequence": 20,
+          "event": "native-command"
+        }
+      ],
+      "effects": 1,
+      "commands": 1,
+      "messages": 0,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N06",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "controlled-commit",
+          "fileId": "A",
+          "version": 12
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "actual-rename-provider-enter"
+        },
+        {
+          "sequence": 9,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 10,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N07",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "discovery-timer-cleared"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N08",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 9,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 10,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 11,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 13,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 14,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 15,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 16,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 17,
+          "event": "native-notification"
+        },
+        {
+          "sequence": 18,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 19,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 20,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 21,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 22,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 23,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 24,
+          "event": "flush-enter",
+          "ordinal": 4
+        },
+        {
+          "sequence": 25,
+          "event": "flush-return",
+          "ordinal": 4
+        },
+        {
+          "sequence": 26,
+          "event": "semantic-enqueue"
+        },
+        {
+          "sequence": 27,
+          "event": "native-command"
+        }
+      ],
+      "effects": 1,
+      "commands": 1,
+      "messages": 1,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N09-cache-edit-before-registration",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 9,
+          "event": "native-notification"
+        },
+        {
+          "sequence": 10,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 11,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 12,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 13,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 14,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 15,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 16,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 17,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 18,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 19,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 20,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 21,
+          "event": "semantic-enqueue"
+        },
+        {
+          "sequence": 22,
+          "event": "native-command"
+        }
+      ],
+      "effects": 1,
+      "commands": 1,
+      "messages": 1,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N09-command-after-resolve",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 3,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 6,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 7,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 8,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 9,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 10,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 11,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 12,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 13,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 14,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 15,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 16,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 17,
+          "event": "native-notification"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 1,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N10",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 2,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 3,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 4,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 5,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 6,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 7,
+          "event": "assertWritable",
+          "fileId": "A"
+        },
+        {
+          "sequence": 8,
+          "event": "flush-enter",
+          "ordinal": 2
+        },
+        {
+          "sequence": 9,
+          "event": "flush-return",
+          "ordinal": 2
+        },
+        {
+          "sequence": 10,
+          "event": "publication-enter"
+        },
+        {
+          "sequence": 11,
+          "event": "publication-return"
+        },
+        {
+          "sequence": 12,
+          "event": "native-capture-complete"
+        },
+        {
+          "sequence": 13,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 14,
+          "event": "flush-enter",
+          "ordinal": 3
+        },
+        {
+          "sequence": 15,
+          "event": "flush-return",
+          "ordinal": 3
+        },
+        {
+          "sequence": 16,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 17,
+          "event": "flush-enter",
+          "ordinal": 4
+        },
+        {
+          "sequence": 18,
+          "event": "flush-return",
+          "ordinal": 4
+        },
+        {
+          "sequence": 19,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 20,
+          "event": "flush-enter",
+          "ordinal": 5
+        },
+        {
+          "sequence": 21,
+          "event": "flush-return",
+          "ordinal": 5
+        },
+        {
+          "sequence": 22,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 23,
+          "event": "flush-enter",
+          "ordinal": 6
+        },
+        {
+          "sequence": 24,
+          "event": "flush-return",
+          "ordinal": 6
+        },
+        {
+          "sequence": 25,
+          "event": "semantic-enqueue"
+        }
+      ],
+      "effects": 1,
+      "commands": 0,
+      "messages": 0,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N11",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "discovery-timer-cleared"
+        },
+        {
+          "sequence": 3,
+          "event": "assertWritable",
+          "fileId": null
+        },
+        {
+          "sequence": 4,
+          "event": "flush-enter",
+          "ordinal": 1
+        },
+        {
+          "sequence": 5,
+          "event": "flush-return",
+          "ordinal": 1
+        },
+        {
+          "sequence": 6,
+          "event": "native-notification"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 1,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    },
+    {
+      "id": "Q61-N12",
+      "group": "native",
+      "events": [
+        {
+          "sequence": 1,
+          "event": "discovery-timer-start"
+        },
+        {
+          "sequence": 2,
+          "event": "discovery-timer-cleared"
+        }
+      ],
+      "effects": 0,
+      "commands": 0,
+      "messages": 0,
+      "counters": {
+        "modelSubscriptions": 0,
+        "registrySubscriptions": 0,
+        "discoveryTimers": 0
+      },
+      "unexpectedNativeErrors": []
+    }
+  ]
+}

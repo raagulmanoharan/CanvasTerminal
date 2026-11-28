@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { validateBoard } from './source/scripts/lib/delivery-policy.mjs';
+import { generateProgress } from './source/scripts/progress.mjs';
+import { summarizeModules } from './source/apps/delivery/modules.js';
+const boardSource = await readFile(new URL('./source/delivery/board.json', import.meta.url), 'utf8');
+const board = JSON.parse(boardSource), map = JSON.parse(await readFile(new URL('./source/delivery/modules.json', import.meta.url), 'utf8'));
+const expected = await readFile(new URL('./source/docs/PROGRESS.md', import.meta.url), 'utf8');
+const metadata = JSON.parse(await readFile(new URL('./verification-result.json', import.meta.url), 'utf8'));
+assert.deepEqual(validateBoard(board), []);
+assert.equal(generateProgress(board, map, { boardSha256: createHash('sha256').update(boardSource).digest('hex'), boardCommit: metadata.lastBoardCommit, boardDirty: false }), expected);
+const modules = summarizeModules(board, map);
+assert.equal(modules.length, 11);assert.equal(modules.reduce((n, m) => n + m.total, 0), 54);assert.equal(modules.reduce((n, m) => n + m.done, 0), 8);
+assert.equal(modules.find(m => m.id === 'foundation').done, 8);assert.equal(modules.find(m => m.id === 'foundation').total, 8);
+assert.equal(board.gates.filter(g => g.valueReview != null).length, 0);assert.equal(board.gates.filter(g => g.status === 'passed').length, 0);
+console.log(JSON.stringify({ result: 'passed', nodeVersion: process.version, canonicalCommit: metadata.canonicalCommit, boardRevision: board.revision, checks: ['Canonical board policy valid without advancing state', 'PROGRESS exactly generated from board97 and existing module map', '11 modules / 54 cards / 8 Done / Foundation8of8', 'All10 value reviews null and no passed sprint gates'], limits: 'Pure record/generation inspection only; no artifact verifier or browser/runtime/provider test run.' }, null, 2));

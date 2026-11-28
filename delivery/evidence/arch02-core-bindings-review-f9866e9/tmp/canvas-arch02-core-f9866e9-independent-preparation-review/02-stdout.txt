@@ -1,0 +1,30 @@
+19:const prepared = Array.from({length:17},(_,i)=>`A02-${String(i).padStart(2,'0')}`);
+20:const pending = ['all actual negative-control executions','same-image scratch ownership/interruption regressions'];
+21:const variantOracles = {
+33:  scenario: 'ARCH-02', executionStatus: 'not_run', preparedCoreGroups: prepared, remainingGroups: pending,
+35:  variantOracles,
+36:  groupSelection:'Optional --groups A02-02,A02-03 selects named candidate groups plus mandatory A02-00/A02-01; every omitted group stays unverified. Mutants always use their fixed behavioral target.',
+43:const variant = flags.get('variant') ?? 'none'; assert.ok(variant === 'none' || variantOracles[variant], 'Unknown private variant');
+47:const selectedGroups = variant !== 'none' ? new Set(['A02-00','A02-01',variantOracles[variant].group]) : requestedGroups ? new Set(['A02-00','A02-01',...requestedGroups]) : null;
+49:const repo = resolve(flags.get('repo')), out = resolve(flags.get('out')), expectedCommit = flags.get('commit');
+50:assert.match(expectedCommit, /^[a-f0-9]{40}$/); assert.ok(out.startsWith('/tmp/'));
+54:assert.equal(git('rev-parse','HEAD'), expectedCommit); assert.equal(git('status','--porcelain'), '');
+60:assert.equal(manifest.commit, expectedCommit); assert.equal(manifest.sourceUncommitted, false);
+61:assert.equal(sha(JSON.stringify(manifest.files)), manifest.contextSha256); assert.equal(build.completed, true);
+67:  const checkpointPath=resolve(flags.get('checkpoint'));assert.ok(checkpointPath.startsWith('/tmp/'));checkpoint=JSON.parse(await readFile(checkpointPath));assert.equal(checkpoint.testedCommit,expectedCommit);assert.equal(checkpoint.runId,state.runId);assert.deepEqual(checkpoint.images,state.images);
+69:  const passed=new Set();for(const path of checkpoint.verifiedReports??[checkpoint.previousReport]){assert.ok(checkpoint.evidence.some(file=>file.path===path));const previous=JSON.parse(await readFile(path));assert.equal(previous.testedCommit,expectedCommit);assert.equal(previous.runId,state.runId);assert.equal(previous.sourceDirtyAfter,false);for(const check of previous.checks)if(check.result==='passed')passed.add(check.id);}
+74:const report = { schemaVersion: 1, scenario: 'ARCH-02', verifier: 'Q', stage: 'core', testedCommit: expectedCommit, variant, selectedGroups:selectedGroups?[...selectedGroups]:prepared, omittedPreparedGroups:prepared.filter(id=>selectedGroups&&!selectedGroups.has(id)), expectedOracle:variantOracles[variant],
+76:  runId: state.runId, origin: state.origin, images: state.images, sourceContextSha256: manifest.contextSha256,
+77:  runnerSha256: sha(await readFile(new URL(import.meta.url))), checks: [], browserErrors: [], networkOperations: [], remainingGroups: pending,
+88:const runtimeFiles={};for(const file of['index.js','index.d.ts','package.json','package-lock.json']){const bytes=await readFile(join(runtimeDirectory,file));assert.deepEqual(bytes,execFileSync('git',['show',`${expectedCommit}:packages/source-runtime/${file}`],{cwd:repo,maxBuffer:16*1024*1024}));runtimeFiles[file]=sha(bytes);}
+277:  const pending=await poll(()=>inspect(a),s=>s.pending.some(p=>p.files.includes(file.id)),'real offline native edit queued');
+375:  const pendingMatches=(client,s)=>client===reader?s.pending.length===1&&s.pending[0].operationId===heldRequest.operationId&&s.pending[0].files.includes(file.id)&&s.models.find(model=>model.fileId===file.id)?.history.busy===true:s.pending.length===0;
+616:    const pendingApply=native(a,'canvasSourceProof.apply',staleArgs).then(result=>(publicOutcome={state:'resolved',result,at:Date.now()}),error=>(publicOutcome={state:'rejected',error:{name:error.name,message:error.message,stack:error.stack},at:Date.now()}));
+653:      const bytes=execFileSync('git',['show',`${expectedCommit}:${item.path}`],{cwd:repo,maxBuffer:64*1024*1024});
+659:      assert.equal(state.images[role].commit, expectedCommit); assert.equal(state.images[role].contextSha256, manifest.contextSha256); assert.equal(state.images[role].id, build.images[role].id);
+662:      assert.equal(image.Config.Labels['org.canvas-ide.source-revision'], expectedCommit); assert.equal(image.Config.Labels['org.canvas-ide.source-context-sha256'], manifest.contextSha256);
+948:    const offlineMarker=`// offline_${nonce}\n`;await insert(a,path,offlineMarker);const pending=await poll(()=>inspect(a),s=>s.pending.length===1,'one original offline operation');assert.equal(pending.models.find(m=>m.fileId===file.id).dirty,true);assert.deepEqual(database(),before);
+978:    const held=await holdAppend(a);await insert(a,path,`first_${nonce}\n`);const first=await held.ready;await insert(a,path,`second_${nonce}\n`);const pending=await poll(()=>inspect(a),s=>s.pending.length>=2,'dependent optimistic descendant');const priorDraft=await native(a,'canvas.source.exportDraft',false),ids=priorDraft.operations.map(op=>op.operationId);assert.ok(ids.includes(first.operationId));assert.ok(ids.length>=2);assert.ok(priorDraft.rendered[file.id].includes(`first_${nonce}`)&&priorDraft.rendered[file.id].includes(`second_${nonce}`));
+1042:  const expected=variantOracles[variant];if(expected)report.detectedDefect=Boolean(report.checks.at(-1)?.id===expected.group&&error.message.includes(`Q_ORACLE:${expected.oracle}:`));
+1052:  if(report.finalCommit!==expectedCommit||report.sourceDirtyAfter){report.result='failed';report.stateFailure='Frozen source changed';process.exitCode=1;}
+1054:  console.log(JSON.stringify({result:report.result,report:join(out,'report.json'),architectureProofsVerified:[],remainingGroups:pending}));

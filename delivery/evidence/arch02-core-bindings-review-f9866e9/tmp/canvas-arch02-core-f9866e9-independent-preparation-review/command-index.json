@@ -1,0 +1,52 @@
+[
+  {
+    "argv": [
+      "python3",
+      "/tmp/canvas-arch02-core-f9866e9-independent-preparation-review/inspect-preparation.py"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "started_at": "2026-11-28T04:15:56.686190+00:00",
+    "completed_at": "2026-11-28T04:15:56.705379+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "01-stdout.txt",
+    "stderr_file": "01-stderr.txt"
+  },
+  {
+    "argv": [
+      "rg",
+      "-n",
+      "const prepared|const pending|variantOracles|expectedCommit|manifest.commit|contextSha256|runtime.*Git|gitBlob|groupSelection|remainingGroups|sourceInterfacePins",
+      "/tmp/canvas-arch02-independent-core-f9866e9.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "started_at": "2026-11-28T04:16:12.154245+00:00",
+    "completed_at": "2026-11-28T04:16:12.160002+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "02-stdout.txt",
+    "stderr_file": "02-stderr.txt"
+  },
+  {
+    "argv": [
+      "python3",
+      "/tmp/canvas-arch02-core-f9866e9-independent-preparation-review/check-attribution.py"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "started_at": "2026-11-28T04:16:54.383563+00:00",
+    "completed_at": "2026-11-28T04:16:54.477586+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "03-stdout.txt",
+    "stderr_file": "03-stderr.txt"
+  },
+  {
+    "argv": [
+      "python3",
+      "/tmp/canvas-arch02-core-f9866e9-independent-preparation-review/write-review.py"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "started_at": "2026-11-28T04:17:34.255643+00:00",
+    "completed_at": "2026-11-28T04:17:34.273357+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "04-stdout.txt",
+    "stderr_file": "04-stderr.txt"
+  }
+]

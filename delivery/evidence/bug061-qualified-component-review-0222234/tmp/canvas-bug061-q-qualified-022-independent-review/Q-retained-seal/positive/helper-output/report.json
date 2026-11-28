@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_provider_helper_component_probe",
+  "sourceCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+  "inputManifestSha256": "89a2780863752d887a202bc0db04889fe082a88750ee48146cf41511504c6543",
+  "checks": [
+    {
+      "id": "Q61-D00",
+      "title": "fresh exact helper and real conversion preserve one complete intended edit",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D01",
+      "title": "helper capture held across controlled provider delay rejects changed second file",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D02",
+      "title": "eager action retains discovery while waiting for application",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D03-before-resolve",
+      "title": "lazy discovery cannot be refreshed by a later resolve capture",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D03-during-resolve",
+      "title": "lazy discovery cannot be refreshed by a later resolve capture",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D04",
+      "title": "own optimistic text is acknowledged before helper computation basis",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D05-model",
+      "title": "setup change rejects instead of silently sampling a new basis",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D05-publication-map",
+      "title": "setup change rejects instead of silently sampling a new basis",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D06",
+      "title": "unrelated source commit after capture remains acceptable",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D07",
+      "title": "reused WorkspaceEdit and edit array cannot mutate or refresh an old wrapper",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D08",
+      "title": "same original lazy candidate reused without source or payload change invalidates old owner",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D09",
+      "title": "same-source mutated original candidate/edit/command gets a fresh immutable projection",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D10",
+      "title": "lazy original identity survives legitimate resolve and later command mutation invalidates edit",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D11",
+      "title": "actual ResourceEdit conversion rejects stale peer state before structural context checks",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D12-create",
+      "title": "pending absent destination conflicts even without an existing target ID",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D12-rename",
+      "title": "pending absent destination conflicts even without an existing target ID",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D13-create",
+      "title": "virtual structural destination remains valid for following text edit",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D13-rename",
+      "title": "virtual structural destination remains valid for following text edit",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D14",
+      "title": "staleness during contents wait starts no new upload or semantic append",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D15",
+      "title": "change during started upload may leave transfer but prevents semantic append",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D16",
+      "title": "guarded EOL inner flush rejects before enqueue without undo/redo mutation",
+      "result": "passed"
+    },
+    {
+      "id": "Q61-D17",
+      "title": "replacement initiating native model at equal URI/text/version remains stale",
+      "result": "passed"
+    }
+  ],
+  "pass": 22,
+  "fail": 0,
+  "boundary": "Controlled helper component inputs; actual native provider/command/notification paths are tested separately, not by this helper file. No durable DB/browser/provider/runtime or product gate proof.",
+  "nativeHookProtectionQualified": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": []
+}

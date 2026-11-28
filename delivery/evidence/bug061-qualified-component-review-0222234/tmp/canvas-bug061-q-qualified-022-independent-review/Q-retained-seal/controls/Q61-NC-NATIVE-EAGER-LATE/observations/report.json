@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_exact_native_hook_component_probe",
+  "sourceCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+  "inputManifestSha256": "25b3a81670984a90f7c6f6719f994c98e4cdaf61f47d23149584e2852c8f9dc9",
+  "checks": [
+    {
+      "id": "Q61-N02",
+      "title": "actual eager discovery captures before provider and stops command with notification",
+      "result": "failed",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Actual native capture must precede held provider invocation and peer mutation",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation\n    at assertCaptureBefore (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:22:230)\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:35:164\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      }
+    }
+  ],
+  "pass": 0,
+  "fail": 1,
+  "boundary": "Exact patched native functions/classes/hooks, source service conversion/proofgate/helper/adapter with controlled provider/model/source/transport sinks. Native call origin and command/notification paths are exercised; not genuine TypeScript/F2/browser/durable database acceptance.",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": []
+}

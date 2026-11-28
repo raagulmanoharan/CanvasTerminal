@@ -1,0 +1,287 @@
+FILE report.json SHA256 ffd1036fae7ad77790232d4fa9468ba68e676cb6f23ee0fcffa6e849e288a0e0
+{
+  "schemaVersion": 1,
+  "verifier": "Q /root/runtime_verification",
+  "status": "frozen_successor_preparation_pending_independent_V_approval",
+  "binding": {
+    "schemaVersion": 1,
+    "kind": "exact_candidate_binding_only_runner_successor",
+    "original": {
+      "path": "/tmp/canvas-arch02-independent-R01.mjs",
+      "sha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+      "bytes": 58434
+    },
+    "successor": {
+      "path": "/tmp/canvas-arch02-independent-R01-f9866e9.mjs",
+      "sha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914",
+      "bytes": 58442
+    },
+    "testedCandidatePreparedFor": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+    "sourcePins": {
+      "packages/theia-source/src/browser/frontend-module.js": "07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c",
+      "packages/theia-source/src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+      "packages/theia-source/src/browser/bulk.js": "e38dc5d373d91d640452e50f6f60befaa7df3bef3f1c19136c8058331e4c05b5"
+    },
+    "allowedChanges": [
+      {
+        "kind": "exact source-interface digest",
+        "path": "packages/theia-source/src/browser/frontend-module.js",
+        "before": "\"packages/theia-source/src/browser/frontend-module.js\": \"54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579\"",
+        "after": "\"packages/theia-source/src/browser/frontend-module.js\": \"07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c\"",
+        "occurrences": 1
+      },
+      {
+        "kind": "exact source-interface digest",
+        "path": "packages/theia-source/src/browser/bulk.js",
+        "before": "\"packages/theia-source/src/browser/bulk.js\": \"3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda\"",
+        "after": "\"packages/theia-source/src/browser/bulk.js\": \"e38dc5d373d91d640452e50f6f60befaa7df3bef3f1c19136c8058331e4c05b5\"",
+        "occurrences": 1
+      },
+      {
+        "kind": "exact integrated source-interface attribution",
+        "before": "report.sourceInterface={commit:'532e91a33765b71cfa5955fb3b8dc8029b441afc'",
+        "after": "report.sourceInterface={commit:'f9866e9b40188a6a9fc54d24749502afd60bbd9a'",
+        "occurrences": 1
+      },
+      {
+        "kind": "inert usage invocation attribution",
+        "before": "node /tmp/canvas-arch02-independent-R01.mjs --execute",
+        "after": "node /tmp/canvas-arch02-independent-R01-f9866e9.mjs --execute",
+        "occurrences": 1
+      }
+    ],
+    "exactForwardAndReverseReplacementEquality": true,
+    "allOtherScenarioAssertionClassificationStopRuleBytesUnchanged": true,
+    "diffSha256": "a185f19145cce863ab803065b8ac86f7d56b2a744316305756e6921b362676e5",
+    "frozenCoreRunnerSha256Unchanged": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c",
+    "sourceReviewSha256": "b7f1684e4959dc463e422c4999ff13b29de4e4945efcbd7cc07ad5d9e80854bf",
+    "buildMetadataReadOnly": {
+      "path": "/workspace/canvas-ide-integration/.local/arch02-build-f9866e9/result.json",
+      "sha256": "cf007598a3cc06d60d29caa5bfb4eca612b894d290a6c56bcfaf0e615d167b13",
+      "sourceManifestSha256": "59afb9f22aa4da7fe7b4c91fef0cffd060eccd6e0eef8ff5d4843bd9d62c74cd",
+      "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77",
+      "files": 228,
+      "images": {
+        "source": {
+          "id": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+          "tag": "canvas-arch02-source:local"
+        },
+        "theia": {
+          "id": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+          "tag": "canvas-arch02-theia:local"
+        },
+        "gateway": {
+          "id": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+          "tag": "canvas-arch02-gateway:local"
+        }
+      },
+      "actualBuildRoleExitCodes": [
+        {
+          "role": "source",
+          "exitCode": 0
+        },
+        {
+          "role": "theia",
+          "exitCode": 0
+        },
+        {
+          "role": "gateway",
+          "exitCode": 0
+        }
+      ]
+    },
+    "qualificationBoundary": "Preparation only. Build/source report metadata inspected; no Docker/browser/source service/database/fixture/provider operation, no native acceptance or ARCH02 qualification. Root fresh READY/exclusive handoff and V exactdiff approval required before --execute."
+  },
+  "syntaxExitCode": 0,
+  "inertExitCode": 0,
+  "inertRuntimeExecuted": false,
+  "sourceCleanBeforeAndAfter": true,
+  "original851Unchanged": true,
+  "originalUnsafeResultPreserved": true,
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": [],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": []
+}
+
+FILE binding-proof.json SHA256 e26fda6b650ae95e3288c69418184d7b92cc89b7bcd10d453911abb07884115c
+{
+  "schemaVersion": 1,
+  "kind": "exact_candidate_binding_only_runner_successor",
+  "original": {
+    "path": "/tmp/canvas-arch02-independent-R01.mjs",
+    "sha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3",
+    "bytes": 58434
+  },
+  "successor": {
+    "path": "/tmp/canvas-arch02-independent-R01-f9866e9.mjs",
+    "sha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914",
+    "bytes": 58442
+  },
+  "testedCandidatePreparedFor": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "sourcePins": {
+    "packages/theia-source/src/browser/frontend-module.js": "07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c",
+    "packages/theia-source/src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+    "packages/theia-source/src/browser/bulk.js": "e38dc5d373d91d640452e50f6f60befaa7df3bef3f1c19136c8058331e4c05b5"
+  },
+  "allowedChanges": [
+    {
+      "kind": "exact source-interface digest",
+      "path": "packages/theia-source/src/browser/frontend-module.js",
+      "before": "\"packages/theia-source/src/browser/frontend-module.js\": \"54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579\"",
+      "after": "\"packages/theia-source/src/browser/frontend-module.js\": \"07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c\"",
+      "occurrences": 1
+    },
+    {
+      "kind": "exact source-interface digest",
+      "path": "packages/theia-source/src/browser/bulk.js",
+      "before": "\"packages/theia-source/src/browser/bulk.js\": \"3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda\"",
+      "after": "\"packages/theia-source/src/browser/bulk.js\": \"e38dc5d373d91d640452e50f6f60befaa7df3bef3f1c19136c8058331e4c05b5\"",
+      "occurrences": 1
+    },
+    {
+      "kind": "exact integrated source-interface attribution",
+      "before": "report.sourceInterface={commit:'532e91a33765b71cfa5955fb3b8dc8029b441afc'",
+      "after": "report.sourceInterface={commit:'f9866e9b40188a6a9fc54d24749502afd60bbd9a'",
+      "occurrences": 1
+    },
+    {
+      "kind": "inert usage invocation attribution",
+      "before": "node /tmp/canvas-arch02-independent-R01.mjs --execute",
+      "after": "node /tmp/canvas-arch02-independent-R01-f9866e9.mjs --execute",
+      "occurrences": 1
+    }
+  ],
+  "exactForwardAndReverseReplacementEquality": true,
+  "allOtherScenarioAssertionClassificationStopRuleBytesUnchanged": true,
+  "diffSha256": "a185f19145cce863ab803065b8ac86f7d56b2a744316305756e6921b362676e5",
+  "frozenCoreRunnerSha256Unchanged": "e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c",
+  "sourceReviewSha256": "b7f1684e4959dc463e422c4999ff13b29de4e4945efcbd7cc07ad5d9e80854bf",
+  "buildMetadataReadOnly": {
+    "path": "/workspace/canvas-ide-integration/.local/arch02-build-f9866e9/result.json",
+    "sha256": "cf007598a3cc06d60d29caa5bfb4eca612b894d290a6c56bcfaf0e615d167b13",
+    "sourceManifestSha256": "59afb9f22aa4da7fe7b4c91fef0cffd060eccd6e0eef8ff5d4843bd9d62c74cd",
+    "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77",
+    "files": 228,
+    "images": {
+      "source": {
+        "id": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+        "tag": "canvas-arch02-source:local"
+      },
+      "theia": {
+        "id": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+        "tag": "canvas-arch02-theia:local"
+      },
+      "gateway": {
+        "id": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+        "tag": "canvas-arch02-gateway:local"
+      }
+    },
+    "actualBuildRoleExitCodes": [
+      {
+        "role": "source",
+        "exitCode": 0
+      },
+      {
+        "role": "theia",
+        "exitCode": 0
+      },
+      {
+        "role": "gateway",
+        "exitCode": 0
+      }
+    ]
+  },
+  "qualificationBoundary": "Preparation only. Build/source report metadata inspected; no Docker/browser/source service/database/fixture/provider operation, no native acceptance or ARCH02 qualification. Root fresh READY/exclusive handoff and V exactdiff approval required before --execute."
+}
+
+FILE exact-diff.patch SHA256 a185f19145cce863ab803065b8ac86f7d56b2a744316305756e6921b362676e5
+--- /tmp/canvas-arch02-independent-R01.mjs
++++ /tmp/canvas-arch02-independent-R01-f9866e9.mjs
+@@ -16,7 +16,7 @@
+ const flags = new Map();
+ for (let i=2;i<process.argv.length;i++) { const key=process.argv[i]; assert.ok(key.startsWith('--')); flags.set(key.slice(2),process.argv[i+1]?.startsWith('--')||i+1===process.argv.length?true:process.argv[++i]); }
+ const usage={scenario:'R-01',executionStatus:'not_run',ordering:'diagnostic-first; fresh none-variant fixture; subsequent full qualification starts fresh',
+- invocation:'node /tmp/canvas-arch02-independent-R01.mjs --execute --stage risk --repo PATH --runtime EXACT_ARCHIVED_CODEC --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
++ invocation:'node /tmp/canvas-arch02-independent-R01-f9866e9.mjs --execute --stage risk --repo PATH --runtime EXACT_ARCHIVED_CODEC --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR',
+  requires:'Root explicit diagnostic authorization plus clean frozen integrated source/images and ready exclusive handoff',
+  boundary:'Real F2 TypeScript cross-file rename diagnostic only. No normal group, mutant, scratch, architecture or release gate is passed by this runner.',
+  unchangedRequiredMatrix:{normal:17,actualMutants:9,externalScratch:2},frozenCoreSha256:'e0d87d4e1019f82df992cc56b29c789c349b579250957974f6200a1909ae389c'};
+@@ -353,14 +353,14 @@
+ }
+ 
+ const sourceInterfacePins={
+-  "packages/theia-source/src/browser/frontend-module.js": "54887ae863f45d1f49cf03993caff9f2827d23bba6c198624b72792193428579",
++  "packages/theia-source/src/browser/frontend-module.js": "07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c",
+   "packages/theia-source/src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+-  "packages/theia-source/src/browser/bulk.js": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda"
++  "packages/theia-source/src/browser/bulk.js": "e38dc5d373d91d640452e50f6f60befaa7df3bef3f1c19136c8058331e4c05b5"
+ };
+ 
+ try {
+   for(const [path,hash]of Object.entries(sourceInterfacePins)){assert.equal(sha(await readFile(join(repo,path))),hash,'Reviewed R-01 source interface changed: '+path);}
+-  report.sourceInterface={commit:'532e91a33765b71cfa5955fb3b8dc8029b441afc',pins:sourceInterfacePins};
++  report.sourceInterface={commit:'f9866e9b40188a6a9fc54d24749502afd60bbd9a',pins:sourceInterfacePins};
+   await check('R01-00', 'Exact integrated artifacts and owned private topology', async () => {
+     // BUG-041: working-tree presence is not committed evidence portability.
+     const board=JSON.parse(await readFile(join(repo,'delivery/board.json'),'utf8'));let committedEvidence=0;
+
+MANIFESTKEYS ['schemaVersion', 'sealedAt', 'fileCount', 'files']
+FILES {
+  "schemaVersion": 1,
+  "sealedAt": "2026-11-28T04:06:55.335879+00:00",
+  "fileCount": 10,
+  "files": [
+    {
+      "path": "binding-proof.json",
+      "bytes": 4163,
+      "sha256": "e26fda6b650ae95e3288c69418184d7b92cc89b7bcd10d453911abb07884115c"
+    },
+    {
+      "path": "commands.json",
+      "bytes": 646,
+      "sha256": "44e2b378494db46f0d22783c67e3e03e905a64b8bf70eb2b2abe17423e4c31f7"
+    },
+    {
+      "path": "exact-diff.patch",
+      "bytes": 2757,
+      "sha256": "a185f19145cce863ab803065b8ac86f7d56b2a744316305756e6921b362676e5"
+    },
+    {
+      "path": "inert.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inert.stdout",
+      "bytes": 883,
+      "sha256": "c73864d03350b11e6ed01968a1e2774f7b1c8f2aa06c9c520be63d2e422a8080"
+    },
+    {
+      "path": "original-runner.mjs",
+      "bytes": 58434,
+      "sha256": "851be762f26a653cf20ea43cf1a05e01ebad16749ff2a8cb48f62e3a81edeee3"
+    },
+    {
+      "path": "report.json",
+      "bytes": 4841,
+      "sha256": "ffd1036fae7ad77790232d4fa9468ba68e676cb6f23ee0fcffa6e849e288a0e0"
+    },
+    {
+      "path": "successor-runner.mjs",
+      "bytes": 58442,
+      "sha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914"
+    },
+    {
+      "path": "syntax.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "syntax.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

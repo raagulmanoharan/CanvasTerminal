@@ -1,0 +1,14 @@
+--- production022/source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeAction.js
++++ intentional-control/source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeAction.js
+@@ -98,9 +98,10 @@
+         const handle = setTimeout(() => progress.report(provider), 1250);
+         try {
+             const sourceAdapter = model.canvasSourceAdapter;
+-            const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;
++            let sourceCapture;
+             if (sourceAdapter && cts.token.isCancellationRequested) return emptyCodeActionsResponse;
+             const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);
++            if (sourceAdapter) sourceCapture = await sourceAdapter.beginWorkspaceEdit();
+             if (cts.token.isCancellationRequested) {
+                 providedCodeActions?.dispose();
+                 return emptyCodeActionsResponse;

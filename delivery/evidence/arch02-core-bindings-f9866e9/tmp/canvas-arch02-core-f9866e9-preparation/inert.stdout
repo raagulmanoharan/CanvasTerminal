@@ -1,0 +1,74 @@
+{
+  "scenario": "ARCH-02",
+  "executionStatus": "not_run",
+  "preparedCoreGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03",
+    "A02-04",
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "remainingGroups": [
+    "all actual negative-control executions",
+    "same-image scratch ownership/interruption regressions"
+  ],
+  "invocation": "node /tmp/canvas-arch02-independent-core-f9866e9.mjs --execute --stage core --variant none --repo PATH --runtime /tmp/EXACT_ARCHIVED_CODEC_WITH_LOCKED_DEPS --commit FULL_SHA --state PRIVATE_STATE --run-id OWNED_ID --build-dir BUILD_EVIDENCE --out NEW_TMP_DIR",
+  "variantOracles": {
+    "whole-file-overwrite": {
+      "group": "A02-02",
+      "oracle": "concurrent-intent"
+    },
+    "wrong-crlf-offset": {
+      "group": "A02-02",
+      "oracle": "concurrent-intent"
+    },
+    "native-immediate": {
+      "group": "A02-05",
+      "oracle": "native-atomicity"
+    },
+    "plugin-per-file": {
+      "group": "A02-05",
+      "oracle": "plugin-atomicity"
+    },
+    "partial-bulk": {
+      "group": "A02-05",
+      "oracle": "single-transaction"
+    },
+    "saved-clean": {
+      "group": "A02-03",
+      "oracle": "later-save-dirty"
+    },
+    "global-undo": {
+      "group": "A02-08",
+      "oracle": "focused-history"
+    },
+    "premature-save": {
+      "group": "A02-14",
+      "oracle": "durable-save"
+    },
+    "writable-mount": {
+      "group": "A02-10",
+      "oracle": "canonical-write"
+    }
+  },
+  "groupSelection": "Optional --groups A02-02,A02-03 selects named candidate groups plus mandatory A02-00/A02-01; every omitted group stays unverified. Mutants always use their fixed behavioral target.",
+  "mandatoryHandoff": "Exact clean commit, successful source/Theia/gateway image build manifest, fresh exclusively handed-off run and private state. Preparation grants no runtime handoff.",
+  "qualification": "Core execution is explicitly partial; architectureProofsVerified stays empty even if every implemented group passes.",
+  "effectsWithExecute": [
+    "Actual native browser edits and source transactions in the handed-off fixture",
+    "Scoped temporary SQL trigger and membership changes in the owned proof database",
+    "Artifacts only beneath the new /tmp output directory; no source/board edits"
+  ]
+}

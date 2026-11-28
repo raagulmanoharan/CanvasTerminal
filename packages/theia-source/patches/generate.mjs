@@ -22,6 +22,22 @@ async function patch(pkg, version, path, transform, fresh) {
 }
 const pp = (path, transform, fresh) => patch('@theia/plugin-ext', '1.77.0', path, transform, fresh);
 for (const [folder, typed] of [['src', true], ['lib', false]]) {
+  await pp(`${folder}/plugin/type-converters.${typed ? 'ts' : 'js'}`, r => {
+    const signature = typed ? 'export function fromTextEdit(edit: theia.TextEdit): model.TextEdit {' : 'export function fromTextEdit(edit) {';
+    r(`${signature}\n    return {\n        text: edit.newText,\n        range: fromRange(edit.range)\n    };\n}`, `${signature}
+    const result${typed ? ': model.TextEdit' : ''} = {
+        text: edit.newText,
+        range: fromRange(edit.range)
+    };
+    const newEol = edit.newEol;
+    if (newEol !== undefined) {
+        if (newEol !== types.EndOfLine.LF && newEol !== types.EndOfLine.CRLF) throw new Error('Invalid TextEdit EOL');
+        // VS Code EndOfLine is 1/2; the native EndOfLineSequence is 0/1.
+        result.eol = newEol === types.EndOfLine.LF ? 0 : 1;
+    }
+    return result;
+}`);
+  });
   await pp(`${folder}/main/browser/main-context.${typed ? 'ts' : 'js'}`, (r) => {
     r('openerService, shell, untitledResourceResolver, languageService);', `openerService, shell, untitledResourceResolver, languageService,\n        container.isBound(Symbol.for('canvas.source.publication.v1')) ? ${typed ? '(container.get(Symbol.for(\'canvas.source.publication.v1\')) as { forHost(rpc: RPCProtocol): any })' : 'container.get(Symbol.for(\'canvas.source.publication.v1\'))'}.forHost(rpc) : undefined);`);
   });

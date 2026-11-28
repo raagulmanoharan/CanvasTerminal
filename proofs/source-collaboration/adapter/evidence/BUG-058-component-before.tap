@@ -1,0 +1,405 @@
+✔ ordinary public text conversion retains its exact range/text and undefined-EOL shape (1.280665ms)
+✖ public standalone EOL 1 survives both converters and guarded history (5.564061ms)
+✖ public EOL 1 plus same file text rejects the entire intent (1.587079ms)
+✖ public EOL 1 plus different file text rejects the entire intent (0.976035ms)
+✖ public standalone EOL 2 survives both converters and guarded history (0.672747ms)
+✖ public EOL 2 plus same file text rejects the entire intent (0.824346ms)
+✖ public EOL 2 plus different file text rejects the entire intent (1.299735ms)
+✖ public EOL 1 plus delete rejects before upload/append (1.341568ms)
+✖ public EOL 1 plus rename rejects before upload/append (1.129387ms)
+✖ public EOL 1 plus create rejects before upload/append (1.751738ms)
+✖ public EOL 1 plus delete-and-create rejects before upload/append (1.160544ms)
+✖ public EOL 2 plus delete rejects before upload/append (0.907622ms)
+✖ public EOL 2 plus rename rejects before upload/append (1.054674ms)
+✖ public EOL 2 plus create rejects before upload/append (1.165562ms)
+✖ public EOL 2 plus delete-and-create rejects before upload/append (0.90035ms)
+✖ one public TextEdit carrying both replacement text and EOL 1 rejects atomically (1.166944ms)
+✖ one public TextEdit carrying both replacement text and EOL 2 rejects atomically (1.145582ms)
+✖ invalid public EOL 0 rejects before any RPC/submission (1.364222ms)
+✖ invalid public EOL 3 rejects before any RPC/submission (1.335729ms)
+✖ invalid public EOL -1 rejects before any RPC/submission (1.30302ms)
+✖ invalid public EOL NaN rejects before any RPC/submission (0.967863ms)
+✖ invalid public EOL Infinity rejects before any RPC/submission (0.919009ms)
+✖ invalid public EOL null rejects before any RPC/submission (1.035174ms)
+✖ invalid public EOL false rejects before any RPC/submission (1.079051ms)
+✔ ordinary public text-only edit still reaches one source submission (1.291012ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 2
+ℹ fail 23
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.891763
+
+✖ failing tests:
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:53:3
+✖ public standalone EOL 1 survives both converters and guarded history (5.564061ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 0
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:57:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:62:32
+✖ public EOL 1 plus same file text rejects the entire intent (1.587079ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:65:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:62:32
+✖ public EOL 1 plus different file text rejects the entire intent (0.976035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:65:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:53:3
+✖ public standalone EOL 2 survives both converters and guarded history (0.672747ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:57:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:62:32
+✖ public EOL 2 plus same file text rejects the entire intent (0.824346ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:65:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:62:32
+✖ public EOL 2 plus different file text rejects the entire intent (1.299735ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:65:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:71:128
+✖ public EOL 1 plus delete rejects before upload/append (1.341568ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:76:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:71:128
+✖ public EOL 1 plus rename rejects before upload/append (1.129387ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:76:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:71:128
+✖ public EOL 1 plus create rejects before upload/append (1.751738ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:76:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:71:128
+✖ public EOL 1 plus delete-and-create rejects before upload/append (1.160544ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:76:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:71:128
+✖ public EOL 2 plus delete rejects before upload/append (0.907622ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:76:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:71:128
+✖ public EOL 2 plus rename rejects before upload/append (1.054674ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:76:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:71:128
+✖ public EOL 2 plus create rejects before upload/append (1.165562ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:76:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:71:128
+✖ public EOL 2 plus delete-and-create rejects before upload/append (0.90035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:76:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:79:51
+✖ one public TextEdit carrying both replacement text and EOL 1 rejects atomically (1.166944ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:81:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:79:51
+✖ one public TextEdit carrying both replacement text and EOL 2 rejects atomically (1.145582ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:81:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:84:59
+✖ invalid public EOL 0 rejects before any RPC/submission (1.364222ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:86:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /EOL/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:84:59
+✖ invalid public EOL 3 rejects before any RPC/submission (1.335729ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:86:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /EOL/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:84:59
+✖ invalid public EOL -1 rejects before any RPC/submission (1.30302ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:86:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /EOL/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:84:59
+✖ invalid public EOL NaN rejects before any RPC/submission (0.967863ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:86:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /EOL/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:84:59
+✖ invalid public EOL Infinity rejects before any RPC/submission (0.919009ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:86:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /EOL/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:84:59
+✖ invalid public EOL null rejects before any RPC/submission (1.035174ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:86:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /EOL/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at packages/theia-source/test/public-workspace-eol.test.mjs:84:59
+✖ invalid public EOL false rejects before any RPC/submission (1.079051ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/canvas-ide-theia-collaboration/packages/theia-source/test/public-workspace-eol.test.mjs:86:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /EOL/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "bug": "BUG-058",
+  "author": "I",
+  "beforeCommit": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
+  "candidateSourceUncommitted": true,
+  "nativeBefore": {
+    "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+    "operationId": "op-c3589243-7b30-4909-80f7-05076beac675",
+    "sequence": 26,
+    "classification": "Actual documented unsupported compound public WorkspaceEdit durably committed its text subset. Original plugin/frontend DTO and returned command object were not independently retained; exact source request/receipt and changed bytes were."
+  },
+  "repair": "Preserve and validate TextEdit.newEol in pinned plugin source/lib converter: LF1→native0, CRLF2→native1; undefined leaves ordinary text conversion unchanged. Existing SourceBulkAdapter preflight then rejects unsupported compounds before upload/append. No source-authority or dependency change.",
+  "checks": {
+    "componentBefore": {
+      "command": "node --test --test-isolation=none packages/theia-source/test/public-workspace-eol.test.mjs",
+      "passed": 2,
+      "failed": 23,
+      "exitCode": 1,
+      "source": "Exact pinned original converter src/lib restored after checking current/original hashes; all other30patch postimages unchanged."
+    },
+    "componentAfter": {
+      "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/public-workspace-eol.test.mjs",
+      "passed": 25,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "packed": {
+      "command": "node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs",
+      "passed": 110,
+      "failed": 0,
+      "exitCode": 0
+    },
+    "build": {
+      "command": "npm run build --prefix apps/theia",
+      "exitCode": 0,
+      "yjs": [
+        "node_modules/yjs/dist/yjs.mjs"
+      ],
+      "monacoRoots": [
+        "node_modules/"
+      ]
+    },
+    "patchVerification": {
+      "command": "node packages/theia-source/patches/apply.mjs --node-modules=apps/theia/node_modules --verify",
+      "exitCode": 0,
+      "verifiedFiles": 32,
+      "existingPostimagesUnchanged": 30
+    }
+  },
+  "componentBoundary": "Actual public WorkspaceEdit/TextEdit, TextEditorsExtImpl and EditorsAndDocumentsExtImpl, converter/native main method, ResourceEdit, SourceBulkAdapter and Yjs. RPC serialization and source-effect observers are controlled; no real HTTP/source service/SQL/browser-after or ARCH02 gate result.",
+  "harnessAttempts": [
+    {
+      "result": "First import used a nonexistent @theia/core arrays.js path; corrected to published array-utils.js before running product assertions.",
+      "artifact": "BUG-058-harness-import-failure.tap"
+    },
+    {
+      "result": "A child-spawn capture exited1 but produced an empty output buffer; not counted as assertion evidence. Direct shell invocation retained the full25-case failure.",
+      "path": ".local/BUG-058-before/public-api-final-status.json"
+    }
+  ],
+  "sources": [
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "src/plugin/type-converters.ts",
+      "beforeSha256": "6424444520668630ee8825e14ae27b7c5bf9e05283cd61e907c9d9c177a3365c",
+      "afterSha256": "7530cfe9092543777d05f115119b7ddb96b6320a3cc7b3709ba101cea25bfbb2",
+      "installedPath": "apps/theia/node_modules/@theia/plugin-ext/src/plugin/type-converters.ts",
+      "installedSha256": "7530cfe9092543777d05f115119b7ddb96b6320a3cc7b3709ba101cea25bfbb2"
+    },
+    {
+      "package": "@theia/plugin-ext",
+      "version": "1.77.0",
+      "path": "lib/plugin/type-converters.js",
+      "beforeSha256": "897c65ac70e4d50f26af4f947f8c886088ef27f6866e836117eff5d9b51fc871",
+      "afterSha256": "8c6a10d76aeb59c86469edcb0d4b446ffe2194bf6698cc17e3ad25b0761daa54",
+      "installedPath": "apps/theia/node_modules/@theia/plugin-ext/lib/plugin/type-converters.js",
+      "installedSha256": "8c6a10d76aeb59c86469edcb0d4b446ffe2194bf6698cc17e3ad25b0761daa54"
+    }
+  ],
+  "hashes": {
+    "test": "23c92172e18b1f321f71045ee6e07cdd537d3b834353e76d39d8b351c125bf15",
+    "bulkUnchanged": "3f6aef5ba635b73a411033da7822fdf5ebda5ee13a6f7027263d6a515caf9eda",
+    "patchManifest": "c47325d5226fe2986547d5bc98314dd5b20d1cf7387cd72456723afba8892888",
+    "beforePatchManifest": "5e0252f190fe0ea395118a0359311083872e146fc64ef158900552545a6b77d8",
+    "packageLock": "a8566a537e01bc6897a626ad6c97bb76ef0d9c8d1cc0a8fde22fa5545bce55d3"
+  },
+  "artifacts": {
+    "BUG-058-component-before.tap": "91306a261069552085de08f272164a5705f9aa7ecf4c595f1c5cb4e4b8a38684",
+    "BUG-058-component-after.tap": "297ac7b43e894a6b385530fac0ddead17c434c0769f6c024b7baeb3fcf90a5c9",
+    "BUG-058-packed-after.tap": "789be0c2142ec1abef93aad3f6ef428359071af2f260f127eeaf19872adad49a",
+    "BUG-058-harness-import-failure.tap": "1b9c427add435c667e481443422c88a81ac4cb0da3a1a84e733999592a73ddbe",
+    "BUG-058-theia-build.txt": "a17888c35779aafc7575b98941a453ecd525420a4a861fdfd2f7ead35cb0d636",
+    "BUG-058-patches-verified.json": "5c90c821f0888aa5f50ec4062d1ea9d7afebb2d302ef7b17353ad7871c38c399",
+    "BUG-058-native-artifact-map.json": "d07dc3aa8f440b1d7d7ddad0d96862d0f1b749218695a41e4597aea0cfa65225",
+    "BUG-058-native-request.json": "cb046a0c5140a43837265a62ec7bd535308686785aa581ce169fab3a441cbf2e",
+    "BUG-058-native-receipt.json": "c168a74aca1526b9fd560f4554a50ac6100511b72b90bf5dfe7e9ae8d4f1ee75"
+  }
+}

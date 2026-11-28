@@ -18,24 +18,29 @@ export class FileHistory {
   observeCommit(receipt, before, after) {
     if (before?.eolRevision !== after?.eolRevision && after && !this.owned.has(receipt.operationId)) this.lineage = after.eolRevision;
   }
-  async changeEol(eol) {
+  async changeEol(eol, checkFreshness) {
     if (this.busy) throw new SourceProtocolError('An undo/format action is pending', 'unsupported_writer');
     this.busy = true; this.manager.stopCapturing();
     try {
       await this.session.flush();
+      checkFreshness?.();
       const file = this.session.files.get(this.fileId);
       this.session.assertWritable(this.fileId);
       const entry = { kind: 'eol', before: file.eol, after: eol, beforeLineage: this.lineage, guard: file.eolRevision, pending: true };
-      this.undo.push(entry); this.redo = [];
+      let installed = false;
+      const installHistory = () => { this.undo.push(entry); this.redo = []; installed = true; };
+      if (!checkFreshness) installHistory();
       try {
-        const receipt = await this.session.setEol(this.fileId, eol, file.eolRevision, id => this.owned.add(id));
+        const beforeEnqueue = checkFreshness ? () => { checkFreshness(); installHistory(); } : undefined;
+        const receipt = await this.session.setEol(this.fileId, eol, file.eolRevision, id => this.owned.add(id), beforeEnqueue);
         await this.session.proofControls?.reached('eol-receipt', { fileId: this.fileId, action: 'change', receipt });
         entry.afterLineage = receipt.revision.id; entry.guard = receipt.revision.id; entry.pending = false;
         // Replay may have installed a later peer EOL before this await resumes.
         if (this.session.files.get(this.fileId)?.eolRevision === receipt.revision.id) this.lineage = entry.afterLineage;
       } catch (error) {
         // Never represent a rejected intent as an undoable successful conversion.
-        entry.kind = 'barrier'; entry.reason = 'Rejected EOL intent retained; review source before continuing'; throw error;
+        if (installed) { entry.kind = 'barrier'; entry.reason = 'Rejected EOL intent retained; review source before continuing'; }
+        throw error;
       }
     } finally { this.busy = false; }
   }

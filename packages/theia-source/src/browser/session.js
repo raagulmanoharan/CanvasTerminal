@@ -355,9 +355,10 @@ export class SourceWorkspaceSession {
     await this.reconcile(); await this.publication.settled();
     return receipt;
   }
-  async setEol(fileId, eol, guard, ownedIdCallback) {
+  async setEol(fileId, eol, guard, ownedIdCallback, beforeEnqueue) {
     this.assertWritable(fileId); await this.flush();
     const file = this.files.get(fileId);
+    beforeEnqueue?.();
     const record = this.enqueue([{ kind: 'set_eol', fileId, expectedVersion: file.version, expectedEolRevision: guard ?? file.eolRevision, eol }]);
     ownedIdCallback?.(record.request.operationId);
     const receipt = await record.promise; await this.reconcile(); return receipt;

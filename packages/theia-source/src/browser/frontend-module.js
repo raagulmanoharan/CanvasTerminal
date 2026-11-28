@@ -17,7 +17,7 @@ import { FileService } from '@theia/filesystem/lib/browser/file-service';
 import { FileSystemFrontendContribution } from '@theia/filesystem/lib/browser/filesystem-frontend-contribution';
 import { UndoCommand, RedoCommand } from '@theia/monaco-editor-core/esm/vs/editor/browser/editorExtensions.js';
 import { ICodeEditorService } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/codeEditorService.js';
-import { ResourceEdit, ResourceTextEdit } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js';
+import { ResourceTextEdit } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js';
 import { SourceProtocolError } from '@canvas/source-runtime';
 import { SourcePublication, PUBLICATION } from './publication.js';
 import { SourceWorkspaceSession } from './session.js';
@@ -68,7 +68,7 @@ class SourceWorkspace extends MonacoWorkspace {
 }
 class SourceBulkEditService extends MonacoBulkEditService {
   apply(input, options) {
-    const edits = Array.isArray(input) ? input : ResourceEdit.convert(input);
+    const edits = this.sourceSession.bulkAdapter.convert(input);
     const session = this.sourceSession, adapter = session.bulkAdapter;
     if (!adapter.containsCanonical(edits)) return super.apply(input, options);
     const controls = session.proofControls, kind = 'workspace-edit-admission';

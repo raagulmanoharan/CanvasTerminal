@@ -1,0 +1,20 @@
+{
+  "classification": "Author-controlled fixture error reported before exact checkpoint",
+  "firstAttempt": {
+    "toolChunk": "e4e707",
+    "reportedExitCode": 1,
+    "reportedReporter": "file-only"
+  },
+  "diagnosticAttempt": {
+    "toolChunk": "b754b9",
+    "reportedExitCode": 1,
+    "reportedTests": 19,
+    "reportedPass": 18,
+    "reportedFail": 1,
+    "reportedError": "invalid_source_position at test:98",
+    "reportedTruncated": false
+  },
+  "captureLimit": "No separate original raw stdout/stderr files were written. V did not observe or reproduce those initial attempts; this is author tool attribution and API-note classification.",
+  "correction": "Author reports only fresh control range moved to line2 after peer prefix; no production guard relaxation.",
+  "qualifyingExecution": "V independently ran exact committed c291 targeted19/19 exit0, with full retained stdout/stderr and actual command metadata."
+}

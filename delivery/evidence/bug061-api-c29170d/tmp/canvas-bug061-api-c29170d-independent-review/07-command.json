@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json; repo=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration\");ps=[\"node_modules\",\"packages/theia-source/node_modules\",\"packages/source-runtime/node_modules\",\"apps/theia/node_modules\"]; print(json.dumps([{ \"path\":str(repo/p),\"exists\":(repo/p).exists(),\"symlink\":(repo/p).is_symlink(),\"resolved\":str((repo/p).resolve())} for p in ps],indent=2));print((repo/\"packages/theia-source/package.json\").read_text());print((repo/\"packages/source-runtime/package.json\").read_text())"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:22:59.463369+00:00",
+  "completed_at": "2026-11-28T03:22:59.483836+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "07-stdout.txt",
+  "stderr_file": "07-stderr.txt"
+}

@@ -1,0 +1,1791 @@
+diff --git a/.github/workflows/delivery-pages.yml b/.github/workflows/delivery-pages.yml
+new file mode 100644
+index 0000000..69f2840
+--- /dev/null
++++ b/.github/workflows/delivery-pages.yml
+@@ -0,0 +1,51 @@
++name: Publish delivery tracker
++
++on:
++  push:
++    branches: [main]
++  workflow_dispatch:
++
++permissions:
++  contents: read
++
++concurrency:
++  group: delivery-pages
++  cancel-in-progress: false
++
++jobs:
++  build:
++    if: github.ref == 'refs/heads/main'
++    permissions:
++      contents: read
++      pages: read
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-node@v4
++        with:
++          node-version-file: .nvmrc
++      - run: npm ci --ignore-scripts
++      - run: npm run check
++      - run: npx playwright install --with-deps chromium
++      - run: npm run test:browser
++      - run: node apps/delivery/static-browser-check.mjs
++      - run: npm run build:delivery-site
++      - uses: actions/configure-pages@v5
++      - uses: actions/upload-pages-artifact@v3
++        with:
++          path: dist/delivery-site
++
++  deploy:
++    if: github.ref == 'refs/heads/main'
++    permissions:
++      pages: write
++      id-token: write
++    needs: build
++    runs-on: ubuntu-latest
++    environment:
++      name: github-pages
++      url: ${{ steps.deployment.outputs.page_url }}
++    steps:
++      - name: Deploy saved tracker snapshot
++        id: deployment
++        uses: actions/deploy-pages@v4
+diff --git a/apps/delivery/README.md b/apps/delivery/README.md
+index 0cfbd01..3d0c023 100644
+--- a/apps/delivery/README.md
++++ b/apps/delivery/README.md
+@@ -28,14 +28,42 @@ node scripts/serve-delivery.mjs --port 4310 --board /workspace/canvas-ide/delive
+ 
+ - Seven delivery stages, with blocked state shown independently.
+ - Search and sprint, owner, type, and blocked filters.
++- Eleven explicitly mapped modules show Done counts, current work, next actions, unmet prerequisites, explicit blockers and unresolved acceptance defects. Select a module name to filter the existing cards.
+ - Card details include dependencies, acceptance, required checks, live requirements, evidence, review, verification, and next action.
+ - Quality gates show prerequisite completion separately from gate decisions.
++- Gate details show the independent collaboration, UX and multiplayer review. Missing reviews remain pending; technical checks alone do not qualify a sprint.
+ - Bugs and architectural risks remain separate registers.
+ - Only recorded builds and evidence are reported; missing records never imply success.
+ - Press `/` to focus search, `Enter` on a card to inspect it, and `Escape` to close details.
+ - At narrow widths, the page remains within the viewport; the board is an explicitly horizontally scrollable region.
+ 
+-The server exposes only `GET`/`HEAD` for a fixed static asset allowlist and `/api/board`. It has no write or transition endpoint. `--board` is a local operator option, never a request parameter. The UI inserts record content as text, not executable HTML.
++The server exposes only `GET`/`HEAD` for a fixed static asset allowlist, `/api/board` and `/api/modules`. The module endpoint reads only `delivery/modules.json`; request parameters cannot select files. It has no write or transition endpoint. `--board` is a local operator option, never a request parameter. The UI inserts record content as text, not executable HTML.
++
++The page checks for a saved record every 60 seconds while visible and while no detail dialog is open. Manual Refresh remains available. Unchanged board and module bytes preserve the existing card DOM; failed refreshes retain the last loaded record and show the error. Revision and SHA-256 identify the loaded board, rather than the time a request happened.
++
++On plain HTTP at a non-localhost address, browsers can withhold SubtleCrypto. Local mode still reads and refreshes the record, labels the cryptographic hash unavailable and does not invent commit attribution. Published snapshot mode requires SHA-256 and a secure browser context (HTTPS or a loopback preview); it refuses to show an unverified attributed snapshot.
++
++## Static snapshot for GitHub Pages
++
++```sh
++npm run build:delivery-site
++```
++
++This creates `dist/delivery-site`, suitable for the project path `/CanvasTerminal/`. All asset paths are relative. The page's `delivery-board-url` meta tag defaults to `api/board` locally and becomes `./board.json` in the static build. Equivalent meta tags select the shared module map and static attribution file.
++
++The static artifact contains exactly `index.html`, `app.js`, `styles.css`, `modules.js`, `board.json`, `modules.json`, `snapshot.json` and `.nojekyll`. The board and module map are copied unchanged. Evidence paths in the board remain text; no evidence files, repository sources, tests or server code are copied. Module validation rejects missing, duplicate or unknown card IDs before replacing a previous artifact.
++
++`snapshot.json` records the source commit, whether the source tree had uncommitted changes, the board revision and both data hashes. The UI accepts attribution only when those hashes match the fetched files, and refreshes attribution together with data after a subsequent deployment. A build from a dirty tree says so. Local mode labels the canonical file and does not invent a commit for it.
++
++The `delivery-pages.yml` workflow runs `npm ci --ignore-scripts`, the complete `npm run check`, both local and nested static browser checks, then builds and uploads only `dist/delivery-site` using the GitHub Pages actions. It runs on a main-branch push or manual dispatch. Repository Pages configuration and an actual successful deployment are required before a hosted URL exists. A Pages view contains the last successful deployment snapshot; it does not stream a live backend.
++
++Generate a shareable module summary after a canonical board change:
++
++```sh
++npm run progress:generate
++```
++
++`docs/PROGRESS.md` is derived from the same board and module map as the UI. Counts, current defects and next steps are never maintained separately.
+ 
+ ## Verification
+ 
+@@ -49,8 +77,9 @@ The browser regression runner uses pinned Playwright and system Chromium when av
+ 
+ ```sh
+ node apps/delivery/browser-check.mjs
++node apps/delivery/static-browser-check.mjs
+ ```
+ 
+ In an isolated worktree, set `DELIVERY_BOARD_FILE` to the canonical board path. Set `DELIVERY_BROWSER_EXECUTABLE` if Chromium is not at `/usr/bin/chromium`. The runner creates a temporary loopback-only server, snapshots the board, and prints an evidence directory containing a JSON report and desktop/mobile screenshots. The report records the source commit, uncommitted-source flag, board hash, checks, and live/mock boundary.
+ 
+-The server tests use clearly marked temporary fixtures. They verify HTTP behavior and do not establish any IDE, runtime, provider, recovery, or release gate. Browser checks cover filtering, forward/backward dialog focus wrapping, focus restoration, gate navigation, failed refresh, untrusted text rendering, bug details, and the 320px viewport. Simulated outages and injected text are labeled fixture cases.
++The server tests use clearly marked temporary fixtures. They verify HTTP behavior and do not establish any IDE, runtime, provider, recovery, or release gate. Browser checks cover filtering, forward/backward dialog focus wrapping, focus restoration, gate navigation and value-review display, failed refresh, untrusted text rendering, bug details, and the 320px viewport. The static runner serves the real allowlisted build below `/CanvasTerminal/` and covers module navigation, byte-bound attribution, unchanged DOM, automatic refresh and preserved filters. Its virtual clock, visibility override, outage, inconsistent deployment and subsequent snapshot are explicit fixtures. Neither runner establishes a hosted Pages response or a GitHub CI result.
+diff --git a/apps/delivery/app.js b/apps/delivery/app.js
+index dad37ec..fd5a584 100644
+--- a/apps/delivery/app.js
++++ b/apps/delivery/app.js
+@@ -1,8 +1,14 @@
++import { prerequisiteText, summarizeModules, validateModuleMap } from "./modules.js";
++
+ const $ = (id) => document.getElementById(id);
+ const STAGES = ["backlog", "ready", "building", "review", "verification", "ready_to_merge", "done"];
+ const ACTIVE = new Set(["building", "review", "verification", "ready_to_merge"]);
+ const VIEWS = new Set(["board", "gates", "register"]);
+-const state = { board: null, view: "board", loading: false, opener: null };
++const state = { board: null, modules: null, boardSource: null, modulesSource: null, view: "board", loading: false, opener: null };
++const configuredUrl = (name, fallback = "") => document.querySelector(`meta[name="delivery-${name}-url"]`)?.content || fallback;
++const boardUrl = configuredUrl("board", "api/board");
++const modulesUrl = configuredUrl("modules", "api/modules");
++const attributionUrl = configuredUrl("attribution");
+ 
+ function node(tag, className, text) {
+   const result = document.createElement(tag);
+@@ -46,6 +52,17 @@ function validateBoard(board) {
+   return board;
+ }
+ 
++async function sha256(source) {
++  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source));
++  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
++}
++
++function validateSnapshot(snapshot, board, boardSha256, modulesSha256) {
++  if (snapshot?.schemaVersion !== 1 || !/^[a-f0-9]{40}$/.test(snapshot.sourceCommit) || typeof snapshot.sourceDirty !== "boolean" || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(snapshot.repository)) throw new Error("The published snapshot attribution is invalid.");
++  if (snapshot.boardRevision !== board.revision || snapshot.boardSha256 !== boardSha256 || snapshot.modulesSha256 !== modulesSha256) throw new Error("The published snapshot files do not match their saved attribution. A deployment may be updating; try Refresh again.");
++  return snapshot;
++}
++
+ async function loadBoard() {
+   if (state.loading) return;
+   state.loading = true;
+@@ -56,15 +73,28 @@ async function loadBoard() {
+   const controller = new AbortController();
+   const timeout = setTimeout(() => controller.abort(), 10000);
+   try {
+-    const response = await fetch("/api/board", { cache: "no-store", signal: controller.signal });
+-    if (!response.ok) throw new Error(`The board endpoint returned HTTP ${response.status}.`);
+-    const board = validateBoard(await response.json());
+-    state.board = board;
+-    populateFilters();
+-    renderOverview();
+-    renderBoard();
+-    renderGates();
+-    renderRegister();
++    const read = async (url, name) => {
++      const response = await fetch(url, { cache: "no-store", signal: controller.signal });
++      if (!response.ok) throw new Error(`The ${name} endpoint returned HTTP ${response.status}.`);
++      return response.text();
++    };
++    const [boardSource, modulesSource, snapshotSource] = await Promise.all([read(boardUrl, "board"), read(modulesUrl, "modules"), attributionUrl ? read(attributionUrl, "snapshot") : null]);
++    const board = validateBoard(JSON.parse(boardSource));
++    const modules = validateModuleMap(board, JSON.parse(modulesSource));
++    const canHash = typeof globalThis.crypto?.subtle?.digest === "function";
++    if (attributionUrl && !canHash) throw new Error("Published snapshot verification needs SHA-256 in a secure browser context (HTTPS or a loopback preview).");
++    const [boardSha256, modulesSha256] = canHash ? await Promise.all([sha256(boardSource), sha256(modulesSource)]) : [null, null];
++    const snapshot = attributionUrl ? validateSnapshot(JSON.parse(snapshotSource), board, boardSha256, modulesSha256) : null;
++    if (boardSource !== state.boardSource || modulesSource !== state.modulesSource) {
++      Object.assign(state, { board, modules, boardSource, modulesSource });
++      populateFilters();
++      renderOverview();
++      renderModules();
++      renderBoard();
++      renderGates();
++      renderRegister();
++    }
++    renderAttribution(board, boardSha256, snapshot);
+     $("loaded-content").hidden = false;
+     document.title = `${board.metadata.title || "Canvas IDE"} — Delivery`;
+     $("updated-at").textContent = formatDate(board.metadata.updatedAt);
+@@ -81,6 +111,19 @@ async function loadBoard() {
+   }
+ }
+ 
++function renderAttribution(board, hash, snapshot) {
++  const attribution = $("snapshot-attribution");
++  attribution.replaceChildren(document.createTextNode(`Saved board revision ${board.revision} · ${hash ? `SHA-256 ${hash.slice(0, 12)}` : "SHA-256 unavailable in this browser context"} · `));
++  attribution.title = hash ? `Board SHA-256: ${hash}` : "This local record has no cryptographic hash attribution in this browser context.";
++  if (snapshot) {
++    const link = node("a", null, `source commit ${snapshot.sourceCommit.slice(0, 12)}`);
++    link.href = `https://github.com/${snapshot.repository}/commit/${snapshot.sourceCommit}`;
++    attribution.append(link);
++    if (snapshot.sourceDirty) attribution.append(document.createTextNode(" · includes uncommitted changes"));
++  } else attribution.append(document.createTextNode("local canonical file"));
++  $("refresh-policy").textContent = snapshot ? "Published snapshot: updates after a successful main-branch deployment. Checks every 60 seconds while visible and no details are open." : "Local canonical board: checks every 60 seconds while visible and no details are open.";
++}
++
+ function populateSelect(select, items, placeholder) {
+   const previous = select.value;
+   select.replaceChildren(new Option(placeholder, ""), ...items.map(({ value, text }) => new Option(text, value)));
+@@ -90,6 +133,48 @@ function populateSelect(select, items, placeholder) {
+ function populateFilters() {
+   populateSelect($("sprint-filter"), state.board.sprints.map((sprint) => ({ value: sprint.id, text: `${sprint.id} · ${sprint.title}` })), "All sprints");
+   populateSelect($("owner-filter"), state.board.agents.map((agent) => ({ value: agent.id, text: `${agent.id} · ${agent.name}` })), "All agents");
++  populateSelect($("module-filter"), state.modules.modules.map((module) => ({ value: module.id, text: module.title })), "All modules");
++}
++
++function renderModules() {
++  const summaries = summarizeModules(state.board, state.modules);
++  $("module-summary").textContent = `${summaries.length} modules · ${summaries.reduce((sum, module) => sum + module.done, 0)}/${state.board.cards.length} cards Done`;
++  const foundationGate = state.board.gates.find((gate) => gate.id === "G0");
++  $("module-policy").textContent = `S0 gate G0: ${label(foundationGate?.status)}. Prerequisite waits and recorded acceptance defects are separate from explicit blockers. Select a module to inspect its cards.`;
++  $("module-list").replaceChildren(...summaries.map((module) => {
++    const row = node("tr");
++    row.dataset.moduleId = module.id;
++    const title = node("th");
++    title.scope = "row";
++    const show = node("button", "text-button module-link", module.title);
++    show.type = "button";
++    show.setAttribute("aria-label", `Show ${module.total} cards for ${module.title}`);
++    show.addEventListener("click", () => { resetFilters(); $("module-filter").value = module.id; renderBoard(); $("board-title").scrollIntoView({ block: "start" }); $("module-filter").focus(); });
++    title.append(show);
++    const progress = node("td");
++    progress.append(node("strong", "module-progress", `${module.done}/${module.total} Done`), node("p", "module-note", `${module.active.length} in progress · ${module.explicitBlockers.length} explicit blockers`));
++    const status = node("td");
++    status.append(node("strong", null, module.status));
++    status.append(node("p", "module-note", module.prerequisites.length ? `Waiting for ${module.prerequisites.map(prerequisiteText).join("; ")}.` : "No outstanding card prerequisites."));
++    if (module.explicitBlockers.length) status.append(node("p", "module-blocker", `Explicit blocker: ${module.explicitBlockers[0].reason}`));
++    const work = node("td");
++    if (module.nextCard) {
++      const button = node("button", "entity-link", `${module.nextCard.id} · ${module.nextCard.title}`);
++      button.type = "button";
++      button.addEventListener("click", () => openEntity(module.nextCard.id, button));
++      work.append(button, node("p", "module-note", module.nextCard.nextAction || "Next action not recorded."));
++    } else work.append(node("p", "module-note", "All module cards are Done. Release gates remain independent."));
++    if (module.defects.length) {
++      const defect = module.defects[0];
++      const button = node("button", "text-button module-blocker", `Acceptance: ${defect.id} · ${defect.severity} · ${label(defect.status)} — ${defect.title}`);
++      button.type = "button";
++      button.addEventListener("click", () => openEntity(defect.id, button));
++      work.append(button);
++      if (module.defects.length > 1) work.append(node("p", "module-note", `${module.defects.length - 1} other acceptance defects remain unresolved; see Bugs & risks.`));
++    }
++    row.append(title, progress, status, work);
++    return row;
++  }));
+ }
+ 
+ function renderOverview() {
+@@ -117,11 +202,13 @@ function filteredCards() {
+   const sprint = $("sprint-filter").value;
+   const owner = $("owner-filter").value;
+   const type = $("type-filter").value;
++  const module = state.modules.modules.find((module) => module.id === $("module-filter").value);
+   const blockedOnly = $("blocked-filter").checked;
+   return state.board.cards.filter((card) => {
+     if (sprint && card.sprint !== sprint) return false;
+     if (owner && card.owner !== owner) return false;
+     if (type && card.type !== type) return false;
++    if (module && !module.cardIds.includes(card.id)) return false;
+     if (blockedOnly && !card.blocked) return false;
+     if (!query) return true;
+     const searchable = [card.id, card.title, card.description, card.sprint, agentName(card.owner), card.nextAction, ...list(card.acceptanceCriteria), ...list(card.requiredChecks), ...list(card.scope)].join(" ").toLocaleLowerCase();
+@@ -350,6 +437,24 @@ function renderGateDetails(gate, parent) {
+   addSection(parent, "Required checks", gate.requiredChecks, { checks: true });
+   addEvidence(parent, gate.evidence);
+   addDecision(parent, "Gate decision", gate.decision);
++  renderValueReview(parent, gate.valueReview);
++}
++
++function renderValueReview(parent, review) {
++  const section = node("section", "detail-section");
++  section.append(node("h3", null, "Collaboration and UX review"));
++  if (!review) section.append(node("p", "empty-detail", "Not reviewed; technical checks alone do not qualify this sprint."));
++  else addFacts(section, [["Decision", label(review.decision)], ["Reviewer", agentName(review.actor)], ["Exact commit", review.commit]]);
++  for (const [key, question] of [["collaboration", "Is this going to be a truly helpful tool for collaboration?"], ["ux", "Is UX easy enough for people to use over Cursor or VSCode?"], ["multiplayer", "Is it truly enabling multiplayer development?"]]) {
++    const answer = review?.answers?.[key];
++    const item = node("div", "value-review-answer");
++    item.append(node("h4", null, question), node("p", null, `Verdict: ${answer ? label(answer.verdict) : "Not reviewed"}`), node("p", "module-note", answer?.reason || "No reason recorded."));
++    if (list(answer?.evidenceIds).length) item.append(node("p", "module-note", `Review evidence: ${answer.evidenceIds.join(", ")}`));
++    section.append(item);
++  }
++  parent.append(section);
++  const evidenceIds = [...new Set(Object.values(review?.answers ?? {}).flatMap((answer) => list(answer?.evidenceIds)))];
++  if (evidenceIds.length) addEvidence(parent, evidenceIds);
+ }
+ 
+ function renderRiskDetails(risk, parent) {
+@@ -410,7 +515,7 @@ function resetFilters() {
+ }
+ 
+ $("filters").addEventListener("submit", (event) => event.preventDefault());
+-for (const id of ["search", "sprint-filter", "owner-filter", "type-filter", "blocked-filter"]) $(id).addEventListener(id === "search" ? "input" : "change", renderBoard);
++for (const id of ["search", "sprint-filter", "owner-filter", "type-filter", "module-filter", "blocked-filter"]) $(id).addEventListener(id === "search" ? "input" : "change", renderBoard);
+ $("refresh").addEventListener("click", loadBoard);
+ $("reset-filters").addEventListener("click", resetFilters);
+ $("clear-empty-filters").addEventListener("click", () => { resetFilters(); $("search").focus(); });
+@@ -444,3 +549,6 @@ window.addEventListener("keydown", (event) => {
+ 
+ setView(location.hash.slice(1));
+ loadBoard();
++setInterval(() => {
++  if (document.visibilityState === "visible" && !$("detail-dialog").open) loadBoard();
++}, 60000);
+diff --git a/apps/delivery/browser-check.mjs b/apps/delivery/browser-check.mjs
+index 7fdc0d2..19120cf 100644
+--- a/apps/delivery/browser-check.mjs
++++ b/apps/delivery/browser-check.mjs
+@@ -28,8 +28,8 @@ let activeServer;
+   const base = `http://127.0.0.1:${server.address().port}`;
+   const source = await (await fetch(base + '/api/board')).text();
+   const data = JSON.parse(source);
+-  const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot; explicit mock cases for outages, empty/populated bug registers, and untrusted text. No IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
+-  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
++  const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot. Includes actual insecure HTTP origin tracker.test mapped to loopback; explicit mock cases for outages, empty/populated bug registers, sprint value reviews and untrusted text. No TLS, remote hosting or IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
++  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--no-proxy-server', '--host-resolver-rules=MAP tracker.test 127.0.0.1'] });
+   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+   const page = await context.newPage();
+   page.on('pageerror', error => report.pageErrors.push(error.message));
+@@ -115,6 +115,32 @@ let activeServer;
+     assert.equal(await page.locator('#search').evaluate(element => element === document.activeElement), true);
+     check('Gate details and sprint-to-board navigation');
+ 
++    const valueReviewFixture = structuredClone(data);
++    valueReviewFixture.gates[0].valueReview = {
++      decision: 'stop', actor: 'V', commit: 'a'.repeat(40),
++      answers: {
++        collaboration: { verdict: 'unproven', reason: 'Explicit fixture: collaboration needs user evidence.', evidenceIds: [] },
++        ux: { verdict: 'not_convincing', reason: 'Explicit fixture: workflow is too difficult.', evidenceIds: [] },
++        multiplayer: { verdict: 'convincing', reason: 'Explicit display fixture only, not a real review.', evidenceIds: [] },
++      },
++    };
++    await page.route('**/api/board', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(valueReviewFixture) }));
++    await page.click('#refresh');
++    await page.locator('#refresh:not([disabled])').waitFor();
++    await page.click('[data-view="gates"]');
++    await page.locator('.gate-card').first().click();
++    for (const question of ['Is this going to be a truly helpful tool for collaboration?', 'Is UX easy enough for people to use over Cursor or VSCode?', 'Is it truly enabling multiplayer development?']) await page.getByRole('heading', { name: question, exact: true }).waitFor({ state: 'visible' });
++    const valueText = await page.locator('#detail-content').innerText();
++    for (const content of ['Stop', 'Verdict: Unproven', 'Verdict: Not Convincing', 'Verdict: Convincing', 'Explicit fixture: workflow is too difficult.', 'a'.repeat(40)]) assert.ok(valueText.includes(content), content);
++    await page.keyboard.press('Escape');
++    await page.unroute('**/api/board');
++    await page.click('#refresh');
++    await page.locator('#refresh:not([disabled])').waitFor();
++    await page.locator('.gate-card').first().click();
++    if (!data.gates[0].valueReview) await page.getByText('Not reviewed; technical checks alone do not qualify this sprint.', { exact: true }).waitFor({ state: 'visible' });
++    await page.keyboard.press('Escape');
++    check('Read-only sprint value review shows all questions, verdicts, reasons and pending state');
++
+     await page.click('[data-view="register"]');
+     if (!data.bugs.length) await page.getByText('No observed bugs logged', { exact: true }).waitFor({ state: 'visible' });
+     assert.equal(await page.locator('#risk-list .register-card').count(), data.risks.length);
+@@ -194,6 +220,34 @@ let activeServer;
+     check('320px viewport has no page overflow; kanban scroll and details remain available');
+     await mobile.close();
+ 
++    const insecureContext = await browser.newContext();
++    const insecurePage = await insecureContext.newPage();
++    insecurePage.on('pageerror', error => report.pageErrors.push(error.message));
++    await insecurePage.goto(base.replace('127.0.0.1', 'tracker.test'), { waitUntil: 'networkidle' });
++    await insecurePage.locator('#loaded-content').waitFor({ state: 'visible' });
++    const insecureEnvironment = await insecurePage.evaluate(() => ({ secureContext: isSecureContext, subtleAvailable: typeof globalThis.crypto?.subtle?.digest === 'function' }));
++    assert.deepEqual(insecureEnvironment, { secureContext: false, subtleAvailable: false });
++    assert.equal(await insecurePage.locator('.delivery-card').count(), data.cards.length);
++    assert.ok((await insecurePage.locator('#snapshot-attribution').innerText()).includes('SHA-256 unavailable in this browser context'));
++    assert.ok((await insecurePage.locator('#snapshot-attribution').innerText()).includes('local canonical file'));
++    assert.equal(await insecurePage.locator('#snapshot-attribution a').count(), 0);
++    await insecurePage.evaluate(() => { window.__originalLocalCard = document.querySelector('.delivery-card'); });
++    await insecurePage.click('#refresh');
++    await insecurePage.locator('#refresh:not([disabled])').waitFor();
++    assert.equal(await insecurePage.evaluate(() => window.__originalLocalCard === document.querySelector('.delivery-card')), true);
++    await insecurePage.route('**/api/board', route => route.fulfill({ status: 503, body: 'Explicit insecure-origin outage fixture' }));
++    await insecurePage.click('#refresh');
++    await insecurePage.locator('#load-error').waitFor({ state: 'visible' });
++    assert.ok((await insecurePage.locator('#load-error').innerText()).includes('last loaded record remains visible'));
++    assert.equal(await insecurePage.locator('.delivery-card').count(), data.cards.length);
++    await insecurePage.unroute('**/api/board');
++    await insecurePage.click('#refresh');
++    await insecurePage.locator('#refresh:not([disabled])').waitFor();
++    assert.equal(await insecurePage.locator('#load-error').isVisible(), false);
++    report.insecureHttp = { ...insecureEnvironment, transport: 'tracker.test HTTP mapped to loopback; real insecure browser context' };
++    await insecureContext.close();
++    check('BUG-063 actual non-localhost HTTP loads without SubtleCrypto and preserves refresh/error semantics');
++
+     assert.equal(report.pageErrors.length, 0, report.pageErrors.join('\n'));
+     check('No uncaught browser application errors');
+     report.result = 'passed';
+diff --git a/apps/delivery/index.html b/apps/delivery/index.html
+index 3d5361d..6984181 100644
+--- a/apps/delivery/index.html
++++ b/apps/delivery/index.html
+@@ -4,9 +4,12 @@
+     <meta charset="utf-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1" />
+     <meta name="theme-color" content="#f4f5f1" />
++    <meta name="delivery-board-url" content="api/board" />
++    <meta name="delivery-modules-url" content="api/modules" />
++    <meta name="delivery-attribution-url" content="" />
+     <title>Canvas IDE — Delivery</title>
+-    <link rel="stylesheet" href="/styles.css" />
+-    <script src="/app.js" type="module"></script>
++    <link rel="stylesheet" href="./styles.css" />
++    <script src="./app.js" type="module"></script>
+   </head>
+   <body>
+     <a class="skip-link" href="#main">Skip to delivery board</a>
+@@ -43,12 +46,18 @@
+             </section>
+ 
+             <section id="view-board" class="view" aria-labelledby="board-title">
++              <section class="modules-section" aria-labelledby="modules-title">
++                <div class="section-heading"><div><div class="eyebrow muted">MODULE PROGRESS</div><h2 id="modules-title">Track the whole build</h2></div><p id="module-summary" class="result-summary"></p></div>
++                <p id="module-policy" class="module-policy"></p>
++                <div class="module-scroll" tabindex="0" role="region" aria-label="Module progress; scroll horizontally for state and next steps"><table class="module-table"><thead><tr><th scope="col">Module</th><th scope="col">Recorded progress</th><th scope="col">State and prerequisites</th><th scope="col">Current work and next step</th></tr></thead><tbody id="module-list"></tbody></table></div>
++              </section>
+               <div class="section-heading"><div><div class="eyebrow muted">THE WORK</div><h2 id="board-title">Delivery workboard</h2></div><p id="filter-summary" class="result-summary" role="status" aria-live="polite"></p></div>
+               <form id="filters" class="filters" aria-label="Filter workboard" role="search">
+                 <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Search cards</span><input id="search" type="search" placeholder="Search cards, IDs, or acceptance…" autocomplete="off" /><kbd aria-hidden="true">/</kbd></label>
+                 <label class="select-field"><span>Sprint</span><select id="sprint-filter"><option value="">All sprints</option></select></label>
+                 <label class="select-field"><span>Owner</span><select id="owner-filter"><option value="">All agents</option></select></label>
+                 <label class="select-field"><span>Type</span><select id="type-filter"><option value="">All types</option><option value="feature">Feature</option><option value="proof">Proof</option><option value="evaluation">Evaluation</option></select></label>
++                <label class="select-field"><span>Module</span><select id="module-filter"><option value="">All modules</option></select></label>
+                 <label class="blocked-filter"><input id="blocked-filter" type="checkbox" />Blocked only</label>
+                 <button id="reset-filters" class="text-button" type="button">Reset</button>
+               </form>
+@@ -60,7 +69,7 @@
+             <section id="view-gates" class="view" aria-labelledby="gates-title" hidden><div class="section-heading"><div><div class="eyebrow muted">PROOF BEFORE PROGRESS</div><h2 id="gates-title">Sprint quality gates</h2></div><p class="section-note">A gate passes only with recorded evidence.</p></div><div id="gate-list" class="gate-grid"></div></section>
+ 
+             <section id="view-register" class="view" aria-labelledby="register-title" hidden><div class="section-heading"><div><div class="eyebrow muted">MAKE UNCERTAINTY VISIBLE</div><h2 id="register-title">Bugs &amp; architectural risks</h2></div><p class="section-note">Observed defects and unproved assumptions stay separate.</p></div><div class="register-layout"><section aria-labelledby="bugs-title"><div class="register-title"><h3 id="bugs-title">Observed bugs</h3><span id="bug-count" class="count-pill">0</span></div><div id="bug-list" class="register-list"></div></section><section aria-labelledby="risks-title"><div class="register-title"><h3 id="risks-title">Architectural risks</h3><span id="risk-count" class="count-pill">0</span></div><div id="risk-list" class="register-list"></div></section></div></section>
+-            <footer class="page-footer"><span>Canonical source: <code>delivery/board.json</code></span><span>Implementation progress ≠ release readiness.</span></footer>
++            <footer class="page-footer"><div><span>Canonical source: <code>delivery/board.json</code></span><p id="snapshot-attribution"></p><p id="refresh-policy"></p></div><span>Implementation progress ≠ release readiness.</span></footer>
+           </div>
+         </div>
+       </main>
+diff --git a/apps/delivery/modules.js b/apps/delivery/modules.js
+new file mode 100644
+index 0000000..02adbba
+--- /dev/null
++++ b/apps/delivery/modules.js
+@@ -0,0 +1,48 @@
++const ACTIVE = new Set(["building", "review", "verification", "ready_to_merge"]);
++const list = (value) => Array.isArray(value) ? value : [];
++const passed = (record) => record?.status === "done" || record?.status === "passed";
++
++export function validateModuleMap(board, mapping) {
++  if (mapping?.schemaVersion !== 1 || !Array.isArray(mapping.modules) || !mapping.modules.length) throw new Error("The module map has an unsupported schema.");
++  const cards = new Set(board.cards.map((card) => card.id));
++  if (cards.size !== board.cards.length) throw new Error("The delivery record has duplicate card IDs.");
++  const modules = new Set();
++  const assigned = new Set();
++  for (const module of mapping.modules) {
++    if (!module || !/^[a-z][a-z0-9-]*$/.test(module.id) || typeof module.title !== "string" || !module.title.trim() || !Array.isArray(module.cardIds) || !module.cardIds.length) throw new Error("The module map contains an invalid module.");
++    if (modules.has(module.id)) throw new Error(`Duplicate module ID: ${module.id}.`);
++    modules.add(module.id);
++    for (const id of module.cardIds) {
++      if (!cards.has(id)) throw new Error(`Module ${module.id} refers to unknown card ${id}.`);
++      if (assigned.has(id)) throw new Error(`Card ${id} is assigned to more than one module.`);
++      assigned.add(id);
++    }
++  }
++  const missing = [...cards].filter((id) => !assigned.has(id));
++  if (missing.length) throw new Error(`Cards missing from the module map: ${missing.join(", ")}.`);
++  return mapping;
++}
++
++export function summarizeModules(board, mapping) {
++  validateModuleMap(board, mapping);
++  const records = new Map([...board.cards, ...board.gates].map((record) => [record.id, record]));
++  return mapping.modules.map((module) => {
++    const cards = module.cardIds.map((id) => records.get(id));
++    const unfinished = cards.filter((card) => card.status !== "done");
++    const active = cards.filter((card) => ACTIVE.has(card.status));
++    const prerequisites = [...new Set(unfinished.flatMap((card) => list(card.dependsOn)))].filter((id) => !passed(records.get(id))).map((id) => {
++      const record = records.get(id);
++      const sprint = board.sprints.find((item) => item.gateId === id);
++      return { id, status: record?.status ?? "missing", sprint: sprint?.id };
++    });
++    const explicitBlockers = unfinished.filter((card) => card.blocked).map((card) => ({ cardId: card.id, ...card.blocked }));
++    const defects = board.bugs.filter((bug) => !["closed", "duplicate"].includes(bug.status) && list(bug.blocks).some((id) => module.cardIds.includes(id))).sort((a, b) => Number(b.status === "open") - Number(a.status === "open") || a.severity.localeCompare(b.severity) || a.id.localeCompare(b.id));
++    const nextCard = active[0] ?? unfinished.find((card) => !card.blocked && list(card.dependsOn).every((id) => passed(records.get(id)))) ?? unfinished[0];
++    const status = !unfinished.length ? "Done" : active.length ? "In progress" : prerequisites.length ? "Awaiting prerequisites" : explicitBlockers.length ? "Explicitly blocked" : cards.some((card) => card.status === "ready") ? "Ready" : "Not started";
++    return { id: module.id, title: module.title, cardIds: module.cardIds, total: cards.length, done: cards.length - unfinished.length, active, status, prerequisites, explicitBlockers, defects, nextCard };
++  });
++}
++
++export function prerequisiteText(prerequisite) {
++  return `${prerequisite.id}${prerequisite.sprint ? ` / ${prerequisite.sprint}` : ""}: ${prerequisite.status.replaceAll("_", " ")}`;
++}
+diff --git a/apps/delivery/server.test.mjs b/apps/delivery/server.test.mjs
+index 8940742..57cbdf4 100644
+--- a/apps/delivery/server.test.mjs
++++ b/apps/delivery/server.test.mjs
+@@ -9,8 +9,10 @@ import { createDeliveryServer, parseOptions } from "../../scripts/serve-delivery
+ async function withServer(callback, source = '{"schemaVersion":1,"testFixture":true}') {
+   const directory = await mkdtemp(join(tmpdir(), "canvas-delivery-server-test-"));
+   const boardPath = join(directory, "board.json");
++  const modulesPath = join(directory, "modules.json");
+   if (source !== null) await writeFile(boardPath, source);
+-  const server = createDeliveryServer({ boardPath });
++  await writeFile(modulesPath, '{"schemaVersion":1,"testFixture":"module endpoint"}');
++  const server = createDeliveryServer({ boardPath, modulesPath });
+   await new Promise((resolve, reject) => {
+     server.once("error", reject);
+     server.listen(0, "127.0.0.1", resolve);
+@@ -25,7 +27,7 @@ async function withServer(callback, source = '{"schemaVersion":1,"testFixture":t
+     req.on("error", reject);
+     req.end();
+   });
+-  try { await callback({ call, boardPath }); }
++  try { await callback({ call, boardPath, modulesPath }); }
+   finally {
+     await new Promise((resolve) => server.close(resolve));
+     await rm(directory, { recursive: true, force: true });
+@@ -48,10 +50,10 @@ test("serves the configured board unchanged with no-store and defensive headers"
+ 
+ test("only allowlisted static assets are served; traversal cannot reveal repository files", async () => {
+   await withServer(async ({ call }) => {
+-    for (const path of ["/", "/index.html", "/app.js", "/styles.css"]) {
++    for (const path of ["/", "/index.html", "/app.js", "/modules.js", "/styles.css"]) {
+       assert.equal((await call(path)).status, 200, path);
+     }
+-    for (const path of ["/AGENTS.md", "/delivery/board.json", "/../AGENTS.md", "/%2e%2e/AGENTS.md", "/%2fetc%2fpasswd", "/app.js/../../AGENTS.md", "/api/board/anything"]) {
++    for (const path of ["/AGENTS.md", "/delivery/board.json", "/delivery/modules.json", "/browser-check.mjs", "/server.test.mjs", "/../AGENTS.md", "/%2e%2e/AGENTS.md", "/%2fetc%2fpasswd", "/app.js/../../AGENTS.md", "/api/board/anything", "/api/modules/anything"]) {
+       const result = await call(path);
+       assert.equal(result.status, 404, path);
+       assert.doesNotMatch(result.text, /working agreement|root:/);
+@@ -60,14 +62,35 @@ test("only allowlisted static assets are served; traversal cannot reveal reposit
+ });
+ 
+ test("mutation methods are rejected and leave canonical bytes unchanged", async () => {
+-  await withServer(async ({ call, boardPath }) => {
++  await withServer(async ({ call, boardPath, modulesPath }) => {
+     const before = await readFile(boardPath, "utf8");
++    const modulesBefore = await readFile(modulesPath, "utf8");
+     for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
+-      const result = await call("/api/board", method);
+-      assert.equal(result.status, 405, method);
+-      assert.equal(result.headers.allow, "GET, HEAD");
++      for (const path of ["/api/board", "/api/modules"]) {
++        const result = await call(path, method);
++        assert.equal(result.status, 405, method);
++        assert.equal(result.headers.allow, "GET, HEAD");
++      }
+     }
+     assert.equal(await readFile(boardPath, "utf8"), before);
++    assert.equal(await readFile(modulesPath, "utf8"), modulesBefore);
++  });
++});
++
++test("module data is fixed, read-only and unavailable on malformed source", async () => {
++  await withServer(async ({ call, modulesPath }) => {
++    const source = await readFile(modulesPath, "utf8");
++    const result = await call("/api/modules?path=/etc/passwd");
++    assert.equal(result.status, 200);
++    assert.equal(result.text, source);
++    assert.equal(result.headers["cache-control"], "no-store");
++    assert.equal((await call("/api/modules", "HEAD")).text, "");
++    await writeFile(modulesPath, "{malformed fixture}");
++    const unavailable = await call("/api/modules");
++    assert.equal(unavailable.status, 503);
++    assert.doesNotMatch(unavailable.text, /\/tmp\/|SyntaxError|ENOENT/);
++    await rm(modulesPath);
++    assert.equal((await call("/api/modules")).status, 503);
+   });
+ });
+ 
+diff --git a/apps/delivery/static-browser-check.mjs b/apps/delivery/static-browser-check.mjs
+new file mode 100644
+index 0000000..5790dfe
+--- /dev/null
++++ b/apps/delivery/static-browser-check.mjs
+@@ -0,0 +1,216 @@
++import assert from "node:assert/strict";
++import { createHash } from "node:crypto";
++import { execFileSync } from "node:child_process";
++import { existsSync } from "node:fs";
++import { mkdtemp, readFile, writeFile } from "node:fs/promises";
++import { createServer } from "node:http";
++import { createRequire } from "node:module";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { fileURLToPath } from "node:url";
++import { buildDeliverySite, SITE_FILES } from "../../scripts/build-delivery-site.mjs";
++
++const require = createRequire(import.meta.url);
++const { chromium } = require("playwright");
++const root = fileURLToPath(new URL("../../", import.meta.url));
++const hash = (source) => createHash("sha256").update(source).digest("hex");
++const mount = "/CanvasTerminal/";
++let activeServer;
++
++async function main() {
++  const directory = await mkdtemp(join(process.env.DELIVERY_EVIDENCE_PARENT || tmpdir(), "canvas-delivery-static-browser-"));
++  const outputDirectory = join(directory, "site");
++  const { snapshot } = await buildDeliverySite({ outputDirectory });
++  const boardSource = await readFile(join(outputDirectory, "board.json"), "utf8");
++  const modulesSource = await readFile(join(outputDirectory, "modules.json"), "utf8");
++  const data = JSON.parse(boardSource);
++  const mapping = JSON.parse(modulesSource);
++  const server = createServer(async (request, response) => {
++    const pathname = new URL(request.url, "http://static.fixture").pathname;
++    const name = pathname === mount ? "index.html" : pathname.startsWith(mount) ? pathname.slice(mount.length) : null;
++    if (request.method !== "GET" || !SITE_FILES.includes(name)) { response.writeHead(404); response.end("Not found in the static test artifact."); return; }
++    const type = name.endsWith(".html") ? "text/html" : name.endsWith(".js") ? "text/javascript" : name.endsWith(".css") ? "text/css" : "application/json";
++    try { response.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store" }); response.end(await readFile(join(outputDirectory, name))); }
++    catch { response.end(); }
++  });
++  activeServer = server;
++  await new Promise((resolve, reject) => { server.once("error", reject); server.listen(0, "127.0.0.1", resolve); });
++  const base = `http://127.0.0.1:${server.address().port}`;
++  const report = {
++    sourceCommit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
++    sourceUncommitted: snapshot.sourceDirty,
++    boardRevision: data.revision, boardSha256: snapshot.boardSha256, modulesSha256: snapshot.modulesSha256,
++    playwrightVersion: require("playwright/package.json").version,
++    boundary: "Delivery tracker only. Actual allowlisted static build, nested /CanvasTerminal/ HTTP server and Chromium; actual canonical board/module snapshot. Actual insecure tracker.test HTTP origin is mapped to loopback for the SHA-256 refusal control. Explicit fixtures: virtual refresh clock, document visibility override, HTTP outage, attribution mismatch, empty attribution, and a subsequent published snapshot. No TLS, GitHub Pages deployment, GitHub CI run or IDE/runtime/provider/recovery gate is established.",
++    checks: [], pageErrors: [],
++  };
++  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined), headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage", "--no-proxy-server", "--host-resolver-rules=MAP tracker.test 127.0.0.1"] });
++  report.chromiumVersion = browser.version();
++  const check = (name) => { report.checks.push({ name, result: "passed" }); console.log("PASS " + name); };
++  try {
++    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
++    const page = await context.newPage();
++    const requests = [];
++    page.on("request", (request) => requests.push(new URL(request.url()).pathname));
++    page.on("pageerror", (error) => report.pageErrors.push(error.message));
++    await page.clock.install({ time: new Date("2026-11-28T04:00:00Z") });
++    await page.clock.pauseAt(new Date("2026-11-28T04:00:01Z"));
++    await page.goto(base + mount, { waitUntil: "networkidle" });
++    await page.locator("#loaded-content").waitFor({ state: "visible" });
++    assert.equal(await page.locator(".delivery-card").count(), data.cards.length);
++    assert.equal(await page.locator("#module-list tr").count(), mapping.modules.length);
++    for (const name of ["app.js", "styles.css", "modules.js", "board.json", "modules.json", "snapshot.json"]) assert.ok(requests.includes(mount + name), name);
++    assert.equal(requests.some((path) => path.startsWith("/api/") || path === "/app.js" || path === "/styles.css"), false);
++    assert.ok((await page.locator("#snapshot-attribution").innerText()).includes(`revision ${data.revision}`));
++    assert.equal(await page.locator("#snapshot-attribution a").getAttribute("href"), `https://github.com/${snapshot.repository}/commit/${snapshot.sourceCommit}`);
++    for (const path of ["/app.js", mount + "server.test.mjs", mount + "browser-check.mjs", mount + "delivery/evidence/private.json", "/package.json"]) assert.equal((await fetch(base + path)).status, 404, path);
++    check("Real nested-path static artifact loads all assets, data and saved commit attribution");
++
++    const foundation = page.locator('[data-module-id="foundation"]');
++    const foundationCards = mapping.modules.find((module) => module.id === "foundation").cardIds;
++    const foundationDone = data.cards.filter((card) => foundationCards.includes(card.id) && card.status === "done").length;
++    assert.equal(await foundation.locator(".module-progress").innerText(), `${foundationDone}/${foundationCards.length} Done`);
++    if (data.gates.find((gate) => gate.id === "G0").status === "blocked" && data.cards.find((card) => card.id === "CID-101").status !== "done") assert.ok((await page.locator('[data-module-id="rooms"]').innerText()).includes("G0 / S0: blocked"));
++    const editorRow = page.locator('[data-module-id="editor"]');
++    if (data.bugs.find((bug) => bug.id === "BUG-061")?.status === "open") assert.ok((await editorRow.innerText()).includes("BUG-061 · S1 · Open"));
++    const executionBlocker = data.cards.find((card) => card.id === "ARCH-05").blocked;
++    if (executionBlocker) assert.ok((await page.locator('[data-module-id="execution"]').innerText()).includes(`Explicit blocker: ${executionBlocker.reason}`));
++    await editorRow.locator(".module-link").click();
++    assert.equal(await page.locator("#module-filter").inputValue(), "editor");
++    const editorIds = mapping.modules.find((module) => module.id === "editor").cardIds;
++    assert.deepEqual((await page.locator(".delivery-card").evaluateAll((cards) => cards.map((card) => card.dataset.cardId))).toSorted(), editorIds.toSorted());
++    const nextCardId = (await editorRow.locator(".entity-link").innerText()).split(" · ")[0];
++    await editorRow.locator(".entity-link").click();
++    await page.locator("#detail-dialog[open]").waitFor();
++    assert.equal(await page.locator("#detail-title").innerText(), data.cards.find((card) => card.id === nextCardId).title);
++    await page.keyboard.press("Escape");
++    assert.equal(await editorRow.locator(".entity-link").evaluate((element) => document.activeElement === element), true);
++    await page.click("#reset-filters");
++    await page.screenshot({ path: join(directory, "nested-modules-desktop.png"), fullPage: true });
++    check("All modules expose truthful counts, prerequisite/live/defect distinctions and card navigation");
++
++    await page.evaluate(() => { window.__originalCard = document.querySelector(".delivery-card"); window.__originalModule = document.querySelector("#module-list tr"); });
++    const refresh = async () => { await page.click("#refresh"); await page.locator("#refresh:not([disabled])").waitFor(); };
++    await refresh();
++    assert.equal(await page.evaluate(() => window.__originalCard === document.querySelector(".delivery-card") && window.__originalModule === document.querySelector("#module-list tr")), true);
++    const newerAttribution = { ...snapshot, sourceCommit: "a".repeat(40), sourceDirty: false };
++    await page.route("**/snapshot.json", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify(newerAttribution) }));
++    await refresh();
++    assert.ok((await page.locator("#snapshot-attribution a").innerText()).includes("a".repeat(12)));
++    assert.equal(await page.evaluate(() => window.__originalCard === document.querySelector(".delivery-card")), true);
++    await page.unroute("**/snapshot.json");
++    check("Unchanged saved data preserves DOM and focus targets while commit attribution can refresh");
++
++    let boardRequests = requests.filter((path) => path === mount + "board.json").length;
++    await page.locator('[data-card-id="ARCH-02"]').click();
++    await page.clock.runFor(60000);
++    assert.equal(requests.filter((path) => path === mount + "board.json").length, boardRequests);
++    assert.equal(await page.locator("#close-detail").evaluate((element) => document.activeElement === element), true);
++    await page.keyboard.press("Escape");
++    await page.evaluate(() => Object.defineProperty(document, "visibilityState", { configurable: true, get: () => "hidden" }));
++    await page.clock.runFor(60000);
++    assert.equal(requests.filter((path) => path === mount + "board.json").length, boardRequests);
++    await page.evaluate(() => { delete document.visibilityState; });
++    await page.clock.runFor(60000);
++    await page.locator("#refresh:not([disabled])").waitFor();
++    assert.equal(requests.filter((path) => path === mount + "board.json").length, boardRequests + 1);
++    assert.equal(await page.evaluate(() => window.__originalCard === document.querySelector(".delivery-card")), true);
++    check("Virtual 60-second refresh runs only while visible with no dialog and skips unchanged rendering");
++
++    await page.route("**/board.json", (route) => route.fulfill({ status: 503, body: "Explicit static outage fixture" }));
++    await refresh();
++    assert.ok((await page.locator("#load-error").innerText()).includes("last loaded record remains visible"));
++    assert.equal(await page.locator(".delivery-card").count(), data.cards.length);
++    await page.unroute("**/board.json");
++    await refresh();
++    assert.equal(await page.locator("#load-error").isVisible(), false);
++    await page.route("**/snapshot.json", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ ...snapshot, boardSha256: "0".repeat(64) }) }));
++    await refresh();
++    assert.ok((await page.locator("#load-error").innerText()).includes("do not match their saved attribution"));
++    assert.equal(await page.evaluate(() => window.__originalCard === document.querySelector(".delivery-card")), true);
++    await page.unroute("**/snapshot.json");
++    await refresh();
++    check("Static outage and mismatched deployment preserve the last record; manual recovery clears errors");
++
++    const savedAttribution = await page.locator("#snapshot-attribution").innerText();
++    await page.route("**/snapshot.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "" }));
++    await refresh();
++    assert.ok((await page.locator("#load-error").innerText()).includes("Refresh failed. The last loaded record remains visible."));
++    assert.equal(await page.locator("#loaded-content").isVisible(), true);
++    assert.equal(await page.locator("#snapshot-attribution").innerText(), savedAttribution);
++    assert.equal(await page.evaluate(() => window.__originalCard === document.querySelector(".delivery-card")), true);
++    const emptyInitialPage = await context.newPage();
++    emptyInitialPage.on("pageerror", (error) => report.pageErrors.push(error.message));
++    await emptyInitialPage.route("**/snapshot.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "" }));
++    await emptyInitialPage.goto(base + mount, { waitUntil: "networkidle" });
++    await emptyInitialPage.locator("#load-error").waitFor({ state: "visible" });
++    assert.ok((await emptyInitialPage.locator("#load-error").innerText()).includes("No progress has been inferred."));
++    assert.equal(await emptyInitialPage.locator("#loaded-content").isVisible(), false);
++    assert.equal(await emptyInitialPage.locator("#snapshot-attribution").innerText(), "");
++    await emptyInitialPage.close();
++    await page.unroute("**/snapshot.json");
++    await refresh();
++    assert.equal(await page.locator("#load-error").isVisible(), false);
++    check("BUG-065 empty configured attribution fails closed on initial load and preserves verified refresh data");
++
++    const nextBoard = structuredClone(data);
++    nextBoard.revision += 1;
++    nextBoard.cards.find((card) => card.id === "ARCH-02").title = "Next published snapshot fixture";
++    const nextSource = JSON.stringify(nextBoard);
++    const nextSnapshot = { ...snapshot, sourceCommit: "b".repeat(40), sourceDirty: false, boardRevision: nextBoard.revision, boardSha256: hash(nextSource) };
++    await page.selectOption("#module-filter", "editor");
++    await page.route("**/board.json", (route) => route.fulfill({ contentType: "application/json", body: nextSource }));
++    await page.route("**/snapshot.json", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify(nextSnapshot) }));
++    await page.clock.runFor(60000);
++    await page.locator("#refresh:not([disabled])").waitFor();
++    assert.equal(await page.locator("#module-filter").inputValue(), "editor");
++    assert.equal(await page.locator('[data-card-id="ARCH-02"] .card-title').innerText(), "Next published snapshot fixture");
++    assert.ok((await page.locator("#snapshot-attribution").innerText()).includes(`revision ${nextBoard.revision}`));
++    assert.ok((await page.locator("#snapshot-attribution a").innerText()).includes("b".repeat(12)));
++    await page.unroute("**/board.json");
++    await page.unroute("**/snapshot.json");
++    check("A subsequent saved deployment updates board and commit together while preserving module filters");
++
++    const mobile = await browser.newContext({ viewport: { width: 320, height: 780 }, reducedMotion: "reduce" });
++    const mobilePage = await mobile.newPage();
++    mobilePage.on("pageerror", (error) => report.pageErrors.push(error.message));
++    await mobilePage.goto(base + mount, { waitUntil: "networkidle" });
++    await mobilePage.locator("#loaded-content").waitFor({ state: "visible" });
++    const size = await mobilePage.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: innerWidth, modules: document.querySelector(".module-scroll").scrollWidth, moduleViewport: document.querySelector(".module-scroll").clientWidth }));
++    assert.ok(size.document <= size.viewport, JSON.stringify(size));
++    assert.ok(size.modules > size.moduleViewport);
++    await mobilePage.locator('[data-module-id="editor"] .module-link').click();
++    assert.equal(await mobilePage.locator(".delivery-card").count(), editorIds.length);
++    await mobilePage.screenshot({ path: join(directory, "nested-modules-mobile-320.png"), fullPage: true });
++    await mobile.close();
++    check("320px nested static tracker retains scoped scrolling and accessible module navigation");
++    const insecureContext = await browser.newContext();
++    const insecurePage = await insecureContext.newPage();
++    insecurePage.on("pageerror", (error) => report.pageErrors.push(error.message));
++    await insecurePage.goto(base.replace("127.0.0.1", "tracker.test") + mount, { waitUntil: "networkidle" });
++    await insecurePage.locator("#load-error").waitFor({ state: "visible" });
++    const insecureEnvironment = await insecurePage.evaluate(() => ({ secureContext: isSecureContext, subtleAvailable: typeof globalThis.crypto?.subtle?.digest === "function" }));
++    assert.deepEqual(insecureEnvironment, { secureContext: false, subtleAvailable: false });
++    assert.equal(await insecurePage.locator("#loaded-content").isVisible(), false);
++    assert.ok((await insecurePage.locator("#load-error").innerText()).includes("Published snapshot verification needs SHA-256"));
++    assert.equal(await insecurePage.locator("#snapshot-attribution a").count(), 0);
++    report.insecureHttp = { ...insecureEnvironment, transport: "tracker.test HTTP mapped to loopback; real insecure browser context", result: "Published snapshot refused without SHA-256" };
++    await insecureContext.close();
++    check("BUG-063 static snapshot still refuses actual insecure HTTP without SHA-256 verification");
++    assert.deepEqual(report.pageErrors, []);
++    check("No uncaught browser application errors");
++    report.result = "passed";
++  } catch (error) {
++    report.result = "failed";
++    report.failure = error.stack;
++    console.error(error);
++    process.exitCode = 1;
++  } finally {
++    await writeFile(join(directory, "report.json"), JSON.stringify(report, null, 2) + "\n");
++    await browser.close();
++    await new Promise((resolve) => server.close(resolve));
++    console.log(`Evidence directory: ${directory}`);
++  }
++}
++
++main().catch((error) => { console.error(error); activeServer?.close(); process.exitCode = 1; });
+diff --git a/apps/delivery/styles.css b/apps/delivery/styles.css
+index ed3371b..ad110e4 100644
+--- a/apps/delivery/styles.css
++++ b/apps/delivery/styles.css
+@@ -249,6 +249,16 @@
+     font-size:11px;
+     color:var(--muted)
+   }
++  .modules-section {
++    margin-bottom:34px
++  }
++  .module-scroll {
++    max-width:100%;
++    overflow-x:auto;
++    border:1px solid var(--line);
++    border-radius:8px;
++    background:var(--surface)
++  }
+ }
+ @layer components {
+   .brand {
+@@ -547,6 +557,72 @@
+     max-width:310px;
+     text-align:right
+   }
++  .module-policy {
++    margin:-9px 0 16px;
++    font-size:11px;
++    line-height:1.7;
++    color:var(--muted)
++  }
++  .module-table {
++    border-collapse:collapse;
++    width:100%;
++    min-width:760px;
++    table-layout:fixed;
++    font-size:11px;
++    line-height:1.6
++  }
++  .module-table th,.module-table td {
++    text-align:left;
++    vertical-align:top;
++    padding:16px 14px;
++    overflow-wrap:anywhere;
++    border-bottom:1px solid var(--line)
++  }
++  .module-table thead {
++    background:#f7f9f4;
++    color:var(--muted)
++  }
++  .module-table th:first-child {
++    width:18%
++  }
++  .module-table th:nth-child(2) {
++    width:15%
++  }
++  .module-table th:nth-child(3) {
++    width:28%
++  }
++  .module-table tr:last-child th,.module-table tr:last-child td {
++    border-bottom:0
++  }
++  .module-note {
++    margin-top:6px;
++    color:var(--muted);
++    font-weight:400
++  }
++  .module-table .module-blocker {
++    margin-top:9px;
++    color:var(--red);
++    font-size:11px;
++    font-weight:400;
++    text-align:left;
++    white-space:normal
++  }
++  .module-link {
++    text-align:left;
++    white-space:normal;
++    font-weight:600
++  }
++  .value-review-answer {
++    margin-top:18px
++  }
++  .value-review-answer h4 {
++    margin:0 0 6px
++  }
++  #snapshot-attribution,#refresh-policy {
++    margin-top:8px;
++    line-height:1.7;
++    overflow-wrap:anywhere
++  }
+   .search-field {
+     display:flex;
+     align-items:center;
+diff --git a/delivery/modules.json b/delivery/modules.json
+new file mode 100644
+index 0000000..b9639d4
+--- /dev/null
++++ b/delivery/modules.json
+@@ -0,0 +1,60 @@
++{
++  "schemaVersion": 1,
++  "modules": [
++    {
++      "id": "foundation",
++      "title": "Foundation and contracts",
++      "cardIds": ["CID-001", "CID-002", "CID-003", "CID-004", "CID-005", "CID-006", "CID-007", "ARCH-01"]
++    },
++    {
++      "id": "rooms",
++      "title": "Rooms and shared canvas",
++      "cardIds": ["CID-101", "CID-102", "CID-103", "CID-104"]
++    },
++    {
++      "id": "editor",
++      "title": "Collaborative editor",
++      "cardIds": ["ARCH-02", "CID-201", "CID-202", "CID-203", "CID-204", "CID-205"]
++    },
++    {
++      "id": "durability",
++      "title": "Durability",
++      "cardIds": ["ARCH-03", "CID-701"]
++    },
++    {
++      "id": "review",
++      "title": "Review and patches",
++      "cardIds": ["ARCH-04", "CID-501", "CID-502", "CID-503", "CID-504"]
++    },
++    {
++      "id": "execution",
++      "title": "Execution and terminals",
++      "cardIds": ["ARCH-05", "CID-301", "CID-302", "CID-303", "CID-304", "CID-305"]
++    },
++    {
++      "id": "agents",
++      "title": "Native agents and context",
++      "cardIds": ["ARCH-06", "CID-401", "CID-402", "CID-403", "CID-404", "CID-405", "CID-703"]
++    },
++    {
++      "id": "security",
++      "title": "Tenancy and security",
++      "cardIds": ["ARCH-07", "CID-702"]
++    },
++    {
++      "id": "operations",
++      "title": "Capacity and operations",
++      "cardIds": ["ARCH-08", "CID-704", "CID-705", "CID-706"]
++    },
++    {
++      "id": "integration",
++      "title": "Integration delivery",
++      "cardIds": ["CID-601", "CID-602", "CID-603", "CID-604", "CID-605"]
++    },
++    {
++      "id": "pilot",
++      "title": "Pilot and outcomes",
++      "cardIds": ["CID-801", "CID-802", "CID-901", "CID-902", "CID-903"]
++    }
++  ]
++}
+diff --git a/docs/PROGRESS.md b/docs/PROGRESS.md
+new file mode 100644
+index 0000000..76855fa
+--- /dev/null
++++ b/docs/PROGRESS.md
+@@ -0,0 +1,56 @@
++# Canvas IDE progress
++
++Generated from `delivery/board.json` and the explicit `delivery/modules.json` map. Regenerate with `npm run progress:generate` after a canonical board update.
++
++Saved board revision: **92**. Board SHA-256: `0dfb1662085f96c64c80703e8f6f8ad267bf3184fcd78af7935cd9bf09b1cd8e`. Last board commit: `5896182d9268d12e7a8f7ede744f59725e958168`.
++
++**7/54 cards Done**, 2 in progress, 9 with explicit blockers. Verified product builds: **0**. Release state: **not ready**.
++
++Seven foundation and routing increments accepted. Native TypeScript rename exposed a real source-integrity defect; computation-time freshness repair is under design review. Live E2B/Claude/Codex acceptance stays deferred.
++
++Card completion is recorded progress. Prerequisite waits, acceptance defects and explicit blockers are separate. The S0 gate G0 remains a prerequisite for dependent implementation; planning or component evidence does not pass it.
++
++Collaboration, UX and multiplayer review records: **0/10**. Missing reviews remain pending. Technical checks alone do not qualify a sprint; a stop decision requires reassessment before proceeding.
++
++## Current work and acceptance blockers
++
++- **CID-007 — Publish module tracker and repository checkpoints** (building). Next: Finish module hosting and checkpointing, integrate the enforced sprint-value review policy and its negative controls, independently verify the exact candidate, then publish a verified saved tracker revision.
++- **ARCH-02 — Collaborative writer compatibility proof** (building). Next: Implement locked independently reviewed V2 provider freshness in tested commits. Independently verify earlier-capture/native hooks and original rename rejection/fresh retry on a new candidate, then run fresh17/9/2. Save each checkpoint to CanvasTerminal; live-provider tests remain blocked.
++- **BUG-028 · S1 · fixed pending verification** — A role/version downgrade invalidates authorized source readers. Blocks ARCH-02.
++- **BUG-029 · S1 · fixed pending verification** — Blob workspace admission can race membership revocation. Blocks ARCH-02.
++- **BUG-030 · S1 · fixed pending verification** — Future replay-head growth can strand an admitted near-limit commit. Blocks ARCH-02.
++- **BUG-031 · S1 · fixed pending verification** — A retained request context outlives its server session at mutation admission. Blocks ARCH-02.
++- **BUG-033 · S1 · fixed pending verification** — Source candidate admits create plus unbased edit of the new file. Blocks ARCH-02.
++- **BUG-034 · S1 · fixed pending verification** — Build context is not bound to the recorded clean commit. Blocks ARCH-02.
++- **BUG-037 · S1 · fixed pending verification** — Service superuser configuration defeats the existing real storage-failure test. Blocks ARCH-02.
++- **BUG-040 · S1 · fixed pending verification** — Source image files copied with owner-only modes are unreadable by UID1000. Blocks ARCH-02.
++- **BUG-048 · S1 · fixed pending verification** — Stable native formatting produces a source update rejected by admission. Blocks ARCH-02.
++- **BUG-049 · S1 · fixed pending verification** — Deletion uses a stale pending-work decision during lifecycle installation. Blocks ARCH-02.
++- **BUG-051 · S1 · fixed pending verification** — Pending deleted-file recovery loses rendered text when no editor binding remains. Blocks ARCH-02.
++- **BUG-058 · S1 · fixed pending verification** — Native WorkspaceEdit conversion drops EOL intent and partially applies a compound edit. Blocks ARCH-02.
++- **BUG-060 · S1 · fixed pending verification** — Public WorkspaceEdit loses document-version guards at two conversion boundaries. Blocks ARCH-02.
++- **BUG-061 · S1 · open** — Cross-file native rename applies stale provider ranges to newer peer text. Blocks ARCH-02.
++
++Fixes pending verification remain unresolved in the canonical record. Live-provider credentials and acceptance remain explicitly blocked where recorded.
++
++## Module overview
++
++| Module | Done | Active | State | Unverified prerequisites | Explicit blockers / acceptance defects | Next step |
++| --- | ---: | ---: | --- | --- | --- | --- |
++| Foundation and contracts | 7/8 | 1 | In progress | None outstanding | None recorded | CID-007: Finish module hosting and checkpointing, integrate the enforced sprint-value review policy and its negative controls, independently verify the exact candidate, then publish a verified saved tracker revision. |
++| Rooms and shared canvas | 0/4 | 0 | Awaiting prerequisites | G0 / S0: blocked; CID-101: backlog; CID-103: backlog | None recorded | CID-101: Wait for prerequisite gate; define bounded work packets before dispatch. |
++| Collaborative editor | 0/6 | 1 | In progress | G1 / S1: not run; CID-201: backlog; CID-202: backlog; CID-204: backlog | BUG-061 (S1, open); BUG-021 (S2, open); BUG-028 (S1, fixed pending verification); BUG-029 (S1, fixed pending verification); BUG-030 (S1, fixed pending verification); BUG-031 (S1, fixed pending verification); BUG-033 (S1, fixed pending verification); BUG-034 (S1, fixed pending verification); BUG-037 (S1, fixed pending verification); BUG-040 (S1, fixed pending verification); BUG-048 (S1, fixed pending verification); BUG-049 (S1, fixed pending verification); BUG-051 (S1, fixed pending verification); BUG-058 (S1, fixed pending verification); BUG-060 (S1, fixed pending verification); BUG-035 (S2, fixed pending verification); BUG-036 (S2, fixed pending verification); BUG-046 (S2, fixed pending verification); BUG-047 (S2, fixed pending verification); BUG-050 (S2, fixed pending verification); BUG-052 (S2, fixed pending verification); BUG-059 (S3, fixed pending verification) | ARCH-02: Implement locked independently reviewed V2 provider freshness in tested commits. Independently verify earlier-capture/native hooks and original rename rejection/fresh retry on a new candidate, then run fresh17/9/2. Save each checkpoint to CanvasTerminal; live-provider tests remain blocked. |
++| Durability | 0/2 | 0 | Awaiting prerequisites | ARCH-02: building; G6 / S6: not run | None recorded | ARCH-03: Complete proof and attach independent evidence. |
++| Review and patches | 0/5 | 0 | Awaiting prerequisites | ARCH-03: backlog; G4 / S4: not run; ARCH-04: backlog; CID-501: backlog; CID-403: backlog; CID-502: backlog; CID-503: backlog | None recorded | ARCH-04: Planning revision2 independently approved. Reconcile exact accepted ARCH02/03 interfaces before assigning implementation; no runtime work is authorized yet. |
++| Execution and terminals | 0/6 | 0 | Awaiting prerequisites | G2 / S2: not run; CID-301: backlog; CID-202: backlog; CID-303: backlog; CID-302: backlog; ARCH-05: backlog | ARCH-05: Live credentials are not configured; user requested live acceptance remain blocked.; CID-301: Live credentials are not configured; user requested live acceptance remain blocked. | ARCH-05: Complete proof and attach independent evidence. |
++| Native agents and context | 0/7 | 0 | Awaiting prerequisites | G3 / S3: not run; CID-205: backlog; CID-401: backlog; CID-402: backlog; CID-403: backlog; G6 / S6: not run | ARCH-06: Live credentials are not configured; user requested live acceptance remain blocked.; CID-401: Live credentials are not configured; user requested live acceptance remain blocked.; CID-402: Live credentials are not configured; user requested live acceptance remain blocked.; CID-703: Live credentials are not configured; user requested live acceptance remain blocked. | ARCH-06: Complete proof and attach independent evidence. |
++| Tenancy and security | 0/2 | 0 | Awaiting prerequisites | ARCH-02: building; ARCH-05: backlog; ARCH-06: backlog; G6 / S6: not run | ARCH-07: Live credentials are not configured; user requested live acceptance remain blocked. | ARCH-07: Complete proof and attach independent evidence. |
++| Capacity and operations | 0/4 | 0 | Awaiting prerequisites | ARCH-02: building; ARCH-05: backlog; ARCH-06: backlog; G6 / S6: not run; CID-701: backlog; CID-702: backlog; CID-703: backlog; CID-704: backlog; CID-705: backlog | ARCH-08: Live credentials are not configured; user requested live acceptance remain blocked. | ARCH-08: Complete proof and attach independent evidence. |
++| Integration delivery | 0/5 | 0 | Awaiting prerequisites | G5 / S5: not run; CID-601: backlog; CID-602: backlog; CID-102: backlog; CID-502: backlog; CID-603: backlog; CID-604: backlog | CID-605: Live credentials are not configured; user requested live acceptance remain blocked. | CID-601: Wait for prerequisite gate; define bounded work packets before dispatch. |
++| Pilot and outcomes | 0/5 | 0 | Awaiting prerequisites | G7 / S7: not run; CID-801: backlog; G8 / S8: not run; CID-901: backlog; CID-902: backlog | None recorded | CID-801: Wait for prerequisite gate; define bounded work packets before dispatch. |
++
++## Snapshot and verification boundary
++
++The local read-only tracker reads the canonical record. A GitHub Pages tracker serves the snapshot from its last successful main-branch deployment. Open pages check for a saved snapshot every 60 seconds while visible and while no detail dialog is open; a backend is not streaming live events. Failed refreshes keep the last loaded record visible.
++
++The static artifact contains only the tracker UI, board, module map and public commit attribution. Evidence paths shown by the board are record text; evidence files, server code and test code are not published by this build. This progress summary establishes no IDE, source-runtime, provider, recovery or release gate.
+diff --git a/docs/delivery-tracker-publication.md b/docs/delivery-tracker-publication.md
+new file mode 100644
+index 0000000..43b298e
+--- /dev/null
++++ b/docs/delivery-tracker-publication.md
+@@ -0,0 +1,58 @@
++# Delivery tracker publication packet
++
++Owner: W. Independent V review and Q verification are required. This author report is not an approval, a deployment receipt, or product acceptance.
++
++## Scope
++
++The existing read-only delivery dashboard can be built as a GitHub Pages project snapshot under `/CanvasTerminal/`, with relative assets, unchanged saved board/module files, and hash-bound source commit attribution. The local fixed `/api/board` behavior remains available, alongside a fixed read-only module endpoint. A saved snapshot refreshes every 60 seconds only while visible and no details are open; errors retain the previous record and unchanged data preserves DOM and focus targets.
++
++The explicit module map covers all 54 current cards exactly once in 11 modules. The original 53-card plan has 7 Done; the newly assigned publication increment CID-007 is the 54th card, bringing Foundation to 7/8 until independently accepted. No card or gate status was changed by this packet. Module states distinguish outstanding prerequisites from explicit blockers and separately show unresolved acceptance defects such as open S1 BUG-061. `docs/PROGRESS.md` is generated from these same inputs.
++
++Gate details display all three collaboration, UX and multiplayer questions, verdicts, reasons and evidence without editing or inventing reviews. Technical checks do not imply a convincing sprint review.
++
++The Pages artifact is a strict allowlist: four UI assets, three saved JSON files and `.nojekyll`. Evidence file contents, arbitrary repository files, server code and browser/test programs are excluded. The workflow requires install, full checks and both delivery browser suites before upload/deployment. Only the lead controls remote writes, Pages configuration and deployment.
++
++## Baseline and author checks
++
++Baseline: `be980136f682694a7b776f8895d1e9e670a6af8b`. The lead later cherry-picked the nonoverlapping CID-007 assignment/count update into this worktree at `b5deb1e36834e7c5a567ec1abd989825997dcb61` (board revision 90, 54 cards). The checks below initially ran on that base with the tracker changes uncommitted; the exact committed candidate must be verified independently. Environment: Node 24.22.1, pinned Playwright 1.62.1 and `/usr/bin/chromium` 155 on Linux.
++
++| Command | Observed author result | Boundary |
++| --- | --- | --- |
++| `npm ci --ignore-scripts` | Installed the three lockfile packages with network permission; no dependency or lock change | Dependency installation only |
++| Baseline `npm run check` | 73/73 tests plus policy/catalog/types/build passed | Existing foundation checks; not IDE/runtime acceptance |
++| Baseline `node apps/delivery/browser-check.mjs` | 12 delivery UI checks passed | Real local HTTP and Chromium with explicit outage/text fixtures |
++| Changed `npm run check` | 80/80 tests plus policy/catalog/types/build passed | Includes exact module coverage and strict static artifact boundaries |
++| Changed `node apps/delivery/browser-check.mjs` | 13 checks passed | Same local server, with read-only three-question review display fixtures |
++| Changed `node apps/delivery/static-browser-check.mjs` | 8 checks passed | Real nested-path static build and Chromium; explicit refresh/deployment fixtures |
++| `npm run progress:generate` | Generated current 7/54 Done summary, module counts, S1 BUG-061 and next actions | Derived report only; no board mutation |
++| `npm run build:delivery-site` | Allowlisted artifact built with board revision/hash, source commit and dirty-tree flag | Local build only; no hosted response or GitHub CI claim |
++
++The static browser runner records the exact source commit, dirty flag, board revision and hashes, Playwright/Chromium versions, checks and fixture boundary in its JSON report. It captures desktop and 320px mobile screenshots. The local runner records its canonical snapshot hash and source status. Independent review should rerun these commands on the committed candidate and preserve those reports separately from author observations.
++
++## Preserved failures and limitations
++
++The first default-sandbox `npm ci --ignore-scripts` failed with `connect EPERM` fetching TypeScript from the npm registry. The first default-sandbox server suite failed four listening tests with `listen EPERM 127.0.0.1`; the option-only test passed. With the required network permission, the unchanged baseline installed and passed. These are execution-environment permission failures, not tracker behavior changes. A subsequent default-sandbox progress-generation attempt also returned `spawnSync git EPERM` despite git output being captured; generation succeeded with the same explicit execution permission.
++
++During author implementation, a progress-generator syntax check rejected two mismatched template-string terminators. They were corrected before the passing generator/tests above. No failing product, browser, source-integrity or provider scenario was reclassified as passing through these tracker checks.
++
++The refresh clock advances virtually in the static browser checks, and hidden state is explicitly overridden as a fixture. A subsequent deployment and attribution mismatch are HTTP route fixtures, not an observed GitHub Pages deployment. The code publishes no promise of a live URL. An actual Pages response, main-branch deployment and policy acceptance remain lead-owned follow-up checks.
++
++No native Theia/Monaco source behavior, runtime images, provider fixtures or application dependencies were changed. BUG-061 remains a source-integrity blocker; live-provider acceptance stays blocked where the canonical board records it.
++
++## BUG-062 workflow review correction
++
++Independent V review requested changes to frozen `2b493632ef1199867f580d260f23a9042483699a`: an operator could choose a non-main branch for `workflow_dispatch`, and top-level Pages/OIDC write permissions were inherited by dependency/build/browser steps. This is an S2 static configuration defect; no remote workflow or deployment failure was observed.
++
++The successor constrains both build and deploy jobs to `github.ref == 'refs/heads/main'`. Global permissions are `contents: read`; build has only `contents: read` and `pages: read` for read-only Pages configuration, while Pages/OIDC writes are explicit only on deploy. The focused workflow test rejects the original inherited-write/manual-dispatch configuration and checks the successor's branch, permission and artifact boundaries. No tracker application or browser behavior changes in this correction, and the original V request-changes finding remains preserved.
++
++## BUG-063 local HTTP review correction
++
++Independent V also found that unconditional SubtleCrypto hashing in `2b49363` prevents the previously supported local dashboard from loading on a non-localhost HTTP origin. W reproduced the original failure on clean `eab7ab0c2cd98b38e59099d929a1628cb8b1e05a` in actual Chromium at `http://tracker.test:<port>/`, using Chromium's hostname resolver to reach the loopback server. The actual origin had `isSecureContext: false` and no `crypto.subtle`; the board stayed hidden with `Cannot read properties of undefined (reading 'digest')`. This is a local dashboard regression, not a TLS, hosted-site or product-runtime result. The original report is retained at `/tmp/canvas-bug063-before-eab7ab0/report.json`.
++
++The separate successor lets local no-attribution mode load without SubtleCrypto and explicitly labels the hash unavailable. It compares the loaded source bytes for unchanged rendering, preserving manual refresh and failure/recovery behavior. Published snapshot mode still requires SHA-256 before accepting board/module hashes or source commit attribution; it reports a clear secure-context requirement rather than displaying unverified progress. Both browser suites use the real insecure HTTP origin to verify this distinction: local mode loads, refreshes, preserves DOM and retains the previous record on a controlled outage, while the static snapshot refuses to load. The existing static hash mismatch, next-deployment and automatic-refresh controls remain unchanged. There is no fake TLS or missing-API property override in these controls.
++
++## BUG-065 empty configured attribution correction
++
++Independent V found a distinct static-mode gap: the original `snapshotSource` truthiness condition treated HTTP200 with an empty attribution body as local mode even though the static attribution URL was configured. W reproduced this on clean `13658c0b133bb56b38b189511486733165b5b003` with a real nested static artifact and an explicit empty-body route fixture: progress loaded without an error and its attribution incorrectly became `local canonical file`. The before report is retained at `/tmp/canvas-empty-attribution-before-13658c0/report.json`. This is an observed local browser control of a static source defect, not a remote hosting failure.
++
++The successor keys attribution parsing and validation on the configured `attributionUrl`. Empty configured attribution now fails before state assignment. Focused static-browser controls require the previous verified record and commit label to survive a failed refresh, while an initial empty-attribution response must keep progress hidden. Recovery with valid attribution still clears the error. The original request-changes finding and clean `13658c0` check/browser results remain preserved; no local-mode fallback or dependency behavior changes in this correction.
+diff --git a/docs/sprint-value-review.md b/docs/sprint-value-review.md
+new file mode 100644
+index 0000000..894d723
+--- /dev/null
++++ b/docs/sprint-value-review.md
+@@ -0,0 +1,104 @@
++# Sprint value review
++
++Every sprint review must answer the user's three questions:
++
++1. **Is this going to be a truly helpful tool for collaboration?**
++2. **Is UX easy enough for people to use over Cursor or VSCode?**
++3. **Is it truly enabling multiplayer development?**
++
++The lead records a conclusion for each question, with reasons, evidence and limitations. Technical checks and completed cards alone cannot pass a sprint. A recorded `convincing` verdict is an accountable judgment backed by review reports; the validator cannot determine whether a product is useful or its UX is good.
++
++## Evidence needed for a convincing answer
++
++Use the same three questions at every stage. Choose evidence appropriate to the increment being reviewed, and state what has actually been observed. A proposal, inspection, technical proof and observed user task support different claims.
++
++| Question | Early architecture and design review | Working product review |
++| --- | --- | --- |
++| Collaboration | Name a real development need and its source, such as the user's request, a supplied workflow or an observed task. Walk through how two collaborators would complete that task, which dependency the increment addresses, and what remains unproved. | Observe a shared task from intent to result. Record how people share context, coordinate work, review changes and recover when something goes wrong. Show which concrete difficulty the tool resolves. |
++| UX compared with Cursor or VSCode | Walk through the same relevant task using the proposed workflow and Cursor or VSCode. Account for setup, switching between tools and contexts, finding the right source/run, understanding roles and permissions, and the mental load of new concepts. Identify the basis for each comparison and every unobserved interaction. | Observe people attempting the same or comparable tasks. Record completion, confusion, mistakes, recovery, switching costs and the burden of understanding source, execution, context and agent sessions. Explain why the observed benefit could justify choosing this tool over their existing editor workflow. |
++| Multiplayer development | Show an actual two-person work dependency, handoff or concurrent task the design must support. Trace shared source and each person's responsibility through it, including the unresolved concurrency and authorization boundaries. | Run a working two-person journey with a dependency, handoff or concurrent task. Show source changes, attribution, synchronization and review or recovery as relevant to the task. Record the result and remaining limitations. |
++
++An early walkthrough can support a bounded design judgment. It cannot establish that people have used the product successfully or will switch editors. If the unobserved parts leave any answer unproven, record `stop`. The stage of the project does not turn missing evidence into a convincing answer.
++
++Presence indicators and two visible cursors alone do not demonstrate multiplayer development. Two browser sessions or scripted actors can establish technical behavior; they do not establish human ease of use or willingness to adopt. Identify whether each observation involved people, verification actors, scripted sessions or inspection. Do not invent customers, study participants, interviews, task results, retention figures or adoption data.
++
++## Stop and resume
++
++At an actual sprint review, any missing, unconvincing or unproven answer requires the lead to:
++
++1. Record `valueReview.decision: "stop"`, preserve the available reports and state the unresolved reason for each affected answer. Keep the sprint gate unpassed.
++2. Explicitly flag the stop to the user: name the question, explain why the evidence is not convincing, describe the effect on the plan and identify what could resolve it.
++3. Pause the affected build and next sprint. Read-only investigation, evidence preservation and review preparation can continue. Resume affected implementation only after the user steers a revised plan or convincing evidence permits a reviewed resumption; record that basis.
++
++Do not silently fall back to a weaker goal. Elapsed time, a mock, a successful fixture test or the absence of a reply is not an answer or an approval. A convincing review does not create a separate approval request unless another applicable instruction requires one.
++
++A pending future review is different from an actual review that concluded `stop`. A `null` or absent `valueReview` on an unpassed gate does not halt necessary work within the sprint. Prerequisite gates still prevent dependent sprint implementation. In particular, unfinished S0 architecture repairs may continue while its review is pending.
++
++## Canonical record and enforcement
++
++Only the lead edits `delivery/board.json`. The optional `gate.valueReview` becomes mandatory when a gate has `status: "passed"`. A passing record has this shape; the placeholders below are a template, not evidence:
++
++```json
++{
++  "decision": "proceed",
++  "actor": "<registered gate decision actor>",
++  "commit": "<exact full gate decision commit>",
++  "answers": {
++    "collaboration": {
++      "verdict": "convincing",
++      "reason": "<evidence-backed conclusion and its limits>",
++      "evidenceIds": ["<attached review evidence ID>"]
++    },
++    "ux": {
++      "verdict": "convincing",
++      "reason": "<Cursor or VSCode comparison, switching and mental load>",
++      "evidenceIds": ["<attached review evidence ID>"]
++    },
++    "multiplayer": {
++      "verdict": "convincing",
++      "reason": "<two-person task result and its limits>",
++      "evidenceIds": ["<attached review evidence ID>"]
++    }
++  }
++}
++```
++
++The policy requires `decision: "proceed"`, a registered actor matching `gate.decision.actor`, and a commit equal to `gate.decision.commit`. All three named answers need exactly the verdict `convincing`, a nonempty reason and at least one evidence ID. `stop`, `unproven`, another verdict, a missing answer or a mismatched actor or commit cannot pass.
++
++Every referenced report must belong to the gate, be attached in `gate.evidence`, have `kind: "review"`, and attest the exact gate decision commit. It must include the check `value_review:<gate.sprint>`; for G0 this is `value_review:S0`. Reports must be usable passing evidence: clean committed source, exit code zero, no signal and explicitly complete output. The boundary must be `local`, `live` or `inspection`, never `mock`. A valid report does not excuse another missing, stale, mocked or unusable report referenced by the same answer. One report may support multiple answers if it actually addresses them.
++
++Existing evidence validation checks the record format, registered report actors and repository-relative artifact digests. Existing `verifyArtifacts` checks artifact existence, content hashes and repository containment for all evidence, including these reports. Use the canonical board CLI, which runs both policy validation and artifact verification:
++
++```sh
++node scripts/board.mjs validate
++```
++
++These requirements add to the existing technical, dependency, live-boundary, defect and independent review requirements. They do not waive them. A value review check does not replace a gate's required technical checks. An unpassed gate remains an unverified prerequisite, so later sprint work cannot advance through it.
++
++## Review report template
++
++Record a report for the exact candidate commit and identify the reviewer, date, environment, command or review procedure, and observation boundary. Use this structure for each question, either in separate reports or in one report that clearly covers all three:
++
++```text
++Sprint / gate:
++Exact candidate commit:
++Reviewer / date / environment / procedure / boundary:
++Question (copy the exact question):
++Evidence: task and need source, artifacts, actual observations,
++          comparison workflow, and people or verification actors involved.
++Conclusion: convincing | not_convincing | unproven, with reasons.
++Unresolved: missing observations, failures, assumptions and limitations.
++Decision: proceed | stop, with the reason and any scope affected.
++User flag if stopped: what was reported to the user and when;
++                      affected work paused; proposed next action.
++Resumption basis, if applicable: revised user steering or the new evidence
++                               and reviewed conclusion.
++```
++
++Preserve adverse observations. A report command completing successfully only means the report was recorded successfully; its contents and the lead's reasons still need review. Passing synthetic policy fixtures below proves the enforcement behavior, not a convincing answer about this product.
++
++## Baseline and policy checks
++
++At the implementation baseline `ba962d25fff5f04b7017701d7a60276e2e15918b` (2026-11-28), no sprint gate was passed. The S0 UX comparison was **UNPROVEN**; no observed user comparison or convincing UX conclusion is claimed. R-01's genuine native cross-file rename proof exposed the open S1 defect BUG-061. That technical failure is not evidence of product value. S0 architecture work and repair remained in progress; its value review had not yet passed.
++
++`tests/sprint-value-review.test.mjs` uses explicitly synthetic records to verify blocked technical-only progression, missing or unconvincing answers, exact-commit binding, usable non-mock reports, the later-sprint prerequisite chain, pending in-sprint repair and the existing artifact verifier. Its positive control permits normal progression with all three qualifying recorded answers. None of these fixtures, test verdicts or generated temporary reports is usability evidence.
+diff --git a/package.json b/package.json
+index 4397550..0a7406f 100644
+--- a/package.json
++++ b/package.json
+@@ -14,6 +14,8 @@
+     "test:browser": "node apps/delivery/browser-check.mjs",
+     "eval:catalog": "node evals/validate-catalog.mjs",
+     "build": "node scripts/build.mjs",
++    "build:delivery-site": "node scripts/build-delivery-site.mjs",
++    "progress:generate": "node scripts/progress.mjs",
+     "check": "npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build",
+     "typecheck:contracts": "tsc -p packages/contracts/tsconfig.json"
+   },
+diff --git a/scripts/build-delivery-site.mjs b/scripts/build-delivery-site.mjs
+new file mode 100644
+index 0000000..105fa46
+--- /dev/null
++++ b/scripts/build-delivery-site.mjs
+@@ -0,0 +1,53 @@
++import { createHash } from "node:crypto";
++import { execFileSync } from "node:child_process";
++import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
++import { resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import { validateBoard } from "./lib/delivery-policy.mjs";
++import { validateModuleMap } from "../apps/delivery/modules.js";
++
++const root = fileURLToPath(new URL("../", import.meta.url));
++export const SITE_FILES = ["index.html", "app.js", "styles.css", "modules.js", "board.json", "modules.json", "snapshot.json", ".nojekyll"];
++const hash = (source) => createHash("sha256").update(source).digest("hex");
++
++export async function buildDeliverySite({ outputDirectory = resolve(root, "dist/delivery-site"), boardPath = resolve(root, "delivery/board.json"), modulesPath = resolve(root, "delivery/modules.json") } = {}) {
++  const [boardSource, modulesSource, originalHtml] = await Promise.all([
++    readFile(boardPath, "utf8"), readFile(modulesPath, "utf8"), readFile(resolve(root, "apps/delivery/index.html"), "utf8"),
++  ]);
++  const board = JSON.parse(boardSource);
++  const errors = validateBoard(board);
++  if (errors.length) throw new Error(`Cannot publish an invalid delivery board: ${errors.join(" ")}`);
++  validateModuleMap(board, JSON.parse(modulesSource));
++  let html = originalHtml;
++  for (const [name, before, after] of [["board", "api/board", "./board.json"], ["modules", "api/modules", "./modules.json"], ["attribution", "", "./snapshot.json"]]) {
++    const target = `<meta name="delivery-${name}-url" content="${before}" />`;
++    if (html.split(target).length !== 2) throw new Error(`Expected exactly one delivery-${name}-url meta tag.`);
++    html = html.replace(target, `<meta name="delivery-${name}-url" content="${after}" />`);
++  }
++  const git = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
++  const snapshot = {
++    schemaVersion: 1,
++    repository: "raagulmanoharan/CanvasTerminal",
++    sourceCommit: git(["rev-parse", "HEAD"]),
++    sourceDirty: Boolean(git(["status", "--porcelain"])),
++    boardRevision: board.revision,
++    boardSha256: hash(boardSource),
++    modulesSha256: hash(modulesSource),
++  };
++  await rm(outputDirectory, { recursive: true, force: true });
++  await mkdir(outputDirectory, { recursive: true });
++  await Promise.all(["app.js", "styles.css", "modules.js"].map((name) => copyFile(resolve(root, "apps/delivery", name), resolve(outputDirectory, name))));
++  await Promise.all([
++    writeFile(resolve(outputDirectory, "index.html"), html),
++    writeFile(resolve(outputDirectory, "board.json"), boardSource),
++    writeFile(resolve(outputDirectory, "modules.json"), modulesSource),
++    writeFile(resolve(outputDirectory, "snapshot.json"), JSON.stringify(snapshot, null, 2) + "\n"),
++    writeFile(resolve(outputDirectory, ".nojekyll"), ""),
++  ]);
++  return { outputDirectory, snapshot };
++}
++
++if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const { outputDirectory, snapshot } = await buildDeliverySite();
++  console.log(`Delivery snapshot built in ${outputDirectory}; board revision ${snapshot.boardRevision}, source ${snapshot.sourceCommit}${snapshot.sourceDirty ? " (uncommitted snapshot)" : ""}. No site has been deployed.`);
++}
+diff --git a/scripts/lib/delivery-policy.mjs b/scripts/lib/delivery-policy.mjs
+index f5c836a..b2f1639 100644
+--- a/scripts/lib/delivery-policy.mjs
++++ b/scripts/lib/delivery-policy.mjs
+@@ -93,6 +93,22 @@ export function validateBoard(board) {
+       if (['S0','S1'].includes(bug.severity) && !['closed','duplicate'].includes(bug.status) && list(bug.blocks).includes(item.id)) errors.push(`${item.id}: blocked by ${bug.id}.`);
+     }
+   }
++  function sprintValueReview(gate, records) {
++    const review = gate.valueReview;
++    if (!review || review.decision !== 'proceed' || !agents.has(review.actor) || review.actor !== gate.decision?.actor || review.commit !== gate.decision?.commit) errors.push(`${gate.id}: value review requires a proceed decision by the gate decision actor at the exact gate commit.`);
++    if (!text(gate.sprint)) errors.push(`${gate.id}: value review requires a sprint identifier.`);
++    for (const question of ['collaboration', 'ux', 'multiplayer']) {
++      const answer = review?.answers?.[question];
++      if (!answer || answer.verdict !== 'convincing' || !text(answer.reason) || !list(answer.evidenceIds).length) {
++        errors.push(`${gate.id}: value review ${question} requires a convincing answer, reason and review evidence.`);
++        continue;
++      }
++      for (const id of answer.evidenceIds) {
++        const report = records.find(record => record.id === id);
++        if (!report || !usable(report) || report.kind !== 'review' || report.commit !== gate.decision?.commit || !['local', 'live', 'inspection'].includes(report.boundary) || !text(gate.sprint) || !list(report.checks).includes(`value_review:${gate.sprint}`)) errors.push(`${gate.id}: value review ${question} evidence ${id} must be an attached usable non-mock review for this sprint and exact gate commit.`);
++      }
++    }
++  }
+   for (const card of board.cards) {
+     if (!card || !text(card.id)) continue;
+     if (!STATES.includes(card.status)) errors.push(`${card.id}: invalid status.`);
+@@ -134,6 +150,7 @@ export function validateBoard(board) {
+       for (const dep of list(gate.dependsOn)) if (!passed(nodes.get(dep))) errors.push(`${gate.id}: prerequisite ${dep} is not verified.`);
+       if (!gate.decision || gate.decision.result !== 'pass' || !sha(gate.decision.commit) || !agents.has(gate.decision.actor)) errors.push(`${gate.id}: explicit versioned gate decision required.`);
+       completion(gate, records, gate.decision?.commit);
++      sprintValueReview(gate, records);
+     }
+   }
+   for (const bug of board.bugs) {
+diff --git a/scripts/progress.mjs b/scripts/progress.mjs
+new file mode 100644
+index 0000000..b83d363
+--- /dev/null
++++ b/scripts/progress.mjs
+@@ -0,0 +1,53 @@
++import { createHash } from "node:crypto";
++import { execFileSync } from "node:child_process";
++import { mkdir, readFile, writeFile } from "node:fs/promises";
++import { resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import { prerequisiteText, summarizeModules } from "../apps/delivery/modules.js";
++
++const root = fileURLToPath(new URL("../", import.meta.url));
++const escape = (value) => String(value ?? "Not recorded").replaceAll("|", "\\|").replaceAll("\n", " ");
++
++export function generateProgress(board, mapping, { boardSha256, boardCommit, boardDirty = false }) {
++  const modules = summarizeModules(board, mapping);
++  const done = board.cards.filter((card) => card.status === "done").length;
++  const active = modules.flatMap((module) => module.active);
++  const blockers = board.bugs.filter((bug) => ["S0", "S1"].includes(bug.severity) && !["closed", "duplicate"].includes(bug.status));
++  const lines = [
++    "# Canvas IDE progress", "", "Generated from `delivery/board.json` and the explicit `delivery/modules.json` map. Regenerate with `npm run progress:generate` after a canonical board update.", "",
++    `Saved board revision: **${board.revision}**. Board SHA-256: \`${boardSha256}\`. Last board commit: \`${boardCommit}\`${boardDirty ? "; board has uncommitted changes" : ""}.`, "",
++    `**${done}/${board.cards.length} cards Done**, ${active.length} in progress, ${board.cards.filter((card) => card.blocked).length} with explicit blockers. Verified product builds: **${board.metadata.verifiedProductBuilds}**. Release state: **${board.metadata.releaseState.replaceAll("_", " ")}**.`, "",
++    board.metadata.summary, "",
++    "Card completion is recorded progress. Prerequisite waits, acceptance defects and explicit blockers are separate. The S0 gate G0 remains a prerequisite for dependent implementation; planning or component evidence does not pass it.", "",
++    `Collaboration, UX and multiplayer review records: **${board.gates.filter((gate) => gate.valueReview).length}/${board.gates.length}**. Missing reviews remain pending. Technical checks alone do not qualify a sprint; a stop decision requires reassessment before proceeding.`, "",
++    "## Current work and acceptance blockers", "",
++    ...active.map((card) => `- **${card.id} — ${escape(card.title)}** (${card.status}). Next: ${escape(card.nextAction)}`),
++    ...blockers.map((bug) => `- **${bug.id} · ${bug.severity} · ${bug.status.replaceAll("_", " ")}** — ${escape(bug.title)}. Blocks ${bug.blocks.join(", ")}.`),
++    "", "Fixes pending verification remain unresolved in the canonical record. Live-provider credentials and acceptance remain explicitly blocked where recorded.", "",
++    "## Module overview", "", "| Module | Done | Active | State | Unverified prerequisites | Explicit blockers / acceptance defects | Next step |", "| --- | ---: | ---: | --- | --- | --- | --- |",
++    ...modules.map((module) => {
++      const prerequisites = module.prerequisites.map(prerequisiteText).join("; ") || "None outstanding";
++      const blockers = [...module.explicitBlockers.map((blocker) => `${blocker.cardId}: ${blocker.reason}`), ...module.defects.map((bug) => `${bug.id} (${bug.severity}, ${bug.status.replaceAll("_", " ")})`)].join("; ") || "None recorded";
++      const next = module.nextCard ? `${module.nextCard.id}: ${module.nextCard.nextAction || "Next action not recorded."}` : "All cards Done; this does not pass a release gate.";
++      return `| ${escape(module.title)} | ${module.done}/${module.total} | ${module.active.length} | ${module.status} | ${escape(prerequisites)} | ${escape(blockers)} | ${escape(next)} |`;
++    }),
++    "", "## Snapshot and verification boundary", "",
++    "The local read-only tracker reads the canonical record. A GitHub Pages tracker serves the snapshot from its last successful main-branch deployment. Open pages check for a saved snapshot every 60 seconds while visible and while no detail dialog is open; a backend is not streaming live events. Failed refreshes keep the last loaded record visible.", "",
++    "The static artifact contains only the tracker UI, board, module map and public commit attribution. Evidence paths shown by the board are record text; evidence files, server code and test code are not published by this build. This progress summary establishes no IDE, source-runtime, provider, recovery or release gate.", "",
++  ];
++  return lines.join("\n");
++}
++
++if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
++  const boardSource = await readFile(resolve(root, "delivery/board.json"), "utf8");
++  const mapping = JSON.parse(await readFile(resolve(root, "delivery/modules.json"), "utf8"));
++  const git = (args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
++  const markdown = generateProgress(JSON.parse(boardSource), mapping, {
++    boardSha256: createHash("sha256").update(boardSource).digest("hex"),
++    boardCommit: git(["log", "-1", "--format=%H", "--", "delivery/board.json"]),
++    boardDirty: Boolean(git(["status", "--porcelain", "--", "delivery/board.json"])),
++  });
++  await mkdir(resolve(root, "docs"), { recursive: true });
++  await writeFile(resolve(root, "docs/PROGRESS.md"), markdown);
++  console.log("Generated docs/PROGRESS.md from the canonical board and module map; no delivery state was changed.");
++}
+diff --git a/scripts/serve-delivery.mjs b/scripts/serve-delivery.mjs
+index 1964192..dab942b 100644
+--- a/scripts/serve-delivery.mjs
++++ b/scripts/serve-delivery.mjs
+@@ -8,6 +8,7 @@ const staticFiles = new Map([
+   ["/", ["index.html", "text/html; charset=utf-8"]],
+   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
++  ["/modules.js", ["modules.js", "text/javascript; charset=utf-8"]],
+   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
+ ]);
+ 
+@@ -18,7 +19,7 @@ const headers = {
+   "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+ };
+ 
+-export function createDeliveryServer({ boardPath = resolve(root, "delivery/board.json") } = {}) {
++export function createDeliveryServer({ boardPath = resolve(root, "delivery/board.json"), modulesPath = resolve(root, "delivery/modules.json") } = {}) {
+   return createServer(async (request, response) => {
+     const send = (status, body, type = "application/json; charset=utf-8", extraHeaders = {}) => {
+       response.writeHead(status, { ...headers, "Content-Type": type, ...extraHeaders });
+@@ -37,13 +38,15 @@ export function createDeliveryServer({ boardPath = resolve(root, "delivery/board
+       return;
+     }
+ 
+-    if (pathname === "/api/board") {
++    if (pathname === "/api/board" || pathname === "/api/modules") {
++      const isBoard = pathname === "/api/board";
++      const name = isBoard ? "Canonical board" : "Module map";
+       try {
+-        const source = await readFile(boardPath, "utf8");
++        const source = await readFile(isBoard ? boardPath : modulesPath, "utf8");
+         JSON.parse(source);
+         send(200, source);
+       } catch (error) {
+-        send(503, JSON.stringify({ error: error instanceof SyntaxError ? "Canonical board is not valid JSON." : "Canonical board is unavailable." }));
++        send(503, JSON.stringify({ error: error instanceof SyntaxError ? `${name} is not valid JSON.` : `${name} is unavailable.` }));
+       }
+       return;
+     }
+diff --git a/tests/delivery-pages-workflow.test.mjs b/tests/delivery-pages-workflow.test.mjs
+new file mode 100644
+index 0000000..fb96802
+--- /dev/null
++++ b/tests/delivery-pages-workflow.test.mjs
+@@ -0,0 +1,64 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { readFile } from "node:fs/promises";
++
++const workflow = await readFile(new URL("../.github/workflows/delivery-pages.yml", import.meta.url), "utf8");
++
++// Inspect the small mapping-only subset used by this workflow. This is a static
++// configuration boundary check, not a claim that GitHub executed a workflow.
++function block(source, name, indent) {
++  const lines = source.split("\n");
++  const start = lines.indexOf(`${" ".repeat(indent)}${name}:`);
++  if (start < 0) return "";
++  const body = [];
++  for (const line of lines.slice(start + 1)) {
++    if (line.trim() && line.search(/\S/) <= indent) break;
++    body.push(line);
++  }
++  return body.join("\n");
++}
++
++function configurationIssues(source) {
++  const issues = [];
++  const topPermissions = block(source, "permissions", 0);
++  if (/\bwrite\b/.test(topPermissions)) issues.push("Global permissions grant writes to build commands.");
++  const jobs = block(source, "jobs", 0);
++  for (const name of ["build", "deploy"]) {
++    const job = block(jobs, name, 2);
++    if (!/^    if: github\.ref == 'refs\/heads\/main'$/m.test(job)) issues.push(`${name} can run from a non-main manual dispatch.`);
++    const permissions = block(job, "permissions", 4) || topPermissions;
++    if (name === "build" && /\bwrite\b/.test(permissions)) issues.push("Build commands receive write permissions.");
++    if (name === "deploy" && (!/^      pages: write$/m.test(permissions) || !/^      id-token: write$/m.test(permissions))) issues.push("Deploy has no explicit Pages/OIDC permission boundary.");
++  }
++  return issues;
++}
++
++test("Pages build and deploy are main-only, with write credentials confined to deploy", () => {
++  assert.deepEqual(configurationIssues(workflow), []);
++  const build = block(block(workflow, "jobs", 0), "build", 2);
++  assert.match(block(build, "permissions", 4), /^      pages: read$/m);
++  assert.match(build, /run: npm ci --ignore-scripts/);
++  assert.match(build, /run: npm run check/);
++  assert.match(build, /path: dist\/delivery-site/);
++});
++
++test("BUG-062 original manual-dispatch and inherited-write configuration is rejected", () => {
++  const originalBoundaryFixture = `permissions:
++  contents: read
++  pages: write
++  id-token: write
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - run: npm run check
++  deploy:
++    needs: build
++    runs-on: ubuntu-latest
++`;
++  const issues = configurationIssues(originalBoundaryFixture);
++  assert.ok(issues.includes("Global permissions grant writes to build commands."));
++  assert.ok(issues.includes("Build commands receive write permissions."));
++  assert.ok(issues.includes("build can run from a non-main manual dispatch."));
++  assert.ok(issues.includes("deploy can run from a non-main manual dispatch."));
++});
+diff --git a/tests/delivery-publication.test.mjs b/tests/delivery-publication.test.mjs
+new file mode 100644
+index 0000000..97f5c0b
+--- /dev/null
++++ b/tests/delivery-publication.test.mjs
+@@ -0,0 +1,123 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createHash } from "node:crypto";
++import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { prerequisiteText, summarizeModules, validateModuleMap } from "../apps/delivery/modules.js";
++import { buildDeliverySite, SITE_FILES } from "../scripts/build-delivery-site.mjs";
++import { generateProgress } from "../scripts/progress.mjs";
++
++const boardSource = await readFile(new URL("../delivery/board.json", import.meta.url), "utf8");
++const modulesSource = await readFile(new URL("../delivery/modules.json", import.meta.url), "utf8");
++const board = JSON.parse(boardSource);
++const mapping = JSON.parse(modulesSource);
++const hash = (source) => createHash("sha256").update(source).digest("hex");
++
++test("eleven explicit modules cover every canonical card exactly once", () => {
++  validateModuleMap(board, mapping);
++  assert.equal(mapping.modules.length, 11);
++  assert.deepEqual(mapping.modules.map((module) => module.cardIds.length), [8, 4, 6, 2, 5, 6, 7, 2, 4, 5, 5]);
++  const ids = mapping.modules.flatMap((module) => module.cardIds);
++  assert.equal(ids.length, board.cards.length);
++  assert.equal(new Set(ids).size, ids.length);
++  assert.deepEqual(ids.toSorted(), board.cards.map((card) => card.id).toSorted());
++});
++
++test("missing, duplicate and unknown card IDs cannot produce a module summary", () => {
++  const missing = structuredClone(mapping);
++  missing.modules[0].cardIds.pop();
++  assert.throws(() => summarizeModules(board, missing), /Cards missing/);
++  const duplicate = structuredClone(mapping);
++  duplicate.modules[1].cardIds.push(duplicate.modules[0].cardIds[0]);
++  assert.throws(() => validateModuleMap(board, duplicate), /more than one module/);
++  const unknown = structuredClone(mapping);
++  unknown.modules[0].cardIds[0] = "CID-UNKNOWN-FIXTURE";
++  assert.throws(() => validateModuleMap(board, unknown), /unknown card/);
++  const duplicateModule = structuredClone(mapping);
++  duplicateModule.modules[1].id = duplicateModule.modules[0].id;
++  assert.throws(() => validateModuleMap(board, duplicateModule), /Duplicate module ID/);
++});
++
++test("module state separates backlog, prerequisites, explicit blockers and acceptance defects", () => {
++  const fixture = structuredClone(board);
++  const roomIds = mapping.modules.find((module) => module.id === "rooms").cardIds;
++  const roomCards = fixture.cards.filter((card) => roomIds.includes(card.id));
++  roomCards.forEach((card) => { card.status = "backlog"; card.dependsOn = []; card.blocked = null; });
++  const rooms = () => summarizeModules(fixture, mapping).find((module) => module.id === "rooms");
++  assert.equal(rooms().status, "Not started");
++  assert.equal(rooms().explicitBlockers.length, 0);
++  roomCards[0].dependsOn = ["G0"];
++  fixture.gates.find((gate) => gate.id === "G0").status = "blocked";
++  assert.equal(rooms().status, "Awaiting prerequisites");
++  assert.equal(rooms().explicitBlockers.length, 0);
++  assert.equal(prerequisiteText(rooms().prerequisites[0]), "G0 / S0: blocked");
++  roomCards[0].dependsOn = [];
++  roomCards[0].blocked = { reason: "Explicit live fixture", owner: "L", nextAction: "Fixture only" };
++  assert.equal(rooms().status, "Explicitly blocked");
++  roomCards[0].status = "building";
++  assert.equal(rooms().status, "In progress");
++  assert.equal(rooms().explicitBlockers.length, 1);
++  const editorFixture = structuredClone(board);
++  editorFixture.cards.find((card) => card.id === "ARCH-02").status = "building";
++  editorFixture.cards.find((card) => card.id === "ARCH-02").blocked = null;
++  editorFixture.bugs = [{ id: "BUG-MODULE-FIXTURE", severity: "S1", status: "open", blocks: ["ARCH-02"] }];
++  const editor = summarizeModules(editorFixture, mapping).find((module) => module.id === "editor");
++  assert.equal(editor.defects[0].id, "BUG-MODULE-FIXTURE");
++  assert.equal(editor.defects[0].severity, "S1");
++  assert.equal(editor.status, "In progress");
++  assert.equal(editor.explicitBlockers.length, 0);
++});
++
++test("progress report derives counts, current blocker and next action from its inputs", () => {
++  const fixture = structuredClone(board);
++  const nextAction = "Changed only in the report test fixture; not a product result.";
++  fixture.cards.find((card) => card.id === "ARCH-02").nextAction = nextAction;
++  fixture.cards.find((card) => card.id === "ARCH-02").status = "building";
++  fixture.gates.find((gate) => gate.id === "G0").status = "blocked";
++  fixture.cards.find((card) => card.id === "CID-101").status = "backlog";
++  fixture.bugs = [{ id: "BUG-REPORT-FIXTURE", severity: "S1", status: "open", title: "Synthetic acceptance blocker", blocks: ["ARCH-02"] }];
++  const markdown = generateProgress(fixture, mapping, { boardSha256: hash(boardSource), boardCommit: "a".repeat(40) });
++  assert.ok(markdown.includes(`**${fixture.cards.filter((card) => card.status === "done").length}/${fixture.cards.length} cards Done**`));
++  assert.ok(markdown.includes(nextAction));
++  assert.match(markdown, /BUG-REPORT-FIXTURE · S1 · open/);
++  assert.match(markdown, /G0 \/ S0: blocked/);
++  assert.match(markdown, /after a canonical board update/);
++});
++
++test("static publication has a strict file allowlist and byte-bound commit attribution", async () => {
++  const directory = await mkdtemp(join(tmpdir(), "canvas-delivery-site-test-"));
++  const outputDirectory = join(directory, "site");
++  try {
++    await mkdir(outputDirectory);
++    await writeFile(join(outputDirectory, "stale-evidence-fixture.txt"), "Must not be published.");
++    const { snapshot } = await buildDeliverySite({ outputDirectory });
++    assert.deepEqual((await readdir(outputDirectory)).toSorted(), SITE_FILES.toSorted());
++    assert.equal(await readFile(join(outputDirectory, "board.json"), "utf8"), boardSource);
++    assert.equal(await readFile(join(outputDirectory, "modules.json"), "utf8"), modulesSource);
++    assert.equal(snapshot.boardSha256, hash(boardSource));
++    assert.equal(snapshot.modulesSha256, hash(modulesSource));
++    assert.equal(snapshot.boardRevision, board.revision);
++    assert.match(snapshot.sourceCommit, /^[a-f0-9]{40}$/);
++    assert.equal(typeof snapshot.sourceDirty, "boolean");
++    const html = await readFile(join(outputDirectory, "index.html"), "utf8");
++    for (const file of ["board.json", "modules.json", "snapshot.json", "app.js", "styles.css"]) assert.ok(html.includes(`"./${file}"`), file);
++    assert.doesNotMatch(html, /(?:src|href)="\//);
++    assert.doesNotMatch((await readdir(outputDirectory)).join("\n"), /browser-check|test|server|evidence/);
++  } finally { await rm(directory, { recursive: true, force: true }); }
++});
++
++test("invalid module coverage fails before replacing an existing publication", async () => {
++  const directory = await mkdtemp(join(tmpdir(), "canvas-delivery-site-invalid-"));
++  try {
++    const outputDirectory = join(directory, "site");
++    await mkdir(outputDirectory);
++    await writeFile(join(outputDirectory, "previous.txt"), "Existing artifact fixture.");
++    const invalid = structuredClone(mapping);
++    invalid.modules[0].cardIds.pop();
++    const modulesPath = join(directory, "modules.json");
++    await writeFile(modulesPath, JSON.stringify(invalid));
++    await assert.rejects(buildDeliverySite({ outputDirectory, modulesPath }), /Cards missing/);
++    assert.deepEqual(await readdir(outputDirectory), ["previous.txt"]);
++  } finally { await rm(directory, { recursive: true, force: true }); }
++});
+diff --git a/tests/sprint-value-review.test.mjs b/tests/sprint-value-review.test.mjs
+new file mode 100644
+index 0000000..2d2822c
+--- /dev/null
++++ b/tests/sprint-value-review.test.mjs
+@@ -0,0 +1,184 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { mkdtemp, rm, writeFile } from 'node:fs/promises';
++import { tmpdir } from 'node:os';
++import path from 'node:path';
++import { transition, validateBoard, verifyArtifacts } from '../scripts/lib/delivery-policy.mjs';
++
++// These synthetic records test workflow policy. They are not usability evidence,
++// product acceptance, a customer study, or judgments about the actual Canvas IDE.
++const commit = 'a'.repeat(40), staleCommit = 'b'.repeat(40);
++const questions = ['collaboration', 'ux', 'multiplayer'];
++function sprintBoard() {
++  const gate = {
++    id: 'G0', sprint: 'S0', status: 'passed', dependsOn: [], requiredChecks: ['sprint:S0'],
++    liveRequirements: [], evidence: ['TECH'], decision: { result: 'pass', actor: 'L', commit },
++    valueReview: { decision: 'proceed', actor: 'L', commit, answers: {} },
++  };
++  const record = (id, kind, checks) => ({
++    id, kind, actor: 'V', cardId: gate.id, commit, command: 'synthetic policy fixture',
++    environment: 'Synthetic fixture; no usability observation', result: 'passed',
++    sourceDirty: false, exitCode: 0, signal: null, truncated: false, boundary: 'inspection', checks,
++    artifacts: [{ path: `${id}.txt`, sha256: 'c'.repeat(64) }],
++  });
++  const board = {
++    schemaVersion: 1, revision: 1, metadata: { updatedAt: '' },
++    agents: ['L', 'F', 'V', 'Q'].map(id => ({ id })), columns: [], sprints: [], history: [], bugs: [], risks: [],
++    gates: [gate], evidence: [record('TECH', 'verification', ['sprint:S0'])],
++    cards: [{
++      id: 'CID-S1', status: 'ready', owner: 'F', reviewer: 'V', verifier: 'Q', dependsOn: ['G0'],
++      scope: ['bounded synthetic increment'], acceptanceCriteria: ['Observed behavior'],
++      requiredChecks: ['acceptance'], evidence: [], blocked: null,
++    }],
++  };
++  for (const question of questions) {
++    const id = `REVIEW-${question}`;
++    board.evidence.push(record(id, 'review', ['value_review:S0']));
++    gate.evidence.push(id);
++    gate.valueReview.answers[question] = {
++      verdict: 'convincing', reason: `Synthetic ${question} conclusion; not an actual product judgment.`, evidenceIds: [id],
++    };
++  }
++  return board;
++}
++const start = (board, id = 'CID-S1') => transition(board, { id, to: 'building', actor: 'L', expectedRevision: 1, reason: 'Synthetic policy progression check' });
++function rejected(board, pattern = /value review/) {
++  const errors = validateBoard(board);
++  assert.ok(errors.some(error => pattern.test(error)), `Expected ${pattern}; observed ${JSON.stringify(errors)}`);
++  assert.throws(() => start(board), pattern);
++}
++
++test('sprint value policy: technical checks alone cannot advance the next sprint', () => {
++  const board = sprintBoard();
++  delete board.gates[0].valueReview;
++  board.gates[0].evidence = ['TECH'];
++  board.evidence = board.evidence.filter(record => record.id === 'TECH');
++  rejected(board);
++});
++
++test('sprint value policy: three recorded convincing reports permit normal progression', () => {
++  const board = sprintBoard();
++  assert.deepEqual(validateBoard(board), []);
++  assert.equal(start(board).cards[0].status, 'building');
++  assert.equal(board.cards[0].status, 'ready');
++});
++
++for (const boundary of ['local', 'live', 'inspection']) {
++  test(`sprint value policy: a usable ${boundary} review is permitted`, () => {
++    const board = sprintBoard();
++    board.evidence.filter(record => record.kind === 'review').forEach(record => { record.boundary = boundary; });
++    assert.deepEqual(validateBoard(board), []);
++  });
++}
++
++for (const [name, change] of [
++  ['stop decision', gate => { gate.valueReview.decision = 'stop'; }],
++  ['missing review', gate => { gate.valueReview = null; }],
++  ['unproven collaboration', gate => { gate.valueReview.answers.collaboration.verdict = 'unproven'; }],
++  ['unconvincing UX', gate => { gate.valueReview.answers.ux.verdict = 'unconvincing'; }],
++  ['missing multiplayer answer', gate => { delete gate.valueReview.answers.multiplayer; }],
++  ['empty reason', gate => { gate.valueReview.answers.ux.reason = '  '; }],
++  ['missing evidence references', gate => { gate.valueReview.answers.ux.evidenceIds = []; }],
++  ['malformed evidence references', gate => { gate.valueReview.answers.ux.evidenceIds = 'REVIEW-ux'; }],
++  ['different registered decision actor', gate => { gate.valueReview.actor = 'V'; }],
++  ['unregistered decision actor', gate => { gate.valueReview.actor = 'unregistered'; }],
++  ['stale review decision commit', gate => { gate.valueReview.commit = staleCommit; }],
++  ['missing review decision commit', gate => { delete gate.valueReview.commit; }],
++  ['missing sprint identity', gate => { delete gate.sprint; }],
++]) {
++  test(`sprint value policy rejects ${name}`, () => {
++    const board = sprintBoard();
++    change(board.gates[0]);
++    rejected(board);
++  });
++}
++
++for (const [name, change] of [
++  ['missing report', (board, report) => { board.evidence = board.evidence.filter(record => record !== report); }],
++  ['report attached to another gate', (board, report) => { report.cardId = 'G1'; }],
++  ['report omitted from gate attachments', board => { board.gates[0].evidence = board.gates[0].evidence.filter(id => id !== 'REVIEW-ux'); }],
++  ['non-review report', (board, report) => { report.kind = 'verification'; }],
++  ['mock report', (board, report) => { report.boundary = 'mock'; }],
++  ['stale report', (board, report) => { report.commit = staleCommit; }],
++  ['report for another sprint', (board, report) => { report.checks = ['value_review:S1']; }],
++  ['technical report without value review check', (board, report) => { report.checks = ['sprint:S0']; }],
++  ['failed report', (board, report) => { report.result = 'failed'; report.exitCode = 1; }],
++  ['blocked report', (board, report) => { report.result = 'blocked'; }],
++  ['unrun report', (board, report) => { report.result = 'not_run'; }],
++  ['dirty report', (board, report) => { report.sourceDirty = true; }],
++  ['nonzero exit', (board, report) => { report.exitCode = 1; }],
++  ['signalled report', (board, report) => { report.signal = 'SIGTERM'; }],
++  ['truncated report', (board, report) => { report.truncated = true; }],
++]) {
++  test(`sprint value policy rejects ${name}`, () => {
++    const board = sprintBoard();
++    change(board, board.evidence.find(record => record.id === 'REVIEW-ux'));
++    rejected(board);
++  });
++}
++
++test('sprint value policy: a valid report cannot hide another referenced mock report', () => {
++  const board = sprintBoard();
++  board.evidence.push({ ...board.evidence.find(record => record.id === 'REVIEW-ux'), id: 'MOCK', boundary: 'mock' });
++  board.gates[0].evidence.push('MOCK');
++  board.gates[0].valueReview.answers.ux.evidenceIds.push('MOCK');
++  rejected(board);
++});
++
++test('sprint value policy: one unproven answer leaves the prerequisite chain closed for every later sprint', () => {
++  const board = sprintBoard(), nextCard = board.cards[0];
++  board.gates[0].status = 'blocked';
++  board.gates[0].decision = null;
++  board.gates[0].valueReview.decision = 'stop';
++  board.gates[0].valueReview.answers.ux.verdict = 'unproven';
++  board.cards = [];
++  for (let sprint = 1; sprint <= 9; sprint++) {
++    board.cards.push({ ...nextCard, id: `CID-S${sprint}`, status: 'backlog', dependsOn: [`G${sprint - 1}`] });
++    board.gates.push({ id: `G${sprint}`, sprint: `S${sprint}`, status: 'not_run', dependsOn: [`CID-S${sprint}`], requiredChecks: [`sprint:S${sprint}`], evidence: [], decision: null });
++  }
++  assert.deepEqual(validateBoard(board), []);
++  for (const card of board.cards) {
++    const candidate = structuredClone(board);
++    candidate.cards.find(item => item.id === card.id).status = 'ready';
++    assert.throws(() => start(candidate, card.id), new RegExp(`${card.id}: prerequisite ${card.dependsOn[0]} is not verified`));
++  }
++});
++
++test('sprint value policy: a pending future review permits necessary work within the current sprint', () => {
++  const board = sprintBoard();
++  board.gates.push({ id: 'G1', sprint: 'S1', status: 'not_run', dependsOn: ['CID-S1'], requiredChecks: ['sprint:S1'], evidence: [], decision: null, valueReview: null });
++  assert.deepEqual(validateBoard(board), []);
++  assert.equal(start(board).cards[0].status, 'building');
++});
++
++test('sprint value policy: pending S0 review permits necessary architecture repair', () => {
++  const board = sprintBoard();
++  board.gates[0].status = 'blocked';
++  board.gates[0].decision = null;
++  board.gates[0].valueReview = null;
++  board.cards[0].id = 'CID-S0-repair';
++  board.cards[0].dependsOn = [];
++  assert.deepEqual(validateBoard(board), []);
++  assert.equal(start(board, 'CID-S0-repair').cards[0].status, 'building');
++});
++
++test('sprint value policy: referenced report files use the existing artifact verifier', async () => {
++  const root = await mkdtemp(path.join(tmpdir(), 'canvas-value-policy-'));
++  try {
++    const board = sprintBoard();
++    for (const record of board.evidence) {
++      const content = `Synthetic policy fixture ${record.id}; not usability evidence.\n`;
++      await writeFile(path.join(root, record.artifacts[0].path), content);
++      record.artifacts[0].sha256 = createHash('sha256').update(content).digest('hex');
++    }
++    assert.deepEqual(validateBoard(board), []);
++    assert.deepEqual(await verifyArtifacts(board, root), []);
++    await writeFile(path.join(root, 'REVIEW-ux.txt'), 'Altered report');
++    assert.match((await verifyArtifacts(board, root)).join('\n'), /REVIEW-ux.*digest mismatch/);
++    await rm(path.join(root, 'REVIEW-multiplayer.txt'));
++    assert.match((await verifyArtifacts(board, root)).join('\n'), /REVIEW-multiplayer.*ENOENT/);
++  } finally {
++    await rm(root, { recursive: true, force: true });
++  }
++});

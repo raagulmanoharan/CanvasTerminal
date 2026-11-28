@@ -1,0 +1,153 @@
+{
+  "sourceAliases": {
+    "check:source-components": "npm --prefix packages/source-runtime test && npm --prefix services/source test && node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs && node --test --test-isolation=none proofs/source-collaboration/gateway/gateway.test.mjs && npm run check:source-native",
+    "check:source-native": "node proofs/source-collaboration/adapter/check-native-view.mjs",
+    "proof:source:build": "node scripts/proofs/source-collaboration-build.mjs",
+    "proof:source:start": "node scripts/proofs/source-collaboration.mjs start",
+    "proof:source:status": "node scripts/proofs/source-collaboration.mjs status",
+    "proof:source:logs": "node scripts/proofs/source-collaboration.mjs logs",
+    "proof:source:stop": "node scripts/proofs/source-collaboration.mjs stop"
+  },
+  "trackerAliases": {
+    "build:delivery-site": "node scripts/build-delivery-site.mjs",
+    "progress:generate": "node scripts/progress.mjs"
+  },
+  "dependenciesEnginesOrdinaryChecksUnchanged": true,
+  "candidate": {
+    "name": "canvas-ide",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "engines": {
+      "node": ">=24 <25"
+    },
+    "scripts": {
+      "dev": "node scripts/serve-delivery.mjs",
+      "board:validate": "node scripts/board.mjs validate",
+      "board:status": "node scripts/board.mjs status",
+      "test": "node --test --test-isolation=none tests/*.test.mjs tests/contracts/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs scripts/proofs/*.test.mjs",
+      "test:browser": "node apps/delivery/browser-check.mjs",
+      "eval:catalog": "node evals/validate-catalog.mjs",
+      "build": "node scripts/build.mjs",
+      "build:delivery-site": "node scripts/build-delivery-site.mjs",
+      "progress:generate": "node scripts/progress.mjs",
+      "check": "npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build",
+      "check:source-components": "npm --prefix packages/source-runtime test && npm --prefix services/source test && node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs && node --test --test-isolation=none proofs/source-collaboration/gateway/gateway.test.mjs && npm run check:source-native",
+      "check:source-native": "node proofs/source-collaboration/adapter/check-native-view.mjs",
+      "proof:source:build": "node scripts/proofs/source-collaboration-build.mjs",
+      "proof:source:start": "node scripts/proofs/source-collaboration.mjs start",
+      "proof:source:status": "node scripts/proofs/source-collaboration.mjs status",
+      "proof:source:logs": "node scripts/proofs/source-collaboration.mjs logs",
+      "proof:source:stop": "node scripts/proofs/source-collaboration.mjs stop",
+      "typecheck:contracts": "tsc -p packages/contracts/tsconfig.json"
+    },
+    "devDependencies": {
+      "playwright": "1.62.1",
+      "typescript": "5.9.3"
+    }
+  },
+  "dependencyAndRuntimeConfig": [
+    {
+      "path": ".npmrc",
+      "sha256": "8143d79dcb61209b21908879ecb2be92a554374b57d5edf6c83b81e127b18e5e",
+      "gitBlob": "9cb4d142fd8709a1dedd7ae26bcf2401293e081f",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": ".nvmrc",
+      "sha256": "d9f318747a126ce2247661af67852b185def7789492eabfad7bba322be087c33",
+      "gitBlob": "ce62013c39aed63f656bb7ae41bdd45d81163ffe",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "apps/theia/.npmrc",
+      "sha256": "a3808811efb8eaaf0e961f058b4e3084f7410610745651769e3ee29fe25aab2f",
+      "gitBlob": "747961169adfef6a8ecd86f148d79763d0897d5f",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "apps/theia/package-lock.json",
+      "sha256": "a8566a537e01bc6897a626ad6c97bb76ef0d9c8d1cc0a8fde22fa5545bce55d3",
+      "gitBlob": "205ca2f339890a1a7b7942e75daaf8c1aafbba00",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "apps/theia/package.json",
+      "sha256": "84a4ffeb30843d9abe7a1d9c6a15f004d9c996ef317033561f9f1b7be95228e1",
+      "gitBlob": "fdd8dff66280f9619bdf51cc5c3eb93f32c4890e",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "fixtures/csv-export/workspace/package.json",
+      "sha256": "8a50224570f690981160dca33a9914efb82be4a3c018e91fc72df4f1df3ac091",
+      "gitBlob": "02295725d3c369ee4c8e96889f018707bb5b2c63",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "0f832f18b1a75e33237aa53aa71faedbe7d2a28679d4a095884d86fa104daad4",
+      "gitBlob": "1917483b664dae873787fa42da701f9b72b3fc5a",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "package.json",
+      "sha256": "a135966f3475c9dd5dd0f8291f08af71094937987d898d9745351fe0aad2e4ea",
+      "gitBlob": "9ebf3428a6550b47c6d17a911d2655c13c7914be",
+      "classification": "exact main9918 package plus unchanged seven3aac source-proof aliases"
+    },
+    {
+      "path": "packages/contracts/package.json",
+      "sha256": "2a0fa0ec2bf8a52c7b5eccff39e52d34587f1a77c49235fd932dcc695f455259",
+      "gitBlob": "fc9ae64d41be502f07b6389dd2e5037c6e918904",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "packages/source-runtime/package-lock.json",
+      "sha256": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6",
+      "gitBlob": "398c5ee542f5c1608953f621f636f31a60a1b51f",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "packages/source-runtime/package.json",
+      "sha256": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "gitBlob": "94c6a1c573a3ccd54a46209bb80d8e0ec0e773e5",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "packages/theia-source/package.json",
+      "sha256": "b14ef7694c0965df51a52916204e0a2f469f28c0560c78a063fa4ea42e3e505b",
+      "gitBlob": "fd35526599bb60853a43fc11aeae579c28b78c5a",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "proofs/source-collaboration/adapter/proof-extension/package.json",
+      "sha256": "3e31bdeff4a42832eb093340ed3c7b1cc622dcfb2a9697d3bba7660d6762d319",
+      "gitBlob": "d0ca70776183ab96167be0ee53839f6d022cb8e3",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "proofs/workspace-routing/proof-extension/package.json",
+      "sha256": "c146b547f6c4f9f5817998f03d74f7a9d83f784b89c0ea74aca5ceaada25a7b4",
+      "gitBlob": "32a487fd6f4d65e7af6d7472a8ea834936560354",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "services/source/.npmrc",
+      "sha256": "0ed44e7d606cd7a9eba915a10f13a13a09ea85e4b2bb4415bb0c481dbdcded51",
+      "gitBlob": "c7d351733b3be766847fabaa08cad86a2e746c5c",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "services/source/package-lock.json",
+      "sha256": "4ade49a139214455e8804f58c40b739798de3fe5c356352294abe87036475048",
+      "gitBlob": "032dea54d9d4e3a3f6a120a72395a93273d8eecd",
+      "classification": "byte-identical prior reviewed3aac"
+    },
+    {
+      "path": "services/source/package.json",
+      "sha256": "07f0989c28797139a6175edf33977fe9ccaab90c49aa5076e1fafd280819103c",
+      "gitBlob": "951c0efb16f9ca74a45722004376115323ac2976",
+      "classification": "byte-identical prior reviewed3aac"
+    }
+  ]
+}

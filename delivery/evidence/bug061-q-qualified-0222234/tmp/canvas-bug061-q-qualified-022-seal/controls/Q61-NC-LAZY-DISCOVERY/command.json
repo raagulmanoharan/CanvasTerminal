@@ -1,0 +1,27 @@
+{
+  "id": "Q61-NC-LAZY-DISCOVERY",
+  "group": "native",
+  "targetCase": "Q61-N04-before-resolve",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "--test-name-pattern=^Q61\\-N04\\-before\\-resolve(?:\\s|$)",
+    "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/candidate/q-native-probe.test.mjs"
+  ],
+  "cwd": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/candidate",
+  "environmentOverrides": {
+    "Q61_NATIVE_OUT": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-LAZY-DISCOVERY/observations"
+  },
+  "startedAt": "2026-11-28T04:01:08.556223+00:00",
+  "exitCode": 1,
+  "stdout": "stdout",
+  "stderr": "stderr",
+  "bindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "382eb74c07653e6cefa165f38596c785105a54d312ebedd81e97f650be2f5e12"
+    }
+  ],
+  "finishedAt": "2026-11-28T04:01:09.648772+00:00"
+}

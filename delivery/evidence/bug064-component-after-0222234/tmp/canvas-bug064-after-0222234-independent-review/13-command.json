@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,pathlib; p=pathlib.Path(\"/tmp/canvas-bug061-builder-final-f49e104/report.json\");d=json.loads(p.read_text());print(json.dumps({\"keys\":list(d),\"summaries\":{k:v for k,v in d.items() if k in [\"commit\",\"candidate\",\"checks\",\"commands\",\"mutants\",\"negativeControls\",\"nativePatches\",\"limitations\",\"packaging\",\"coverage\"]}},indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:43:21.861118+00:00",
+  "completed_at": "2026-11-28T03:43:21.893066+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "13-stdout.txt",
+  "stderr_file": "13-stderr.txt"
+}

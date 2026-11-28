@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json,hashlib;root=pathlib.Path(\"/tmp/canvas-bug061-native-20b45a7-independent-review\");rel=pathlib.Path(\"@theia/monaco-editor-core/esm/vs/editor/contrib/editorState/browser/editorState.js\");src=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules\")/rel;dst=root/\"native-prefix\"/rel;dst.parent.mkdir(parents=True,exist_ok=True);b=src.read_bytes();dst.write_bytes(b);o={\"path\":str(rel),\"source\":str(src),\"privateCopy\":str(dst),\"sha256\":hashlib.sha256(b).hexdigest(),\"bytes\":len(b),\"classification\":\"Unchanged pinned native support source needed by actual TextModelCancellationTokenSource extraction; initial missing-file exits15/17 occurred before any test body.\"};(root/\"native-support-file.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps(o,indent=2));p=root/\"source/packages/theia-source/test/v-canonical-unregistered-notification.test.mjs\";print([line for line in p.read_text().splitlines() if \"writeFileSync(\" in line][0])"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:32:16.800988+00:00",
+  "completed_at": "2026-11-28T03:32:16.852949+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "18-stdout.txt",
+  "stderr_file": "18-stderr.txt"
+}

@@ -1,0 +1,285 @@
+{
+  "inputKeys": [
+    "schemaVersion",
+    "sourceCommit",
+    "candidateKind",
+    "gitFiles",
+    "sourceArchiveSha256",
+    "privateNative",
+    "extractions",
+    "extraction",
+    "supersedesInputsOnly",
+    "productCodeExecuted",
+    "probeExecuted"
+  ],
+  "sourceCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+  "gitFiles": 56,
+  "extraction": {
+    "origin": "packages/theia-source/src/browser/session.js",
+    "originSha256": "4e5a20c42f1bb59e4b1289ab9b3acd9c17232956b547c947624a785ac0a114cc",
+    "startLine": 358,
+    "endLineExclusive": 366,
+    "exactMethodSha256": "3f170683f3f8989d050422c562d03cf08b2bf87b62fb3e45f646dd8d153b4b70",
+    "wrapper": "Only exported enclosing class; exact setEol method text is unchanged.",
+    "output": "session-set-eol-extract.mjs",
+    "outputSha256": "7b1fc4f58339db67d112dd1867b07dd9c1b09da4ac2c7f0971404b9a9bacd231"
+  },
+  "extractions": {
+    "RenameSkeleton": {
+      "origin": "source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js",
+      "originSha256": "3058422ed06d5bc33e733a427bd9bc5fc0245c796c22029d514900fc33e5b2f1",
+      "startMarker": "class RenameSkeleton",
+      "endMarker": "export function hasProvider",
+      "startLine": 45,
+      "endLineExclusive": 113,
+      "rawSha256": "289a7ba6ab2321b5597f506d0f10a4d1ec420ad20d0da5c9aafbdd2086ef09a4",
+      "transformation": null,
+      "output": "RenameSkeleton.slice.js",
+      "outputSha256": "289a7ba6ab2321b5597f506d0f10a4d1ec420ad20d0da5c9aafbdd2086ef09a4"
+    },
+    "CodeActionItem": {
+      "origin": "source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/common/types.js",
+      "originSha256": "fa5230b4e952802d904ecf162dda4fc706b7ceb47cc806b7d61789fc66895c7c",
+      "startMarker": "export class CodeActionItem",
+      "endMarker": "//# sourceMappingURL",
+      "startLine": 120,
+      "endLineExclusive": 146,
+      "rawSha256": "ea3ed98e4287a6a3669acc7327a60e6cb8fdc27487c898fa5f94120272bf2406",
+      "transformation": {
+        "old": "export class",
+        "new": "class",
+        "occurrences": 1
+      },
+      "output": "CodeActionItem.slice.js",
+      "outputSha256": "e0538d5ea8020e02acc51048c6d31c2449b05bceb2e55c9cc1ffc9aa2a26433d"
+    },
+    "TextModelCancellationTokenSource": {
+      "origin": "source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/editorState/browser/editorState.js",
+      "originSha256": "5b5033521de0d87818cec7f3246a899a7a5c386e7690bf63414e321dd1e206d0",
+      "startMarker": "export class TextModelCancellationTokenSource",
+      "endMarker": "//# sourceMappingURL",
+      "startLine": 103,
+      "endLineExclusive": 113,
+      "rawSha256": "45ea92d391b551e841a26c69358a2a1ea9fd6ff6b31e9f4aa601ec222ab8c2bc",
+      "transformation": {
+        "old": "export class",
+        "new": "class",
+        "occurrences": 1
+      },
+      "output": "TextModelCancellationTokenSource.slice.js",
+      "outputSha256": "ab085ea1841deffb0d38979cf873fe734886f873c6575d67ffa4c5b6d0b9a5cf"
+    },
+    "getCodeActions": {
+      "origin": "source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeAction.js",
+      "originSha256": "9415fdcd851a8ad88565ed6815e06f22b77b513bf77f15e3f9cced18e8bd66ae",
+      "startMarker": "class ManagedCodeActionSet",
+      "endMarker": "export var ApplyCodeActionReason",
+      "startLine": 35,
+      "endLineExclusive": 215,
+      "rawSha256": "0a8664584c6841fbc0094f55f7131ad031c89c03f9aeee1f2206dcb13b70fcf9",
+      "transformation": {
+        "old": "export async function",
+        "new": "async function",
+        "occurrences": 1
+      },
+      "output": "getCodeActions.slice.js",
+      "outputSha256": "d55166ade850f6be6bca8b1cf7bec1908b86d13665aeede535d4278128254cfd"
+    },
+    "applyCodeAction": {
+      "origin": "source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/codeAction/browser/codeAction.js",
+      "originSha256": "9415fdcd851a8ad88565ed6815e06f22b77b513bf77f15e3f9cced18e8bd66ae",
+      "startMarker": "export async function applyCodeAction(",
+      "endMarker": "CommandsRegistry.registerCommand('_executeCodeActionProvider'",
+      "startLine": 223,
+      "endLineExclusive": 284,
+      "rawSha256": "6cb22e97f5e162cc56b6d00220a8c4ea4d307de0188ab075dd607febb002f953",
+      "transformation": {
+        "old": "export async function",
+        "new": "async function",
+        "occurrences": 1
+      },
+      "output": "applyCodeAction.slice.js",
+      "outputSha256": "9d50d28f67044fbfcca106cbc11083cf8618642d6c6dc965710714b676fbe785"
+    },
+    "SourceBulkEditService": {
+      "origin": "source/packages/theia-source/src/browser/frontend-module.js",
+      "originSha256": "07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c",
+      "startMarker": "class SourceBulkEditService extends",
+      "endMarker": "\nfor (const Constructor of",
+      "startLine": 69,
+      "endLineExclusive": 108,
+      "rawSha256": "64c53a722d41c678baddb452a0ec0b90a3e99b58195e5d21c487efc900357a7b",
+      "transformation": null,
+      "output": "SourceBulkEditService.slice.js",
+      "outputSha256": "64c53a722d41c678baddb452a0ec0b90a3e99b58195e5d21c487efc900357a7b"
+    },
+    "SourceBindingHooks": {
+      "origin": "source/packages/theia-source/src/browser/model.js",
+      "originSha256": "dc2ee097f86b1d5e7a6846507cb773cbf06ca42ea5ddf2e2f52c893149b21dda",
+      "startMarker": "      beginWorkspaceEdit:",
+      "endMarker": "\\n    };",
+      "startLine": 98,
+      "endLineExclusive": 100,
+      "rawSha256": "af135afc95bc4c7fadb846c4188a86fa3a1a7bab56b9db8056912f5722ca9b15",
+      "transformation": null,
+      "output": "SourceBindingHooks.slice.js",
+      "outputSha256": "af135afc95bc4c7fadb846c4188a86fa3a1a7bab56b9db8056912f5722ca9b15"
+    }
+  },
+  "nativeSummary": null,
+  "negativeControls": {
+    "helper": {
+      "status": "authored_not_executed",
+      "scope": "Controlled temporary component verifier copies only, not the nine actual architecture mutants. Requires independent review and later execution authority.",
+      "controls": [
+        {
+          "id": "Q61-NC1",
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "old": "const context = { captures: earlier ? [earlier, capture] : [capture], checkOwner };",
+          "new": "const context = { captures: (earlier ? [earlier, capture] : [capture]).map(c => ({ ...c, files: this.session.files, paths: this.paths(this.session.files), file: this.session.files.get(c.binding.fileId) })), checkOwner };",
+          "target": "Q61-D01",
+          "meaning": "Resampling basis at result must be detected by a changed second file during the held call."
+        },
+        {
+          "id": "Q61-NC2",
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "old": "for (const path of paths) {",
+          "new": "for (const path of []) {",
+          "target": "Q61-D01",
+          "meaning": "Omitting affected endpoint freshness must fail."
+        },
+        {
+          "id": "Q61-NC3",
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "old": "captures: earlier ? [earlier, capture] : [capture]",
+          "new": "captures: [capture]",
+          "target": "Q61-D03-before-resolve",
+          "meaning": "Losing discovery basis must be detected independently of fresh resolve basis."
+        },
+        {
+          "id": "Q61-NC4",
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "old": "if (previous && previous.capture !== capture) previous.active = false;",
+          "new": "if (false) previous.active = false;",
+          "target": "Q61-D08",
+          "meaning": "Same original candidate/source/payload reused must invalidate old owner even without a source-version change."
+        },
+        {
+          "id": "Q61-NC5",
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "old": "if (context) this.contexts.set(edits, context);",
+          "new": "if (context) { /* verifier control drops conversion transfer */ }",
+          "target": "Q61-D11",
+          "meaning": "Actual conversion provenance transfer cannot silently disappear."
+        },
+        {
+          "id": "Q61-NC6",
+          "path": "packages/theia-source/src/browser/provider-edits.js",
+          "old": "if (command.arguments) result.arguments = [...command.arguments];",
+          "new": "if (false) result.arguments = [...command.arguments];",
+          "target": "Q61-D09",
+          "meaning": "Per-invocation command argument array must remain independent of provider mutation."
+        }
+      ]
+    },
+    "native": {
+      "state": "authored_not_executed",
+      "controls": [
+        {
+          "id": "Q61-NC-NATIVE-RENAME-LATE",
+          "targetNative": "esm/vs/editor/contrib/rename/browser/rename.js",
+          "targetCase": "Q61-N00",
+          "mutations": [
+            {
+              "old": "const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;",
+              "new": "let sourceCapture;"
+            },
+            {
+              "old": "return sourceAdapter ? sourceAdapter.guardWorkspaceEdit(sourceCapture, result) : result;",
+              "new": "if (sourceAdapter) sourceCapture = await sourceAdapter.beginWorkspaceEdit();\n        return sourceAdapter ? sourceAdapter.guardWorkspaceEdit(sourceCapture, result) : result;"
+            }
+          ],
+          "mustFail": "Actual native provider/capture order or stale-result rejection behavioral assertion; not identity/import/syntax error."
+        },
+        {
+          "id": "Q61-NC-NATIVE-EAGER-LATE",
+          "targetNative": "esm/vs/editor/contrib/codeAction/browser/codeAction.js",
+          "targetCase": "Q61-N02",
+          "mutations": [
+            {
+              "old": "const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;",
+              "new": "let sourceCapture;"
+            },
+            {
+              "old": "const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);",
+              "new": "const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);\n            if (sourceAdapter) sourceCapture = await sourceAdapter.beginWorkspaceEdit();"
+            }
+          ],
+          "mustFail": "Native eager computation order or zero command/effect assertion."
+        },
+        {
+          "id": "Q61-NC-LAZY-DISCOVERY",
+          "targetSource": "packages/theia-source/src/browser/provider-edits.js",
+          "targetCase": "Q61-N04-before-resolve",
+          "mutations": [
+            {
+              "old": "captures: earlier ? [earlier, capture] : [capture]",
+              "new": "captures: [capture]"
+            }
+          ],
+          "mustFail": "Old discovery cannot be refreshed by new resolve capture."
+        },
+        {
+          "id": "Q61-NC-OWNER-REUSE",
+          "targetSource": "packages/theia-source/src/browser/provider-edits.js",
+          "targetCase": "Q61-N08",
+          "mutations": [
+            {
+              "old": "if (previous && previous.capture !== capture) previous.active = false;",
+              "new": "if (false) previous.active = false;"
+            }
+          ],
+          "mustFail": "Unchanged-source old original action owner must reject before command/effect."
+        }
+      ],
+      "executionPolicy": "Only independently approved later temporary copies. Preserve original package and source archives. Mutate exact product postimage/source then regenerate extracted slice and explicitly bind temporary mutant input hashes/metadata; require intended behavior assertion failure, never count preflight/hash/import/syntax failure. These are verifier component controls, not the nine architecture mutants."
+    },
+    "scope": "Authored-only temporary verifier control specifications. Original frozen files, source/archives/dependencies are never mutated. Before execution, mutant copy gets explicit mutant metadata and updated source/slice identity binding, preserving exact original inputs. Count only intended behavioral/order assertions, never identity/import/syntax failures. No architecture mutant credit."
+  },
+  "preparation": {
+    "schemaVersion": 1,
+    "state": "frozen_successor_preparation_only_not_executed",
+    "sourceCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+    "helperCases": 22,
+    "exactNativeHookCases": 15,
+    "qualifiedRuns": 0,
+    "helperNegativeControlsAuthored": 6,
+    "nativeNegativeControlsAuthored": 4,
+    "priorFrozenPreparations": [
+      {
+        "path": "/tmp/canvas-bug061-q-probe-c291-v1/manifest.json",
+        "sha256": "9a4ecba96e9bea4411d0b362e3f0b6b7eb7ea51ab7158eba5118e4f1b624c4f8"
+      },
+      {
+        "path": "/tmp/canvas-bug061-q-native-20b-v1/manifest.json",
+        "sha256": "599f956defc8fd58c8eaa0ea5c81c778294a92208c45d6f78d1a503de6547da2"
+      }
+    ],
+    "changesFromPrior": [
+      "Exact candidate022 Git archive and single changed native codeAction browser postimage; API unchanged, helper stale error private Symbol branding added",
+      "V requested D03 actual deferred controlled resolver enter -> peer mutation -> return; long prefix ensures all stale ranges stay in bounds",
+      "V requested operational stale rejection/zero effects before context shape assertions, including converted result peer race through actual adapter without native missing-context shortcut",
+      "NativeN11/N12 unchanged expectedbehavior now bound to BUG064 source fix, preserving original20b preparation and V before-evidence"
+    ],
+    "boundary": "Two independently authored component probes. Helper file tests real helper/adapter/history/conversion with controlled input. Native file tests exact extracted native functions/classes/SourceBinding hooks/source bulk conversion+gate plus same real helper/adapter. Providers/models/transport/source commits/notification-command sinks are controlled. No actual TS provider/F2/browser/DB durability/image/live runtime/G0 or architecture matrix qualification.",
+    "reviewRequirement": "Independent V review/approval of exact source hashes, test code, fixture, extraction and negative-control procedure precedes qualified execution. Root execution authority remains separate.",
+    "sourceIntegrity": "Private Git/package copies only; no shared source/dependency/board/original runner or activefixture mutation.",
+    "nativeLimitations": [
+      "Noncanonical bulk parent is a controlled fallback to test stock ordinary error propagation",
+      "Exact source native functions evaluate with real library imports and explicit service tokens/sinks; no product guard/controlflow reimplemented",
+      "Real provider RPC handle identity and interactive F2/user usability remain outside component proof"
+    ],
+    "allOriginalUnsafeEvidencePreserved": true,
+    "liveExternalAcceptance": "E2B/Anthropic/OpenAI remain BLOCKED; no keys/calls"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "sharedBeforeAfterEqual": true,
+  "sharedCount": 37,
+  "sharedAllCurrentlyMatch": true,
+  "privateAllUnchanged": true,
+  "authorCommandsInspected": [
+    {
+      "command": "node --test --test-isolation=none --test-reporter=spec source/packages/theia-source/test/provider-edits.test.mjs",
+      "exitCode": 0,
+      "stdout": "targeted.stdout",
+      "stderr": "targeted.stderr",
+      "stdoutSha256": "e81c30e64b58928b616a07ed6655db14a848532ce384039412b373ea1746e6b4",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 1776,
+      "stderrBytes": 0,
+      "totals": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0
+      }
+    },
+    {
+      "command": "node --test source/packages/theia-source/test/*.test.mjs",
+      "exitCode": 0,
+      "stdout": "regression.stdout",
+      "stderr": "regression.stderr",
+      "stdoutSha256": "354700769b5305404d5ef4ba21e38941555653cc87a207ec14be98718e2517f5",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 2387,
+      "stderrBytes": 0,
+      "totals": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_exact_integrated_source_composition_review",
+  "role": "V",
+  "reviewer": "/root/independent_review",
+  "createdAt": "2026-11-28T04:04:24.772922+00:00",
+  "candidate": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "disposition": "Approve exact f986 source composition for separately authorized image and native/runtime qualification. No additional source or dependency mismatch justifies rerunning unchanged component/contract suites. This is source composition only and does not accept BUG061 runtime resolution, ARCH02, a sprint or a release.",
+  "sourceCompositionApproved": true,
+  "baselines": {
+    "priorIntegrated": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+    "adapterNativePatchAndTests": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+    "deliveryTrackerValueDocsEvidence": "9918f9358ed89dafedf2222c6473dd1d81c256c1"
+  },
+  "method": "Compare exhaustive immutable Git path sets with blob/type/mode equality by explicit component partition, independently SHA256 every candidate Git blob and worktree bytes, compare root script union and dependency/config files, verify registered artifact hashes and all prior1364 registered artifacts. No suites/builds/services rerun.",
+  "exactComposition": {
+    "allGitPathsAndWorktreeBytes": 4288,
+    "partitionCounts": {
+      "main9918": 3682,
+      "adapter022": 167,
+      "contracts3aac": 382,
+      "rootScriptUnion": 1,
+      "authority3aac": 26,
+      "gateway3aac": 30
+    },
+    "groups": [
+      {
+        "group": "adapter, native patch generator/manifest, Theia app and adapter proof programs/evidence",
+        "baseline": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+        "count": 167,
+        "mismatches": []
+      },
+      {
+        "group": "source authority and shared source runtime unchanged",
+        "baseline": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "count": 26,
+        "mismatches": []
+      },
+      {
+        "group": "gateway, routing and orchestration unchanged",
+        "baseline": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "count": 30,
+        "mismatches": []
+      },
+      {
+        "group": "accepted contracts and patch proofs unchanged",
+        "baseline": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
+        "count": 382,
+        "mismatches": []
+      },
+      {
+        "group": "remaining delivery/value/tracker/docs/evidence/config paths",
+        "baseline": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+        "count": 3682,
+        "mismatches": []
+      }
+    ],
+    "unexpectedDifferences": [],
+    "changedAgainst3aac": 623,
+    "declaredChangeCategories": {
+      "main9918": 611,
+      "rootScriptUnion": 1,
+      "adapter022": 11
+    },
+    "approvedRepairPaths": [
+      "packages/theia-source/patches/NOTICE.md",
+      "packages/theia-source/patches/generate.mjs",
+      "packages/theia-source/patches/manifest.json",
+      "packages/theia-source/src/browser/bulk.js",
+      "packages/theia-source/src/browser/frontend-module.js",
+      "packages/theia-source/src/browser/history.js",
+      "packages/theia-source/src/browser/model.js",
+      "packages/theia-source/src/browser/provider-edits.js",
+      "packages/theia-source/src/browser/session.js",
+      "packages/theia-source/test/native-provider-edits.test.mjs",
+      "packages/theia-source/test/provider-edits.test.mjs"
+    ],
+    "allSourceNativePatchAndTestChangesExactly022": true,
+    "wholeGitPathManifest": {
+      "path": "/tmp/canvas-arch02-composition-f9866e9/git-path-manifest.json",
+      "sha256": "d0291a23d9b5f21a6d74bace610e79422e3109c3dadeacd191b222d38dcb30f1"
+    },
+    "detailedComparison": {
+      "path": "/tmp/canvas-arch02-composition-f9866e9/composition.json",
+      "sha256": "e3ee4323904db8051ee6c4bb5ad83a927eb38a6b5791d9b31bb504916a4e9c95"
+    },
+    "declaredChanges": {
+      "path": "/tmp/canvas-arch02-composition-f9866e9/declared-changes.json",
+      "sha256": "969b9efa2237cbe7f29f577fdc780fee7d638dc82f26f6910f2e72e1b5f18004"
+    }
+  },
+  "rootPackage": {
+    "retainsSevenSourceProofAliasesUnchanged": true,
+    "addsOnlyTwoReviewedTrackerAliases": true,
+    "allOtherFieldsDependenciesEnginesOrdinaryCheckCommandsUnchanged": true,
+    "dependencyConfigFiles": 17,
+    "details": {
+      "path": "/tmp/canvas-arch02-composition-f9866e9/root-package-composition.json",
+      "sha256": "9500140fe47db42c389c42638f9663798082a5dd0e9d5f621f8c47ed6f11665a"
+    }
+  },
+  "docsAndEvidence": {
+    "docs": [
+      {
+        "path": "AGENTS.md",
+        "gitBlob": "8971a4974d2da470ab31cbe379914c2c26abc66d",
+        "sha256": "31aa14c3018babe34d05800735bbe3f2560c65bf3691f53d58b98aa6d0fa7a57",
+        "classification": "exact reviewed main9918 documentation/policy/status; no new runtime qualification"
+      },
+      {
+        "path": "README.md",
+        "gitBlob": "5359d714fcd373ddceef08ff3171d2277f06fe2e",
+        "sha256": "faa4d39d14a291acf67777be8f89fd8a6b9526f5709c770dbcdaca183d1f44eb",
+        "classification": "exact reviewed main9918 documentation/policy/status; no new runtime qualification"
+      },
+      {
+        "path": "apps/delivery/README.md",
+        "gitBlob": "3d0c023c82b42685d206a293f7603dd14ce6afe9",
+        "sha256": "058028890e039d1513705bdff4b646c9a359e8de771e6af04abd21a2ec6ac6e6",
+        "classification": "exact reviewed main9918 documentation/policy/status; no new runtime qualification"
+      },
+      {
+        "path": "docs/PROGRESS.md",
+        "gitBlob": "c6ec3bea9f8dd4a5c8b8e5146ee2df12a792c8a6",
+        "sha256": "449b7ae72e4e8d40f7155ba3c0a7b0d9ab0f5ab92299b5bbbdbcdd93bb72cb2d",
+        "classification": "exact reviewed main9918 documentation/policy/status; no new runtime qualification"
+      },
+      {
+        "path": "docs/delivery-operating-system.md",
+        "gitBlob": "c6e7e340c59b65b30276f70650c47fcf06e0b172",
+        "sha256": "3f113021a28228216a2b2f524f39bb88250c26f851b3c71b4b992f1591f5d479",
+        "classification": "exact reviewed main9918 documentation/policy/status; no new runtime qualification"
+      },
+      {
+        "path": "docs/delivery-tracker-publication.md",
+        "gitBlob": "37733064ab26d331f5835b025fd8e022a0038c34",
+        "sha256": "dba463f8ad472c2c0074d02486f903964422e70eeb79630e632e6e3d74c6c940",
+        "classification": "exact reviewed main9918 documentation/policy/status; no new runtime qualification"
+      },
+      {
+        "path": "docs/sprint-value-review.md",
+        "gitBlob": "894d723b9c08aa34cb839bbc4d71e6e6b95b9309",
+        "sha256": "92882eade74cc4af1ed18840868f090d41812bafc6a423fe215d8b9ab83c05ff",
+        "classification": "exact reviewed main9918 documentation/policy/status; no new runtime qualification"
+      }
+    ],
+    "changedDeliveryEvidencePaths": 585,
+    "allExactReviewedMain9918": true,
+    "registeredRecords": 135,
+    "artifactRegistrations": 2461,
+    "uniqueArtifactsVerifiedFromGitAndWorktree": 1411,
+    "priorRegisteredArtifactsAllRetainedUnchanged": 1364,
+    "registrationChecks": {
+      "path": "/tmp/canvas-arch02-composition-f9866e9/registered-artifact-checks.json",
+      "sha256": "1bf6787b28f02cff5460bf45cb95b7cc936c48a9f486506c6a1244819efb4aa2"
+    },
+    "priorContinuity": {
+      "path": "/tmp/canvas-arch02-composition-f9866e9/prior-evidence-continuity.json",
+      "sha256": "a72dd9b00841d2016fb80141b2b232a1f557cc2dd1e8723d4c669d8f6e64f53c"
+    },
+    "documentationChanges": {
+      "path": "/tmp/canvas-arch02-composition-f9866e9/declared-docs.json",
+      "sha256": "4502368f54e9877d80eb2151a0fda58d16138029806fc187d7ff067b260c44a5"
+    },
+    "interpretation": "Tracker/value-policy/documentation/evidence changes are exact reviewed main9918 inputs. Historical failures including original unsafe R01 remain immutable. No hosted availability, runtime or user-value outcome is inferred from source continuity."
+  },
+  "boardBoundary": {
+    "revision": 92,
+    "releaseState": "not_ready",
+    "verifiedProductBuilds": 0,
+    "cards": [
+      {
+        "id": "ARCH-02",
+        "status": "building",
+        "gateStatus": "not_run",
+        "verification": null
+      },
+      {
+        "id": "ARCH-03",
+        "status": "backlog",
+        "gateStatus": "not_run",
+        "verification": null
+      },
+      {
+        "id": "ARCH-04",
+        "status": "backlog",
+        "gateStatus": "not_run",
+        "verification": null
+      }
+    ],
+    "bugs": [
+      {
+        "id": "BUG-061",
+        "status": "open",
+        "severity": "S1"
+      }
+    ],
+    "gates": [
+      {
+        "id": "G0",
+        "status": "blocked",
+        "valueReview": null
+      },
+      {
+        "id": "G1",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G2",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G3",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G4",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G5",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G6",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G7",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G8",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G9",
+        "status": "not_run",
+        "valueReview": null
+      }
+    ]
+  },
+  "sourceCleanBeforeAfter": {
+    "head": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+    "status": ""
+  },
+  "priorIndependentSeals": [
+    {
+      "path": "/tmp/canvas-arch02-composition-3aacd7c/review.json",
+      "sha256": "34eedd65db26d72801ce7ff91397979e30af321d85f05c7e88525f084903b0bf"
+    },
+    {
+      "path": "/tmp/canvas-bug064-after-0222234-independent-review/review.json",
+      "sha256": "f760db932c35b31247df9e4ff82d540a031574d6ecd71ba783b5fe336523712e"
+    },
+    {
+      "path": "/tmp/canvas-bug061-q-probes-022-independent-review/review.json",
+      "sha256": "3f5dbaa8f80f4e611d7795338bf840fc4c0d7b13194410c48a264ff855ff3136"
+    },
+    {
+      "path": "/tmp/canvas-v-independent-r01-review-20261128/review.json",
+      "sha256": "5595ae3d356ea134573b40a4b9edadc1f6e257ad9b5d0b78c1f965fccd031fdb"
+    }
+  ],
+  "executionAttribution": {
+    "componentSuitesRunByV": false,
+    "foundationRunByV": false,
+    "imageBuildRunByV": false,
+    "browserOrFixtureOperationsByV": false,
+    "newSourceClaims": "022 reviewed source/component behavior transfers through exact source/config continuity; old executions remain attributed to their actual commits. Q02237case result, root f986 foundation/image results and later genuine runtime are separate evidence requiring their own inspection."
+  },
+  "limits": [
+    "BUG061 runtime resolution remains unqualified until protected genuine native rejection and fresh retry are observed on the exact new immutable candidate.",
+    "Original unsafe851 diagnostic and full e0d87 17normal/9actualmutants/2scratch remain distinct; source approval and temporary component verifier controls qualify none of those groups.",
+    "All live E2B/Anthropic/OpenAI acceptance, actual browser UX/adoption comparison and multiplayer user value remain unqualified.",
+    "Committed board92 remains not_ready with0 verifiedProductBuilds, ARCH02 building/not_run, BUG061 openS1, G0 blocked and all10valueReview fields null. No sprint gate advances."
+  ],
+  "commands": {
+    "path": "/tmp/canvas-arch02-composition-f9866e9/command-index.json",
+    "binding": "Flat manifest binds final command index, full retained stdout/stderr and actual exits."
+  },
+  "reviewCaptureLimit": "Initial exploratory previous composition/full diff reads were truncated in tool display; full raw stdout is retained. Exhaustive later checks printed only compact summaries and establish completeness.",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": []
+}

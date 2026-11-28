@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json,hashlib;root=pathlib.Path(\"/tmp/canvas-bug061-native-20b45a7-independent-review\");p=root/\"source/packages/theia-source/test/native-provider-edits.test.mjs\";s=p.read_text();prefix=s[:s.index(\"\\ntest(\")];body=\"\"\"\nimport { writeFileSync } from \"node:fs\";\ntest(\"V: unregistered canonical code-action rejection visibly notifies before attached command\", async () => {\n  const f = fixture(); let set, caught;\n  try {\n    delete f.model.canvasSourceAdapter;\n    f.model.uri = URI.file(\"/tmp/noncanonical-query.ts\");\n    set = await f.actions({ provideCodeActions: () => ({ actions: [{ title: \"Canonical edit from external query\", edit: { edits: [text(\"a.ts\")] }, command: { id: \"must.not.run\" } }], dispose() {} }) });\n    const item = set.validActions[0];\n    assert.equal(item.canvasSourceEditGuard, undefined);\n    try { await f.apply(item); } catch (error) { caught = error; }\n    const evidence = { inputGuardPresent: Boolean(item.canvasSourceEditGuard), error: caught && { name: caught.name, code: caught.code, message: caught.message }, messages: f.messages, commands: f.commands, effects: f.effects, subject: \"Exact patched applyCodeAction -> actual SourceBulkEditService/SourceBulkAdapter; controlled native provider/model/transport\" };\n    writeFileSync(\"/tmp/canvas-bug061-native-20b45a7-independent-review/unregistered-notification-observation.json\", JSON.stringify(evidence, null, 2) + \"\\\\n\");\n    assert.equal(caught?.code, \"stale_source\");\n    assert.deepEqual(f.effects, []); assert.deepEqual(f.commands, []);\n    assert.equal(f.messages.length, 1, \"Canonical admission rejection must reach the native notification seam even without an item guard\");\n  } finally { set?.dispose(); f.close(); }\n});\n\"\"\";target=p.with_name(\"v-canonical-unregistered-notification.test.mjs\");target.write_text(prefix+body);o={\"origin\":str(p),\"originSha256\":hashlib.sha256(p.read_bytes()).hexdigest(),\"extraction\":\"Exact fixture/subject-loading prefix before first top-level test; unchanged source prefix, new independent assertion body only\",\"prefixBytes\":len(prefix.encode()),\"probe\":str(target),\"probeSha256\":hashlib.sha256(target.read_bytes()).hexdigest()};(root/\"v-notification-probe-provenance.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps(o,indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:31:43.812751+00:00",
+  "completed_at": "2026-11-28T03:31:43.829053+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "16-stdout.txt",
+  "stderr_file": "16-stderr.txt"
+}

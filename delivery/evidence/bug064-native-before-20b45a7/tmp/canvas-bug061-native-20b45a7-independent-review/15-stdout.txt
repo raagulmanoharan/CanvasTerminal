@@ -1,0 +1,23 @@
+✖ packages/theia-source/test/native-provider-edits.test.mjs (0.400385ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.446203
+
+✖ failing tests:
+
+test at packages/theia-source/test/native-provider-edits.test.mjs:1:1
+✖ packages/theia-source/test/native-provider-edits.test.mjs (0.400385ms)
+  Error: ENOENT: no such file or directory, open '/tmp/canvas-bug061-native-20b45a7-independent-review/native-prefix/@theia/monaco-editor-core/esm/vs/editor/contrib/editorState/browser/editorState.js'
+      at async open (node:internal/fs/promises:1345:25)
+      at async readFile (node:internal/fs/promises:2003:14)
+      at async file:///tmp/canvas-bug061-native-20b45a7-independent-review/source/packages/theia-source/test/native-provider-edits.test.mjs:34:21 {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: '/tmp/canvas-bug061-native-20b45a7-independent-review/native-prefix/@theia/monaco-editor-core/esm/vs/editor/contrib/editorState/browser/editorState.js'
+  }

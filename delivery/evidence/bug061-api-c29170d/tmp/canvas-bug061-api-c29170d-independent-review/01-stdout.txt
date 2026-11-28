@@ -1,0 +1,22 @@
+# BUG-061 dormant component API freeze
+
+Source: `/workspace/canvas-ide-theia-collaboration`, commit `c29170d` (full commit and file digests are reported alongside this document). This is a tested intermediate checkpoint, explicitly unaccepted for production/native repair. Native callers and missing-context failclosed activation are not yet wired. Shared installed dependencies remain unchanged.
+
+`packages/theia-source/src/browser/provider-edits.js` exports `SourceProviderEdits` owned as `new SourceBulkAdapter(session).providerEdits`.
+
+- `await begin(binding, earlierCapture?)`: binding has `fileId`, `disposed`, `model.textEditorModel`; native model has `uri`, `getVersionId()`, `isDisposed()`. Uses actual session `assertWritable`, `flush`, `publication.settled`, `files`, `pending`, `bindingForUri`. Returned capture retains source manifest/path index, initiating model/ref/version and initiating file descriptor. It must be taken before actual provider invocation.
+- `wrapWorkspaceEdit(capture, realWorkspaceEdit, earlierCapture?, ownerCheck?)`: fresh native payload projection, registered with the captures. It never keys freshness by provider-owned input.
+- `bindCodeAction(item, discoveryCapture)`: `item.action` is the actual original candidate at entry; installs a private per-call action projection and nonenumerable `item.canvasSourceEditGuard`. The descriptor has `originalAction`, `await beginResolve()`, and `resolved(resolveCapture, actualReturnedEdit)`. The actual provider must receive `originalAction`. A legitimate resolver may install its returned edit on that original object; this changes payload observation only, retaining both original source captures.
+- `convert(input)` and `transfer(input, convertedArray)` carry registered provenance through actual ResourceEdit conversion. `context(input)` exposes context for bounded component assertions; it contains `captures` and optional owner check.
+- `assertFresh(input, convertedEdits, options?)` validates capture/owner/initial endpoints/pending destinations. With native `options.code` it rejects missing context. The dormant intermediate SourceBulkAdapter intentionally does not forward `options` until native wiring lands.
+- `expectedVersion(input, fileId)` returns the original computation-basis version for semantic preconditions.
+
+`SourceBinding` exposes `beginWorkspaceEdit`, `guardWorkspaceEdit`, `guardCodeAction` via existing native `model.canvasSourceAdapter`, forwarding to those real methods. `SourceBulkAdapter.convert` is used before the proof gate; bulk admission rechecks guard state, expected source versions and explicit native versions after waits and before effects.
+
+`FileHistory.changeEol(eol, checkFreshness?)` and `SourceWorkspaceSession.setEol(fileId, eol, eolRevision?, ownedIdCallback?, beforeEnqueue?)` carry the optional guarded EOL seam. Guarded final callback checks freshness then installs history immediately before enqueue with no await. Freshness rejection preserves undo/redo; a synchronous enqueue failure after history installation retains a rejection barrier.
+
+Component checks on this checkpoint: targeted provider-edits suite 19/19 behavioral tests pass using `node --test --test-isolation=none --test-reporter=spec packages/theia-source/test/provider-edits.test.mjs`; all 20 source test files pass with default isolated `node --test packages/theia-source/test/*.test.mjs`; `git diff --check` passes. Controlled provider/model/transport inputs, real source guard/adapter/conversion/history/Yjs. No genuine provider/durability/UI claim.
+
+Preserved failure: the first targeted run failed the new fresh-result reuse control with `invalid_source_position`. The test had advanced B by adding a first-line prefix but incorrectly left its purported fresh control at the old line. The fixture was corrected to put the fresh returned range on line 2; production code was not relaxed. The original stale held wrapper still rejects with zero effects. This is classified as a controlled test-fixture error, not a product failure or retry of live evidence.
+
+Native wiring and exact installed-native function checks are the next module. Independent Q may author its separate pre-provider probe against this source API while V reviews the exact dormant checkpoint.

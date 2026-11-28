@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_provider_helper_component_probe",
+  "sourceCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+  "inputManifestSha256": "72c67ea599e2ea1c47ab87547079c226f6c07f298da1af7b25753d8f2645e09b",
+  "checks": [
+    {
+      "id": "Q61-D08",
+      "title": "same original lazy candidate reused without source or payload change invalidates old owner",
+      "result": "failed",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Missing expected rejection (isStale).",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs:172:86\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC4/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      }
+    }
+  ],
+  "pass": 0,
+  "fail": 1,
+  "boundary": "Controlled helper component inputs; actual native provider/command/notification paths are tested separately, not by this helper file. No durable DB/browser/provider/runtime or product gate proof.",
+  "nativeHookProtectionQualified": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": []
+}

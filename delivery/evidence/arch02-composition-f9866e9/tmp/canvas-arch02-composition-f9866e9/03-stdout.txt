@@ -1,0 +1,136 @@
+{
+  "candidate": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "totalGitPaths": 4288,
+  "partitionCounts": {
+    "main9918": 3682,
+    "adapter022": 167,
+    "contracts3aac": 382,
+    "rootScriptUnion": 1,
+    "authority3aac": 26,
+    "gateway3aac": 30
+  },
+  "changedPaths": 623,
+  "repairChangedPaths": [
+    "packages/theia-source/patches/NOTICE.md",
+    "packages/theia-source/patches/generate.mjs",
+    "packages/theia-source/patches/manifest.json",
+    "packages/theia-source/src/browser/bulk.js",
+    "packages/theia-source/src/browser/frontend-module.js",
+    "packages/theia-source/src/browser/history.js",
+    "packages/theia-source/src/browser/model.js",
+    "packages/theia-source/src/browser/provider-edits.js",
+    "packages/theia-source/src/browser/session.js",
+    "packages/theia-source/test/native-provider-edits.test.mjs",
+    "packages/theia-source/test/provider-edits.test.mjs"
+  ],
+  "unexpectedDifferences": [],
+  "dependencyAndRuntimeConfigCount": 17,
+  "rootPackageComposition": {
+    "sourceAliases": {
+      "check:source-components": "npm --prefix packages/source-runtime test && npm --prefix services/source test && node --test --test-isolation=none apps/theia/node_modules/@canvas/theia-source/test/*.test.mjs && node --test --test-isolation=none proofs/source-collaboration/gateway/gateway.test.mjs && npm run check:source-native",
+      "check:source-native": "node proofs/source-collaboration/adapter/check-native-view.mjs",
+      "proof:source:build": "node scripts/proofs/source-collaboration-build.mjs",
+      "proof:source:start": "node scripts/proofs/source-collaboration.mjs start",
+      "proof:source:status": "node scripts/proofs/source-collaboration.mjs status",
+      "proof:source:logs": "node scripts/proofs/source-collaboration.mjs logs",
+      "proof:source:stop": "node scripts/proofs/source-collaboration.mjs stop"
+    },
+    "trackerAliases": {
+      "build:delivery-site": "node scripts/build-delivery-site.mjs",
+      "progress:generate": "node scripts/progress.mjs"
+    },
+    "allOtherFieldsUnchanged": true
+  },
+  "registeredEvidence": {
+    "records": 135,
+    "registrations": 2461,
+    "uniqueArtifacts": 1411,
+    "allExactGitAndWorktree": true
+  },
+  "board": {
+    "revision": 92,
+    "releaseState": "not_ready",
+    "verifiedProductBuilds": 0,
+    "cards": [
+      {
+        "id": "ARCH-02",
+        "status": "building",
+        "gateStatus": "not_run",
+        "verification": null
+      },
+      {
+        "id": "ARCH-03",
+        "status": "backlog",
+        "gateStatus": "not_run",
+        "verification": null
+      },
+      {
+        "id": "ARCH-04",
+        "status": "backlog",
+        "gateStatus": "not_run",
+        "verification": null
+      }
+    ],
+    "bugs": [
+      {
+        "id": "BUG-061",
+        "status": "open",
+        "severity": "S1"
+      }
+    ],
+    "gates": [
+      {
+        "id": "G0",
+        "status": "blocked",
+        "valueReview": null
+      },
+      {
+        "id": "G1",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G2",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G3",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G4",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G5",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G6",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G7",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G8",
+        "status": "not_run",
+        "valueReview": null
+      },
+      {
+        "id": "G9",
+        "status": "not_run",
+        "valueReview": null
+      }
+    ]
+  },
+  "componentSuitesRerun": false,
+  "runtimeAcceptance": false
+}

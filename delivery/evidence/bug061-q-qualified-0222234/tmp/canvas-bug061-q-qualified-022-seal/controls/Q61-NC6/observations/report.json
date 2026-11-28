@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_provider_helper_component_probe",
+  "sourceCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+  "inputManifestSha256": "3111ea367b891a713781186fa2f4e9390f3f299aac31794ec07476b213d57fc5",
+  "checks": [
+    {
+      "id": "Q61-D09",
+      "title": "same-source mutated original candidate/edit/command gets a fresh immutable projection",
+      "result": "failed",
+      "failure": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n",
+        "code": "ERR_ASSERTION",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs:179:195\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+      }
+    }
+  ],
+  "pass": 0,
+  "fail": 1,
+  "boundary": "Controlled helper component inputs; actual native provider/command/notification paths are tested separately, not by this helper file. No durable DB/browser/provider/runtime or product gate proof.",
+  "nativeHookProtectionQualified": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": []
+}

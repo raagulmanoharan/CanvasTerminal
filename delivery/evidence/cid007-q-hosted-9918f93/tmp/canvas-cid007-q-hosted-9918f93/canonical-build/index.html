@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5f1" />
+    <meta name="delivery-board-url" content="./board.json" />
+    <meta name="delivery-modules-url" content="./modules.json" />
+    <meta name="delivery-attribution-url" content="./snapshot.json" />
+    <title>Canvas IDE — Delivery</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to delivery board</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Project navigation">
+        <a class="brand" href="#board" aria-label="Canvas IDE delivery home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>canvas<span class="brand-dot">.</span></span>
+        </a>
+        <div class="project-label"><span class="project-icon" aria-hidden="true">C</span><div><strong>Canvas IDE</strong><span>Engineering delivery</span></div></div>
+        <nav class="main-nav" aria-label="Delivery views">
+          <button type="button" class="nav-item is-active" data-view="board" aria-current="page"><span aria-hidden="true">▦</span>Workboard<span id="nav-card-count" class="nav-count">—</span></button>
+          <button type="button" class="nav-item" data-view="gates"><span aria-hidden="true">◇</span>Quality gates<span id="nav-gate-count" class="nav-count">—</span></button>
+          <button type="button" class="nav-item" data-view="register"><span aria-hidden="true">◎</span>Bugs &amp; risks<span id="nav-risk-count" class="nav-count">—</span></button>
+        </nav>
+        <div class="sidebar-section"><span class="overline">THE DELIVERY PATH</span><p>Build a slice.<br />Verify the evidence.<br />Unlock the next step.</p><div class="path-line" aria-hidden="true"><i></i><span></span><i></i><span></span><i></i></div></div>
+        <div class="sidebar-bottom"><span class="read-only-dot" aria-hidden="true"></span><div><strong>Read-only workspace</strong><span>Changes follow the delivery policy.</span></div></div>
+      </aside>
+
+      <main id="main" tabindex="-1">
+        <header class="topbar"><div class="breadcrumbs"><span>Canvas IDE</span><span aria-hidden="true">/</span><strong>Delivery</strong></div><div class="topbar-right"><span id="updated-at" class="updated-at">Waiting for canonical board</span><button id="refresh" type="button" class="button button-secondary"><span aria-hidden="true">↻</span> Refresh</button></div></header>
+        <div class="page-content">
+          <section class="page-heading" aria-labelledby="page-title"><div><div class="eyebrow"><span class="tiny-square" aria-hidden="true"></span>BUILD PROGRAM · CANVAS IDE</div><h1 id="page-title">From first proof<br class="desktop-break" /> to a shared IDE.</h1><p id="project-goal" class="page-description">A dependency-aware delivery plan for people and agents. Every completed step needs evidence.</p></div><div class="release-box"><span class="overline">RELEASE READINESS</span><span id="release-state" class="release-status"><i aria-hidden="true"></i>Not evaluated</span><p id="release-summary">Loading the canonical delivery record.</p></div></section>
+
+          <div id="load-error" class="alert alert-error" role="alert" hidden></div>
+          <div id="loading" class="loading-state" role="status"><span class="loader" aria-hidden="true"></span>Reading the delivery board…</div>
+
+          <div id="loaded-content" hidden>
+            <section class="metrics" aria-label="Delivery overview">
+              <div class="metric"><span class="metric-label">Feature &amp; proof cards</span><div><strong id="metric-total">0</strong><span id="metric-completed" class="metric-note">0 completed</span></div></div>
+              <div class="metric"><span class="metric-label">Work in progress</span><div><strong id="metric-active">0</strong><span id="metric-blocked" class="metric-note">0 blocked</span></div></div>
+              <div class="metric"><span class="metric-label">Quality gates passed</span><div><strong id="metric-gates">0</strong><span id="metric-gate-total" class="metric-note">of 0 gates</span></div></div>
+              <div class="metric"><span class="metric-label">Verified product builds</span><div><strong id="metric-builds">0</strong><span class="metric-note">Evidence, not estimates</span></div></div>
+            </section>
+
+            <section id="view-board" class="view" aria-labelledby="board-title">
+              <section class="modules-section" aria-labelledby="modules-title">
+                <div class="section-heading"><div><div class="eyebrow muted">MODULE PROGRESS</div><h2 id="modules-title">Track the whole build</h2></div><p id="module-summary" class="result-summary"></p></div>
+                <p id="module-policy" class="module-policy"></p>
+                <div class="module-scroll" tabindex="0" role="region" aria-label="Module progress; scroll horizontally for state and next steps"><table class="module-table"><thead><tr><th scope="col">Module</th><th scope="col">Recorded progress</th><th scope="col">State and prerequisites</th><th scope="col">Current work and next step</th></tr></thead><tbody id="module-list"></tbody></table></div>
+              </section>
+              <div class="section-heading"><div><div class="eyebrow muted">THE WORK</div><h2 id="board-title">Delivery workboard</h2></div><p id="filter-summary" class="result-summary" role="status" aria-live="polite"></p></div>
+              <form id="filters" class="filters" aria-label="Filter workboard" role="search">
+                <label class="search-field"><span aria-hidden="true">⌕</span><span class="sr-only">Search cards</span><input id="search" type="search" placeholder="Search cards, IDs, or acceptance…" autocomplete="off" /><kbd aria-hidden="true">/</kbd></label>
+                <label class="select-field"><span>Sprint</span><select id="sprint-filter"><option value="">All sprints</option></select></label>
+                <label class="select-field"><span>Owner</span><select id="owner-filter"><option value="">All agents</option></select></label>
+                <label class="select-field"><span>Type</span><select id="type-filter"><option value="">All types</option><option value="feature">Feature</option><option value="proof">Proof</option><option value="evaluation">Evaluation</option></select></label>
+                <label class="select-field"><span>Module</span><select id="module-filter"><option value="">All modules</option></select></label>
+                <label class="blocked-filter"><input id="blocked-filter" type="checkbox" />Blocked only</label>
+                <button id="reset-filters" class="text-button" type="button">Reset</button>
+              </form>
+              <div class="board-help"><span><i class="live-dot" aria-hidden="true"></i>Dependencies unlock after verified evidence.</span><span>Scroll across all seven stages <span aria-hidden="true">↔</span></span></div>
+              <div id="board-scroll" class="board-scroll" tabindex="0" role="region" aria-label="Kanban columns; scroll horizontally to see every stage"><div id="kanban" class="kanban"></div></div>
+              <div id="no-results" class="empty-state no-results" hidden><span class="empty-icon" aria-hidden="true">⌕</span><h3>No cards match these filters</h3><p>Try another sprint, agent, or search term.</p><button id="clear-empty-filters" class="button button-secondary" type="button">Clear filters</button></div>
+            </section>
+
+            <section id="view-gates" class="view" aria-labelledby="gates-title" hidden><div class="section-heading"><div><div class="eyebrow muted">PROOF BEFORE PROGRESS</div><h2 id="gates-title">Sprint quality gates</h2></div><p class="section-note">A gate passes only with recorded evidence.</p></div><div id="gate-list" class="gate-grid"></div></section>
+
+            <section id="view-register" class="view" aria-labelledby="register-title" hidden><div class="section-heading"><div><div class="eyebrow muted">MAKE UNCERTAINTY VISIBLE</div><h2 id="register-title">Bugs &amp; architectural risks</h2></div><p class="section-note">Observed defects and unproved assumptions stay separate.</p></div><div class="register-layout"><section aria-labelledby="bugs-title"><div class="register-title"><h3 id="bugs-title">Observed bugs</h3><span id="bug-count" class="count-pill">0</span></div><div id="bug-list" class="register-list"></div></section><section aria-labelledby="risks-title"><div class="register-title"><h3 id="risks-title">Architectural risks</h3><span id="risk-count" class="count-pill">0</span></div><div id="risk-list" class="register-list"></div></section></div></section>
+            <footer class="page-footer"><div><span>Canonical source: <code>delivery/board.json</code></span><p id="snapshot-attribution"></p><p id="refresh-policy"></p></div><span>Implementation progress ≠ release readiness.</span></footer>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="drawer"><div class="drawer-top"><span id="detail-eyebrow" class="eyebrow muted"></span><button id="close-detail" class="icon-button" type="button" aria-label="Close details">×</button></div><div id="detail-content" class="drawer-content"></div></div></dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

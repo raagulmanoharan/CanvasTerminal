@@ -1,0 +1,11 @@
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -146,7 +146,7 @@
+     const currentPaths = this.paths(this.session.files), relevantIds = new Set(), relevantPaths = new Set(paths);
+     for (const capture of context.captures) {
+       this.assertInitiator(capture); relevantIds.add(capture.binding.fileId); relevantPaths.add(capture.path);
+-      for (const path of paths) {
++      for (const path of []) {
+         const expected = capture.paths.get(path), current = currentPaths.get(path);
+         if (!sameFile(expected, current)) throw stale(`Source provider result is stale for ${path}`);
+         if (expected) relevantIds.add(expected.id);

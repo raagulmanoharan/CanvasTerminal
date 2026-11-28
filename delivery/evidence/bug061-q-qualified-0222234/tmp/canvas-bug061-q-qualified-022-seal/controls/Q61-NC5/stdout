@@ -1,0 +1,26 @@
+✖ Q61-D11 actual ResourceEdit conversion rejects stale peer state before structural context checks (14.974216ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.963647
+
+✖ failing tests:
+
+test at q-helper-probe.test.mjs:95:3
+✖ Q61-D11 actual ResourceEdit conversion rejects stale peer state before structural context checks (14.974216ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).
+      at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/candidate/q-helper-probe.test.mjs:195:3
+      at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC5/candidate/q-helper-probe.test.mjs:97:11)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function: isStale],
+    operator: 'rejects',
+    diff: 'simple'
+  }

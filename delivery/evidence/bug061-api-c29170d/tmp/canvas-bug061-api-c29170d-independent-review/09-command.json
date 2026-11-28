@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,tarfile,json,hashlib;root=pathlib.Path(\"/tmp/canvas-bug061-api-c29170d-independent-review\");target=root/\"source\";target.mkdir();archive=root/\"api-source.tar\"; shared=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules\")\nwith tarfile.open(archive) as t:t.extractall(target,filter=\"data\")\nmods=target/\"node_modules\";mods.mkdir()\nfor p in shared.iterdir():\n if p.name==\"@canvas\":continue\n (mods/p.name).symlink_to(p,target_is_directory=p.is_dir())\ncanvas=mods/\"@canvas\";canvas.mkdir()\nfor name in [\"source-runtime\",\"contracts\",\"theia-source\"]:(canvas/name).symlink_to(target/\"packages\"/name,target_is_directory=True)\nrows=[]\nfor name in [\"@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js\",\"@theia/monaco-editor-core/package.json\",\"yjs/package.json\",\"lib0/package.json\"]:\n p=shared/name;b=p.read_bytes();rows.append({\"path\":str(p),\"resolved\":str(p.resolve()),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()})\nfor p in sorted((target/\"packages\").rglob(\"*\")):\n if p.is_file():rows.append({\"path\":str(p.relative_to(target)),\"bytes\":p.stat().st_size,\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()})\no={\"candidate\":\"c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc\",\"archiveSha256\":hashlib.sha256(archive.read_bytes()).hexdigest(),\"privateTree\":str(target),\"dependencyPolicy\":\"Private top-level symlinks only; private exact Git @canvas sources; shared installed dependencies read only; no install or patch command\",\"fileCount\":len(rows),\"files\":rows};(root/\"private-setup.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps({k:v for k,v in o.items() if k!=\"files\"},indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:24:20.261827+00:00",
+  "completed_at": "2026-11-28T03:24:20.324695+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "09-stdout.txt",
+  "stderr_file": "09-stderr.txt"
+}

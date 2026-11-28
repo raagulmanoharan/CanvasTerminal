@@ -1,0 +1,14 @@
+commit 20b45a77ee2f16fa66be3f7ef7a659841144e4a2
+Author:     Raagul Manoharan <raagulmanoharan@gmail.com>
+AuthorDate: Sat Nov 28 03:24:50 2026 +0000
+Commit:     Raagul Manoharan <raagulmanoharan@gmail.com>
+CommitDate: Sat Nov 28 03:24:50 2026 +0000
+
+    fix(theia): guard native rename and code-action edits
+
+ packages/theia-source/patches/NOTICE.md            |   2 +
+ packages/theia-source/patches/generate.mjs         |  35 +++++
+ packages/theia-source/patches/manifest.json        |  59 ++++++++
+ packages/theia-source/src/browser/bulk.js          |   3 +-
+ .../test/native-provider-edits.test.mjs            | 168 +++++++++++++++++++++
+ 5 files changed, 265 insertions(+), 2 deletions(-)

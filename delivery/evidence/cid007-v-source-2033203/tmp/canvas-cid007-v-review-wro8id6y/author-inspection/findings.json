@@ -1,0 +1,34 @@
+[
+  {
+    "id": "V-CID007-01",
+    "severity": "S2",
+    "authorCommit": "2b493632ef1199867f580d260f23a9042483699a",
+    "path": ".github/workflows/delivery-pages.yml",
+    "decision": "request_changes",
+    "observations": [
+      "workflow_dispatch has no main ref guard and can deploy a selected work branch",
+      "global pages:write and id-token:write are inherited by build steps executing npm and browser tooling"
+    ],
+    "requiredChange": "Enforce main ref before build/deploy and scope Pages/OIDC permissions to deploy job.",
+    "parentTracking": "BUG-062"
+  },
+  {
+    "id": "V-CID007-02",
+    "severity": "behavior regression",
+    "authorCommit": "2b493632ef1199867f580d260f23a9042483699a",
+    "path": "apps/delivery/app.js",
+    "decision": "request_changes",
+    "observation": "Both local and static loading unconditionally hash using crypto.subtle; supported explicit nonloopback HTTP host mode lacks SubtleCrypto and therefore fails loading before state assignment. This is a source/API-boundary finding, not an observed browser run.",
+    "requiredChange": "Preserve local no-attribution load without SubtleCrypto; retain strict byte-bound hashes for static attribution."
+  },
+  {
+    "id": "V-CID007-03",
+    "severity": "attribution integrity boundary",
+    "authorCommit": "13658c0b133bb56b38b189511486733165b5b003",
+    "inheritedFrom": "2b493632ef1199867f580d260f23a9042483699a",
+    "path": "apps/delivery/app.js",
+    "decision": "request_changes",
+    "observation": "Configured static attributionUrl with HTTP 200 empty snapshot body causes snapshotSource truthiness to select null, bypassing validateSnapshot and accepting state as local canonical file without verified source commit. Source review finding; V did not start a browser/server.",
+    "requiredChange": "Select mandatory snapshot parsing/validation by configured attributionUrl, not response body truthiness; reject empty attribution before state assignment and preserve last loaded snapshot. Add focused static negative control."
+  }
+]

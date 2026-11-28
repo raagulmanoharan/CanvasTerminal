@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "bash",
+    "-c",
+    "sed -n '80,178p' scripts/lib/delivery-policy.mjs && cat apps/delivery/README.md"
+  ],
+  "cwd": "/tmp/canvas-cid007-v-review-wro8id6y/author-F/source",
+  "exitCode": 1,
+  "signal": null,
+  "truncated": false,
+  "stderr": "cat: apps/delivery/README.md: No such file or directory\n",
+  "classification": "Reviewer path error: reading W README from F snapshot directory, after a successful policy source read. Correct W snapshot path subsequently read successfully. No candidate code executed or mutated."
+}

@@ -1,0 +1,19 @@
+--- production022/source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js
++++ intentional-control/source/node_modules/@theia/monaco-editor-core/esm/vs/editor/contrib/rename/browser/rename.js
+@@ -98,7 +98,7 @@
+             };
+         }
+         const sourceAdapter = this.model.canvasSourceAdapter;
+-        const sourceCapture = sourceAdapter ? await sourceAdapter.beginWorkspaceEdit() : undefined;
++        let sourceCapture;
+         if (sourceAdapter && token.isCancellationRequested) throw new CancellationError();
+         const result = await provider.provideRenameEdits(this.model, this.position, newName, token);
+         if (!result) {
+@@ -107,6 +107,7 @@
+         else if (result.rejectReason) {
+             return this._provideRenameEdits(newName, i + 1, rejects.concat(result.rejectReason), token);
+         }
++        if (sourceAdapter) sourceCapture = await sourceAdapter.beginWorkspaceEdit();
+         return sourceAdapter ? sourceAdapter.guardWorkspaceEdit(sourceCapture, result) : result;
+     }
+ }

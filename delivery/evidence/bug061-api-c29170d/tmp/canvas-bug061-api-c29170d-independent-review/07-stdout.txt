@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/workspace/canvas-ide-theia-collaboration/node_modules",
+    "exists": false,
+    "symlink": false,
+    "resolved": "/workspace/canvas-ide-theia-collaboration/node_modules"
+  },
+  {
+    "path": "/workspace/canvas-ide-theia-collaboration/packages/theia-source/node_modules",
+    "exists": true,
+    "symlink": true,
+    "resolved": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules"
+  },
+  {
+    "path": "/workspace/canvas-ide-theia-collaboration/packages/source-runtime/node_modules",
+    "exists": false,
+    "symlink": false,
+    "resolved": "/workspace/canvas-ide-theia-collaboration/packages/source-runtime/node_modules"
+  },
+  {
+    "path": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules",
+    "exists": true,
+    "symlink": false,
+    "resolved": "/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules"
+  }
+]
+{
+  "name": "@canvas/theia-source",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Bounded source-v2 adapter for the existing Theia harness",
+  "theiaExtensions": [{ "frontend": "src/browser/frontend-module.js", "backend": "src/node/backend-module.js" }],
+  "exports": { "./*": "./*" },
+  "peerDependencies": {
+    "@canvas/source-runtime": "0.1.0",
+    "@theia/core": "1.77.0",
+    "@theia/editor": "1.77.0",
+    "@theia/filesystem": "1.77.0",
+    "@theia/monaco": "1.77.0",
+    "@theia/monaco-editor-core": "1.108.201",
+    "@theia/plugin-ext": "1.77.0",
+    "yjs": "13.6.33"
+  },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
+
+{
+  "name": "@canvas/source-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "peerDependencies": { "@canvas/contracts": "0.1.0", "yjs": "13.6.33" },
+  "devDependencies": { "@canvas/contracts": "file:../contracts", "yjs": "13.6.33" },
+  "engines": { "node": ">=24 <25" }
+}
+

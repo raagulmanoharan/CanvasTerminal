@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json; q=pathlib.Path(\"/tmp/canvas-bug061-q-probes-022-v2\");i=json.loads((q/\"inputs.json\").read_text());n=json.loads((q/\"negative-controls.json\").read_text());p=json.loads((q/\"preparation.json\").read_text());print(json.dumps({\"inputKeys\":list(i),\"sourceCommit\":i[\"sourceCommit\"],\"gitFiles\":len(i[\"gitFiles\"]),\"extraction\":i.get(\"extraction\"),\"extractions\":i.get(\"extractions\"),\"nativeSummary\":i.get(\"native\"),\"negativeControls\":n,\"preparation\":p},indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:53:26.884524+00:00",
+  "completed_at": "2026-11-28T03:53:26.914270+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "05-stdout.txt",
+  "stderr_file": "05-stderr.txt"
+}

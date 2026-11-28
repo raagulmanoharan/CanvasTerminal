@@ -1,0 +1,172 @@
+diff --git a/packages/theia-source/src/browser/bulk.js b/packages/theia-source/src/browser/bulk.js
+index daff887..8e49e6c 100644
+--- a/packages/theia-source/src/browser/bulk.js
++++ b/packages/theia-source/src/browser/bulk.js
+@@ -1,11 +1,13 @@
+ import { URI } from '@theia/monaco-editor-core/esm/vs/base/common/uri.js';
+ import { cloneSourceDoc, getFileText, importUtf8, renderText, validateLogicalText, SourceProtocolError } from '@canvas/source-runtime';
+-import { ResourceEdit, ResourceTextEdit, ResourceFileEdit } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js';
++import { ResourceTextEdit, ResourceFileEdit } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js';
+ import { canonicalPath, logicalChanges } from '../common/positions.js';
++import { SourceProviderEdits } from './provider-edits.js';
+ 
+ const unsupported = message => new SourceProtocolError(message, 'unsupported_writer');
+ export class SourceBulkAdapter {
+-  constructor(session) { this.session = session; session.bulkAdapter = this; }
++  constructor(session) { this.session = session; this.providerEdits = new SourceProviderEdits(session); session.bulkAdapter = this; }
++  convert(input) { return this.providerEdits.convert(input); }
+   resources(edit) { return [edit.resource, edit.oldResource, edit.newResource].filter(Boolean); }
+   containsCanonical(edits) { return this.session.enabled && edits.some(edit => this.resources(edit).some(uri => canonicalPath(uri) !== undefined)); }
+   async textEdits(fileId, edits, expectedVersion) {
+@@ -14,10 +16,10 @@ export class SourceBulkAdapter {
+     return this.apply(edits.map(edit => new ResourceTextEdit(uri, edit)), {}, new Map([[fileId, expectedVersion]]));
+   }
+   async apply(input, options = {}, expectedVersions, partialStep = false) {
+-    const edits = Array.isArray(input) ? input : ResourceEdit.convert(input);
++    const edits = this.convert(input);
+     if (this.session.isVariant('partial-bulk') && !partialStep && edits.length > 1) {
+       // Deliberately wrong: committed prefixes survive a later validation failure.
+-      let result; for (const edit of edits) result = await this.apply([edit], options, expectedVersions, true);
++      let result; for (const edit of edits) result = await this.apply(this.providerEdits.transfer(edits, [edit]), options, expectedVersions, true);
+       return result;
+     }
+     if (options.showPreview || edits.some(edit => edit.metadata?.needsConfirmation)) throw unsupported('Source preview/confirmation edits are unsupported');
+@@ -25,6 +27,16 @@ export class SourceBulkAdapter {
+     if (edits.some(edit => !this.resources(edit).length || this.resources(edit).some(uri => canonicalPath(uri) === undefined || canonicalPath(uri) === ''))) throw unsupported('Mixed source/resource batches are unsupported');
+     this.session.assertWritable();
+     await this.session.flush();
++    const assertFresh = () => {
++      // Native missing-context enforcement is enabled with the native harness hooks.
++      this.providerEdits.assertFresh(edits, edits);
++      for (const [id, version] of expectedVersions ?? []) if (this.session.files.get(id)?.version !== version) throw new SourceProtocolError('WorkspaceEdit source version is stale', 'stale_source');
++      for (const edit of edits) if (ResourceTextEdit.is(edit) && edit.versionId !== undefined) {
++        const binding = this.session.bindingForUri(edit.resource);
++        if (!binding || binding.model.textEditorModel.getVersionId() !== edit.versionId) throw new SourceProtocolError('WorkspaceEdit model version is stale', 'stale_source');
++      }
++    };
++    assertFresh();
+     const initial = new Map(this.session.files);
+     const paths = new Map([...initial.values()].map(file => [file.path, { ...file, original: true }]));
+     const candidate = cloneSourceDoc(this.session.doc);
+@@ -70,6 +82,7 @@ export class SourceBulkAdapter {
+           } else if (newPath) {
+             if (paths.has(newPath)) throw new SourceProtocolError('Source create path conflicts', 'path_conflict');
+             const provided = edit.options?.contents ? await edit.options.contents : new Uint8Array();
++            assertFresh();
+             const contents = provided instanceof Uint8Array ? provided : provided?.buffer instanceof Uint8Array ? provided.buffer : undefined;
+             if (!contents) throw unsupported('Streaming source create content is unsupported');
+             const format = importUtf8(contents);
+@@ -96,6 +109,7 @@ export class SourceBulkAdapter {
+       for (const file of paths.values()) {
+         if (creates.has(file.id)) {
+           const format = { eol: file.finalEol ?? file.eol, utf8Bom: file.utf8Bom };
++          assertFresh();
+           const blob = await this.session.upload(renderText(file.text, format));
+           operations.push({ kind: 'create', fileId: file.id, path: file.path, blob, encoding: 'utf8', eol: format.eol, executable: false });
+         } else if (file.finalEol) {
+@@ -107,11 +121,13 @@ export class SourceBulkAdapter {
+       if (edited.size && stagedUpdate) operations.unshift({ kind: 'edit', fileIds: [...edited], update: stagedUpdate });
+       if (!operations.length) return { isApplied: true, ariaSummary: 'No source changes' };
+       if (operations.length === 1 && operations[0].kind === 'set_eol') {
+-        await this.session.history(operations[0].fileId).changeEol(operations[0].eol);
++        const guarded = this.providerEdits.context(edits) || expectedVersions || edits.some(edit => edit.versionId !== undefined);
++        await this.session.history(operations[0].fileId).changeEol(operations[0].eol, guarded ? assertFresh : undefined);
+         return { isApplied: true, ariaSummary: 'Committed source EOL conversion' };
+       }
+       if (operations.some(operation => operation.kind === 'set_eol')) throw unsupported('Combined text/structural and EOL edits require separate explicit intents');
+-      const preconditions = [...affected].filter(id => initial.has(id)).map(id => ({ fileId: id, expectedVersion: expectedVersions?.get(id) ?? initial.get(id).version }));
++      assertFresh();
++      const preconditions = [...affected].filter(id => initial.has(id)).map(id => ({ fileId: id, expectedVersion: expectedVersions?.get(id) ?? this.providerEdits.expectedVersion(edits, id) ?? initial.get(id).version }));
+       await this.session.semantic(operations, preconditions, [...affected]);
+       return { isApplied: true, ariaSummary: `Committed ${affected.size} source files atomically` };
+     } finally { candidate.off('update', capture); candidate.destroy(); }
+diff --git a/packages/theia-source/src/browser/frontend-module.js b/packages/theia-source/src/browser/frontend-module.js
+index 96b94f0..8c4efc6 100644
+--- a/packages/theia-source/src/browser/frontend-module.js
++++ b/packages/theia-source/src/browser/frontend-module.js
+@@ -17,7 +17,7 @@ import { FileService } from '@theia/filesystem/lib/browser/file-service';
+ import { FileSystemFrontendContribution } from '@theia/filesystem/lib/browser/filesystem-frontend-contribution';
+ import { UndoCommand, RedoCommand } from '@theia/monaco-editor-core/esm/vs/editor/browser/editorExtensions.js';
+ import { ICodeEditorService } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/codeEditorService.js';
+-import { ResourceEdit, ResourceTextEdit } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js';
++import { ResourceTextEdit } from '@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js';
+ import { SourceProtocolError } from '@canvas/source-runtime';
+ import { SourcePublication, PUBLICATION } from './publication.js';
+ import { SourceWorkspaceSession } from './session.js';
+@@ -68,7 +68,7 @@ class SourceWorkspace extends MonacoWorkspace {
+ }
+ class SourceBulkEditService extends MonacoBulkEditService {
+   apply(input, options) {
+-    const edits = Array.isArray(input) ? input : ResourceEdit.convert(input);
++    const edits = this.sourceSession.bulkAdapter.convert(input);
+     const session = this.sourceSession, adapter = session.bulkAdapter;
+     if (!adapter.containsCanonical(edits)) return super.apply(input, options);
+     const controls = session.proofControls, kind = 'workspace-edit-admission';
+diff --git a/packages/theia-source/src/browser/history.js b/packages/theia-source/src/browser/history.js
+index 0591ad9..64e3fc1 100644
+--- a/packages/theia-source/src/browser/history.js
++++ b/packages/theia-source/src/browser/history.js
+@@ -18,24 +18,29 @@ export class FileHistory {
+   observeCommit(receipt, before, after) {
+     if (before?.eolRevision !== after?.eolRevision && after && !this.owned.has(receipt.operationId)) this.lineage = after.eolRevision;
+   }
+-  async changeEol(eol) {
++  async changeEol(eol, checkFreshness) {
+     if (this.busy) throw new SourceProtocolError('An undo/format action is pending', 'unsupported_writer');
+     this.busy = true; this.manager.stopCapturing();
+     try {
+       await this.session.flush();
++      checkFreshness?.();
+       const file = this.session.files.get(this.fileId);
+       this.session.assertWritable(this.fileId);
+       const entry = { kind: 'eol', before: file.eol, after: eol, beforeLineage: this.lineage, guard: file.eolRevision, pending: true };
+-      this.undo.push(entry); this.redo = [];
++      let installed = false;
++      const installHistory = () => { this.undo.push(entry); this.redo = []; installed = true; };
++      if (!checkFreshness) installHistory();
+       try {
+-        const receipt = await this.session.setEol(this.fileId, eol, file.eolRevision, id => this.owned.add(id));
++        const beforeEnqueue = checkFreshness ? () => { checkFreshness(); installHistory(); } : undefined;
++        const receipt = await this.session.setEol(this.fileId, eol, file.eolRevision, id => this.owned.add(id), beforeEnqueue);
+         await this.session.proofControls?.reached('eol-receipt', { fileId: this.fileId, action: 'change', receipt });
+         entry.afterLineage = receipt.revision.id; entry.guard = receipt.revision.id; entry.pending = false;
+         // Replay may have installed a later peer EOL before this await resumes.
+         if (this.session.files.get(this.fileId)?.eolRevision === receipt.revision.id) this.lineage = entry.afterLineage;
+       } catch (error) {
+         // Never represent a rejected intent as an undoable successful conversion.
+-        entry.kind = 'barrier'; entry.reason = 'Rejected EOL intent retained; review source before continuing'; throw error;
++        if (installed) { entry.kind = 'barrier'; entry.reason = 'Rejected EOL intent retained; review source before continuing'; }
++        throw error;
+       }
+     } finally { this.busy = false; }
+   }
+diff --git a/packages/theia-source/src/browser/model.js b/packages/theia-source/src/browser/model.js
+index d29831c..8981c85 100644
+--- a/packages/theia-source/src/browser/model.js
++++ b/packages/theia-source/src/browser/model.js
+@@ -95,6 +95,9 @@ export class SourceBinding {
+       reportFormat: error => this.report(error),
+       beforeWidgetInit: () => this.beforeWidgetInit(),
+       applyFormat: (edits, token) => this.applyFormat(edits, token),
++      beginWorkspaceEdit: () => session.bulkAdapter.providerEdits.begin(this),
++      guardWorkspaceEdit: (capture, result) => session.bulkAdapter.providerEdits.wrapWorkspaceEdit(capture, result),
++      guardCodeAction: (item, capture) => session.bulkAdapter.providerEdits.bindCodeAction(item, capture),
+     };
+     const file = session.files.get(this.fileId);
+     this.applying = true;
+diff --git a/packages/theia-source/src/browser/session.js b/packages/theia-source/src/browser/session.js
+index 8b73c4c..3fba59a 100644
+--- a/packages/theia-source/src/browser/session.js
++++ b/packages/theia-source/src/browser/session.js
+@@ -355,9 +355,10 @@ export class SourceWorkspaceSession {
+     await this.reconcile(); await this.publication.settled();
+     return receipt;
+   }
+-  async setEol(fileId, eol, guard, ownedIdCallback) {
++  async setEol(fileId, eol, guard, ownedIdCallback, beforeEnqueue) {
+     this.assertWritable(fileId); await this.flush();
+     const file = this.files.get(fileId);
++    beforeEnqueue?.();
+     const record = this.enqueue([{ kind: 'set_eol', fileId, expectedVersion: file.version, expectedEolRevision: guard ?? file.eolRevision, eol }]);
+     ownedIdCallback?.(record.request.operationId);
+     const receipt = await record.promise; await this.reconcile(); return receipt;

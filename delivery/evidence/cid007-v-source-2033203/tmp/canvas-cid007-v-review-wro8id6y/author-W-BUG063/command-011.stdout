@@ -1,0 +1,140 @@
+diff --git a/apps/delivery/README.md b/apps/delivery/README.md
+index 1cf7ffd..3d0c023 100644
+--- a/apps/delivery/README.md
++++ b/apps/delivery/README.md
+@@ -41,6 +41,8 @@ The server exposes only `GET`/`HEAD` for a fixed static asset allowlist, `/api/b
+ 
+ The page checks for a saved record every 60 seconds while visible and while no detail dialog is open. Manual Refresh remains available. Unchanged board and module bytes preserve the existing card DOM; failed refreshes retain the last loaded record and show the error. Revision and SHA-256 identify the loaded board, rather than the time a request happened.
+ 
++On plain HTTP at a non-localhost address, browsers can withhold SubtleCrypto. Local mode still reads and refreshes the record, labels the cryptographic hash unavailable and does not invent commit attribution. Published snapshot mode requires SHA-256 and a secure browser context (HTTPS or a loopback preview); it refuses to show an unverified attributed snapshot.
++
+ ## Static snapshot for GitHub Pages
+ 
+ ```sh
+diff --git a/apps/delivery/app.js b/apps/delivery/app.js
+index dc82c76..d08b940 100644
+--- a/apps/delivery/app.js
++++ b/apps/delivery/app.js
+@@ -81,7 +81,9 @@ async function loadBoard() {
+     const [boardSource, modulesSource, snapshotSource] = await Promise.all([read(boardUrl, "board"), read(modulesUrl, "modules"), attributionUrl ? read(attributionUrl, "snapshot") : null]);
+     const board = validateBoard(JSON.parse(boardSource));
+     const modules = validateModuleMap(board, JSON.parse(modulesSource));
+-    const [boardSha256, modulesSha256] = await Promise.all([sha256(boardSource), sha256(modulesSource)]);
++    const canHash = typeof globalThis.crypto?.subtle?.digest === "function";
++    if (attributionUrl && !canHash) throw new Error("Published snapshot verification needs SHA-256 in a secure browser context (HTTPS or a loopback preview).");
++    const [boardSha256, modulesSha256] = canHash ? await Promise.all([sha256(boardSource), sha256(modulesSource)]) : [null, null];
+     const snapshot = snapshotSource ? validateSnapshot(JSON.parse(snapshotSource), board, boardSha256, modulesSha256) : null;
+     if (boardSource !== state.boardSource || modulesSource !== state.modulesSource) {
+       Object.assign(state, { board, modules, boardSource, modulesSource });
+@@ -111,8 +113,8 @@ async function loadBoard() {
+ 
+ function renderAttribution(board, hash, snapshot) {
+   const attribution = $("snapshot-attribution");
+-  attribution.replaceChildren(document.createTextNode(`Saved board revision ${board.revision} · SHA-256 ${hash.slice(0, 12)} · `));
+-  attribution.title = `Board SHA-256: ${hash}`;
++  attribution.replaceChildren(document.createTextNode(`Saved board revision ${board.revision} · ${hash ? `SHA-256 ${hash.slice(0, 12)}` : "SHA-256 unavailable in this browser context"} · `));
++  attribution.title = hash ? `Board SHA-256: ${hash}` : "This local record has no cryptographic hash attribution in this browser context.";
+   if (snapshot) {
+     const link = node("a", null, `source commit ${snapshot.sourceCommit.slice(0, 12)}`);
+     link.href = `https://github.com/${snapshot.repository}/commit/${snapshot.sourceCommit}`;
+diff --git a/apps/delivery/browser-check.mjs b/apps/delivery/browser-check.mjs
+index 7e1351f..19120cf 100644
+--- a/apps/delivery/browser-check.mjs
++++ b/apps/delivery/browser-check.mjs
+@@ -28,8 +28,8 @@ let activeServer;
+   const base = `http://127.0.0.1:${server.address().port}`;
+   const source = await (await fetch(base + '/api/board')).text();
+   const data = JSON.parse(source);
+-  const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot; explicit mock cases for outages, empty/populated bug registers, and untrusted text. No IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
+-  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
++  const report = { sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(), sourceUncommitted: Boolean(execFileSync('git', ['status', '--porcelain', '--', 'apps/delivery', 'scripts/serve-delivery.mjs'], { cwd: root, encoding: 'utf8' }).trim()), boundary: 'Delivery dashboard only; real local HTTP + Chromium, canonical board snapshot. Includes actual insecure HTTP origin tracker.test mapped to loopback; explicit mock cases for outages, empty/populated bug registers, sprint value reviews and untrusted text. No TLS, remote hosting or IDE/runtime/provider gates evaluated.', boardSha256: createHash('sha256').update(source).digest('hex'), checks: [], pageErrors: [] };
++  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined), headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--no-proxy-server', '--host-resolver-rules=MAP tracker.test 127.0.0.1'] });
+   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+   const page = await context.newPage();
+   page.on('pageerror', error => report.pageErrors.push(error.message));
+@@ -220,6 +220,34 @@ let activeServer;
+     check('320px viewport has no page overflow; kanban scroll and details remain available');
+     await mobile.close();
+ 
++    const insecureContext = await browser.newContext();
++    const insecurePage = await insecureContext.newPage();
++    insecurePage.on('pageerror', error => report.pageErrors.push(error.message));
++    await insecurePage.goto(base.replace('127.0.0.1', 'tracker.test'), { waitUntil: 'networkidle' });
++    await insecurePage.locator('#loaded-content').waitFor({ state: 'visible' });
++    const insecureEnvironment = await insecurePage.evaluate(() => ({ secureContext: isSecureContext, subtleAvailable: typeof globalThis.crypto?.subtle?.digest === 'function' }));
++    assert.deepEqual(insecureEnvironment, { secureContext: false, subtleAvailable: false });
++    assert.equal(await insecurePage.locator('.delivery-card').count(), data.cards.length);
++    assert.ok((await insecurePage.locator('#snapshot-attribution').innerText()).includes('SHA-256 unavailable in this browser context'));
++    assert.ok((await insecurePage.locator('#snapshot-attribution').innerText()).includes('local canonical file'));
++    assert.equal(await insecurePage.locator('#snapshot-attribution a').count(), 0);
++    await insecurePage.evaluate(() => { window.__originalLocalCard = document.querySelector('.delivery-card'); });
++    await insecurePage.click('#refresh');
++    await insecurePage.locator('#refresh:not([disabled])').waitFor();
++    assert.equal(await insecurePage.evaluate(() => window.__originalLocalCard === document.querySelector('.delivery-card')), true);
++    await insecurePage.route('**/api/board', route => route.fulfill({ status: 503, body: 'Explicit insecure-origin outage fixture' }));
++    await insecurePage.click('#refresh');
++    await insecurePage.locator('#load-error').waitFor({ state: 'visible' });
++    assert.ok((await insecurePage.locator('#load-error').innerText()).includes('last loaded record remains visible'));
++    assert.equal(await insecurePage.locator('.delivery-card').count(), data.cards.length);
++    await insecurePage.unroute('**/api/board');
++    await insecurePage.click('#refresh');
++    await insecurePage.locator('#refresh:not([disabled])').waitFor();
++    assert.equal(await insecurePage.locator('#load-error').isVisible(), false);
++    report.insecureHttp = { ...insecureEnvironment, transport: 'tracker.test HTTP mapped to loopback; real insecure browser context' };
++    await insecureContext.close();
++    check('BUG-063 actual non-localhost HTTP loads without SubtleCrypto and preserves refresh/error semantics');
++
+     assert.equal(report.pageErrors.length, 0, report.pageErrors.join('\n'));
+     check('No uncaught browser application errors');
+     report.result = 'passed';
+diff --git a/apps/delivery/static-browser-check.mjs b/apps/delivery/static-browser-check.mjs
+index 5fb4f0e..1dcfb1b 100644
+--- a/apps/delivery/static-browser-check.mjs
++++ b/apps/delivery/static-browser-check.mjs
+@@ -41,10 +41,10 @@ async function main() {
+     sourceUncommitted: snapshot.sourceDirty,
+     boardRevision: data.revision, boardSha256: snapshot.boardSha256, modulesSha256: snapshot.modulesSha256,
+     playwrightVersion: require("playwright/package.json").version,
+-    boundary: "Delivery tracker only. Actual allowlisted static build, nested /CanvasTerminal/ HTTP server and Chromium; actual canonical board/module snapshot. Explicit fixtures: virtual refresh clock, document visibility override, HTTP outage, attribution mismatch, and a subsequent published snapshot. No GitHub Pages deployment, GitHub CI run or IDE/runtime/provider/recovery gate is established.",
++    boundary: "Delivery tracker only. Actual allowlisted static build, nested /CanvasTerminal/ HTTP server and Chromium; actual canonical board/module snapshot. Actual insecure tracker.test HTTP origin is mapped to loopback for the SHA-256 refusal control. Explicit fixtures: virtual refresh clock, document visibility override, HTTP outage, attribution mismatch, and a subsequent published snapshot. No TLS, GitHub Pages deployment, GitHub CI run or IDE/runtime/provider/recovery gate is established.",
+     checks: [], pageErrors: [],
+   };
+-  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined), headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
++  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined), headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage", "--no-proxy-server", "--host-resolver-rules=MAP tracker.test 127.0.0.1"] });
+   report.chromiumVersion = browser.version();
+   const check = (name) => { report.checks.push({ name, result: "passed" }); console.log("PASS " + name); };
+   try {
+@@ -163,6 +163,19 @@ async function main() {
+     await mobilePage.screenshot({ path: join(directory, "nested-modules-mobile-320.png"), fullPage: true });
+     await mobile.close();
+     check("320px nested static tracker retains scoped scrolling and accessible module navigation");
++    const insecureContext = await browser.newContext();
++    const insecurePage = await insecureContext.newPage();
++    insecurePage.on("pageerror", (error) => report.pageErrors.push(error.message));
++    await insecurePage.goto(base.replace("127.0.0.1", "tracker.test") + mount, { waitUntil: "networkidle" });
++    await insecurePage.locator("#load-error").waitFor({ state: "visible" });
++    const insecureEnvironment = await insecurePage.evaluate(() => ({ secureContext: isSecureContext, subtleAvailable: typeof globalThis.crypto?.subtle?.digest === "function" }));
++    assert.deepEqual(insecureEnvironment, { secureContext: false, subtleAvailable: false });
++    assert.equal(await insecurePage.locator("#loaded-content").isVisible(), false);
++    assert.ok((await insecurePage.locator("#load-error").innerText()).includes("Published snapshot verification needs SHA-256"));
++    assert.equal(await insecurePage.locator("#snapshot-attribution a").count(), 0);
++    report.insecureHttp = { ...insecureEnvironment, transport: "tracker.test HTTP mapped to loopback; real insecure browser context", result: "Published snapshot refused without SHA-256" };
++    await insecureContext.close();
++    check("BUG-063 static snapshot still refuses actual insecure HTTP without SHA-256 verification");
+     assert.deepEqual(report.pageErrors, []);
+     check("No uncaught browser application errors");
+     report.result = "passed";
+diff --git a/docs/delivery-tracker-publication.md b/docs/delivery-tracker-publication.md
+index ca476f7..143894e 100644
+--- a/docs/delivery-tracker-publication.md
++++ b/docs/delivery-tracker-publication.md
+@@ -44,3 +44,9 @@ No native Theia/Monaco source behavior, runtime images, provider fixtures or app
+ Independent V review requested changes to frozen `2b493632ef1199867f580d260f23a9042483699a`: an operator could choose a non-main branch for `workflow_dispatch`, and top-level Pages/OIDC write permissions were inherited by dependency/build/browser steps. This is an S2 static configuration defect; no remote workflow or deployment failure was observed.
+ 
+ The successor constrains both build and deploy jobs to `github.ref == 'refs/heads/main'`. Global permissions are `contents: read`; build has only `contents: read` and `pages: read` for read-only Pages configuration, while Pages/OIDC writes are explicit only on deploy. The focused workflow test rejects the original inherited-write/manual-dispatch configuration and checks the successor's branch, permission and artifact boundaries. No tracker application or browser behavior changes in this correction, and the original V request-changes finding remains preserved.
++
++## BUG-063 local HTTP review correction
++
++Independent V also found that unconditional SubtleCrypto hashing in `2b49363` prevents the previously supported local dashboard from loading on a non-localhost HTTP origin. W reproduced the original failure on clean `eab7ab0c2cd98b38e59099d929a1628cb8b1e05a` in actual Chromium at `http://tracker.test:<port>/`, using Chromium's hostname resolver to reach the loopback server. The actual origin had `isSecureContext: false` and no `crypto.subtle`; the board stayed hidden with `Cannot read properties of undefined (reading 'digest')`. This is a local dashboard regression, not a TLS, hosted-site or product-runtime result. The original report is retained at `/tmp/canvas-bug063-before-eab7ab0/report.json`.
++
++The separate successor lets local no-attribution mode load without SubtleCrypto and explicitly labels the hash unavailable. It compares the loaded source bytes for unchanged rendering, preserving manual refresh and failure/recovery behavior. Published snapshot mode still requires SHA-256 before accepting board/module hashes or source commit attribution; it reports a clear secure-context requirement rather than displaying unverified progress. Both browser suites use the real insecure HTTP origin to verify this distinction: local mode loads, refreshes, preserves DOM and retains the previous record on a controlled outage, while the static snapshot refuses to load. The existing static hash mismatch, next-deployment and automatic-refresh controls remain unchanged. There is no fake TLS or missing-API property override in these controls.

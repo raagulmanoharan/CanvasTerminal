@@ -1,0 +1,18 @@
+ .github/workflows/delivery-pages.yml   |  45 ++++++++
+ apps/delivery/README.md                |  31 +++++-
+ apps/delivery/app.js                   | 128 +++++++++++++++++++++--
+ apps/delivery/browser-check.mjs        |  26 +++++
+ apps/delivery/index.html               |  15 ++-
+ apps/delivery/modules.js               |  48 +++++++++
+ apps/delivery/server.test.mjs          |  39 +++++--
+ apps/delivery/static-browser-check.mjs | 182 +++++++++++++++++++++++++++++++++
+ apps/delivery/styles.css               |  76 ++++++++++++++
+ delivery/modules.json                  |  60 +++++++++++
+ docs/PROGRESS.md                       |  56 ++++++++++
+ docs/delivery-tracker-publication.md   |  40 ++++++++
+ package.json                           |   2 +
+ scripts/build-delivery-site.mjs        |  53 ++++++++++
+ scripts/progress.mjs                   |  53 ++++++++++
+ scripts/serve-delivery.mjs             |  11 +-
+ tests/delivery-publication.test.mjs    | 123 ++++++++++++++++++++++
+ 17 files changed, 960 insertions(+), 28 deletions(-)

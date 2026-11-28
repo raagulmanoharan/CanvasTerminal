@@ -1,0 +1,40 @@
+✖ guarded EOL nested-flush staleness preserves undo and redo (7.263144ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.315759
+
+✖ failing tests:
+
+test at ../../tmp/canvas-bug061-builder-mutants/eager-eol-history/source/test/provider-edits.test.mjs:215:1
+✖ guarded EOL nested-flush staleness preserves undo and redo (7.263144ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     after: 'crlf',
+  +     before: 'lf',
+  +     beforeLineage: 'eol-0',
+  +     guard: 'eol-0',
+  +     kind: 'barrier',
+  +     pending: true,
+  +     reason: 'Rejected EOL intent retained; review source before continuing'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///tmp/canvas-bug061-builder-mutants/eager-eol-history/source/test/provider-edits.test.mjs:223:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

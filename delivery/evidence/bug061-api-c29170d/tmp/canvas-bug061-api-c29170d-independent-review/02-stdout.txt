@@ -1,0 +1,16 @@
+commit c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc
+Author:     Raagul Manoharan <raagulmanoharan@gmail.com>
+AuthorDate: Sat Nov 28 03:18:19 2026 +0000
+Commit:     Raagul Manoharan <raagulmanoharan@gmail.com>
+CommitDate: Sat Nov 28 03:18:19 2026 +0000
+
+    feat(theia): capture native provider source edit basis
+
+ packages/theia-source/src/browser/bulk.js          |  28 ++-
+ .../theia-source/src/browser/frontend-module.js    |   4 +-
+ packages/theia-source/src/browser/history.js       |  13 +-
+ packages/theia-source/src/browser/model.js         |   3 +
+ .../theia-source/src/browser/provider-edits.js     | 160 +++++++++++++++++
+ packages/theia-source/src/browser/session.js       |   3 +-
+ packages/theia-source/test/provider-edits.test.mjs | 200 +++++++++++++++++++++
+ 7 files changed, 398 insertions(+), 13 deletions(-)

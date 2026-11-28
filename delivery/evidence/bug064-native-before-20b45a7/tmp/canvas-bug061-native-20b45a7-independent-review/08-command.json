@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import subprocess,json,pathlib,hashlib;root=pathlib.Path(\"/tmp/canvas-bug061-native-20b45a7-independent-review\");repo=\"/workspace/canvas-ide-theia-collaboration\";a=subprocess.run([\"git\",\"-C\",repo,\"show\",\"20b45a77ee2f16fa66be3f7ef7a659841144e4a2:packages/theia-source/patches/manifest.json\"],capture_output=True);(root/\"manifest-native-20b.json\").write_bytes(a.stdout);j=json.loads(a.stdout);print(json.dumps({\"keys\":list(j),\"count\":len(j.get(\"files\",j.get(\"patches\",[]))),\"sample\":next(iter(j.get(\"files\",j.get(\"patches\",[]))),None)},indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:29:38.436507+00:00",
+  "completed_at": "2026-11-28T03:29:38.461140+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "08-stdout.txt",
+  "stderr_file": "08-stderr.txt"
+}

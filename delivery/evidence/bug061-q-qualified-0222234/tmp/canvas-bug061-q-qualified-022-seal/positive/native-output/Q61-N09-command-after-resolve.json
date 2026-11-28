@@ -1,0 +1,179 @@
+{
+  "id": "Q61-N09-command-after-resolve",
+  "title": "actual action ownership rejects mutated selected invocation without executing command",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "discovery-timer-start",
+      "delay": 1250
+    },
+    {
+      "sequence": 2,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 3,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 5,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 6,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 7,
+      "event": "native-capture-complete",
+      "versions": [
+        {
+          "id": "A",
+          "version": 11
+        },
+        {
+          "id": "B",
+          "version": 17
+        },
+        {
+          "id": "C",
+          "version": 23
+        }
+      ],
+      "modelVersion": 31
+    },
+    {
+      "sequence": 8,
+      "event": "discovery-timer-cleared"
+    },
+    {
+      "sequence": 9,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 10,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 11,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 12,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 13,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 14,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 15,
+      "event": "flush-enter",
+      "ordinal": 3
+    },
+    {
+      "sequence": 16,
+      "event": "flush-return",
+      "ordinal": 3
+    },
+    {
+      "sequence": 17,
+      "event": "native-notification",
+      "message": "Source code action was reused or changed; request it again"
+    }
+  ],
+  "effects": [],
+  "commands": [],
+  "messages": [
+    "Source code action was reused or changed; request it again"
+  ],
+  "unexpectedNativeErrors": [],
+  "counters": {
+    "modelSubscriptions": 0,
+    "registrySubscriptions": 0,
+    "discoveryTimers": 0
+  },
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 17,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 90,
+        "blob": "987b763448e396a353caef359753aabd7555f51d25ba39dcfc075a724ee151b9"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 47,
+        "value": "import { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "97f5017eaadd22931d370197233235ddc282f5a2b2bc5bf3495e29a255e7069a",
+    "histories": []
+  },
+  "scope": "Exact extracted native functions + real source helper/service/conversion/gate with controlled providers/models/transport"
+}

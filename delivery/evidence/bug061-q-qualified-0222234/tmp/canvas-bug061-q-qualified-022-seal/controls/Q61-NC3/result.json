@@ -1,0 +1,23 @@
+{
+  "id": "Q61-NC3",
+  "group": "helper",
+  "targetCase": "Q61-D03-before-resolve",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Operational stale/owner rejection was missing; intended guarded behavior detected",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Missing expected rejection (isStale).",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Missing expected rejection (isStale).\n    at async file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs:140:3\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC3/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "382eb74c07653e6cefa165f38596c785105a54d312ebedd81e97f650be2f5e12"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}

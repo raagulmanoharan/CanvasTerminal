@@ -1,0 +1,64 @@
+diff --git a/README.md b/README.md
+index 001d20f..5359d71 100644
+--- a/README.md
++++ b/README.md
+@@ -10,6 +10,8 @@ The implementation plan contains 54 delivery cards, 10 sprint gates, and 8 archi
+ 
+ Project checkpoints are saved to [CanvasTerminal](https://github.com/raagulmanoharan/CanvasTerminal). Accepted foundations and the canonical delivery record live on `main`. The collaborative editor implementation is saved on [work/theia-collaboration](https://github.com/raagulmanoharan/CanvasTerminal/tree/work/theia-collaboration), and the frozen runtime candidate is saved on [work/source-collaboration](https://github.com/raagulmanoharan/CanvasTerminal/tree/work/source-collaboration). Their verification states remain explicit in the kanban.
+ 
++The [module progress summary](docs/PROGRESS.md) groups every card into one module and lists current blockers. The [sprint value review](docs/sprint-value-review.md) requires convincing answers about collaboration, usability versus Cursor or VS Code, and multiplayer development before a sprint gate can pass.
++
+ ## Run the delivery board
+ 
+ Use Node 24.22.1, then:
+diff --git a/docs/PROGRESS.md b/docs/PROGRESS.md
+index 76855fa..c6ec3be 100644
+--- a/docs/PROGRESS.md
++++ b/docs/PROGRESS.md
+@@ -51,6 +51,6 @@ Fixes pending verification remain unresolved in the canonical record. Live-provi
+ 
+ ## Snapshot and verification boundary
+ 
+-The local read-only tracker reads the canonical record. A GitHub Pages tracker serves the snapshot from its last successful main-branch deployment. Open pages check for a saved snapshot every 60 seconds while visible and while no detail dialog is open; a backend is not streaming live events. Failed refreshes keep the last loaded record visible.
++The local read-only tracker reads the canonical record. The hosted tracker serves the snapshot from its last successful checkpoint publication. The current hosting route is owner-private Sites; the supplied GitHub Pages workflow is available when repository permissions permit it. Open pages check for a saved snapshot every 60 seconds while visible and while no detail dialog is open; a backend is not streaming live events. Failed refreshes keep the last loaded record visible.
+ 
+ The static artifact contains only the tracker UI, board, module map and public commit attribution. Evidence paths shown by the board are record text; evidence files, server code and test code are not published by this build. This progress summary establishes no IDE, source-runtime, provider, recovery or release gate.
+diff --git a/docs/delivery-tracker-publication.md b/docs/delivery-tracker-publication.md
+index 43b298e..3773306 100644
+--- a/docs/delivery-tracker-publication.md
++++ b/docs/delivery-tracker-publication.md
+@@ -56,3 +56,9 @@ The separate successor lets local no-attribution mode load without SubtleCrypto
+ Independent V found a distinct static-mode gap: the original `snapshotSource` truthiness condition treated HTTP200 with an empty attribution body as local mode even though the static attribution URL was configured. W reproduced this on clean `13658c0b133bb56b38b189511486733165b5b003` with a real nested static artifact and an explicit empty-body route fixture: progress loaded without an error and its attribution incorrectly became `local canonical file`. The before report is retained at `/tmp/canvas-empty-attribution-before-13658c0/report.json`. This is an observed local browser control of a static source defect, not a remote hosting failure.
+ 
+ The successor keys attribution parsing and validation on the configured `attributionUrl`. Empty configured attribution now fails before state assignment. Focused static-browser controls require the previous verified record and commit label to survive a failed refresh, while an initial empty-attribution response must keep progress hidden. Recovery with valid attribution still clears the error. The original request-changes finding and clean `13658c0` check/browser results remain preserved; no local-mode fallback or dependency behavior changes in this correction.
++
++## Current hosting route
++
++The selected fallback is an owner-private Sites publication of the same eight-file static artifact. GitHub rejected Pages configuration through the current connection with HTTP 403, so the provided Pages workflow is conditional infrastructure, not an observed deployment. Source and delivery checkpoints continue to be pushed to CanvasTerminal.
++
++The lead publishes an updated static snapshot at module checkpoints and verifies the returned saved version and deployment URL. The page checks the last published snapshot every 60 seconds; a newer Git commit does not imply that it is already deployed. Saved commit and board revision remain visible. Site identity is preserved in `hosting/tracker/.openai/hosting.json`; credentials are never stored there or in the repository. No backend API or mutable product data is added.
+diff --git a/hosting/tracker/.openai/hosting.json b/hosting/tracker/.openai/hosting.json
+new file mode 100644
+index 0000000..c21323b
+--- /dev/null
++++ b/hosting/tracker/.openai/hosting.json
+@@ -0,0 +1,6 @@
++{
++  "project_id": "appgprj_6b0a4c70f6548191bfd43cc60a0ba596",
++  "static": {
++    "directory": "dist"
++  }
++}
+diff --git a/scripts/progress.mjs b/scripts/progress.mjs
+index b83d363..dbf1fe6 100644
+--- a/scripts/progress.mjs
++++ b/scripts/progress.mjs
+@@ -32,7 +32,7 @@ export function generateProgress(board, mapping, { boardSha256, boardCommit, boa
+       return `| ${escape(module.title)} | ${module.done}/${module.total} | ${module.active.length} | ${module.status} | ${escape(prerequisites)} | ${escape(blockers)} | ${escape(next)} |`;
+     }),
+     "", "## Snapshot and verification boundary", "",
+-    "The local read-only tracker reads the canonical record. A GitHub Pages tracker serves the snapshot from its last successful main-branch deployment. Open pages check for a saved snapshot every 60 seconds while visible and while no detail dialog is open; a backend is not streaming live events. Failed refreshes keep the last loaded record visible.", "",
++    "The local read-only tracker reads the canonical record. The hosted tracker serves the snapshot from its last successful checkpoint publication. The current hosting route is owner-private Sites; the supplied GitHub Pages workflow is available when repository permissions permit it. Open pages check for a saved snapshot every 60 seconds while visible and while no detail dialog is open; a backend is not streaming live events. Failed refreshes keep the last loaded record visible.", "",
+     "The static artifact contains only the tracker UI, board, module map and public commit attribution. Evidence paths shown by the board are record text; evidence files, server code and test code are not published by this build. This progress summary establishes no IDE, source-runtime, provider, recovery or release gate.", "",
+   ];
+   return lines.join("\n");

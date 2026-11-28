@@ -1,0 +1,15 @@
+{
+  "command": [
+    "node",
+    "--input-type=module",
+    "-e",
+    "import fs from \"node:fs\";import{createHash}from\"node:crypto\";import{execFileSync}from\"node:child_process\";import{generateProgress}from\"./scripts/progress.mjs\";const source=fs.readFileSync(\"delivery/board.json\",\"utf8\"),board=JSON.parse(source),mapping=JSON.parse(fs.readFileSync(\"delivery/modules.json\",\"utf8\")),sha=createHash(\"sha256\").update(source).digest(\"hex\"),commit=execFileSync(\"git\",[\"log\",\"-1\",\"--format=%H\",\"--\",\"delivery/board.json\"],{encoding:\"utf8\"}).trim(),generated=generateProgress(board,mapping,{boardSha256:sha,boardCommit:commit,boardDirty:false}),saved=fs.readFileSync(\"docs/PROGRESS.md\",\"utf8\");if(generated!==saved)throw Error(\"Regenerated progress differs from committed caption\");if(!generated.includes(\"owner-private Sites\")||!generated.includes(\"supplied GitHub Pages workflow\"))throw Error(\"Missing hosting-caption clarification\");if(board.gates.some(g=>g.valueReview!=null))throw Error(\"Value review unexpectedly recorded\");console.log(JSON.stringify({pureRenderMatchesCommitted:true,boardRevision:board.revision,cards:board.cards.length,allValueReviewsNull:true,boardSha256:sha,boardCommit:commit,generatedSha256:createHash(\"sha256\").update(generated).digest(\"hex\")}));"
+  ],
+  "cwd": "/workspace/canvas-ide-tracker-integration",
+  "startedAt": "2026-11-28T03:46:04.312691+00:00",
+  "finishedAt": "2026-11-28T03:46:04.381873+00:00",
+  "exitCode": 0,
+  "stdout": "pure-render-granted.stdout",
+  "stderr": "pure-render-granted.stderr",
+  "toolPermission": "with_additional_permissions.network.enabled=true for local childprocess capability"
+}

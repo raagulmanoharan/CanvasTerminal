@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 92,
+  "revision": 97,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T03:21:25.533472+00:00",
+    "updatedAt": "2026-11-28T04:08:48.238836+00:00",
     "releaseState": "not_ready",
-    "summary": "Seven foundation and routing increments accepted. Native TypeScript rename exposed a real source-integrity defect; computation-time freshness repair is under design review. Live E2B/Claude/Codex acceptance stays deferred.",
+    "summary": "Eight foundation, routing and delivery-tooling increments accepted, including the owner-private module tracker and enforced sprint-value reviews. Native stale-rename repair passes independent37+10 component checks and fresh images are built; genuine two-client after proof and full writer matrix remain pending. Live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -476,11 +476,21 @@
       "dependsOn": [
         "CID-001"
       ],
-      "status": "building",
+      "status": "done",
       "reviewer": "V",
       "verifier": "Q",
-      "gateStatus": "not_run",
-      "evidence": [],
+      "gateStatus": "passed",
+      "evidence": [
+        "EV-CID007-review-9918f93",
+        "EV-CID007-verification-9918f93",
+        "EV-CID007-integration-9918f93",
+        "EV-BUG062-source-before-2b49363",
+        "EV-BUG063-http-before-eab7ab0",
+        "EV-BUG065-empty-before-13658c0",
+        "EV-BUG062-verification-9918f93",
+        "EV-BUG063-verification-9918f93",
+        "EV-BUG065-verification-9918f93"
+      ],
       "type": "foundation",
       "description": "Save bounded module increments to CanvasTerminal and publish the existing read-only kanban with an exact module inventory and saved revision attribution.",
       "priority": "P0",
@@ -513,10 +523,20 @@
         "docs/sprint-value-review.md"
       ],
       "blocked": null,
-      "review": null,
-      "verification": null,
-      "integratedCommit": null,
-      "nextAction": "Finish module hosting and checkpointing, integrate the enforced sprint-value review policy and its negative controls, independently verify the exact candidate, then publish a verified saved tracker revision."
+      "review": {
+        "actor": "V",
+        "decision": "approved",
+        "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+        "evidenceId": "EV-CID007-review-9918f93"
+      },
+      "verification": {
+        "actor": "Q",
+        "result": "passed",
+        "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+        "evidenceId": "EV-CID007-verification-9918f93"
+      },
+      "integratedCommit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "nextAction": "At each module checkpoint, update the canonical board, validate and push safe committed source/evidence to CanvasTerminal; publish the exact saved eight-file snapshot to the existing owner-private tracker. Sprint product-value reviews remain mandatory and pending."
     },
     {
       "id": "ARCH-01",
@@ -655,7 +675,15 @@
         "EV-BUG061-native-before-3aacd7c",
         "EV-BUG061-independent-native-before",
         "EV-BUG061-design-v2",
-        "EV-BUG061-after-plan-v1"
+        "EV-BUG061-after-plan-v1",
+        "EV-BUG061-api-component-c29170d",
+        "EV-BUG064-component-before-20b45a7",
+        "EV-BUG064-component-verification-0222234",
+        "EV-BUG061-source-review-0222234",
+        "EV-BUG061-q-preparation-0222234",
+        "EV-BUG061-q-components-0222234",
+        "EV-ARCH02-composition-f9866e9",
+        "EV-ARCH02-build-f9866e9"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -687,17 +715,17 @@
       "review": {
         "actor": "V",
         "decision": "approved",
-        "commit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
-        "evidenceId": "EV-ARCH02-composition-3aacd7c"
+        "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+        "evidenceId": "EV-ARCH02-composition-f9866e9"
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Implement locked independently reviewed V2 provider freshness in tested commits. Independently verify earlier-capture/native hooks and original rename rejection/fresh retry on a new candidate, then run fresh17/9/2. Save each checkpoint to CanvasTerminal; live-provider tests remain blocked.",
+      "nextAction": "Run the reviewed R01 driver with only exactf986 candidate bindings updated, on a fresh frozen-image fixture. Require original stale cross-file rename rejection before effects and a fresh retry. Then qualify fresh17 groups,9 actual behavioral variants and2 scratch controls before acceptance. Component37+10 passes are separate; live providers remain blocked.",
       "contributors": [
         "F",
         "I"
       ],
-      "candidateCommit": "3aacd7c9f4d65d0cb23871e427033fc16919e762"
+      "candidateCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a"
     },
     {
       "id": "ARCH-03",
@@ -4530,7 +4558,7 @@
       "title": "Cross-file native rename applies stale provider ranges to newer peer text",
       "owner": "I",
       "severity": "S1",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "3aacd7c9f4d65d0cb23871e427033fc16919e762",
       "sourceUncommitted": false,
       "environment": "Genuine curated TypeScript F2 rename through pinned native Monaco/Theia in two Chromium processes, actual PostgreSQL authority/CAS and read-only Theia projection.",
@@ -4552,14 +4580,168 @@
         "EV-BUG061-native-before-3aacd7c",
         "EV-BUG061-independent-native-before",
         "EV-BUG061-design-v2",
-        "EV-BUG061-after-plan-v1"
+        "EV-BUG061-after-plan-v1",
+        "EV-BUG061-api-component-c29170d",
+        "EV-BUG061-source-review-0222234",
+        "EV-BUG061-q-preparation-0222234",
+        "EV-BUG061-q-components-0222234"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-061",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+      "candidateIntegratedCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "remainingQualification": "Original genuine native unsafe failure remains unresolved. Component37+10 and source approval do not close it. Require exactf986 real native stale-result rejection/fresh retry plus full17/9/2 before ARCH02 acceptance."
+    },
+    {
+      "id": "BUG-062",
+      "title": "Tracker publication workflow permits a work branch and overbroad build permissions",
+      "owner": "W",
+      "severity": "S2",
+      "status": "closed",
+      "affectedCommit": "2b493632ef1199867f580d260f23a9042483699a",
+      "sourceUncommitted": false,
+      "environment": "Independent source/configuration fixtures; no actual GitHub workflow dispatch/run.",
+      "reproductionSteps": [
+        "Inspect manual dispatch branch guards and job permission inheritance."
+      ],
+      "expected": "Only main may publish; write Pages/OIDC permissions belong only to deploy.",
+      "observed": "Original dispatch lacked main guards and global write permissions were inherited by build. Corrected source has both main guards and deploy-only writes.",
+      "failureArtifacts": [
+        "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+        "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+        "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json"
+      ],
+      "evidence": [
+        "EV-BUG062-source-before-2b49363",
+        "EV-BUG062-verification-9918f93"
+      ],
+      "blocks": [
+        "CID-007"
+      ],
+      "regressionScenario": "regression:BUG-062",
+      "sourceFixCommit": "eab7ab0c2cd98b38e59099d929a1628cb8b1e05a",
+      "fixCommit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "verification": {
+        "actor": "Q",
+        "result": "passed",
+        "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+        "evidenceId": "EV-BUG062-verification-9918f93"
+      },
+      "closureBoundary": "Independent source/configuration fixtures; no actual GitHub workflow dispatch/run."
+    },
+    {
+      "id": "BUG-063",
+      "title": "Local plain HTTP tracker fails when SubtleCrypto is unavailable",
+      "owner": "W",
+      "severity": "S2",
+      "status": "closed",
+      "affectedCommit": "eab7ab0c2cd98b38e59099d929a1628cb8b1e05a",
+      "sourceUncommitted": false,
+      "environment": "Actual Chromium insecure-context local and nested-static checks; no remote-hosted observation.",
+      "reproductionSteps": [
+        "Load the local tracker through actual nonloopback HTTP origin tracker.test mapped to loopback."
+      ],
+      "expected": "Local no-attribution mode loads honestly without SHA support; configured static attribution still fails closed.",
+      "observed": "Original actual insecure browser report shows subtleAvailable=false and no loaded progress. Local mode now shows honest unavailable-SHA attribution; static mode still refuses missing SHA.",
+      "failureArtifacts": [
+        "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+        "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+        "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json"
+      ],
+      "evidence": [
+        "EV-BUG063-http-before-eab7ab0",
+        "EV-BUG063-verification-9918f93"
+      ],
+      "blocks": [
+        "CID-007"
+      ],
+      "regressionScenario": "regression:BUG-063",
+      "sourceFixCommit": "13658c0b133bb56b38b189511486733165b5b003",
+      "fixCommit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "verification": {
+        "actor": "Q",
+        "result": "passed",
+        "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+        "evidenceId": "EV-BUG063-verification-9918f93"
+      },
+      "closureBoundary": "Actual Chromium insecure-context local and nested-static checks; no remote-hosted observation."
+    },
+    {
+      "id": "BUG-064",
+      "title": "Rejected canonical code action omits its stale-source notification",
+      "owner": "I",
+      "severity": "S2",
+      "status": "closed",
+      "affectedCommit": "20b45a77ee2f16fa66be3f7ef7a659841144e4a2",
+      "sourceUncommitted": false,
+      "environment": "Independent exact native-function component with controlled services; no genuine workbench or durable source fixture.",
+      "reproductionSteps": [
+        "Apply an unregistered canonical edit-bearing action from a noncanonical initiating model; inspect error notification sink, source effects and attached command."
+      ],
+      "expected": "Reject visibly before source effects and prevent the attached command; preserve ordinary stock error behavior.",
+      "observed": "Original probe rejects safely but notification count0 causes actual exit1. Exact022 private error brand is recognized by the native action catch, notification count1, effects0 and command0. Original probe1/1 and one added canonical plus two ordinary-error cases3/3 pass independently.",
+      "failureArtifacts": [
+        "delivery/evidence/bug064-native-before-20b45a7/archive-index.json",
+        "delivery/evidence/bug064-native-before-20b45a7/tmp/canvas-bug061-native-20b45a7-independent-review/manifest.json",
+        "delivery/evidence/bug064-native-before-20b45a7/tmp/canvas-bug061-native-20b45a7-independent-review/review.json"
+      ],
+      "evidence": [
+        "EV-BUG064-component-before-20b45a7",
+        "EV-BUG064-component-verification-0222234"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-064",
+      "fixCommit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+      "verification": {
+        "actor": "V",
+        "result": "passed",
+        "commit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+        "evidenceId": "EV-BUG064-component-verification-0222234"
+      },
+      "closureBoundary": "Canonical code-action error notification component only; actual workbench toast/native-runtime remains outside this closure."
+    },
+    {
+      "id": "BUG-065",
+      "title": "Empty static attribution bypasses saved snapshot validation",
+      "owner": "W",
+      "severity": "S2",
+      "status": "closed",
+      "affectedCommit": "13658c0b133bb56b38b189511486733165b5b003",
+      "sourceUncommitted": false,
+      "environment": "Actual nested-static Chromium fixture and recovery controls; no remote-hosted response modification.",
+      "reproductionSteps": [
+        "Serve configured snapshot.json with HTTP200 and an empty body at initial load and refresh."
+      ],
+      "expected": "Configured static mode must validate attribution before accepting new data and preserve the last verified DOM on failed refresh.",
+      "observed": "Original actual nested static observation mislabels empty-attribution data as local canonical. Corrected condition keys the configured URL; initial and refreshed empty responses fail closed.",
+      "failureArtifacts": [
+        "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+        "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+        "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json"
+      ],
+      "evidence": [
+        "EV-BUG065-empty-before-13658c0",
+        "EV-BUG065-verification-9918f93"
+      ],
+      "blocks": [
+        "CID-007"
+      ],
+      "regressionScenario": "regression:BUG-065",
+      "sourceFixCommit": "0085dae27a1a70456ff883b54a75d70287a357ff",
+      "fixCommit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "verification": {
+        "actor": "Q",
+        "result": "passed",
+        "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+        "evidenceId": "EV-BUG065-verification-9918f93"
+      },
+      "closureBoundary": "Actual nested-static Chromium fixture and recovery controls; no remote-hosted response modification."
     }
   ],
   "evidence": [
@@ -17442,6 +17624,831 @@
         }
       ],
       "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-CID007-review-9918f93",
+      "cardId": "CID-007",
+      "actor": "V",
+      "kind": "review",
+      "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "tracker_module_coverage",
+        "value_gate_policy",
+        "tracker_hosted",
+        "repository_checkpoint",
+        "delivery_source_review"
+      ],
+      "command": "Independent exact203 source/composition review and nine pure checks; exact991 five-path continuity review; independent native Sites metadata and nine-payload/PAX full-hash provenance probe, all actual exits0.",
+      "environment": "26 source blob comparisons and54-card/11-module map; exact991 source continuity approved. Native active owner-only version1/source1aec publication and exact nine-file stored-content hash verified. Direct stored archive download, served owner-page rendering, GitHub Pages execution and human UX/value remain unclaimed.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/archive-index.json",
+          "sha256": "f5f0b8f3bc8aab5c1de7f99345a712d9b939287cc73cb3d0164d74e52c141a52"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/tmp/canvas-cid007-v-review-wro8id6y/REVIEW-2033203.json",
+          "sha256": "9f686ff56301daf740b15b9dc66ae422d42aed4ae21b07a4f7ae6045cc2ca46b"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/tmp/canvas-cid007-v-review-wro8id6y/SHA256SUMS",
+          "sha256": "25efcb0adeaf0610d9d89fdacc934c52117772d50ad211ee4655f31f4d0b9b7e"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-continuity-9918f93/archive-index.json",
+          "sha256": "f72a7cad320a98fccfc5363528bd5828846d1bccd91cf79953ba142d98ab007c"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-continuity-9918f93/tmp/canvas-cid007-v-continuity-0287rgpv/REVIEW-9918f93.json",
+          "sha256": "21a6fbb174bcc699efb83268b620a6af5059e778387bf22ab3ef8bd56b46c3e0"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-continuity-9918f93/tmp/canvas-cid007-v-continuity-0287rgpv/SHA256SUMS",
+          "sha256": "489ba2be7ade4815abc8d142d2f576513e8d795232c8efc78ebe0bdfa93cbebd"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-hosted-9918f93/archive-index.json",
+          "sha256": "7f353975fea30db3bc16d9ed6bdaee357c952584fcc217167aa0477d83ff61ee"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-hosted-9918f93/tmp/canvas-cid007-v-hosted-ic0zx_i2/REVIEW-hosted-9918f93.json",
+          "sha256": "c1f5ed30841db9d27b7fb1bbacee0473fd193a880a2ce60932e8f8ede48d7ea2"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-hosted-9918f93/tmp/canvas-cid007-v-hosted-ic0zx_i2/SHA256SUMS",
+          "sha256": "7b4fd68db81da10e839be5d45e63d14ed0c4b6971c1d3c1ef4caa7f29f78b9b1"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID007-verification-9918f93",
+      "cardId": "CID-007",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "tracker_module_coverage",
+        "tracker_nested_path_browser",
+        "tracker_hosted",
+        "repository_checkpoint",
+        "value_gate_policy"
+      ],
+      "command": "Actual14 local +10 nested-static Chromium checks and46 targeted tests at203; exact991 input-continuity and pure progress render; native publication/source/PAX payload check and actual GitHub remote main query, all qualifying commands exit0.",
+      "environment": "Playwright1.62.1/Chromium155/Node24.22.1. Local203 behavioral qualification carried through exact991:22/24 tested inputs unchanged; only declared progress caption/generated document changed. Sites success+URL independently confirmed with owner-only metadata and full normalized archive SHA. No hosted browser rendering, hosted CI, product runtime, live providers or human usability observation.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+          "sha256": "d7f767dc5d33165487aa109819ff5257b5b47542bd9ae13b4be20d049e9e310a"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+          "sha256": "ca61b411c0c28f7b6dc5af1f62ff1e90d9ab1fb43c8589e6659bbc7d0ff00d4c"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json",
+          "sha256": "f0589485da8e3fac63200fc87768ca739c8f912f8b7f40e5ec4c05f8d23f4ad1"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/archive-index.json",
+          "sha256": "e19f3a0913e5959ebb8a046f416367aab80432dc0cf709ca5e133ed63abe7582"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/manifest.json",
+          "sha256": "c2de5775bd3956edb9cff87e471fb48ce07d907d9c7acdd470b16d42b042a1d0"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/report.json",
+          "sha256": "90967dc82d8536a559a3a8919279610ca6c3ef545e9ffcb2adf9a4bb30fe6725"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/archive-index.json",
+          "sha256": "1855d3652d04215f05255268e115a9544dc0912f36bb90e735327e512187d82d"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/tmp/canvas-cid007-q-hosted-9918f93/manifest.json",
+          "sha256": "6138ec5afbfc45f88f702cdef32901aa24f057952b0e388d896c263bfa3fbadf"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/tmp/canvas-cid007-q-hosted-9918f93/report.json",
+          "sha256": "2edc1b3392d76a49e5685179731dc9a13f8f41f3db28816c9a1d8a963bbe7370"
+        }
+      ]
+    },
+    {
+      "id": "EV-CID007-integration-9918f93",
+      "cardId": "CID-007",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "tracker_module_coverage",
+        "value_gate_policy",
+        "integration:CID-007"
+      ],
+      "command": "npm run check at exact203:120/120 tests plus board/artifact/catalog/type/build pass. Exact991 five-path composition independently reviewed; Q pure991 progress render passes; clean991 static build and source publication exit0.",
+      "environment": "Full120 tests executed at203, not rerun or relabeled as991 execution. Behavioral source/policy inputs byte-identical at991; two progress inputs and hosting/docs bounded independently by V/Q. GitHub Pages enabling403 preserved; unchanged eight-file tracker successfully published via owner-private Sites. Tooling acceptance does not approve an IDE or sprint.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/archive-index.json",
+          "sha256": "a173a35758695cff8376e4cb19748b5e3bbab84df995111cd0ff75483333c350"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-cid007-integration-2033203/check.log",
+          "sha256": "d6af6180e75e8fbfe9e5c51db5f13a80a04324f1464687292f8fa41dcf8c51a4"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-cid007-integration-2033203/result.json",
+          "sha256": "384569cb92de03d88c5655d2fc3c38234166387a5127df5ebebb30e5e76f6780"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-cid007-progress-generator.txt",
+          "sha256": "4ef7c67e3f969e3d72eddf23e02cfe7cda7244b963497158b40eb7bb983c0a15"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-cid007-progress-initial-environment.json",
+          "sha256": "da1c26ab9d41aa56588d11c66eae4c83549186ac7a64a842fc5885ac5ea57182"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-github-pages-setup-result.json",
+          "sha256": "34e6fd8b6396a0596de91c70dd1de33d4b370ab68932d2f50d4f1fe77b25b775"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-sites-source-push-result.json",
+          "sha256": "d1add4a2e48befe8c1990146f17d07a0a1dcfa49f02973219c412f07b697b5e2"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-tracker-build-9918f93.txt",
+          "sha256": "2c6ed47c78c839309347f3a748e479a54f6d4de96f7153389d06e0a48b49968c"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-tracker-hosted-9918f93.json",
+          "sha256": "845253cf3ed2797138fd4649b8b93f61965b330c4a3b95212b604478efa155a3"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-tracker-site-package-1aecfbf.json",
+          "sha256": "caa065cc9f13a5b3d25762557a29a9b6c6b2cf384a8cef74f6443af0e830c109"
+        },
+        {
+          "path": "delivery/evidence/cid007-root-publication-9918f93/tmp/canvas-tracker-site-source-inventory.json",
+          "sha256": "62bb2467ffa41a21400bd123f1eda42157eab97231973f5f2ebeb6301a04e59f"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/archive-index.json",
+          "sha256": "e19f3a0913e5959ebb8a046f416367aab80432dc0cf709ca5e133ed63abe7582"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/manifest.json",
+          "sha256": "c2de5775bd3956edb9cff87e471fb48ce07d907d9c7acdd470b16d42b042a1d0"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/report.json",
+          "sha256": "90967dc82d8536a559a3a8919279610ca6c3ef545e9ffcb2adf9a4bb30fe6725"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-continuity-9918f93/archive-index.json",
+          "sha256": "f72a7cad320a98fccfc5363528bd5828846d1bccd91cf79953ba142d98ab007c"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-continuity-9918f93/tmp/canvas-cid007-v-continuity-0287rgpv/REVIEW-9918f93.json",
+          "sha256": "21a6fbb174bcc699efb83268b620a6af5059e778387bf22ab3ef8bd56b46c3e0"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-continuity-9918f93/tmp/canvas-cid007-v-continuity-0287rgpv/SHA256SUMS",
+          "sha256": "489ba2be7ade4815abc8d142d2f576513e8d795232c8efc78ebe0bdfa93cbebd"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG062-source-before-2b49363",
+      "cardId": "CID-007",
+      "actor": "V",
+      "kind": "review",
+      "commit": "2b493632ef1199867f580d260f23a9042483699a",
+      "result": "failed",
+      "exitCode": null,
+      "signal": null,
+      "truncated": null,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-062"
+      ],
+      "command": "Independent original workflow inspection; request-changes findings retained.",
+      "environment": "Original manual dispatch accepts a selected work branch and build inherits global Pages/OIDC writes. Source configuration finding; no hosted workflow execution. Raw original inspection exit not attested by the findings-only record.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/archive-index.json",
+          "sha256": "f5f0b8f3bc8aab5c1de7f99345a712d9b939287cc73cb3d0164d74e52c141a52"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/tmp/canvas-cid007-v-review-wro8id6y/REVIEW-2033203.json",
+          "sha256": "9f686ff56301daf740b15b9dc66ae422d42aed4ae21b07a4f7ae6045cc2ca46b"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/tmp/canvas-cid007-v-review-wro8id6y/SHA256SUMS",
+          "sha256": "25efcb0adeaf0610d9d89fdacc934c52117772d50ad211ee4655f31f4d0b9b7e"
+        }
+      ],
+      "bugId": "BUG-062"
+    },
+    {
+      "id": "EV-BUG063-http-before-eab7ab0",
+      "cardId": "CID-007",
+      "actor": "W",
+      "kind": "verification",
+      "commit": "eab7ab0c2cd98b38e59099d929a1628cb8b1e05a",
+      "result": "failed",
+      "exitCode": null,
+      "signal": null,
+      "truncated": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-063"
+      ],
+      "command": "Preserved author Chromium plain-HTTP reproduction report; independently hash-inspected, not reexecuted as a before test by Q.",
+      "environment": "Actual tracker.test insecure origin mapped to loopback: SubtleCrypto absent and canonical loading hidden with digest error. The original524-byte report contains no raw process output or exit metadata; those limits are retained.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+          "sha256": "d7f767dc5d33165487aa109819ff5257b5b47542bd9ae13b4be20d049e9e310a"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+          "sha256": "ca61b411c0c28f7b6dc5af1f62ff1e90d9ab1fb43c8589e6659bbc7d0ff00d4c"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json",
+          "sha256": "f0589485da8e3fac63200fc87768ca739c8f912f8b7f40e5ec4c05f8d23f4ad1"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/archive-index.json",
+          "sha256": "f5f0b8f3bc8aab5c1de7f99345a712d9b939287cc73cb3d0164d74e52c141a52"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/tmp/canvas-cid007-v-review-wro8id6y/REVIEW-2033203.json",
+          "sha256": "9f686ff56301daf740b15b9dc66ae422d42aed4ae21b07a4f7ae6045cc2ca46b"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/tmp/canvas-cid007-v-review-wro8id6y/SHA256SUMS",
+          "sha256": "25efcb0adeaf0610d9d89fdacc934c52117772d50ad211ee4655f31f4d0b9b7e"
+        }
+      ],
+      "bugId": "BUG-063"
+    },
+    {
+      "id": "EV-BUG065-empty-before-13658c0",
+      "cardId": "CID-007",
+      "actor": "W",
+      "kind": "verification",
+      "commit": "13658c0b133bb56b38b189511486733165b5b003",
+      "result": "failed",
+      "exitCode": null,
+      "signal": null,
+      "truncated": null,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-065"
+      ],
+      "command": "Preserved author real nested-static Chromium empty-attribution reproduction report; original source finding independently retained.",
+      "environment": "Configured snapshot HTTP200 empty body incorrectly loads as local canonical data. The original481-byte observation lacks raw command/exit metadata; no process exit is invented.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+          "sha256": "d7f767dc5d33165487aa109819ff5257b5b47542bd9ae13b4be20d049e9e310a"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+          "sha256": "ca61b411c0c28f7b6dc5af1f62ff1e90d9ab1fb43c8589e6659bbc7d0ff00d4c"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json",
+          "sha256": "f0589485da8e3fac63200fc87768ca739c8f912f8b7f40e5ec4c05f8d23f4ad1"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/archive-index.json",
+          "sha256": "f5f0b8f3bc8aab5c1de7f99345a712d9b939287cc73cb3d0164d74e52c141a52"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/tmp/canvas-cid007-v-review-wro8id6y/REVIEW-2033203.json",
+          "sha256": "9f686ff56301daf740b15b9dc66ae422d42aed4ae21b07a4f7ae6045cc2ca46b"
+        },
+        {
+          "path": "delivery/evidence/cid007-v-source-2033203/tmp/canvas-cid007-v-review-wro8id6y/SHA256SUMS",
+          "sha256": "25efcb0adeaf0610d9d89fdacc934c52117772d50ad211ee4655f31f4d0b9b7e"
+        }
+      ],
+      "bugId": "BUG-065"
+    },
+    {
+      "id": "EV-BUG062-verification-9918f93",
+      "cardId": "CID-007",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-062"
+      ],
+      "command": "Independent exact203 checks with exact991 byte-continuity qualification and hosted checkpoint seal; actual qualifying commands exit0.",
+      "environment": "Both source/configuration tests and exact workflow source pass. No hosted Pages execution is claimed. Independent source/configuration fixtures; no actual GitHub workflow dispatch/run. Fix-matching integrated commit991; author fix separately retained.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+          "sha256": "d7f767dc5d33165487aa109819ff5257b5b47542bd9ae13b4be20d049e9e310a"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+          "sha256": "ca61b411c0c28f7b6dc5af1f62ff1e90d9ab1fb43c8589e6659bbc7d0ff00d4c"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json",
+          "sha256": "f0589485da8e3fac63200fc87768ca739c8f912f8b7f40e5ec4c05f8d23f4ad1"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/archive-index.json",
+          "sha256": "e19f3a0913e5959ebb8a046f416367aab80432dc0cf709ca5e133ed63abe7582"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/manifest.json",
+          "sha256": "c2de5775bd3956edb9cff87e471fb48ce07d907d9c7acdd470b16d42b042a1d0"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/report.json",
+          "sha256": "90967dc82d8536a559a3a8919279610ca6c3ef545e9ffcb2adf9a4bb30fe6725"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/archive-index.json",
+          "sha256": "1855d3652d04215f05255268e115a9544dc0912f36bb90e735327e512187d82d"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/tmp/canvas-cid007-q-hosted-9918f93/manifest.json",
+          "sha256": "6138ec5afbfc45f88f702cdef32901aa24f057952b0e388d896c263bfa3fbadf"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/tmp/canvas-cid007-q-hosted-9918f93/report.json",
+          "sha256": "2edc1b3392d76a49e5685179731dc9a13f8f41f3db28816c9a1d8a963bbe7370"
+        }
+      ],
+      "bugId": "BUG-062"
+    },
+    {
+      "id": "EV-BUG063-verification-9918f93",
+      "cardId": "CID-007",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-063"
+      ],
+      "command": "Independent exact203 checks with exact991 byte-continuity qualification and hosted checkpoint seal; actual qualifying commands exit0.",
+      "environment": "Independent local browser confirms load, DOM-preserving refresh and outage/recovery; independent static browser confirms strict SHA refusal. Actual Chromium insecure-context local and nested-static checks; no remote-hosted observation. Fix-matching integrated commit991; author fix separately retained.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+          "sha256": "d7f767dc5d33165487aa109819ff5257b5b47542bd9ae13b4be20d049e9e310a"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+          "sha256": "ca61b411c0c28f7b6dc5af1f62ff1e90d9ab1fb43c8589e6659bbc7d0ff00d4c"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json",
+          "sha256": "f0589485da8e3fac63200fc87768ca739c8f912f8b7f40e5ec4c05f8d23f4ad1"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/archive-index.json",
+          "sha256": "e19f3a0913e5959ebb8a046f416367aab80432dc0cf709ca5e133ed63abe7582"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/manifest.json",
+          "sha256": "c2de5775bd3956edb9cff87e471fb48ce07d907d9c7acdd470b16d42b042a1d0"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/report.json",
+          "sha256": "90967dc82d8536a559a3a8919279610ca6c3ef545e9ffcb2adf9a4bb30fe6725"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/archive-index.json",
+          "sha256": "1855d3652d04215f05255268e115a9544dc0912f36bb90e735327e512187d82d"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/tmp/canvas-cid007-q-hosted-9918f93/manifest.json",
+          "sha256": "6138ec5afbfc45f88f702cdef32901aa24f057952b0e388d896c263bfa3fbadf"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/tmp/canvas-cid007-q-hosted-9918f93/report.json",
+          "sha256": "2edc1b3392d76a49e5685179731dc9a13f8f41f3db28816c9a1d8a963bbe7370"
+        }
+      ],
+      "bugId": "BUG-063"
+    },
+    {
+      "id": "EV-BUG065-verification-9918f93",
+      "cardId": "CID-007",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-065"
+      ],
+      "command": "Independent exact203 checks with exact991 byte-continuity qualification and hosted checkpoint seal; actual qualifying commands exit0.",
+      "environment": "Independent initial/refresh controls reject empty metadata, preserve verified DOM and recover after valid metadata returns. Actual nested-static Chromium fixture and recovery controls; no remote-hosted response modification. Fix-matching integrated commit991; author fix separately retained.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/archive-index.json",
+          "sha256": "d7f767dc5d33165487aa109819ff5257b5b47542bd9ae13b4be20d049e9e310a"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/manifest.json",
+          "sha256": "ca61b411c0c28f7b6dc5af1f62ff1e90d9ab1fb43c8589e6659bbc7d0ff00d4c"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-local-2033203/tmp/canvas-cid007-q-local-2033203/report.json",
+          "sha256": "f0589485da8e3fac63200fc87768ca739c8f912f8b7f40e5ec4c05f8d23f4ad1"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/archive-index.json",
+          "sha256": "e19f3a0913e5959ebb8a046f416367aab80432dc0cf709ca5e133ed63abe7582"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/manifest.json",
+          "sha256": "c2de5775bd3956edb9cff87e471fb48ce07d907d9c7acdd470b16d42b042a1d0"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-continuity-9918f93/tmp/canvas-cid007-q-continuity-9918f93/report.json",
+          "sha256": "90967dc82d8536a559a3a8919279610ca6c3ef545e9ffcb2adf9a4bb30fe6725"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/archive-index.json",
+          "sha256": "1855d3652d04215f05255268e115a9544dc0912f36bb90e735327e512187d82d"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/tmp/canvas-cid007-q-hosted-9918f93/manifest.json",
+          "sha256": "6138ec5afbfc45f88f702cdef32901aa24f057952b0e388d896c263bfa3fbadf"
+        },
+        {
+          "path": "delivery/evidence/cid007-q-hosted-9918f93/tmp/canvas-cid007-q-hosted-9918f93/report.json",
+          "sha256": "2edc1b3392d76a49e5685179731dc9a13f8f41f3db28816c9a1d8a963bbe7370"
+        }
+      ],
+      "bugId": "BUG-065"
+    },
+    {
+      "id": "EV-BUG061-api-component-c29170d",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "component:BUG-061-api"
+      ],
+      "command": "Independent19/19 internal API checks and exact private native patch/source review.",
+      "environment": "Dormant earlier-capture/conversion/guard/EOL helper only at this intermediate revision; native wiring remains excluded.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug061-api-c29170d/archive-index.json",
+          "sha256": "ee005ebdc5bbd58eddcd7599ef618966212b2524bb1cac387a40c17d34da378c"
+        },
+        {
+          "path": "delivery/evidence/bug061-api-c29170d/tmp/canvas-bug061-api-c29170d-independent-review/manifest.json",
+          "sha256": "3696380850ce3007169f13918d90896e4cc8299637f1b230545a68c57cf60625"
+        },
+        {
+          "path": "delivery/evidence/bug061-api-c29170d/tmp/canvas-bug061-api-c29170d-independent-review/review.json",
+          "sha256": "28ef3cc956a171eb7925e6fea5eb5d525f7f9f0e6a09a48ecf5a735240c4f7d6"
+        }
+      ],
+      "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-BUG064-component-before-20b45a7",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "20b45a77ee2f16fa66be3f7ef7a659841144e4a2",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-064"
+      ],
+      "command": "Independent unchanged canonical missing-context code-action probe: actual exit1; original failing assertion and effects retained.",
+      "environment": "Stale canonical input correctly rejects with zero source effects and zero accompanying command, but notification sink count0 instead of1. Controlled exact native-function component, not a real workbench/browser.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug064-native-before-20b45a7/archive-index.json",
+          "sha256": "8979ee78868666d776de78edcbb9b58cf5f2a3f714060b96ff195b3389d87de1"
+        },
+        {
+          "path": "delivery/evidence/bug064-native-before-20b45a7/tmp/canvas-bug061-native-20b45a7-independent-review/manifest.json",
+          "sha256": "2cfe8b04bcce511fb9d99f1a1fb2a273659220c4b3503c25c1352843d733d456"
+        },
+        {
+          "path": "delivery/evidence/bug064-native-before-20b45a7/tmp/canvas-bug061-native-20b45a7-independent-review/review.json",
+          "sha256": "bd8720e511eb9d42585d8267742ea7609d24cf77f0c4c8d9b667107a49485176"
+        }
+      ],
+      "bugId": "BUG-064"
+    },
+    {
+      "id": "EV-BUG064-component-verification-0222234",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-064"
+      ],
+      "command": "Unchanged original V probe1/1 plus3 added cases3/3, both actual exits0.",
+      "environment": "Exact022 independently executed canonical rejection/notification sink, zero source effects and zero command; one added brand regression plus two ordinary unbranded-error controls. Nonenumerable error brand recognized. No rendered workbench toast or genuine native runtime qualification.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug064-component-after-0222234/archive-index.json",
+          "sha256": "1b87a0c6068a9e90b6546c2c892b13bd42d7e411596de3b7178460fca29aa79e"
+        },
+        {
+          "path": "delivery/evidence/bug064-component-after-0222234/tmp/canvas-bug064-after-0222234-independent-review/manifest.json",
+          "sha256": "8e79f11748daf543e3909a505fe53ce044949ef6d447b71eaaaa74a30eec4702"
+        },
+        {
+          "path": "delivery/evidence/bug064-component-after-0222234/tmp/canvas-bug064-after-0222234-independent-review/review.json",
+          "sha256": "f760db932c35b31247df9e4ff82d540a031574d6ecd71ba783b5fe336523712e"
+        }
+      ],
+      "bugId": "BUG-064"
+    },
+    {
+      "id": "EV-BUG061-source-review-0222234",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "component:BUG-061-native-freshness"
+      ],
+      "command": "Independent exact022 source/component review,37 maintained native postimages and source/native integrity checks.",
+      "environment": "Bounded native rename/eager/lazy code-action earlier capture, private context conversion, affected-file and virtual-operation freshness, EOL admission and failclosed code path approved. No actual provider/browser/SQL after proof.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug064-component-after-0222234/archive-index.json",
+          "sha256": "1b87a0c6068a9e90b6546c2c892b13bd42d7e411596de3b7178460fca29aa79e"
+        },
+        {
+          "path": "delivery/evidence/bug064-component-after-0222234/tmp/canvas-bug064-after-0222234-independent-review/manifest.json",
+          "sha256": "8e79f11748daf543e3909a505fe53ce044949ef6d447b71eaaaa74a30eec4702"
+        },
+        {
+          "path": "delivery/evidence/bug064-component-after-0222234/tmp/canvas-bug064-after-0222234-independent-review/review.json",
+          "sha256": "f760db932c35b31247df9e4ff82d540a031574d6ecd71ba783b5fe336523712e"
+        }
+      ],
+      "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-BUG061-q-preparation-0222234",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "verifier_preparation:BUG-061-components"
+      ],
+      "command": "Exact independent probe preparation approval; frozen4281 inputs,22helper+15native cases and6+4 controls inspected.",
+      "environment": "Preparation-only approval at immutable probes and harness; original draft preparation errors and corrected successors retained. Does not attest execution.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug061-q-probe-preparation-0222234/archive-index.json",
+          "sha256": "83c872bc67cb51c3bfe02808157341a3fb116aa077d638c81c3c04b3c2551572"
+        },
+        {
+          "path": "delivery/evidence/bug061-q-probe-preparation-0222234/tmp/canvas-bug061-q-probes-022-independent-review/manifest.json",
+          "sha256": "0da65dc20f06f836105490e700ddcd6f2080bf7f859a1096f65ae11d3e86f5b7"
+        },
+        {
+          "path": "delivery/evidence/bug061-q-probe-preparation-0222234/tmp/canvas-bug061-q-probes-022-independent-review/review.json",
+          "sha256": "3f5dbaa8f80f4e611d7795338bf840fc4c0d7b13194410c48a264ff855ff3136"
+        }
+      ],
+      "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-BUG061-q-components-0222234",
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "022223463d4e32fa557f9b47af9ecef1720b2d32",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "component:BUG-061-native-freshness"
+      ],
+      "command": "One actual qualified positive run37/37 exit0; all6helper+4native temporary fault-injection controls executed once and each detected by intended behavioral assertion/actual exit1; executor exit0.",
+      "environment": "Controlled22 helper and15 exact native-function component cases. All4281 original inputs unchanged before/after. No setup/import/hash failure credited. No actual TypeScript/F2/browser/database/images run, no genuine regression:BUG-061 or17/9/2 acceptance qualification.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug061-q-qualified-0222234/archive-index.json",
+          "sha256": "f4298c6529984d1827d43751dbc1a67e3a005e95b17ed394656fc8988ffd6987"
+        },
+        {
+          "path": "delivery/evidence/bug061-q-qualified-0222234/tmp/canvas-bug061-q-qualified-022-seal/manifest.json",
+          "sha256": "ced043e61412db32a2b325eb0fc4a0beb7b8f3b21a8d78c352e64a4e1b43d958"
+        },
+        {
+          "path": "delivery/evidence/bug061-q-qualified-0222234/tmp/canvas-bug061-q-qualified-022-seal/report.json",
+          "sha256": "da32ec9a4c4436b660489e439f2defe82058c8ea49e4e81ad311c34a321120d5"
+        }
+      ],
+      "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-ARCH02-composition-f9866e9",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "inspection",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "source_composition:ARCH-02"
+      ],
+      "command": "Independent exact Git/worktree4288-path partition and package script union;1411 current and1364 prior registered artifact checks, actual source inspection exits0.",
+      "environment": "167 adapter/Theia/proof paths match022;26 source authority/runtime,30 gateway/orchestration and382 contracts match3aac; remaining3682 match991. Only approved11 repair paths,611 main paths and script union. Source approval only, no runtime/value/ARCH02 acceptance.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-composition-f9866e9/archive-index.json",
+          "sha256": "0aaf78259a8526ec609c93210d4cd87a2c888da867342b027b972ee033a78609"
+        },
+        {
+          "path": "delivery/evidence/arch02-composition-f9866e9/tmp/canvas-arch02-composition-f9866e9/manifest.json",
+          "sha256": "039a5cb5aade2a9247353cf5d0d0d1b6b88a9c848eedd5e05ef97c5afcfa5b49"
+        },
+        {
+          "path": "delivery/evidence/arch02-composition-f9866e9/tmp/canvas-arch02-composition-f9866e9/review.json",
+          "sha256": "b7f1684e4959dc463e422c4999ff13b29de4e4945efcbd7cc07ad5d9e80854bf"
+        }
+      ]
+    },
+    {
+      "id": "EV-ARCH02-build-f9866e9",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "foundation:ARCH-02",
+        "images:ARCH-02",
+        "repository_checkpoint"
+      ],
+      "command": "Exactf986 npm run check126/126 and board/artifact/catalog/type/build0; source-collaboration-build three immutable images actual0; Git push and ls-remote exactf986 both0.",
+      "environment": "Fresh source15053f4d/Theiaa568f94e/gatewayc7f1585d full IDs and context inputs sealed. No fixture launched and no native after evidence yet. Source remains frozen on work/source-collaboration, unaccepted.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/archive-index.json",
+          "sha256": "87632ceebe5e7cb386e3ff3cc7eacb36fc67c84bb47509d345d085fc8db1fc5a"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/tmp/canvas-arch02-build-f9866e9-execution.json",
+          "sha256": "92df96f1307d9a3ce5c04f6ae10f3e7016d5cd8102bdbc5786b394e96ea56080"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/tmp/canvas-arch02-build-f9866e9.txt",
+          "sha256": "c87bb9dfdd286fd1aefcd1290c1b91f4c3fedd5dea23a4132f77360a36f8c37c"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/tmp/canvas-arch02-foundation-f9866e9/check.log",
+          "sha256": "c768d9b2d8dcb1a7abc73722c3c25e8b579ebed62a4d28d912aa5a3e5dbbae59"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/tmp/canvas-arch02-foundation-f9866e9/result.json",
+          "sha256": "710d8a9cbbfb6679b39cb47a13e1e2674e2aec83914c076b3db28d7c64965209"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/tmp/canvas-source-checkpoint-f9866e9.json",
+          "sha256": "ac992a8e2acd67fb4a6cd192325a41fb2ecaf3b5aee712ec3bd3b1cdd75364db"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/build/Dockerfile.gateway.used",
+          "sha256": "0c5d331a609a5d304d9138bef50c7d712961a8e127f9acee6a3516ad418f1264"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/build/Dockerfile.source.ignore.used",
+          "sha256": "8843559f22f679383f61934fadf09bb48220377fe9b78082788bb1d7da741f57"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/build/Dockerfile.source.used",
+          "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/build/Dockerfile.theia.ignore.used",
+          "sha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/build/Dockerfile.theia.used",
+          "sha256": "cb7b490e74739d47a12f8ad8bc50b068de489ae00cfe7431aec6ec146c2d9744"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/build/result.json",
+          "sha256": "cf007598a3cc06d60d29caa5bfb4eca612b894d290a6c56bcfaf0e615d167b13"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-f9866e9/build/source-manifest.json",
+          "sha256": "59afb9f22aa4da7fe7b4c91fef0cffd060eccd6e0eef8ff5d4843bd9d62c74cd"
+        }
+      ]
     }
   ],
   "history": [
@@ -18094,6 +19101,45 @@
       "actor": "L",
       "action": "mandatory_sprint_value_review_added",
       "reason": "User explicitly requires every sprint review to prove collaboration usefulness, approachable UX versus Cursor/VS Code and true multiplayer work. All reviews begin unproven; no technical evidence is treated as a usability study. An unconvincing review must be flagged and stops affected advancement."
+    },
+    {
+      "at": "2026-11-28T04:08:29.068169+00:00",
+      "actor": "L",
+      "action": "module_checkpoint_evidence_recorded",
+      "cardId": "CID-007",
+      "reason": "Record exact991 V/Q local, continuity and hosted owner-private publication acceptance, with actual remote checkpoint and120-test integration provenance. Log BUG062/063/065 bounded repairs and original observations. Record BUG064 independently verified component closure and unaccepted f986 native repair/source/build. No sprint value review or gate advances."
+    },
+    {
+      "at": "2026-11-28T04:08:47.055Z",
+      "actor": "L",
+      "id": "CID-007",
+      "from": "building",
+      "to": "review",
+      "reason": "Preserved independently reviewed source, bounded hosting successor and final hosted provenance at exact991."
+    },
+    {
+      "at": "2026-11-28T04:08:47.394Z",
+      "actor": "L",
+      "id": "CID-007",
+      "from": "review",
+      "to": "verification",
+      "reason": "Recorded independent Q actual24 browser checks,46 targeted tests, exact991 continuity, native publication and remote checkpoint."
+    },
+    {
+      "at": "2026-11-28T04:08:47.679Z",
+      "actor": "L",
+      "id": "CID-007",
+      "from": "verification",
+      "to": "ready_to_merge",
+      "reason": "V and Q approve the same991 revision;120-test integrated203 behavior has exact991 source continuity. Four requested process checks and actual publication qualify bounded tooling only."
+    },
+    {
+      "at": "2026-11-28T04:08:47.970Z",
+      "actor": "L",
+      "id": "CID-007",
+      "from": "ready_to_merge",
+      "to": "done",
+      "reason": "Accept exact991 CID007 delivery tooling after independent review/verification/integration. No IDE, sprint, value or live-provider gate passes."
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json,hashlib,re;root=pathlib.Path(\"/tmp/canvas-bug061-api-c29170d-independent-review\");author=pathlib.Path(\"/tmp/canvas-bug061-builder-module1\");shared=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules\");before=json.loads((author/\"shared-before.json\").read_text());after=json.loads((author/\"shared-after.json\").read_text());rows=[{\"path\":x[\"path\"],\"expectedSha256\":x[\"sha256\"],\"actualSha256\":hashlib.sha256((shared/x[\"path\"]).read_bytes()).hexdigest()} for x in before];identity=json.loads((root/\"private-setup.json\").read_text());private=[]\nfor r in identity[\"files\"]:\n p=pathlib.Path(r[\"path\"]);p=p if p.is_absolute() else root/\"source\"/p;private.append({\"path\":str(p),\"unchanged\":hashlib.sha256(p.read_bytes()).hexdigest()==r[\"sha256\"]})\nlogs=[]\nfor cmd in json.loads((author/\"checks.json\").read_text())[\"commands\"]:\n out=(author/cmd[\"stdout\"]).read_bytes();err=(author/cmd[\"stderr\"]).read_bytes();t=out.decode();logs.append({**cmd,\"stdoutSha256\":hashlib.sha256(out).hexdigest(),\"stderrSha256\":hashlib.sha256(err).hexdigest(),\"stdoutBytes\":len(out),\"stderrBytes\":len(err),\"totals\":{k:int(re.findall(r\"^(?:#|\u2139) \"+k+r\" (\\d+)$\",t,re.M)[-1]) for k in [\"tests\",\"pass\",\"fail\"]}})\no={\"sharedBeforeAfterEqual\":before==after,\"sharedCount\":len(rows),\"sharedAllCurrentlyMatch\":all(r[\"actualSha256\"]==r[\"expectedSha256\"] for r in rows),\"shared\":rows,\"privateAllUnchanged\":all(r[\"unchanged\"] for r in private),\"private\":private,\"authorCommandsInspected\":logs};(root/\"post-checks.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps({k:v for k,v in o.items() if k not in [\"shared\",\"private\"]},indent=2));assert o[\"sharedBeforeAfterEqual\"] and o[\"sharedAllCurrentlyMatch\"] and o[\"privateAllUnchanged\"] and len(rows)==37 and all(r[\"exitCode\"]==0 and r[\"totals\"][\"fail\"]==0 for r in logs)"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:26:28.569143+00:00",
+  "completed_at": "2026-11-28T03:26:28.609726+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "14-stdout.txt",
+  "stderr_file": "14-stderr.txt"
+}

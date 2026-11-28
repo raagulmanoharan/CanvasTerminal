@@ -1,0 +1,289 @@
+{
+  "id": "Q61-D06",
+  "title": "unrelated source commit after capture remains acceptable",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 2,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 3,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 5,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 6,
+      "event": "helper-capture",
+      "versions": [
+        {
+          "fileId": "A",
+          "version": 11
+        },
+        {
+          "fileId": "B",
+          "version": 17
+        },
+        {
+          "fileId": "C",
+          "version": 23
+        }
+      ],
+      "initiatingModelVersion": 31
+    },
+    {
+      "sequence": 7,
+      "event": "controlled-commit",
+      "fileId": "C",
+      "version": 24,
+      "path": "src/unrelated.ts"
+    },
+    {
+      "sequence": 8,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 9,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 10,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 11,
+      "event": "semantic-enqueue",
+      "preconditions": [
+        {
+          "fileId": "A",
+          "expectedVersion": 11
+        },
+        {
+          "fileId": "B",
+          "expectedVersion": 17
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "kind": "semantic",
+      "operations": [
+        {
+          "kind": "edit",
+          "fileIds": [
+            "A",
+            "B"
+          ],
+          "update": {
+            "0": 1,
+            "1": 3,
+            "2": 190,
+            "3": 149,
+            "4": 231,
+            "5": 227,
+            "6": 14,
+            "7": 0,
+            "8": 196,
+            "9": 145,
+            "10": 214,
+            "11": 230,
+            "12": 203,
+            "13": 6,
+            "14": 27,
+            "15": 145,
+            "16": 214,
+            "17": 230,
+            "18": 203,
+            "19": 6,
+            "20": 28,
+            "21": 12,
+            "22": 114,
+            "23": 101,
+            "24": 110,
+            "25": 97,
+            "26": 109,
+            "27": 101,
+            "28": 100,
+            "29": 86,
+            "30": 97,
+            "31": 108,
+            "32": 117,
+            "33": 101,
+            "34": 196,
+            "35": 145,
+            "36": 214,
+            "37": 230,
+            "38": 203,
+            "39": 6,
+            "40": 161,
+            "41": 1,
+            "42": 145,
+            "43": 214,
+            "44": 230,
+            "45": 203,
+            "46": 6,
+            "47": 162,
+            "48": 1,
+            "49": 12,
+            "50": 114,
+            "51": 101,
+            "52": 110,
+            "53": 97,
+            "54": 109,
+            "55": 101,
+            "56": 100,
+            "57": 86,
+            "58": 97,
+            "59": 108,
+            "60": 117,
+            "61": 101,
+            "62": 196,
+            "63": 145,
+            "64": 214,
+            "65": 230,
+            "66": 203,
+            "67": 6,
+            "68": 96,
+            "69": 145,
+            "70": 214,
+            "71": 230,
+            "72": 203,
+            "73": 6,
+            "74": 97,
+            "75": 12,
+            "76": 114,
+            "77": 101,
+            "78": 110,
+            "79": 97,
+            "80": 109,
+            "81": 101,
+            "82": 100,
+            "83": 86,
+            "84": 97,
+            "85": 108,
+            "86": 117,
+            "87": 101,
+            "88": 1,
+            "89": 145,
+            "90": 214,
+            "91": 230,
+            "92": 203,
+            "93": 6,
+            "94": 3,
+            "95": 17,
+            "96": 11,
+            "97": 86,
+            "98": 11,
+            "99": 151,
+            "100": 1,
+            "101": 11
+          }
+        }
+      ],
+      "preconditions": [
+        {
+          "fileId": "A",
+          "expectedVersion": 11
+        },
+        {
+          "fileId": "B",
+          "expectedVersion": 17
+        }
+      ],
+      "fileIds": [
+        "A",
+        "B"
+      ],
+      "texts": {
+        "A": "export function renamedValue(value: number): number {\n  return value + 9;\n}\n",
+        "B": "import { renamedValue } from \"./compute-definition\";\nexport const answer = renamedValue(8);\n",
+        "C": "// unrelated newer head\nexport const unrelated = \"separate\";\n"
+      }
+    }
+  ],
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 17,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 90,
+        "blob": "987b763448e396a353caef359753aabd7555f51d25ba39dcfc075a724ee151b9"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 24,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 61,
+        "blob": "25eace0d2f7df16ae0cee3e8b9965530c7a3c3466b03573fbab77be0e6750f92"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 47,
+        "value": "import { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 60,
+        "value": "// unrelated newer head\nexport const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "1afb28821f871a32d70137d53632b7f39ac714f734c489a7ca15c31f1c4ffd68",
+    "histories": []
+  },
+  "scope": "controlled helper component; native integration tested separately"
+}

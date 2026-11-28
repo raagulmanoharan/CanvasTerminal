@@ -1,0 +1,160 @@
+{
+  "role": "V source review for CID-007; not sprint value approval",
+  "candidate": "2033203f9c2f3cd2dc6112cae855683b12da014c",
+  "nodeVersion": "v24.22.1",
+  "boardRevision": 92,
+  "boardSha256": "0dfb1662085f96c64c80703e8f6f8ad267bf3184fcd78af7935cd9bf09b1cd8e",
+  "modulesSha256": "660b292274dfc6e517077a51c8b951755ebe8d415067b13f38d89631107e40ae",
+  "checks": [
+    {
+      "name": "canonical exact board policy is valid without advancing any state",
+      "result": "passed"
+    },
+    {
+      "name": "54 cards have 54 unique explicit assignments across 11 named modules",
+      "result": "passed"
+    },
+    {
+      "name": "module totals derive from actual canonical states and preserve open native corruption",
+      "result": "passed"
+    },
+    {
+      "name": "committed PROGRESS exactly matches generation from canonical board and explicit map",
+      "result": "passed"
+    },
+    {
+      "name": "technical evidence alone cannot pass the sprint value boundary",
+      "result": "passed"
+    },
+    {
+      "name": "three accountable synthetic answers with exact attached usable inspection review pass only the policy boundary",
+      "result": "passed"
+    },
+    {
+      "name": "unproven UX is rejected despite passing technical and other review answers",
+      "result": "passed"
+    },
+    {
+      "name": "a valid report cannot hide any referenced mock report",
+      "result": "passed"
+    },
+    {
+      "name": "a report belonging to another gate cannot qualify the review",
+      "result": "passed"
+    }
+  ],
+  "moduleCounts": [
+    {
+      "id": "foundation",
+      "total": 8,
+      "done": 7,
+      "active": 1,
+      "status": "In progress",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "rooms",
+      "total": 4,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "editor",
+      "total": 6,
+      "done": 0,
+      "active": 1,
+      "status": "In progress",
+      "unresolvedDefects": [
+        "BUG-061",
+        "BUG-021",
+        "BUG-028",
+        "BUG-029",
+        "BUG-030",
+        "BUG-031",
+        "BUG-033",
+        "BUG-034",
+        "BUG-037",
+        "BUG-040",
+        "BUG-048",
+        "BUG-049",
+        "BUG-051",
+        "BUG-058",
+        "BUG-060",
+        "BUG-035",
+        "BUG-036",
+        "BUG-046",
+        "BUG-047",
+        "BUG-050",
+        "BUG-052",
+        "BUG-059"
+      ]
+    },
+    {
+      "id": "durability",
+      "total": 2,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "review",
+      "total": 5,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "execution",
+      "total": 6,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "agents",
+      "total": 7,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "security",
+      "total": 2,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "operations",
+      "total": 4,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "integration",
+      "total": 5,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    },
+    {
+      "id": "pilot",
+      "total": 5,
+      "done": 0,
+      "active": 0,
+      "status": "Awaiting prerequisites",
+      "unresolvedDefects": []
+    }
+  ],
+  "boundary": "Exact git source bytes in an isolated /tmp snapshot. Pure module/progress/policy inspection only. Policy controls are explicitly synthetic. No browser/server/provider/network/Docker/database or product acceptance fixture run. Artifact verifier and runtime/hosted tests remain Q-owned."
+}

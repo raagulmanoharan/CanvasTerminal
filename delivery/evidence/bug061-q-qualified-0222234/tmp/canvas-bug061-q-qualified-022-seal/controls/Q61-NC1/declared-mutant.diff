@@ -1,0 +1,11 @@
+--- production022/source/packages/theia-source/src/browser/provider-edits.js
++++ intentional-control/source/packages/theia-source/src/browser/provider-edits.js
+@@ -101,7 +101,7 @@
+     if (!Array.isArray(result.edits)) throw new SourceProtocolError('Invalid native provider WorkspaceEdit', 'unsupported_writer');
+     const wrapped = project(result, ['rejectReason']);
+     wrapped.edits = result.edits.map(projectEdit);
+-    const context = { captures: earlier ? [earlier, capture] : [capture], checkOwner };
++    const context = { captures: (earlier ? [earlier, capture] : [capture]).map(c => ({ ...c, files: this.session.files, paths: this.paths(this.session.files), file: this.session.files.get(c.binding.fileId) })), checkOwner };
+     this.contexts.set(wrapped, context); this.contexts.set(wrapped.edits, context);
+     return wrapped;
+   }

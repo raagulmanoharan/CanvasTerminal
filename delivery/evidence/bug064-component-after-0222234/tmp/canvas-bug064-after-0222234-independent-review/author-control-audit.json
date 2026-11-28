@@ -1,0 +1,137 @@
+{
+  "sourceBaseline": "f49e10459b0fba2c6609d96267c74a69ab36551a",
+  "nativeBaseline": "20b45a77ee2f16fa66be3f7ef7a659841144e4a2",
+  "authorControlledCases": [
+    {
+      "name": "response-only-capture",
+      "actualRetainedExitCode": 1,
+      "reportedPattern": "native rename captures before",
+      "changedFilesAgainstExactF49And20bNative": [
+        "native/contrib/rename/browser/rename.js"
+      ],
+      "expectedChangedFiles": [
+        "native/contrib/rename/browser/rename.js"
+      ],
+      "behaviorFailurePresentWithoutSetupFailure": true,
+      "rawStdoutSha256": "da3e407143d234a90f2816124a0dcb7a046c10d39496555a4bf957fdc3971911",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attribution": "I execution inspected, not rerun by V",
+      "invocationCaptureLimit": "Retained case.json identifies case/pattern and exit-code file; complete original argv/timestamps are not present in that case record."
+    },
+    {
+      "name": "omit-second-file",
+      "actualRetainedExitCode": 1,
+      "reportedPattern": "native rename captures before",
+      "changedFilesAgainstExactF49And20bNative": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "expectedChangedFiles": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "behaviorFailurePresentWithoutSetupFailure": true,
+      "rawStdoutSha256": "8fec5c5f05535dc9ec257bccc29623a79b7352114c013b227fd94fdcd1fae94e",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attribution": "I execution inspected, not rerun by V",
+      "invocationCaptureLimit": "Retained case.json identifies case/pattern and exit-code file; complete original argv/timestamps are not present in that case record."
+    },
+    {
+      "name": "refresh-reused-result",
+      "actualRetainedExitCode": 1,
+      "reportedPattern": "reused provider WorkspaceEdit",
+      "changedFilesAgainstExactF49And20bNative": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "expectedChangedFiles": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "behaviorFailurePresentWithoutSetupFailure": true,
+      "rawStdoutSha256": "babf36387e7fd966d2acf87c437b46eac4672a908d2db0720e1c63772fb5ff7c",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attribution": "I execution inspected, not rerun by V",
+      "invocationCaptureLimit": "Retained case.json identifies case/pattern and exit-code file; complete original argv/timestamps are not present in that case record."
+    },
+    {
+      "name": "omit-lazy-discovery",
+      "actualRetainedExitCode": 1,
+      "reportedPattern": "native lazy action retains discovery basis before-resolve",
+      "changedFilesAgainstExactF49And20bNative": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "expectedChangedFiles": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "behaviorFailurePresentWithoutSetupFailure": true,
+      "rawStdoutSha256": "f2af5288e324e342996d2c1ff53485982c848148714f3b171e2c012c82d03426",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attribution": "I execution inspected, not rerun by V",
+      "invocationCaptureLimit": "Retained case.json identifies case/pattern and exit-code file; complete original argv/timestamps are not present in that case record."
+    },
+    {
+      "name": "swallow-lazy-guard",
+      "actualRetainedExitCode": 1,
+      "reportedPattern": "native stale lazy initiating state",
+      "changedFilesAgainstExactF49And20bNative": [
+        "native/contrib/codeAction/common/types.js"
+      ],
+      "expectedChangedFiles": [
+        "native/contrib/codeAction/common/types.js"
+      ],
+      "behaviorFailurePresentWithoutSetupFailure": true,
+      "rawStdoutSha256": "57c36ba095b99c12a0f8d075a322b89dc524c3bf2427f8fa369a4fc883638a74",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attribution": "I execution inspected, not rerun by V",
+      "invocationCaptureLimit": "Retained case.json identifies case/pattern and exit-code file; complete original argv/timestamps are not present in that case record."
+    },
+    {
+      "name": "drop-conversion-transfer",
+      "actualRetainedExitCode": 1,
+      "reportedPattern": "native same-candidate lazy resolution accepts unrelated",
+      "changedFilesAgainstExactF49And20bNative": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "expectedChangedFiles": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "behaviorFailurePresentWithoutSetupFailure": true,
+      "rawStdoutSha256": "cc3687864fa21aca43cbdcc70c2155916336cca0c73b125dcd96ef6ebda5183e",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attribution": "I execution inspected, not rerun by V",
+      "invocationCaptureLimit": "Retained case.json identifies case/pattern and exit-code file; complete original argv/timestamps are not present in that case record."
+    },
+    {
+      "name": "blanket-head-guard",
+      "actualRetainedExitCode": 1,
+      "reportedPattern": "unrelated committed changes after compute",
+      "changedFilesAgainstExactF49And20bNative": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "expectedChangedFiles": [
+        "source/src/browser/provider-edits.js"
+      ],
+      "behaviorFailurePresentWithoutSetupFailure": true,
+      "rawStdoutSha256": "8d3f2f0594d9f59c9e569e52f523103320c2d2675fad93e9caed79366b289309",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attribution": "I execution inspected, not rerun by V",
+      "invocationCaptureLimit": "Retained case.json identifies case/pattern and exit-code file; complete original argv/timestamps are not present in that case record."
+    },
+    {
+      "name": "eager-eol-history",
+      "actualRetainedExitCode": 1,
+      "reportedPattern": "guarded EOL nested-flush staleness",
+      "changedFilesAgainstExactF49And20bNative": [
+        "source/src/browser/history.js"
+      ],
+      "expectedChangedFiles": [
+        "source/src/browser/history.js"
+      ],
+      "behaviorFailurePresentWithoutSetupFailure": true,
+      "rawStdoutSha256": "4f8573df1d2823d62be8ad15d0074978f2eee3c144c03837cf7a0e3a2bec63bb",
+      "rawStderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "attribution": "I execution inspected, not rerun by V",
+      "invocationCaptureLimit": "Retained case.json identifies case/pattern and exit-code file; complete original argv/timestamps are not present in that case record."
+    }
+  ],
+  "allEightExpectedBoundedMutationsAndRetainedBehaviorFailures": true,
+  "notArchitectureMutants": true,
+  "executedByV": false
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json;root=pathlib.Path(\"/tmp/canvas-bug061-builder-mutants\");report=json.loads((root/\"report.json\").read_text());out=[]\nfor c in report[\"cases\"]:\n p=root/c[\"name\"];out.append({\"name\":c[\"name\"],\"topLevelEntries\":[x.name for x in p.iterdir()]})\nprint(json.dumps(out,indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:44:01.802791+00:00",
+  "completed_at": "2026-11-28T03:44:01.818996+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "16-stdout.txt",
+  "stderr_file": "16-stderr.txt"
+}

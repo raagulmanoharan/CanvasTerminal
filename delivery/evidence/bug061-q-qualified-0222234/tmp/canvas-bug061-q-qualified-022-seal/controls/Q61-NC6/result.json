@@ -1,0 +1,23 @@
+{
+  "id": "Q61-NC6",
+  "group": "helper",
+  "targetCase": "Q61-D09",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Mutated argument-array container violated selected invocation snapshot",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    'selected',\n+   'new'\n  ]\n\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs:179:195\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/candidate/q-helper-probe.test.mjs:97:11)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC6/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "packages/theia-source/src/browser/provider-edits.js",
+      "sha256": "39ba14fbf1a11b75b7e1ee44c9cb9ca572b12065d42ee07db11e0851f8f8cb84"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}

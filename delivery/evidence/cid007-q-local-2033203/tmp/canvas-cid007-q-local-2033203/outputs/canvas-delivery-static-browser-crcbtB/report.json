@@ -1,0 +1,60 @@
+{
+  "sourceCommit": "2033203f9c2f3cd2dc6112cae855683b12da014c",
+  "sourceUncommitted": false,
+  "boardRevision": 92,
+  "boardSha256": "0dfb1662085f96c64c80703e8f6f8ad267bf3184fcd78af7935cd9bf09b1cd8e",
+  "modulesSha256": "660b292274dfc6e517077a51c8b951755ebe8d415067b13f38d89631107e40ae",
+  "playwrightVersion": "1.62.1",
+  "boundary": "Delivery tracker only. Actual allowlisted static build, nested /CanvasTerminal/ HTTP server and Chromium; actual canonical board/module snapshot. Actual insecure tracker.test HTTP origin is mapped to loopback for the SHA-256 refusal control. Explicit fixtures: virtual refresh clock, document visibility override, HTTP outage, attribution mismatch, empty attribution, and a subsequent published snapshot. No TLS, GitHub Pages deployment, GitHub CI run or IDE/runtime/provider/recovery gate is established.",
+  "checks": [
+    {
+      "name": "Real nested-path static artifact loads all assets, data and saved commit attribution",
+      "result": "passed"
+    },
+    {
+      "name": "All modules expose truthful counts, prerequisite/live/defect distinctions and card navigation",
+      "result": "passed"
+    },
+    {
+      "name": "Unchanged saved data preserves DOM and focus targets while commit attribution can refresh",
+      "result": "passed"
+    },
+    {
+      "name": "Virtual 60-second refresh runs only while visible with no dialog and skips unchanged rendering",
+      "result": "passed"
+    },
+    {
+      "name": "Static outage and mismatched deployment preserve the last record; manual recovery clears errors",
+      "result": "passed"
+    },
+    {
+      "name": "BUG-065 empty configured attribution fails closed on initial load and preserves verified refresh data",
+      "result": "passed"
+    },
+    {
+      "name": "A subsequent saved deployment updates board and commit together while preserving module filters",
+      "result": "passed"
+    },
+    {
+      "name": "320px nested static tracker retains scoped scrolling and accessible module navigation",
+      "result": "passed"
+    },
+    {
+      "name": "BUG-063 static snapshot still refuses actual insecure HTTP without SHA-256 verification",
+      "result": "passed"
+    },
+    {
+      "name": "No uncaught browser application errors",
+      "result": "passed"
+    }
+  ],
+  "pageErrors": [],
+  "chromiumVersion": "155.0.8059.79",
+  "insecureHttp": {
+    "secureContext": false,
+    "subtleAvailable": false,
+    "transport": "tracker.test HTTP mapped to loopback; real insecure browser context",
+    "result": "Published snapshot refused without SHA-256"
+  },
+  "result": "passed"
+}

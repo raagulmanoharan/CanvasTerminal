@@ -1,0 +1,119 @@
+diff --git a/.github/workflows/delivery-pages.yml b/.github/workflows/delivery-pages.yml
+index 9a8ebaa..69f2840 100644
+--- a/.github/workflows/delivery-pages.yml
++++ b/.github/workflows/delivery-pages.yml
+@@ -7,8 +7,6 @@ on:
+ 
+ permissions:
+   contents: read
+-  pages: write
+-  id-token: write
+ 
+ concurrency:
+   group: delivery-pages
+@@ -16,6 +14,10 @@ concurrency:
+ 
+ jobs:
+   build:
++    if: github.ref == 'refs/heads/main'
++    permissions:
++      contents: read
++      pages: read
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
+@@ -34,6 +36,10 @@ jobs:
+           path: dist/delivery-site
+ 
+   deploy:
++    if: github.ref == 'refs/heads/main'
++    permissions:
++      pages: write
++      id-token: write
+     needs: build
+     runs-on: ubuntu-latest
+     environment:
+diff --git a/docs/delivery-tracker-publication.md b/docs/delivery-tracker-publication.md
+index 1042560..ca476f7 100644
+--- a/docs/delivery-tracker-publication.md
++++ b/docs/delivery-tracker-publication.md
+@@ -38,3 +38,9 @@ During author implementation, a progress-generator syntax check rejected two mis
+ The refresh clock advances virtually in the static browser checks, and hidden state is explicitly overridden as a fixture. A subsequent deployment and attribution mismatch are HTTP route fixtures, not an observed GitHub Pages deployment. The code publishes no promise of a live URL. An actual Pages response, main-branch deployment and policy acceptance remain lead-owned follow-up checks.
+ 
+ No native Theia/Monaco source behavior, runtime images, provider fixtures or application dependencies were changed. BUG-061 remains a source-integrity blocker; live-provider acceptance stays blocked where the canonical board records it.
++
++## BUG-062 workflow review correction
++
++Independent V review requested changes to frozen `2b493632ef1199867f580d260f23a9042483699a`: an operator could choose a non-main branch for `workflow_dispatch`, and top-level Pages/OIDC write permissions were inherited by dependency/build/browser steps. This is an S2 static configuration defect; no remote workflow or deployment failure was observed.
++
++The successor constrains both build and deploy jobs to `github.ref == 'refs/heads/main'`. Global permissions are `contents: read`; build has only `contents: read` and `pages: read` for read-only Pages configuration, while Pages/OIDC writes are explicit only on deploy. The focused workflow test rejects the original inherited-write/manual-dispatch configuration and checks the successor's branch, permission and artifact boundaries. No tracker application or browser behavior changes in this correction, and the original V request-changes finding remains preserved.
+diff --git a/tests/delivery-pages-workflow.test.mjs b/tests/delivery-pages-workflow.test.mjs
+new file mode 100644
+index 0000000..fb96802
+--- /dev/null
++++ b/tests/delivery-pages-workflow.test.mjs
+@@ -0,0 +1,64 @@
++import test from "node:test";
++import assert from "node:assert/strict";
++import { readFile } from "node:fs/promises";
++
++const workflow = await readFile(new URL("../.github/workflows/delivery-pages.yml", import.meta.url), "utf8");
++
++// Inspect the small mapping-only subset used by this workflow. This is a static
++// configuration boundary check, not a claim that GitHub executed a workflow.
++function block(source, name, indent) {
++  const lines = source.split("\n");
++  const start = lines.indexOf(`${" ".repeat(indent)}${name}:`);
++  if (start < 0) return "";
++  const body = [];
++  for (const line of lines.slice(start + 1)) {
++    if (line.trim() && line.search(/\S/) <= indent) break;
++    body.push(line);
++  }
++  return body.join("\n");
++}
++
++function configurationIssues(source) {
++  const issues = [];
++  const topPermissions = block(source, "permissions", 0);
++  if (/\bwrite\b/.test(topPermissions)) issues.push("Global permissions grant writes to build commands.");
++  const jobs = block(source, "jobs", 0);
++  for (const name of ["build", "deploy"]) {
++    const job = block(jobs, name, 2);
++    if (!/^    if: github\.ref == 'refs\/heads\/main'$/m.test(job)) issues.push(`${name} can run from a non-main manual dispatch.`);
++    const permissions = block(job, "permissions", 4) || topPermissions;
++    if (name === "build" && /\bwrite\b/.test(permissions)) issues.push("Build commands receive write permissions.");
++    if (name === "deploy" && (!/^      pages: write$/m.test(permissions) || !/^      id-token: write$/m.test(permissions))) issues.push("Deploy has no explicit Pages/OIDC permission boundary.");
++  }
++  return issues;
++}
++
++test("Pages build and deploy are main-only, with write credentials confined to deploy", () => {
++  assert.deepEqual(configurationIssues(workflow), []);
++  const build = block(block(workflow, "jobs", 0), "build", 2);
++  assert.match(block(build, "permissions", 4), /^      pages: read$/m);
++  assert.match(build, /run: npm ci --ignore-scripts/);
++  assert.match(build, /run: npm run check/);
++  assert.match(build, /path: dist\/delivery-site/);
++});
++
++test("BUG-062 original manual-dispatch and inherited-write configuration is rejected", () => {
++  const originalBoundaryFixture = `permissions:
++  contents: read
++  pages: write
++  id-token: write
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - run: npm run check
++  deploy:
++    needs: build
++    runs-on: ubuntu-latest
++`;
++  const issues = configurationIssues(originalBoundaryFixture);
++  assert.ok(issues.includes("Global permissions grant writes to build commands."));
++  assert.ok(issues.includes("Build commands receive write permissions."));
++  assert.ok(issues.includes("build can run from a non-main manual dispatch."));
++  assert.ok(issues.includes("deploy can run from a non-main manual dispatch."));
++});

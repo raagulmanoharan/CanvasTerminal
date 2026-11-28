@@ -1,0 +1,26 @@
+✖ native same-candidate lazy resolution accepts unrelated changes and executes unchanged attached command (5.748445ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.685889
+
+✖ failing tests:
+
+test at ../../tmp/canvas-bug061-builder-mutants/drop-conversion-transfer/source/test/native-provider-edits.test.mjs:157:1
+✖ native same-candidate lazy resolution accepts unrelated changes and executes unchanged attached command (5.748445ms)
+  SourceProtocolError: Native source provider result has no computation basis; request it again
+      at stale (file:///tmp/canvas-bug061-builder-mutants/drop-conversion-transfer/source/src/browser/provider-edits.js:10:26)
+      at SourceProviderEdits.assertFresh (file:///tmp/canvas-bug061-builder-mutants/drop-conversion-transfer/source/src/browser/provider-edits.js:140:50)
+      at assertFresh (file:///tmp/canvas-bug061-builder-mutants/drop-conversion-transfer/source/src/browser/bulk.js:31:26)
+      at SourceBulkAdapter.apply (file:///tmp/canvas-bug061-builder-mutants/drop-conversion-transfer/source/src/browser/bulk.js:38:5)
+      at async applyCodeAction (eval at <anonymous> (file:///tmp/canvas-bug061-builder-mutants/drop-conversion-transfer/source/test/native-provider-edits.test.mjs:38:25), <anonymous>:22:28)
+      at async TestContext.<anonymous> (file:///tmp/canvas-bug061-builder-mutants/drop-conversion-transfer/source/test/native-provider-edits.test.mjs:161:21)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    code: 'stale_source',
+    retryable: false
+  }

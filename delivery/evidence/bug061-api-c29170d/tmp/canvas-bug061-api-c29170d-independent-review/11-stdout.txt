@@ -1,0 +1,20 @@
+{
+  "commit": "c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc",
+  "node": "v24.22.1",
+  "source": "/tmp/canvas-bug061-builder-module1/source",
+  "sharedDependenciesUnchanged": true,
+  "commands": [
+    {
+      "command": "node --test --test-isolation=none --test-reporter=spec source/packages/theia-source/test/provider-edits.test.mjs",
+      "exitCode": 0,
+      "stdout": "targeted.stdout",
+      "stderr": "targeted.stderr"
+    },
+    {
+      "command": "node --test source/packages/theia-source/test/*.test.mjs",
+      "exitCode": 0,
+      "stdout": "regression.stdout",
+      "stderr": "regression.stderr"
+    }
+  ]
+}

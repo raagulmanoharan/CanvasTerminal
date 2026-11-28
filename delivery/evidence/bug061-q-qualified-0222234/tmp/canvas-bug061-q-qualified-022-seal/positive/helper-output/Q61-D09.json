@@ -1,0 +1,298 @@
+{
+  "id": "Q61-D09",
+  "title": "same-source mutated original candidate/edit/command gets a fresh immutable projection",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 2,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 3,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 4,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 5,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 6,
+      "event": "helper-capture",
+      "versions": [
+        {
+          "fileId": "A",
+          "version": 11
+        },
+        {
+          "fileId": "B",
+          "version": 17
+        },
+        {
+          "fileId": "C",
+          "version": 23
+        }
+      ],
+      "initiatingModelVersion": 31
+    },
+    {
+      "sequence": 7,
+      "event": "assertWritable",
+      "fileId": "A"
+    },
+    {
+      "sequence": 8,
+      "event": "flush-enter",
+      "ordinal": 2
+    },
+    {
+      "sequence": 9,
+      "event": "flush-return",
+      "ordinal": 2
+    },
+    {
+      "sequence": 10,
+      "event": "publication-enter"
+    },
+    {
+      "sequence": 11,
+      "event": "publication-return"
+    },
+    {
+      "sequence": 12,
+      "event": "helper-capture",
+      "versions": [
+        {
+          "fileId": "A",
+          "version": 11
+        },
+        {
+          "fileId": "B",
+          "version": 17
+        },
+        {
+          "fileId": "C",
+          "version": 23
+        }
+      ],
+      "initiatingModelVersion": 31
+    },
+    {
+      "sequence": 13,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 14,
+      "event": "flush-enter",
+      "ordinal": 3
+    },
+    {
+      "sequence": 15,
+      "event": "flush-return",
+      "ordinal": 3
+    },
+    {
+      "sequence": 16,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 17,
+      "event": "flush-enter",
+      "ordinal": 4
+    },
+    {
+      "sequence": 18,
+      "event": "flush-return",
+      "ordinal": 4
+    },
+    {
+      "sequence": 19,
+      "event": "semantic-enqueue",
+      "preconditions": [
+        {
+          "fileId": "B",
+          "expectedVersion": 17
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "kind": "semantic",
+      "operations": [
+        {
+          "kind": "edit",
+          "fileIds": [
+            "B"
+          ],
+          "update": {
+            "0": 1,
+            "1": 2,
+            "2": 164,
+            "3": 246,
+            "4": 251,
+            "5": 141,
+            "6": 14,
+            "7": 0,
+            "8": 196,
+            "9": 242,
+            "10": 238,
+            "11": 184,
+            "12": 250,
+            "13": 9,
+            "14": 161,
+            "15": 1,
+            "16": 242,
+            "17": 238,
+            "18": 184,
+            "19": 250,
+            "20": 9,
+            "21": 162,
+            "22": 1,
+            "23": 12,
+            "24": 114,
+            "25": 101,
+            "26": 110,
+            "27": 97,
+            "28": 109,
+            "29": 101,
+            "30": 100,
+            "31": 86,
+            "32": 97,
+            "33": 108,
+            "34": 117,
+            "35": 101,
+            "36": 196,
+            "37": 242,
+            "38": 238,
+            "39": 184,
+            "40": 250,
+            "41": 9,
+            "42": 96,
+            "43": 242,
+            "44": 238,
+            "45": 184,
+            "46": 250,
+            "47": 9,
+            "48": 97,
+            "49": 9,
+            "50": 110,
+            "51": 101,
+            "52": 119,
+            "53": 84,
+            "54": 97,
+            "55": 114,
+            "56": 103,
+            "57": 101,
+            "58": 116,
+            "59": 1,
+            "60": 242,
+            "61": 238,
+            "62": 184,
+            "63": 250,
+            "64": 9,
+            "65": 2,
+            "66": 86,
+            "67": 11,
+            "68": 151,
+            "69": 1,
+            "70": 11
+          }
+        }
+      ],
+      "preconditions": [
+        {
+          "fileId": "B",
+          "expectedVersion": 17
+        }
+      ],
+      "fileIds": [
+        "B"
+      ],
+      "texts": {
+        "A": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "B": "import { newTarget } from \"./compute-definition\";\nexport const answer = renamedValue(8);\n",
+        "C": "export const unrelated = \"separate\";\n"
+      }
+    }
+  ],
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 17,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 90,
+        "blob": "987b763448e396a353caef359753aabd7555f51d25ba39dcfc075a724ee151b9"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 47,
+        "value": "import { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "c3fa0471801ca69685c73d15e7f5715ad8ab7f7c27cbf1c8674baec2660fa0a1",
+    "histories": []
+  },
+  "scope": "controlled helper component; native integration tested separately"
+}

@@ -1,0 +1,59 @@
+{
+  "keys": [
+    "schemaVersion",
+    "bug",
+    "role",
+    "base",
+    "commit",
+    "checkpoints",
+    "design",
+    "result",
+    "checks",
+    "behavioralAssertions",
+    "sourceTestFiles",
+    "negativeControls",
+    "packDryRun",
+    "patches",
+    "sourceFiles",
+    "limitations",
+    "preservedFailures"
+  ],
+  "summaries": {
+    "commit": "f49e10459b0fba2c6609d96267c74a69ab36551a",
+    "checks": {
+      "commit": "f49e10459b0fba2c6609d96267c74a69ab36551a",
+      "node": "v24.22.1",
+      "boundary": "Exact archived source and private pinned installed native packages; controlled providers/models/transport and real adapter/conversion/gate/history/Yjs; no live provider/UI/durability/build claim",
+      "dependencyInventoriesUnchanged": {
+        "shared": true,
+        "private": true
+      },
+      "commands": [
+        {
+          "command": "node --test --test-isolation=none --test-reporter=spec source/packages/theia-source/test/provider-edits.test.mjs source/packages/theia-source/test/native-provider-edits.test.mjs",
+          "exitCode": 0,
+          "stdout": "targeted.stdout",
+          "stderr": "targeted.stderr"
+        },
+        {
+          "command": "node --test source/packages/theia-source/test/*.test.mjs",
+          "exitCode": 0,
+          "stdout": "regression.stdout",
+          "stderr": "regression.stderr"
+        }
+      ]
+    },
+    "negativeControls": {
+      "path": "/tmp/canvas-bug061-builder-mutants/report.json",
+      "cases": 8,
+      "allExpectedBehavioralFailures": true
+    },
+    "limitations": [
+      "Controlled component providers/models/transport only; no live native TypeScript/UI/durability claim.",
+      "Full Theia application/image build and integrated actual-provider after evidence are root/V/Q gates.",
+      "Command-only actions and arbitrary extension commands are excluded; opaque nested provider data and argument values retain native policy.",
+      "A change during an already-started blob upload can leave an uploaded blob; final guard prevents semantic append.",
+      "No source-service/public schema/dependency changes, board edits, browser/DB/service/Docker/image operations or external writes by builder."
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "kind": "exploratory_source_lookup",
+    "toolChunk": "d3d51a",
+    "actualExitCode": 2,
+    "command": [
+      "rg",
+      "-n",
+      "source|node_modules|symlink|loader|import",
+      "/workspace/canvas-ide-theia-collaboration/packages/theia-source/package.json",
+      "/workspace/canvas-ide-theia-collaboration/packages/source-runtime/package.json",
+      "/workspace/canvas-ide-theia-collaboration/packages/theia-source/test/helpers.mjs",
+      "/workspace/canvas-ide-theia-collaboration/packages/theia-source/test/loader.mjs"
+    ],
+    "classification": "Two guessed optional helper filenames were absent. Actual archive and relevant test file were inspected afterward; not a product/component execution failure.",
+    "combinedToolOutput": "rg: /workspace/canvas-ide-theia-collaboration/packages/theia-source/test/helpers.mjs: No such file or directory (os error 2)\nrg: /workspace/canvas-ide-theia-collaboration/packages/theia-source/test/loader.mjs: No such file or directory (os error 2)\n/workspace/canvas-ide-theia-collaboration/packages/source-runtime/package.json:2:  \"name\": \"@canvas/source-runtime\",\n/workspace/canvas-ide-theia-collaboration/packages/theia-source/package.json:2:  \"name\": \"@canvas/theia-source\",\n/workspace/canvas-ide-theia-collaboration/packages/theia-source/package.json:7:  \"description\": \"Bounded source-v2 adapter for the existing Theia harness\",\n/workspace/canvas-ide-theia-collaboration/packages/theia-source/package.json:11:    \"@canvas/source-runtime\": \"0.1.0\",\n",
+    "streamLimit": "exec_command exposed combined output; separate streams were not retained for this exploratory lookup."
+  }
+]

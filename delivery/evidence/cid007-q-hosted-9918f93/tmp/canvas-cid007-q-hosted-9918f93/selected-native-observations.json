@@ -1,0 +1,96 @@
+{
+  "observedAt": "2026-11-28T03:51:33.793Z",
+  "scope": "Read-only native MCP observations; secret-bearing optional fields deliberately omitted",
+  "site": {
+    "id": "appgprj_6b0a4c70f6548191bfd43cc60a0ba596",
+    "title": "CanvasTerminal delivery tracker",
+    "status": "active",
+    "current_user_role": "owner",
+    "current_live_url": "https://canvas-terminal-progress-raagul.raagulmanoharan.chatgpt.site",
+    "platform_live_url": "https://canvas-terminal-progress-raagul.raagulmanoharan.chatgpt.site",
+    "latest_version_number": 1,
+    "access_mode": "custom",
+    "accessPolicy": {
+      "project_id": "appgprj_6b0a4c70f6548191bfd43cc60a0ba596",
+      "access_mode": "custom",
+      "revision": 1,
+      "allowedAccountUsersCount": 1,
+      "allowedUsersCount": 1,
+      "ownerRoleCount": 1,
+      "editorRoleCount": 0,
+      "viewerRoleCount": 0,
+      "allowedEditorsCount": 0,
+      "allowedGroupsCount": 0,
+      "allowedTenantGroupsCount": 0,
+      "allowedWorkspaceGroupsCount": 0,
+      "externalVisitorCount": 0,
+      "externalUsersCount": 0
+    }
+  },
+  "version": {
+    "id": "appgprj_6b0a4c70f6548191bfd43cc60a0ba596~appgver_62e1ab77646481919b9cf1a738f026ab",
+    "project_id": "appgprj_6b0a4c70f6548191bfd43cc60a0ba596",
+    "version_number": 1,
+    "source": {
+      "commit_sha": "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2"
+    },
+    "deployment_id": "appgdep_6b0a4f095f5c8191a247fa4d00e521a6",
+    "archive_storage": {
+      "archive_format": "tar",
+      "content_hash": "sha256:74892652280852afeb7426bfc004534830c7f64bde03f15c43331021bab1d480",
+      "file_count": 9,
+      "size_bytes": 942080
+    }
+  },
+  "github": {
+    "responseShapes": [
+      {
+        "keys": [
+          "content",
+          "structuredContent",
+          "isError"
+        ]
+      },
+      {
+        "keys": [
+          "branches",
+          "cursor"
+        ]
+      }
+    ],
+    "branches": []
+  },
+  "githubBranchSearch": {
+    "tool": "github.search_branches",
+    "keys": [
+      "branches",
+      "cursor"
+    ],
+    "branches": [
+      {
+        "branch": "main"
+      }
+    ]
+  },
+  "remoteGitObservation": {
+    "command": [
+      "git",
+      "ls-remote",
+      "--exit-code",
+      "https://github.com/raagulmanoharan/CanvasTerminal.git",
+      "refs/heads/main"
+    ],
+    "cwd": "/workspace/canvas-ide-tracker-integration",
+    "actualExitCode": 0,
+    "combinedToolOutput": "9918f9358ed89dafedf2222c6473dd1d81c256c1\trefs/heads/main\n",
+    "initialToolChunk": "db0753",
+    "completedToolChunk": "9deb2f",
+    "boundary": "Actual authenticated Git remote ref read; GitHub branch-search connector exposes branch names only."
+  },
+  "storedArchiveDownload": {
+    "attempted": true,
+    "result": "failed",
+    "error": "file could not be authorized or resolved",
+    "scope": "Exact native get_site_version.archive_storage.sediment_file_id passed to authorized download_file; no identityless HTTP, bypass token, alternate identity or retry."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "label": "targeted-policy-module-workflow",
+  "command": [
+    "node",
+    "--test",
+    "--test-isolation=none",
+    "tests/delivery-pages-workflow.test.mjs",
+    "tests/delivery-publication.test.mjs",
+    "tests/sprint-value-review.test.mjs"
+  ],
+  "cwd": "/workspace/canvas-ide-tracker-integration",
+  "environmentOverrides": {
+    "NODE_PATH": "/workspace/canvas-ide/node_modules",
+    "DELIVERY_EVIDENCE_PARENT": "/tmp/canvas-cid007-q-local-2033203/outputs",
+    "DELIVERY_BROWSER_EXECUTABLE": "/usr/bin/chromium"
+  },
+  "PATH_prefix": "/workspace/canvas-ide/node_modules/.bin",
+  "startedAt": "2026-11-28T03:40:33.546110+00:00",
+  "exitCode": 0,
+  "stdout": "targeted-policy-module-workflow.stdout",
+  "stderr": "targeted-policy-module-workflow.stderr",
+  "pid": 272235,
+  "finishedAt": "2026-11-28T03:40:33.760260+00:00"
+}

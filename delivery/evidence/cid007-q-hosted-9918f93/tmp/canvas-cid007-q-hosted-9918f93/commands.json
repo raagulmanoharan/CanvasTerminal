@@ -1,0 +1,201 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:33.046501+00:00",
+    "finishedAt": "2026-11-28T03:55:33.048080+00:00",
+    "exitCode": 0,
+    "stdout": "site-head.stdout",
+    "stderr": "site-head.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:33.048176+00:00",
+    "finishedAt": "2026-11-28T03:55:33.049834+00:00",
+    "exitCode": 0,
+    "stdout": "site-clean.stdout",
+    "stderr": "site-clean.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/workspace/canvas-ide-tracker-integration",
+    "startedAt": "2026-11-28T03:55:33.049972+00:00",
+    "finishedAt": "2026-11-28T03:55:33.051375+00:00",
+    "exitCode": 0,
+    "stdout": "canonical-head.stdout",
+    "stderr": "canonical-head.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/workspace/canvas-ide-tracker-integration",
+    "startedAt": "2026-11-28T03:55:33.051471+00:00",
+    "finishedAt": "2026-11-28T03:55:33.066747+00:00",
+    "exitCode": 0,
+    "stdout": "canonical-clean.stdout",
+    "stderr": "canonical-clean.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "ls-remote",
+      "--exit-code",
+      "https://github.com/raagulmanoharan/CanvasTerminal.git",
+      "refs/heads/main"
+    ],
+    "cwd": "/workspace/canvas-ide-tracker-integration",
+    "startedAt": "2026-11-28T03:55:33.066912+00:00",
+    "finishedAt": "2026-11-28T03:55:34.536669+00:00",
+    "exitCode": 0,
+    "stdout": "github-remote-main.stdout",
+    "stderr": "github-remote-main.stderr"
+  },
+  {
+    "command": [
+      "node",
+      "--input-type=module",
+      "-e",
+      "import{buildDeliverySite}from\"./scripts/build-delivery-site.mjs\";const result=await buildDeliverySite({outputDirectory:process.argv[1]});console.log(JSON.stringify(result.snapshot));",
+      "/tmp/canvas-cid007-q-hosted-9918f93/canonical-build"
+    ],
+    "cwd": "/workspace/canvas-ide-tracker-integration",
+    "startedAt": "2026-11-28T03:55:34.536888+00:00",
+    "finishedAt": "2026-11-28T03:55:34.636688+00:00",
+    "exitCode": 0,
+    "stdout": "canonical-static-build.stdout",
+    "stderr": "canonical-static-build.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:.openai/hosting.json"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.647346+00:00",
+    "finishedAt": "2026-11-28T03:55:34.650158+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-0.stdout",
+    "stderr": "source-entry-0.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:dist/.nojekyll"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.650418+00:00",
+    "finishedAt": "2026-11-28T03:55:34.652162+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-1.stdout",
+    "stderr": "source-entry-1.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:dist/app.js"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.652481+00:00",
+    "finishedAt": "2026-11-28T03:55:34.654417+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-2.stdout",
+    "stderr": "source-entry-2.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:dist/board.json"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.654659+00:00",
+    "finishedAt": "2026-11-28T03:55:34.661619+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-3.stdout",
+    "stderr": "source-entry-3.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:dist/index.html"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.665227+00:00",
+    "finishedAt": "2026-11-28T03:55:34.667203+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-4.stdout",
+    "stderr": "source-entry-4.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:dist/modules.js"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.667535+00:00",
+    "finishedAt": "2026-11-28T03:55:34.669129+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-5.stdout",
+    "stderr": "source-entry-5.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:dist/modules.json"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.669361+00:00",
+    "finishedAt": "2026-11-28T03:55:34.670800+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-6.stdout",
+    "stderr": "source-entry-6.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:dist/snapshot.json"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.671039+00:00",
+    "finishedAt": "2026-11-28T03:55:34.672574+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-7.stdout",
+    "stderr": "source-entry-7.stderr"
+  },
+  {
+    "command": [
+      "git",
+      "show",
+      "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2:dist/styles.css"
+    ],
+    "cwd": "/workspace/sites/canvas-terminal-progress",
+    "startedAt": "2026-11-28T03:55:34.672765+00:00",
+    "finishedAt": "2026-11-28T03:55:34.674369+00:00",
+    "exitCode": 0,
+    "stdout": "source-entry-8.stdout",
+    "stderr": "source-entry-8.stderr"
+  }
+]

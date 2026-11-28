@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "cardId": "CID-007",
+  "actor": "V",
+  "kind": "review",
+  "commit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+  "decision": "approved",
+  "result": "passed",
+  "sourceDirty": false,
+  "boundary": "inspection",
+  "dateUtc": "2026-11-28T04:00:14.599593+00:00",
+  "checks": [
+    "tracker_hosted",
+    "repository_checkpoint",
+    "delivery_publication_review"
+  ],
+  "command": "Bounded independent review: native read-only get_site/get_site_version, exact local Site Git/canonical Git/archive payload comparison and conventional canonical-tar full SHA-256 reconstruction; inspect sealed Q hosting/checkpoint evidence",
+  "environment": "Linux workspace; Python3 standard library; read-only native Sites metadata; isolated new /tmp report/probe paths",
+  "exitCode": 0,
+  "signal": null,
+  "truncated": false,
+  "qualification": "Service-confirmed owner-private publication with exact canonical source and stored-content metadata hash binding. This is sufficient for the CID-007 tracker_hosted delivery-tooling check; no concrete reason remains to block sharing the owner-private URL.",
+  "siteUrl": "https://canvas-terminal-progress-raagul.raagulmanoharan.chatgpt.site",
+  "versionNumber": 1,
+  "siteSourceCommit": "1aecfbfcba4a6fd6930b1b292e71fcc24cef0ab2",
+  "canonicalCommit": "9918f9358ed89dafedf2222c6473dd1d81c256c1",
+  "sourceReviewContinuity": "Prior exact991 source review remains applicable; no Site/API wrapper or application code changed.",
+  "skillContract": {
+    "name": "sites:sites",
+    "uri": "skill://plugin_connector_1p_689987207de08191979cf68eca2941c6/sites/SKILL.md",
+    "section": "6. Finish",
+    "quote": "A successful native result with its URL verifies deployment without another status call or browser visit."
+  },
+  "nativeIndependentObservations": "native-observations.json",
+  "provenanceProbe": "provenance-result.json",
+  "actualProbeCommandResult": "verification-command-result.json",
+  "allNineArchivePayloadsMatchSiteGit": true,
+  "allEightStaticAssetsMatchCanonical991": true,
+  "gzipSha256": "6e94157f6cbfa32176e1f29516ab0b223e8026ffb7e9da0f3f9199bd837b9b3e",
+  "rawDecodedGitTarSha256": "dd9c4e70aa685bbecd51331628602857ede707c52bd585ec18fa45b65897db64",
+  "canonicalTarSha256": "74892652280852afeb7426bfc004534830c7f64bde03f15c43331021bab1d480",
+  "nativeStorageContentHash": "sha256:74892652280852afeb7426bfc004534830c7f64bde03f15c43331021bab1d480",
+  "nativeStorageSizeBytes": 942080,
+  "nativeStorageFileCount": 9,
+  "canonicalTarRepresentation": "PAX format; nine sorted regular files; no directory entries; uid/gid0; empty user/group; mtime0; mode0644",
+  "interpretation": [
+    "Native version1 identifies exactly the pushed Site source commit1aecfbf and deployment ID; independent get_site confirms active URL and one-owner/no-other-audience configuration.",
+    "The submitted archive has exactly hosting identity plus eight static files; additional Site Git README/publication-inputs are not in the deployed archive.",
+    "The eight static files reproduce the canonical991 build: relative meta transforms, unchanged JS/CSS/module data/board, empty .nojekyll, and snapshot source991 with board92 and correct data hashes.",
+    "Raw submitted gzip/tar representation hashes differ from native storage metadata; conventional normalized tar representation of those same nine exact payloads matches its entire SHA-256, size and file count. This resolves the earlier unknown payload-binding comparison without asserting raw archive identity.",
+    "Together with the Sites terminal publication contract, active version metadata and source/artifact proof, this qualifies service-confirmed tracker publication. Owner-page or served-body observation is not required by that contract and is not claimed."
+  ],
+  "QIndependentEvidence": {
+    "path": "/tmp/canvas-cid007-q-hosted-9918f93/report.json",
+    "sha256": "2edc1b3392d76a49e5685179731dc9a13f8f41f3db28816c9a1d8a963bbe7370",
+    "copiedReport": "Q-hosted-report.json",
+    "flatManifestSha256": "6138ec5afbfc45f88f702cdef32901aa24f057952b0e388d896c263bfa3fbadf",
+    "repositoryCheckpoint": "Q actual remote query identifies GitHub main991; root verified Site source remote1aec. V did not repeat remote/network Git operations.",
+    "localBehavior": "Q actual14local+10nested browser and46targeted checks executed203; exact991 continuity carried unchanged inputs. These remain local tests, not hosted browser observations."
+  },
+  "preservedLimits": [
+    "The authorized Q Sediment download could not authorize/resolve the exact file and remains preserved in Q evidence. V made no download retry or bypass.",
+    "V independently matched service-reported stored-content commitment, but did not directly retrieve native stored archive bytes or make an owner browser/served HTTP visit.",
+    "No owner authentication bypass, identityless Site API request, audience change, Site mutation, remote push or publication was performed by V.",
+    "No actual GitHub Pages/workflow execution, product IDE/provider/recovery gate, human UX comparison, adoption, true multiplayer-value review or G0 approval is established.",
+    "Canonical/source snapshot remains board92 with54cards, seven prior Done and all sprint valueReview fields null; only lead updates delivery status."
+  ],
+  "reviewerProbeFailuresPreserved": [
+    {
+      "artifact": "attempt1/classification.json",
+      "actualExit": 1,
+      "classification": "Initial probe incorrectly expected only9files in Site source tree, although allowlisted archive contains9 while source also contains2documentation/provenance files. Corrected source-superset assertion; all original evidence preserved. No artifact defect."
+    },
+    {
+      "artifact": "reviewer-search-failure.json",
+      "actualExit": 2,
+      "truncated": true,
+      "classification": "Overbroad reviewer filename inventory encountered unrelated /tmp permission-denied directories; later inspection used exact assigned paths. No unrelated file contents read or source mutations."
+    }
+  ],
+  "openPublicationReviewFindings": [],
+  "valueReviewApproved": false,
+  "G0Advanced": false,
+  "flatSha256Manifest": "SHA256SUMS"
+}

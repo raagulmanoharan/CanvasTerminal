@@ -1,0 +1,29 @@
+{
+  "keys": [
+    "schemaVersion",
+    "description",
+    "files"
+  ],
+  "count": 37,
+  "sample": {
+    "package": "@theia/plugin-ext",
+    "version": "1.77.0",
+    "path": "src/plugin/type-converters.ts",
+    "beforeSha256": "6424444520668630ee8825e14ae27b7c5bf9e05283cd61e907c9d9c177a3365c",
+    "afterSha256": "1ff572cded318e8294039b2551d334a59e8db4b750199367964f872e5cc62eef",
+    "replacements": [
+      {
+        "before": "export function fromTextEdit(edit: theia.TextEdit): model.TextEdit {\n    return {\n        text: edit.newText,\n        range: fromRange(edit.range)\n    };\n}",
+        "after": "export function fromTextEdit(edit: theia.TextEdit): model.TextEdit {\n    const result: model.TextEdit = {\n        text: edit.newText,\n        range: fromRange(edit.range)\n    };\n    const newEol = edit.newEol;\n    if (newEol !== undefined) {\n        if (newEol !== types.EndOfLine.LF && newEol !== types.EndOfLine.CRLF) throw new Error('Invalid TextEdit EOL');\n        // VS Code EndOfLine is 1/2; the native EndOfLineSequence is 0/1.\n        result.eol = newEol === types.EndOfLine.LF ? 0 : 1;\n    }\n    return result;\n}"
+      },
+      {
+        "before": "modelVersionId: doc?.version,\n                textEdit: fromTextEdit(entry.edit),",
+        "after": "modelVersionId: doc?.document.version,\n                textEdit: fromTextEdit(entry.edit),"
+      },
+      {
+        "before": "modelVersionId: doc?.version,\n                textEdit: fromSnippetTextEdit(entry.edit),",
+        "after": "modelVersionId: doc?.document.version,\n                textEdit: fromSnippetTextEdit(entry.edit),"
+      }
+    ]
+  }
+}

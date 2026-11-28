@@ -1,0 +1,85 @@
+--- /tmp/canvas-bug061-q-probe-c291-v1/q-helper-probe.test.mjs	2026-11-28 03:27:54.820532116 +0000
++++ /tmp/canvas-bug061-q-probes-022-v2/q-helper-probe.test.mjs	2026-11-28 03:47:24.091321712 +0000
+@@ -1,7 +1,7 @@
+ // Independent Q component probe, AUTHORING ONLY until independent V approval.
+-// Exact dormant helper/adapter/conversion/history are the subject. Providers,
++// Exact helper/adapter/conversion/history are the subject. Providers,
+ // models, source commits and transport are controlled inputs. Native caller
+-// hooks are NOT wired at c291; no test here proves native pre-provider capture,
++// hooks are tested separately; this helper probe proves no native pre-provider capture,
+ // actual applyCodeAction commands/notifications, durability or UI behavior.
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+@@ -18,7 +18,7 @@
+ const base = new URL('.', import.meta.url), inputs = JSON.parse(fs.readFileSync(new URL('inputs.json', base)));
+ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+ for (const [path, expected] of Object.entries(inputs.gitFiles)) assert.equal(digest(fs.readFileSync(new URL('source/' + path, base))), expected.sha256, path);
+-assert.equal(inputs.sourceCommit, 'c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc');
++assert.equal(inputs.sourceCommit, '022223463d4e32fa557f9b47af9ecef1720b2d32');
+ assert.equal(digest(fs.readFileSync(new URL(inputs.extraction.output, base))), inputs.extraction.outputSha256, 'Exact setEol extraction');
+ const output = resolve(process.env.Q61_OUT ?? '/tmp/BUG061-Q-OUTPUT-NOT-AUTHORIZED');
+ assert.ok(process.env.Q61_OUT && output.startsWith('/tmp/'), 'Set Q61_OUT to one NEW /tmp output directory after independent approval');
+@@ -96,7 +96,7 @@
+     const f = fixture(id); let result = 'failed', failure;
+     try { await body(f); result = 'passed'; }
+     catch (error) { failure = { name: error.name, message: error.message, code: error.code, stack: error.stack }; throw error; }
+-    finally { const record = { id, title, result, failure, events: f.events, effects: f.effects, finalState: f.state(), scope: 'controlled component; exact dormant API, not native hooks' }; all.push(record); fs.writeFileSync(output + '/' + id + '.json', JSON.stringify(record, null, 2) + '\n'); f.close(); }
++    finally { const record = { id, title, result, failure, events: f.events, effects: f.effects, finalState: f.state(), scope: 'controlled helper component; native integration tested separately' }; all.push(record); fs.writeFileSync(output + '/' + id + '.json', JSON.stringify(record, null, 2) + '\n'); f.close(); }
+   });
+ }
+ const isStale = error => error.code === 'stale_source';
+@@ -125,15 +125,21 @@
+ for (const timing of ['before-resolve', 'during-resolve']) component('Q61-D03-' + timing, 'lazy discovery cannot be refreshed by a later resolve capture', async f => {
+   const original = { title: 'Lazy cross-file action', cacheId: 207 }, item = f.guard.bindCodeAction({ action: original }, await f.begin()), descriptor = item.canvasSourceEditGuard;
+   assert.equal(descriptor.originalAction, original); assert.equal(Object.keys(item).includes('canvasSourceEditGuard'), false);
+-  if (timing === 'before-resolve') f.install('B', '// before selection\n' + initial.B.value);
+-  const resolveCapture = await descriptor.beginResolve();
+-  // This controlled resolver uses old discovery ranges on purpose. Native
+-  // CodeActionItem.resolve integration remains pending the native-hook commit.
++  const prefix = '// Q61_LONG_PEER_' + 'P'.repeat(256) + '\n';
++  if (timing === 'before-resolve') f.install('B', prefix + initial.B.value);
++  const resolveCapture = await descriptor.beginResolve(), entered = deferred(), release = deferred();
+   const returnedEdit = { edits: ranges(initial.B.value, names.old).map(range => ({ resource: uri(initial.B.path), textEdit: { range, text: names.next } })) };
+-  const provider = { async resolve(candidate) { assert.equal(candidate, original); f.note('controlled-resolver-enter'); return returnedEdit; } };
+-  if (timing === 'during-resolve') f.install('B', '// during resolution\n' + initial.B.value);
+-  const peer = f.state(); item.action.edit = descriptor.resolved(resolveCapture, await provider.resolve(descriptor.originalAction)); assert.equal(f.guard.context(item.action.edit).captures.length, 2);
++  const provider = { async resolve(candidate) { assert.equal(candidate, original); f.note('controlled-resolver-enter'); entered.release(); await release.promise; f.note('controlled-resolver-return'); return returnedEdit; } };
++  const resolving = provider.resolve(descriptor.originalAction); await entered.promise;
++  if (timing === 'during-resolve') f.install('B', prefix + initial.B.value);
++  // Every stale DTO range remains valid against current text: a missing discovery
++  // guard must be caught by actual rejection/effects, never invalid-position noise.
++  const lines = f.native.get('B').value.split('\n');
++  for (const { textEdit: { range } } of returnedEdit.edits) assert.ok(range.startLineNumber >= 1 && range.endLineNumber <= lines.length && range.startColumn >= 1 && range.endColumn <= lines[range.endLineNumber - 1].length + 1);
++  const peer = f.state(); release.release(); item.action.edit = descriptor.resolved(resolveCapture, await resolving);
+   await assert.rejects(f.adapter.apply(item.action.edit), isStale); assertNoEffect(f, peer);
++  assert.equal(f.guard.context(item.action.edit).captures.length, 2);
++  if (timing === 'during-resolve') { const enter=f.events.find(e=>e.event==='controlled-resolver-enter').sequence, mutation=f.events.find(e=>e.event==='controlled-commit').sequence, returned=f.events.find(e=>e.event==='controlled-resolver-return').sequence; assert.ok(enter < mutation && mutation < returned); }
+ });
+ component('Q61-D04', 'own optimistic text is acknowledged before helper computation basis', async f => {
+   const optimistic = '// own unsaved prefix\n' + initial.A.value, model = f.native.get('A'); model.value = optimistic; model.version++;
+@@ -181,10 +187,14 @@
+   command.id = 'later.command'; command.arguments.push(9); assert.equal(item.action.command.id, 'selected.command'); assert.deepEqual(item.action.command.arguments, [7]);
+   await assert.rejects(f.adapter.apply(item.action.edit), isStale); assertNoEffect(f); f.note('boundary-limit', { actualCommandExecutionAndNotificationTested: false });
+ });
+-component('Q61-D11', 'actual ResourceEdit conversion transfers context and guard rejects lost/mixed native arrays', async f => {
+-  const a = await f.wrapped(), b = await f.wrapped(), converted = f.adapter.convert(a); assert.equal(f.guard.context(converted), f.guard.context(a));
++component('Q61-D11', 'actual ResourceEdit conversion rejects stale peer state before structural context checks', async f => {
++  const a = await f.wrapped(), b = await f.wrapped(), converted = f.adapter.convert(a);
++  const prefix = '// Q61_LONG_PEER_' + 'P'.repeat(256) + '\n'; f.install('B', prefix + initial.B.value); const peer=f.state();
++  // Native options deliberately absent: if provenance transfer is lost this is
++  // an ordinary public batch and would accept corrupt but in-bounds old ranges.
++  await assert.rejects(f.adapter.apply(converted), isStale); assertNoEffect(f,peer);
++  assert.equal(f.guard.context(converted), f.guard.context(a));
+   for (const bad of [ResourceEdit.convert(a), [...converted], [...converted, ...f.adapter.convert(b)]]) assert.throws(() => f.guard.assertFresh(bad, bad, { code: 'undoredo.rename' }), isStale);
+-  assertNoEffect(f); f.note('boundary-limit', { nativeBulkOptionsForwardedAtDormantCheckpoint: false });
+ });
+ for (const kind of ['create', 'rename']) component('Q61-D12-' + kind, 'pending absent destination conflicts even without an existing target ID', async f => {
+   const input = await f.wrapped([{ newResource: uri('src/new-destination.ts') }]); f.session.pending.push({ fileIds: ['unknown-to-manifest'], request: { operations: [{ kind, fileId: 'unknown-to-manifest', path: 'src/new-destination.ts' }] } });
+@@ -220,6 +230,6 @@
+   await assert.rejects(f.adapter.apply(input), isStale); assertNoEffect(f);
+ });
+ test.after(() => {
+-  const report = { schemaVersion: 1, kind: 'independent_dormant_helper_component_probe', sourceCommit: inputs.sourceCommit, inputManifestSha256: digest(fs.readFileSync(new URL('inputs.json', base))), checks: all.map(({ id, title, result, failure }) => ({ id, title, result, failure })), pass: all.filter(x => x.result === 'passed').length, fail: all.filter(x => x.result !== 'passed').length, boundary: 'Controlled component inputs; no actual patched native provider invocation, no native command/notification execution, no durable DB/browser/provider/runtime or product gate proof.', nativeHookProtectionQualified: false, architectureProofsVerified: [], productReleaseGatesPassed: [], normalGroupsQualified: [], mutantsQualified: [], scratchQualified: [] };
++  const report = { schemaVersion: 1, kind: 'independent_provider_helper_component_probe', sourceCommit: inputs.sourceCommit, inputManifestSha256: digest(fs.readFileSync(new URL('inputs.json', base))), checks: all.map(({ id, title, result, failure }) => ({ id, title, result, failure })), pass: all.filter(x => x.result === 'passed').length, fail: all.filter(x => x.result !== 'passed').length, boundary: 'Controlled helper component inputs; actual native provider/command/notification paths are tested separately, not by this helper file. No durable DB/browser/provider/runtime or product gate proof.', nativeHookProtectionQualified: false, architectureProofsVerified: [], productReleaseGatesPassed: [], normalGroupsQualified: [], mutantsQualified: [], scratchQualified: [] };
+   fs.writeFileSync(output + '/report.json', JSON.stringify(report, null, 2) + '\n');
+ });

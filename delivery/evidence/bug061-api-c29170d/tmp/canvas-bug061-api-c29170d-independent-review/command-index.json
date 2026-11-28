@@ -1,0 +1,227 @@
+[
+  {
+    "argv": [
+      "cat",
+      "/tmp/canvas-bug061-builder-api-v1.md"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:20:44.909274+00:00",
+    "completed_at": "2026-11-28T03:20:44.910048+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "01-stdout.txt",
+    "stderr_file": "01-stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/canvas-ide-theia-collaboration",
+      "show",
+      "--format=fuller",
+      "--stat",
+      "c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:20:44.910121+00:00",
+    "completed_at": "2026-11-28T03:20:44.912989+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "02-stdout.txt",
+    "stderr_file": "02-stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/canvas-ide-theia-collaboration",
+      "diff-tree",
+      "--no-commit-id",
+      "--name-status",
+      "-r",
+      "c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:20:44.913047+00:00",
+    "completed_at": "2026-11-28T03:20:44.914638+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "03-stdout.txt",
+    "stderr_file": "03-stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/canvas-ide-theia-collaboration",
+      "show",
+      "c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc:packages/theia-source/src/browser/provider-edits.js"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:21:04.274637+00:00",
+    "completed_at": "2026-11-28T03:21:04.276410+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "04-stdout.txt",
+    "stderr_file": "04-stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/canvas-ide-theia-collaboration",
+      "diff",
+      "532e91a33765b71cfa5955fb3b8dc8029b441afc",
+      "c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc",
+      "--",
+      "packages/theia-source/src/browser/bulk.js",
+      "packages/theia-source/src/browser/frontend-module.js",
+      "packages/theia-source/src/browser/history.js",
+      "packages/theia-source/src/browser/model.js",
+      "packages/theia-source/src/browser/session.js"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:21:04.740396+00:00",
+    "completed_at": "2026-11-28T03:21:04.743744+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "05-stdout.txt",
+    "stderr_file": "05-stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/canvas-ide-theia-collaboration",
+      "show",
+      "c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc:packages/theia-source/test/provider-edits.test.mjs"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:22:05.903160+00:00",
+    "completed_at": "2026-11-28T03:22:05.905103+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "06-stdout.txt",
+    "stderr_file": "06-stderr.txt"
+  },
+  {
+    "argv": [
+      "python3",
+      "-c",
+      "import pathlib,json; repo=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration\");ps=[\"node_modules\",\"packages/theia-source/node_modules\",\"packages/source-runtime/node_modules\",\"apps/theia/node_modules\"]; print(json.dumps([{ \"path\":str(repo/p),\"exists\":(repo/p).exists(),\"symlink\":(repo/p).is_symlink(),\"resolved\":str((repo/p).resolve())} for p in ps],indent=2));print((repo/\"packages/theia-source/package.json\").read_text());print((repo/\"packages/source-runtime/package.json\").read_text())"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:22:59.463369+00:00",
+    "completed_at": "2026-11-28T03:22:59.483836+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "07-stdout.txt",
+    "stderr_file": "07-stderr.txt"
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/canvas-ide-theia-collaboration",
+      "archive",
+      "--format=tar",
+      "--output",
+      "/tmp/canvas-bug061-api-c29170d-independent-review/api-source.tar",
+      "c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc",
+      "--",
+      "packages/theia-source",
+      "packages/source-runtime",
+      "packages/contracts"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:22:59.989668+00:00",
+    "completed_at": "2026-11-28T03:23:00.006868+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "08-stdout.txt",
+    "stderr_file": "08-stderr.txt"
+  },
+  {
+    "argv": [
+      "python3",
+      "-c",
+      "import pathlib,tarfile,json,hashlib;root=pathlib.Path(\"/tmp/canvas-bug061-api-c29170d-independent-review\");target=root/\"source\";target.mkdir();archive=root/\"api-source.tar\"; shared=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules\")\nwith tarfile.open(archive) as t:t.extractall(target,filter=\"data\")\nmods=target/\"node_modules\";mods.mkdir()\nfor p in shared.iterdir():\n if p.name==\"@canvas\":continue\n (mods/p.name).symlink_to(p,target_is_directory=p.is_dir())\ncanvas=mods/\"@canvas\";canvas.mkdir()\nfor name in [\"source-runtime\",\"contracts\",\"theia-source\"]:(canvas/name).symlink_to(target/\"packages\"/name,target_is_directory=True)\nrows=[]\nfor name in [\"@theia/monaco-editor-core/esm/vs/editor/browser/services/bulkEditService.js\",\"@theia/monaco-editor-core/package.json\",\"yjs/package.json\",\"lib0/package.json\"]:\n p=shared/name;b=p.read_bytes();rows.append({\"path\":str(p),\"resolved\":str(p.resolve()),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()})\nfor p in sorted((target/\"packages\").rglob(\"*\")):\n if p.is_file():rows.append({\"path\":str(p.relative_to(target)),\"bytes\":p.stat().st_size,\"sha256\":hashlib.sha256(p.read_bytes()).hexdigest()})\no={\"candidate\":\"c29170d3f73f5bf4d9651aeb5275eaa83fc61cdc\",\"archiveSha256\":hashlib.sha256(archive.read_bytes()).hexdigest(),\"privateTree\":str(target),\"dependencyPolicy\":\"Private top-level symlinks only; private exact Git @canvas sources; shared installed dependencies read only; no install or patch command\",\"fileCount\":len(rows),\"files\":rows};(root/\"private-setup.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps({k:v for k,v in o.items() if k!=\"files\"},indent=2))"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:24:20.261827+00:00",
+    "completed_at": "2026-11-28T03:24:20.324695+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "09-stdout.txt",
+    "stderr_file": "09-stderr.txt"
+  },
+  {
+    "argv": [
+      "node",
+      "--test",
+      "--test-isolation=none",
+      "--test-reporter=spec",
+      "packages/theia-source/test/provider-edits.test.mjs"
+    ],
+    "cwd": "/tmp/canvas-bug061-api-c29170d-independent-review/source",
+    "started_at": "2026-11-28T03:24:20.802367+00:00",
+    "completed_at": "2026-11-28T03:24:20.968555+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "10-stdout.txt",
+    "stderr_file": "10-stderr.txt"
+  },
+  {
+    "argv": [
+      "cat",
+      "/tmp/canvas-bug061-builder-module1/checks.json"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:24:48.060791+00:00",
+    "completed_at": "2026-11-28T03:24:48.061819+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "11-stdout.txt",
+    "stderr_file": "11-stderr.txt"
+  },
+  {
+    "argv": [
+      "rg",
+      "--files",
+      "/tmp/canvas-bug061-builder-module1"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:24:48.512124+00:00",
+    "completed_at": "2026-11-28T03:24:48.515361+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "12-stdout.txt",
+    "stderr_file": "12-stderr.txt"
+  },
+  {
+    "argv": [
+      "python3",
+      "-c",
+      "import pathlib,json,re,hashlib;root=pathlib.Path(\"/tmp/canvas-bug061-api-c29170d-independent-review\");p=pathlib.Path(\"/tmp/canvas-bug061-builder-module1\");out=[]\nfor n in [\"shared-before.json\",\"shared-after.json\"]:\n d=json.loads((p/n).read_text());out.append({\"name\":n,\"type\":type(d).__name__,\"length\":len(d),\"keys\":list(d) if isinstance(d,dict) else None,\"sample\":list(d.items())[:1] if isinstance(d,dict) else d[:1]})\nfor n in [\"targeted.stdout\",\"regression.stdout\"]:\n b=(p/n).read_bytes();t=b.decode();out.append({\"name\":n,\"sha256\":hashlib.sha256(b).hexdigest(),\"bytes\":len(b),\"totals\":{k:re.findall(r\"^(?:#|\u2139) \"+k+r\" (\\d+)$\",t,re.M) for k in [\"tests\",\"pass\",\"fail\"]}})\nprint(json.dumps(out,indent=2))"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:25:10.699230+00:00",
+    "completed_at": "2026-11-28T03:25:10.720560+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "13-stdout.txt",
+    "stderr_file": "13-stderr.txt"
+  },
+  {
+    "argv": [
+      "python3",
+      "-c",
+      "import pathlib,json,hashlib,re;root=pathlib.Path(\"/tmp/canvas-bug061-api-c29170d-independent-review\");author=pathlib.Path(\"/tmp/canvas-bug061-builder-module1\");shared=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules\");before=json.loads((author/\"shared-before.json\").read_text());after=json.loads((author/\"shared-after.json\").read_text());rows=[{\"path\":x[\"path\"],\"expectedSha256\":x[\"sha256\"],\"actualSha256\":hashlib.sha256((shared/x[\"path\"]).read_bytes()).hexdigest()} for x in before];identity=json.loads((root/\"private-setup.json\").read_text());private=[]\nfor r in identity[\"files\"]:\n p=pathlib.Path(r[\"path\"]);p=p if p.is_absolute() else root/\"source\"/p;private.append({\"path\":str(p),\"unchanged\":hashlib.sha256(p.read_bytes()).hexdigest()==r[\"sha256\"]})\nlogs=[]\nfor cmd in json.loads((author/\"checks.json\").read_text())[\"commands\"]:\n out=(author/cmd[\"stdout\"]).read_bytes();err=(author/cmd[\"stderr\"]).read_bytes();t=out.decode();logs.append({**cmd,\"stdoutSha256\":hashlib.sha256(out).hexdigest(),\"stderrSha256\":hashlib.sha256(err).hexdigest(),\"stdoutBytes\":len(out),\"stderrBytes\":len(err),\"totals\":{k:int(re.findall(r\"^(?:#|\u2139) \"+k+r\" (\\d+)$\",t,re.M)[-1]) for k in [\"tests\",\"pass\",\"fail\"]}})\no={\"sharedBeforeAfterEqual\":before==after,\"sharedCount\":len(rows),\"sharedAllCurrentlyMatch\":all(r[\"actualSha256\"]==r[\"expectedSha256\"] for r in rows),\"shared\":rows,\"privateAllUnchanged\":all(r[\"unchanged\"] for r in private),\"private\":private,\"authorCommandsInspected\":logs};(root/\"post-checks.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps({k:v for k,v in o.items() if k not in [\"shared\",\"private\"]},indent=2));assert o[\"sharedBeforeAfterEqual\"] and o[\"sharedAllCurrentlyMatch\"] and o[\"privateAllUnchanged\"] and len(rows)==37 and all(r[\"exitCode\"]==0 and r[\"totals\"][\"fail\"]==0 for r in logs)"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:26:28.569143+00:00",
+    "completed_at": "2026-11-28T03:26:28.609726+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "14-stdout.txt",
+    "stderr_file": "14-stderr.txt"
+  },
+  {
+    "argv": [
+      "python3",
+      "/tmp/canvas-bug061-api-c29170d-independent-review/write-review.py"
+    ],
+    "cwd": "/workspace",
+    "started_at": "2026-11-28T03:27:41.789257+00:00",
+    "completed_at": "2026-11-28T03:27:41.821282+00:00",
+    "actual_exit_code": 0,
+    "stdout_file": "review-generation-stdout.txt",
+    "stderr_file": "review-generation-stderr.txt"
+  }
+]

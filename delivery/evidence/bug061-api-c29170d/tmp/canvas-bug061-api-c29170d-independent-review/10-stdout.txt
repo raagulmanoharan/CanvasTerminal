@@ -1,0 +1,27 @@
+✔ compute capture protects the second affected file without an initiating model change (14.00432ms)
+✔ unrelated committed changes after compute are accepted with affected-only versions (1.741492ms)
+✔ own optimistic text is flushed before capture without resampling the native model (1.523042ms)
+✔ provider setup rejects model changes before computation (0.517872ms)
+✔ provider setup rejects publication-map changes before computation (0.281155ms)
+✔ provider setup rejects pending changes before computation (0.543762ms)
+✔ reused provider WorkspaceEdit and range objects cannot refresh or mutate an older wrapper (2.344443ms)
+✔ actual conversion transfers provenance; lost or mixed native context fails closed at the guard (0.598154ms)
+✔ lazy action original cacheId mutation invalidates its owner (0.742902ms)
+✔ lazy action original edit mutation invalidates its owner (0.48288ms)
+✔ action reuse invalidates old ownership and legitimate same-candidate resolve retains both captures (1.073672ms)
+✔ prototype fields and held command/argument containers are materialized (0.616181ms)
+✔ pending create destination conflicts with captured absence (0.981653ms)
+✔ pending rename destination conflicts with captured absence (0.255366ms)
+✔ ordered create-then-text retains virtual destination support (1.309879ms)
+✔ ordered rename-then-text retains virtual destination support (1.379875ms)
+✔ late stale contents rejects before first upload or semantic append (3.168868ms)
+✔ guarded EOL nested-flush staleness preserves undo and redo (1.827891ms)
+✔ guarded EOL synchronous enqueue failure retains a rejection barrier (1.302398ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.686606

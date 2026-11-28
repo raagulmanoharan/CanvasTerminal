@@ -1,0 +1,69 @@
+diff --git a/packages/theia-source/patches/generate.mjs b/packages/theia-source/patches/generate.mjs
+index feef889..5a0588b 100644
+--- a/packages/theia-source/patches/generate.mjs
++++ b/packages/theia-source/patches/generate.mjs
+@@ -159,7 +159,7 @@ await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/cod
+   r(application, `    try {
+ ${application.trimEnd().split('\n').map(line => '    ' + line).join('\n')}
+     } catch (err) {
+-        if (item.canvasSourceEditGuard) notificationService.error(asMessage(err));
++        if (item.canvasSourceEditGuard || err?.[Symbol.for('canvas.source.provider-rejection.v1')] === true) notificationService.error(asMessage(err));
+         throw err;
+     }
+ `);
+diff --git a/packages/theia-source/src/browser/provider-edits.js b/packages/theia-source/src/browser/provider-edits.js
+index 998d5e9..589cf10 100644
+--- a/packages/theia-source/src/browser/provider-edits.js
++++ b/packages/theia-source/src/browser/provider-edits.js
+@@ -7,7 +7,8 @@ const optionFields = ['overwrite', 'ignoreIfNotExists', 'ignoreIfExists', 'recur
+ const rangeFields = ['startLineNumber', 'startColumn', 'endLineNumber', 'endColumn'];
+ const fileFields = ['id', 'path', 'version', 'encoding', 'eol', 'eolRevision', 'utf8Bom', 'executable'];
+ const nativeWriters = new Set(['undoredo.rename', 'undoredo.codeAction']);
+-const stale = message => new SourceProtocolError(message, 'stale_source');
++const sourceRejection = Symbol.for('canvas.source.provider-rejection.v1');
++const stale = message => Object.defineProperty(new SourceProtocolError(message, 'stale_source'), sourceRejection, { value: true });
+ const resources = edit => [edit.resource, edit.oldResource, edit.newResource].filter(Boolean);
+ const sameFile = (a, b) => a === undefined ? b === undefined : Boolean(b && fileFields.every(key => a[key] === b[key]));
+ const sameView = (a, b) => a.length === b.length && a.every((value, index) => Object.is(value, b[index]));
+diff --git a/packages/theia-source/test/native-provider-edits.test.mjs b/packages/theia-source/test/native-provider-edits.test.mjs
+index a831f74..c6cd8dd 100644
+--- a/packages/theia-source/test/native-provider-edits.test.mjs
++++ b/packages/theia-source/test/native-provider-edits.test.mjs
+@@ -208,6 +208,37 @@ test('ordinary noncanonical native provider and fallback keep original result id
+     assert.deepEqual(f.service.apply(result, { code: 'undoredo.rename' }), { fallback: true }); assert.deepEqual(f.effects, []);
+   } finally { f.close(); }
+ });
++test('canonical native edit from an external query visibly rejects before its attached command', async () => {
++  const f = fixture(); let set, caught;
++  try {
++    delete f.model.canvasSourceAdapter; f.model.uri = URI.file('/tmp/external-query.ts');
++    set = await f.actions({ provideCodeActions: () => ({ actions: [{ title: 'Canonical from external query', edit: { edits: [text('a.ts')] }, command: { id: 'must.not.run' } }], dispose() {} }) });
++    assert.equal(set.validActions[0].canvasSourceEditGuard, undefined);
++    await assert.rejects(f.apply(set.validActions[0]), error => { caught = error; return error.code === 'stale_source'; });
++    assert.equal(f.messages.length, 1); assert.equal(f.messages[0], caught.message); assert.deepEqual(f.commands, []); assert.deepEqual(f.effects, []);
++    assert.equal(Object.getOwnPropertyDescriptor(caught, Symbol.for('canvas.source.provider-rejection.v1')).enumerable, false);
++  } finally { set?.dispose(); f.close(); }
++});
++test('ordinary unbranded external native rejection preserves its stock notification behavior', async () => {
++  const f = fixture(), ordinary = Error('ordinary noncanonical failure'); let set;
++  try {
++    delete f.model.canvasSourceAdapter; f.model.uri = URI.file('/tmp/external-query.ts');
++    const edit = { ...text('a.ts'), resource: URI.file('/tmp/external-target.ts') };
++    set = await f.actions({ provideCodeActions: () => ({ actions: [{ title: 'External action', edit: { edits: [edit] }, command: { id: 'must.not.run' } }], dispose() {} }) });
++    f.service.apply = async () => { throw ordinary; };
++    await assert.rejects(f.apply(set.validActions[0]), error => error === ordinary);
++    assert.deepEqual(f.messages, []); assert.deepEqual(f.commands, []); assert.deepEqual(f.effects, []);
++  } finally { set?.dispose(); f.close(); }
++});
++test('ordinary external lazy provider errors retain the native swallowed-error route', async () => {
++  const f = fixture(), ordinary = Error('ordinary external provider failure'); let set;
++  try {
++    delete f.model.canvasSourceAdapter; f.model.uri = URI.file('/tmp/external-query.ts');
++    set = await f.actions({ provideCodeActions: () => ({ actions: [{ title: 'External lazy action' }], dispose() {} }), resolveCodeAction() { throw ordinary; } });
++    await f.apply(set.validActions[0]);
++    assert.equal(unexpected.at(-1), ordinary); assert.deepEqual(f.messages, []); assert.deepEqual(f.commands, []); assert.deepEqual(f.effects, []);
++  } finally { set?.dispose(); f.close(); }
++});
+ test('native unregistered or concatenated provider results reject, ordinary public input remains supported', async () => {
+   const f = fixture();
+   try {

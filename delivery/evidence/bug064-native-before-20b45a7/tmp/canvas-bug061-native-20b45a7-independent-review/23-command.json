@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import pathlib,json,hashlib,subprocess;root=pathlib.Path(\"/tmp/canvas-bug061-native-20b45a7-independent-review\");setup=json.loads((root/\"private-setup.json\").read_text());shared=pathlib.Path(\"/workspace/canvas-ide-theia-collaboration/apps/theia/node_modules\");native=[]\nfor item in setup[\"native\"]:\n b=(shared/item[\"path\"]).read_bytes();p=(root/\"native-prefix\"/item[\"path\"]).read_bytes();native.append({\"path\":item[\"path\"],\"sharedUnchanged\":hashlib.sha256(b).hexdigest()==item[\"sharedSha256Before\"],\"privatePostimageMatches\":hashlib.sha256(p).hexdigest()==item[\"expectedAfterSha256\"],\"privateSha256\":hashlib.sha256(p).hexdigest()})\nsource=[]\nfor item in setup[\"privateSourceFiles\"]:\n p=root/\"source\"/item[\"path\"];source.append({\"path\":item[\"path\"],\"unchanged\":hashlib.sha256(p.read_bytes()).hexdigest()==item[\"sha256\"]})\nargv=[\"git\",\"-C\",\"/workspace/canvas-ide-theia-collaboration\",\"diff\",\"20b45a77ee2f16fa66be3f7ef7a659841144e4a2\",\"f49e10459b0fba2c6609d96267c74a69ab36551a\",\"--\",\"packages/theia-source/src\",\"packages/theia-source/patches\",\"packages/theia-source/package.json\",\"packages/source-runtime\",\"packages/contracts\"];r=subprocess.run(argv,capture_output=True);o={\"productContinuity\":{\"argv\":argv,\"actualExitCode\":r.returncode,\"stdout\":r.stdout.decode(),\"stderr\":r.stderr.decode(),\"unchanged\":not r.stdout and r.returncode==0},\"native\":native,\"source\":source,\"all37SharedUnchanged\":all(x[\"sharedUnchanged\"] for x in native),\"all37PrivatePostimagesMatch\":all(x[\"privatePostimageMatches\"] for x in native),\"allPrivateGitSourceUnchanged\":all(x[\"unchanged\"] for x in source),\"VProbeSha256\":hashlib.sha256((root/\"source/packages/theia-source/test/v-canonical-unregistered-notification.test.mjs\").read_bytes()).hexdigest(),\"beforeObservationSha256\":hashlib.sha256((root/\"unregistered-notification-observation.json\").read_bytes()).hexdigest()};(root/\"before-final-integrity.json\").write_text(json.dumps(o,indent=2)+\"\\n\");print(json.dumps({k:v for k,v in o.items() if k not in [\"native\",\"source\"]},indent=2));assert o[\"productContinuity\"][\"unchanged\"] and o[\"all37SharedUnchanged\"] and o[\"all37PrivatePostimagesMatch\"] and o[\"allPrivateGitSourceUnchanged\"]"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:37:22.924604+00:00",
+  "completed_at": "2026-11-28T03:37:22.957942+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "23-stdout.txt",
+  "stderr_file": "23-stderr.txt"
+}

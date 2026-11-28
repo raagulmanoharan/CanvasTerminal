@@ -1,0 +1,25 @@
+✖ native stale lazy initiating state rejects before provider or attached command under None (6.644368ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.797015
+
+✖ failing tests:
+
+test at ../../tmp/canvas-bug061-builder-mutants/swallow-lazy-guard/source/test/native-provider-edits.test.mjs:166:1
+✖ native stale lazy initiating state rejects before provider or attached command under None (6.644368ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///tmp/canvas-bug061-builder-mutants/swallow-lazy-guard/source/test/native-provider-edits.test.mjs:171:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: [Function (anonymous)],
+    operator: 'rejects',
+    diff: 'simple'
+  }

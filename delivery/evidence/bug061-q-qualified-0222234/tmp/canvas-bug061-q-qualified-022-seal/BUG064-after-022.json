@@ -1,0 +1,114 @@
+{
+  "id": "Q61-N11",
+  "title": "canonical edit from noncanonical query must visibly reject even without an item guard",
+  "result": "passed",
+  "events": [
+    {
+      "sequence": 1,
+      "event": "discovery-timer-start",
+      "delay": 1250
+    },
+    {
+      "sequence": 2,
+      "event": "discovery-timer-cleared"
+    },
+    {
+      "sequence": 3,
+      "event": "assertWritable",
+      "fileId": null
+    },
+    {
+      "sequence": 4,
+      "event": "flush-enter",
+      "ordinal": 1
+    },
+    {
+      "sequence": 5,
+      "event": "flush-return",
+      "ordinal": 1
+    },
+    {
+      "sequence": 6,
+      "event": "native-notification",
+      "message": "Native source provider result has no computation basis; request it again"
+    }
+  ],
+  "effects": [],
+  "commands": [],
+  "messages": [
+    "Native source provider result has no computation basis; request it again"
+  ],
+  "unexpectedNativeErrors": [],
+  "counters": {
+    "modelSubscriptions": 0,
+    "registrySubscriptions": 0,
+    "discoveryTimers": 0
+  },
+  "finalState": {
+    "files": [
+      {
+        "id": "A",
+        "path": "src/compute-definition.ts",
+        "version": 11,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-A",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 75,
+        "blob": "30de6e54076e4292cca65e698e07b882e7e8fd1bb54361ea09fc81cab8405020"
+      },
+      {
+        "id": "B",
+        "path": "src/compute-consumer.ts",
+        "version": 17,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-B",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 90,
+        "blob": "987b763448e396a353caef359753aabd7555f51d25ba39dcfc075a724ee151b9"
+      },
+      {
+        "id": "C",
+        "path": "src/unrelated.ts",
+        "version": 23,
+        "encoding": "utf8",
+        "eol": "lf",
+        "eolRevision": "initial-C",
+        "utf8Bom": false,
+        "executable": false,
+        "bytes": 37,
+        "blob": "f7eaf33e26611b851787d2364b5bdb0e46f375122850ba4ba3b279964da7e43a"
+      }
+    ],
+    "native": [
+      {
+        "key": "A",
+        "uri": "file:///workspace/repo/src/compute-definition.ts",
+        "version": 31,
+        "value": "export function adjustValue(value: number): number {\n  return value + 9;\n}\n",
+        "disposed": false
+      },
+      {
+        "key": "B",
+        "uri": "file:///workspace/repo/src/compute-consumer.ts",
+        "version": 47,
+        "value": "import { adjustValue } from \"./compute-definition\";\nexport const answer = adjustValue(8);\n",
+        "disposed": false
+      },
+      {
+        "key": "C",
+        "uri": "file:///workspace/repo/src/unrelated.ts",
+        "version": 59,
+        "value": "export const unrelated = \"separate\";\n",
+        "disposed": false
+      }
+    ],
+    "pending": [],
+    "docHash": "fb046932213d925406ba12d8caf89352be2223aadfd744386a5dd77190faaa0a",
+    "histories": []
+  },
+  "scope": "Exact extracted native functions + real source helper/service/conversion/gate with controlled providers/models/transport"
+}

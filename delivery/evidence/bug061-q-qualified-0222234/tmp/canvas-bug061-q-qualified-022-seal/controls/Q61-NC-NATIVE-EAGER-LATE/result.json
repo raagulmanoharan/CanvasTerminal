@@ -1,0 +1,27 @@
+{
+  "id": "Q61-NC-NATIVE-EAGER-LATE",
+  "group": "native",
+  "targetCase": "Q61-N02",
+  "actualExitCode": 1,
+  "detectedByBehavior": true,
+  "reason": "Actual native capture/provider/mutation order assertion detected late capture",
+  "failure": {
+    "name": "AssertionError",
+    "message": "Actual native capture must precede held provider invocation and peer mutation",
+    "code": "ERR_ASSERTION",
+    "stack": "AssertionError [ERR_ASSERTION]: Actual native capture must precede held provider invocation and peer mutation\n    at assertCaptureBefore (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:22:230)\n    at file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:35:164\n    at async TestContext.<anonymous> (file:///tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/candidate/q-native-probe.test.mjs:21:150)\n    at async Test.run (node:internal/test_runner/test:1409:7)\n    at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)"
+  },
+  "report": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/observations/report.json",
+  "mutantDiff": "/tmp/canvas-bug061-q-qualified-022-run1/controls/Q61-NC-NATIVE-EAGER-LATE/declared-mutant.diff",
+  "sourceBindings": [
+    {
+      "path": "getCodeActions.slice.js",
+      "sha256": "1c03c0406a82e07253f1f0a2fcac667eadb7e0472ee41b9025eaca65c103df86"
+    },
+    {
+      "path": "applyCodeAction.slice.js",
+      "sha256": "9d50d28f67044fbfcca106cbc11083cf8618642d6c6dc965710714b676fbe785"
+    }
+  ],
+  "probeAndHarnessUnchanged": true
+}

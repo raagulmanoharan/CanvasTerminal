@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-c",
+    "import json,pathlib;root=pathlib.Path(\"/tmp/canvas-bug061-builder-final-f49e104\");d=json.loads((root/\"report.json\").read_text());m=json.loads((root/\"manifest.json\").read_text());print(json.dumps({\"packDryRun\":d[\"packDryRun\"],\"patches\":d[\"patches\"],\"preservedFailures\":d[\"preservedFailures\"],\"mutantArtifactPaths\":[x[\"path\"] for x in m.get(\"files\",m.get(\"artifacts\",[])) if \"mutant\" in x[\"path\"]]},indent=2))"
+  ],
+  "cwd": "/workspace",
+  "started_at": "2026-11-28T03:43:34.826194+00:00",
+  "completed_at": "2026-11-28T03:43:34.842979+00:00",
+  "actual_exit_code": 0,
+  "stdout_file": "15-stdout.txt",
+  "stderr_file": "15-stderr.txt"
+}

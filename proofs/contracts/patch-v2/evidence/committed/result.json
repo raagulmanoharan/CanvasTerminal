@@ -1,0 +1,2328 @@
+{
+  "schemaVersion": 1,
+  "scope": "builder_type_spec_only",
+  "startedAt": "2026-11-28T00:10:02.168Z",
+  "root": "/workspace/canvas-ide-patch-contract",
+  "output": "/tmp/canvas-cid006-builder-6a656b8",
+  "node": "v24.22.1",
+  "platform": "linux",
+  "arch": "x64",
+  "frozenBaseline": "d859152a2791338c0a506a79e41c620feacfb59f",
+  "approvedProposalSha256": "670117dcfcc36ffca2978939a790ae9e7bfee0ece664c773cba417e66d939db5",
+  "approvedDeclarationBlockSha256": "e1a98df89052c99ce8c0229b8fcb4a3a053e79520e4e4032444fb2b0bf048604",
+  "commands": [
+    {
+      "name": "revision",
+      "command": "git",
+      "argv": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.169Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.174Z",
+      "log": "logs/revision.txt",
+      "logSha256": "8ff7c44c9289e215dadd6fa63dab83cb79f1aa8a4866a986b5a23049609b35dd"
+    },
+    {
+      "name": "status-before",
+      "command": "git",
+      "argv": [
+        "status",
+        "--short"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.175Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.186Z",
+      "log": "logs/status-before.txt",
+      "logSha256": "4d960851dc868100840f9aaf221c2664d7a88278c7c450b685a4b47d118116f2"
+    },
+    {
+      "name": "compiler-version",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--version"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.187Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.373Z",
+      "log": "logs/compiler-version.txt",
+      "logSha256": "78400e563a02f02b19fc1d4b924157881c0cd7222f1f38965874a2df948a9f5c"
+    },
+    {
+      "name": "frozen-packages-contracts-src-index.ts",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:packages/contracts/src/index.ts"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.374Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.377Z",
+      "log": "logs/frozen-packages-contracts-src-index.ts.txt",
+      "logSha256": "3f526443d668e7e011925beb4c21f8e5639d6d20c4361c96008e09c88fd269fe"
+    },
+    {
+      "name": "frozen-packages-contracts-src-source-v2.ts",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:packages/contracts/src/source-v2.ts"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.378Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.380Z",
+      "log": "logs/frozen-packages-contracts-src-source-v2.ts.txt",
+      "logSha256": "9126948ce937c6b0b714125486a6e3b16d85b32856e8f4ef902d11963412305b"
+    },
+    {
+      "name": "frozen-packages-contracts-type-tests-identities.ts",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:packages/contracts/type-tests/identities.ts"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.381Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.383Z",
+      "log": "logs/frozen-packages-contracts-type-tests-identities.ts.txt",
+      "logSha256": "987afbdb6fa4ed8b740b8e17022cced0770ae444104b34d47992038159a69eb0"
+    },
+    {
+      "name": "frozen-packages-contracts-type-tests-transactions.ts",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:packages/contracts/type-tests/transactions.ts"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.383Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.385Z",
+      "log": "logs/frozen-packages-contracts-type-tests-transactions.ts.txt",
+      "logSha256": "e560f6555aa11220ca14b3b97262687ee04040886a7d8ecc27fbcdde4f4990a7"
+    },
+    {
+      "name": "frozen-packages-contracts-type-tests-source-v2.ts",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:packages/contracts/type-tests/source-v2.ts"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.386Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.388Z",
+      "log": "logs/frozen-packages-contracts-type-tests-source-v2.ts.txt",
+      "logSha256": "76f8bf7bbb7f2413224753b12f1914ada87cff049d007a9b0e66de93cf9c8e9d"
+    },
+    {
+      "name": "frozen-tests-contracts-boundaries.test.mjs",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:tests/contracts/boundaries.test.mjs"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.389Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.391Z",
+      "log": "logs/frozen-tests-contracts-boundaries.test.mjs.txt",
+      "logSha256": "dfac07ba4b7cc36f559a4b169f355837b0ac1656c7dcb26380ad0e174b958a55"
+    },
+    {
+      "name": "frozen-packages-contracts-package.json",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:packages/contracts/package.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.391Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.394Z",
+      "log": "logs/frozen-packages-contracts-package.json.txt",
+      "logSha256": "fd96db0938ac6eac48d6c6cf1d1d9797eec7f2d6d306de3ded77e3f2b9589447"
+    },
+    {
+      "name": "frozen-packages-contracts-tsconfig.json",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:packages/contracts/tsconfig.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.394Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.396Z",
+      "log": "logs/frozen-packages-contracts-tsconfig.json.txt",
+      "logSha256": "eb3b6d02ae5af0073beb98ffa3b7bc5a433337ee24a2431c3056a1b20c8d1070"
+    },
+    {
+      "name": "frozen-package.json",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:package.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.396Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.398Z",
+      "log": "logs/frozen-package.json.txt",
+      "logSha256": "b7409f673a2e5ba99d555de95b50115f9ecd0beb8164399c299e8a70ae393033"
+    },
+    {
+      "name": "frozen-package-lock.json",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:package-lock.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.398Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.400Z",
+      "log": "logs/frozen-package-lock.json.txt",
+      "logSha256": "b58550e614f870ef3da36cbb947da37188287c92201965251a85748d397487c8"
+    },
+    {
+      "name": "frozen-docs-architecture-contracts.md",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:docs/architecture-contracts.md"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.401Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.402Z",
+      "log": "logs/frozen-docs-architecture-contracts.md.txt",
+      "logSha256": "d69f7529ee183b6dd92a29e892e07a40b302095dde7850d1f5869e869a91a900"
+    },
+    {
+      "name": "frozen-docs-source-protocol-v2.md",
+      "command": "git",
+      "argv": [
+        "show",
+        "d859152a2791338c0a506a79e41c620feacfb59f:docs/source-protocol-v2.md"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.403Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:02.405Z",
+      "log": "logs/frozen-docs-source-protocol-v2.md.txt",
+      "logSha256": "b6aaeb5f00350efbf5c6011aa5046fa1827efac79644b09ae88249f11036f7f9"
+    },
+    {
+      "name": "contract-fixtures",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "packages/contracts/tsconfig.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:02.425Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:03.267Z",
+      "log": "logs/contract-fixtures.txt",
+      "logSha256": "c9a83dcc7da4c62b83f0b2d0e90e8852174fa5025e32d48589f55806f8d031ad"
+    },
+    {
+      "name": "positive",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/positive.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:03.271Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:03.718Z",
+      "log": "logs/positive.txt",
+      "logSha256": "455ecece63c95222c0f33bc3e73e6defca4b448a3329af3cbe7b1dc9efd74aef"
+    },
+    {
+      "name": "negative-missing_proposal_version",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-missing_proposal_version.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:03.719Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:04.136Z",
+      "log": "logs/negative-missing_proposal_version.txt",
+      "logSha256": "7863a5b8b9ec54480832e55cc57d58ec93d47a5bd61a084f1025341e9de4d9c7"
+    },
+    {
+      "name": "negative-wrong_proposal_version",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-wrong_proposal_version.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:04.137Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:04.510Z",
+      "log": "logs/negative-wrong_proposal_version.txt",
+      "logSha256": "43c7999fc399973546d902b54427402ab6a9fa3ae79cbda47bd05f7ae8d1c616"
+    },
+    {
+      "name": "negative-empty_proposal",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-empty_proposal.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:04.511Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:04.879Z",
+      "log": "logs/negative-empty_proposal.txt",
+      "logSha256": "f7a0aabe384ee7c131cdc45da8ba657e20bda8cc497e9d32a925ec7566d8acdb"
+    },
+    {
+      "name": "negative-text_create_missing_eol",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-text_create_missing_eol.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:04.880Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:05.217Z",
+      "log": "logs/negative-text_create_missing_eol.txt",
+      "logSha256": "0ce8ca62eda3497620cdf00cf25d4b5d54e6f9987a54e4e3a0a66a1bcce8499a"
+    },
+    {
+      "name": "negative-text_create_missing_eol_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-text_create_missing_eol_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:05.218Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:05.659Z",
+      "log": "logs/negative-text_create_missing_eol_variable.txt",
+      "logSha256": "8e59e8c78133aaf1add611df22eb7991ffad8677fd7efa2ea346038e545969d4"
+    },
+    {
+      "name": "negative-binary_create_has_eol_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-binary_create_has_eol_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:05.660Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:06.031Z",
+      "log": "logs/negative-binary_create_has_eol_variable.txt",
+      "logSha256": "aa7a0f6a3da3a72972f075133b93e35bcdc754e791da3c2249606c05a3e51277"
+    },
+    {
+      "name": "negative-unsupported_eol_value",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-unsupported_eol_value.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:06.031Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:06.381Z",
+      "log": "logs/negative-unsupported_eol_value.txt",
+      "logSha256": "a353a3cf257aa8bbb280199b5ee749780a41bb75652baf1bb3844fb3aa4daa0d"
+    },
+    {
+      "name": "negative-create_missing_encoding",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-create_missing_encoding.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:06.381Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:06.784Z",
+      "log": "logs/negative-create_missing_encoding.txt",
+      "logSha256": "52bda2b1af140f524c9619e5f76ea6e771208d9f851f36c28cfdd37705f214a3"
+    },
+    {
+      "name": "negative-create_caller_bom_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-create_caller_bom_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:06.784Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:07.160Z",
+      "log": "logs/negative-create_caller_bom_variable.txt",
+      "logSha256": "f7432308bd0973562069f33efd859dea876a50d47b820d6bfa38e92ceb126c78"
+    },
+    {
+      "name": "negative-create_caller_file_id_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-create_caller_file_id_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:07.161Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:07.669Z",
+      "log": "logs/negative-create_caller_file_id_variable.txt",
+      "logSha256": "63c7200f96091391016325aa5504b5a2e09d9d76d10baab47c80ec16640d93a6"
+    },
+    {
+      "name": "negative-update_encoding_literal",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-update_encoding_literal.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:07.674Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:08.048Z",
+      "log": "logs/negative-update_encoding_literal.txt",
+      "logSha256": "a6b9f0de5ee9b06d2a01a27315ee1fc41c199b11bc006da840536c3c447b55ee"
+    },
+    {
+      "name": "negative-update_encoding_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-update_encoding_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:08.050Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:08.409Z",
+      "log": "logs/negative-update_encoding_variable.txt",
+      "logSha256": "bfc567dd6aa512f35e067b942f101e7fe2742248fbf14acea52d3829eed70074"
+    },
+    {
+      "name": "negative-update_bom_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-update_bom_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:08.410Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:08.797Z",
+      "log": "logs/negative-update_bom_variable.txt",
+      "logSha256": "f721ac2be8454f32906199cfc38948ff0fa9137249037c015e95e0390cca4757"
+    },
+    {
+      "name": "negative-update_eol_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-update_eol_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:08.798Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:09.242Z",
+      "log": "logs/negative-update_eol_variable.txt",
+      "logSha256": "3e41f9bc6c3422c8b5e067d343e85f79ef84a01d86eca839d9da336fd9e343d4"
+    },
+    {
+      "name": "negative-update_eol_pair_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-update_eol_pair_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:09.243Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:09.874Z",
+      "log": "logs/negative-update_eol_pair_variable.txt",
+      "logSha256": "5521e775a4ee38428c825880892e826bae28b8e8a21d16cf83d6146e7e841e0b"
+    },
+    {
+      "name": "negative-eol_missing_before_blob",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-eol_missing_before_blob.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:09.877Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:10.290Z",
+      "log": "logs/negative-eol_missing_before_blob.txt",
+      "logSha256": "6d190bb315dba50f0e00c8beeb84f543db8e02153145fd337fab24ba5c2b4b7d"
+    },
+    {
+      "name": "negative-eol_missing_before_eol",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-eol_missing_before_eol.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:10.291Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:10.657Z",
+      "log": "logs/negative-eol_missing_before_eol.txt",
+      "logSha256": "92c69a5094c540ff5057193512bea092e462f47a387975aeec7ff2adebb7c8cb"
+    },
+    {
+      "name": "negative-eol_encoding_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-eol_encoding_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:10.658Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:11.037Z",
+      "log": "logs/negative-eol_encoding_variable.txt",
+      "logSha256": "695cec0a4e5bf493fa2d71bdc15010d19dd04e15da7384164ebe632e9e8eb980"
+    },
+    {
+      "name": "negative-eol_bom_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-eol_bom_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:11.039Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:11.409Z",
+      "log": "logs/negative-eol_bom_variable.txt",
+      "logSha256": "019dffa4a8596ccfa1bb8d193009c23d493711bb7418efcc3bce4f5258b68761"
+    },
+    {
+      "name": "negative-eol_nonexistent_after_blob",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-eol_nonexistent_after_blob.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:11.410Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:11.789Z",
+      "log": "logs/negative-eol_nonexistent_after_blob.txt",
+      "logSha256": "a76ee3cdebc9b49b35df155d32c1d81ecd93abd1b88f3496b608840cb25f2218"
+    },
+    {
+      "name": "negative-missing_review_version",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-missing_review_version.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:11.792Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:12.299Z",
+      "log": "logs/negative-missing_review_version.txt",
+      "logSha256": "93e75fafc8b915a17803996ad90fa97569dac1893c5aa9ef086804a6d9a48800"
+    },
+    {
+      "name": "negative-missing_review_request_version",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-missing_review_request_version.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:12.301Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:12.717Z",
+      "log": "logs/negative-missing_review_request_version.txt",
+      "logSha256": "93976886422f3a07aecb04320224f58c5f4b70ecb0b91dcf816936ec4e3d431c"
+    },
+    {
+      "name": "negative-missing_acceptance_version",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-missing_acceptance_version.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:12.718Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:13.080Z",
+      "log": "logs/negative-missing_acceptance_version.txt",
+      "logSha256": "32f13c7dba69bf2d2e8eb1b82513358b704a579626813444f1ec2cdf95ca1bfc"
+    },
+    {
+      "name": "negative-client_as_trusted_acceptance",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-client_as_trusted_acceptance.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:13.082Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:13.425Z",
+      "log": "logs/negative-client_as_trusted_acceptance.txt",
+      "logSha256": "70ef460dcdc759293884d2033819e3acc2f5c0f168d580b74c2e6ee494e0cb74"
+    },
+    {
+      "name": "negative-trusted_as_client_submission",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-trusted_as_client_submission.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:13.425Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:13.751Z",
+      "log": "logs/negative-trusted_as_client_submission.txt",
+      "logSha256": "56d45ef5669782aa25ed711dc8684849125c12ee7dc11a8ba82806d5199d7cd7"
+    },
+    {
+      "name": "negative-client_hash_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-client_hash_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:13.752Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:14.243Z",
+      "log": "logs/negative-client_hash_variable.txt",
+      "logSha256": "e0921e8357cd1a9180fd19b0905bfa69d56efb47ff174a461075d90fbda8e344"
+    },
+    {
+      "name": "negative-client_fence_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-client_fence_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:14.245Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:14.773Z",
+      "log": "logs/negative-client_fence_variable.txt",
+      "logSha256": "f2659d9c0de7cad545ec38e46e1e0f48c35d8977b013dae03666b2caea57a349"
+    },
+    {
+      "name": "negative-client_proposal_hash_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-client_proposal_hash_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:14.774Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:15.140Z",
+      "log": "logs/negative-client_proposal_hash_variable.txt",
+      "logSha256": "87ad3b66dacd0871fc8deb292d40527dc12e7263249ee8f49b07a24f86f324df"
+    },
+    {
+      "name": "negative-client_review_versions_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-client_review_versions_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:15.141Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:15.540Z",
+      "log": "logs/negative-client_review_versions_variable.txt",
+      "logSha256": "11fae52a87da7d530f13f722011a4b9bc475ee3849ede40d363f469b18e92bdd"
+    },
+    {
+      "name": "negative-client_destinations_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-client_destinations_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:15.541Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:16.146Z",
+      "log": "logs/negative-client_destinations_variable.txt",
+      "logSha256": "6db98b08f83a2e611ced4a77e19c5882d527aa779861318559b9fffc05210fe5"
+    },
+    {
+      "name": "negative-client_expiry_variable",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-client_expiry_variable.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:16.147Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:16.745Z",
+      "log": "logs/negative-client_expiry_variable.txt",
+      "logSha256": "c4a7b6e18a3b936d92840225f23f65ffe2b2b29aaa173912bfe5efa2ef8f6df2"
+    },
+    {
+      "name": "negative-source_revision_as_checkpoint",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-source_revision_as_checkpoint.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:16.746Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:17.112Z",
+      "log": "logs/negative-source_revision_as_checkpoint.txt",
+      "logSha256": "4584f5516a79d372d8a54bb48410d708e39967b7230342213ea7d115e86d8a69"
+    },
+    {
+      "name": "negative-checkpoint_as_execution_revision",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-checkpoint_as_execution_revision.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:17.113Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:17.444Z",
+      "log": "logs/negative-checkpoint_as_execution_revision.txt",
+      "logSha256": "e122c1f3ae8ba60772288f2f9222dd200372edb4447b720f830dfcee96c60398"
+    },
+    {
+      "name": "negative-execution_revision_as_patch",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-execution_revision_as_patch.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:17.445Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:17.937Z",
+      "log": "logs/negative-execution_revision_as_patch.txt",
+      "logSha256": "18c646072588dd4706b836fde341624fd37e1e1a2f26fc9ee8cfc92435773d69"
+    },
+    {
+      "name": "negative-patch_as_review_identity",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-patch_as_review_identity.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:17.938Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:18.307Z",
+      "log": "logs/negative-patch_as_review_identity.txt",
+      "logSha256": "192f8d477657a49266966dabef48a393ad3b4d422d246f8f4c3b124123eee303"
+    },
+    {
+      "name": "negative-operation_as_attempt",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-operation_as_attempt.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:18.308Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:18.787Z",
+      "log": "logs/negative-operation_as_attempt.txt",
+      "logSha256": "611f0828d25135de762b6d77ff0467bbc136834de0be72b0cd77e158c542e443"
+    },
+    {
+      "name": "negative-unbranded_review_file_version",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-unbranded_review_file_version.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:18.788Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:19.148Z",
+      "log": "logs/negative-unbranded_review_file_version.txt",
+      "logSha256": "5e09ae3b092fa2b3ca43aaa3e55435b36a1cec3aeb60ad06d6dae2d5e01951eb"
+    },
+    {
+      "name": "negative-provider_error_excluded",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-provider_error_excluded.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:19.149Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:19.621Z",
+      "log": "logs/negative-provider_error_excluded.txt",
+      "logSha256": "eac19b964c433da7d9a433cba5b17a8af67eeee594afb20a1fae042baa380559"
+    },
+    {
+      "name": "negative-capture_error_excluded",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-capture_error_excluded.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:19.622Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:20.023Z",
+      "log": "logs/negative-capture_error_excluded.txt",
+      "logSha256": "cabc7e7b34a89348925f2b190e87bd47dc6faa1a34eb1634eeabbd21a1a12ce4"
+    },
+    {
+      "name": "negative-source_error_domain_unchanged",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-source_error_domain_unchanged.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:20.024Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:20.447Z",
+      "log": "logs/negative-source_error_domain_unchanged.txt",
+      "logSha256": "dc3b5972ff185ce60c31be85349ee1b32f6dd8d13681aa4b6d6efeb11c64d4d6"
+    },
+    {
+      "name": "negative-v1_error_domain_unchanged",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-v1_error_domain_unchanged.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:20.448Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:20.869Z",
+      "log": "logs/negative-v1_error_domain_unchanged.txt",
+      "logSha256": "a7e7acb72b900552e054a0c1b2178160199b55ec41437dbd2ad516055684b781"
+    },
+    {
+      "name": "negative-success_needs_value",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-success_needs_value.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:20.870Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:21.248Z",
+      "log": "logs/negative-success_needs_value.txt",
+      "logSha256": "5cc8d1b10e7e6f807b996083b382ddc178cd31318c259e9cf18a57dc82751964"
+    },
+    {
+      "name": "negative-failure_needs_error",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-failure_needs_error.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:21.249Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:21.647Z",
+      "log": "logs/negative-failure_needs_error.txt",
+      "logSha256": "8e6f8e8ce9980f00c13d47da913d449daf500a0f8da20430a30168feb0377525"
+    },
+    {
+      "name": "negative-receipt_is_not_review",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-receipt_is_not_review.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:21.648Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:22.032Z",
+      "log": "logs/negative-receipt_is_not_review.txt",
+      "logSha256": "970070560d579b38b7cf59bd4440d484116c6a1c322ceb990a87e4c0edff00e9"
+    },
+    {
+      "name": "negative-patch_error_not_source_result",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-patch_error_not_source_result.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:22.034Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:22.401Z",
+      "log": "logs/negative-patch_error_not_source_result.txt",
+      "logSha256": "b17e80b069ab18f00dc588a0540e374f99d7654717c7e6626930664ca7c16da8"
+    },
+    {
+      "name": "negative-v1_checkpoint_no_format_upgrade",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-v1_checkpoint_no_format_upgrade.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:22.402Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:22.823Z",
+      "log": "logs/negative-v1_checkpoint_no_format_upgrade.txt",
+      "logSha256": "9fddc332cdeeb29d644aa6c9285dbb66306b9512d6c6d5630a69d5dea7f5d78a"
+    },
+    {
+      "name": "negative-v1_service_no_silent_upgrade",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/negative-v1_service_no_silent_upgrade.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:22.824Z",
+      "exitCode": 2,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:23.202Z",
+      "log": "logs/negative-v1_service_no_silent_upgrade.txt",
+      "logSha256": "2b8f04f8cda0dc09bca9ba8cabd205dcdb96a6962b9da9e916baa26c0f62e5be"
+    },
+    {
+      "name": "npm-pack",
+      "command": "npm",
+      "argv": [
+        "--cache",
+        "/tmp/canvas-cid006-builder-6a656b8/npm-cache",
+        "pack",
+        "--json",
+        "--ignore-scripts",
+        "--pack-destination",
+        "/tmp/canvas-cid006-builder-6a656b8"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract/packages/contracts",
+      "startedAt": "2026-11-28T00:10:23.203Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:23.472Z",
+      "log": "logs/npm-pack.txt",
+      "logSha256": "49396658459007b16e1cd0c0b9c047099cdeacc4b144725c41dcee53e1035b8e"
+    },
+    {
+      "name": "npm-install-packed",
+      "command": "npm",
+      "argv": [
+        "--cache",
+        "/tmp/canvas-cid006-builder-6a656b8/npm-cache",
+        "install",
+        "--offline",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund",
+        "--package-lock=false",
+        "/tmp/canvas-cid006-builder-6a656b8/canvas-contracts-0.1.0.tgz"
+      ],
+      "cwd": "/tmp/canvas-cid006-builder-6a656b8/consumer",
+      "startedAt": "2026-11-28T00:10:23.475Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:23.709Z",
+      "log": "logs/npm-install-packed.txt",
+      "logSha256": "79c70466e412de92717f0955edf22106e8e09c812adf82af5440bb08afb396b7"
+    },
+    {
+      "name": "packed-consumer",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc",
+        "--pretty",
+        "false",
+        "-p",
+        "/tmp/canvas-cid006-builder-6a656b8/configs/packed-consumer.json"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:23.712Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:24.118Z",
+      "log": "logs/packed-consumer.txt",
+      "logSha256": "6ebc42c3ee57e9904cfa70e4149755224141a23208c992d1828929c6b38af64e"
+    },
+    {
+      "name": "runtime-types-only",
+      "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "argv": [
+        "/tmp/canvas-cid006-builder-6a656b8/consumer/runtime.mjs"
+      ],
+      "cwd": "/tmp/canvas-cid006-builder-6a656b8/consumer",
+      "startedAt": "2026-11-28T00:10:24.119Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:24.157Z",
+      "log": "logs/runtime-types-only.txt",
+      "logSha256": "50c2ed9485bc7d6072339c19241aaf9e2b7308cb6c74c9cc5c04df43f7ac500c"
+    },
+    {
+      "name": "root-check",
+      "command": "npm",
+      "argv": [
+        "run",
+        "check"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:24.157Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:26.349Z",
+      "log": "logs/root-check.txt",
+      "logSha256": "2e89a27553e94ab9ba94f557414260567afdb48fdd1140a4e15f32fc1ab029e9"
+    },
+    {
+      "name": "status-after",
+      "command": "git",
+      "argv": [
+        "status",
+        "--short"
+      ],
+      "cwd": "/workspace/canvas-ide-patch-contract",
+      "startedAt": "2026-11-28T00:10:26.354Z",
+      "exitCode": 0,
+      "signal": null,
+      "finishedAt": "2026-11-28T00:10:26.361Z",
+      "log": "logs/status-after.txt",
+      "logSha256": "4d960851dc868100840f9aaf221c2664d7a88278c7c450b685a4b47d118116f2"
+    }
+  ],
+  "checks": [
+    {
+      "name": "frozen-files-unchanged",
+      "passed": true,
+      "count": 12
+    },
+    {
+      "name": "exact-approved-declaration-block",
+      "passed": true
+    },
+    {
+      "name": "47-isolated-programs-match-fixture",
+      "passed": true,
+      "count": 47
+    },
+    {
+      "name": "all-contract-fixtures",
+      "passed": true
+    },
+    {
+      "name": "positive",
+      "passed": true,
+      "expectedNegative": false,
+      "diagnostics": []
+    },
+    {
+      "name": "negative-missing_proposal_version",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-missing_proposal_version.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2741,
+          "message": "Property 'schemaVersion' is missing in type 'PatchProposal' but required in type 'PatchProposalV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-wrong_proposal_version",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-wrong_proposal_version.mts",
+          "line": 5,
+          "column": 51,
+          "code": 2322,
+          "message": "Type '1' is not assignable to type '2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-empty_proposal",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-empty_proposal.mts",
+          "line": 5,
+          "column": 51,
+          "code": 2322,
+          "message": "Type '[]' is not assignable to type 'readonly [PatchFileChangeV2, ...PatchFileChangeV2[]]'."
+        }
+      ]
+    },
+    {
+      "name": "negative-text_create_missing_eol",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ kind: \"create\"; path: RelativePath; blob: Sha256; executable: false; encoding: \"utf8\"; }' is not assignable to type 'PatchCreateV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-text_create_missing_eol_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; encoding: \"utf8\"; }' is not assignable to type 'PatchCreateV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-binary_create_has_eol_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ eol: \"lf\"; encoding: \"utf8\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: undefined; fileId?: undefined; } | { eol: \"lf\"; encoding: \"binary\"; ... 5 more ...; fileId?: undefined; }' is not assignable to type 'PatchCreateV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-unsupported_eol_value",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-unsupported_eol_value.mts",
+          "line": 5,
+          "column": 47,
+          "code": 2322,
+          "message": "Type '\"cr\"' is not assignable to type 'TextEolV2 | undefined'."
+        }
+      ]
+    },
+    {
+      "name": "negative-create_missing_encoding",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2322,
+          "message": "Type 'FileChange' is not assignable to type 'PatchCreateV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-create_caller_bom_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-create_caller_bom_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ utf8Bom: boolean; encoding: \"utf8\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; eol: TextEolV2; fileId?: undefined; } | { utf8Bom: boolean; ... 6 more ...; fileId?: undefined; }' is not assignable to type 'PatchCreateV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-create_caller_file_id_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-create_caller_file_id_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ fileId: FileId; encoding: \"utf8\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: undefined; eol: TextEolV2; } | { ...; }' is not assignable to type 'PatchCreateV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-update_encoding_literal",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_literal.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ encoding: \"binary\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-update_encoding_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ encoding: \"binary\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { encoding: \"binary\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-update_bom_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ utf8Bom: boolean; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { utf8Bom: boolean; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-update_eol_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ eol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { eol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-update_eol_pair_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"create\"; path: RelativePath; blob: Sha256; executable: boolean; } | { beforeEol: \"lf\"; afterEol: \"crlf\"; kind: \"update\"; fileId: FileId; beforeBlob: Sha256; afterBlob: Sha256; } | { ...; } | { ...; } | { ...; }' is not assignable to type 'PatchFileChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-eol_missing_before_blob",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_blob.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2741,
+          "message": "Property 'beforeBlob' is missing in type '{ kind: \"set_eol\"; fileId: FileId; beforeEol: \"lf\"; afterEol: \"crlf\"; }' but required in type 'PatchEolChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-eol_missing_before_eol",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_eol.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2741,
+          "message": "Property 'beforeEol' is missing in type '{ kind: \"set_eol\"; fileId: FileId; beforeBlob: Sha256; afterEol: \"crlf\"; }' but required in type 'PatchEolChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-eol_encoding_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_encoding_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ encoding: \"binary\"; kind: \"set_eol\"; fileId: FileId; beforeBlob: Sha256; beforeEol: TextEolV2; afterEol: TextEolV2; utf8Bom?: never; }' is not assignable to type 'PatchEolChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-eol_bom_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_bom_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ utf8Bom: boolean; kind: \"set_eol\"; fileId: FileId; beforeBlob: Sha256; beforeEol: TextEolV2; afterEol: TextEolV2; encoding?: never; }' is not assignable to type 'PatchEolChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-eol_nonexistent_after_blob",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_nonexistent_after_blob.mts",
+          "line": 5,
+          "column": 47,
+          "code": 2353,
+          "message": "Object literal may only specify known properties, and 'afterBlob' does not exist in type 'PatchEolChangeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-missing_review_version",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-missing_review_version.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2741,
+          "message": "Property 'schemaVersion' is missing in type 'PatchReview' but required in type 'PatchReviewV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-missing_review_request_version",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-missing_review_request_version.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2741,
+          "message": "Property 'schemaVersion' is missing in type '{ scope: Scope; patchId: PatchId; }' but required in type 'PatchReviewRequestV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-missing_acceptance_version",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-missing_acceptance_version.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2741,
+          "message": "Property 'schemaVersion' is missing in type 'PatchAcceptance' but required in type 'PatchAcceptanceV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-client_as_trusted_acceptance",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_as_trusted_acceptance.mts",
+          "line": 4,
+          "column": 27,
+          "code": 2345,
+          "message": "Argument of type 'PatchAcceptanceSubmissionV2' is not assignable to parameter of type 'PatchAcceptanceV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-trusted_as_client_submission",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-trusted_as_client_submission.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2322,
+          "message": "Type 'PatchAcceptanceV2' is not assignable to type 'PatchAcceptanceSubmissionV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-client_hash_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_hash_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ requestHash: Sha256; writerEpoch?: never; proposalHash?: never; reviewedVersions?: never; destinationPaths?: never; expiresAt?: never; scope: Scope; operationId: OperationId; schemaVersion: 2; patchId: PatchId; reviewId: Id<\"patch-review\">; }' is not assignable to type 'PatchAcceptanceSubmissionV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-client_fence_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_fence_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ writerEpoch: number; requestHash?: never; proposalHash?: never; reviewedVersions?: never; destinationPaths?: never; expiresAt?: never; scope: Scope; operationId: OperationId; schemaVersion: 2; patchId: PatchId; reviewId: Id<\"patch-review\">; }' is not assignable to type 'PatchAcceptanceSubmissionV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-client_proposal_hash_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_proposal_hash_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ proposalHash: Sha256; requestHash?: never; writerEpoch?: never; reviewedVersions?: never; destinationPaths?: never; expiresAt?: never; scope: Scope; operationId: OperationId; schemaVersion: 2; patchId: PatchId; reviewId: Id<\"patch-review\">; }' is not assignable to type 'PatchAcceptanceSubmissionV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-client_review_versions_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_review_versions_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ reviewedVersions: { [fileId]: FileVersion; }; requestHash?: never; writerEpoch?: never; proposalHash?: never; destinationPaths?: never; expiresAt?: never; scope: Scope; operationId: OperationId; schemaVersion: 2; patchId: PatchId; reviewId: Id<\"patch-review\">; }' is not assignable to type 'PatchAcceptanceSubmissionV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-client_destinations_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_destinations_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ destinationPaths: { path: RelativePath; expectedOccupant: null; }[]; requestHash?: never; writerEpoch?: never; proposalHash?: never; reviewedVersions?: never; expiresAt?: never; ... 4 more ...; reviewId: Id<\"patch-review\">; }' is not assignable to type 'PatchAcceptanceSubmissionV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-client_expiry_variable",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_expiry_variable.mts",
+          "line": 6,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ expiresAt: string; requestHash?: never; writerEpoch?: never; proposalHash?: never; reviewedVersions?: never; destinationPaths?: never; scope: Scope; operationId: OperationId; schemaVersion: 2; patchId: PatchId; reviewId: Id<\"patch-review\">; }' is not assignable to type 'PatchAcceptanceSubmissionV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-source_revision_as_checkpoint",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-source_revision_as_checkpoint.mts",
+          "line": 5,
+          "column": 51,
+          "code": 2322,
+          "message": "Type 'SourceRevisionId' is not assignable to type 'CheckpointId'."
+        }
+      ]
+    },
+    {
+      "name": "negative-checkpoint_as_execution_revision",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-checkpoint_as_execution_revision.mts",
+          "line": 5,
+          "column": 51,
+          "code": 2322,
+          "message": "Type 'CheckpointId' is not assignable to type 'ExecutionRevisionId'."
+        }
+      ]
+    },
+    {
+      "name": "negative-execution_revision_as_patch",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-execution_revision_as_patch.mts",
+          "line": 5,
+          "column": 65,
+          "code": 2322,
+          "message": "Type 'ExecutionRevisionId' is not assignable to type 'PatchId'."
+        }
+      ]
+    },
+    {
+      "name": "negative-patch_as_review_identity",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-patch_as_review_identity.mts",
+          "line": 5,
+          "column": 65,
+          "code": 2322,
+          "message": "Type 'PatchId' is not assignable to type 'Id<\"patch-review\">'."
+        }
+      ]
+    },
+    {
+      "name": "negative-operation_as_attempt",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-operation_as_attempt.mts",
+          "line": 5,
+          "column": 51,
+          "code": 2322,
+          "message": "Type 'OperationId' is not assignable to type 'AttemptId'."
+        }
+      ]
+    },
+    {
+      "name": "negative-unbranded_review_file_version",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-unbranded_review_file_version.mts",
+          "line": 5,
+          "column": 47,
+          "code": 2322,
+          "message": "Type '{ [fileId]: number; }' is not assignable to type 'Readonly<Record<string, FileVersion>>'."
+        }
+      ]
+    },
+    {
+      "name": "negative-provider_error_excluded",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-provider_error_excluded.mts",
+          "line": 4,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '\"provider_unavailable\"' is not assignable to type 'PatchErrorCodeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-capture_error_excluded",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-capture_error_excluded.mts",
+          "line": 4,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '\"capture_unstable\"' is not assignable to type 'PatchErrorCodeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-source_error_domain_unchanged",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-source_error_domain_unchanged.mts",
+          "line": 4,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '\"stale_review\"' is not assignable to type 'SourceErrorCodeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-v1_error_domain_unchanged",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-v1_error_domain_unchanged.mts",
+          "line": 4,
+          "column": 70,
+          "code": 2322,
+          "message": "Type '\"storage_unavailable\"' is not assignable to type 'BoundaryErrorCode'."
+        }
+      ]
+    },
+    {
+      "name": "negative-success_needs_value",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-success_needs_value.mts",
+          "line": 4,
+          "column": 9,
+          "code": 2322,
+          "message": "Type '{ ok: true; }' is not assignable to type 'PatchResultV2<SavedAcknowledgment>'."
+        }
+      ]
+    },
+    {
+      "name": "negative-failure_needs_error",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-failure_needs_error.mts",
+          "line": 5,
+          "column": 68,
+          "code": 2353,
+          "message": "Object literal may only specify known properties, and 'value' does not exist in type '{ readonly ok: false; readonly error: PatchErrorV2; }'."
+        }
+      ]
+    },
+    {
+      "name": "negative-receipt_is_not_review",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-receipt_is_not_review.mts",
+          "line": 5,
+          "column": 61,
+          "code": 2740,
+          "message": "Type 'SavedAcknowledgment' is missing the following properties from type 'PatchReviewV2': schemaVersion, patchId, proposalHash, reviewId, and 4 more."
+        }
+      ]
+    },
+    {
+      "name": "negative-patch_error_not_source_result",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-patch_error_not_source_result.mts",
+          "line": 4,
+          "column": 78,
+          "code": 2322,
+          "message": "Type '\"stale_review\"' is not assignable to type 'SourceErrorCodeV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-v1_checkpoint_no_format_upgrade",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-v1_checkpoint_no_format_upgrade.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2322,
+          "message": "Type 'Checkpoint' is not assignable to type 'CheckpointV2'."
+        }
+      ]
+    },
+    {
+      "name": "negative-v1_service_no_silent_upgrade",
+      "passed": true,
+      "expectedNegative": true,
+      "diagnostics": [
+        {
+          "file": "proofs/contracts/patch-v2/evidence/programs/negative-v1_service_no_silent_upgrade.mts",
+          "line": 5,
+          "column": 9,
+          "code": 2322,
+          "message": "Type 'PatchService' is not assignable to type 'PatchServiceV2'."
+        }
+      ]
+    },
+    {
+      "name": "packed-consumer",
+      "passed": true,
+      "expectedNegative": false,
+      "diagnostics": []
+    },
+    {
+      "name": "packed-exports-type-only",
+      "passed": true,
+      "copiedPackageNotSymlink": true,
+      "runtimeEntriesRejected": 3
+    },
+    {
+      "name": "root-check",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "No source/SQL/Theia/provider runtime implemented or qualified",
+    "No Docker, browser, database or provider calls",
+    "Builder evidence is not independent approval"
+  ],
+  "testedCommit": "6a656b81f1d5f7a9f3bee07538986c2ad15e6e3e",
+  "statusBefore": "",
+  "frozenFiles": [
+    {
+      "file": "packages/contracts/src/index.ts",
+      "sha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c",
+      "unchanged": true
+    },
+    {
+      "file": "packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed",
+      "unchanged": true
+    },
+    {
+      "file": "packages/contracts/type-tests/identities.ts",
+      "sha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5",
+      "unchanged": true
+    },
+    {
+      "file": "packages/contracts/type-tests/transactions.ts",
+      "sha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4",
+      "unchanged": true
+    },
+    {
+      "file": "packages/contracts/type-tests/source-v2.ts",
+      "sha256": "42850c5d5758fe58a86b0dc7d161a09004f013edb7c123b9ce5b10fa6de85070",
+      "unchanged": true
+    },
+    {
+      "file": "tests/contracts/boundaries.test.mjs",
+      "sha256": "f1e1dbe91a54df01c64b00ad111a54ec655fab2630ec88d15df06b1d662b09b8",
+      "unchanged": true
+    },
+    {
+      "file": "packages/contracts/package.json",
+      "sha256": "2a0fa0ec2bf8a52c7b5eccff39e52d34587f1a77c49235fd932dcc695f455259",
+      "unchanged": true
+    },
+    {
+      "file": "packages/contracts/tsconfig.json",
+      "sha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56",
+      "unchanged": true
+    },
+    {
+      "file": "package.json",
+      "sha256": "50f735dc4a2047079e6a492db8b7c2ee2800ed6b794aa2ad73647210dd194be7",
+      "unchanged": true
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "0f832f18b1a75e33237aa53aa71faedbe7d2a28679d4a095884d86fa104daad4",
+      "unchanged": true
+    },
+    {
+      "file": "docs/architecture-contracts.md",
+      "sha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd",
+      "unchanged": true
+    },
+    {
+      "file": "docs/source-protocol-v2.md",
+      "sha256": "4e153c599a886ced8d15a2cb795bec857d727b0e54b3c7e48340d8cee2e1aef4",
+      "unchanged": true
+    }
+  ],
+  "inputs": [
+    {
+      "file": "packages/contracts/src/index.ts",
+      "sha256": "4c53d8b598c343dbcad9f36658bbcb3b7c367a3e21717534e3ec5426d335b55c"
+    },
+    {
+      "file": "packages/contracts/src/source-v2.ts",
+      "sha256": "7157ba302721e93aed55b397b82fc5b5216d1fca91dfda16196778f433228bed"
+    },
+    {
+      "file": "packages/contracts/type-tests/identities.ts",
+      "sha256": "3b078e579b971e04d3b8996d0a9c8e4e1bbf877bad2b89aa3db89bbfb133a5c5"
+    },
+    {
+      "file": "packages/contracts/type-tests/transactions.ts",
+      "sha256": "04a914fc9d502cc4cb13f3baa6fc649ac16ecf1934f8f809bfb0db61a21764b4"
+    },
+    {
+      "file": "packages/contracts/type-tests/source-v2.ts",
+      "sha256": "42850c5d5758fe58a86b0dc7d161a09004f013edb7c123b9ce5b10fa6de85070"
+    },
+    {
+      "file": "tests/contracts/boundaries.test.mjs",
+      "sha256": "f1e1dbe91a54df01c64b00ad111a54ec655fab2630ec88d15df06b1d662b09b8"
+    },
+    {
+      "file": "packages/contracts/package.json",
+      "sha256": "2a0fa0ec2bf8a52c7b5eccff39e52d34587f1a77c49235fd932dcc695f455259"
+    },
+    {
+      "file": "packages/contracts/tsconfig.json",
+      "sha256": "58d411aab86b0c9e728f623d9e16603abd0ac7f0905912b50c6555dc86086b56"
+    },
+    {
+      "file": "package.json",
+      "sha256": "50f735dc4a2047079e6a492db8b7c2ee2800ed6b794aa2ad73647210dd194be7"
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "0f832f18b1a75e33237aa53aa71faedbe7d2a28679d4a095884d86fa104daad4"
+    },
+    {
+      "file": "docs/architecture-contracts.md",
+      "sha256": "99015d3d8b1c8e8ecd9744cb376bd6b09441177a4d9929d8eb6c28733604d1bd"
+    },
+    {
+      "file": "docs/source-protocol-v2.md",
+      "sha256": "4e153c599a886ced8d15a2cb795bec857d727b0e54b3c7e48340d8cee2e1aef4"
+    },
+    {
+      "file": "packages/contracts/src/patch-v2.ts",
+      "sha256": "50d64013c571b37c02a2111860a64c3b22b2275e3c9fa0b27dc6cacdf3329169"
+    },
+    {
+      "file": "packages/contracts/type-tests/patch-v2.ts",
+      "sha256": "47af9076dc1c1417903e3648894f82d4bd53f5e1b0b7ecaae947b04595151254"
+    },
+    {
+      "file": "docs/patch-protocol-v2.md",
+      "sha256": "edcd600e36747bc9c9142fabd837fd38072f2969ee3ca7904c4319a8fa35711f"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/verify.mjs",
+      "sha256": "7a197455fd12815bbe74f95e22511cde879ed4a229c1fa8a223ad9c22706cd76"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts",
+      "sha256": "892329b34ed5cd6cafe7614924b18865ce0d1e0f082c0875097587ce7fc2f09c"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-capture_error_excluded.mts",
+      "sha256": "5df41881c22963307a22936cb484fb80760293bfd4a53412276af1a4a9cc02b3"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-checkpoint_as_execution_revision.mts",
+      "sha256": "cc1ec2d74fde1775952ae7b337275ef3afdb4012eee93e9d1971bff80dd34915"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_as_trusted_acceptance.mts",
+      "sha256": "36249087c160ae9eeab77d7fee8351244098adc877ddbc4552e996e83fbf35c6"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_destinations_variable.mts",
+      "sha256": "084e867bd22d0aa1b904e8d8157de2097825f342b8e7a727e6df47833b5ba639"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_expiry_variable.mts",
+      "sha256": "4925e209d3d06d32d4a15606d8ad6f2a3a1825c002518cd70becae9bc365b63e"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_fence_variable.mts",
+      "sha256": "341c4f6706e94c5ad7abf3ff764e6c3280eea916f0d1198cf68ee4f027bd271e"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_hash_variable.mts",
+      "sha256": "8c8b037335266676717c9c7fe2faaec0e97c8f1fc24241f8a8c6dffdcad8f4f8"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_proposal_hash_variable.mts",
+      "sha256": "5b7d7f34343c23661aec0f082711ed4168050ea0b279d49be0e26a6143fe6109"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-client_review_versions_variable.mts",
+      "sha256": "db9c1dc4f467a1a1fec1ea1fe36d6de2fadc7a69669cfad574181cf82d2aa8d6"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-create_caller_bom_variable.mts",
+      "sha256": "f07c037ed937555876e56582a15aa9cc7dadd75dcd56a22b283bbebbfd8a7de0"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-create_caller_file_id_variable.mts",
+      "sha256": "cfea1217ffa82d6b85f330dbbb3b5cd5bdce3cf839f7cf36e92841c2471b16b0"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-create_missing_encoding.mts",
+      "sha256": "8eef609f5541d8a0ff694fc8aad2c77b3409ba42bc012c56a785fb5d9f75fba7"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-empty_proposal.mts",
+      "sha256": "019b1997f4d2d3caac08ffc692694ee2bfbc3832e040203fc51c61f842736a4d"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_bom_variable.mts",
+      "sha256": "17e4889c18b6cbd554774f8416ebdc56a4b4de5c000fcf63c4e88d2cc893c563"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_encoding_variable.mts",
+      "sha256": "3d448960ba17d2e5f5fcdfac47cf2414dd1a6a794b4f10579842eb160e4345dd"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_blob.mts",
+      "sha256": "4e559edcccde0fe70b7a94bd700233f9f55d1a1422bed711c230981ffcc38266"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_missing_before_eol.mts",
+      "sha256": "123264f35c94adf268b21910389885ae3fdcc7780c0f347821b0143fe0dc1034"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-eol_nonexistent_after_blob.mts",
+      "sha256": "72fbd9e360beada19f911d4bfe0d25fdb62998e07e4a445630aafd8f4500c772"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-execution_revision_as_patch.mts",
+      "sha256": "2c61cbbc0678d5af27ae1cf1ec3e6bf3f392567a81f1d928dc798b972bc3792e"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-failure_needs_error.mts",
+      "sha256": "ee9f6b124257c699e10dfcbf6fd1d02c39c624e901c1d97b495aeb2526db0eaf"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-missing_acceptance_version.mts",
+      "sha256": "c8a7f235bb82287037e67a29712cc9bdb3308d4fe09065659e456282469814ec"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-missing_proposal_version.mts",
+      "sha256": "2d0dfda7257484b0834af22586a50761fc88a2b748862d1b2ab62bde7ba08f56"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-missing_review_request_version.mts",
+      "sha256": "8e01d296fd534fd089b6a18b5df1ac4b5f0d7438a4d510f1245678037828cfb6"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-missing_review_version.mts",
+      "sha256": "b03fcd0f983b5f3f99d3161456895edef61fa6c72040bee2a06a6812878a039d"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-operation_as_attempt.mts",
+      "sha256": "5376d4d2c05d495a55ffa447c4791bc64c111b44a455df697ec0519694b9fcef"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-patch_as_review_identity.mts",
+      "sha256": "f57a4e19b302900704945b2f5abb0a4e8d1c4c7cd361c9982be9fd405a73fb5f"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-patch_error_not_source_result.mts",
+      "sha256": "3de43afba7eaaac3fa0920285a87cd8f520df502ba9471a89cc30cf65f08e0f0"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-provider_error_excluded.mts",
+      "sha256": "da49e2781ef0e660853bb93a88b1e225b81c506114baa01a0a1d18ff76ad0337"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-receipt_is_not_review.mts",
+      "sha256": "6ecab725130c40923607d3ca2bdd54be8fecbe91c40131fcc22b77c4b98f9ff3"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-source_error_domain_unchanged.mts",
+      "sha256": "755c8d4f5a5f5600cc239823ae27fe00c25af93e0b9e3125c22bd576bf7e5366"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-source_revision_as_checkpoint.mts",
+      "sha256": "1df6c1537819da4dea93d368b8abaae73ba0537e47be50c4491d23c1f7c97993"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-success_needs_value.mts",
+      "sha256": "7f5b6f83f7ccc365f704c46273de91b9425e92b02cc1f5d6aca4a185bd9f3b38"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol.mts",
+      "sha256": "0c7bb4faf332c14d060af15d8e05239fcc0d9ec463507423d9d26cad6babc7dd"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-text_create_missing_eol_variable.mts",
+      "sha256": "e1e61793e68273162128bc03f6ed8abacd1f46e833579c954b13e10d3dc0a742"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-trusted_as_client_submission.mts",
+      "sha256": "2d87ec686d4821fcbb2438f6c861790ee820ba496010a30832a8d71a9b9a545c"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-unbranded_review_file_version.mts",
+      "sha256": "19fe1007cfb9fc3d6c1364e1e9411fd305fe548fa173c2162384b68cd4424714"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-unsupported_eol_value.mts",
+      "sha256": "57368e317a8d365401ae6b1797c2da5063671252e3d3b275cd73318e5d9be779"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_bom_variable.mts",
+      "sha256": "92c19db8be2819804d187207699ad0bc7a32e0ca0994d4c7c9a1dbc862c8f511"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_literal.mts",
+      "sha256": "c86ce8cfb18ebf85e3c8bd98f6a0a94176deb54deaafd28bfbea4f76045abd43"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_encoding_variable.mts",
+      "sha256": "729f2d790fcbffe497d69be3d86fd06c807b7299a6e9c0fe97dd5246c0c76ac6"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_pair_variable.mts",
+      "sha256": "c47312e43df36bb397bf1f09077cc35daec80267bd3d96bf0be566d113159517"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-update_eol_variable.mts",
+      "sha256": "153021e143b7d5d2defa2da56684e185e8d0ee4e0fdc58adc7840496261e1434"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-v1_checkpoint_no_format_upgrade.mts",
+      "sha256": "82bb14a6ca87fbba1d6b7a55c94a1fbf584e95bbe27ff7d2f84b955ff1c2588c"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-v1_error_domain_unchanged.mts",
+      "sha256": "44c116817ca4d2a9c7a7dafa0188b31f3625efda537557abee8b10f2c95ab44e"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-v1_service_no_silent_upgrade.mts",
+      "sha256": "c78a6fa98d0935534cb078ec61c0b3ad47bf2656d68d8ebaf12bec8857832905"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/negative-wrong_proposal_version.mts",
+      "sha256": "3e96ba21fcfa8507e27b916127b06892a03e5b70762dd810dc92e4d4e3b3bf8f"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/packed-consumer.mts",
+      "sha256": "610d5b434f52529504d25ab5ca666287e2daf79000f4afd547600bade0916537"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/packed-runtime.mjs",
+      "sha256": "6c97e7d5f03e48ad31da47dadcf054c7f9b0c88717a26c5b99466ef200739be9"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/positive.mts",
+      "sha256": "fe83a840f588fe942670a1c2cfad7791f48ebd9d31fa5b31e1bf04ba31d312f4"
+    },
+    {
+      "file": "proofs/contracts/patch-v2/evidence/programs/support.mts",
+      "sha256": "03bd4e221117ae51a8599258e36f395c5aaa1669a528d0f617cf1a8f96378fac"
+    }
+  ],
+  "packedPackage": {
+    "id": "@canvas/contracts@0.1.0",
+    "name": "@canvas/contracts",
+    "version": "0.1.0",
+    "size": 13456,
+    "unpackedSize": 58571,
+    "shasum": "f6df4327e86330ba6d056b3876c308ac9159bf40",
+    "integrity": "sha512-jGOX5T0ddyfhWSwzpoPBGuMnYlCTFNXfOCzWDDClXWK1uwhPACxQ+VF4xueJmZCzb3DCvO1awqD9tzrJFD060Q==",
+    "filename": "canvas-contracts-0.1.0.tgz",
+    "files": [
+      {
+        "path": "package.json",
+        "size": 379,
+        "mode": 384
+      },
+      {
+        "path": "src/index.ts",
+        "size": 14410,
+        "mode": 384
+      },
+      {
+        "path": "src/patch-v2.ts",
+        "size": 3110,
+        "mode": 384
+      },
+      {
+        "path": "src/source-v2.ts",
+        "size": 8472,
+        "mode": 384
+      },
+      {
+        "path": "tsconfig.json",
+        "size": 291,
+        "mode": 384
+      },
+      {
+        "path": "type-tests/identities.ts",
+        "size": 1360,
+        "mode": 384
+      },
+      {
+        "path": "type-tests/patch-v2.ts",
+        "size": 14819,
+        "mode": 384
+      },
+      {
+        "path": "type-tests/source-v2.ts",
+        "size": 14193,
+        "mode": 384
+      },
+      {
+        "path": "type-tests/transactions.ts",
+        "size": 1537,
+        "mode": 384
+      }
+    ],
+    "entryCount": 9,
+    "bundled": [],
+    "tarballSha256": "f13bbbf87b59d1d476af1cc9c3e957533745403dddd63d746418c5b30c073d51"
+  },
+  "statusAfter": "",
+  "passed": true,
+  "finishedAt": "2026-11-28T00:10:26.361Z"
+}

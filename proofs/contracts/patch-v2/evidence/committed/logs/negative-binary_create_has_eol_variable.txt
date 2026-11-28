@@ -1,0 +1,11 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-builder-6a656b8/configs/negative-binary_create_has_eol_variable.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-binary_create_has_eol_variable.mts(6,9): error TS2322: Type '{ eol: "lf"; encoding: "utf8"; kind: "create"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: undefined; fileId?: undefined; } | { eol: "lf"; encoding: "binary"; ... 5 more ...; fileId?: undefined; }' is not assignable to type 'PatchCreateV2'.
+  Type '{ eol: "lf"; encoding: "binary"; kind: "create"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; fileId?: never; }' is not assignable to type 'PatchCreateV2'.
+    Type '{ eol: "lf"; encoding: "binary"; kind: "create"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; fileId?: never; }' is not assignable to type 'Omit<Omit<{ readonly kind: "create"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: "utf8" | "binary"; readonly executable: boolean; }, "encoding"> & { ...; } & { ...; }, "fileId"> & { ...; }'.
+      Type '{ eol: "lf"; encoding: "binary"; kind: "create"; path: RelativePath; blob: Sha256; executable: boolean; utf8Bom?: never; fileId?: never; }' is not assignable to type 'Omit<Omit<{ readonly kind: "create"; readonly fileId: FileId; readonly path: RelativePath; readonly blob: Sha256; readonly encoding: "utf8" | "binary"; readonly executable: boolean; }, "encoding"> & { ...; } & { ...; }, "fileId">'.
+        Types of property 'encoding' are incompatible.
+          Type '"binary"' is not assignable to type '"utf8"'.
+
+result: {"exitCode":2,"signal":null}

@@ -1,0 +1,8 @@
+cwd: /workspace/canvas-ide-patch-contract
+command: ["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","/workspace/canvas-ide-patch-contract/node_modules/typescript/bin/tsc","--pretty","false","-p","/tmp/canvas-cid006-builder-de86536-run1/configs/negative-client_fence_variable.json"]
+
+proofs/contracts/patch-v2/evidence/programs/negative-client_fence_variable.mts(6,9): error TS2322: Type '{ writerEpoch: number; requestHash?: never; proposalHash?: never; reviewedVersions?: never; destinationPaths?: never; expiresAt?: never; scope: Scope; operationId: OperationId; schemaVersion: 2; patchId: PatchId; reviewId: Id<"patch-review">; }' is not assignable to type 'PatchAcceptanceSubmissionV2'.
+  Types of property 'writerEpoch' are incompatible.
+    Type 'number' is not assignable to type 'undefined'.
+
+result: {"exitCode":2,"signal":null}

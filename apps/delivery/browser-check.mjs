@@ -115,6 +115,32 @@ let activeServer;
     assert.equal(await page.locator('#search').evaluate(element => element === document.activeElement), true);
     check('Gate details and sprint-to-board navigation');
 
+    const valueReviewFixture = structuredClone(data);
+    valueReviewFixture.gates[0].valueReview = {
+      decision: 'stop', actor: 'V', commit: 'a'.repeat(40),
+      answers: {
+        collaboration: { verdict: 'unproven', reason: 'Explicit fixture: collaboration needs user evidence.', evidenceIds: [] },
+        ux: { verdict: 'not_convincing', reason: 'Explicit fixture: workflow is too difficult.', evidenceIds: [] },
+        multiplayer: { verdict: 'convincing', reason: 'Explicit display fixture only, not a real review.', evidenceIds: [] },
+      },
+    };
+    await page.route('**/api/board', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(valueReviewFixture) }));
+    await page.click('#refresh');
+    await page.locator('#refresh:not([disabled])').waitFor();
+    await page.click('[data-view="gates"]');
+    await page.locator('.gate-card').first().click();
+    for (const question of ['Is this going to be a truly helpful tool for collaboration?', 'Is UX easy enough for people to use over Cursor or VSCode?', 'Is it truly enabling multiplayer development?']) await page.getByRole('heading', { name: question, exact: true }).waitFor({ state: 'visible' });
+    const valueText = await page.locator('#detail-content').innerText();
+    for (const content of ['Stop', 'Verdict: Unproven', 'Verdict: Not Convincing', 'Verdict: Convincing', 'Explicit fixture: workflow is too difficult.', 'a'.repeat(40)]) assert.ok(valueText.includes(content), content);
+    await page.keyboard.press('Escape');
+    await page.unroute('**/api/board');
+    await page.click('#refresh');
+    await page.locator('#refresh:not([disabled])').waitFor();
+    await page.locator('.gate-card').first().click();
+    if (!data.gates[0].valueReview) await page.getByText('Not reviewed; technical checks alone do not qualify this sprint.', { exact: true }).waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
+    check('Read-only sprint value review shows all questions, verdicts, reasons and pending state');
+
     await page.click('[data-view="register"]');
     if (!data.bugs.length) await page.getByText('No observed bugs logged', { exact: true }).waitFor({ state: 'visible' });
     assert.equal(await page.locator('#risk-list .register-card').count(), data.risks.length);

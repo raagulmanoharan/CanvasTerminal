@@ -8,6 +8,7 @@ const staticFiles = new Map([
   ["/", ["index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
   ["/app.js", ["app.js", "text/javascript; charset=utf-8"]],
+  ["/modules.js", ["modules.js", "text/javascript; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
 ]);
 
@@ -18,7 +19,7 @@ const headers = {
   "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
 };
 
-export function createDeliveryServer({ boardPath = resolve(root, "delivery/board.json") } = {}) {
+export function createDeliveryServer({ boardPath = resolve(root, "delivery/board.json"), modulesPath = resolve(root, "delivery/modules.json") } = {}) {
   return createServer(async (request, response) => {
     const send = (status, body, type = "application/json; charset=utf-8", extraHeaders = {}) => {
       response.writeHead(status, { ...headers, "Content-Type": type, ...extraHeaders });
@@ -37,13 +38,15 @@ export function createDeliveryServer({ boardPath = resolve(root, "delivery/board
       return;
     }
 
-    if (pathname === "/api/board") {
+    if (pathname === "/api/board" || pathname === "/api/modules") {
+      const isBoard = pathname === "/api/board";
+      const name = isBoard ? "Canonical board" : "Module map";
       try {
-        const source = await readFile(boardPath, "utf8");
+        const source = await readFile(isBoard ? boardPath : modulesPath, "utf8");
         JSON.parse(source);
         send(200, source);
       } catch (error) {
-        send(503, JSON.stringify({ error: error instanceof SyntaxError ? "Canonical board is not valid JSON." : "Canonical board is unavailable." }));
+        send(503, JSON.stringify({ error: error instanceof SyntaxError ? `${name} is not valid JSON.` : `${name} is unavailable.` }));
       }
       return;
     }

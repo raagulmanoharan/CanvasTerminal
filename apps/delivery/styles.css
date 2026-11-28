@@ -249,6 +249,16 @@
     font-size:11px;
     color:var(--muted)
   }
+  .modules-section {
+    margin-bottom:34px
+  }
+  .module-scroll {
+    max-width:100%;
+    overflow-x:auto;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--surface)
+  }
 }
 @layer components {
   .brand {
@@ -546,6 +556,72 @@
   .section-note {
     max-width:310px;
     text-align:right
+  }
+  .module-policy {
+    margin:-9px 0 16px;
+    font-size:11px;
+    line-height:1.7;
+    color:var(--muted)
+  }
+  .module-table {
+    border-collapse:collapse;
+    width:100%;
+    min-width:760px;
+    table-layout:fixed;
+    font-size:11px;
+    line-height:1.6
+  }
+  .module-table th,.module-table td {
+    text-align:left;
+    vertical-align:top;
+    padding:16px 14px;
+    overflow-wrap:anywhere;
+    border-bottom:1px solid var(--line)
+  }
+  .module-table thead {
+    background:#f7f9f4;
+    color:var(--muted)
+  }
+  .module-table th:first-child {
+    width:18%
+  }
+  .module-table th:nth-child(2) {
+    width:15%
+  }
+  .module-table th:nth-child(3) {
+    width:28%
+  }
+  .module-table tr:last-child th,.module-table tr:last-child td {
+    border-bottom:0
+  }
+  .module-note {
+    margin-top:6px;
+    color:var(--muted);
+    font-weight:400
+  }
+  .module-table .module-blocker {
+    margin-top:9px;
+    color:var(--red);
+    font-size:11px;
+    font-weight:400;
+    text-align:left;
+    white-space:normal
+  }
+  .module-link {
+    text-align:left;
+    white-space:normal;
+    font-weight:600
+  }
+  .value-review-answer {
+    margin-top:18px
+  }
+  .value-review-answer h4 {
+    margin:0 0 6px
+  }
+  #snapshot-attribution,#refresh-policy {
+    margin-top:8px;
+    line-height:1.7;
+    overflow-wrap:anywhere
   }
   .search-field {
     display:flex;

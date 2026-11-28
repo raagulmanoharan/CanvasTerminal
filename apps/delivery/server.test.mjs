@@ -9,8 +9,10 @@ import { createDeliveryServer, parseOptions } from "../../scripts/serve-delivery
 async function withServer(callback, source = '{"schemaVersion":1,"testFixture":true}') {
   const directory = await mkdtemp(join(tmpdir(), "canvas-delivery-server-test-"));
   const boardPath = join(directory, "board.json");
+  const modulesPath = join(directory, "modules.json");
   if (source !== null) await writeFile(boardPath, source);
-  const server = createDeliveryServer({ boardPath });
+  await writeFile(modulesPath, '{"schemaVersion":1,"testFixture":"module endpoint"}');
+  const server = createDeliveryServer({ boardPath, modulesPath });
   await new Promise((resolve, reject) => {
     server.once("error", reject);
     server.listen(0, "127.0.0.1", resolve);
@@ -25,7 +27,7 @@ async function withServer(callback, source = '{"schemaVersion":1,"testFixture":t
     req.on("error", reject);
     req.end();
   });
-  try { await callback({ call, boardPath }); }
+  try { await callback({ call, boardPath, modulesPath }); }
   finally {
     await new Promise((resolve) => server.close(resolve));
     await rm(directory, { recursive: true, force: true });
@@ -48,10 +50,10 @@ test("serves the configured board unchanged with no-store and defensive headers"
 
 test("only allowlisted static assets are served; traversal cannot reveal repository files", async () => {
   await withServer(async ({ call }) => {
-    for (const path of ["/", "/index.html", "/app.js", "/styles.css"]) {
+    for (const path of ["/", "/index.html", "/app.js", "/modules.js", "/styles.css"]) {
       assert.equal((await call(path)).status, 200, path);
     }
-    for (const path of ["/AGENTS.md", "/delivery/board.json", "/../AGENTS.md", "/%2e%2e/AGENTS.md", "/%2fetc%2fpasswd", "/app.js/../../AGENTS.md", "/api/board/anything"]) {
+    for (const path of ["/AGENTS.md", "/delivery/board.json", "/delivery/modules.json", "/browser-check.mjs", "/server.test.mjs", "/../AGENTS.md", "/%2e%2e/AGENTS.md", "/%2fetc%2fpasswd", "/app.js/../../AGENTS.md", "/api/board/anything", "/api/modules/anything"]) {
       const result = await call(path);
       assert.equal(result.status, 404, path);
       assert.doesNotMatch(result.text, /working agreement|root:/);
@@ -60,14 +62,35 @@ test("only allowlisted static assets are served; traversal cannot reveal reposit
 });
 
 test("mutation methods are rejected and leave canonical bytes unchanged", async () => {
-  await withServer(async ({ call, boardPath }) => {
+  await withServer(async ({ call, boardPath, modulesPath }) => {
     const before = await readFile(boardPath, "utf8");
+    const modulesBefore = await readFile(modulesPath, "utf8");
     for (const method of ["POST", "PUT", "PATCH", "DELETE"]) {
-      const result = await call("/api/board", method);
-      assert.equal(result.status, 405, method);
-      assert.equal(result.headers.allow, "GET, HEAD");
+      for (const path of ["/api/board", "/api/modules"]) {
+        const result = await call(path, method);
+        assert.equal(result.status, 405, method);
+        assert.equal(result.headers.allow, "GET, HEAD");
+      }
     }
     assert.equal(await readFile(boardPath, "utf8"), before);
+    assert.equal(await readFile(modulesPath, "utf8"), modulesBefore);
+  });
+});
+
+test("module data is fixed, read-only and unavailable on malformed source", async () => {
+  await withServer(async ({ call, modulesPath }) => {
+    const source = await readFile(modulesPath, "utf8");
+    const result = await call("/api/modules?path=/etc/passwd");
+    assert.equal(result.status, 200);
+    assert.equal(result.text, source);
+    assert.equal(result.headers["cache-control"], "no-store");
+    assert.equal((await call("/api/modules", "HEAD")).text, "");
+    await writeFile(modulesPath, "{malformed fixture}");
+    const unavailable = await call("/api/modules");
+    assert.equal(unavailable.status, 503);
+    assert.doesNotMatch(unavailable.text, /\/tmp\/|SyntaxError|ENOENT/);
+    await rm(modulesPath);
+    assert.equal((await call("/api/modules")).status, 503);
   });
 });
 

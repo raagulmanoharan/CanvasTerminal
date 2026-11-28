@@ -208,6 +208,37 @@ test('ordinary noncanonical native provider and fallback keep original result id
     assert.deepEqual(f.service.apply(result, { code: 'undoredo.rename' }), { fallback: true }); assert.deepEqual(f.effects, []);
   } finally { f.close(); }
 });
+test('canonical native edit from an external query visibly rejects before its attached command', async () => {
+  const f = fixture(); let set, caught;
+  try {
+    delete f.model.canvasSourceAdapter; f.model.uri = URI.file('/tmp/external-query.ts');
+    set = await f.actions({ provideCodeActions: () => ({ actions: [{ title: 'Canonical from external query', edit: { edits: [text('a.ts')] }, command: { id: 'must.not.run' } }], dispose() {} }) });
+    assert.equal(set.validActions[0].canvasSourceEditGuard, undefined);
+    await assert.rejects(f.apply(set.validActions[0]), error => { caught = error; return error.code === 'stale_source'; });
+    assert.equal(f.messages.length, 1); assert.equal(f.messages[0], caught.message); assert.deepEqual(f.commands, []); assert.deepEqual(f.effects, []);
+    assert.equal(Object.getOwnPropertyDescriptor(caught, Symbol.for('canvas.source.provider-rejection.v1')).enumerable, false);
+  } finally { set?.dispose(); f.close(); }
+});
+test('ordinary unbranded external native rejection preserves its stock notification behavior', async () => {
+  const f = fixture(), ordinary = Error('ordinary noncanonical failure'); let set;
+  try {
+    delete f.model.canvasSourceAdapter; f.model.uri = URI.file('/tmp/external-query.ts');
+    const edit = { ...text('a.ts'), resource: URI.file('/tmp/external-target.ts') };
+    set = await f.actions({ provideCodeActions: () => ({ actions: [{ title: 'External action', edit: { edits: [edit] }, command: { id: 'must.not.run' } }], dispose() {} }) });
+    f.service.apply = async () => { throw ordinary; };
+    await assert.rejects(f.apply(set.validActions[0]), error => error === ordinary);
+    assert.deepEqual(f.messages, []); assert.deepEqual(f.commands, []); assert.deepEqual(f.effects, []);
+  } finally { set?.dispose(); f.close(); }
+});
+test('ordinary external lazy provider errors retain the native swallowed-error route', async () => {
+  const f = fixture(), ordinary = Error('ordinary external provider failure'); let set;
+  try {
+    delete f.model.canvasSourceAdapter; f.model.uri = URI.file('/tmp/external-query.ts');
+    set = await f.actions({ provideCodeActions: () => ({ actions: [{ title: 'External lazy action' }], dispose() {} }), resolveCodeAction() { throw ordinary; } });
+    await f.apply(set.validActions[0]);
+    assert.equal(unexpected.at(-1), ordinary); assert.deepEqual(f.messages, []); assert.deepEqual(f.commands, []); assert.deepEqual(f.effects, []);
+  } finally { set?.dispose(); f.close(); }
+});
 test('native unregistered or concatenated provider results reject, ordinary public input remains supported', async () => {
   const f = fixture();
   try {

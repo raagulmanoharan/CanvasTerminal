@@ -444,7 +444,7 @@
       "version": "1.108.201",
       "path": "esm/vs/editor/contrib/codeAction/browser/codeAction.js",
       "beforeSha256": "85f7b3e665128457dbafea42d7182ff4af1707e675eaa2929e413ff38d136ca6",
-      "afterSha256": "1a17ac1bf47739892c3a60dfdcf9de74f4232db193abcc64b24c2ed6e6dca472",
+      "afterSha256": "9415fdcd851a8ad88565ed6815e06f22b77b513bf77f15e3f9cced18e8bd66ae",
       "replacements": [
         {
           "before": "            const providedCodeActions = await provider.provideCodeActions(model, rangeOrSelection, codeActionContext, cts.token);",
@@ -456,7 +456,7 @@
         },
         {
           "before": "    await item.resolve(token);\n    if (token.isCancellationRequested) {\n        return;\n    }\n    if (item.action.edit?.edits.length) {\n        const result = await bulkEditService.apply(item.action.edit, {\n            editor: options?.editor,\n            label: item.action.title,\n            quotableLabel: item.action.title,\n            code: 'undoredo.codeAction',\n            respectAutoSaveConfig: codeActionReason !== ApplyCodeActionReason.OnSave,\n            showPreview: options?.preview,\n            reason: EditSources.codeAction({ kind: item.action.kind, providerId: languages.ProviderId.fromExtensionId(item.provider?.extensionId) }),\n        });\n        if (!result.isApplied) {\n            return;\n        }\n    }\n",
-          "after": "    try {\n        await item.resolve(token);\n        if (token.isCancellationRequested) {\n            return;\n        }\n        if (item.action.edit?.edits.length) {\n            const result = await bulkEditService.apply(item.action.edit, {\n                editor: options?.editor,\n                label: item.action.title,\n                quotableLabel: item.action.title,\n                code: 'undoredo.codeAction',\n                respectAutoSaveConfig: codeActionReason !== ApplyCodeActionReason.OnSave,\n                showPreview: options?.preview,\n                reason: EditSources.codeAction({ kind: item.action.kind, providerId: languages.ProviderId.fromExtensionId(item.provider?.extensionId) }),\n            });\n            if (!result.isApplied) {\n                return;\n            }\n        }\n    } catch (err) {\n        if (item.canvasSourceEditGuard) notificationService.error(asMessage(err));\n        throw err;\n    }\n"
+          "after": "    try {\n        await item.resolve(token);\n        if (token.isCancellationRequested) {\n            return;\n        }\n        if (item.action.edit?.edits.length) {\n            const result = await bulkEditService.apply(item.action.edit, {\n                editor: options?.editor,\n                label: item.action.title,\n                quotableLabel: item.action.title,\n                code: 'undoredo.codeAction',\n                respectAutoSaveConfig: codeActionReason !== ApplyCodeActionReason.OnSave,\n                showPreview: options?.preview,\n                reason: EditSources.codeAction({ kind: item.action.kind, providerId: languages.ProviderId.fromExtensionId(item.provider?.extensionId) }),\n            });\n            if (!result.isApplied) {\n                return;\n            }\n        }\n    } catch (err) {\n        if (item.canvasSourceEditGuard || err?.[Symbol.for('canvas.source.provider-rejection.v1')] === true) notificationService.error(asMessage(err));\n        throw err;\n    }\n"
         }
       ]
     },

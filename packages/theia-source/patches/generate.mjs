@@ -159,7 +159,7 @@ await patch('@theia/monaco-editor-core', '1.108.201', 'esm/vs/editor/contrib/cod
   r(application, `    try {
 ${application.trimEnd().split('\n').map(line => '    ' + line).join('\n')}
     } catch (err) {
-        if (item.canvasSourceEditGuard) notificationService.error(asMessage(err));
+        if (item.canvasSourceEditGuard || err?.[Symbol.for('canvas.source.provider-rejection.v1')] === true) notificationService.error(asMessage(err));
         throw err;
     }
 `);

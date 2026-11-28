@@ -7,7 +7,8 @@ const optionFields = ['overwrite', 'ignoreIfNotExists', 'ignoreIfExists', 'recur
 const rangeFields = ['startLineNumber', 'startColumn', 'endLineNumber', 'endColumn'];
 const fileFields = ['id', 'path', 'version', 'encoding', 'eol', 'eolRevision', 'utf8Bom', 'executable'];
 const nativeWriters = new Set(['undoredo.rename', 'undoredo.codeAction']);
-const stale = message => new SourceProtocolError(message, 'stale_source');
+const sourceRejection = Symbol.for('canvas.source.provider-rejection.v1');
+const stale = message => Object.defineProperty(new SourceProtocolError(message, 'stale_source'), sourceRejection, { value: true });
 const resources = edit => [edit.resource, edit.oldResource, edit.newResource].filter(Boolean);
 const sameFile = (a, b) => a === undefined ? b === undefined : Boolean(b && fileFields.every(key => a[key] === b[key]));
 const sameView = (a, b) => a.length === b.length && a.every((value, index) => Object.is(value, b[index]));

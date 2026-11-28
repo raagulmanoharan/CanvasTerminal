@@ -41,7 +41,7 @@ async function main() {
     sourceUncommitted: snapshot.sourceDirty,
     boardRevision: data.revision, boardSha256: snapshot.boardSha256, modulesSha256: snapshot.modulesSha256,
     playwrightVersion: require("playwright/package.json").version,
-    boundary: "Delivery tracker only. Actual allowlisted static build, nested /CanvasTerminal/ HTTP server and Chromium; actual canonical board/module snapshot. Actual insecure tracker.test HTTP origin is mapped to loopback for the SHA-256 refusal control. Explicit fixtures: virtual refresh clock, document visibility override, HTTP outage, attribution mismatch, and a subsequent published snapshot. No TLS, GitHub Pages deployment, GitHub CI run or IDE/runtime/provider/recovery gate is established.",
+    boundary: "Delivery tracker only. Actual allowlisted static build, nested /CanvasTerminal/ HTTP server and Chromium; actual canonical board/module snapshot. Actual insecure tracker.test HTTP origin is mapped to loopback for the SHA-256 refusal control. Explicit fixtures: virtual refresh clock, document visibility override, HTTP outage, attribution mismatch, empty attribution, and a subsequent published snapshot. No TLS, GitHub Pages deployment, GitHub CI run or IDE/runtime/provider/recovery gate is established.",
     checks: [], pageErrors: [],
   };
   const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined), headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage", "--no-proxy-server", "--host-resolver-rules=MAP tracker.test 127.0.0.1"] });
@@ -131,6 +131,27 @@ async function main() {
     await page.unroute("**/snapshot.json");
     await refresh();
     check("Static outage and mismatched deployment preserve the last record; manual recovery clears errors");
+
+    const savedAttribution = await page.locator("#snapshot-attribution").innerText();
+    await page.route("**/snapshot.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "" }));
+    await refresh();
+    assert.ok((await page.locator("#load-error").innerText()).includes("Refresh failed. The last loaded record remains visible."));
+    assert.equal(await page.locator("#loaded-content").isVisible(), true);
+    assert.equal(await page.locator("#snapshot-attribution").innerText(), savedAttribution);
+    assert.equal(await page.evaluate(() => window.__originalCard === document.querySelector(".delivery-card")), true);
+    const emptyInitialPage = await context.newPage();
+    emptyInitialPage.on("pageerror", (error) => report.pageErrors.push(error.message));
+    await emptyInitialPage.route("**/snapshot.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: "" }));
+    await emptyInitialPage.goto(base + mount, { waitUntil: "networkidle" });
+    await emptyInitialPage.locator("#load-error").waitFor({ state: "visible" });
+    assert.ok((await emptyInitialPage.locator("#load-error").innerText()).includes("No progress has been inferred."));
+    assert.equal(await emptyInitialPage.locator("#loaded-content").isVisible(), false);
+    assert.equal(await emptyInitialPage.locator("#snapshot-attribution").innerText(), "");
+    await emptyInitialPage.close();
+    await page.unroute("**/snapshot.json");
+    await refresh();
+    assert.equal(await page.locator("#load-error").isVisible(), false);
+    check("BUG-065 empty configured attribution fails closed on initial load and preserves verified refresh data");
 
     const nextBoard = structuredClone(data);
     nextBoard.revision += 1;

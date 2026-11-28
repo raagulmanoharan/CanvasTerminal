@@ -84,7 +84,7 @@ async function loadBoard() {
     const canHash = typeof globalThis.crypto?.subtle?.digest === "function";
     if (attributionUrl && !canHash) throw new Error("Published snapshot verification needs SHA-256 in a secure browser context (HTTPS or a loopback preview).");
     const [boardSha256, modulesSha256] = canHash ? await Promise.all([sha256(boardSource), sha256(modulesSource)]) : [null, null];
-    const snapshot = snapshotSource ? validateSnapshot(JSON.parse(snapshotSource), board, boardSha256, modulesSha256) : null;
+    const snapshot = attributionUrl ? validateSnapshot(JSON.parse(snapshotSource), board, boardSha256, modulesSha256) : null;
     if (boardSource !== state.boardSource || modulesSource !== state.modulesSource) {
       Object.assign(state, { board, modules, boardSource, modulesSource });
       populateFilters();

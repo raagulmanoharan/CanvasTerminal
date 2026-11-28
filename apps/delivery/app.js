@@ -81,7 +81,9 @@ async function loadBoard() {
     const [boardSource, modulesSource, snapshotSource] = await Promise.all([read(boardUrl, "board"), read(modulesUrl, "modules"), attributionUrl ? read(attributionUrl, "snapshot") : null]);
     const board = validateBoard(JSON.parse(boardSource));
     const modules = validateModuleMap(board, JSON.parse(modulesSource));
-    const [boardSha256, modulesSha256] = await Promise.all([sha256(boardSource), sha256(modulesSource)]);
+    const canHash = typeof globalThis.crypto?.subtle?.digest === "function";
+    if (attributionUrl && !canHash) throw new Error("Published snapshot verification needs SHA-256 in a secure browser context (HTTPS or a loopback preview).");
+    const [boardSha256, modulesSha256] = canHash ? await Promise.all([sha256(boardSource), sha256(modulesSource)]) : [null, null];
     const snapshot = snapshotSource ? validateSnapshot(JSON.parse(snapshotSource), board, boardSha256, modulesSha256) : null;
     if (boardSource !== state.boardSource || modulesSource !== state.modulesSource) {
       Object.assign(state, { board, modules, boardSource, modulesSource });
@@ -111,8 +113,8 @@ async function loadBoard() {
 
 function renderAttribution(board, hash, snapshot) {
   const attribution = $("snapshot-attribution");
-  attribution.replaceChildren(document.createTextNode(`Saved board revision ${board.revision} · SHA-256 ${hash.slice(0, 12)} · `));
-  attribution.title = `Board SHA-256: ${hash}`;
+  attribution.replaceChildren(document.createTextNode(`Saved board revision ${board.revision} · ${hash ? `SHA-256 ${hash.slice(0, 12)}` : "SHA-256 unavailable in this browser context"} · `));
+  attribution.title = hash ? `Board SHA-256: ${hash}` : "This local record has no cryptographic hash attribution in this browser context.";
   if (snapshot) {
     const link = node("a", null, `source commit ${snapshot.sourceCommit.slice(0, 12)}`);
     link.href = `https://github.com/${snapshot.repository}/commit/${snapshot.sourceCommit}`;

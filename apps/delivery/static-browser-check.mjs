@@ -41,10 +41,10 @@ async function main() {
     sourceUncommitted: snapshot.sourceDirty,
     boardRevision: data.revision, boardSha256: snapshot.boardSha256, modulesSha256: snapshot.modulesSha256,
     playwrightVersion: require("playwright/package.json").version,
-    boundary: "Delivery tracker only. Actual allowlisted static build, nested /CanvasTerminal/ HTTP server and Chromium; actual canonical board/module snapshot. Explicit fixtures: virtual refresh clock, document visibility override, HTTP outage, attribution mismatch, and a subsequent published snapshot. No GitHub Pages deployment, GitHub CI run or IDE/runtime/provider/recovery gate is established.",
+    boundary: "Delivery tracker only. Actual allowlisted static build, nested /CanvasTerminal/ HTTP server and Chromium; actual canonical board/module snapshot. Actual insecure tracker.test HTTP origin is mapped to loopback for the SHA-256 refusal control. Explicit fixtures: virtual refresh clock, document visibility override, HTTP outage, attribution mismatch, and a subsequent published snapshot. No TLS, GitHub Pages deployment, GitHub CI run or IDE/runtime/provider/recovery gate is established.",
     checks: [], pageErrors: [],
   };
-  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined), headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  const browser = await chromium.launch({ executablePath: process.env.DELIVERY_BROWSER_EXECUTABLE || (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined), headless: true, args: ["--no-sandbox", "--disable-dev-shm-usage", "--no-proxy-server", "--host-resolver-rules=MAP tracker.test 127.0.0.1"] });
   report.chromiumVersion = browser.version();
   const check = (name) => { report.checks.push({ name, result: "passed" }); console.log("PASS " + name); };
   try {
@@ -163,6 +163,19 @@ async function main() {
     await mobilePage.screenshot({ path: join(directory, "nested-modules-mobile-320.png"), fullPage: true });
     await mobile.close();
     check("320px nested static tracker retains scoped scrolling and accessible module navigation");
+    const insecureContext = await browser.newContext();
+    const insecurePage = await insecureContext.newPage();
+    insecurePage.on("pageerror", (error) => report.pageErrors.push(error.message));
+    await insecurePage.goto(base.replace("127.0.0.1", "tracker.test") + mount, { waitUntil: "networkidle" });
+    await insecurePage.locator("#load-error").waitFor({ state: "visible" });
+    const insecureEnvironment = await insecurePage.evaluate(() => ({ secureContext: isSecureContext, subtleAvailable: typeof globalThis.crypto?.subtle?.digest === "function" }));
+    assert.deepEqual(insecureEnvironment, { secureContext: false, subtleAvailable: false });
+    assert.equal(await insecurePage.locator("#loaded-content").isVisible(), false);
+    assert.ok((await insecurePage.locator("#load-error").innerText()).includes("Published snapshot verification needs SHA-256"));
+    assert.equal(await insecurePage.locator("#snapshot-attribution a").count(), 0);
+    report.insecureHttp = { ...insecureEnvironment, transport: "tracker.test HTTP mapped to loopback; real insecure browser context", result: "Published snapshot refused without SHA-256" };
+    await insecureContext.close();
+    check("BUG-063 static snapshot still refuses actual insecure HTTP without SHA-256 verification");
     assert.deepEqual(report.pageErrors, []);
     check("No uncaught browser application errors");
     report.result = "passed";

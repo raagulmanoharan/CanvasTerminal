@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "testedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+  "runId": "arch02-b299a699dd",
+  "images": {
+    "source": {
+      "reference": "canvas-arch02-source:local",
+      "id": "sha256:c82792b940ff9340be5036abdb9693cba8ef1584873ca30353c445d656030d56",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "theia": {
+      "reference": "canvas-arch02-theia:local",
+      "id": "sha256:15459617b75a1128b61432bf6618476baaf820d85ae6958f5cdfe7e5a956fa19",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    },
+    "gateway": {
+      "reference": "canvas-arch02-gateway:local",
+      "id": "sha256:6eb46bb923f8b93ea22c554e5286d383da45d3a7495d27de84308a8417f93d77",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "contextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c"
+    }
+  },
+  "sourceContextSha256": "d275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c",
+  "runnerSha256": "4dc41d11eef88d8652a5a365ba4cc3edfba73b62e1865aaa8fa9a6591554cd07",
+  "sourceDirty": false,
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "result": "partial_verifier_failed",
+  "passedGroups": [
+    "A02-00",
+    "A02-01",
+    "A02-02",
+    "A02-03"
+  ],
+  "failedGroup": "A02-04",
+  "bug": "BUG-055",
+  "unattemptedGroups": [
+    "A02-05",
+    "A02-06",
+    "A02-07",
+    "A02-08",
+    "A02-09",
+    "A02-10",
+    "A02-11",
+    "A02-12",
+    "A02-13",
+    "A02-14",
+    "A02-15",
+    "A02-16"
+  ],
+  "actualNegativeControls": "not_run",
+  "scratchRegressions": "not_run",
+  "BUG052NativeCheckpoint": "not_reached",
+  "committedEvidenceArtifacts": 2263,
+  "dossiers": [
+    {
+      "path": "/tmp/canvas-arch02-8e69742-run1-positive-dossier.json",
+      "sha256": "b01b8ae9f8ff405c281e61cae330146d49f53427297357a10b870e26a26fc2ff"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-run1-BUG055-dossier.json",
+      "sha256": "b3855cb37d7506d55cbc926ec5d30b52064e7aa0e720a7667e8489be47758d85"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-run1-authority-dossier.json",
+      "sha256": "af35b3c4a8f5cee80d7fd1ec62e4de15a3ec79ba9dc19935d61471a2e5f53a89"
+    },
+    {
+      "path": "/tmp/canvas-arch02-8e69742-run1-release.json",
+      "sha256": "5164db51af11f6c57d200a2b527b62c63b4acebdbd24230ec14fa925f7452798"
+    }
+  ],
+  "resourceDisposition": "All Q browsers closed; preserved state at head11. Explicit release to root follows; no rerun before independent synchronization review and new handoff."
+}

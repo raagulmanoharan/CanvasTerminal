@@ -1,0 +1,64 @@
+{
+  "cwd": "/workspace/canvas-ide-integration",
+  "commands": [
+    [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    [
+      "git",
+      "ls-tree",
+      "-r",
+      "-z",
+      "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd"
+    ],
+    [
+      "git",
+      "ls-tree",
+      "-r",
+      "-z",
+      "97da066d6ad37fc5c1cc7cb82c8ccb414c129421"
+    ],
+    [
+      "git",
+      "ls-tree",
+      "-r",
+      "-z",
+      "8e6974217d9221b4913f21bf6ee43fb64746a36a"
+    ],
+    [
+      "git",
+      "show",
+      "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd:package.json"
+    ],
+    [
+      "git",
+      "show",
+      "8e6974217d9221b4913f21bf6ee43fb64746a36a:package.json"
+    ],
+    [
+      "git",
+      "show",
+      "1026088536801812db4b3056e951d02301471126:package.json"
+    ],
+    [
+      "git",
+      "show",
+      "8e6974217d9221b4913f21bf6ee43fb64746a36a:delivery/board.json"
+    ],
+    [
+      "git",
+      "show",
+      "8e6974217d9221b4913f21bf6ee43fb64746a36a:docs/proofs/ARCH-03-implementation-packet.md"
+    ]
+  ],
+  "additionalReadCommands": "git show exact candidate paths for both flat artifact manifests and each of53 retained artifacts recorded above",
+  "exitCode": 0,
+  "testsOrRuntimeExecuted": false
+}

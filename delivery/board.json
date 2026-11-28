@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 81,
+  "revision": 82,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-27T23:56:17.530309+00:00",
+    "updatedAt": "2026-11-28T00:10:03.363136+00:00",
     "releaseState": "not_ready",
-    "summary": "Six foundation/proof increments accepted. Native Undo repair passes independent component regressions; proof-runner import defect is closed. Full integrated source acceptance and live provider acceptance remain pending.",
+    "summary": "Six foundation/proof increments accepted; patch contracts are being implemented. Current source build is unchanged; native verification paused on a recorded verifier synchronization defect. Live provider acceptance remains deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -421,7 +421,8 @@
       "verifier": "Q",
       "gateStatus": "not_run",
       "evidence": [
-        "EV-CID006-packet-v2-review"
+        "EV-CID006-packet-v2-review",
+        "EV-BUG-054-independent-2296e78"
       ],
       "type": "foundation",
       "description": "Add the independently reviewed patch-v2 type/spec boundary for create formats, explicit EOL intent, trusted review separation and storage-capable results while preserving frozen contracts.",
@@ -513,7 +514,7 @@
         "ARCH-01",
         "CID-005"
       ],
-      "status": "building",
+      "status": "verification",
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
@@ -561,7 +562,10 @@
         "EV-BUG-052-native-initial-658a7df",
         "EV-ARCH02-native-core-658a7df",
         "EV-BUG-052-independent-component-1f6a65f",
-        "EV-BUG-053-independent-runner-97da066"
+        "EV-BUG-053-independent-runner-97da066",
+        "EV-ARCH02-build-8e69742",
+        "EV-ARCH02-composition-8e69742",
+        "EV-ARCH02-native-8e69742-run1"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -591,17 +595,17 @@
       "review": {
         "actor": "V",
         "decision": "approved",
-        "commit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd",
-        "evidenceId": "EV-ARCH02-composition-658a7df"
+        "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+        "evidenceId": "EV-ARCH02-composition-8e69742"
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Finish exact combined source/wiring review and fresh image build, then rerun all17 native groups with immediate post-Undo checkpoint,9 actual controls and2 scratch regressions. No dependent architecture implementation yet.",
+      "nextAction": "Independently review BUG055 exact peer-operation synchronization correction, then run fresh same8e fixture. Preserve failed timing attempt; do not broaden expected cancellation assertion. All17 baseline groups/9actualmutants/2scratch remain required.",
       "contributors": [
         "F",
         "I"
       ],
-      "candidateCommit": "658a7df72306740cb1dbb7ed92dfe8dd6d25abcd"
+      "candidateCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a"
     },
     {
       "id": "ARCH-03",
@@ -4128,6 +4132,76 @@
         "commit": "97da066d6ad37fc5c1cc7cb82c8ccb414c129421",
         "evidenceId": "EV-BUG-053-independent-runner-97da066"
       }
+    },
+    {
+      "id": "BUG-054",
+      "title": "Canonical roadmap test retains52-card expectation after approved53rd card",
+      "owner": "L",
+      "severity": "S3",
+      "status": "closed",
+      "affectedCommit": "db9e178cbe80b6269c1728203bbe55176886ba8b",
+      "sourceUncommitted": false,
+      "environment": "Actual root foundation and canonical-board test on approved CID006 roadmap addition.",
+      "reproductionSteps": [
+        "Run root checks after adding CID006; canonical-board test compares53 actual cards with52 expected."
+      ],
+      "expected": "The retained exact roadmap count assertion reflects the approved53-card plan while preserving reference and release-state checks.",
+      "observed": "F baseline passes72/73 root tests; one count assertion fails. Independent unchanged focused test reproduces before and passes after one-line correction.",
+      "failureArtifacts": [
+        "delivery/evidence/bug054-card-count-2296e78/archive-index.json",
+        "delivery/evidence/bug054-card-count-2296e78/tmp/canvas-bug054-author-after.log",
+        "delivery/evidence/bug054-card-count-2296e78/tmp/canvas-bug054-independent/artifact-manifest.json",
+        "delivery/evidence/bug054-card-count-2296e78/tmp/canvas-bug054-independent/review.json",
+        "delivery/evidence/bug054-card-count-2296e78/tmp/canvas-cid006-builder-d859152/baseline.log"
+      ],
+      "evidence": [
+        "EV-BUG-054-independent-2296e78"
+      ],
+      "blocks": [
+        "CID-006"
+      ],
+      "regressionScenario": "regression:BUG-054",
+      "fixCommit": "2296e7848c2ecd2714fcf0350f06d471163347e5",
+      "verification": {
+        "actor": "V",
+        "result": "passed",
+        "commit": "2296e7848c2ecd2714fcf0350f06d471163347e5",
+        "evidenceId": "EV-BUG-054-independent-2296e78"
+      }
+    },
+    {
+      "id": "BUG-055",
+      "title": "Formatter cancellation verifier releases its gate before the peer edit is installed",
+      "owner": "Q",
+      "severity": "S3",
+      "status": "open",
+      "affectedCommit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "sourceUncommitted": false,
+      "environment": "Actual frozen native runner4dc41d11 on real two-browser source fixture; code unchanged from reviewed8e.",
+      "reproductionSteps": [
+        "During A02-04 stale formatter control, dispatch Bob native paste, call old clean(b), then release Alice formatter gate before explicitly binding new Bob receipt and installed peer model state."
+      ],
+      "expected": "The cancellation-specific assertion runs only after the exact peer operation is committed and both native models/versions and Alice installed revision match that operation.",
+      "observed": "SameAlice clock: gate release1795824048218 precedes peer native publication8244 and commit8256. Formatter instead reaches authority with expectedVersion8 and is correctly rejected stale_source/File version changed; visible notification and exact retained draft exist. Missing UI is not a product finding. Oldclean sampled snapshot/head/stableBefore was not recorded.",
+      "failureArtifacts": [
+        "delivery/evidence/arch02-native-8e69742-run1/archive-index.json",
+        "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-8e69742-run1-BUG055-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-8e69742-run1-authority-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-8e69742-run1-positive-dossier.json",
+        "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-8e69742-run1-release.json",
+        "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-BUG055-artifact-map.json",
+        "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-core-verification-8e69742-run1.json",
+        "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-stop-8e69742.txt"
+      ],
+      "evidence": [
+        "EV-ARCH02-native-8e69742-run1"
+      ],
+      "blocks": [
+        "ARCH-02"
+      ],
+      "regressionScenario": "regression:BUG-055",
+      "fixCommit": null,
+      "verification": null
     }
   ],
   "evidence": [
@@ -15575,6 +15649,226 @@
           "sha256": "38fec3212f123500c77940c14629b7fd046c9b82b9ffd4bf29e80635aee0b0d6"
         }
       ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-ARCH02-build-8e69742",
+      "actor": "L",
+      "kind": "verification",
+      "checks": [
+        "foundation",
+        "image_build"
+      ],
+      "command": "npm run check; exact Git archive three-image build; fresh13-file fixture startup",
+      "environment": "79 foundation tests and all3 images pass; exact contextd275565d65628f6d63e9d156c0abe367002b424357e27c62439e9ba574ce6d6c. Build/provenance only, not native acceptance. Scoped obsolete658 image/cache cleanup retained.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/archive-index.json",
+          "sha256": "172ea2d68a23760fc660ad8d378c625955fb43ab03e2ceefa78a1e863072dc68"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/tmp/canvas-arch02-658-cache-cleanup.json",
+          "sha256": "a63098a6703886c4f0e0eb5ceda33d7c6b50a845e1b420454ab4e4d5c8f4bb48"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/tmp/canvas-arch02-658-image-cleanup.json",
+          "sha256": "ae5d4af0e805e5e00d0743b2d4704bdb2b6bc765b1dc254da4ad66f39b4c10b9"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/tmp/canvas-arch02-build-8e69742.txt",
+          "sha256": "7603f1f31ad142d751337a75fa73c486ca88aa629e8b556f38ed6d4c11e1fc65"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/tmp/canvas-arch02-foundation-8e69742.txt",
+          "sha256": "62d39e56978956ee01754bbb37e91a501333be0f1ab141702aae1fe76a81555f"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/tmp/canvas-arch02-start-8e69742.txt",
+          "sha256": "1b6d90305c511a725da4a0ac315f831b147a2b66af7bf2f34b59f2c91a15e6ad"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/Dockerfile.gateway.used",
+          "sha256": "0c5d331a609a5d304d9138bef50c7d712961a8e127f9acee6a3516ad418f1264"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/Dockerfile.source.ignore.used",
+          "sha256": "8843559f22f679383f61934fadf09bb48220377fe9b78082788bb1d7da741f57"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/Dockerfile.source.used",
+          "sha256": "76db3c880f9b60b42f5fcfc5443898b1d95003ea7990371ce48dd1a07e779129"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/Dockerfile.theia.ignore.used",
+          "sha256": "568052f0a3a244bc53361696a4104c067556cac92ab2c2846b921db801e21205"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/Dockerfile.theia.used",
+          "sha256": "cb7b490e74739d47a12f8ad8bc50b068de489ae00cfe7431aec6ec146c2d9744"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/gateway.log",
+          "sha256": "96cc0e3e1069c1672896addbbfa2a2121b240f5d3bd0dec649782248cc0cfb3b"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/result.json",
+          "sha256": "9bf06ee810674c13998e635fc229dbf24f48c69afdf6485971063c4264f29533"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/source-manifest.json",
+          "sha256": "50db2876cd28be88a9002afe4022ffee1c50cd6662adacface5aad60ecd7dfd7"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/source.log",
+          "sha256": "1673c79f6a027018870859a782641dc709016ee919309593f882706cbb675733"
+        },
+        {
+          "path": "delivery/evidence/arch02-build-8e69742/build/theia.log",
+          "sha256": "2d1f681f94bdbb413297a366c19e865f132575a6a755d8a4a27c9c219861bea9"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-ARCH02-composition-8e69742",
+      "actor": "V",
+      "kind": "review",
+      "checks": [
+        "source_composition"
+      ],
+      "command": "Read-only exact composition, native-command alias and retained artifact review",
+      "environment": "123 adapter/proof paths match97da066;128 other paths match658 except exact approved root alias and reviewed planning-only ARCH03 document.53 retained052/053 artifacts verified. Approved for native verification only.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-composition-8e69742/archive-index.json",
+          "sha256": "0571fb6eddc398e0369c17978d086909d3726be3c04b2a8da5d40c5876396fc0"
+        },
+        {
+          "path": "delivery/evidence/arch02-composition-8e69742/tmp/canvas-arch02-composition-8e69742/artifact-manifest.json",
+          "sha256": "2bba9529da7633b5ced52e0f605f80cc6300eac99c52d20e990974522e6d5a2e"
+        },
+        {
+          "path": "delivery/evidence/arch02-composition-8e69742/tmp/canvas-arch02-composition-8e69742/review.json",
+          "sha256": "0ac2ac7c4708ae1ac653efb26a4da2678fa2f5955211cd38917aaa19bb979741"
+        }
+      ]
+    },
+    {
+      "cardId": "ARCH-02",
+      "commit": "8e6974217d9221b4913f21bf6ee43fb64746a36a",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "id": "EV-ARCH02-native-8e69742-run1",
+      "bugId": "BUG-055",
+      "actor": "Q",
+      "kind": "verification",
+      "checks": [
+        "A02-00",
+        "A02-01",
+        "A02-02",
+        "A02-03",
+        "A02-04",
+        "regression:BUG-055"
+      ],
+      "command": "Frozen native acceptance runner4dc41d11 with exact process-exit recorder",
+      "environment": "00..03 pass;04 fails cancellation-specific UI wait because required installed-peer precondition was not met. Real409 File version changed notification and draft retention are captured. Direct same-Alice trace releases gate before peer publication/commit. Old sampledclean response/head was not retained; stale-sampling mechanism is supported inference. Fullhead11 replay/snapshot/projected bytes retained; Qreleased, rootownedstop exit0. No retry or gate pass.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run1/archive-index.json",
+          "sha256": "bacc98e49331befa188c060f7f6dd4f6257d0067ffb2a5173249fe6f549c2c7a"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-8e69742-run1-BUG055-dossier.json",
+          "sha256": "b3855cb37d7506d55cbc926ec5d30b52064e7aa0e720a7667e8489be47758d85"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-8e69742-run1-authority-dossier.json",
+          "sha256": "af35b3c4a8f5cee80d7fd1ec62e4de15a3ec79ba9dc19935d61471a2e5f53a89"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-8e69742-run1-positive-dossier.json",
+          "sha256": "b01b8ae9f8ff405c281e61cae330146d49f53427297357a10b870e26a26fc2ff"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-8e69742-run1-release.json",
+          "sha256": "5164db51af11f6c57d200a2b527b62c63b4acebdbd24230ec14fa925f7452798"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-BUG055-artifact-map.json",
+          "sha256": "af647ac5cd8194b88a08850d568d97c9057352daa14c7a184f8e521d0b5442d8"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-core-verification-8e69742-run1.json",
+          "sha256": "81f79b914f5d16cc4e5965667fa8deb95cc60e00b66ca346ade68018750a13f0"
+        },
+        {
+          "path": "delivery/evidence/arch02-native-8e69742-run1/tmp/canvas-arch02-stop-8e69742.txt",
+          "sha256": "6639005d55ef0e4f4d30e499f6aff2b21225edd21ea16f43524950d92c2353db"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG-054-independent-2296e78",
+      "cardId": "CID-006",
+      "bugId": "BUG-054",
+      "actor": "V",
+      "kind": "verification",
+      "commit": "2296e7848c2ecd2714fcf0350f06d471163347e5",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "sourceDirty": false,
+      "checks": [
+        "regression:BUG-054"
+      ],
+      "command": "Unchanged canonical-board test on exact before/after Git snapshots and scoped diff review",
+      "environment": "Before53!=52 exit1; after one test exit0. Only expected count52\u219253 changed. Board bytes identical across repair; prior board had52 and approvedCID006 adds exactlyone card and G0 prerequisite. Original fullFbaseline72/73 retained; no broad/runtime validation inferred.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug054-card-count-2296e78/archive-index.json",
+          "sha256": "146d0dd0c4da7c99f57bdae85e62c537427a6442080c90b7b228e0c47ce2879a"
+        },
+        {
+          "path": "delivery/evidence/bug054-card-count-2296e78/tmp/canvas-bug054-author-after.log",
+          "sha256": "e4456e3934326cffd3a180c4339df53876af28bf1dd15aee0c38a0f6b1ccb8a6"
+        },
+        {
+          "path": "delivery/evidence/bug054-card-count-2296e78/tmp/canvas-bug054-independent/artifact-manifest.json",
+          "sha256": "fdff256c2b71342d77328ab910990a3988e082b05d5af6413a0e6032d84a864b"
+        },
+        {
+          "path": "delivery/evidence/bug054-card-count-2296e78/tmp/canvas-bug054-independent/review.json",
+          "sha256": "305c7ca737acc7d9ac8f7d5f572f8ec975c2a6d95af26b5c703b79bd4b9463c7"
+        },
+        {
+          "path": "delivery/evidence/bug054-card-count-2296e78/tmp/canvas-cid006-builder-d859152/baseline.log",
+          "sha256": "cc77f709504896111c42bd0792e8c02a26e7948a409fef09ca220a9814f65960"
+        }
+      ]
     }
   ],
   "history": [
@@ -16096,6 +16390,13 @@
       "action": "bounded_contract_assignment",
       "cardId": "CID-006",
       "reason": "Independent revision2 proposal approved; assign type/spec-only amendment behind acceptedCID005. Add prerequisite to ARCH04/G0; no runtime implementation or gate advancement."
+    },
+    {
+      "at": "2026-11-28T00:10:03.363136+00:00",
+      "actor": "L",
+      "action": "verifier_synchronization_failure_recorded",
+      "cardId": "ARCH-02",
+      "reason": "Preserve8e build/review and actual run1 failure, visible authority rejection and missing sampled-head limitation. RecordBUG055 as verifier defect; samecandidate corrected run awaits independent review. Log/close independentBUG054 roadmap expectation fix."
     }
   ]
 }

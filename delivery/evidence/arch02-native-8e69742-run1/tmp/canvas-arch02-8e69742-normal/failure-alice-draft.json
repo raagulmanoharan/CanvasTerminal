@@ -1,0 +1,79 @@
+{
+  "reason": "stale_source",
+  "rejected": "op-7045c079-bf54-4a7f-947b-d8296df1b697",
+  "rendered": {
+    "fixture-1": "# Collaborative source proof\n\nThis directory is the read-only projection of committed shared source.\n",
+    "fixture-8": "",
+    "fixture-6": "",
+    "fixture-7": "first",
+    "fixture-9": "export const bom = \"yes\";\n",
+    "fixture-4": "import { greeting } from \"./identity\";\nexport const message = greeting.text;\n",
+    "fixture-5": "// Q_B_bc7d85e58449 𝄞\r\nexport const unicode = \"👩🏽‍💻 café\";\r\n// Q_A_bc7d85e58449 👩🏽‍💻 café\r\nexport const count = 1;\r\n",
+    "fixture-3": "// Q_B_bc7d85e58449 𝄞\nexport const greeting = { text: \"hello\", onlyAlpha: true };\n// Q_A_bc7d85e58449 👩🏽‍💻 café\n// before_save_bc7d85e58449\n// after_barrier_bc7d85e58449\nexport const qFormat_bc7d85e58449={one:1,two:2};\n// formatter_peer_bc7d85e58449\n",
+    "fixture-2": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"node\",\n    \"strict\": true\n  },\n  \"include\": [\n    \"src/**/*.ts\"\n  ]\n}\n"
+  },
+  "operations": [
+    {
+      "schemaVersion": 2,
+      "scope": {
+        "tenantId": "t-arch02-b299a699dd",
+        "roomId": "r-arch02-b299a699dd",
+        "workspaceId": "w-arch02-b299a699dd"
+      },
+      "operationId": "op-7045c079-bf54-4a7f-947b-d8296df1b697",
+      "operations": [
+        {
+          "kind": "edit",
+          "fileIds": [
+            "fixture-3"
+          ],
+          "update": "AQeAyIrHBwDE6uGuCqoB6uGuCqsBASDE6uGuCqkB6uGuCqoBASDE6uGuCqUB6uGuCqYBASDE6uGuCqMB6uGuCqQBASDE6uGuCp8B6uGuCqABASDE6uGuCp4B6uGuCp8BASDE6uGuCp0B6uGuCp4BASAA"
+        }
+      ],
+      "preconditions": [
+        {
+          "fileId": "fixture-3",
+          "expectedVersion": 8
+        }
+      ]
+    }
+  ],
+  "history": {
+    "fixture-3": {
+      "undo": [
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        },
+        {
+          "kind": "text"
+        }
+      ],
+      "redo": [],
+      "lineage": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "busy": false
+    },
+    "fixture-5": {
+      "undo": [
+        {
+          "kind": "text"
+        }
+      ],
+      "redo": [],
+      "lineage": "ec800102-4cdd-45bb-b570-8583a8f6e3ac",
+      "busy": false
+    }
+  },
+  "at": 1795824048279
+}

@@ -1,0 +1,34 @@
+✔ canonical board has complete references and an honest initial release state (10.964338ms)
+✔ valid independently reviewed integrated increment is accepted (0.316428ms)
+✔ does not mutate the source board when transitioning (0.703223ms)
+✔ rejects stale concurrent board updates (0.554548ms)
+✔ only the lead can change canonical delivery state (0.173482ms)
+✔ cannot skip review and verification (1.423962ms)
+✔ unverified prerequisites block dependent work (0.38396ms)
+✔ reports missing references (0.120472ms)
+✔ unbounded assignments cannot become active work (0.126771ms)
+✔ reports dependency cycles (0.143046ms)
+✔ rejects self review and verification (0.19206ms)
+✔ rejects completion without review and verifier evidence (0.157618ms)
+✔ cannot attach another cards evidence (0.120913ms)
+✔ requires exact integrated-revision acceptance evidence (0.100672ms)
+✔ different reviewed and verified revisions invalidate approval (0.058137ms)
+✔ dirty source cannot qualify as committed evidence (0.083807ms)
+✔ mocked provider cannot satisfy a live boundary (0.21178ms)
+✔ failed acceptance cannot be retried away in evidence (0.097527ms)
+✔ blocked state preserves the workflow position and requires a next action (0.192791ms)
+✔ work-in-progress limits are enforced (0.107302ms)
+✔ an open critical defect stops new implementation (0.112951ms)
+✔ a gate cannot pass merely because it has a label (0.083196ms)
+✔ rejects unsafe evidence artifact paths (0.170417ms)
+✔ evidence artifacts are checked for existence, corruption and symlink escape (6.663108ms)
+✔ invalid top-level data gives useful errors instead of crashing (0.22495ms)
+✔ status summary distinguishes blocked cards from completed ones (0.296659ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46.45915

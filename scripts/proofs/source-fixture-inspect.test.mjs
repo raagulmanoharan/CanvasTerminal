@@ -198,3 +198,66 @@ test('CLI argument parsing defaults to strict none and rejects ambiguous/missing
   assert.deepEqual(parseOptions(['--help']), { help: true });
   for (const args of [[], ['--state', 's'], ['--state', 's', '--build'], ['--state', 's', '--build', 'b', '--state', 'again'], ['--state', 's', '--build', 'b', '--variant', 'unqualified'], ['--unknown', 's', '--build', 'b']]) assert.throws(() => parseOptions(args), FixtureInspectionError);
 });
+
+test('pinned postgres image omits configured User and matches the container empty default', () => {
+  const data = fixture();
+  assert.equal(data.containers.postgres.Config.Image, POSTGRES_IMAGE);
+  delete data.images.postgres.Config.User;
+  assert.equal(data.containers.postgres.Config.User, '');
+  const result = validateFixtureMetadata(data);
+  assert.equal(result.images.postgres.user, '');
+  assert.equal(result.images.postgres.userDefaulted, true);
+  assert.equal(result.containers.postgres.User, '');
+});
+
+test('Q-observed pinned postgres image identity supports omitted image User without changing container configuration', () => {
+  const data = fixture();
+  // Sanitized shape/identity from Q's retained BUG-067 presence observation.
+  const observedImageId = 'sha256:b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3';
+  data.images.postgres.Id = observedImageId;
+  data.containers.postgres.Image = observedImageId;
+  delete data.images.postgres.Config.User;
+  const result = validateFixtureMetadata(data);
+  assert.equal(result.images.postgres.id, observedImageId);
+  assert.equal(result.images.postgres.userDefaulted, true);
+  assert.equal(result.images.postgres.user, result.containers.postgres.User);
+});
+test('omitted postgres image User never permits a nondefault, missing or malformed container User', () => {
+  for (const user of ['postgres', '0:0', null, 1000, {}, undefined]) {
+    const data = fixture(); delete data.images.postgres.Config.User;
+    data.containers.postgres.Config.User = user;
+    rejects(data, 'container_user_mismatch', 'postgres');
+  }
+  const missing = fixture(); delete missing.images.postgres.Config.User; delete missing.containers.postgres.Config.User;
+  rejects(missing, 'container_user_mismatch', 'postgres');
+});
+test('present postgres image User rejects null, malformed and nondefault configuration', () => {
+  for (const user of [null, 1000, {}, 'postgres', '0:0', undefined]) {
+    const data = fixture(); data.images.postgres.Config.User = user;
+    rejects(data, 'invalid_postgres_image_user', 'postgres');
+  }
+});
+test('postgres default normalization does not relax pinned reference or container image binding', () => {
+  const reference = fixture(); delete reference.images.postgres.Config.User;
+  reference.containers.postgres.Config.Image = 'postgres:latest';
+  rejects(reference, 'container_image_mismatch', 'postgres');
+  const identity = fixture(); delete identity.images.postgres.Config.User;
+  identity.containers.postgres.Image = `sha256:${'9'.repeat(64)}`;
+  rejects(identity, 'container_image_mismatch', 'postgres');
+});
+test('application images still require explicit string User metadata', () => {
+  for (const role of appRoles) {
+    for (const user of [null, 1000, undefined]) {
+      const data = fixture(); data.images[role].Config.User = user;
+      rejects(data, 'missing_image_user', role);
+    }
+    const data = fixture(); delete data.images[role].Config.User;
+    rejects(data, 'missing_image_user', role);
+  }
+});
+test('explicit postgres empty User is retained without a defaulted marker', () => {
+  const result = validateFixtureMetadata(fixture());
+  assert.equal(result.images.postgres.user, '');
+  assert.equal(Object.hasOwn(result.images.postgres, 'userDefaulted'), false);
+  assert.equal(result.containers.postgres.User, '');
+});

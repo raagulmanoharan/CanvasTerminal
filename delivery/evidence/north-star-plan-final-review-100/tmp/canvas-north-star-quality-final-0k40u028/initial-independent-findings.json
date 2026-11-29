@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_initial_planning_wording_review",
+  "reviewer": "/root/canvas_plan_quality",
+  "createdAt": "2026-11-29T05:48:26.116737+00:00",
+  "decision": "request_changes_to_two_wording_decisions_before_final_approval",
+  "sourceBaseCommit": "e3d995ff85fd8f7e9813fd2b32c4e590a156d6f4",
+  "sourceDirty": true,
+  "fileHashes": null,
+  "fileHashLimitation": "Initial file reads preceded hash sealing. The lead began the successor edit after agreeing these findings. No pre-edit digest is invented; final approval must independently hash and review the successor.",
+  "findings": [
+    {
+      "id": "PLAN-Q-01",
+      "severity": "wording/decision-completeness",
+      "path": "docs/north-star-delivery-plan.md",
+      "observation": "The initial draft says the UI may combine cross-person input acceptance with Accept input & Run. Both alternatives can preserve per-card Run, but the default action is not fixed.",
+      "requiredResolution": "Lock the default explicit CTA for a new handoff, distinguish standalone Accept input from execution, and define normal Run for already accepted inputs."
+    },
+    {
+      "id": "PLAN-Q-02",
+      "severity": "wording/scope-clarity",
+      "path": "docs/north-star-delivery-plan.md",
+      "observation": "The initial qualified-delivery definition says a reviewed PR is created. This can be misread as adding a GitHub PR-approval requirement rather than exporting previously reviewed and checked contributions.",
+      "requiredResolution": "Specify PR creation from reviewed/checked contributions; no new GitHub approval or merge prerequisite."
+    }
+  ],
+  "initialChecksObserved": {
+    "boardValidation": {
+      "command": [
+        "node",
+        "scripts/board.mjs",
+        "validate"
+      ],
+      "actualToolExitCode": 0,
+      "stdout": "Board valid: 54 cards, 10 gates. Evidence digests verified. This is delivery-policy validation, not product acceptance.",
+      "capture": "Transcribed from completed tool response; no raw output file was created at that time."
+    },
+    "board": {
+      "revision": 100,
+      "cards": 54,
+      "modules": 11,
+      "cardStatusesSameAsBase": true,
+      "G0Status": "blocked",
+      "valueDecision": "stop",
+      "productBuilds": 0
+    }
+  },
+  "scope": "Planning prose/canonical planned-validation metadata only. No code/runtime/source-integrity/product-value or sprint-gate approval.",
+  "sourceMutationByReviewer": false
+}

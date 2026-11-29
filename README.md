@@ -2,6 +2,8 @@
 
 A standalone multiplayer development environment built around Eclipse Theia, isolated execution workspaces, native coding-agent harnesses, and reviewed handoffs.
 
+The north star is **FigJam for code: a seamless human–human and human–agent collaboration surface**. The [aligned delivery plan](docs/north-star-delivery-plan.md) defines the card experience, 11 modules, sprint goals, validation and success criteria. Its flagship is two people with two agents; each card runs explicitly after context/output handoffs.
+
 The first milestone is an evidence-backed architecture foundation. Production feature work remains gated until the source, execution, and isolation proofs pass.
 
 **IDE build paused at the S0 value review.** Collaboration value, UX versus Cursor or VS Code, and useful multiplayer work remain unproven. Read the [checkpoint decision and evidence](docs/sprint-reviews/S0-architecture-checkpoint.md). Further implementation and next-sprint builds await the recorded resumption basis.

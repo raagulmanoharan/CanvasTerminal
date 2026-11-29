@@ -151,7 +151,7 @@ The CSV fixture is an API task. Its authentication objects are fixture inputs; i
 
 ## 5. MVP, later scope and delivery gates
 
-The canonical 51-card board is the build plan. This document creates no alternate dependency path.
+The canonical 54-card board is the build plan. The [north-star delivery plan](north-star-delivery-plan.md) aligns its existing modules and sprint validation with the clarified FigJam-for-code experience and manual Run on each card. This document creates no alternate dependency path.
 
 | Stage | Outcome | Cards / gates |
 | --- | --- | --- |

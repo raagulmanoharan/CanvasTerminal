@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 99,
+  "revision": 100,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-28T04:28:44.878614+00:00",
+    "updatedAt": "2026-11-29T05:45:16.139845+00:00",
     "releaseState": "not_ready",
-    "summary": "S0 value review STOP: collaboration value, comparative UX and useful multiplayer work remain unproven. Eight foundation/routing/delivery-tooling cards accepted; no sprint or product build accepted. IDE candidatef986 is preserved but native R01 never launched after verifier metadata failure BUG066. Original source-integrity BUG061 remains unresolved. Further IDE implementation/next-sprint builds paused; live E2B/Claude/Codex acceptance stays deferred.",
+    "summary": "North-star plan clarified: FigJam-like human/human-agent collaboration, two people with two agents, Terminal/Preview/Changes cards and explicit Run on each card. All 11 modules and 54 cards retained; eight foundation/routing/delivery-tooling cards accepted. Sprint journeys/validation are planned, not observed. S0 value STOP and unaccepted writer repair remain; live E2B/Claude/Codex acceptance stays deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -14,7 +14,21 @@
       "Mocked results cannot pass live-runtime requirements.",
       "Only the lead updates the canonical board; UI is read-only.",
       "Every sprint review needs convincing evidence for collaboration value, UX versus Cursor/VSCode and multiplayer development; otherwise flag the user and pause the affected build/next sprint."
-    ]
+    ],
+    "northStar": "A true human\u2013human and human\u2013agent collaboration surface, as approachable as FigJam for code.",
+    "plan": {
+      "document": "docs/north-star-delivery-plan.md",
+      "state": "planned_not_implemented",
+      "flagship": "two_humans_two_agents",
+      "chaining": "manual_per_card",
+      "cardViews": [
+        "Terminal",
+        "Preview",
+        "Changes"
+      ],
+      "scope": "Existing 54 cards and 11 modules retained; no automatic graph scheduler.",
+      "execution": "S0valueSTOP retained; no feature implementation or native run resumed by this planning checkpoint."
+    }
   },
   "columns": [
     {
@@ -86,63 +100,133 @@
   "sprints": [
     {
       "id": "S0",
-      "title": "Foundation and architecture proofs",
+      "title": "Foundation and interaction validation",
       "weeks": "1\u20132",
-      "gateId": "G0"
+      "gateId": "G0",
+      "goal": "Understand the proposed shared workflow and establish its safe foundations.",
+      "validation": [
+        "Clearly labeled nonexecuting two-human/two-agent interaction preparation; no source/execution/approval endpoints.",
+        "All eight genuine architecture proofs remain required; current value STOP and deferred live acceptance are not passed by a prototype."
+      ],
+      "successDefinition": "Exact-revision independent engineering evidence and convincing recorded stage-appropriate value review; no production feature qualification from mocks.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S1",
-      "title": "Private rooms and shared canvas",
+      "title": "Rooms and shared canvas",
       "weeks": "3\u20134",
-      "gateId": "G1"
+      "gateId": "G1",
+      "goal": "Two people join the same project, organize work and understand each other's intent.",
+      "validation": [
+        "Independent owner/editor/viewer create/join/reopen/revoke.",
+        "Persistent layout/comments, personal viewports, list/keyboard equivalence; canvas gestures invoke zero execution or acceptance."
+      ],
+      "successDefinition": "Authorized teammates complete the shared-room journey without unintended execution or viewport takeover.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S2",
-      "title": "Durable collaborative IDE",
+      "title": "Familiar shared authoring",
       "weeks": "5\u20136",
-      "gateId": "G2"
+      "gateId": "G2",
+      "goal": "Edit related code together without losing either person's contribution.",
+      "validation": [
+        "Actual Theia writer/rename/format/undo/offline races with durable storage.",
+        "Live/pinned source cards open the correct file; zero lost acknowledged edits or false saved claims."
+      ],
+      "successDefinition": "Independent writer matrix and recovery checks pass; both contributions survive; local undo preserves peer work.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S3",
-      "title": "Controlled execution",
+      "title": "Terminal cards and previews",
       "weeks": "7\u20138",
-      "gateId": "G3"
+      "gateId": "G3",
+      "goal": "Run isolated work in cards, inspect previews and explicitly hand over control.",
+      "validation": [
+        "Identical paths/ports route to the correct card workspace and generation.",
+        "One terminal input driver; embedded/expanded preview shares one scoped resource; browser/card departure preserves work."
+      ],
+      "successDefinition": "Real runtime/control/preview/capture acceptance passes and two people can explain the current card result.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S4",
-      "title": "Agents and explicit context",
+      "title": "Human-agent collaboration",
       "weeks": "9\u201310",
-      "gateId": "G4"
+      "gateId": "G4",
+      "goal": "Two people supervise real native agents using a shared, understandable card experience.",
+      "validation": [
+        "Both harnesses perform substantive turns with pinned inputs and attributable events.",
+        "Native approval/cancel/resume capabilities, idempotent launch and reconnect; no fake live results."
+      ],
+      "successDefinition": "Both real adapter lifecycles and shared control journeys pass; unsupported controls and blocked prerequisites stay explicit.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S5",
-      "title": "Reviewed contributions",
+      "title": "Manual handoffs and review",
       "weeks": "11\u201312",
-      "gateId": "G5"
+      "gateId": "G5",
+      "goal": "Connect exact output to another card, explicitly run it and review changes safely.",
+      "validation": [
+        "Recipient accepts the selected immutable artifact; each card has its own explicit Run.",
+        "Upstream completion/rerun never launches or silently repins a consumer; stale/overlapping acceptance rejects atomically."
+      ],
+      "successDefinition": "Actual producer/consumer manifests agree, manual execution semantics hold, and parallel review preserves unrelated work.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S6",
-      "title": "Integrated feature delivery",
+      "title": "Collaborative feature delivery",
       "weeks": "13\u201314",
-      "gateId": "G6"
+      "gateId": "G6",
+      "goal": "Deliver one web-app feature through preview, joint review, fresh checks and a checked PR.",
+      "validation": [
+        "Two-human/two-agent visible web-app/preview journey.",
+        "Retain CID-605 three independently authenticated users/two harnesses and unchanged CSV correctness oracle."
+      ],
+      "successDefinition": "Substantive human/agent contributions, exact cross-card input, fresh candidate checks, PR from reviewed contributions and correct return orientation; internal completeness only.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S7",
-      "title": "Qualification",
+      "title": "Reliability and qualification",
       "weeks": "15\u201316",
-      "gateId": "G7"
+      "gateId": "G7",
+      "goal": "Work safely for a full day and recover from failures and upgrades.",
+      "validation": [
+        "Real crash/restore/revocation/origin/lifecycle checks and native comparison.",
+        "Documented load/accessibility/soak plus clean clone, upgrade/rollback, footprint/cost and maintenance ownership."
+      ],
+      "successDefinition": "Independent qualification; no open critical integrity/security defects; explicit bounded lower-severity deferrals.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S8",
-      "title": "Pilot onboarding",
+      "title": "Pilot activation",
       "weeks": "17\u201318",
-      "gateId": "G8"
+      "gateId": "G8",
+      "goal": "Actual teams reach their first qualified collaborative delivery with limited assistance.",
+      "validation": [
+        "Six actual enrolled teams; all failures, assistance and unsupported paths included.",
+        "Matched baseline observation; target at least four of six activated in seven days."
+      ],
+      "successDefinition": "Observed qualified multiplayer/two-agent activation with exact denominators, not scripted or invented participants.",
+      "validationStatus": "planned_not_observed"
     },
     {
       "id": "S9",
-      "title": "Pilot outcomes",
-      "weeks": "19\u201320",
-      "gateId": "G9"
+      "title": "Observed team outcomes",
+      "weeks": "19\u201322 (four actual weeks)",
+      "gateId": "G9",
+      "goal": "Teams repeatedly choose the surface because collaboration is easier.",
+      "validation": [
+        "Four actual weeks; target four of six retained and median coordination time at least 25% lower without degraded correctness.",
+        "Target 90% correct return orientation within 60 seconds; preserve cost and paid-continuation evaluation."
+      ],
+      "successDefinition": "Human continue/revise/stop decision based on actual repeated delivery, quality, coordination and economics.",
+      "validationStatus": "planned_not_observed"
     }
   ],
   "cards": [
@@ -741,7 +825,8 @@
         "F",
         "I"
       ],
-      "candidateCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a"
+      "candidateCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "ARCH-03",
@@ -774,7 +859,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete proof and attach independent evidence."
+      "nextAction": "Complete proof and attach independent evidence.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "ARCH-04",
@@ -808,7 +894,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Planning revision2 independently approved. Reconcile exact accepted ARCH02/03 interfaces before assigning implementation; no runtime work is authorized yet."
+      "nextAction": "Planning revision2 independently approved. Reconcile exact accepted ARCH02/03 interfaces before assigning implementation; no runtime work is authorized yet.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "ARCH-05",
@@ -846,7 +933,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete proof and attach independent evidence."
+      "nextAction": "Complete proof and attach independent evidence.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "ARCH-06",
@@ -885,7 +973,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete proof and attach independent evidence."
+      "nextAction": "Complete proof and attach independent evidence.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "ARCH-07",
@@ -926,7 +1015,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete proof and attach independent evidence."
+      "nextAction": "Complete proof and attach independent evidence.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "ARCH-08",
@@ -968,7 +1058,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Complete proof and attach independent evidence."
+      "nextAction": "Complete proof and attach independent evidence.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-101",
@@ -999,7 +1090,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-102",
@@ -1030,7 +1122,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-103",
@@ -1050,7 +1143,9 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Pan, zoom, frame navigation, search and list view work with independent user viewports.",
-        "Canvas layout actions never execute code or accept changes."
+        "Canvas layout actions never execute code or accept changes.",
+        "Work cards use drag handles; terminal/editor text input, selection and scrolling never become canvas commands.",
+        "Every spatial core action has a list/keyboard equivalent; connecting or upstream completion cannot start a downstream card."
       ],
       "requiredChecks": [
         "acceptance:CID-103"
@@ -1061,7 +1156,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-104",
@@ -1081,7 +1177,8 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Layout persists after restart while presence remains ephemeral.",
-        "Two users observe shared cards and comments without sharing viewport control."
+        "Two users observe shared cards and comments without sharing viewport control.",
+        "Two independently signed-in people can explain ownership and next action; following another viewport is explicit."
       ],
       "requiredChecks": [
         "acceptance:CID-104"
@@ -1092,7 +1189,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-201",
@@ -1123,7 +1221,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-202",
@@ -1157,7 +1256,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-203",
@@ -1188,7 +1288,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-204",
@@ -1208,7 +1309,8 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "One focused Theia workbench per browser opens the correct file and diff.",
-        "Keyboard navigation and iframe messages preserve workspace identity and origin checks."
+        "Keyboard navigation and iframe messages preserve workspace identity and origin checks.",
+        "One focused Theia workbench per browser is reused; creating more cards does not instantiate more full IDEs."
       ],
       "requiredChecks": [
         "acceptance:CID-204"
@@ -1219,7 +1321,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-205",
@@ -1239,7 +1342,8 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Source cards distinguish live content from pinned snapshots.",
-        "Shared notes, selections and attachments retain origin and revision metadata."
+        "Shared notes, selections and attachments retain origin and revision metadata.",
+        "Whole-file and published-artifact context remain versioned; selection ranges are display metadata until a separately reviewed contract amendment."
       ],
       "requiredChecks": [
         "acceptance:CID-205"
@@ -1250,7 +1354,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-301",
@@ -1288,7 +1393,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-302",
@@ -1308,7 +1414,8 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Only the active driver lease can send terminal input; stale owners are rejected.",
-        "Output reconnects without replaying shell commands; closing a card detaches only."
+        "Output reconnects without replaying shell commands; closing a card detaches only.",
+        "A teammate joining an existing card observes its existing workspace/session; a newly created work card receives a separate workspace."
       ],
       "requiredChecks": [
         "acceptance:CID-302"
@@ -1319,7 +1426,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-303",
@@ -1351,7 +1459,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-304",
@@ -1372,7 +1481,9 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Preview health, startup logs and source identity are visible.",
-        "Preview origins and access tokens cannot inherit application credentials."
+        "Preview origins and access tokens cannot inherit application credentials.",
+        "Terminal/Preview/Changes presentation embeds and expands the same scoped preview resource without creating another runtime or process.",
+        "Preview health and card-workspace freshness are visible without implying unaccepted changes are already shared source."
       ],
       "requiredChecks": [
         "acceptance:CID-304"
@@ -1383,7 +1494,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-305",
@@ -1415,7 +1527,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-401",
@@ -1453,7 +1566,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-402",
@@ -1491,7 +1605,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-403",
@@ -1512,7 +1627,9 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Every run pins exact file, note, output, image and patch attachments.",
-        "Oversized or unsupported context is reported instead of silently discarded."
+        "Oversized or unsupported context is reported instead of silently discarded.",
+        "Each explicit card run materializes its selected immutable inputs; missing or unauthorized required output blocks that card with a specific recovery action.",
+        "A changed input draft invalidates prepared inputs; producer changes never silently rewrite an existing attempt."
       ],
       "requiredChecks": [
         "acceptance:CID-403"
@@ -1523,7 +1640,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-404",
@@ -1545,7 +1663,8 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Teammates see shared sessions and attributable control actions.",
-        "One active turn per session; queued prompts, approval races and cancellation are verified."
+        "One active turn per session; queued prompts, approval races and cancellation are verified.",
+        "The two-human/two-agent journey shares progress and native controls without giving observers another user's approval/cancellation authority."
       ],
       "requiredChecks": [
         "acceptance:CID-404"
@@ -1556,7 +1675,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-405",
@@ -1588,7 +1708,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-501",
@@ -1620,7 +1741,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-502",
@@ -1641,7 +1763,9 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Destination receives an explicit artifact revision only after acceptance.",
-        "Newer source marks a handoff stale without silently refreshing prior context."
+        "Newer source marks a handoff stale without silently refreshing prior context.",
+        "Connection and upstream completion never execute a consumer. Recipient acceptance and its explicit Run use the exact selected artifact.",
+        "A new handoff defaults to Accept input & Run after its summary; standalone Accept input never executes, and accepted pinned inputs use ordinary Run."
       ],
       "requiredChecks": [
         "acceptance:CID-502"
@@ -1652,7 +1776,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-503",
@@ -1684,7 +1809,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-504",
@@ -1715,7 +1841,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-601",
@@ -1746,7 +1873,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-602",
@@ -1777,7 +1905,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-603",
@@ -1809,7 +1938,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-604",
@@ -1841,7 +1971,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-605",
@@ -1864,7 +1995,8 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Three users and both harnesses deliver the CSV export reference feature through a checked PR.",
-        "Filtering, streaming, escaping, Unicode, authorization and error-state acceptance are demonstrated."
+        "Filtering, streaming, escaping, Unicode, authorization and error-state acceptance are demonstrated.",
+        "Add the separately versioned web-app/embedded-preview journey for two humans with two agents while retaining the existing three-user CSV acceptance and independent oracle."
       ],
       "requiredChecks": [
         "acceptance:CID-605"
@@ -1884,7 +2016,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-701",
@@ -1915,7 +2048,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-702",
@@ -1946,7 +2080,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-703",
@@ -1986,7 +2121,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-704",
@@ -2006,7 +2142,8 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Ten-user/100-card/six-terminal/two-agent load meets agreed targets or blocks release.",
-        "Keyboard, narrow-screen, eight-hour soak and 24-hour lifecycle results are recorded."
+        "Keyboard, narrow-screen, eight-hour soak and 24-hour lifecycle results are recorded.",
+        "Virtualized lightweight card views preserve terminal/editor gestures and complete list/keyboard workflows under the stated load."
       ],
       "requiredChecks": [
         "acceptance:CID-704"
@@ -2017,7 +2154,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-705",
@@ -2048,7 +2186,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-706",
@@ -2083,7 +2222,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-801",
@@ -2114,7 +2254,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-802",
@@ -2134,7 +2275,8 @@
       "priority": "P1",
       "acceptanceCriteria": [
         "Activation and matched workflow baseline observations are recorded with denominators.",
-        "Incidents and unsupported paths are logged without hiding failures."
+        "Incidents and unsupported paths are logged without hiding failures.",
+        "Use observed matched workflow comparisons; distinguish formative comprehension, working-product usability and actual adoption. Preserve every participant/team denominator and assistance."
       ],
       "requiredChecks": [
         "acceptance:CID-802"
@@ -2145,7 +2287,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-901",
@@ -2176,7 +2319,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-902",
@@ -2207,7 +2351,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     },
     {
       "id": "CID-903",
@@ -2239,7 +2384,8 @@
       "review": null,
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch."
+      "nextAction": "Wait for prerequisite gate; define bounded work packets before dispatch.",
+      "validationPlan": "docs/north-star-delivery-plan.md"
     }
   ],
   "gates": [
@@ -19727,6 +19873,12 @@
       "action": "preflight_not_run_independently_classified",
       "cardId": "ARCH-02",
       "reason": "V confirms all sealed actual preflight/error/unchanged-seed/owned-cleanup artifacts. R01not_run remains unaccepted; no correction/retry under S0 STOP."
+    },
+    {
+      "at": "2026-11-29T05:45:16.139845+00:00",
+      "actor": "L",
+      "action": "north_star_plan_refined",
+      "reason": "Record explicit user direction and choices: shared FigJam-for-code surface; two humans/two agents; manual Run each card. Preserve54cards,11modules,allstatuses/prerequisites andcurrentS0STOP. Add user-visible sprint goals/planned validation and embedded-preview/manual-handoff acceptance detail. S9 uses four actual observation weeks."
     }
   ]
 }

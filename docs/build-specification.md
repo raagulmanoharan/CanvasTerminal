@@ -1,5 +1,7 @@
 # Build specification: a shared development room
 
+The [north-star delivery plan](north-star-delivery-plan.md) refines the user-facing experience and sprint success definitions without removing scope: FigJam-like human–human/human–agent collaboration, two people with two agents, terminal work cards with Terminal / Preview / Changes views, and explicit Run on each card. Connections never launch downstream work. Existing architecture and live-boundary prerequisites remain required.
+
 This document expands the feature cards into user behavior, flows, failure handling, and acceptance evidence. It is a specification for the remaining build, not a claim that those features exist. The [canonical kanban](../delivery/board.json) owns status; [architecture contracts](architecture-contracts.md) own identity, persistence, authorization, and concurrency semantics; [product research](product-research.md) owns competitive evidence and proposed outcome measures. If an architecture proof fails, resolve that failure before implementing dependent features.
 
 ## 1. Product experience and vocabulary
@@ -13,7 +15,7 @@ The canvas is an overview and coordination surface. Theia remains the focused ed
 | Room | A shared project and its members, workspaces, canvas and history. | Membership controls access to every underlying object. |
 | Source workspace | Collaborative source and its durable revision history. | A saved revision survives service/browser failure. |
 | Execution workspace | An isolated writable checkout created from a checkpoint. | It owns processes and output; it cannot edit shared source directly. |
-| Terminal card | A view of a particular execution workspace, generation and PTY. | Close detaches the view. Stop explicitly targets the process. |
+| Terminal card | A work-card view of a particular execution workspace, generation and PTY, with embedded Preview and Changes views. | Close detaches the view. Stop explicitly targets the process. Embedded and expanded preview reference the same scoped resource. |
 | Agent card | A native Claude or Codex session and its identified attempts. | The server controller owns execution after viewers leave. |
 | Source card | A file or selection, displayed live or as a pinned snapshot. | The badge makes live versus pinned content explicit. |
 | Artifact card | An immutable output with producer, revision and hash. | Later runs create new artifacts instead of overwriting this input. |
@@ -85,7 +87,7 @@ Acceptance: edit/format races, Unicode/CRLF, explicit EOL conversion, file opera
 2. She opens a terminal. Bob may observe output; input requires the current driver lease. Taking over control is explicit and attributable. Closing the card or browser detaches only.
 3. Alice creates a Claude session for implementation. Bob creates a Codex session in a different execution workspace for tests/review. The product uses each native harness's supported lifecycle and controls.
 4. They connect source files, a source-backed Markdown task note and an output artifact as context. v1 pins whole checkpoint files; selection ranges are display/highlight metadata, not extracted-selection inputs. Extracted-selection context needs a versioned contract amendment. Connection labels describe `context`, `artifact`, or `depends_on`; an edge never executes a command.
-5. Run previews the pinned inputs, target workspace and dependencies. Explicit Run freezes the graph revision and input manifests, rejects dependency cycles, and creates an idempotent attempt. Later file or edge changes do not silently change that attempt's context.
+5. Each card's Run previews its pinned inputs, target workspace and dependencies. Explicit Run freezes that card's semantic input/dependency selection and manifests, rejects dependency cycles, and creates an idempotent attempt. Missing required producer output blocks that card with an explanation. A connection or upstream completion never launches a downstream card. Later file or edge changes do not silently change an existing attempt's context; v1 has no Run chain action or automatic graph scheduler.
 6. Both people can follow progress. Only the initiator or room owner decides a pending approval or cancellation. Unsupported native controls are unavailable with a specific explanation.
 7. A runtime/provider failure, launch ambiguity, disconnection and user cancellation have separate states. A lost acknowledgment is `unknown` until safe inspection resolves it; reconnect never blindly launches another turn.
 

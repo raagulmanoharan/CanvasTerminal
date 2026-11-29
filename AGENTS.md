@@ -34,6 +34,8 @@ This is a standalone multiplayer canvas IDE. Do not change Jarwiz or Folio.
 - A pending future review does not prevent necessary work within the current unreviewed sprint. No sprint is complete until its value review and engineering checks both pass.
 
 ## Product boundaries
+- The north star is a human–human and human–agent collaboration surface as approachable as FigJam for code. Follow `docs/north-star-delivery-plan.md` for the shared card experience, sprint journeys and success definitions; preserve existing module/card scope and prerequisites.
+- The flagship journey is two people with two agents. Work cards expose Terminal / Preview / Changes views. Each card starts explicitly: connecting cards, accepting context or completing upstream work never launches a downstream card. v1 has no Run chain scheduler.
 - Reuse Theia as the IDE foundation and native provider harnesses for agents.
 - Source revision, execution revision, context revision, and provider session identity are distinct.
 - Collaborative source is authoritative; execution checkouts return reviewable changes.

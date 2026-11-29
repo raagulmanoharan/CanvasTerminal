@@ -1,0 +1,104 @@
+{
+  "gate": {
+    "id": "gate-a9ef0a44-0639-4f2e-8f19-5fda227d1fa6",
+    "kind": "workspace-edit-admission",
+    "mode": "pause",
+    "state": "reached",
+    "payload": {
+      "fileIds": [
+        "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+        "file-8878c57e-44a7-4475-bd5f-a1456b2ce681"
+      ],
+      "sourceRevision": {
+        "id": "f14a70b8-947b-4a51-af6f-7cc6931e94c7",
+        "scope": {
+          "tenantId": "t-arch02-abeaeb41dc",
+          "roomId": "r-arch02-abeaeb41dc",
+          "workspaceId": "w-arch02-abeaeb41dc"
+        },
+        "sequence": 3,
+        "writerEpoch": 1
+      },
+      "stage": "SourceBulkEditService.before-source-admission",
+      "edits": [
+        {
+          "uri": "file:///workspace/repo/src/qa-r01-684fe7f967d1-definition.ts",
+          "versionId": null,
+          "range": {
+            "startLineNumber": 1,
+            "startColumn": 17,
+            "endLineNumber": 1,
+            "endColumn": 44
+          },
+          "text": "qRenameRaced_684fe7f967d1",
+          "fileId": "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+          "modelId": "$model6",
+          "modelVersion": 2
+        },
+        {
+          "uri": "file:///workspace/repo/src/qa-r01-684fe7f967d1-consumer.ts",
+          "versionId": null,
+          "range": {
+            "startLineNumber": 1,
+            "startColumn": 10,
+            "endLineNumber": 1,
+            "endColumn": 37
+          },
+          "text": "qRenameRaced_684fe7f967d1",
+          "fileId": "file-8878c57e-44a7-4475-bd5f-a1456b2ce681",
+          "modelId": "$model8",
+          "modelVersion": 2
+        },
+        {
+          "uri": "file:///workspace/repo/src/qa-r01-684fe7f967d1-consumer.ts",
+          "versionId": null,
+          "range": {
+            "startLineNumber": 2,
+            "startColumn": 40,
+            "endLineNumber": 2,
+            "endColumn": 67
+          },
+          "text": "qRenameRaced_684fe7f967d1",
+          "fileId": "file-8878c57e-44a7-4475-bd5f-a1456b2ce681",
+          "modelId": "$model8",
+          "modelVersion": 2
+        }
+      ]
+    }
+  },
+  "validation": {
+    "counts": {
+      "src/qa-r01-684fe7f967d1-definition.ts": 1,
+      "src/qa-r01-684fe7f967d1-consumer.ts": 2
+    },
+    "expectedIds": [
+      "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+      "file-8878c57e-44a7-4475-bd5f-a1456b2ce681"
+    ],
+    "actualVersionIds": [
+      {
+        "fileId": "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+        "versionId": null,
+        "modelVersion": 2
+      },
+      {
+        "fileId": "file-8878c57e-44a7-4475-bd5f-a1456b2ce681",
+        "versionId": null,
+        "modelVersion": 2
+      },
+      {
+        "fileId": "file-8878c57e-44a7-4475-bd5f-a1456b2ce681",
+        "versionId": null,
+        "modelVersion": 2
+      }
+    ]
+  },
+  "positionUI": {
+    "activeUri": "file:///workspace/repo/src/qa-r01-684fe7f967d1-definition.ts",
+    "requestedLine": 1,
+    "requestedColumn": 18
+  },
+  "oldName": "qRenameCurrent_684fe7f967d1",
+  "newName": "qRenameRaced_684fe7f967d1",
+  "networkStart": 2
+}

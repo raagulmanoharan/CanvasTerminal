@@ -1,0 +1,28 @@
+✖ pinned postgres image omits configured User and matches the container empty default (2.037438ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19.153584
+
+✖ failing tests:
+
+test at scripts/proofs/source-fixture-inspect.test.mjs:202:1
+✖ pinned postgres image omits configured User and matches the container empty default (2.037438ms)
+  FixtureInspectionError: postgres: missing_image_user
+      at requireValue (file:///workspace/canvas-ide-verifier-repair/scripts/proofs/source-fixture-inspect.mjs:26:25)
+      at inspectImage (file:///workspace/canvas-ide-verifier-repair/scripts/proofs/source-fixture-inspect.mjs:96:3)
+      at file:///workspace/canvas-ide-verifier-repair/scripts/proofs/source-fixture-inspect.mjs:176:69
+      at Array.map (<anonymous>)
+      at validateFixtureMetadata (file:///workspace/canvas-ide-verifier-repair/scripts/proofs/source-fixture-inspect.mjs:176:50)
+      at TestContext.<anonymous> (file:///workspace/canvas-ide-verifier-repair/scripts/proofs/source-fixture-inspect.test.mjs:207:18)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    code: 'missing_image_user',
+    role: 'postgres'
+  }

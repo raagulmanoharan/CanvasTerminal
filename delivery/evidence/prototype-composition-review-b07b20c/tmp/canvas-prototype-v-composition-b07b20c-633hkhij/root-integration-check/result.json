@@ -1,0 +1,122 @@
+{
+  "commit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+  "builder": "168feb201c66eebe00513369513de3ac8e0d9c83",
+  "base": "fdf612dc30df3e622e37c36eaa82df4de23efec8",
+  "paths": [
+    "apps/interaction-prototype/README.md",
+    "apps/interaction-prototype/build.mjs",
+    "apps/interaction-prototype/evidence/0.stderr.txt",
+    "apps/interaction-prototype/evidence/0.stdout.txt",
+    "apps/interaction-prototype/evidence/1.stderr.txt",
+    "apps/interaction-prototype/evidence/1.stdout.txt",
+    "apps/interaction-prototype/evidence/2.stderr.txt",
+    "apps/interaction-prototype/evidence/2.stdout.txt",
+    "apps/interaction-prototype/evidence/README.md",
+    "apps/interaction-prototype/evidence/builder-checks.json",
+    "apps/interaction-prototype/evidence/failure-history.json",
+    "apps/interaction-prototype/index.html",
+    "apps/interaction-prototype/package-lock.json",
+    "apps/interaction-prototype/package.json",
+    "apps/interaction-prototype/src/main.jsx",
+    "apps/interaction-prototype/src/model.mjs",
+    "apps/interaction-prototype/src/styles.css",
+    "apps/interaction-prototype/test/assets.test.mjs",
+    "apps/interaction-prototype/test/model.test.mjs",
+    "package.json",
+    "scripts/build-interaction-prototype.mjs",
+    "scripts/serve-interaction-prototype.mjs"
+  ],
+  "sourceBlobsEqual": {
+    "apps/interaction-prototype/README.md": true,
+    "apps/interaction-prototype/build.mjs": true,
+    "apps/interaction-prototype/evidence/0.stderr.txt": true,
+    "apps/interaction-prototype/evidence/0.stdout.txt": true,
+    "apps/interaction-prototype/evidence/1.stderr.txt": true,
+    "apps/interaction-prototype/evidence/1.stdout.txt": true,
+    "apps/interaction-prototype/evidence/2.stderr.txt": true,
+    "apps/interaction-prototype/evidence/2.stdout.txt": true,
+    "apps/interaction-prototype/evidence/README.md": true,
+    "apps/interaction-prototype/evidence/builder-checks.json": true,
+    "apps/interaction-prototype/evidence/failure-history.json": true,
+    "apps/interaction-prototype/index.html": true,
+    "apps/interaction-prototype/package-lock.json": true,
+    "apps/interaction-prototype/package.json": true,
+    "apps/interaction-prototype/src/main.jsx": true,
+    "apps/interaction-prototype/src/model.mjs": true,
+    "apps/interaction-prototype/src/styles.css": true,
+    "apps/interaction-prototype/test/assets.test.mjs": true,
+    "apps/interaction-prototype/test/model.test.mjs": true,
+    "package.json": true,
+    "scripts/build-interaction-prototype.mjs": true,
+    "scripts/serve-interaction-prototype.mjs": true
+  },
+  "startedAt": "2026-11-29T06:52:30.064536+00:00",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "--prefix",
+        "apps/interaction-prototype",
+        "ci",
+        "--cache",
+        "/tmp/canvas-prototype-integration-npm-cache",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-integration-b07b20c/0.stdout.log",
+      "stderr": "/tmp/canvas-prototype-integration-b07b20c/0.stderr.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:prototype"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-integration-b07b20c/1.stdout.log",
+      "stderr": "/tmp/canvas-prototype-integration-b07b20c/1.stderr.log"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "prototype:build"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-integration-b07b20c/2.stdout.log",
+      "stderr": "/tmp/canvas-prototype-integration-b07b20c/2.stderr.log"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-integration-b07b20c/3.stdout.log",
+      "stderr": "/tmp/canvas-prototype-integration-b07b20c/3.stderr.log"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/board.mjs",
+        "validate"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-integration-b07b20c/4.stdout.log",
+      "stderr": "/tmp/canvas-prototype-integration-b07b20c/4.stderr.log"
+    }
+  ],
+  "boundary": "Root composition/build fixture checks only; no mounted browser or real multiplayer.",
+  "finishedAt": "2026-11-29T06:52:31.776116+00:00",
+  "distSha256": {
+    "index.html": "5997a0d59f0dbd48e2fed9b59c7e65403455bc18649b22ba93228015f9aabf2a",
+    "app.js": "4a945eeeabfad471b61d8db383e5bdf1253bf85b5e74394e05ba664d11e5415e",
+    "app.css": "e674cac8c051565b5a0944bb2ae6d7f316c3041ddc798dd28a2fa76c3d102ec9",
+    "app.js.LEGAL.txt": "001ca628ff73004bb3026ea0f0d023f6ea52a71c7be4aa5a4814632f92119a6b",
+    "third-party-notices.txt": "40bb80d0fb23d337b8a86a29a13b8549712582a3f014a2e1e1a813b2f984c0a3"
+  },
+  "distMatchesFrozenBuilder": true,
+  "cleanTrackedWorktree": true
+}

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 102,
+  "revision": 103,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-29T06:45:47.719255+00:00",
+    "updatedAt": "2026-11-29T07:03:59.581281+00:00",
     "releaseState": "not_ready",
-    "summary": "S0 execution active: the nonexecuting React Flow collaboration prototype is being built. Metadata helper passes139 integrated tests but its first real fixture inspection exposed BUG067 (PostgreSQL default User omitted); repair is under review before R01. Eight of54 cards accepted; no native after/product/sprint gate passed. Live-provider acceptance remains deferred.",
+    "summary": "S0 prototype published as an UNACCEPTED owner-private fixture review:14model checks/source review pass;17browser cases NOT RUN after managed preview EPERM. Independent actual verifier regressions pass at16e. First genuine native rename stale-rejection/fresh-retry test passes atf986 (one run); full17+9+2 qualification still pending. Eight of54 cards accepted; no product/sprint gate passed. Live-provider acceptance deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -27,7 +27,13 @@
         "Changes"
       ],
       "scope": "Existing 54 cards and 11 modules retained; no automatic graph scheduler.",
-      "execution": "User authorized scoped S0 interaction preparation and editing-safety verification; G0 and dependent production sprints remain unpassed."
+      "execution": "User authorized scoped S0 interaction preparation and editing-safety verification; G0 and dependent production sprints remain unpassed.",
+      "interactionPrototype": {
+        "url": "https://canvas-terminal-interaction-raagul.raagulmanoharan.chatgpt.site",
+        "status": "unaccepted_browser_unverified",
+        "candidateCommit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+        "productionCardsAdvanced": []
+      }
     }
   },
   "columns": [
@@ -784,7 +790,13 @@
         "EV-BUG066-integration-914dab6",
         "EV-BUG067-preflight-before-914dab6",
         "EV-BUG067-retained-classification-914dab6",
-        "EV-R01-preflight-not-run-resume1"
+        "EV-R01-preflight-not-run-resume1",
+        "EV-BUG067-source-components-53857d1",
+        "EV-BUG067-composition-16e6712",
+        "EV-BUG067-integration-16e6712",
+        "EV-BUG066-actual-verification-16e6712",
+        "EV-BUG067-actual-verification-16e6712",
+        "EV-R01-native-after-f9866e9"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -821,7 +833,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Repair and independently verify BUG067 legal PostgreSQL default-user metadata handling. Then qualify BUG066/067 on the held pristine f986 fixture before one unchanged R01 rejection/fresh retry. Preserve all failures; native R01 remains unrun.",
+      "nextAction": "Retained independent review of first actual R01 and helper regressions, then fresh full17normal/9actual-variant/2scratch qualification. No full-card pass from bounded R01. Prototype UI remains independently blocked.",
       "contributors": [
         "F",
         "I"
@@ -2416,7 +2428,14 @@
       ],
       "liveRequirements": [],
       "evidence": [
-        "EV-G0-value-review-43a5727"
+        "EV-G0-value-review-43a5727",
+        "EV-PROTOTYPE-source-components-168feb2",
+        "EV-PROTOTYPE-composition-b07b20c",
+        "EV-PROTOTYPE-integration-b07b20c",
+        "EV-PROTOTYPE-preview-startup-b07b20c",
+        "EV-PROTOTYPE-browser-not-run-b07b20c",
+        "EV-PROTOTYPE-private-review-publication-5ea92b8",
+        "EV-PROTOTYPE-publication-review-5ea92b8"
       ],
       "decision": null,
       "blocked": {
@@ -2496,10 +2515,34 @@
           "owner": "W",
           "reviewer": "V",
           "verifier": "Q",
-          "status": "building",
+          "status": "verification",
           "scope": "Fixture-only React Flow Terminal/Preview/Changes cards, two simulated roles and manual per-card context/output handoffs. No execution or real multiplayer backend.",
           "productionCardsAdvanced": [],
-          "successDefinition": "Independent source/UI behavior checks; visible simulation limits; a reviewable surface for later human comprehension testing. No product/value acceptance."
+          "successDefinition": "Independent source/UI behavior checks; visible simulation limits; a reviewable surface for later human comprehension testing. No product/value acceptance.",
+          "candidateCommit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+          "builderCommit": "168feb201c66eebe00513369513de3ac8e0d9c83",
+          "sourceReview": "EV-PROTOTYPE-source-components-168feb2",
+          "compositionReview": "EV-PROTOTYPE-composition-b07b20c",
+          "browserEvidence": "EV-PROTOTYPE-browser-not-run-b07b20c",
+          "publicationEvidence": "EV-PROTOTYPE-private-review-publication-5ea92b8",
+          "url": "https://canvas-terminal-interaction-raagul.raagulmanoharan.chatgpt.site",
+          "checks": {
+            "fixtureModels": 14,
+            "fixtureModelsPassed": 14,
+            "mountedBrowserCases": 17,
+            "mountedBrowserExecuted": 0,
+            "humanStudiesExecuted": 0
+          },
+          "blocked": {
+            "reason": "Managed preview daemon cannot bind its socket; all17 mounted browser cases are not run.",
+            "owner": "L",
+            "nextAction": "Restore managed preview infrastructure, then issue a literal URL/READY handoff to Q. Keep candidate unaccepted; no workaround or UX inference.",
+            "since": "2026-11-29T07:01:37.290133+00:00"
+          },
+          "sourceRisks": [
+            "Hidden-sidebar Cmd/Ctrl-K focus requires mounted observation.",
+            "Tabs/drag/text-input/selection/responsive behavior remains unverified."
+          ]
         }
       ]
     },
@@ -4826,7 +4869,8 @@
         "EV-BUG061-source-review-0222234",
         "EV-BUG061-q-preparation-0222234",
         "EV-BUG061-q-components-0222234",
-        "EV-R01-not-run-f9866e9"
+        "EV-R01-not-run-f9866e9",
+        "EV-R01-native-after-f9866e9"
       ],
       "blocks": [
         "ARCH-02"
@@ -5008,7 +5052,8 @@
       ],
       "evidence": [
         "EV-BUG066-verifier-preflight-f9866e9",
-        "EV-R01-not-run-preservation-review-f9866e9"
+        "EV-R01-not-run-preservation-review-f9866e9",
+        "EV-BUG066-actual-verification-16e6712"
       ],
       "blocks": [
         "ARCH-02"
@@ -5016,15 +5061,16 @@
       "regressionScenario": "regression:BUG-066",
       "fixCommit": null,
       "verification": null,
-      "candidateFixCommit": "914dab6fa693aa305cd26a3d4eaa5ee9fe1be10c",
-      "remainingQualification": "Real helper914 stops at separate BUG067 before original-query replay/R01. Require independently reviewed successor actual metadata0 and original-query expected1 before closure."
+      "candidateFixCommit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+      "remainingQualification": "Real helper914 stops at separate BUG067 before original-query replay/R01. Require independently reviewed successor actual metadata0 and original-query expected1 before closure.",
+      "nextAction": "Independent Q actual regression passed at exact helper16e; await retained V classification before closure/accepted merge."
     },
     {
       "id": "BUG-067",
       "title": "Fixture inspector rejects PostgreSQL omitted default image user",
       "owner": "F",
       "severity": "S3",
-      "status": "open",
+      "status": "fixed_pending_verification",
       "affectedCommit": "914dab6fa693aa305cd26a3d4eaa5ee9fe1be10c",
       "sourceUncommitted": false,
       "affectedScope": "Maintained verifier metadata inspector only; frozen Theia application is not implicated.",
@@ -5042,14 +5088,17 @@
       ],
       "evidence": [
         "EV-BUG067-preflight-before-914dab6",
-        "EV-BUG067-retained-classification-914dab6"
+        "EV-BUG067-retained-classification-914dab6",
+        "EV-BUG067-actual-verification-16e6712"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-067",
       "fixCommit": null,
-      "verification": null
+      "verification": null,
+      "candidateFixCommit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+      "nextAction": "Independent Q actual regression passed at exact helper16e; await retained V classification before closure/accepted merge."
     }
   ],
   "evidence": [
@@ -19480,6 +19529,486 @@
         }
       ],
       "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-BUG067-source-components-53857d1",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "53857d18cb24c989f8f2fc9595ece4d3a5452e6f",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "components:BUG-067"
+      ],
+      "command": "Independent frozen-source review; author26 and independent25 pure controls.",
+      "environment": "Synthetic metadata/component boundary only; exact original19 unchanged. Old same-input failure and successor pass preserved; no Docker/native claim.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug067-builder-before-5006a2f/archive-index.json",
+          "sha256": "fa520b32fd455cbf857727644b592ec7d83794b6fa4dba158c9b9bb5841a3ea8"
+        },
+        {
+          "path": "delivery/evidence/bug067-builder-before-5006a2f/tmp/canvas-bug067-builder-before-5006a2f/manifest.json",
+          "sha256": "0b5e31351e89a9fe6cbe2a5c0d420d9a1cccad75707e0da72fbaac5ad5c4005e"
+        },
+        {
+          "path": "delivery/evidence/bug067-builder-before-5006a2f/tmp/canvas-bug067-builder-before-5006a2f/result.json",
+          "sha256": "c71b36d2fcd8e149e997720d4fb21fbbd4809ac20ac51a80dc7bf58f481866a8"
+        },
+        {
+          "path": "delivery/evidence/bug067-builder-after-53857d1/archive-index.json",
+          "sha256": "998e4c17e8b484d4ae0da42bb090ae74b67c9d334c120c3fc4536a842f6b6d29"
+        },
+        {
+          "path": "delivery/evidence/bug067-builder-after-53857d1/tmp/canvas-bug067-builder-after-53857d1/manifest.json",
+          "sha256": "c9a34b1ad448170366795dc9541670e6e0d59f90115e38931f332d4336aeae04"
+        },
+        {
+          "path": "delivery/evidence/bug067-builder-after-53857d1/tmp/canvas-bug067-builder-after-53857d1/report.json",
+          "sha256": "762aec3b73b4ebc5ebe59a914544623a5cd863a5df81c1c5077edb34f57a8210"
+        },
+        {
+          "path": "delivery/evidence/bug067-source-review-53857d1/archive-index.json",
+          "sha256": "83c702e839476258d302689bbffb5eb6a729f561ddacdbc62db36d5e425a918f"
+        },
+        {
+          "path": "delivery/evidence/bug067-source-review-53857d1/tmp/canvas-bug067-v-review-nf1292ox/manifest.json",
+          "sha256": "af3a9c367a1609043f9f188bb3b8e1e82baf7e13b0b92425668b5f643c165e82"
+        },
+        {
+          "path": "delivery/evidence/bug067-source-review-53857d1/tmp/canvas-bug067-v-review-nf1292ox/review.json",
+          "sha256": "8356b6abe42d7de794012cc5d2bd2db5ee6289941bde50624e49d8e12db3c9eb"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG067-composition-16e6712",
+      "cardId": "ARCH-02",
+      "actor": "V",
+      "kind": "review",
+      "commit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "composition:BUG-067"
+      ],
+      "command": "Independent three-blob continuity and root integration evidence review.",
+      "environment": "All3 helper blobs match reviewed538; other paths match099. Configured root146 checks0; earlier missing-tsc127 preserved; no actual runtime qualification.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/bug067-composition-review-16e6712/archive-index.json",
+          "sha256": "884be8c8c0df5277dd9822e0ef693f81ee35724d1079d36bfade6ce383cd2c31"
+        },
+        {
+          "path": "delivery/evidence/bug067-composition-review-16e6712/tmp/canvas-bug067-v-composition-16e671-mllxxqut/manifest.json",
+          "sha256": "6dfb7ef62c8d23293f33087938b59c0dbec9d4830c3f4e795f085dae8428f388"
+        },
+        {
+          "path": "delivery/evidence/bug067-composition-review-16e6712/tmp/canvas-bug067-v-composition-16e671-mllxxqut/review.json",
+          "sha256": "c4b9cd01f07ad8cb68d70504b1f00e41154d989702c885a6eee64f8e6a886d6f"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG067-integration-16e6712",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "integration:verifier-inspection"
+      ],
+      "command": "npm run check with existing read-only root tool resolution.",
+      "environment": "146/146; board/catalog/contracts/delivery build0. Initial missing worktree tsc127 preserved; same source with explicit PATH and NODE_PATH succeeds. No native proof.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/archive-index.json",
+          "sha256": "cf8f1d5068c438d023c9678b3edd4d8d4bfef6c22e8196e4a3ff8f773f2b77da"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-bug067-integrated-check-configured/result.json",
+          "sha256": "22281781790e866b6d7018300b53b027e96476055b04fee559ec04ff08ef807c"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-prototype-integration-b07b20c/result.json",
+          "sha256": "78d9bbb7d9cf242098e5b63f10e483c8558580fdeefbdd15d4dbfd1e9dde4b78"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-prototype-managed-preview-initial.json",
+          "sha256": "af8581dae67186e2f7aa4db3eef535814a316560f2c06ba60c6b558a2990e5ec"
+        }
+      ]
+    },
+    {
+      "id": "EV-PROTOTYPE-source-components-168feb2",
+      "cardId": "G0",
+      "actor": "V",
+      "kind": "review",
+      "commit": "168feb201c66eebe00513369513de3ac8e0d9c83",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "preparation:S0-UX-01",
+        "prototype:source-components"
+      ],
+      "command": "Independent source,14model checks,10transition controls and static build.",
+      "environment": "Actual React Flow/React pins; app-local locked dependencies; no endpoint/backend/harness work. Five generated hashes match builder. Source-only approval pending mounted QA.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/prototype-source-review-168feb2/archive-index.json",
+          "sha256": "6143a0a3432b1c8df3f9bf229c4b8e9867309fcdf488812ca9feb6ae2819fde7"
+        },
+        {
+          "path": "delivery/evidence/prototype-source-review-168feb2/tmp/canvas-prototype-v-review-lv6w78to/manifest.json",
+          "sha256": "fb7ef2e5512cd7fe69c2a10d243a1dd9bf26e6a3cdd8ec8f2d7352eb2479a20f"
+        },
+        {
+          "path": "delivery/evidence/prototype-source-review-168feb2/tmp/canvas-prototype-v-review-lv6w78to/review.json",
+          "sha256": "99b70078e0deb9f8ba1c89da6eea7e49e3b5f60f379cd8c5eb06cdffcb5b48d5"
+        }
+      ]
+    },
+    {
+      "id": "EV-PROTOTYPE-composition-b07b20c",
+      "cardId": "G0",
+      "actor": "V",
+      "kind": "review",
+      "commit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "composition:S0-UX-01"
+      ],
+      "command": "Independent exact22-path composition and artifact continuity inspection.",
+      "environment": "Exact22blobs match168; every other tracked path equals mainfdf. Five build payloads match builder/reviewer/root. No browser or human UX claim.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/prototype-composition-review-b07b20c/archive-index.json",
+          "sha256": "617fa90648093bff4bfca27888f7afe5807e8ca18bb7dac3b90f5a3812a059c7"
+        },
+        {
+          "path": "delivery/evidence/prototype-composition-review-b07b20c/tmp/canvas-prototype-v-composition-b07b20c-633hkhij/manifest.json",
+          "sha256": "f319d78a8955d9d220097b58801552122251548799e8e6478fc54e14ac86ea6c"
+        },
+        {
+          "path": "delivery/evidence/prototype-composition-review-b07b20c/tmp/canvas-prototype-v-composition-b07b20c-633hkhij/review.json",
+          "sha256": "1ca9f4582ebb6f354129ceee10d9e502a00abf924fed31eaeeb9366be7aabcca"
+        }
+      ]
+    },
+    {
+      "id": "EV-PROTOTYPE-integration-b07b20c",
+      "cardId": "G0",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "prototype:fixture-model",
+        "prototype:static-build"
+      ],
+      "command": "Locked app-only npm ci;14fixture checks;static build;diff and board validation.",
+      "environment": "All exits0; five artifact hashes equal builder/V; clean frozen candidate. Fixture checks do not prove terminals, agents, real multiplayer or ease of use.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/archive-index.json",
+          "sha256": "cf8f1d5068c438d023c9678b3edd4d8d4bfef6c22e8196e4a3ff8f773f2b77da"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-bug067-integrated-check-configured/result.json",
+          "sha256": "22281781790e866b6d7018300b53b027e96476055b04fee559ec04ff08ef807c"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-prototype-integration-b07b20c/result.json",
+          "sha256": "78d9bbb7d9cf242098e5b63f10e483c8558580fdeefbdd15d4dbfd1e9dde4b78"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-prototype-managed-preview-initial.json",
+          "sha256": "af8581dae67186e2f7aa4db3eef535814a316560f2c06ba60c6b558a2990e5ec"
+        }
+      ]
+    },
+    {
+      "id": "EV-PROTOTYPE-preview-startup-b07b20c",
+      "cardId": "G0",
+      "actor": "L",
+      "kind": "environment",
+      "commit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+      "result": "failed",
+      "exitCode": 1,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "prototype:managed-preview"
+      ],
+      "command": "sites-preview start /workspace/sites/canvas-terminal-interaction",
+      "environment": "Managed daemon listen EPERM127.0.0.1:4173 before literal URL. Status stopped. Environment limitation; no product assertion, alternate server/route/browser or permission bypass.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/archive-index.json",
+          "sha256": "cf8f1d5068c438d023c9678b3edd4d8d4bfef6c22e8196e4a3ff8f773f2b77da"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-bug067-integrated-check-configured/result.json",
+          "sha256": "22281781790e866b6d7018300b53b027e96476055b04fee559ec04ff08ef807c"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-prototype-integration-b07b20c/result.json",
+          "sha256": "78d9bbb7d9cf242098e5b63f10e483c8558580fdeefbdd15d4dbfd1e9dde4b78"
+        },
+        {
+          "path": "delivery/evidence/s0-source-integration-and-browser-boundary/tmp/canvas-prototype-managed-preview-initial.json",
+          "sha256": "af8581dae67186e2f7aa4db3eef535814a316560f2c06ba60c6b558a2990e5ec"
+        }
+      ]
+    },
+    {
+      "id": "EV-PROTOTYPE-browser-not-run-b07b20c",
+      "cardId": "G0",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+      "result": "not_run",
+      "exitCode": null,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "prototype:browser",
+        "preparation:S0-UX-01"
+      ],
+      "command": "Browser execution never started: no managed URL/READY.",
+      "environment": "17planned/0executed/0passed/0failed; primary browser exit null; no CUA contexts/screenshots. Keyboard focus/tab behavior remain source risks, not observed defects.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/prototype-browser-unverified-b07b20c/archive-index.json",
+          "sha256": "fa4be8d8f9b15ad5bb0d0b3a8c55f60d59efd2309df40fedf537179c42484970"
+        },
+        {
+          "path": "delivery/evidence/prototype-browser-unverified-b07b20c/tmp/canvas-prototype-q-browser-not-run-zx5m8v3m/manifest.json",
+          "sha256": "608750ab819b9a82f785289189cec90c6fa3b78034d6f82d8a645cb0212112a4"
+        },
+        {
+          "path": "delivery/evidence/prototype-browser-unverified-b07b20c/tmp/canvas-prototype-q-browser-not-run-zx5m8v3m/report.json",
+          "sha256": "874c5d9af5d4a3841642ec3628a7cb53cdf5e93e2551852bedac6d82cea85bc7"
+        }
+      ]
+    },
+    {
+      "id": "EV-PROTOTYPE-private-review-publication-5ea92b8",
+      "cardId": "G0",
+      "actor": "L",
+      "kind": "publication",
+      "commit": "5ea92b8d673230da7ec38414053ff43724da76b7",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "publication:S0-UX-01"
+      ],
+      "command": "Native save_version_and_deploy_private exact pushed source5ea and six-file archive.",
+      "environment": "Native succeeded/URL observed; owner-private unchanged. Exact integratedb07 fixture bundle, five hashes preserved. UNACCEPTED review checkpoint; browser unverified. Publication contract success is not served-browser, UX, real multiplayer or G0 acceptance.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/prototype-private-review-publication-b07b20c/archive-index.json",
+          "sha256": "8db8e0cbd77d16f3cd62ebb2023cf4afc2a04b52b068428a9c1e05ba8d31af08"
+        },
+        {
+          "path": "delivery/evidence/prototype-private-review-publication-b07b20c/tmp/canvas-prototype-candidate-package.json",
+          "sha256": "861536eba55900f60a407ff001edbc4ce64bb8cb930d2337adca0a278bbf9a58"
+        },
+        {
+          "path": "delivery/evidence/prototype-private-review-publication-b07b20c/tmp/canvas-prototype-site-publication.json",
+          "sha256": "c6644cb61e41114e39796e9dcdd5eeb4be27995c80a377f8f60dbe1034f881b0"
+        },
+        {
+          "path": "delivery/evidence/prototype-private-review-publication-b07b20c/tmp/canvas-prototype-v-package-5ea92b8-oj3wu_qz/manifest.json",
+          "sha256": "02f0f5b64c51e6323079aa7c63c2687feb67edcc1be8e7432c7c088b25978622"
+        },
+        {
+          "path": "delivery/evidence/prototype-private-review-publication-b07b20c/tmp/canvas-prototype-v-package-5ea92b8-oj3wu_qz/review.json",
+          "sha256": "05bf48feedb947625e1d7e269070d7d3e530e0836df729ae6b96d09f95a2a520"
+        }
+      ]
+    },
+    {
+      "id": "EV-BUG066-actual-verification-16e6712",
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "regression:BUG-066"
+      ],
+      "command": "Exact helper16e actual0; original broken Docker template ownedPG-ID-only replay expected1.",
+      "environment": "Independent actual Docker metadata regression on pinnedf986 strictnone fixture, not product behavior. Image default-user handling and bind Name omission pass; raw expectednegative1 preserved separately. Exact helperfix16e differs honestly from nativeappf986. Retained V classification pending.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/archive-index.json",
+          "sha256": "fafd416c9bbd1b85e6874d982ac338f41db2245e52565b12ab78f312464aa187"
+        },
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/tmp/canvas-arch02-f9866e9-r01-native-run1-q-seal/manifest.json",
+          "sha256": "97b255c8df04f4462344964202be504e0e0d73d35f5885e583a3104e5e7c0c9b"
+        },
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/tmp/canvas-arch02-f9866e9-r01-native-run1-q-seal/report.json",
+          "sha256": "d1683a1d8583acf179c615172fe5d7b0a3df42f342366071ee6595f43ca5b1d1"
+        }
+      ],
+      "bugId": "BUG-066"
+    },
+    {
+      "id": "EV-BUG067-actual-verification-16e6712",
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "regression:BUG-067"
+      ],
+      "command": "Exact helper16e actual0; original broken Docker template ownedPG-ID-only replay expected1.",
+      "environment": "Independent actual Docker metadata regression on pinnedf986 strictnone fixture, not product behavior. Image default-user handling and bind Name omission pass; raw expectednegative1 preserved separately. Exact helperfix16e differs honestly from nativeappf986. Retained V classification pending.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/archive-index.json",
+          "sha256": "fafd416c9bbd1b85e6874d982ac338f41db2245e52565b12ab78f312464aa187"
+        },
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/tmp/canvas-arch02-f9866e9-r01-native-run1-q-seal/manifest.json",
+          "sha256": "97b255c8df04f4462344964202be504e0e0d73d35f5885e583a3104e5e7c0c9b"
+        },
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/tmp/canvas-arch02-f9866e9-r01-native-run1-q-seal/report.json",
+          "sha256": "d1683a1d8583acf179c615172fe5d7b0a3df42f342366071ee6595f43ca5b1d1"
+        }
+      ],
+      "bugId": "BUG-067"
+    },
+    {
+      "id": "EV-R01-native-after-f9866e9",
+      "cardId": "ARCH-02",
+      "actor": "Q",
+      "kind": "verification",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "regression:BUG-061",
+        "nativeR01:protected-rejection"
+      ],
+      "command": "ONE unchanged cf98 native R01 command; actual exit0, all3R01checks passed.",
+      "environment": "Genuine TypeScript F2 cross-file stale result rejects stale_source at peerhead4 with no append; fresh retry commitshead5. Exact receipts/SQL/replay/CAS/mount/native/plugin retained; no browser/capture errors. visibleNotifications empty: no rendered-toast/humanUX claim. Full17/9/2 unrun; no architecture acceptance.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/archive-index.json",
+          "sha256": "fafd416c9bbd1b85e6874d982ac338f41db2245e52565b12ab78f312464aa187"
+        },
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/tmp/canvas-arch02-f9866e9-r01-native-run1-q-seal/manifest.json",
+          "sha256": "97b255c8df04f4462344964202be504e0e0d73d35f5885e583a3104e5e7c0c9b"
+        },
+        {
+          "path": "delivery/evidence/native-r01-after-f9866e9/tmp/canvas-arch02-f9866e9-r01-native-run1-q-seal/report.json",
+          "sha256": "d1683a1d8583acf179c615172fe5d7b0a3df42f342366071ee6595f43ca5b1d1"
+        }
+      ],
+      "bugId": "BUG-061"
+    },
+    {
+      "id": "EV-PROTOTYPE-publication-review-5ea92b8",
+      "cardId": "G0",
+      "actor": "V",
+      "kind": "review",
+      "commit": "5ea92b8d673230da7ec38414053ff43724da76b7",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "publication_continuity:S0-UX-01"
+      ],
+      "command": "Retained native success receipt + exact source/archive/ID continuity review.",
+      "environment": "Native publication succeeded with literal registered URL;V independently inspects retained receipts/package only, no remote bytes/browser. Unaccepted fixture review checkpoint; all17browsercases not_run.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/prototype-publication-review-5ea92b8/archive-index.json",
+          "sha256": "6969c5bfaaba25058501ae3dcc54a29658f610004b1416656067b2608e02a1af"
+        },
+        {
+          "path": "delivery/evidence/prototype-publication-review-5ea92b8/tmp/canvas-prototype-v-publication-le7prf8x/manifest.json",
+          "sha256": "4fe929b31854ab8d922885747a1ed75a7e15b889af629a1bb581309cbb6f9f8b"
+        },
+        {
+          "path": "delivery/evidence/prototype-publication-review-5ea92b8/tmp/canvas-prototype-v-publication-le7prf8x/review.json",
+          "sha256": "befc8c783e86f3ee9fbb63efc96eb292eb9fa765729a05e1df884b649fdcfa4c"
+        }
+      ]
     }
   ],
   "history": [
@@ -20211,6 +20740,20 @@
       "action": "actual_verifier_metadata_failure_recorded",
       "cardId": "ARCH-02",
       "reason": "Preserve helper5006/914 component/composition/integration evidence and first actual Q metadata failure. Log BUG067 F/S3 separately; original BUG066/BUG061 remain unqualified. R01 never launched. Q released; root actual SQL confirms the held fixture contains only its original seed."
+    },
+    {
+      "at": "2026-11-29T07:01:37.290133+00:00",
+      "actor": "L",
+      "action": "s0_review_candidates_saved",
+      "cardId": "G0",
+      "reason": "Preserve independent source/composition/integration checks, original managed preview startup failure and all17 Q not_run cases. Save/publish exact nonexecuting owner-private review candidate without acceptance. Native first R01 result awaits sealed retained review and full qualification; historical value STOP retained."
+    },
+    {
+      "at": "2026-11-29T07:03:59.581281+00:00",
+      "actor": "L",
+      "action": "first_native_protected_rejection_preserved",
+      "cardId": "ARCH-02",
+      "reason": "Q sealed one actual native R01 exit0 with protected rejection/no stale append and fresh control commit; helper16e actual0 and original template expected1 separately retained. Fixture explicitly released; no matrix or architecture/value acceptance."
     }
   ]
 }

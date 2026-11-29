@@ -1,0 +1,41 @@
+[
+  {
+    "label": "helper-actual",
+    "command": [
+      "node",
+      "scripts/proofs/source-fixture-inspect.mjs",
+      "--state",
+      "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01-resume1/state.json",
+      "--build",
+      "/workspace/canvas-ide-integration/.local/arch02-build-f9866e9/result.json",
+      "--variant",
+      "none"
+    ],
+    "cwd": "/workspace/canvas-ide-verifier-integration",
+    "startedAt": "2026-11-29T06:55:18.588663+00:00",
+    "finishedAt": "2026-11-29T06:55:18.789470+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "helper-actual.stdout",
+    "stderr": "helper-actual.stderr",
+    "truncated": false
+  },
+  {
+    "label": "original-template-expected-failure",
+    "command": [
+      "docker",
+      "inspect",
+      "--format",
+      "{\"Id\":{{json .Id}},\"Image\":{{json .Image}},\"Running\":{{json .State.Running}},\"Labels\":{{json .Config.Labels}},\"User\":{{json .Config.User}},\"Mounts\":[{{range $i,$m := .Mounts}}{{if $i}},{{end}}{\"Type\":{{json $m.Type}},\"Name\":{{json $m.Name}},\"Destination\":{{json $m.Destination}},\"RW\":{{json $m.RW}}}{{end}}],\"Ports\":{{json .NetworkSettings.Ports}},\"SelectedFlags\":\"{{range .Config.Env}}{{if eq . \"CANVAS_SOURCE_PROOF_INSTRUMENTATION=1\"}}INSTRUMENTATION_ENABLED{{end}}{{if eq . \"CANVAS_SOURCE_PROOF_VARIANT=none\"}}VARIANT_NONE{{end}}{{end}}\"}",
+      "436d2d0193d2d1d168c67de6e1a3293d23cf8718a873f7df225b06681f6f7d3a"
+    ],
+    "cwd": "/workspace/canvas-ide-integration",
+    "startedAt": "2026-11-29T06:55:18.790066+00:00",
+    "finishedAt": "2026-11-29T06:55:18.812062+00:00",
+    "exitCode": 1,
+    "signal": null,
+    "stdout": "original-template-expected-failure.stdout",
+    "stderr": "original-template-expected-failure.stderr",
+    "truncated": false
+  }
+]

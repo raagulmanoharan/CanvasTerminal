@@ -10,6 +10,8 @@ The first milestone is an evidence-backed architecture foundation. Production fe
 
 Track modules, bugs and review decisions in the [live owner-private kanban](https://canvas-terminal-progress-raagul.raagulmanoharan.chatgpt.site).
 
+Review the [owner-private interaction prototype](https://canvas-terminal-interaction-raagul.raagulmanoharan.chatgpt.site), saved on [work/interaction-prototype-integrated](https://github.com/raagulmanoharan/CanvasTerminal/tree/work/interaction-prototype-integrated). It is an **unaccepted, fixture-only candidate** with simulated terminals and agents. Fourteen model checks and source review pass; all 17 mounted browser cases remain unrun after a managed preview infrastructure failure. No UX or real multiplayer acceptance is claimed.
+
 ## Delivery
 
 The implementation plan contains 54 delivery cards, 10 sprint gates, and 8 architectural risks. `delivery/board.json` is authoritative. Source inspection added a bounded source-v2 contract amendment before collaborative editing. No prior project's implementation or test evidence is inherited.

@@ -1,0 +1,49 @@
+{
+  "failures": [
+    {
+      "command": [
+        "npm",
+        "install",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 1,
+      "classification": "environment_cache_read_only",
+      "observation": "Actual npm failed EROFS opening /home/agent/.npm/_cacache/tmp; no npm debug log was writable. Full visible tool output remains in the conversation.",
+      "nextAction": "Reuse unchanged package input with task-owned writable --cache /tmp/canvas-prototype-npm-cache."
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "prototype:build"
+      ],
+      "exitCode": 1,
+      "classification": "build_notice_collection_missing_published_license_file",
+      "observation": "After expanding notice collection to transitive runtime packages, actual build failed: Missing third-party license for react-compiler-runtime. The error was visible in tool output; full stdout/stderr were not separately captured for that failing invocation.",
+      "repair": "Keep exact pins. Assert react-compiler-runtime@1.0.0 MIT metadata, facebook/react provenance and Meta source copyright; include installed React MIT text with explicit provenance. All other packages must provide published license files.",
+      "status": "repaired; passing follow-up recorded in builder-checks.json"
+    }
+  ],
+  "cacheRepairResult": {
+    "command": [
+      "npm",
+      "install",
+      "--cache",
+      "/tmp/canvas-prototype-npm-cache",
+      "--no-audit",
+      "--no-fund"
+    ],
+    "cwd": "/workspace/canvas-ide-prototype/apps/interaction-prototype",
+    "startedAt": "2026-11-29T06:18:26.985395+00:00",
+    "finishedAt": "2026-11-29T06:18:30.137922+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "truncated": false,
+    "packageSha256": "332d885141a509e98c54265c225341d878b87fcff7906b10771a8d587817fc0b",
+    "stdout": "stdout.txt",
+    "stderr": "stderr.txt",
+    "classification": "resolved_environment_cache_read_only",
+    "sourceInputChangedForRetry": false
+  }
+}

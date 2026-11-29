@@ -1,0 +1,66 @@
+{
+  "baselineCommit": "037a33aaaf4127b87a8e0386b9b36c7fa885d7ad",
+  "checkedAt": "2026-11-29T06:44:53.391442+00:00",
+  "environment": {
+    "node": "v24.22.1",
+    "npm": "11.9.0"
+  },
+  "boundary": "Builder-only pure fixture checks and static build; no server/browser/IDE/runtime/provider/human acceptance. Candidate is identified by sourceSha256. Frozen commit is reported separately to lead and independent reviewers.",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:prototype"
+      ],
+      "exitCode": 0,
+      "stdout": "0.stdout.txt",
+      "stderr": "0.stderr.txt",
+      "truncated": false
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "prototype:build"
+      ],
+      "exitCode": 0,
+      "stdout": "1.stdout.txt",
+      "stderr": "1.stderr.txt",
+      "truncated": false
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "2.stdout.txt",
+      "stderr": "2.stderr.txt",
+      "truncated": false
+    }
+  ],
+  "sourceSha256": {
+    "apps/interaction-prototype/README.md": "4b990d58371662c547b296840af70bfdd7d847c8a6f0c02eb8c9426ac62e3340",
+    "apps/interaction-prototype/build.mjs": "d735ef7750a72ddf4e299c6360a02eb042e04a8868cabc90a8e4c248fbe0a388",
+    "apps/interaction-prototype/index.html": "5997a0d59f0dbd48e2fed9b59c7e65403455bc18649b22ba93228015f9aabf2a",
+    "apps/interaction-prototype/package-lock.json": "9c2cd59372b62a929ed6cbc583ffc1c3ab84f0314f3550abbe3fc89628aca4aa",
+    "apps/interaction-prototype/package.json": "332d885141a509e98c54265c225341d878b87fcff7906b10771a8d587817fc0b",
+    "apps/interaction-prototype/src/main.jsx": "b3c7cba1b79ea1b584eb979ca96a95f1d35dae9362ad81e372abc9d6cbf4cf17",
+    "apps/interaction-prototype/src/model.mjs": "97fcf78e39c5cfe628e47d063ab2d23a56dcd0d78b3a060ae03d83a7df128719",
+    "apps/interaction-prototype/src/styles.css": "f1fae0bbeeda8d4863d3e9ee561d74a4a591e2682a4380872869dfa4b6cb2f97",
+    "apps/interaction-prototype/test/assets.test.mjs": "ddf335d8ff400c4199ea2d288b5cff0e90b06568fa1707f8caad96244eff2e7c",
+    "apps/interaction-prototype/test/model.test.mjs": "d633167e862350e92c86aada49c3a029191f1e3b05c14779880d341130b24ada",
+    "package.json": "b4eef59f6e046cea5609a1dd69c057d7ee02e4dd2c7e774199b2376253525701",
+    "scripts/build-interaction-prototype.mjs": "bf28a76a50c73d13a8e7c0698be2bf5e19a0885f16c1ac02df796b69d8cccc3d",
+    "scripts/serve-interaction-prototype.mjs": "c508be43f3b28493a82fd23c06e1624f06b120b0040ace5644c9311d05d96dac"
+  },
+  "distSha256": {
+    "app.css": "e674cac8c051565b5a0944bb2ae6d7f316c3041ddc798dd28a2fa76c3d102ec9",
+    "app.js": "4a945eeeabfad471b61d8db383e5bdf1253bf85b5e74394e05ba664d11e5415e",
+    "app.js.LEGAL.txt": "001ca628ff73004bb3026ea0f0d023f6ea52a71c7be4aa5a4814632f92119a6b",
+    "index.html": "5997a0d59f0dbd48e2fed9b59c7e65403455bc18649b22ba93228015f9aabf2a",
+    "third-party-notices.txt": "40bb80d0fb23d337b8a86a29a13b8549712582a3f014a2e1e1a813b2f984c0a3"
+  }
+}

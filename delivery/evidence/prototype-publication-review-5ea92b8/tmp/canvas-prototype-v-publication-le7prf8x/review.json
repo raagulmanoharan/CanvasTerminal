@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "kind": "S0_unaccepted_candidate_retained_deployment_receipt_review",
+  "actor": "V",
+  "reviewer": "/root/exec_independent_review",
+  "createdAt": "2026-11-29T07:00:54.277447+00:00",
+  "commit": "5ea92b8d673230da7ec38414053ff43724da76b7",
+  "candidateCommit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+  "sourceDirty": false,
+  "decision": "confirmed_native_deployment_receipt_unaccepted_candidate_only",
+  "result": "passed",
+  "exitCode": 0,
+  "signal": null,
+  "truncated": false,
+  "checks": [
+    "retained-native-publication:S0-UX-01",
+    "unchanged-package-continuity:S0-UX-01"
+  ],
+  "findings": [],
+  "receipt": {
+    "id": "appgdep_6b0bcd394a808191b5fafd1e7ecc55e5",
+    "project_id": "appgprj_6b0bc455963481918eabdbba26a24011",
+    "version_id": "appgprj_6b0bc455963481918eabdbba26a24011~appgver_78e55d5954f08191969871667c277a13",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://canvas-terminal-interaction-raagul.raagulmanoharan.chatgpt.site",
+    "has_mcp": false,
+    "failure_message": null,
+    "siteSourceCommit": "5ea92b8d673230da7ec38414053ff43724da76b7",
+    "candidateCommit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+    "scope": "Unaccepted owner-private fixture-only review checkpoint. Browser QA remains unverified; no card or product/value gate passed.",
+    "observedAt": "2026-11-29T06:59:27.324Z"
+  },
+  "continuity": {
+    "priorPackagePayloadFilesReverified": 32,
+    "sameSourceClean": true,
+    "sameProjectIdentity": true,
+    "sameReviewedArchiveSha256": "51421ddba47319ab7889690d49a3312e0514860c267158bcbe4e21f6883c2b90",
+    "literalNativeURLMatchesRegistration": true,
+    "rootPriorAudience": "One root-confirmed owner account, no groups/external users, access revision1; no V live audience call.",
+    "rootNativeSuccessConfirmedFromRetainedReceipt": true,
+    "deployedBytesFetchedOrBrowserMountedByV": false
+  },
+  "browserResult": {
+    "planned": 17,
+    "executed": 0,
+    "passed": 0,
+    "failed": 0,
+    "not_run": 17,
+    "managedPreviewFailure": "listen EPERM before URL, preserved; status stopped",
+    "changedByPublication": false
+  },
+  "boundary": "Retained native success verifies deployment checkpoint without a browser visit. Exact local reviewed package remains unchanged. Root provenance identifies submitted source/candidate; V did not independently fetch remote version or deployed bytes. Publication does not verify interface behavior or alter its unaccepted status.",
+  "remaining": "Managed browser recovery/new root literal URL and READY for Q17 cases, actual intended-user comparative collaboration/multiplayer value evidence, and all production/source/runtime/provider architecture gates.",
+  "VOperations": {
+    "nativeCalls": 0,
+    "browser": 0,
+    "previewServer": 0,
+    "network": 0,
+    "fixture": 0,
+    "repositoryEdits": 0,
+    "testBuildReexecution": 0
+  },
+  "architectureProofsVerified": 0,
+  "sprintGatesPassed": 0,
+  "productReleaseGatesPassed": 0
+}

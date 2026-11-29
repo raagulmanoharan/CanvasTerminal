@@ -1,0 +1,5 @@
+V approved BUG-067 source/components only at 53857d18cb24c989f8f2fc9595ece4d3a5452e6f.
+
+Exact three proof-only paths reviewed; no findings. Original 19 test bytes remain unchanged; V executed all 26 author cases (26 pass) and 25 independent pure controls (25 pass), including the unchanged-input old-fail/new-pass transition, null/malformed/default/container/app-user boundaries, immutable image/run ownership, canonical read-only projection, volume identity and curated output redaction. The assertions reuse the author synthetic fixture factory.
+
+The only normalization is the absent configured User on the exact pinned PostgreSQL role. The helper does not observe effective process UID. Native f986 source and cf98/core runners remain unchanged. No actual Docker, fixture, SQL or browser operation occurred. The retained helper914 actual failure remains preserved and R01 has not run. Root integration and an independently authorized Q actual retry remain necessary; no bug closure, architecture, product or sprint value gate follows from this review.

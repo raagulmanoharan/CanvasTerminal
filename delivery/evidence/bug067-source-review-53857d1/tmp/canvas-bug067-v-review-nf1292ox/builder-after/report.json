@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "kind": "BUG067_builder_component_successor",
+  "builder": "F /root/exec_verifier_repair",
+  "sourceCommit": "53857d18cb24c989f8f2fc9595ece4d3a5452e6f",
+  "baseCommit": "5006a2f086391209199e96e1593e2b08806c771a",
+  "sourceDirty": false,
+  "changes": [
+    "scripts/proofs/source-fixture-inspect.mjs",
+    "scripts/proofs/source-fixture-inspect.test.mjs",
+    "docs/proofs/BUG-066-fixture-inspection.md"
+  ],
+  "files": [
+    {
+      "path": "scripts/proofs/source-fixture-inspect.mjs",
+      "sha256": "d21ead8ae508e814d725ead33a3d8b623ee24a9308e873d007b553ce93f67d67",
+      "bytes": 16831
+    },
+    {
+      "path": "scripts/proofs/source-fixture-inspect.test.mjs",
+      "sha256": "030d7f549b0bffc6ad37a5c15dd6018077726368f6299fe4126575fc44945417",
+      "bytes": 17541
+    },
+    {
+      "path": "docs/proofs/BUG-066-fixture-inspection.md",
+      "sha256": "b527abb2438c6d9b723e871bdefca8b9f0dc8199a2a107f7b94d33797f770489",
+      "bytes": 3161
+    }
+  ],
+  "scope": "PostgreSQL-only omitted configured-User default normalization; no native app, runner, ownership/image/mount/port/flag rule relaxation.",
+  "diagnosticBasis": {
+    "report": "/tmp/canvas-arch02-f9866e9-r01-resume1-preflight-failure-seal/report.json",
+    "reportSha256": "e901401f98cc4d2f69eb0bba82acd6d0e6fb00fa17b5c003d1dc8ca9e2d303c2",
+    "manifestSha256": "39b8fc1d9414519473f71d6ab610b7657e46710dff8b0b9949e940225631c21b",
+    "applicationCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+    "failedIntegratedHelperCommit": "914dab6fa693aa305cd26a3d4eaa5ee9fe1be10c",
+    "all11SealedEntriesVerified": true
+  },
+  "before": {
+    "result": "/tmp/canvas-bug067-builder-before-5006a2f/result.json",
+    "resultSha256": "c71b36d2fcd8e149e997720d4fb21fbbd4809ac20ac51a80dc7bf58f481866a8",
+    "actualExitCode": 1,
+    "actualReason": "postgres: missing_image_user",
+    "subjectSha256": "b5b6c3de720da8d7e260b4ec9c24e460eb06af0a2d659dd7be6b4968566a1093",
+    "sameProbeSha256": "820f83d94628f6ab06e05c607d5317d8bf84bf4f79c45a995bb2936069bc5117"
+  },
+  "sameProbeAfter": {
+    "path": "/tmp/canvas-bug067-builder-after-53857d1/source-fixture-inspect.test.mjs",
+    "sha256": "820f83d94628f6ab06e05c607d5317d8bf84bf4f79c45a995bb2936069bc5117",
+    "byteIdenticalToBeforeProbe": true,
+    "selectedCaseActualExitCode": 0
+  },
+  "original19TestBodiesUnchanged": true,
+  "newTests": 7,
+  "componentTests": {
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "skip": 0
+  },
+  "commands": [
+    {
+      "label": "syntax",
+      "command": [
+        "node",
+        "--check",
+        "scripts/proofs/source-fixture-inspect.mjs"
+      ],
+      "cwd": "/workspace/canvas-ide-verifier-repair",
+      "startedAt": "2026-11-29T06:43:02.873280+00:00",
+      "finishedAt": "2026-11-29T06:43:02.913333+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "stdout": "syntax.stdout",
+      "stderr": "syntax.stderr"
+    },
+    {
+      "label": "same-probe",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern",
+        "pinned postgres image omits",
+        "/tmp/canvas-bug067-builder-after-53857d1/source-fixture-inspect.test.mjs"
+      ],
+      "cwd": "/workspace/canvas-ide-verifier-repair",
+      "startedAt": "2026-11-29T06:43:02.913348+00:00",
+      "finishedAt": "2026-11-29T06:43:02.981072+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "stdout": "same-probe.stdout",
+      "stderr": "same-probe.stderr"
+    },
+    {
+      "label": "components",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "scripts/proofs/source-fixture-inspect.test.mjs"
+      ],
+      "cwd": "/workspace/canvas-ide-verifier-repair",
+      "startedAt": "2026-11-29T06:43:02.981086+00:00",
+      "finishedAt": "2026-11-29T06:43:03.037234+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "stdout": "components.stdout",
+      "stderr": "components.stderr"
+    },
+    {
+      "label": "help",
+      "command": [
+        "node",
+        "scripts/proofs/source-fixture-inspect.mjs",
+        "--help"
+      ],
+      "cwd": "/workspace/canvas-ide-verifier-repair",
+      "startedAt": "2026-11-29T06:43:03.037248+00:00",
+      "finishedAt": "2026-11-29T06:43:03.067153+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "stdout": "help.stdout",
+      "stderr": "help.stderr"
+    }
+  ],
+  "boundary": "Pure/synthetic metadata components and syntax/help only. Curated Q diagnostic was read; no Docker, fixture, SQL, browser, R01 or native app execution by builder.",
+  "remaining": "Independent V exact-source/component review, then independently authorized actual fresh-fixture verification. No BUG066/067 closure or native runtime acceptance claimed."
+}

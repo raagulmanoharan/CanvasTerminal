@@ -1,0 +1,61 @@
+{
+  "commit": "168feb201c66eebe00513369513de3ac8e0d9c83",
+  "startedAt": "2026-11-29T06:45:29.216941+00:00",
+  "cwd": "/workspace/canvas-ide-prototype",
+  "boundary": "Pure fixture checks and static artifact only; no server/browser/real IDE, terminal, agent, runtime, provider or human UX evidence.",
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:prototype"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-frozen-168feb2/0.stdout.txt",
+      "stderr": "/tmp/canvas-prototype-frozen-168feb2/0.stderr.txt",
+      "truncated": false
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "prototype:build"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-frozen-168feb2/1.stdout.txt",
+      "stderr": "/tmp/canvas-prototype-frozen-168feb2/1.stderr.txt",
+      "truncated": false
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-frozen-168feb2/2.stdout.txt",
+      "stderr": "/tmp/canvas-prototype-frozen-168feb2/2.stderr.txt",
+      "truncated": false
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exitCode": 0,
+      "stdout": "/tmp/canvas-prototype-frozen-168feb2/3.stdout.txt",
+      "stderr": "/tmp/canvas-prototype-frozen-168feb2/3.stderr.txt",
+      "truncated": false
+    }
+  ],
+  "distSha256": {
+    "app.css": "e674cac8c051565b5a0944bb2ae6d7f316c3041ddc798dd28a2fa76c3d102ec9",
+    "app.js": "4a945eeeabfad471b61d8db383e5bdf1253bf85b5e74394e05ba664d11e5415e",
+    "app.js.LEGAL.txt": "001ca628ff73004bb3026ea0f0d023f6ea52a71c7be4aa5a4814632f92119a6b",
+    "index.html": "5997a0d59f0dbd48e2fed9b59c7e65403455bc18649b22ba93228015f9aabf2a",
+    "third-party-notices.txt": "40bb80d0fb23d337b8a86a29a13b8549712582a3f014a2e1e1a813b2f984c0a3"
+  },
+  "sourceHashesMatchCommittedEvidence": true,
+  "cleanTrackedWorktree": true
+}

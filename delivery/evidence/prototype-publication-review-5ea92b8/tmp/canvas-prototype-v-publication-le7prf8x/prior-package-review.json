@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "kind": "S0_unaccepted_review_package_independent_continuity_review",
+  "actor": "V",
+  "reviewer": "/root/exec_independent_review",
+  "createdAt": "2026-11-29T06:58:20.516067+00:00",
+  "commit": "5ea92b8d673230da7ec38414053ff43724da76b7",
+  "candidateCommit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+  "sourceDirty": false,
+  "decision": "approved_package_continuity_for_unaccepted_owner_private_review_checkpoint_only",
+  "result": "passed",
+  "exitCode": 0,
+  "signal": null,
+  "truncated": false,
+  "checks": [
+    "archive-continuity:S0-UX-01",
+    "site-identity:S0-UX-01",
+    "retained-browser-not-run:S0-UX-01"
+  ],
+  "findings": [],
+  "continuity": {
+    "sourceCommit": "5ea92b8d673230da7ec38414053ff43724da76b7",
+    "candidateCommit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+    "project_id": "appgprj_6b0bc455963481918eabdbba26a24011",
+    "siteSourceClean": true,
+    "sourceFiles": [
+      ".openai/hosting.json",
+      "README.md",
+      "dist/app.css",
+      "dist/app.js",
+      "dist/app.js.LEGAL.txt",
+      "dist/index.html",
+      "dist/third-party-notices.txt",
+      "provenance.json"
+    ],
+    "archiveSha256": "51421ddba47319ab7889690d49a3312e0514860c267158bcbe4e21f6883c2b90",
+    "exactSixRegularAllowlistedMembersEqualGitAndWorktree": true,
+    "archiveMembers": [
+      {
+        "path": ".openai/hosting.json",
+        "regular": true,
+        "bytes": 106,
+        "sha256": "1cfc14434efa7c2c2dbdd819a3ab52344200f69e7263084b678af39509c09760"
+      },
+      {
+        "path": "dist/app.css",
+        "regular": true,
+        "bytes": 52564,
+        "sha256": "e674cac8c051565b5a0944bb2ae6d7f316c3041ddc798dd28a2fa76c3d102ec9"
+      },
+      {
+        "path": "dist/app.js",
+        "regular": true,
+        "bytes": 528877,
+        "sha256": "4a945eeeabfad471b61d8db383e5bdf1253bf85b5e74394e05ba664d11e5415e"
+      },
+      {
+        "path": "dist/app.js.LEGAL.txt",
+        "regular": true,
+        "bytes": 1881,
+        "sha256": "001ca628ff73004bb3026ea0f0d023f6ea52a71c7be4aa5a4814632f92119a6b"
+      },
+      {
+        "path": "dist/index.html",
+        "regular": true,
+        "bytes": 567,
+        "sha256": "5997a0d59f0dbd48e2fed9b59c7e65403455bc18649b22ba93228015f9aabf2a"
+      },
+      {
+        "path": "dist/third-party-notices.txt",
+        "regular": true,
+        "bytes": 23992,
+        "sha256": "40bb80d0fb23d337b8a86a29a13b8549712582a3f014a2e1e1a813b2f984c0a3"
+      }
+    ],
+    "allFivePayloadHashesEqualPriorVBuilderAndIntegratedCandidate": true,
+    "hostingManifestHasOnlyStaticDistForSameIdentity": true,
+    "rootSourcePushAndRemoteVerificationBoth0AtExactSourceCommit": true,
+    "sourcePushVerificationActor": "root retained result inspected by V; no V remote call",
+    "retainedOwnerPrivateAudienceSummary": "retained-audience-summary.json",
+    "browserQA": "not_run",
+    "QPlannedCases": 17,
+    "QExecutedCases": 0,
+    "QManifestPayloadFilesVerified": 7,
+    "managedPreviewActualExitCode": 1,
+    "managedPreviewStatus": "stopped",
+    "noBrowserUIProductOrHumanValueClaim": true
+  },
+  "boundary": "Package/Git/archive bytes and retained root identity/audience/sourcepush/Q-not-run records inspected only. Passing review is not a passing browser/UI/product result. No Site or preview call, publication, browser, fixture, network, test/build reexecution or repository mutation by V.",
+  "publicationStatus": "Not yet published in inspected native receipt; expected URL is not treated as live. Root may use only the exact reviewed source commit/project/archive under unchanged owner-private audience for an unaccepted review checkpoint.",
+  "remaining": [
+    "Root native save/deploy receipt required before reporting a deployed URL.",
+    "Managed preview infrastructure recovery and literal URL/root READY before Q can execute any of17 browser cases.",
+    "Keyboard source notes remain untested; no browser defect inferred from infrastructure failure.",
+    "Actual human usability/comparative ease/multiplayer value review and all live architecture/provider boundaries remain unpassed."
+  ],
+  "VOperations": {
+    "nativeSiteCalls": 0,
+    "publication": 0,
+    "browser": 0,
+    "previewOrServer": 0,
+    "fixture": 0,
+    "network": 0,
+    "testBuildReexecution": 0,
+    "repositoryEdits": 0
+  },
+  "architectureProofsVerified": 0,
+  "sprintGatesPassed": 0,
+  "productReleaseGatesPassed": 0
+}

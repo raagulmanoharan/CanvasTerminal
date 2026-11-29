@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "BUG067_independent_source_component_review",
+  "actor": "V",
+  "reviewer": "/root/exec_independent_review",
+  "createdAt": "2026-11-29T06:45:36.627047+00:00",
+  "commit": "53857d18cb24c989f8f2fc9595ece4d3a5452e6f",
+  "baseCommit": "5006a2f086391209199e96e1593e2b08806c771a",
+  "applicationCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "sourceDirty": false,
+  "decision": "approved_source_components_only",
+  "result": "passed",
+  "exitCode": 0,
+  "signal": null,
+  "truncated": false,
+  "checks": [
+    "source:BUG-067",
+    "components:BUG-067-26",
+    "independent-controls:BUG-067-25"
+  ],
+  "findings": [],
+  "sourceReview": {
+    "exactFiles": [
+      {
+        "path": "scripts/proofs/source-fixture-inspect.mjs",
+        "sha256": "d21ead8ae508e814d725ead33a3d8b623ee24a9308e873d007b553ce93f67d67",
+        "bytes": 16831
+      },
+      {
+        "path": "scripts/proofs/source-fixture-inspect.test.mjs",
+        "sha256": "030d7f549b0bffc6ad37a5c15dd6018077726368f6299fe4126575fc44945417",
+        "bytes": 17541
+      },
+      {
+        "path": "docs/proofs/BUG-066-fixture-inspection.md",
+        "sha256": "b527abb2438c6d9b723e871bdefca8b9f0dc8199a2a107f7b94d33797f770489",
+        "bytes": 3161
+      }
+    ],
+    "original19TestBodiesUnchanged": true,
+    "diffBoundary": "Only proof helper image configured-User handling, appended proof tests and proof documentation. No dependency, runtime, shared contract, runner or fixture changes.",
+    "conclusion": "The exact pinned PostgreSQL role alone treats a missing own image Config.User field as the empty configured default. Explicit malformed/null/nondefault PostgreSQL image configuration rejects; its container still must explicitly match the empty default. Application image string-user validation and all identity/mount/port/network/variant guards remain unchanged. Documentation correctly distinguishes configured Docker User from effective process UID."
+  },
+  "componentResults": {
+    "authorCases": 26,
+    "authorPass": 26,
+    "authorFail": 0,
+    "VControls": 25,
+    "VPass": 25,
+    "VFail": 0,
+    "sameInputCausalBefore": "old helper throws postgres: missing_image_user",
+    "sameInputCausalAfter": "new helper passes and emits empty user/userDefaulted:true",
+    "fixtureOracleLimit": "Independent assertions reuse the author synthetic fixture factory; not an independently authored fixture oracle."
+  },
+  "retainedFailureBasis": {
+    "path": "/tmp/canvas-bug067-v-retained-review-byrs5uz3/review.json",
+    "sha256": "98b67d4681f82242d4091a49ff8b306d997336eb7af5d3b60c1d3c26794d142d",
+    "actualHelper914ExitCode": 1,
+    "R01Started": false,
+    "preserved": true
+  },
+  "commands": [
+    {
+      "label": "syntax",
+      "command": [
+        "node",
+        "--check",
+        "/tmp/canvas-bug067-v-review-nf1292ox/source/scripts/proofs/source-fixture-inspect.mjs"
+      ],
+      "cwd": "/tmp/canvas-bug067-v-review-nf1292ox/source",
+      "startedAt": "2026-11-29T06:44:46.463235+00:00",
+      "finishedAt": "2026-11-29T06:44:46.492941+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "stdout": "syntax.stdout",
+      "stderr": "syntax.stderr"
+    },
+    {
+      "label": "author-components",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "/tmp/canvas-bug067-v-review-nf1292ox/source/scripts/proofs/source-fixture-inspect.test.mjs"
+      ],
+      "cwd": "/tmp/canvas-bug067-v-review-nf1292ox/source",
+      "startedAt": "2026-11-29T06:44:46.493159+00:00",
+      "finishedAt": "2026-11-29T06:44:46.571090+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "stdout": "author-components.stdout",
+      "stderr": "author-components.stderr"
+    },
+    {
+      "label": "v-pg-default-controls",
+      "command": [
+        "node",
+        "/tmp/canvas-bug067-v-review-nf1292ox/source/scripts/proofs/v-pg-default-controls.mjs",
+        "/tmp/canvas-bug067-v-review-nf1292ox/v-control-results.json"
+      ],
+      "cwd": "/tmp/canvas-bug067-v-review-nf1292ox/source",
+      "startedAt": "2026-11-29T06:44:46.571269+00:00",
+      "finishedAt": "2026-11-29T06:44:46.617582+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "stdout": "v-pg-default-controls.stdout",
+      "stderr": "v-pg-default-controls.stderr"
+    }
+  ],
+  "VOperations": {
+    "actualDocker": 0,
+    "fixture": 0,
+    "SQL": 0,
+    "browser": 0,
+    "repositoryEdits": 0,
+    "nativeApplicationChanges": 0
+  },
+  "remaining": "Root must compose exact reviewed blobs and qualify integration; Q requires a new explicit root READY before actual metadata qualification, original-query regression and unchanged R01. This review does not close BUG066/067 or establish runtime/editing/user value success.",
+  "architectureProofsVerified": 0,
+  "sprintGatesPassed": 0,
+  "productReleaseGatesPassed": 0
+}

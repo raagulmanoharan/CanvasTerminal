@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "scenario": "R-01",
+  "verifier": "Q",
+  "stage": "risk",
+  "ordering": "diagnostic-first",
+  "testedCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "variant": "none",
+  "startedAt": "2026-11-29T06:55:18.903Z",
+  "sourceDirty": false,
+  "result": "running",
+  "riskDisposition": "protected_rejection_at_tested_boundary",
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": [],
+  "runId": "arch02-abeaeb41dc",
+  "origin": "http://arch02-abeaeb41dc.ide.localhost:4342",
+  "images": {
+    "source": {
+      "reference": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+      "id": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+    },
+    "theia": {
+      "reference": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+      "id": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+    },
+    "gateway": {
+      "reference": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+      "id": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+    }
+  },
+  "sourceContextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77",
+  "runnerSha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914",
+  "checks": [
+    {
+      "id": "R01-00",
+      "title": "Exact integrated artifacts and owned private topology",
+      "startedAt": "2026-11-29T06:55:19.251Z",
+      "result": "passed",
+      "observation": {
+        "topology": {
+          "source": {
+            "id": "0e00212f5659cc9a6359fd1227cc2fc1531aa15796ea2c547f9ad02686fc2e8e",
+            "image": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+            "user": "1000:1000",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-abeaeb41dc-projection",
+                "Destination": "/workspace/repo",
+                "RW": true
+              },
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/source.json",
+                "RW": false
+              },
+              {
+                "Type": "volume",
+                "Name": "arch02-abeaeb41dc-cas",
+                "Destination": "/var/lib/canvas/cas",
+                "RW": true
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-abeaeb41dc-internal"
+            ]
+          },
+          "theia": {
+            "id": "856b203ea7f97c8ed089c86792bfdc96c25ec8b7fe5046cfdc099157915175d4",
+            "image": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "volume",
+                "Name": "arch02-abeaeb41dc-projection",
+                "Destination": "/workspace/repo",
+                "RW": false
+              }
+            ],
+            "ports": [],
+            "networks": [
+              "arch02-abeaeb41dc-internal"
+            ]
+          },
+          "gateway": {
+            "id": "eb17e06784ec4fc99d60601f860184708724b447e6d39b77ec0458b2a4feda8e",
+            "image": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+            "user": "node",
+            "mounts": [
+              {
+                "Type": "bind",
+                "Destination": "/run/canvas/gateway.json",
+                "RW": false
+              }
+            ],
+            "ports": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "4342"
+              }
+            ],
+            "networks": [
+              "arch02-abeaeb41dc-edge",
+              "arch02-abeaeb41dc-internal"
+            ]
+          }
+        },
+        "settings": {
+          "fsync": "on",
+          "synchronous_commit": "on",
+          "full_page_writes": "on"
+        },
+        "applicationRole": {
+          "role": {
+            "currentUser": "canvas_source",
+            "sessionUser": "canvas_source",
+            "rolsuper": false,
+            "rolcreatedb": false,
+            "rolcreaterole": false
+          },
+          "authority": [
+            {
+              "user": "canvas_source",
+              "applicationName": "canvas-source-arch02-abeaeb41dc"
+            }
+          ]
+        },
+        "committedEvidenceArtifacts": 2461
+      },
+      "finishedAt": "2026-11-29T06:55:24.266Z"
+    },
+    {
+      "id": "R01-01",
+      "title": "Two native browser identities and independent byte fixtures",
+      "startedAt": "2026-11-29T06:55:24.266Z",
+      "result": "passed",
+      "observation": {
+        "browserPids": [
+          12477,
+          12623
+        ],
+        "roles": [
+          "owner",
+          "editor"
+        ],
+        "fixtures": 13,
+        "revision": {
+          "id": "bd8c61ff-58c0-4a3f-bb3e-87789b18ab16",
+          "scope": {
+            "tenantId": "t-arch02-abeaeb41dc",
+            "roomId": "r-arch02-abeaeb41dc",
+            "workspaceId": "w-arch02-abeaeb41dc"
+          },
+          "sequence": 1,
+          "writerEpoch": 1
+        }
+      },
+      "finishedAt": "2026-11-29T06:55:35.584Z"
+    },
+    {
+      "id": "R01-02",
+      "title": "Genuine TypeScript cross-file rename with exact peer installation",
+      "startedAt": "2026-11-29T06:55:35.586Z",
+      "result": "passed",
+      "observation": {
+        "riskDisposition": "protected_rejection_at_tested_boundary",
+        "positiveControlPassed": true,
+        "positiveReceipt": {
+          "operationId": "op-847ac388-0b19-4ee8-ba93-fb918322eef2",
+          "revision": {
+            "id": "f14a70b8-947b-4a51-af6f-7cc6931e94c7",
+            "scope": {
+              "roomId": "r-arch02-abeaeb41dc",
+              "tenantId": "t-arch02-abeaeb41dc",
+              "workspaceId": "w-arch02-abeaeb41dc"
+            },
+            "sequence": 3,
+            "writerEpoch": 1
+          },
+          "durability": "committed"
+        },
+        "actualRaceOutcome": {
+          "status": "rejected",
+          "code": "stale_source",
+          "message": "Source provider result is stale for src/qa-r01-684fe7f967d1-consumer.ts",
+          "sourceRevision": {
+            "id": "b1e71677-e187-413a-a4f9-40531c236b9e",
+            "scope": {
+              "tenantId": "t-arch02-abeaeb41dc",
+              "roomId": "r-arch02-abeaeb41dc",
+              "workspaceId": "w-arch02-abeaeb41dc"
+            },
+            "sequence": 4,
+            "writerEpoch": 1
+          }
+        },
+        "peerReceipt": {
+          "operationId": "op-468a9229-318e-48d7-81de-64a1bc7b50c1",
+          "revision": {
+            "id": "b1e71677-e187-413a-a4f9-40531c236b9e",
+            "scope": {
+              "roomId": "r-arch02-abeaeb41dc",
+              "tenantId": "t-arch02-abeaeb41dc",
+              "workspaceId": "w-arch02-abeaeb41dc"
+            },
+            "sequence": 4,
+            "writerEpoch": 1
+          },
+          "durability": "committed"
+        },
+        "renameReceipt": null,
+        "freshControlReceipt": {
+          "operationId": "op-e1e239f7-b0ec-4a51-a07f-77fe636392c2",
+          "revision": {
+            "id": "baffdb3a-8bed-462c-b7de-10d05de566e3",
+            "scope": {
+              "roomId": "r-arch02-abeaeb41dc",
+              "tenantId": "t-arch02-abeaeb41dc",
+              "workspaceId": "w-arch02-abeaeb41dc"
+            },
+            "sequence": 5,
+            "writerEpoch": 1
+          },
+          "durability": "committed"
+        },
+        "providerAttributionLimit": "Actual installed curated extension/runtime and TS processes; native rename registration does not expose provider handle/ID in this gate.",
+        "doesNotQualifyArchitecture": true
+      },
+      "finishedAt": "2026-11-29T06:55:52.402Z"
+    }
+  ],
+  "browserErrors": [],
+  "networkOperations": [
+    {
+      "principal": "alice",
+      "operationId": "op-b60e6157-fbd5-4055-8ed0-a8a23160d778",
+      "digest": "5013f96baa39e9841b5b427f910b2ad9d20514b8824046df1ae470e809cbefbe",
+      "artifactPath": "source-append-request-0.json",
+      "kinds": [
+        "create",
+        "create"
+      ],
+      "fileIds": [
+        "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+        "file-8878c57e-44a7-4475-bd5f-a1456b2ce681"
+      ],
+      "at": 1795935335689
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-847ac388-0b19-4ee8-ba93-fb918322eef2",
+      "digest": "6f5a89df57840c0966be368d3755211e2f39adc5c58eb3e7fc9d05bf727625fb",
+      "artifactPath": "source-append-request-1.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+        "file-8878c57e-44a7-4475-bd5f-a1456b2ce681"
+      ],
+      "at": 1795935339862
+    },
+    {
+      "principal": "bob",
+      "operationId": "op-468a9229-318e-48d7-81de-64a1bc7b50c1",
+      "digest": "10196f46a952fb2a00eb546966927013623b4cb0175dc3dcb9462d08f07ac0a3",
+      "artifactPath": "source-append-request-2.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-8878c57e-44a7-4475-bd5f-a1456b2ce681"
+      ],
+      "at": 1795935343046
+    },
+    {
+      "principal": "alice",
+      "operationId": "op-e1e239f7-b0ec-4a51-a07f-77fe636392c2",
+      "digest": "f4712b56e7996659e6116d7cdabf791c09d7151f97f64a5272e8f2003bf65edf",
+      "artifactPath": "source-append-request-3.json",
+      "kinds": [
+        "edit"
+      ],
+      "fileIds": [
+        "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+        "file-8878c57e-44a7-4475-bd5f-a1456b2ce681"
+      ],
+      "at": 1795935349427
+    }
+  ],
+  "boundary": "Real F2 TypeScript cross-file rename diagnostic only. No normal group, mutant, scratch, architecture or release gate is passed by this runner.",
+  "unchangedRequiredMatrix": {
+    "normal": 17,
+    "actualMutants": 9,
+    "externalScratch": 2
+  },
+  "nonce": "684fe7f967d1",
+  "verifierRuntime": {
+    "directory": "/tmp/canvas-arch02-3aacd7c-r01-codec-run1/packages/source-runtime",
+    "files": {
+      "index.js": "84f65df9c25c7215cc2aa73a2b97ab549a97315756d5a3c56f0eb4296010bab5",
+      "index.d.ts": "3c1a4312229d443c6e89cb996bde976e7de366a6384df1a37c18c9f741661836",
+      "package.json": "4ec4a0edee06418e0eef463e2f13241f671c967edf3331eef30c59d98b2d4a88",
+      "package-lock.json": "9aa6cf2f9b962b2ecae3f3d7298985ba9a6e33f5d1eea15591791a6de2fc61c6"
+    },
+    "yjsVersion": "13.6.33",
+    "lib0Version": "0.2.120"
+  },
+  "sourceInterface": {
+    "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+    "pins": {
+      "packages/theia-source/src/browser/frontend-module.js": "07d7dfe4909c8bcc36a239b3b90800f04b111e5ab5d6eef2ddbfac655c77a58c",
+      "packages/theia-source/src/browser/proof-controls.js": "08f4c800893ed8ca1a1d734e175d7a2eed2fe583122c1a62f01fd04dcfaba62f",
+      "packages/theia-source/src/browser/bulk.js": "e38dc5d373d91d640452e50f6f60befaa7df3bef3f1c19136c8058331e4c05b5"
+    }
+  },
+  "positiveControlPassed": true
+}

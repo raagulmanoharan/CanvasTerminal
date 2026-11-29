@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_prototype_browser_QA_not_run_preservation",
+  "actor": "Q",
+  "createdAt": "2026-11-29T06:56:21.429221+00:00",
+  "commit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
+  "builderCandidate": "168feb201c66eebe00513369513de3ac8e0d9c83",
+  "boundary": "Inspection and preservation only; mounted fixture interaction/browser QA unavailable.",
+  "result": "not_run",
+  "decision": "browser_QA_blocked_by_managed_preview_infrastructure",
+  "sourceWorkingTreeCleanCheckedByQ": false,
+  "caseCounts": {
+    "planned": 17,
+    "executed": 0,
+    "passed": 0,
+    "failed": 0,
+    "notRun": 17
+  },
+  "cases": [
+    {
+      "id": "P00",
+      "behavior": "Simulation boundary",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P01",
+      "behavior": "Initial shared-work story",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P02",
+      "behavior": "Create and observe",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P03",
+      "behavior": "Movement and connections never run",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P04",
+      "behavior": "Terminal input separation",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P05",
+      "behavior": "Input readiness and acceptance",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P06",
+      "behavior": "Explicit card Run",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P07",
+      "behavior": "Versioned handoff and producer rerun",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P08",
+      "behavior": "Preview resource identity",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P09",
+      "behavior": "Changes and review clarity",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P10",
+      "behavior": "Perspective and control states",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P11",
+      "behavior": "List, search and keyboard",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P12",
+      "behavior": "Comments and activity",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P13",
+      "behavior": "Reload and reset",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P14",
+      "behavior": "Responsive presentation",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P15",
+      "behavior": "Browser and network integrity",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    },
+    {
+      "id": "P16",
+      "behavior": "Blocked-input negative controls",
+      "status": "not_run",
+      "reason": "Managed preview startup failed before a literal browser URL/READY handoff. No browser action/assertion executed."
+    }
+  ],
+  "browserExecution": {
+    "startedByQ": false,
+    "primaryCommand": null,
+    "exitCode": null,
+    "signal": null,
+    "contextsOpenedByQ": 0,
+    "CUAInitializedByQ": false,
+    "screenshotsCaptured": 0,
+    "consoleAudit": "not_run",
+    "networkAudit": "not_run",
+    "desktopCoverage": "not_run",
+    "mobileCoverage": "not_run"
+  },
+  "managedPreviewAttempt": {
+    "originator": "Root-owned startup record; Q inspected the retained exact record, did not rerun it.",
+    "command": [
+      "sites-preview",
+      "start",
+      "/workspace/sites/canvas-terminal-interaction"
+    ],
+    "actualExitCode": 1,
+    "stdout": "",
+    "stderr": "sites-preview: preview exited during startup:\nError: listen EPERM: operation not permitted 127.0.0.1:4173\n",
+    "record": "managed-preview-initial.json",
+    "originalPath": "/tmp/canvas-prototype-managed-preview-initial.json",
+    "sha256": "af8581dae67186e2f7aa4db3eef535814a316560f2c06ba60c6b558a2990e5ec",
+    "literalPreviewUrlReturned": false,
+    "browserReadyHandoffReceived": false,
+    "classification": "infrastructure_startup_failure_before_browser_QA_not_a_product_assertion_failure"
+  },
+  "staticSourceNotes": "source-notes.json",
+  "staticSourceNoteCount": 3,
+  "confirmedBrowserDefects": 0,
+  "priorChecksBoundary": {
+    "VReport": "V-source-components-review.json",
+    "VDecision": "approved_source_components_only_pending_mounted_QA",
+    "qualification": "V source/component/build results are retained historical evidence and were not reexecuted by Q. They do not substitute for mounted browser cases."
+  },
+  "guidanceRead": [
+    "skill://plugin_connector_1p_689987207de08191979cf68eca2941c6/sites/references/preview/managed.md",
+    "skill://plugin_connector_1p_689987207de08191979cf68eca2941c6/sites/references/troubleshooting.md"
+  ],
+  "guidanceApplied": "No substitute server, local browser, alternate route, network permission change, sandbox bypass or application-code compensation. Retry only after concrete repair or observed infrastructure recovery and a new root READY.",
+  "rootDiagnostics": "Root is checking managed status/environment read-only. No daemon readiness or recovery is inferred by this report.",
+  "QActions": [
+    "Read retained plan/method/startup/V records",
+    "Read frozen source excerpts for unverified source notes",
+    "Write this preservation packet under /tmp"
+  ],
+  "QDidNot": [
+    "Start a server",
+    "Initialize a cloud browser or launch local Chromium/Playwright",
+    "Run a product fixture or invoke source/runtime/provider/approval APIs",
+    "Change code, board, permissions, Site audience or deployment",
+    "Create or recruit human participants"
+  ],
+  "resumeRequirements": [
+    "Concrete managed-preview repair or infrastructure recovery evidence",
+    "Exact built subject still frozen or affected source re-reviewed",
+    "Root returns literal managed preview URL and explicit READY",
+    "Execute and record actual browser cases; keep unavailable observations untested"
+  ],
+  "claims": {
+    "prototypeBrowserApproved": false,
+    "humanUsabilityObserved": false,
+    "actualMultiplayerObserved": false,
+    "architectureProofPassed": false,
+    "sprintValueReviewPassed": false,
+    "productionCardDone": false,
+    "liveProviderAcceptance": false
+  },
+  "publication": "Publication remains lead-owned. This report does not approve hosted rendering or usability; an unqualified owner-private review candidate must retain these limits."
+}

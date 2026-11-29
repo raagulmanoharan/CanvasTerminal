@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "kind": "prototype_qa_managed_browser_method_addendum",
+  "createdAt": "2026-11-29T06:20:47.937880+00:00",
+  "status": "planned_not_run",
+  "originalPlan": {
+    "path": "/tmp/canvas-prototype-q-plan-g3wc3g1u/plan.json",
+    "sha256": "dfb5bbf276421b1df25274c99dc3f2cd8424e370ab1f2a86984fd9519806358d",
+    "plannedCaseCount": 17,
+    "casesRemoved": 0
+  },
+  "guidanceRead": "skill://plugin_connector_1p_689987207de08191979cf68eca2941c6/sites/references/preview/managed.md",
+  "environment": "SITES_MANAGED_LINUX_CONTAINER=1 as explicitly supplied by root",
+  "method": [
+    "Root starts the one managed static preview from the exact built artifact.",
+    "Open only the literal URL returned by sites-preview using cloud-browser CUA after the explicit READY handoff.",
+    "Use only CUA APIs documented on initialization and later returned documentation.",
+    "Verify behavior using visible Details and before/after resource, workspace, attempt, context, output and run-count observations.",
+    "Use screenshots/fresh geometry for pointer actions and preserve actual action/observation order.",
+    "No independent server, local Chromium/Playwright or improvised route; no sandbox/network permission changes."
+  ],
+  "observabilityPolicy": {
+    "consoleAndNetwork": "Do not assume CUA exposes request/console audit. Inspect advertised APIs after READY; unavailable audits remain not_run/limited.",
+    "mobileViewport": "Use a documented viewport capability if available; otherwise report narrow-mobile coverage unavailable rather than fabricate a mobile pass.",
+    "textSelectionAndPositions": "Use observable selection/geometry and resource counters; report any inaccessible underlying state as a limit.",
+    "screenshots": "Capture through documented CUA API; no disk path or exported screenshot is claimed until observed."
+  },
+  "releasePrerequisites": [
+    "Frozen exact subject commit and artifact",
+    "Independent V source approval",
+    "Root literal managed-preview URL",
+    "Root explicit READY and ownership boundaries"
+  ],
+  "serverStartedByQ": false,
+  "browserStartedByQ": false,
+  "casesExecuted": 0,
+  "qualification": "Fixture interaction behavior only. No real multiplayer/auth/source/runtime/provider/human-UX or gate approval."
+}

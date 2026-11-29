@@ -1,0 +1,34 @@
+✔ bind mounts without Docker Name pass and serialize Name:null without host sources or secrets (3.393684ms)
+✔ named volume identity remains visible and empty/null bind Name is optional (1.651413ms)
+✔ missing named-volume Name is rejected instead of treating all mounts as optional (0.926199ms)
+✔ incorrect named-volume identity and bind source are rejected (0.347525ms)
+✔ wrong container ID and name are rejected (0.341295ms)
+✔ wrong proof/run/role labels are rejected (0.512995ms)
+✔ container image ID/reference and image build provenance remain exact (0.39736ms)
+✔ state/build disagreement and unsuccessful build cannot supply expected images (0.173322ms)
+✔ ordinary R01 none fixture rejects writable projection and duplicate mount aliases (0.689551ms)
+✔ writable-mount variant requires explicit caller selection and native variant none (0.741089ms)
+✔ other declared behavioral variants require matching caller selection and remain read-only (2.259251ms)
+✔ missing/duplicated/wrong instrumentation or config flags fail without printing values (1.532864ms)
+✔ gateway binding is loopback-only on the exact state port (0.283038ms)
+✔ other roles cannot publish ports or omit their port metadata (0.235886ms)
+✔ container user must equal its exact inspected image user (0.195154ms)
+✔ network identity, membership and running state are required (0.214544ms)
+✔ missing required expected fields do not turn into permissive comparisons (0.177017ms)
+✔ removed/stopped/cross-scope states and private-path substitution fail before Docker selection (0.294095ms)
+✔ CLI argument parsing defaults to strict none and rejects ambiguous/missing inputs (0.216477ms)
+✔ pinned postgres image omits configured User and matches the container empty default (0.316037ms)
+✔ Q-observed pinned postgres image identity supports omitted image User without changing container configuration (0.660086ms)
+✔ omitted postgres image User never permits a nondefault, missing or malformed container User (1.880018ms)
+✔ present postgres image User rejects null, malformed and nondefault configuration (1.216547ms)
+✔ postgres default normalization does not relax pinned reference or container image binding (0.584222ms)
+✔ application images still require explicit string User metadata (1.420575ms)
+✔ explicit postgres empty User is retained without a defaulted marker (0.252081ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35.601466

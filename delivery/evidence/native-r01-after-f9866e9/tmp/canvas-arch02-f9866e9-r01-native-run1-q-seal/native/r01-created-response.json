@@ -1,0 +1,68 @@
+{
+  "operationId": "op-b60e6157-fbd5-4055-8ed0-a8a23160d778",
+  "request": {
+    "principal": "alice",
+    "operationId": "op-b60e6157-fbd5-4055-8ed0-a8a23160d778",
+    "digest": "5013f96baa39e9841b5b427f910b2ad9d20514b8824046df1ae470e809cbefbe",
+    "artifactPath": "source-append-request-0.json",
+    "kinds": [
+      "create",
+      "create"
+    ],
+    "fileIds": [
+      "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+      "file-8878c57e-44a7-4475-bd5f-a1456b2ce681"
+    ],
+    "at": 1795935335689
+  },
+  "wire": {
+    "schemaVersion": 2,
+    "scope": {
+      "tenantId": "t-arch02-abeaeb41dc",
+      "roomId": "r-arch02-abeaeb41dc",
+      "workspaceId": "w-arch02-abeaeb41dc"
+    },
+    "operationId": "op-b60e6157-fbd5-4055-8ed0-a8a23160d778",
+    "operations": [
+      {
+        "kind": "create",
+        "fileId": "file-35504a4e-4bb2-4f9a-adb7-01a29d3d7ff4",
+        "path": "src/qa-r01-684fe7f967d1-definition.ts",
+        "blob": "5b08b485fe84a3a402e0e1f1b3df79133098a378185dd7f3b2881274f8d7e19b",
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf"
+      },
+      {
+        "kind": "create",
+        "fileId": "file-8878c57e-44a7-4475-bd5f-a1456b2ce681",
+        "path": "src/qa-r01-684fe7f967d1-consumer.ts",
+        "blob": "779d3b7e45fd3030004d826d536b92b3c6963769114ffcce33416364cd9b4297",
+        "encoding": "utf8",
+        "executable": false,
+        "eol": "lf"
+      }
+    ]
+  },
+  "response": {
+    "operationId": "op-b60e6157-fbd5-4055-8ed0-a8a23160d778",
+    "status": 200,
+    "sha256": "b2aced4fe1c7e54f1698dc818f60805d361775811e8da7d0ebc882b80f609f06",
+    "artifactPath": "source-append-response-alice-0.json",
+    "ok": true,
+    "receipt": {
+      "operationId": "op-b60e6157-fbd5-4055-8ed0-a8a23160d778",
+      "revision": {
+        "id": "a895bcb0-7ee2-4277-80b5-e9e5625e0cb3",
+        "scope": {
+          "roomId": "r-arch02-abeaeb41dc",
+          "tenantId": "t-arch02-abeaeb41dc",
+          "workspaceId": "w-arch02-abeaeb41dc"
+        },
+        "sequence": 2,
+        "writerEpoch": 1
+      },
+      "durability": "committed"
+    }
+  }
+}

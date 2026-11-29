@@ -1,0 +1,115 @@
+{
+  "installed": [
+    {
+      "directory": "canvas-ide.source-collaboration-proof",
+      "id": "canvas-ide.source-collaboration-proof",
+      "version": "0.1.0",
+      "packageSha256": "3e31bdeff4a42832eb093340ed3c7b1cc622dcfb2a9697d3bba7660d6762d319"
+    },
+    {
+      "directory": "canvas-ide.workspace-routing-proof",
+      "id": "canvas-ide.workspace-routing-proof",
+      "version": "0.1.0",
+      "packageSha256": "c146b547f6c4f9f5817998f03d74f7a9d83f784b89c0ea74aca5ceaada25a7b4"
+    },
+    {
+      "directory": "vscode.typescript",
+      "id": "vscode.typescript",
+      "version": "1.108.2",
+      "packageSha256": "e9c5b52a2d4e3999ad815de568d8b4855c30147ab8b5617f4b2353f4991ac92c"
+    },
+    {
+      "directory": "vscode.typescript-language-features",
+      "id": "vscode.typescript-language-features",
+      "version": "1.108.2",
+      "packageSha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c"
+    }
+  ],
+  "extension": {
+    "id": "vscode.typescript-language-features",
+    "version": "1.108.2",
+    "path": "/opt/canvas/plugins/vscode.typescript-language-features",
+    "packageSha256": "f3579f44fb9c041cb1a69a2e0034078b67bdf7df515e7d3bb38421380d1fb39c",
+    "main": "/opt/canvas/plugins/vscode.typescript-language-features/dist/extension.js",
+    "mainSha256": "841dea583bc1d1ffc0d9e2cf86fc6efede570f332d4872ddf7ba645614e880f0"
+  },
+  "runtime": {
+    "version": "5.9.3",
+    "packageSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+    "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js",
+    "scriptSha256": "e3ccfeec65ec5c470b8ffc5611878a31182650c7e8a062c38a719f83b523edcb"
+  },
+  "processes": [
+    {
+      "pid": 100,
+      "parentPid": 63,
+      "startTicks": "4303838",
+      "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+    },
+    {
+      "pid": 126,
+      "parentPid": 78,
+      "startTicks": "4303923",
+      "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+    },
+    {
+      "pid": 127,
+      "parentPid": 78,
+      "startTicks": "4303924",
+      "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+    },
+    {
+      "pid": 99,
+      "parentPid": 63,
+      "startTicks": "4303838",
+      "script": "/opt/canvas/plugins/vscode.typescript-language-features/deps/typescript/lib/tsserver.js"
+    }
+  ],
+  "attributionLimit": "Actual installed curated extension/runtime and TS processes; native rename registration does not expose provider handle/ID in this gate.",
+  "inventory": {
+    "source": "https://github.com/eclipse-theia/vscode-builtin-extensions/releases/download/1.108.2/vscode-builtin-extensions-1.108.2.tar.gz",
+    "sha256": "05a20cf3e671c8d328b04d9ce72b25688b0e762e4a3f5592f31a21ee38280367",
+    "upstreamProductCommit": "93b8b1375b27e2455816993a8b3c3c0718bc960f",
+    "theiaFrameworkCommit": "17288a24d401a0ff8d72c11be75c39f1651d3320",
+    "publishedTheiaPackageGitHead": "9c6d81590b559ee8a78a7808203674f3127411f1",
+    "provenanceNote": "Release tag and published-package gitHead are distinct provenance records; the npm lockfile pins package tarballs and integrity. The tag is not asserted to be the exact published source tree.",
+    "extensions": [
+      {
+        "archive": "vscode.typescript-language-features.vsix",
+        "id": "vscode.typescript-language-features",
+        "version": "1.108.2",
+        "sha256": "616bdc301fd96b060081f5d9c303b39ee032dbd00b89b55c212dffe3e68807a9",
+        "licenseFile": "extension/LICENSE-vscode.txt",
+        "license": "MIT",
+        "runtime": {
+          "name": "typescript",
+          "version": "5.9.3",
+          "license": "Apache-2.0"
+        }
+      },
+      {
+        "archive": "vscode.typescript.vsix",
+        "id": "vscode.typescript",
+        "version": "1.108.2",
+        "sha256": "efae51165edddf8bbd2269d4daee0fded26f0d49b4670fa7526a4cbff913f1f6",
+        "licenseFile": "extension/LICENSE-vscode.txt",
+        "license": "MIT"
+      }
+    ],
+    "boundary": "Curated upstream VS Code built-ins, not Microsoft Marketplace. Entire selected VSIX contents and notices retained. No language-service mock.",
+    "supplementalNotices": [
+      {
+        "source": "https://raw.githubusercontent.com/microsoft/TypeScript/v5.9.3/LICENSE.txt",
+        "path": "notices/typescript-LICENSE.txt",
+        "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+      },
+      {
+        "source": "https://raw.githubusercontent.com/microsoft/TypeScript/v5.9.3/ThirdPartyNoticeText.txt",
+        "path": "notices/typescript-ThirdPartyNoticeText.txt",
+        "sha256": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c"
+      }
+    ]
+  },
+  "buildContext": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77",
+  "imageId": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f"
+}

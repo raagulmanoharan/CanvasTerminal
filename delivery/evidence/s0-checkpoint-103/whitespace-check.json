@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-29T07:04:50.989561+00:00",
+  "initial": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exitCode": 2,
+    "findings": [
+      "Retained original stdout.log has an extra final blank line in two byte-identical archival locations."
+    ]
+  },
+  "classification": "Immutable captured-output formatting; source and delivery edits have no whitespace errors.",
+  "sourceCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      "README.md",
+      "delivery/board.json"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "preservation": "Do not normalize raw output or alter sealed evidence. No product/native assertion or test was changed."
+}

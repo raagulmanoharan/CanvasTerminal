@@ -2,11 +2,11 @@
 
 Generated from `delivery/board.json` and the explicit `delivery/modules.json` map. Regenerate with `npm run progress:generate` after a canonical board update.
 
-Saved board revision: **99**. Board SHA-256: `8a6c08b8a6db539b74dbd88b13de169adeec1b4cc5ee7ad17ec0d162c7330012`. Last board commit: `bcfca64ba365fc3d002965d87ff2032ecd91e902`.
+Saved board revision: **100**. Board SHA-256: `3943b92dec0171a16155103a5ad5d7a0320e5437211d87bfbe43edf949c8b366`. Last board commit: `54089a44f8ad85621b1b8d74e3202511cd0122a2`.
 
 **8/54 cards Done**, 1 in progress, 10 with explicit blockers. Verified product builds: **0**. Release state: **not ready**.
 
-S0 value review STOP: collaboration value, comparative UX and useful multiplayer work remain unproven. Eight foundation/routing/delivery-tooling cards accepted; no sprint or product build accepted. IDE candidatef986 is preserved but native R01 never launched after verifier metadata failure BUG066. Original source-integrity BUG061 remains unresolved. Further IDE implementation/next-sprint builds paused; live E2B/Claude/Codex acceptance stays deferred.
+North-star plan clarified: FigJam-like human/human-agent collaboration, two people with two agents, Terminal/Preview/Changes cards and explicit Run on each card. All 11 modules and 54 cards retained; eight foundation/routing/delivery-tooling cards accepted. Sprint journeys/validation are planned, not observed. S0 value STOP and unaccepted writer repair remain; live E2B/Claude/Codex acceptance stays deferred.
 
 Card completion is recorded progress. Prerequisite waits, acceptance defects and explicit blockers are separate. The S0 gate G0 remains a prerequisite for dependent implementation; planning or component evidence does not pass it.
 

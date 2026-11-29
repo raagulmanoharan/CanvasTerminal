@@ -1,0 +1,12 @@
+{
+  "kind": "delivery_build_environment_failure",
+  "toolChunk": "13f9d7",
+  "outerWrapperExitCode": 1,
+  "producerExitCode": null,
+  "producerExitCaptureLimit": "The inline wrapper asserted before recording the node subprocess return code; do not infer a complete raw producer record.",
+  "observed": "Node build-delivery-site failed at execFileSync git rev-parse HEAD with spawnSync git EPERM. The exception included child status0 and the correct099d818 HEAD stdout. This is the known child-process permission boundary, not a product check result.",
+  "sourceCommit": "099d81855a0f556b4af43cc2782cc1ae4bacb717",
+  "sourceEditReached": false,
+  "siteCopyOrCommitReached": false,
+  "resolution": "Rerun the unchanged build under the already-authorized scoped execution/network capability used for repository subprocess checks. No preview infrastructure, network route or application source is changed."
+}

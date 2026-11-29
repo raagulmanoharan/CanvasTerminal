@@ -1,0 +1,40 @@
+[
+  {
+    "label": "helper-unit",
+    "command": [
+      "node",
+      "--test",
+      "--test-isolation=none",
+      "scripts/proofs/source-fixture-inspect.test.mjs"
+    ],
+    "cwd": "/workspace/canvas-ide-verifier-integration",
+    "startedAt": "2026-11-29T06:35:41.656065+00:00",
+    "finishedAt": "2026-11-29T06:35:41.724503+00:00",
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "helper-unit.stdout",
+    "stderr": "helper-unit.stderr",
+    "truncated": false
+  },
+  {
+    "label": "helper-actual",
+    "command": [
+      "node",
+      "scripts/proofs/source-fixture-inspect.mjs",
+      "--state",
+      "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01-resume1/state.json",
+      "--build",
+      "/workspace/canvas-ide-integration/.local/arch02-build-f9866e9/result.json",
+      "--variant",
+      "none"
+    ],
+    "cwd": "/workspace/canvas-ide-verifier-integration",
+    "startedAt": "2026-11-29T06:35:41.724665+00:00",
+    "finishedAt": "2026-11-29T06:35:41.897730+00:00",
+    "exitCode": 1,
+    "signal": null,
+    "stdout": "helper-actual.stdout",
+    "stderr": "helper-actual.stderr",
+    "truncated": false
+  }
+]

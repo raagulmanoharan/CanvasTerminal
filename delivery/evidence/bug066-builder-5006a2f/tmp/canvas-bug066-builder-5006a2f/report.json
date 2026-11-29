@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "kind": "BUG066_builder_component_packet",
+  "builder": "F /root/exec_verifier_repair",
+  "sourceCommit": "5006a2f086391209199e96e1593e2b08806c771a",
+  "baseCommit": "037a33aaaf4127b87a8e0386b9b36c7fa885d7ad",
+  "branch": "fix/source-fixture-inspect",
+  "sourceDirty": false,
+  "boundary": "Synthetic metadata validation plus syntax/help CLI only; no real Docker, SQL, browser, fixture or R01 run. No bug closure or product gate claimed.",
+  "changes": [
+    "scripts/proofs/source-fixture-inspect.mjs",
+    "scripts/proofs/source-fixture-inspect.test.mjs",
+    "docs/proofs/BUG-066-fixture-inspection.md"
+  ],
+  "files": [
+    {
+      "path": "scripts/proofs/source-fixture-inspect.mjs",
+      "sha256": "b5b6c3de720da8d7e260b4ec9c24e460eb06af0a2d659dd7be6b4968566a1093",
+      "bytes": 16228
+    },
+    {
+      "path": "scripts/proofs/source-fixture-inspect.test.mjs",
+      "sha256": "95385fdc2cf6a0ce96790826e492e9b9cf50d35f61492ce5034e0b57513f1a19",
+      "bytes": 14209
+    },
+    {
+      "path": "docs/proofs/BUG-066-fixture-inspection.md",
+      "sha256": "971c441e52490353d101ec1b5179a2b5c58c18c634a3d957cfc4bf66151e795c",
+      "bytes": 2464
+    }
+  ],
+  "commands": [
+    {
+      "label": "syntax",
+      "command": [
+        "node",
+        "--check",
+        "scripts/proofs/source-fixture-inspect.mjs"
+      ],
+      "cwd": "/workspace/canvas-ide-verifier-repair",
+      "startedAt": "2026-11-29T06:23:37.656629+00:00",
+      "finishedAt": "2026-11-29T06:23:37.688458+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "syntax.stdout",
+      "stderr": "syntax.stderr",
+      "truncated": false
+    },
+    {
+      "label": "components",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "scripts/proofs/source-fixture-inspect.test.mjs"
+      ],
+      "cwd": "/workspace/canvas-ide-verifier-repair",
+      "startedAt": "2026-11-29T06:23:37.688469+00:00",
+      "finishedAt": "2026-11-29T06:23:37.755857+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "components.stdout",
+      "stderr": "components.stderr",
+      "truncated": false
+    },
+    {
+      "label": "help",
+      "command": [
+        "node",
+        "scripts/proofs/source-fixture-inspect.mjs",
+        "--help"
+      ],
+      "cwd": "/workspace/canvas-ide-verifier-repair",
+      "startedAt": "2026-11-29T06:23:37.755872+00:00",
+      "finishedAt": "2026-11-29T06:23:37.777016+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "help.stdout",
+      "stderr": "help.stderr",
+      "truncated": false
+    }
+  ],
+  "componentTests": {
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "skip": 0
+  },
+  "preliminaryExecution": {
+    "toolChunk": "4bfbc7",
+    "exitCode": 0,
+    "tests": 19,
+    "pass": 19,
+    "note": "Initial uncommitted author test passed. Same files were then committed unchanged; this packet captures checks against that exact immutable commit."
+  },
+  "originalFailure": {
+    "queryArgumentSha256": "481bed03f972cc7e0ff9ff35745870a6e68ac4430d50e0944c85e0bad7b92b37",
+    "retainedQueryFile": "/tmp/canvas-arch02-f9866e9-r01-not-run-preservation/failing-query.txt",
+    "retainedQueryFileSha256": "9c7814ffcbe9c45e0a1032fb426f99931894607d94f3c6ec7db1af4987c42c5a",
+    "note": "Retained file adds one terminal LF to the original argv string; original preflight failure remains preserved by root. No rerun of that query by builder."
+  },
+  "remaining": "Independent source/component review and independently observed old-query failure/new-helper success on one authorized fresh real fixture; only then can root close BUG066. Full R01/writer qualification separate."
+}

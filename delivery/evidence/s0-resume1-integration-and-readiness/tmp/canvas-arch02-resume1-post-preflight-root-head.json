@@ -1,0 +1,24 @@
+{
+  "at": "2026-11-29T06:45:47.212074+00:00",
+  "command": [
+    "docker",
+    "exec",
+    "436d2d0193d2d1d168c67de6e1a3293d23cf8718a873f7df225b06681f6f7d3a",
+    "psql",
+    "-X",
+    "-v",
+    "ON_ERROR_STOP=1",
+    "-U",
+    "canvas_admin",
+    "-d",
+    "canvas_source",
+    "-Atc",
+    "SELECT json_build_object('headSequence',head_sequence,'headRevision',head_revision,'commitCount',(SELECT count(*) FROM source_commits WHERE workspace_id=w.workspace_id),'operationIds',(SELECT json_agg(operation_id ORDER BY sequence) FROM source_commits WHERE workspace_id=w.workspace_id)) FROM source_workspaces w WHERE workspace_id='w-arch02-abeaeb41dc';"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"headSequence\" : 1, \"headRevision\" : {\"id\": \"bd8c61ff-58c0-4a3f-bb3e-87789b18ab16\", \"scope\": {\"roomId\": \"r-arch02-abeaeb41dc\", \"tenantId\": \"t-arch02-abeaeb41dc\", \"workspaceId\": \"w-arch02-abeaeb41dc\"}, \"sequence\": 1, \"writerEpoch\": 1}, \"commitCount\" : 1, \"operationIds\" : [\"seed-arch02-abeaeb41dc\"]}\n",
+  "stderr": "",
+  "boundary": "Root read-only post-Q-release preservation after verifier failure; no R01 invocation.",
+  "reuseBasis": "Q performed metadata inspection only; actual source remains the pristine single seed commit. Current fixture is held unchanged for a separately reviewed verifier successor and renewed Q handoff.",
+  "sourceUnchanged": true
+}

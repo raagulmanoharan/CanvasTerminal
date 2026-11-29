@@ -1,0 +1,180 @@
+
+> canvas-ide@0.1.0 check
+> npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build
+
+
+> canvas-ide@0.1.0 board:validate
+> node scripts/board.mjs validate
+
+Board valid: 54 cards, 10 gates. Evidence digests verified. This is delivery-policy validation, not product acceptance.
+
+> canvas-ide@0.1.0 eval:catalog
+> node evals/validate-catalog.mjs
+
+{
+  "valid": true,
+  "scope": "catalog_structure_only",
+  "scenarioCount": 38,
+  "productScenariosVerified": [],
+  "errors": []
+}
+
+> canvas-ide@0.1.0 typecheck:contracts
+> tsc -p packages/contracts/tsconfig.json
+
+
+> canvas-ide@0.1.0 test
+> node --test --test-isolation=none tests/*.test.mjs tests/contracts/*.test.mjs apps/delivery/server.test.mjs evals/*.test.mjs fixtures/csv-export/tests/*.test.mjs fixtures/csv-export/workspace/test/*.test.mjs scripts/proofs/*.test.mjs
+
+✔ serves the configured board unchanged with no-store and defensive headers (17.785392ms)
+✔ only allowlisted static assets are served; traversal cannot reveal repository files (7.695642ms)
+✔ mutation methods are rejected and leave canonical bytes unchanged (3.56919ms)
+✔ module data is fixed, read-only and unavailable on malformed source (4.259321ms)
+✔ missing or malformed board returns an unavailable state without path disclosure (3.317211ms)
+✔ server options require valid ports and an explicit board path (0.346031ms)
+✔ versioned catalog covers all 8 architecture and 30 platform definitions without execution claims (1.122782ms)
+✔ missing and duplicate scenarios are rejected (0.991645ms)
+✔ definitions cannot masquerade as passed execution evidence (1.133218ms)
+✔ negative controls and independent evidence requirements cannot be removed (0.88915ms)
+✔ live runtime and provider requirements cannot silently disappear (0.857222ms)
+✔ malformed catalog data is rejected without throwing (3.616621ms)
+✔ known-good reference passes the independent fixture oracle (35.25647ms)
+✔ task baseline preserves JSON but is correctly rejected for absent CSV behavior (1.264736ms)
+✔ oracle rejects a candidate that bypasses export authorization (0.660656ms)
+✔ oracle rejects a candidate that ignores filters (35.704325ms)
+✔ oracle rejects malformed escaping (55.467428ms)
+✔ oracle rejects eager buffering even when returned CSV bytes are otherwise correct (24.925936ms)
+✔ valid quoted header fields remain acceptable under the task contract (117.551221ms)
+✔ valid streaming can split the header across chunks before reading records (51.727464ms)
+✔ oracle rejects imposing read permission on a user authorized to export (33.798211ms)
+✔ oracle rejects consuming records between partial header chunks (55.172944ms)
+✔ independent parser accepts quoted newlines and rejects ambiguous malformed CSV (0.313342ms)
+✔ health is available without authentication (0.101213ms)
+✔ listing requires authentication and read permission (0.0531ms)
+✔ listing retains filtering, ordering, and pagination (0.092429ms)
+✔ query validation and unknown routes return explicit errors (0.073891ms)
+✔ a signal-terminated build tool cannot become success, and its output is flushed (4.58355ms)
+✔ spawn failure is non-success and an ordinary success retains its exit code (3.487347ms)
+✔ bind mounts without Docker Name pass and serialize Name:null without host sources or secrets (1.734595ms)
+✔ named volume identity remains visible and empty/null bind Name is optional (0.406542ms)
+✔ missing named-volume Name is rejected instead of treating all mounts as optional (0.561646ms)
+✔ incorrect named-volume identity and bind source are rejected (0.314263ms)
+✔ wrong container ID and name are rejected (0.24524ms)
+✔ wrong proof/run/role labels are rejected (0.395906ms)
+✔ container image ID/reference and image build provenance remain exact (0.290518ms)
+✔ state/build disagreement and unsuccessful build cannot supply expected images (0.109996ms)
+✔ ordinary R01 none fixture rejects writable projection and duplicate mount aliases (0.235325ms)
+✔ writable-mount variant requires explicit caller selection and native variant none (0.227643ms)
+✔ other declared behavioral variants require matching caller selection and remain read-only (0.505613ms)
+✔ missing/duplicated/wrong instrumentation or config flags fail without printing values (0.422487ms)
+✔ gateway binding is loopback-only on the exact state port (0.218019ms)
+✔ other roles cannot publish ports or omit their port metadata (0.201744ms)
+✔ container user must equal its exact inspected image user (0.175916ms)
+✔ network identity, membership and running state are required (0.248725ms)
+✔ missing required expected fields do not turn into permissive comparisons (0.19278ms)
+✔ removed/stopped/cross-scope states and private-path substitution fail before Docker selection (0.240253ms)
+✔ CLI argument parsing defaults to strict none and rejects ambiguous/missing inputs (0.199911ms)
+✔ a request cannot inherit a workspace from current browser focus (0.140282ms)
+✔ cross-workspace context can retain provenance within a room without retargeting execution (0.055764ms)
+✔ viewer access never grants execution, mutation or approval; editor cannot manage secrets (0.062414ms)
+✔ logical paths reject traversal, platform ambiguity, control characters and Git internals (0.459352ms)
+✔ run completion or unknown outcome cannot trigger automatic re-execution (0.129385ms)
+✔ Pages build and deploy are main-only, with write credentials confined to deploy (0.345682ms)
+✔ BUG-062 original manual-dispatch and inherited-write configuration is rejected (0.130016ms)
+✔ canonical board has complete references and an honest initial release state (8.794728ms)
+✔ valid independently reviewed integrated increment is accepted (0.269626ms)
+✔ does not mutate the source board when transitioning (0.242215ms)
+✔ rejects stale concurrent board updates (0.096666ms)
+✔ only the lead can change canonical delivery state (0.054101ms)
+✔ cannot skip review and verification (0.065429ms)
+✔ unverified prerequisites block dependent work (0.118428ms)
+✔ reports missing references (0.057257ms)
+✔ unbounded assignments cannot become active work (0.054402ms)
+✔ reports dependency cycles (0.062304ms)
+✔ rejects self review and verification (0.071208ms)
+✔ rejects completion without review and verifier evidence (0.12654ms)
+✔ cannot attach another cards evidence (0.094913ms)
+✔ requires exact integrated-revision acceptance evidence (0.102144ms)
+✔ different reviewed and verified revisions invalidate approval (0.064567ms)
+✔ dirty source cannot qualify as committed evidence (0.064347ms)
+✔ mocked provider cannot satisfy a live boundary (0.086891ms)
+✔ failed acceptance cannot be retried away in evidence (0.079941ms)
+✔ blocked state preserves the workflow position and requires a next action (0.109475ms)
+✔ work-in-progress limits are enforced (0.093241ms)
+✔ an open critical defect stops new implementation (0.102635ms)
+✔ a gate cannot pass merely because it has a label (0.188384ms)
+✔ rejects unsafe evidence artifact paths (0.116286ms)
+✔ evidence artifacts are checked for existence, corruption and symlink escape (8.587426ms)
+✔ invalid top-level data gives useful errors instead of crashing (0.077537ms)
+✔ status summary distinguishes blocked cards from completed ones (0.115594ms)
+✔ eleven explicit modules cover every canonical card exactly once (0.339302ms)
+✔ missing, duplicate and unknown card IDs cannot produce a module summary (0.312752ms)
+✔ module state separates backlog, prerequisites, explicit blockers and acceptance defects (9.27979ms)
+✔ progress report derives counts, current blocker and next action from its inputs (2.479758ms)
+✔ static publication has a strict file allowlist and byte-bound commit attribution (135.694702ms)
+✔ invalid module coverage fails before replacing an existing publication (6.356734ms)
+✔ BUG-002: any discarded bytes are reported, including a chunk crossing the limit (0.263658ms)
+✔ BUG-009: output directory symlinks cannot redirect evidence outside the repository (1.147901ms)
+✔ positive control: a consistent reviewed, verified, integrated increment remains valid (0.23823ms)
+✔ BUG-002: passed evidence cannot contain a nonzero exit code (0.194513ms)
+✔ BUG-002: truncated output cannot qualify as complete passing evidence (0.134342ms)
+✔ BUG-003: an unclassified same-revision failure cannot be retried away (0.140422ms)
+✔ BUG-003: omitting a known failed record from attachments cannot hide it (0.120291ms)
+✔ BUG-004: mock acceptance plus an unrelated live heartbeat does not satisfy live acceptance (0.167202ms)
+✔ BUG-005: arbitrary unreviewed integrated source cannot reuse approvals from another revision (0.15268ms)
+✔ BUG-006: critical bug closure requires registered independent verification tied to fix evidence (0.139089ms)
+✔ BUG-007: omitted or empty gate checks cannot pass vacuously (0.242826ms)
+✔ BUG-003: a failed run remains visible after independent classified verification (0.15952ms)
+✔ BUG-006: fix-matching independent bug verification is accepted, stale proof is not (0.146651ms)
+✔ a duplicate bug cannot discard severity or its blocked dependency (0.085519ms)
+✔ sprint value policy: technical checks alone cannot advance the next sprint (0.425892ms)
+✔ sprint value policy: three recorded convincing reports permit normal progression (0.249927ms)
+✔ sprint value policy: a usable local review is permitted (0.115564ms)
+✔ sprint value policy: a usable live review is permitted (0.062384ms)
+✔ sprint value policy: a usable inspection review is permitted (0.05952ms)
+✔ sprint value policy rejects stop decision (0.170867ms)
+✔ sprint value policy rejects missing review (0.144508ms)
+✔ sprint value policy rejects unproven collaboration (0.137737ms)
+✔ sprint value policy rejects unconvincing UX (0.10584ms)
+✔ sprint value policy rejects missing multiplayer answer (0.102084ms)
+✔ sprint value policy rejects empty reason (0.122185ms)
+✔ sprint value policy rejects missing evidence references (0.170968ms)
+✔ sprint value policy rejects malformed evidence references (0.13219ms)
+✔ sprint value policy rejects different registered decision actor (0.142144ms)
+✔ sprint value policy rejects unregistered decision actor (0.102685ms)
+✔ sprint value policy rejects stale review decision commit (0.095644ms)
+✔ sprint value policy rejects missing review decision commit (0.119891ms)
+✔ sprint value policy rejects missing sprint identity (0.11271ms)
+✔ sprint value policy rejects missing report (0.126761ms)
+✔ sprint value policy rejects report attached to another gate (0.127492ms)
+✔ sprint value policy rejects report omitted from gate attachments (0.122144ms)
+✔ sprint value policy rejects non-review report (0.096094ms)
+✔ sprint value policy rejects mock report (0.086941ms)
+✔ sprint value policy rejects stale report (0.08611ms)
+✔ sprint value policy rejects report for another sprint (0.091949ms)
+✔ sprint value policy rejects technical report without value review check (0.096536ms)
+✔ sprint value policy rejects failed report (0.125479ms)
+✔ sprint value policy rejects blocked report (0.137998ms)
+✔ sprint value policy rejects unrun report (0.125629ms)
+✔ sprint value policy rejects dirty report (0.094352ms)
+✔ sprint value policy rejects nonzero exit (0.108774ms)
+✔ sprint value policy rejects signalled report (0.137427ms)
+✔ sprint value policy rejects truncated report (0.094522ms)
+✔ sprint value policy: a valid report cannot hide another referenced mock report (0.191769ms)
+✔ sprint value policy: one unproven answer leaves the prerequisite chain closed for every later sprint (1.111796ms)
+✔ sprint value policy: a pending future review permits necessary work within the current sprint (0.173231ms)
+✔ sprint value policy: pending S0 review permits necessary architecture repair (0.101143ms)
+✔ sprint value policy: referenced report files use the existing artifact verifier (2.385937ms)
+ℹ tests 139
+ℹ suites 0
+ℹ pass 139
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 741.921263
+
+> canvas-ide@0.1.0 build
+> node scripts/build.mjs
+
+Delivery UI built in dist/delivery. This is the delivery dashboard, not the IDE product build.

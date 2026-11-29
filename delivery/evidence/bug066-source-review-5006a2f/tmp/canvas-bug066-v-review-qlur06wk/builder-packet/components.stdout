@@ -1,0 +1,27 @@
+✔ bind mounts without Docker Name pass and serialize Name:null without host sources or secrets (2.997595ms)
+✔ named volume identity remains visible and empty/null bind Name is optional (0.682156ms)
+✔ missing named-volume Name is rejected instead of treating all mounts as optional (0.950897ms)
+✔ incorrect named-volume identity and bind source are rejected (1.306156ms)
+✔ wrong container ID and name are rejected (0.298094ms)
+✔ wrong proof/run/role labels are rejected (0.437109ms)
+✔ container image ID/reference and image build provenance remain exact (0.337837ms)
+✔ state/build disagreement and unsuccessful build cannot supply expected images (0.160133ms)
+✔ ordinary R01 none fixture rejects writable projection and duplicate mount aliases (0.417453ms)
+✔ writable-mount variant requires explicit caller selection and native variant none (0.362782ms)
+✔ other declared behavioral variants require matching caller selection and remain read-only (2.158893ms)
+✔ missing/duplicated/wrong instrumentation or config flags fail without printing values (1.361657ms)
+✔ gateway binding is loopback-only on the exact state port (0.845935ms)
+✔ other roles cannot publish ports or omit their port metadata (0.278409ms)
+✔ container user must equal its exact inspected image user (0.164531ms)
+✔ network identity, membership and running state are required (0.235651ms)
+✔ missing required expected fields do not turn into permissive comparisons (0.217216ms)
+✔ removed/stopped/cross-scope states and private-path substitution fail before Docker selection (0.221144ms)
+✔ CLI argument parsing defaults to strict none and rejects ambiguous/missing inputs (0.270063ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29.431642

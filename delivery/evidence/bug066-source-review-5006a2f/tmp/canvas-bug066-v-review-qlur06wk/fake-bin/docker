@@ -1,0 +1,16 @@
+#!/usr/bin/python3
+import os,sys,json
+from pathlib import Path
+with open(os.environ['V_INSPECT_LOG'],'a') as f:f.write(json.dumps(sys.argv[1:])+'\n')
+mode=os.environ['V_INSPECT_MODE']
+if mode=='error':
+ print('V_SYNTHETIC_UNSELECTED_SECRET',file=sys.stderr);print('V_SYNTHETIC_UNSELECTED_SECRET');sys.exit(9)
+if mode=='malformed':print('V_SYNTHETIC_UNSELECTED_SECRET');sys.exit(0)
+args=sys.argv[1:]
+if len(args)!=3 or args[1]!='inspect' or args[0] not in ['image','container']:sys.exit(13)
+d=json.loads(Path(os.environ['V_INSPECT_DATA']).read_text());ref=args[2]
+if args[0]=='image':
+ role='postgres' if ref.startswith('docker.io/library/postgres:') else next((r for r,x in d['state']['images'].items() if x['id']==ref),None)
+else:role=next((r for r,x in d['state']['containers'].items() if x['id']==ref),None)
+if role is None:sys.exit(14)
+print(json.dumps([d['images' if args[0]=='image' else 'containers'][role]]))

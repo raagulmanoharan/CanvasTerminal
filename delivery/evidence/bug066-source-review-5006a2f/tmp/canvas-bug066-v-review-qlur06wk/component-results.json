@@ -1,0 +1,151 @@
+{
+  "subjectCommit": "5006a2f086391209199e96e1593e2b08806c771a",
+  "originalAuthorComponentCases": 19,
+  "authorComponentExitCode": 0,
+  "VCLIControls": [
+    {
+      "case": "cli-positive",
+      "actualExitCode": 0,
+      "expectedExitCode": 0,
+      "fakeInspectCalls": 8,
+      "matched": true,
+      "privateFilesCreated": false
+    },
+    {
+      "case": "cli-docker-error",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "fakeInspectCalls": 1,
+      "matched": true,
+      "privateFilesCreated": false
+    },
+    {
+      "case": "cli-malformed-response",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "fakeInspectCalls": 1,
+      "matched": true,
+      "privateFilesCreated": false
+    },
+    {
+      "case": "cli-invalid-state",
+      "actualExitCode": 1,
+      "expectedExitCode": 1,
+      "fakeInspectCalls": 0,
+      "matched": true,
+      "privateFilesCreated": false
+    }
+  ],
+  "commands": [
+    {
+      "label": "author-components",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "scripts/proofs/source-fixture-inspect.test.mjs"
+      ],
+      "cwd": "/tmp/canvas-bug066-v-review-qlur06wk/source",
+      "startedAt": "2026-11-29T06:27:14.237759+00:00",
+      "finishedAt": "2026-11-29T06:27:14.325682+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "author-components.stdout",
+      "stderr": "author-components.stderr",
+      "truncated": false
+    },
+    {
+      "label": "fixture-generator",
+      "command": [
+        "node",
+        "/tmp/canvas-bug066-v-review-qlur06wk/make-fixture.mjs"
+      ],
+      "cwd": "/tmp/canvas-bug066-v-review-qlur06wk/source",
+      "startedAt": "2026-11-29T06:27:14.326137+00:00",
+      "finishedAt": "2026-11-29T06:27:14.378688+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "fixture-generator.stdout",
+      "stderr": "fixture-generator.stderr",
+      "truncated": false
+    },
+    {
+      "label": "cli-positive",
+      "command": [
+        "node",
+        "/tmp/canvas-bug066-v-review-qlur06wk/source/scripts/proofs/source-fixture-inspect.mjs",
+        "--state",
+        "/tmp/canvas-bug066-v-review-qlur06wk/cli-positive/state.json",
+        "--build",
+        "/tmp/canvas-bug066-v-review-qlur06wk/cli-positive/build.json"
+      ],
+      "cwd": "/tmp/canvas-bug066-v-review-qlur06wk/source",
+      "startedAt": "2026-11-29T06:27:14.380065+00:00",
+      "finishedAt": "2026-11-29T06:27:14.558525+00:00",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "cli-positive.stdout",
+      "stderr": "cli-positive.stderr",
+      "truncated": false
+    },
+    {
+      "label": "cli-docker-error",
+      "command": [
+        "node",
+        "/tmp/canvas-bug066-v-review-qlur06wk/source/scripts/proofs/source-fixture-inspect.mjs",
+        "--state",
+        "/tmp/canvas-bug066-v-review-qlur06wk/cli-docker-error/state.json",
+        "--build",
+        "/tmp/canvas-bug066-v-review-qlur06wk/cli-docker-error/build.json"
+      ],
+      "cwd": "/tmp/canvas-bug066-v-review-qlur06wk/source",
+      "startedAt": "2026-11-29T06:27:14.559380+00:00",
+      "finishedAt": "2026-11-29T06:27:14.600889+00:00",
+      "exitCode": 1,
+      "signal": null,
+      "stdout": "cli-docker-error.stdout",
+      "stderr": "cli-docker-error.stderr",
+      "truncated": false
+    },
+    {
+      "label": "cli-malformed-response",
+      "command": [
+        "node",
+        "/tmp/canvas-bug066-v-review-qlur06wk/source/scripts/proofs/source-fixture-inspect.mjs",
+        "--state",
+        "/tmp/canvas-bug066-v-review-qlur06wk/cli-malformed-response/state.json",
+        "--build",
+        "/tmp/canvas-bug066-v-review-qlur06wk/cli-malformed-response/build.json"
+      ],
+      "cwd": "/tmp/canvas-bug066-v-review-qlur06wk/source",
+      "startedAt": "2026-11-29T06:27:14.601629+00:00",
+      "finishedAt": "2026-11-29T06:27:14.649374+00:00",
+      "exitCode": 1,
+      "signal": null,
+      "stdout": "cli-malformed-response.stdout",
+      "stderr": "cli-malformed-response.stderr",
+      "truncated": false
+    },
+    {
+      "label": "cli-invalid-state",
+      "command": [
+        "node",
+        "/tmp/canvas-bug066-v-review-qlur06wk/source/scripts/proofs/source-fixture-inspect.mjs",
+        "--state",
+        "/tmp/canvas-bug066-v-review-qlur06wk/cli-invalid-state/state.json",
+        "--build",
+        "/tmp/canvas-bug066-v-review-qlur06wk/cli-invalid-state/build.json"
+      ],
+      "cwd": "/tmp/canvas-bug066-v-review-qlur06wk/source",
+      "startedAt": "2026-11-29T06:27:14.650139+00:00",
+      "finishedAt": "2026-11-29T06:27:14.671168+00:00",
+      "exitCode": 1,
+      "signal": null,
+      "stdout": "cli-invalid-state.stdout",
+      "stderr": "cli-invalid-state.stderr",
+      "truncated": false
+    }
+  ],
+  "boundary": "Pure synthetic metadata and fake-Docker CLI process controls only; no actual Docker, daemon, SQL, browser, fixture or R01 activity. Author synthetic fixture generator is reused and disclosed.",
+  "sourceFilesUnchanged": true
+}

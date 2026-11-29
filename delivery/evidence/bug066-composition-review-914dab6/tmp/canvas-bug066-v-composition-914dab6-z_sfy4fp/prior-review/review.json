@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_source_component_review",
+  "actor": "V",
+  "reviewer": "/root/exec_independent_review",
+  "createdAt": "2026-11-29T06:28:44.730573+00:00",
+  "commit": "5006a2f086391209199e96e1593e2b08806c771a",
+  "sourceBaseCommit": "037a33aaaf4127b87a8e0386b9b36c7fa885d7ad",
+  "sourceDirty": false,
+  "decision": "approved_source_components_only",
+  "result": "passed",
+  "exitCode": 0,
+  "signal": null,
+  "truncated": false,
+  "boundary": "local controlled components and inspection; no actual Docker/SQL/browser/fixture/runtime execution",
+  "checks": [
+    "source_review:BUG-066",
+    "component_validation:BUG-066",
+    "cli_error_sanitization:BUG-066",
+    "native_runner_continuity"
+  ],
+  "reviewedFiles": [
+    {
+      "path": "scripts/proofs/source-fixture-inspect.mjs",
+      "sha256": "b5b6c3de720da8d7e260b4ec9c24e460eb06af0a2d659dd7be6b4968566a1093"
+    },
+    {
+      "path": "scripts/proofs/source-fixture-inspect.test.mjs",
+      "sha256": "95385fdc2cf6a0ce96790826e492e9b9cf50d35f61492ce5034e0b57513f1a19"
+    },
+    {
+      "path": "docs/proofs/BUG-066-fixture-inspection.md",
+      "sha256": "971c441e52490353d101ec1b5179a2b5c58c18c634a3d957cfc4bf66151e795c"
+    }
+  ],
+  "sourceScope": [
+    "docs/proofs/BUG-066-fixture-inspection.md",
+    "scripts/proofs/source-fixture-inspect.mjs",
+    "scripts/proofs/source-fixture-inspect.test.mjs"
+  ],
+  "findings": [],
+  "sourceAssessment": [
+    "The optional Docker bind-mount Name is accepted and emitted as null; volume identity remains strict. Bind sources are compared to fixed state-private paths internally and omitted from output.",
+    "Completed three-image build provenance, state/role/run/container identities, exact image references and users, exact required mounts/RW, gateway-only loopback binding, network identity and selected flags are validated. Malformed/missing required fields fail.",
+    "Default expectedVariant none rejects other fixture modes. Explicit writable-mount selection alone expects writable Theia projection and native variant none, matching the frozen launcher.",
+    "Raw Docker replies and errors remain in memory. The CLI reports constant error codes and whitelisted metadata; private config/password files are not read.",
+    "Exactly three scoped files changed. Existing app images, original frozen runners/assertions and shared dependencies were not modified."
+  ],
+  "independentExecution": {
+    "unchangedBuilderComponentCases": 19,
+    "componentPass": 19,
+    "componentFail": 0,
+    "componentActualExitCode": 0,
+    "newVCLIControls": [
+      {
+        "case": "cli-positive",
+        "actualExitCode": 0,
+        "expectedExitCode": 0,
+        "fakeInspectCalls": 8,
+        "matched": true,
+        "privateFilesCreated": false
+      },
+      {
+        "case": "cli-docker-error",
+        "actualExitCode": 1,
+        "expectedExitCode": 1,
+        "fakeInspectCalls": 1,
+        "matched": true,
+        "privateFilesCreated": false
+      },
+      {
+        "case": "cli-malformed-response",
+        "actualExitCode": 1,
+        "expectedExitCode": 1,
+        "fakeInspectCalls": 1,
+        "matched": true,
+        "privateFilesCreated": false
+      },
+      {
+        "case": "cli-invalid-state",
+        "actualExitCode": 1,
+        "expectedExitCode": 1,
+        "fakeInspectCalls": 0,
+        "matched": true,
+        "privateFilesCreated": false
+      }
+    ],
+    "wrapperCommand": [
+      "python",
+      "/tmp/canvas-bug066-v-component-checks.py"
+    ],
+    "wrapperActualExitCode": 0,
+    "wrapperToolChunk": "e5b21f",
+    "commands": "commands-partial.json",
+    "results": "component-results.json",
+    "fixtureSourceDisclosure": "CLI controls reuse the author synthetic fixture factory in a separate support export; no independent fixture oracle is claimed. New oracles check actual CLI output/call count/error sanitization/pre-Docker rejection."
+  },
+  "builderEvidence": "builder-packet/manifest.json",
+  "remainingQualification": [
+    "Root may integrate the exact reviewed three source files with byte continuity.",
+    "Independent Q must observe original fresh-ID-only query expected failure and committed helper success on the same explicitly authorized fresh owned fixture before BUG-066 closure.",
+    "The genuine cf98 R01 stale-rejection/fresh-retry and full17/9/2 remain separate. A passing metadata check does not prove safe source edits."
+  ],
+  "restrictions": {
+    "repoEditedByReviewer": false,
+    "actualDockerCallsByReviewer": 0,
+    "activeFixtureOperations": 0,
+    "SQLorBrowserOperations": 0,
+    "mergesOrRemotePublication": false,
+    "agentsSpawned": false
+  },
+  "architectureProofsVerified": 0,
+  "sprintGatesPassed": 0,
+  "productReleaseGatesPassed": 0,
+  "BUG066ClosedByReview": false
+}

@@ -1,0 +1,62 @@
+{
+  "at": "2026-11-29T06:37:23.517373+00:00",
+  "runId": "arch02-abeaeb41dc",
+  "boundary": "Read-only postfailure field-presence diagnostic only; no helper retry, source change, SQL, browser or native test.",
+  "imageReference": "docker.io/library/postgres:18.7-bookworm@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763",
+  "imageId": "sha256:b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3",
+  "containerId": "436d2d0193d2d1d168c67de6e1a3293d23cf8718a873f7df225b06681f6f7d3a",
+  "ownershipAndImageBindingVerified": true,
+  "userFieldObservation": {
+    "image": {
+      "configUserPresent": false,
+      "configUserType": "absent",
+      "configUserValue": null
+    },
+    "container": {
+      "configUserPresent": true,
+      "configUserType": "str",
+      "configUserValue": ""
+    }
+  },
+  "commands": [
+    {
+      "label": "postgres-image-user-presence",
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "docker.io/library/postgres:18.7-bookworm@sha256:e7213419f07ddec4185ba84d357ab644cf19c52e7ef95ac59ff37cb6c8e1c763"
+      ],
+      "startedAt": "2026-11-29T06:37:23.483582+00:00",
+      "finishedAt": "2026-11-29T06:37:23.506235+00:00",
+      "exitCode": 0,
+      "rawStdoutSha256": "1b546f57d223dc2c1ba9db910f63e705a152b9cef8ffe34e3034ba62d646a1db",
+      "rawStdoutBytes": 2671,
+      "rawStderrBytes": 0,
+      "retention": "Raw Docker metadata held in memory only; no full environment or private host Source paths persisted. Sanitized field-presence observation below."
+    },
+    {
+      "label": "postgres-container-user-presence",
+      "command": [
+        "docker",
+        "container",
+        "inspect",
+        "436d2d0193d2d1d168c67de6e1a3293d23cf8718a873f7df225b06681f6f7d3a"
+      ],
+      "startedAt": "2026-11-29T06:37:23.506274+00:00",
+      "finishedAt": "2026-11-29T06:37:23.517308+00:00",
+      "exitCode": 0,
+      "rawStdoutSha256": "118dab6d90471a8d6fe2a86159844101fadc07cfa51d47299452971d74f4480a",
+      "rawStdoutBytes": 9382,
+      "rawStderrBytes": 0,
+      "retention": "Raw Docker metadata held in memory only; no full environment or private host Source paths persisted. Sanitized field-presence observation below."
+    }
+  ],
+  "excluded": [
+    "raw Docker metadata",
+    "full environment",
+    "host mount Source paths",
+    "private configuration contents"
+  ],
+  "R01Started": false
+}

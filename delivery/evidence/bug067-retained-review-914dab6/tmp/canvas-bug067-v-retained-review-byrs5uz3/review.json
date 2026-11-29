@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "retained_verifier_failure_classification",
+  "actor": "V",
+  "reviewer": "/root/exec_independent_review",
+  "createdAt": "2026-11-29T06:40:42.679923+00:00",
+  "commit": "914dab6fa693aa305cd26a3d4eaa5ee9fe1be10c",
+  "applicationCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "sourceDirty": false,
+  "decision": "confirmed_verifier_failure_R01_not_run",
+  "result": "passed",
+  "exitCode": 0,
+  "signal": null,
+  "truncated": false,
+  "checks": [
+    "retained_consistency:BUG-067",
+    "classification:R01-not-run"
+  ],
+  "boundary": "Read-only retained consistency inspection; passing review command is not a passing helper/runtime result.",
+  "actualProducerResults": {
+    "helperUnitCases": 19,
+    "helperUnitPass": 19,
+    "helperUnitExitCode": 0,
+    "actualHelperExitCode": 1,
+    "actualHelperError": "postgres: missing_image_user",
+    "originalBUG066ReplayStarted": false,
+    "R01Started": false,
+    "R01ExitCode": null,
+    "SQLCommands": 0,
+    "browserContexts": 0
+  },
+  "causalFinding": {
+    "bug": "BUG-067",
+    "severity": "S3",
+    "owner": "F",
+    "scope": "Committed metadata verifier, not application source",
+    "observed": "Pinned PG image Config.User is absent; its exact owned container explicitly configures empty-string User. Helper914 requires image User to be a string and rejects the actual valid metadata shape.",
+    "evidenceInterpretation": "Diagnostic null value is an absence sentinel, not an observed raw null User field. Q curated ownership assertion is consistent with rootReady run/container/image identities; V did not independently replay Docker.",
+    "repairBoundary": "Only pinned PG omitted-image-user may normalize to documented empty/default configuration; preserve container match and reject null/malformed/nondefault overrides. Application image user checks stay strict. Configured user is distinct from actual process UID."
+  },
+  "preservation": {
+    "QSealedFileCountIncludingManifest": 12,
+    "allQFileHashesAndOriginalReferencesVerified": true,
+    "QExplicitlyReleasedToRoot": true,
+    "rawDockerEnvironmentOrPrivateConfigRetained": false
+  },
+  "VOperations": {
+    "daemon": 0,
+    "fixture": 0,
+    "SQL": 0,
+    "browser": 0,
+    "newTestExecution": 0,
+    "repositoryEdits": 0
+  },
+  "remaining": "No actual BUG066 old-query/new-helper qualification, no repaired BUG061 outcome, no full writer matrix. Wait exact reviewed successor and renewed root/Q handoff.",
+  "architectureProofsVerified": 0,
+  "sprintGatesPassed": 0,
+  "productReleaseGatesPassed": 0
+}

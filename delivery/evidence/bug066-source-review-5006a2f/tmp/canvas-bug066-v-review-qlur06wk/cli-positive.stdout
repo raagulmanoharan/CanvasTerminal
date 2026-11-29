@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "proof": "ARCH-02",
+  "boundary": "Read-only fixture metadata only; no SQL, browser, test or application behavior is exercised.",
+  "runId": "arch02-0123456789",
+  "variant": "none",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "contextSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "images": {
+    "postgres": {
+      "id": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "user": "",
+      "exposedPorts": [
+        "5432/tcp"
+      ]
+    },
+    "source": {
+      "id": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "user": "node",
+      "exposedPorts": [
+        "8080/tcp"
+      ]
+    },
+    "gateway": {
+      "id": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "user": "node",
+      "exposedPorts": [
+        "4312/tcp"
+      ]
+    },
+    "theia": {
+      "id": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "user": "node",
+      "exposedPorts": [
+        "3000/tcp",
+        "3001/tcp"
+      ]
+    }
+  },
+  "containers": {
+    "postgres": {
+      "Id": "1111111111111111111111111111111111111111111111111111111111111111",
+      "Name": "/arch02-0123456789-postgres",
+      "Image": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "Running": true,
+      "Labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.run": "arch02-0123456789",
+        "org.canvas-ide.proof.role": "postgres"
+      },
+      "User": "",
+      "Mounts": [
+        {
+          "Type": "volume",
+          "Name": "arch02-0123456789-postgres",
+          "Destination": "/var/lib/postgresql",
+          "RW": true
+        },
+        {
+          "Type": "bind",
+          "Name": null,
+          "Destination": "/run/canvas/postgres-password",
+          "RW": false
+        }
+      ],
+      "Ports": {
+        "5432/tcp": null
+      },
+      "Networks": {
+        "arch02-0123456789-internal": {
+          "NetworkID": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      },
+      "SelectedFlags": {
+        "POSTGRES_PASSWORD_FILE": "/run/canvas/postgres-password",
+        "POSTGRES_DB": "canvas_source",
+        "POSTGRES_USER": "canvas_admin"
+      }
+    },
+    "source": {
+      "Id": "2222222222222222222222222222222222222222222222222222222222222222",
+      "Name": "/arch02-0123456789-source",
+      "Image": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "Running": true,
+      "Labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.run": "arch02-0123456789",
+        "org.canvas-ide.proof.role": "source",
+        "org.canvas-ide.source-revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "org.canvas-ide.source-context-sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "org.canvas-ide.source-uncommitted": "false"
+      },
+      "User": "node",
+      "Mounts": [
+        {
+          "Type": "volume",
+          "Name": "arch02-0123456789-cas",
+          "Destination": "/var/lib/canvas/cas",
+          "RW": true
+        },
+        {
+          "Type": "volume",
+          "Name": "arch02-0123456789-projection",
+          "Destination": "/workspace/repo",
+          "RW": true
+        },
+        {
+          "Type": "bind",
+          "Name": null,
+          "Destination": "/run/canvas/source.json",
+          "RW": false
+        }
+      ],
+      "Ports": {
+        "8080/tcp": null
+      },
+      "Networks": {
+        "arch02-0123456789-internal": {
+          "NetworkID": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      },
+      "SelectedFlags": {
+        "SOURCE_CONFIG_FILE": "/run/canvas/source.json"
+      }
+    },
+    "gateway": {
+      "Id": "3333333333333333333333333333333333333333333333333333333333333333",
+      "Name": "/arch02-0123456789-gateway",
+      "Image": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "Running": true,
+      "Labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.run": "arch02-0123456789",
+        "org.canvas-ide.proof.role": "gateway",
+        "org.canvas-ide.source-revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "org.canvas-ide.source-context-sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "org.canvas-ide.source-uncommitted": "false"
+      },
+      "User": "node",
+      "Mounts": [
+        {
+          "Type": "bind",
+          "Name": null,
+          "Destination": "/run/canvas/gateway.json",
+          "RW": false
+        }
+      ],
+      "Ports": {
+        "4312/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "4342"
+          }
+        ]
+      },
+      "Networks": {
+        "arch02-0123456789-internal": {
+          "NetworkID": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "arch02-0123456789-edge": {
+          "NetworkID": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "SelectedFlags": {
+        "GATEWAY_CONFIG_FILE": "/run/canvas/gateway.json"
+      }
+    },
+    "theia": {
+      "Id": "4444444444444444444444444444444444444444444444444444444444444444",
+      "Name": "/arch02-0123456789-theia",
+      "Image": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "Running": true,
+      "Labels": {
+        "org.canvas-ide.proof": "ARCH-02",
+        "org.canvas-ide.proof.run": "arch02-0123456789",
+        "org.canvas-ide.proof.role": "theia",
+        "org.canvas-ide.source-revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "org.canvas-ide.source-context-sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "org.canvas-ide.source-uncommitted": "false"
+      },
+      "User": "node",
+      "Mounts": [
+        {
+          "Type": "volume",
+          "Name": "arch02-0123456789-projection",
+          "Destination": "/workspace/repo",
+          "RW": false
+        }
+      ],
+      "Ports": {
+        "3000/tcp": null,
+        "3001/tcp": null
+      },
+      "Networks": {
+        "arch02-0123456789-internal": {
+          "NetworkID": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      },
+      "SelectedFlags": {
+        "CANVAS_COLLABORATIVE_SOURCE": "1",
+        "CANVAS_SOURCE_PROOF_INSTRUMENTATION": "1",
+        "CANVAS_SOURCE_PROOF_VARIANT": "none"
+      }
+    }
+  }
+}

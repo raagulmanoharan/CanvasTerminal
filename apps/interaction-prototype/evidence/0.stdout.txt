@@ -1,0 +1,30 @@
+
+> canvas-ide@0.1.0 test:prototype
+> npm --prefix apps/interaction-prototype test
+
+
+> @canvas/interaction-prototype@0.1.0 test
+> node --test --test-isolation=none test/*.test.mjs
+
+✔ local development server exposes only the static prototype allowlist (1.314139ms)
+✔ connecting, producer completion and publication never launch a recipient (1.979976ms)
+✔ Accept input & Run creates exactly one attempt and duplicate clicks do not launch twice (1.267528ms)
+✔ producer reruns and explicit draft updates preserve prior attempt context (0.578185ms)
+✔ file-context updates are selected explicitly and never mutate a running input manifest (0.315017ms)
+✔ cycle rejection preserves the original graph and all attempt counts (0.394857ms)
+✔ a placed file card creates a persistent pinned context edge without executing (0.643704ms)
+✔ new cards have distinct workspace and preview identities and views do not execute (0.332984ms)
+✔ fixture control transfer is explicit and stale controller actions reject (0.592196ms)
+✔ simulated approvals retain initiator/room-owner control and do not start another card (0.570874ms)
+✔ unknown outcome is retained and inspection never relaunches the simulated attempt (0.418484ms)
+✔ removing a canvas view preserves its active attempt and local demo history (0.299153ms)
+✔ stale demo review is rejected without recording a source or review success (0.546407ms)
+✔ browser-local restoration preserves attempts and rejects corrupt nested records (0.928846ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.179953

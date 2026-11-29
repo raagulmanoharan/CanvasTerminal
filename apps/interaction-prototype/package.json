@@ -1,0 +1,18 @@
+{
+  "name": "@canvas/interaction-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test --test-isolation=none test/*.test.mjs",
+    "dev": "node ../../scripts/serve-interaction-prototype.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "13.0.3",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

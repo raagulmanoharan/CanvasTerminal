@@ -6,7 +6,7 @@ The north star is **FigJam for code: a seamless human–human and human–agent 
 
 The first milestone is an evidence-backed architecture foundation. Production feature work remains gated until the source, execution, and isolation proofs pass.
 
-**IDE build paused at the S0 value review.** Collaboration value, UX versus Cursor or VS Code, and useful multiplayer work remain unproven. Read the [checkpoint decision and evidence](docs/sprint-reviews/S0-architecture-checkpoint.md). Further implementation and next-sprint builds await the recorded resumption basis.
+**Scoped S0 execution has resumed.** The user authorized the nonexecuting interaction prototype and editing-safety verification in the revised plan. Read the [resumption scope](docs/sprint-reviews/S0-execution-resumption.md) and historical [stop decision](docs/sprint-reviews/S0-architecture-checkpoint.md). Production feature sprints and G0 remain gated; comparative UX and useful human multiplayer outcomes are still unproven.
 
 Track modules, bugs and review decisions in the [live owner-private kanban](https://canvas-terminal-progress-raagul.raagulmanoharan.chatgpt.site).
 

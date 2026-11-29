@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 100,
+  "revision": 101,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-29T05:45:16.139845+00:00",
+    "updatedAt": "2026-11-29T06:20:24.313017+00:00",
     "releaseState": "not_ready",
-    "summary": "North-star plan clarified: FigJam-like human/human-agent collaboration, two people with two agents, Terminal/Preview/Changes cards and explicit Run on each card. All 11 modules and 54 cards retained; eight foundation/routing/delivery-tooling cards accepted. Sprint journeys/validation are planned, not observed. S0 value STOP and unaccepted writer repair remain; live E2B/Claude/Codex acceptance stays deferred.",
+    "summary": "S0 scoped execution resumed by user: W is building the nonexecuting FigJam-for-code interaction prototype; F is repairing verifier metadata handling before independent native editing-safety tests. Eight of54 foundation/routing/delivery-tooling cards accepted; no product/sprint gate passed. Human UX evidence and live E2B/Claude/Codex acceptance remain unresolved/deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -18,7 +18,7 @@
     "northStar": "A true human\u2013human and human\u2013agent collaboration surface, as approachable as FigJam for code.",
     "plan": {
       "document": "docs/north-star-delivery-plan.md",
-      "state": "planned_not_implemented",
+      "state": "executing_s0_preparation",
       "flagship": "two_humans_two_agents",
       "chaining": "manual_per_card",
       "cardViews": [
@@ -27,7 +27,7 @@
         "Changes"
       ],
       "scope": "Existing 54 cards and 11 modules retained; no automatic graph scheduler.",
-      "execution": "S0valueSTOP retained; no feature implementation or native run resumed by this planning checkpoint."
+      "execution": "User authorized scoped S0 interaction preparation and editing-safety verification; G0 and dependent production sprints remain unpassed."
     }
   },
   "columns": [
@@ -806,12 +806,7 @@
         "package.json",
         "packages/contracts/package.json"
       ],
-      "blocked": {
-        "reason": "S0 value review STOP: all three product-value answers are unproven; comparative human workflow/UX evidence is missing. Native R01 also never ran after verifier preflight BUG066.",
-        "owner": "L",
-        "nextAction": "Pause further implementation and native test runs. Preserve candidatef986 and original unsafe BUG061; resume only with revised user steering or convincing reviewed value evidence, then independently repair/retest the preflight and complete genuine R01 plus17/9/2.",
-        "since": "2026-11-28T04:28:05.447675+00:00"
-      },
+      "blocked": null,
       "review": {
         "actor": "V",
         "decision": "approved",
@@ -820,7 +815,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Pause further implementation and native test runs. Preserve candidatef986 and original unsafe BUG061; resume only with revised user steering or convincing reviewed value evidence, then independently repair/retest the preflight and complete genuine R01 plus17/9/2.",
+      "nextAction": "Repair and independently verify BUG-066, then run one unchanged R01 stale-rename rejection/fresh retry on a fresh frozen f986 fixture. Preserve unexpected failures. Complete writer qualification only after the preceding evidence is reviewed; no dependent production work.",
       "contributors": [
         "F",
         "I"
@@ -2419,9 +2414,9 @@
       ],
       "decision": null,
       "blocked": {
-        "reason": "S0 architecture-checkpoint value STOP: collaboration usefulness, UX versus Cursor/VSCode and useful multiplayer work are unproven. Live E2B/Claude/Codex acceptance also remains deferred by the user.",
+        "reason": "G0 is unpassed: remaining real architecture proofs, deferred live boundaries and product-value evidence are unresolved. The user authorized only the recorded S0 preparation/safety scope.",
         "owner": "L",
-        "nextAction": "Preserve the review and prepare only a concrete comparative handoff walkthrough/revised scope. Do not resume IDE implementation or native proof runs until the recorded resumption basis is met; retain live-provider blocks.",
+        "nextAction": "Complete the authorized S0 prototype and safety-proof packets with independent evidence; preserve historical value STOP and live-provider deferral. Reassess all three questions before broader advancement.",
         "since": "2026-11-28T04:28:05.447675+00:00"
       },
       "valueReview": {
@@ -2468,7 +2463,39 @@
           "Walk one real collaboration handoff with the intended user and a collaborator against their actual Cursor/VSCode workflow and the proposed narrow flow; preserve confusion, assistance and switching costs.",
           "Technical proof and deferred live-provider boundaries retain their original acceptance requirements. No working-product UX or human adoption inference from a storyboard or scripted actors."
         ]
-      }
+      },
+      "resumption": {
+        "decision": "authorized_scoped_execution",
+        "actor": "L",
+        "instruction": "User: Execute the plan",
+        "recordedAt": "2026-11-29T06:20:24.313017+00:00",
+        "basis": "Explicit user execution instruction after the reviewed north-star plan; historical value STOP remains recorded.",
+        "scope": [
+          "S0-UX-01 nonexecuting interaction prototype",
+          "BUG-066 read-only verifier repair and independent regression",
+          "ARCH-02 frozen-candidate native safety regression and applicable writer qualification"
+        ],
+        "excluded": [
+          "Passing G0 without all required real proofs and convincing value review",
+          "Starting dependent production feature sprints",
+          "Live E2B/Anthropic/OpenAI acceptance or requesting their credentials"
+        ],
+        "document": "docs/sprint-reviews/S0-execution-resumption.md"
+      },
+      "preparationPackets": [
+        {
+          "id": "S0-UX-01",
+          "title": "FigJam-for-code interaction prototype",
+          "moduleId": "rooms",
+          "owner": "W",
+          "reviewer": "V",
+          "verifier": "Q",
+          "status": "building",
+          "scope": "Fixture-only React Flow Terminal/Preview/Changes cards, two simulated roles and manual per-card context/output handoffs. No execution or real multiplayer backend.",
+          "productionCardsAdvanced": [],
+          "successDefinition": "Independent source/UI behavior checks; visible simulation limits; a reviewable surface for later human comprehension testing. No product/value acceptance."
+        }
+      ]
     },
     {
       "id": "G1",
@@ -4955,7 +4982,7 @@
     {
       "id": "BUG-066",
       "title": "Runtime preflight assumes named Docker volumes on bind mounts",
-      "owner": "Q",
+      "owner": "F",
       "severity": "S3",
       "status": "open",
       "affectedCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
@@ -19879,6 +19906,19 @@
       "actor": "L",
       "action": "north_star_plan_refined",
       "reason": "Record explicit user direction and choices: shared FigJam-for-code surface; two humans/two agents; manual Run each card. Preserve54cards,11modules,allstatuses/prerequisites andcurrentS0STOP. Add user-visible sprint goals/planned validation and embedded-preview/manual-handoff acceptance detail. S9 uses four actual observation weeks."
+    },
+    {
+      "at": "2026-11-29T06:20:24.313017+00:00",
+      "actor": "L",
+      "action": "scoped_s0_execution_resumed",
+      "cardId": "G0",
+      "reason": "User explicitly Execute the plan. Record S0-UX-01 fixture prototype, assign BUG066 repair to F with Q independent verification, and unblock ARCH02 repair/proof work only. Historical value STOP, all G0 prerequisites, 54-card scope,8Done and live deferral retained.",
+      "priorARCH02Blocker": {
+        "reason": "S0 value review STOP: all three product-value answers are unproven; comparative human workflow/UX evidence is missing. Native R01 also never ran after verifier preflight BUG066.",
+        "owner": "L",
+        "nextAction": "Pause further implementation and native test runs. Preserve candidatef986 and original unsafe BUG061; resume only with revised user steering or convincing reviewed value evidence, then independently repair/retest the preflight and complete genuine R01 plus17/9/2.",
+        "since": "2026-11-28T04:28:05.447675+00:00"
+      }
     }
   ]
 }

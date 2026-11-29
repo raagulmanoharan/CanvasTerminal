@@ -17,7 +17,10 @@
     "build:delivery-site": "node scripts/build-delivery-site.mjs",
     "progress:generate": "node scripts/progress.mjs",
     "check": "npm run board:validate && npm run eval:catalog && npm run typecheck:contracts && npm test && npm run build",
-    "typecheck:contracts": "tsc -p packages/contracts/tsconfig.json"
+    "typecheck:contracts": "tsc -p packages/contracts/tsconfig.json",
+    "prototype:dev": "node scripts/serve-interaction-prototype.mjs",
+    "prototype:build": "node scripts/build-interaction-prototype.mjs",
+    "test:prototype": "npm --prefix apps/interaction-prototype test"
   },
   "devDependencies": {
     "playwright": "1.62.1",

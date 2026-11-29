@@ -18,6 +18,16 @@ PostgreSQL image reference. It checks role/run/name/ID/provenance, image user,
 exact mounts and access, networks, published ports and selected fixture flags.
 Only the gateway's `4312/tcp` may bind to the exact state port on `127.0.0.1`.
 
+BUG-067 exposed a distinct metadata shape: the exact pinned PostgreSQL image
+omits `Config.User`, while the created container explicitly reports `""`. Only
+for that pinned PostgreSQL role, an absent image field is normalized to Docker's
+empty configured-user default and reported as `userDefaulted: true`. Explicit
+empty image metadata is retained without that marker. Null, malformed and
+nondefault PostgreSQL configurations/overrides are rejected; application images
+still require explicit string user metadata. These are **configured Docker User**
+checks, not observations of effective process UID: the PostgreSQL entrypoint may
+change process identity, and this helper executes no UID query.
+
 The caller's expected variant is independently checked against the state. It
 defaults to `none`, with the canonical Theia mount read-only. A deliberate
 `writable-mount` negative fixture requires explicit `--variant writable-mount`;

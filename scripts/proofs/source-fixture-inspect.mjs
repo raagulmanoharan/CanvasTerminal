@@ -93,10 +93,16 @@ function inspectImage(raw, role, expected) {
     provenance(raw.Config?.Labels, role, expected);
   }
   const config = requireObject(raw.Config, 'missing_image_config', role);
-  requireValue(typeof config.User === 'string', 'missing_image_user', role);
+  // The exact pinned PostgreSQL image omits User: Docker/OCI interprets that
+  // configuration as the empty default, which its created container exposes.
+  // This is not an observation of the entrypoint's effective process UID.
+  const userDefaulted = role === 'postgres' && expected.imageReferences.postgres === POSTGRES_IMAGE && !Object.hasOwn(config, 'User');
+  const user = userDefaulted ? '' : config.User;
+  if (role === 'postgres') requireValue(user === '' && (userDefaulted || typeof config.User === 'string'), 'invalid_postgres_image_user', role);
+  else requireValue(typeof config.User === 'string', 'missing_image_user', role);
   const ports = config.ExposedPorts === undefined ? {} : requireObject(config.ExposedPorts, 'invalid_image_ports', role);
   requireValue(Object.keys(ports).every(port => /^\d{1,5}\/(tcp|udp|sctp)$/.test(port) && Number(port.split('/')[0]) > 0 && Number(port.split('/')[0]) <= 65535), 'invalid_image_port_key', role);
-  return { id: raw.Id, user: config.User, exposedPorts: Object.keys(ports).sort() };
+  return { id: raw.Id, user, ...(userDefaulted ? { userDefaulted: true } : {}), exposedPorts: Object.keys(ports).sort() };
 }
 
 function requiredMounts(state, role) {

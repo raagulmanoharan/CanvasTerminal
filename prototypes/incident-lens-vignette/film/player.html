@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Incident Lens — scripted concept film</title>
+  <link rel="stylesheet" href="./player.css">
+  <script src="./player.js" defer></script>
+</head>
+<body>
+  <main class="player-shell">
+    <header class="player-heading"><div><p class="eyebrow">CanvasTerminal / interaction exploration</p><h1>Incident Lens</h1></div><span class="concept-label">Scripted concept · 150 seconds</span></header>
+    <div id="film-viewport" class="film-viewport"><iframe id="film-frame" src="./index.html" title="Incident Lens scripted collaboration film" width="1920" height="1080" scrolling="no" tabindex="-1"></iframe></div>
+    <section class="player-controls" aria-label="Film playback controls">
+      <div class="transport"><button id="play-toggle" class="primary" disabled aria-label="Play film">▶ Play</button><button id="replay" disabled>↺ Replay</button><label class="scrub-label"><span class="visually-hidden">Seek film in seconds</span><input id="scrub" type="range" min="0" max="150" step="0.1" value="0" disabled></label><output id="clock" for="scrub">0:00 / 2:30</output></div>
+      <div id="chapters" class="chapters" role="group" aria-label="Jump to a chapter"></div>
+      <p id="player-status" class="player-status" role="status">Preparing the local composition…</p>
+    </section>
+    <footer class="concept-note"><strong>Scripted concept.</strong> People, agent activity, commands, previews and results are authored. This film explores a proposed collaboration flow. The real product remains paused.</footer>
+  </main>
+</body>
+</html>

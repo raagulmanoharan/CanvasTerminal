@@ -31,3 +31,14 @@
 .check-result{font-size:22px;line-height:1.35;gap:9px}
 .expanded-preview .app-preview{padding:30px 50px;gap:20px}
 .expanded-preview .timeline-bars i{transform:scaleY(1.7);transform-origin:bottom}
+
+/* Initial states are authored in CSS, including the exact paused first frame. */
+#brief-card,#brief-corrected,#sample-card,#api-card,#ui-card,#checks-card{opacity:0}
+.world{transform:translate(40px,65px) scale(.64)}
+.summary-overlay{top:270px;min-height:500px}
+.summary-overlay .button-row{margin-top:auto}
+.focus-body{position:relative;flex:1}
+.focus-state{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column}
+.focus-state.initial{opacity:1}
+/* Fixed popover action rows make the scripted clicks visibly hit their controls. */
+.summary-overlay{height:520px;min-height:520px}

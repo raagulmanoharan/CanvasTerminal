@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CanvasTerminal</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" aria-label="Workspace menu">
+    <div class="brand"><span class="logo" aria-hidden="true">⌘</span><strong>CanvasTerminal</strong></div>
+    <button id="overview" class="overview" aria-current="page"><i class="grid-icon" aria-hidden="true"></i> Canvas overview</button>
+    <div class="workspace-heading"><h2>Workspaces</h2><button class="icon add" data-create aria-label="New workspace">+</button></div>
+    <nav id="workspace-list" aria-label="Workspaces"></nav>
+    <p class="sidebar-empty" id="sidebar-empty">No workspaces yet</p>
+  </aside>
+  <main class="main">
+    <header class="bar">
+      <div class="crumb"><i class="grid-icon" aria-hidden="true"></i><button id="breadcrumb">Canvas</button><span id="active-name" hidden></span></div>
+      <button data-create class="new"><span aria-hidden="true">+</span> New workspace</button>
+    </header>
+    <div id="canvas" class="canvas" tabindex="0" aria-label="Infinite workspace canvas">
+      <div id="world"></div>
+      <section class="empty" id="empty">
+        <div class="empty-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <h1>Start with a workspace</h1>
+        <p>Give a conversation and its preview a place on the canvas.</p>
+        <button data-create class="empty-button"><span aria-hidden="true">+</span> Create workspace</button>
+      </section>
+      <section id="detail" class="detail" aria-label="Workspace detail" hidden>
+        <section class="conversation">
+          <h2>Conversation</h2>
+          <div class="messages" id="messages" aria-live="polite"><p>No messages yet</p></div>
+          <form id="message-form"><label class="sr-only" for="message">Message</label><textarea id="message" rows="2" placeholder="Write a message…"></textarea><button class="icon send" aria-label="Send message">↑</button></form>
+        </section>
+        <section class="preview"><h2>Preview</h2><div class="preview-empty"><span aria-hidden="true">▱</span><p>No preview connected</p></div></section>
+      </section>
+    </div>
+    <footer class="bar footer">
+      <span id="hint">Drag to pan <span>·</span> Scroll to zoom</span>
+      <div class="zoom" aria-label="Canvas controls"><button class="icon" id="minus" aria-label="Zoom out">−</button><output id="zoom">100%</output><button class="icon" id="plus" aria-label="Zoom in">+</button><button class="icon fit" id="fit" aria-label="Fit all workspaces" title="Fit all workspaces">⌗</button></div>
+    </footer>
+  </main>
+</div>
+<dialog id="create-dialog">
+  <form id="create-form">
+    <h2>New workspace</h2>
+    <label for="workspace-name">Workspace name</label>
+    <input id="workspace-name" maxlength="64" required autocomplete="off" placeholder="e.g. Usage billing">
+    <div class="dialog-actions"><button type="button" id="cancel">Cancel</button><button class="new" type="submit">Create workspace</button></div>
+  </form>
+</dialog>
+</body>
+</html>

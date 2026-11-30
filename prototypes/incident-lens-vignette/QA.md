@@ -1,5 +1,7 @@
 # Incident Lens film delivery
 
+Concept review update: the user found this story hard to follow and asked for clearer participation, viewpoint, access, handoffs and permission requests. See [the revision notes](CONCEPT-REVISION.md). The technical checks below establish artifact integrity, not successful communication.
+
 [Watch the film](https://canvas-terminal-film-raagul.raagulmanoharan.chatgpt.site). The player has Play/Pause, Replay, a scrubber and eight chapter stops. The site also retains `incident-lens.mp4` and the self-contained `incident-lens.html` download.
 
 The 150-second silent H.264 export is 1920×1080 at 30fps: 4,500 frames, 9,990,161 bytes. SHA-256: `20558943db61ed21ba568fc51feaeece0a7f81d49a381f28eec55d7358d85c58`.

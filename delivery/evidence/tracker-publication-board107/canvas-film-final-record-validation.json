@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "board:validate"
+      ],
+      "exitCode": 0,
+      "stdout": "\n> canvas-ide@0.1.0 board:validate\n> node scripts/board.mjs validate\n\nBoard valid: 54 cards, 10 gates. Evidence digests verified. This is delivery-policy validation, not product acceptance.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "delivery/board.json",
+        "prototypes/incident-lens-vignette/SCENARIO.md",
+        "prototypes/incident-lens-vignette/storyboard.json"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "/dev/null",
+        "prototypes/incident-lens-vignette/QA.md"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scope": "Board/document validation only; no product build or test. git diff --no-index check exit1 with empty streams denotes differing new file, not whitespace findings."
+}

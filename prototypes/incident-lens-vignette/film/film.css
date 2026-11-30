@@ -42,3 +42,17 @@
 .focus-state.initial{opacity:1}
 /* Fixed popover action rows make the scripted clicks visibly hit their controls. */
 .summary-overlay{height:520px;min-height:520px}
+
+/* Bounded 243 review repairs. A zero-size camera origin avoids treating the infinite
+   board itself as a clipped panel; individual panning cards carry overflow notes.
+   Focus dialogs are siblings of those cards and retain their overflow audit. */
+.world{width:0;height:0}
+.world-heading{width:650px}
+.edge-label{width:max-content;white-space:nowrap}
+.output{padding:18px 26px;gap:12px}
+.output>*{flex-shrink:0}
+.output-foot{font-size:23px;line-height:1.3;flex-shrink:0}
+/* The dock sits above the cards; cursor nameplates park in a separate blank strip. */
+.canvas-nav{top:15px;bottom:auto}
+.screen-pointer{z-index:40}
+#activity-shared{color:#14745E}

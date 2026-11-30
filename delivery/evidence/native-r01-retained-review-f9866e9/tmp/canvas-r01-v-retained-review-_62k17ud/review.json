@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_retained_helper_regression_and_R01_prerequisite_review",
+  "actor": "V",
+  "reviewer": "/root/exec_independent_review",
+  "createdAt": "2026-11-29T07:09:55.610753+00:00",
+  "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "helperCommit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+  "runId": "arch02-abeaeb41dc",
+  "runnerSha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914",
+  "sourceDirty": false,
+  "decision": "exact_helper_regressions_confirmed_R01_prerequisite_only",
+  "result": "passed",
+  "exitCode": 0,
+  "signal": null,
+  "truncated": false,
+  "checks": [
+    "regression:BUG-066-exact-helper16e",
+    "regression:BUG-067-exact-helper16e",
+    "native:R01-bounded-prerequisite"
+  ],
+  "blockingFindings": [],
+  "evidenceIntegrity": {
+    "QPayloadFilesVerified": 76,
+    "QManifestVerified": true,
+    "originalReferenceFilesVerified": 68,
+    "retainedConsistencyComparisons": 225,
+    "fullOriginalQSeal": "/tmp/canvas-arch02-f9866e9-r01-native-run1-q-seal"
+  },
+  "helperRegressionOpinion": {
+    "BUG066": "Supports root closure of metadata-verifier BUG-066 at exact helper16e only. New strict helper actual0 with nullable bind Names; unchanged old template481bed03 actual1 on same owned PG Mount.Name. Named-volume/identity/read-only/variant rules remain enforced by reviewed source and independent negative controls.",
+    "BUG067": "Supports root closure of metadata-verifier BUG-067 at exact helper16e only. Same pinned image/container that made helper914 fail missing_image_user now passes with configured empty/default userDefaulted:true. This does not inspect effective process UID.",
+    "actualHelperExitCode": 0,
+    "originalTemplateExpectedFailureExitCode": 1,
+    "nativeBehaviorInferredFromMetadata": false
+  },
+  "R01Opinion": {
+    "approval": "Bounded R01 diagnostic prerequisite satisfied for frozen nativeappf986 with unchanged cf98 runner. Root may plan a separately handed-off fresh17/9/2 qualification; this review grants no active fixture/test authority.",
+    "actualRuns": 1,
+    "actualExitCode": 0,
+    "passedChecks": [
+      "R01-00",
+      "R01-01",
+      "R01-02"
+    ],
+    "positiveControlHead": 3,
+    "peerAndRejectedHead": 4,
+    "peerRejectedAuthorityConsistencyMountedBytesEqual": true,
+    "staleCode": "stale_source",
+    "staleRenameReceipt": null,
+    "freshRetryHead": 5,
+    "nativeAndPluginCanonicalTextMatchBothPrincipals": true,
+    "fullMatrixQualified": false,
+    "BUG061ClosureGranted": false
+  },
+  "screenshotsReviewed": [
+    {
+      "path": "native/r01-positive-rename-input.png",
+      "observation": "Retained native TypeScript rename input widget visible before application. It does not capture a stale-warning toast after rejection."
+    },
+    {
+      "path": "native/r01-race-rename-input.png",
+      "observation": "Retained native TypeScript rename input widget visible before application. It does not capture a stale-warning toast after rejection."
+    },
+    {
+      "path": "native/r01-recovery-rename-input.png",
+      "observation": "Retained native TypeScript rename input widget visible before application. It does not capture a stale-warning toast after rejection."
+    }
+  ],
+  "limits": [
+    "visibleNotifications is empty. No rendered stale-warning toast or human comprehension is established.",
+    "Two scripted browser principals are technical evidence, not human participants or adoption.",
+    "Actual provider registration handle/ID is not exposed by this gate.",
+    "No normal17/mutant9/external-scratch2 matrix, ARCH-02, production, sprint value or live-provider acceptance passes.",
+    "Prior helper914 failure and previous native failures remain immutable historical evidence.",
+    "V used no Docker, SQL, live browser, fixture, network, source mutation or test execution."
+  ],
+  "VOperations": {
+    "Docker": 0,
+    "SQL": 0,
+    "browser": 0,
+    "fixture": 0,
+    "network": 0,
+    "repositoryEdits": 0,
+    "nativeOrComponentTestExecution": 0
+  },
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "sprintGatesPassed": []
+}

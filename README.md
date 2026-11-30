@@ -6,7 +6,9 @@ The north star is **FigJam for code: a seamless human–human and human–agent 
 
 The first milestone is an evidence-backed architecture foundation. Production feature work remains gated until the source, execution, and isolation proofs pass.
 
-**Scoped S0 execution has resumed.** The user authorized the nonexecuting interaction prototype and editing-safety verification in the revised plan. Read the [resumption scope](docs/sprint-reviews/S0-execution-resumption.md) and historical [stop decision](docs/sprint-reviews/S0-architecture-checkpoint.md). Production feature sprints and G0 remain gated; comparative UX and useful human multiplayer outcomes are still unproven.
+**Real product work is on hold at the user’s request.** The active task is a separate scripted interaction-design vignette; it cannot qualify the real product. The [Incident Lens scenario](prototypes/incident-lens-vignette/SCENARIO.md) plans a 150-second room session with two humans and two agents; the [timed storyboard](prototypes/incident-lens-vignette/storyboard.json) contains eight chapters. The scoped S0 work below is preserved and paused.
+
+**Prior scoped S0 execution.** The user authorized the nonexecuting interaction prototype and editing-safety verification in the revised plan. Read the [resumption scope](docs/sprint-reviews/S0-execution-resumption.md) and historical [stop decision](docs/sprint-reviews/S0-architecture-checkpoint.md). Production feature sprints and G0 remain gated; comparative UX and useful human multiplayer outcomes are still unproven.
 
 Track modules, bugs and review decisions in the [live owner-private kanban](https://canvas-terminal-progress-raagul.raagulmanoharan.chatgpt.site).
 

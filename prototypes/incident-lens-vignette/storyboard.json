@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "status": "scenario_planned_not_implemented",
+  "title": "Incident Lens",
+  "kind": "diegetic_scripted_interaction_vignette",
+  "durationSeconds": 150,
+  "frame": {
+    "width": 1920,
+    "height": 1080
+  },
+  "realProductState": "paused_by_user",
+  "people": [
+    "Maya",
+    "Leo"
+  ],
+  "agents": [
+    "Claude",
+    "Codex"
+  ],
+  "fixtures": {
+    "failureEvents": 286,
+    "uniqueCustomers": 73
+  },
+  "chapters": [
+    {
+      "id": "room",
+      "start": 0,
+      "end": 12,
+      "duration": 12,
+      "focus": "Shared room and context",
+      "actions": [
+        "Maya pins brief",
+        "Leo drops sample events"
+      ],
+      "requiredState": "Brief and data visible; both humans present."
+    },
+    {
+      "id": "parallel-work",
+      "start": 12,
+      "end": 30,
+      "duration": 18,
+      "focus": "Two humans start two agents",
+      "actions": [
+        "Leo Run API v1",
+        "Maya Run UI scaffold"
+      ],
+      "requiredState": "Each Run is deliberate; independent controllers."
+    },
+    {
+      "id": "first-handoff",
+      "start": 30,
+      "end": 48,
+      "duration": 18,
+      "focus": "Published API output becomes selected input",
+      "actions": [
+        "Leo publishes contract v1",
+        "Maya connects output",
+        "Maya Accept input & Run"
+      ],
+      "requiredState": "UI attempt2 uses v1; edge alone never runs."
+    },
+    {
+      "id": "human-correction",
+      "start": 48,
+      "end": 70,
+      "duration": 22,
+      "focus": "Retries expose a semantic mistake",
+      "actions": [
+        "Maya inspects286customers",
+        "Leo sees73unique IDs",
+        "Leo runs failing regression",
+        "Leo revises brief and runs API v2"
+      ],
+      "requiredState": "286events and73customers are distinct; failure retained."
+    },
+    {
+      "id": "explicit-update",
+      "start": 70,
+      "end": 96,
+      "duration": 26,
+      "focus": "New input waits for the consumer",
+      "actions": [
+        "API v2 published",
+        "UI remains on v1",
+        "Maya compares update",
+        "Maya Update input & Run"
+      ],
+      "requiredState": "UI attempt3 selects v2; previous preview explicitly old."
+    },
+    {
+      "id": "human-control",
+      "start": 96,
+      "end": 120,
+      "duration": 24,
+      "focus": "Pause, edit and hand back",
+      "actions": [
+        "Maya requests Take control",
+        "Agent yields",
+        "Maya edits copy",
+        "Leo pins preview comment",
+        "Maya Resume with my changes"
+      ],
+      "requiredState": "No simultaneous agent/human write; resumed turn retains edit."
+    },
+    {
+      "id": "review",
+      "start": 120,
+      "end": 140,
+      "duration": 20,
+      "focus": "Validate then accept",
+      "actions": [
+        "Fresh preview73customers286events",
+        "Leo reviews2files",
+        "Leo Run checks",
+        "Leo Apply reviewed changes"
+      ],
+      "requiredState": "New six-check result bound to candidate; apply separate."
+    },
+    {
+      "id": "shared-result",
+      "start": 140,
+      "end": 150,
+      "duration": 10,
+      "focus": "A useful shared artifact",
+      "actions": [
+        "Maya expands same preview",
+        "Maya shares reviewed preview",
+        "Camera returns to canvas"
+      ],
+      "requiredState": "Same resource/filter/generation; no deployment claim."
+    }
+  ],
+  "invariants": [
+    "connection_is_nonexecuting",
+    "published_input_is_versioned",
+    "upstream_completion_does_not_run_downstream",
+    "previous_attempt_keeps_previous_input",
+    "preview_freshness_is_visible",
+    "control_handoff_is_acknowledged",
+    "resume_retains_human_edit",
+    "checks_and_apply_are_explicit",
+    "expanded_preview_same_resource",
+    "scripted_film_is_not_product_evidence"
+  ],
+  "compositionAuthored": false,
+  "humanStudyExecuted": false,
+  "gatesAdvanced": []
+}

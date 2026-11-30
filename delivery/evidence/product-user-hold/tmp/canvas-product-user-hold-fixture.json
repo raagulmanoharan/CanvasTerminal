@@ -1,0 +1,34 @@
+{
+  "recordedAt": "2026-11-30T06:12:38.352850+00:00",
+  "instruction": "User requested hold on the real product build; new active task is interaction vignette scenario.",
+  "runId": "arch02-c6d22c93d9",
+  "testsStarted": 0,
+  "QHandoffIssued": false,
+  "commands": [
+    {
+      "command": [
+        "node",
+        "scripts/proofs/source-collaboration.mjs",
+        "logs",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-full17-baseline1/state.json",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-full17-baseline1/hold-logs"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"runId\":\"arch02-c6d22c93d9\",\"logs\":\"/workspace/canvas-ide-integration/.local/arch02-f9866e9-full17-baseline1/hold-logs\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "scripts/proofs/source-collaboration.mjs",
+        "stop",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-full17-baseline1/state.json"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"runId\":\"arch02-c6d22c93d9\",\"status\":\"stopped\",\"retainedData\":true,\"statePath\":\"/workspace/canvas-ide-integration/.local/arch02-f9866e9-full17-baseline1/state.json\"}\n",
+      "stderr": ""
+    }
+  ],
+  "retention": "Stop only exact owned fixture; keep volumes/private state and frozen images. No global cleanup, new proof or test.",
+  "fixtureStopped": true
+}

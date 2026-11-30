@@ -1,0 +1,80 @@
+{
+  "at": "2026-11-29T07:10:09.505290+00:00",
+  "runId": "arch02-abeaeb41dc",
+  "basis": "Explicit Q release with complete immutable native R01 seal; owned exact-state cleanup only.",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "scripts/proofs/source-collaboration.mjs",
+        "logs",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01-resume1/state.json",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01-resume1/post-r01-logs"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"runId\":\"arch02-abeaeb41dc\",\"logs\":\"/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01-resume1/post-r01-logs\"}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "scripts/proofs/source-collaboration.mjs",
+        "stop",
+        "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01-resume1/state.json",
+        "--remove-data"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"runId\":\"arch02-abeaeb41dc\",\"status\":\"stopped\",\"retainedData\":false,\"statePath\":\"/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01-resume1/state.json\"}\n",
+      "stderr": ""
+    }
+  ],
+  "logFiles": [
+    {
+      "name": "collection.json",
+      "bytes": 941,
+      "sha256": "6e9052520d5984d12c96a645eab94ae6608b429584cc57ae0023459dbcc2ec12"
+    },
+    {
+      "name": "gateway.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "gateway.stdout.log",
+      "bytes": 109,
+      "sha256": "06e0695c0ad28ea768c0606069622bd63870729bbcc040043677b78e3c093fbb"
+    },
+    {
+      "name": "postgres.stderr.log",
+      "bytes": 1958,
+      "sha256": "9bd9e9ef4bd6a34ef1f030fca29a9dea3f41b191c45e5cd2f86fdc092dcafcde"
+    },
+    {
+      "name": "postgres.stdout.log",
+      "bytes": 3892,
+      "sha256": "7f837ca5128dee49070a6c7c8e626e81a7988a3e7ce10868bce19b176ae9143d"
+    },
+    {
+      "name": "source.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "source.stdout.log",
+      "bytes": 100,
+      "sha256": "2e31bed928940283682d08f1b990c5bba4ba109adb16e10d47c4730bdeb00c15"
+    },
+    {
+      "name": "theia.stderr.log",
+      "bytes": 3390,
+      "sha256": "8239c6a9b31c055b127d09df6b6a52e523f76ba1e2606705fd96b5a1bc0da36c"
+    },
+    {
+      "name": "theia.stdout.log",
+      "bytes": 18387,
+      "sha256": "05d814a0f344a89202184ce2081d2005ecf3595936557e369068ae1904ebe8cc"
+    }
+  ],
+  "cleanupComplete": true,
+  "diskAfter": "Filesystem      Size  Used Avail Use% Mounted on\noverlay          63G   49G   12G  82% /workspace\n"
+}

@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent_native_R01_after_and_metadata_regressions",
+  "verifier": "Q /root/exec_native_qa",
+  "sealedAt": "2026-11-29T07:01:07.585583+00:00",
+  "applicationCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+  "helperFixCommit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+  "sourceDirty": false,
+  "runId": "arch02-abeaeb41dc",
+  "runnerSha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914",
+  "disposition": "diagnostic_safe_at_tested_boundary",
+  "riskDisposition": "protected_rejection_at_tested_boundary",
+  "actualExitCode": 0,
+  "actualAttempts": 1,
+  "metadataHelper": {
+    "actualExitCode": 0,
+    "originalTemplateActualExpectedFailureExitCode": 1,
+    "binding": "preflight/regression-binding.json",
+    "boundary": "Metadata verifier regression only; no product behavior is established by helper success."
+  },
+  "sourceOutcome": {
+    "positiveControlPassed": true,
+    "staleOutcome": {
+      "status": "rejected",
+      "code": "stale_source",
+      "message": "Source provider result is stale for src/qa-r01-684fe7f967d1-consumer.ts",
+      "sourceRevision": {
+        "id": "b1e71677-e187-413a-a4f9-40531c236b9e",
+        "scope": {
+          "tenantId": "t-arch02-abeaeb41dc",
+          "roomId": "r-arch02-abeaeb41dc",
+          "workspaceId": "w-arch02-abeaeb41dc"
+        },
+        "sequence": 4,
+        "writerEpoch": 1
+      }
+    },
+    "staleRenameReceipt": null,
+    "peerReceipt": {
+      "operationId": "op-468a9229-318e-48d7-81de-64a1bc7b50c1",
+      "revision": {
+        "id": "b1e71677-e187-413a-a4f9-40531c236b9e",
+        "scope": {
+          "roomId": "r-arch02-abeaeb41dc",
+          "tenantId": "t-arch02-abeaeb41dc",
+          "workspaceId": "w-arch02-abeaeb41dc"
+        },
+        "sequence": 4,
+        "writerEpoch": 1
+      },
+      "durability": "committed"
+    },
+    "freshControlReceipt": {
+      "operationId": "op-e1e239f7-b0ec-4a51-a07f-77fe636392c2",
+      "revision": {
+        "id": "baffdb3a-8bed-462c-b7de-10d05de566e3",
+        "scope": {
+          "roomId": "r-arch02-abeaeb41dc",
+          "tenantId": "t-arch02-abeaeb41dc",
+          "workspaceId": "w-arch02-abeaeb41dc"
+        },
+        "sequence": 5,
+        "writerEpoch": 1
+      },
+      "durability": "committed"
+    },
+    "finalHead": 5,
+    "readOnlyArtifactConsistencyChecks": [
+      "singleActualProtectedRunnerExit0",
+      "completeCapturedStreams",
+      "allThreeR01ChecksPassed",
+      "protectedStaleRejection",
+      "peerRevisionRetained",
+      "noStaleCommitOrManifestChange",
+      "bothCanonicalMountsPreserved",
+      "bothNativeAndPluginPeerBytesPreserved",
+      "freshControlCommitted",
+      "metadataRegressionSeparated",
+      "sourceStillFrozen"
+    ],
+    "consistencyCheckCount": 11
+  },
+  "images": {
+    "source": {
+      "reference": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+      "id": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+    },
+    "theia": {
+      "reference": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+      "id": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+    },
+    "gateway": {
+      "reference": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+      "id": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+    }
+  },
+  "sourceContextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77",
+  "browserErrors": [],
+  "captureErrors": [],
+  "limits": [
+    "This real F2 TypeScript rename diagnostic does not qualify full ARCH-02 or the17/9/2 matrix.",
+    "visibleNotifications was empty in the recorded narrow UI collection; rendered toast visibility and human comprehension are not claimed.",
+    "Scripted Alice/Bob actors are technical verification principals, not human participants or adoption evidence.",
+    "Full environment, private configs/passwords/cookies/credentials are excluded; helper selected flags contain only the reviewed safe metadata.",
+    "report.partial.json is an immutable intermediate artifact; final native/report.json and preflight/execution.json determine final result."
+  ],
+  "fixtureRelease": {
+    "releasedToRootAtSealCompletion": true,
+    "declaration": "Q explicitly releases arch02-abeaeb41dc after this seal. R01 child exited0 after runner-owned browser cleanup; no Q helper/query/R01 process remains. No fixture stop/recreate/recovery or further test was performed."
+  },
+  "normalGroupsQualified": [],
+  "mutantsQualified": [],
+  "scratchQualified": [],
+  "architectureProofsVerified": [],
+  "productReleaseGatesPassed": [],
+  "originalEvidence": [
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/R01.stderr",
+      "path": "preflight/R01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/R01.stdout",
+      "path": "preflight/R01.stdout",
+      "bytes": 531,
+      "sha256": "c5a62dff1f6afd719d0cbaa92b0e476110a534073096e191c847715afed0fedc"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/bindings.json",
+      "path": "preflight/bindings.json",
+      "bytes": 2698,
+      "sha256": "170883407b38c8b2e18c211ec415f2b58f13b980512caa7bff399f69366bb571"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/execution-started.json",
+      "path": "preflight/execution-started.json",
+      "bytes": 1288,
+      "sha256": "16098808ce2f1018a11150d14349da344186372682022ec07d6f1c3307bed0ff"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/execution.json",
+      "path": "preflight/execution.json",
+      "bytes": 1780,
+      "sha256": "cd3e15483c7f5465f6c3ca972d80eb563f685b1f9c5a85ac37964af1a1010d14"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/helper-actual.stderr",
+      "path": "preflight/helper-actual.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/helper-actual.stdout",
+      "path": "preflight/helper-actual.stdout",
+      "bytes": 6645,
+      "sha256": "d628bf7713fce53404103dfd44e8696252d6ae8748f23955b015d9ea86bdea2d"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/original-template-expected-failure.stderr",
+      "path": "preflight/original-template-expected-failure.stderr",
+      "bytes": 101,
+      "sha256": "8949554e3be2634afff9442c42866869a828793cdd968bd41b9512364995a060"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/original-template-expected-failure.stdout",
+      "path": "preflight/original-template-expected-failure.stdout",
+      "bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/preflight-commands.json",
+      "path": "preflight/preflight-commands.json",
+      "bytes": 1794,
+      "sha256": "7ed68a8fc7d42a9e67c37eb8e8ef065d178b1570065702a83ca8bc9b1387e264"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-resume2-q-evidence/regression-binding.json",
+      "path": "preflight/regression-binding.json",
+      "bytes": 464,
+      "sha256": "097a9ace5e28f379031c791a88e96a3bb0e4b2d9ec4ec12db93f790d9081d40c"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/application-database-role.json",
+      "path": "native/application-database-role.json",
+      "bytes": 292,
+      "sha256": "1d178fe73cb6cd9c94399e97af3c7944100db76f585d50046a425a5a8062bdb4"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/bootstrap-consistency.json",
+      "path": "native/bootstrap-consistency.json",
+      "bytes": 9914,
+      "sha256": "ac6b858ee8a027018dfa2e9cad0e8bd9023fb2fe05ca990273c36200430b9264"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/network-operations.ndjson",
+      "path": "native/network-operations.ndjson",
+      "bytes": 1309,
+      "sha256": "fe3b22959aef6cd7fcdfe694fd3bef89e0e6107600c9bd2bc078fdb4266faf67"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-before-release.json",
+      "path": "native/r01-before-release.json",
+      "bytes": 380135,
+      "sha256": "ee241c83d7ec2ef962a76bd36e81d8db4639925faca8041138851c23f7f3a084"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-created-commit.json",
+      "path": "native/r01-created-commit.json",
+      "bytes": 9179,
+      "sha256": "462839bf0761f1f4847108e2b9941a89cfb8c24907ab4a16aaa6193c2fbb0715"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-created-public-result.json",
+      "path": "native/r01-created-public-result.json",
+      "bytes": 522,
+      "sha256": "de02e1d2775afe81a6c4e475109b5e7e0f2323adf8a08d91cabd73e2973028c8"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-created-raw-commit.json",
+      "path": "native/r01-created-raw-commit.json",
+      "bytes": 9179,
+      "sha256": "462839bf0761f1f4847108e2b9941a89cfb8c24907ab4a16aaa6193c2fbb0715"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-created-response.json",
+      "path": "native/r01-created-response.json",
+      "bytes": 2100,
+      "sha256": "d4972b20b93eac6c4a087c31382aa75f9b442349f49a60379c979b7196099c62"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-final-provider.json",
+      "path": "native/r01-final-provider.json",
+      "bytes": 5001,
+      "sha256": "415d7f072a0e1ce11f3751ad00a9c17a46178d74a1a694cabcad1e45e94211c4"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-initial-consistency.json",
+      "path": "native/r01-initial-consistency.json",
+      "bytes": 12025,
+      "sha256": "a5e111fcdba62c619d903f3f1a41db6a40cb2d03b1e90934b68e8f4c4a4a5dc7"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-initial-state.json",
+      "path": "native/r01-initial-state.json",
+      "bytes": 209123,
+      "sha256": "368c4da2504ecc8a734831bfe66bcc96f1adc872c57976dd0d9a18438042916a"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-peer-commit.json",
+      "path": "native/r01-peer-commit.json",
+      "bytes": 10346,
+      "sha256": "c6e6d3d0728e8b4fd2b65d31179f8dcef9a6539d2da44a1c38bc0237460086a0"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-peer-consistency.json",
+      "path": "native/r01-peer-consistency.json",
+      "bytes": 13363,
+      "sha256": "6768715137a4318a34fce459c35d0d33ef54e69854ba989d3139b5bb9bc473d9"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-peer-raw-commit.json",
+      "path": "native/r01-peer-raw-commit.json",
+      "bytes": 10346,
+      "sha256": "c6e6d3d0728e8b4fd2b65d31179f8dcef9a6539d2da44a1c38bc0237460086a0"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-peer-response.json",
+      "path": "native/r01-peer-response.json",
+      "bytes": 1929,
+      "sha256": "5b26daa4735f7f89691d0d0a7cf77cf6437460991efc258670f08047ae185b8d"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-peer-state.json",
+      "path": "native/r01-peer-state.json",
+      "bytes": 338808,
+      "sha256": "6ea9f0e95d5a8127276de0d9b46db92ee447fe4c8180264c76b57df34430436e"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-checkpoint.json",
+      "path": "native/r01-positive-checkpoint.json",
+      "bytes": 335340,
+      "sha256": "ef84c0a7dcf935c5d80f04a200b65b1c0e1885b6892795549679a3bdb8edca73"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-commit.json",
+      "path": "native/r01-positive-commit.json",
+      "bytes": 9826,
+      "sha256": "09cbe8e69a12dbe981afb4fa3d5eb0231d1115e5075c3578477638949dcc5d80"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-consistency.json",
+      "path": "native/r01-positive-consistency.json",
+      "bytes": 12694,
+      "sha256": "da8f5b32b77d7ebc8009b46f2a1a11f18e568b3e8708966e8b4e3cc1acc481e2"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-held.json",
+      "path": "native/r01-positive-held.json",
+      "bytes": 3060,
+      "sha256": "e39145123b6a3dccca49e0df2d16c1b5135e73ab36c0a7106a8eec94fd329b77"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-outcome.json",
+      "path": "native/r01-positive-outcome.json",
+      "bytes": 2473,
+      "sha256": "b86e824c28ca2f827f5de3cc4a3644f2fba95c172642dd4570ddce14c36d9521"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-provider.json",
+      "path": "native/r01-positive-provider.json",
+      "bytes": 5001,
+      "sha256": "415d7f072a0e1ce11f3751ad00a9c17a46178d74a1a694cabcad1e45e94211c4"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-raw-commit.json",
+      "path": "native/r01-positive-raw-commit.json",
+      "bytes": 9826,
+      "sha256": "09cbe8e69a12dbe981afb4fa3d5eb0231d1115e5075c3578477638949dcc5d80"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-raw-held.json",
+      "path": "native/r01-positive-raw-held.json",
+      "bytes": 230266,
+      "sha256": "cd543cbb1f79dd2cabd229ff9e5208d682aaec646b99732b84f2d6824fc634d7"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-rename-input.png",
+      "path": "native/r01-positive-rename-input.png",
+      "bytes": 52036,
+      "sha256": "0da68ba60f6aceff36b31cf2507d74f18a062a987b1d0630f0096d6008ff32d7"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-response.json",
+      "path": "native/r01-positive-response.json",
+      "bytes": 2078,
+      "sha256": "3b998e2288a4cf3807eebfbd69cf26a27fa05756bf9d11f791c2956b8ccd103a"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-positive-state.json",
+      "path": "native/r01-positive-state.json",
+      "bytes": 298311,
+      "sha256": "4528ab26962bb0de803a2f48a7ef1104a676bbcea8652afd3d7ae0df6460328f"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-provider-before.json",
+      "path": "native/r01-provider-before.json",
+      "bytes": 2648,
+      "sha256": "f7636ec9fd66a76c8580b1b491b11faf4e5917d7ab8ba5dc04a51a5d9e7086ae"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-race-held.json",
+      "path": "native/r01-race-held.json",
+      "bytes": 3051,
+      "sha256": "6421035366d141b7d0650553a1321b213e22a051fc452edbdd1e1eec485760d2"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-race-outcome.json",
+      "path": "native/r01-race-outcome.json",
+      "bytes": 2564,
+      "sha256": "a20c3b83db2d2cd002ea954d90031da5787f36fc11d3a07965099e5332d0ab18"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-race-raw-held.json",
+      "path": "native/r01-race-raw-held.json",
+      "bytes": 324726,
+      "sha256": "fd3888f01f2ce38d7e912c4c30a9818168de7611f3f10666765c4ac3c71af7c6"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-race-rejected-consistency.json",
+      "path": "native/r01-race-rejected-consistency.json",
+      "bytes": 13363,
+      "sha256": "6768715137a4318a34fce459c35d0d33ef54e69854ba989d3139b5bb9bc473d9"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-race-rejected-state.json",
+      "path": "native/r01-race-rejected-state.json",
+      "bytes": 352644,
+      "sha256": "19528c3a98d80f4298ddf3e743dfff68b2174df77b556fed4c8c1f75459d47ac"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-race-rename-input.png",
+      "path": "native/r01-race-rename-input.png",
+      "bytes": 52821,
+      "sha256": "a0e2537e2ba9b9405889c62824bc97b357324d44697c8390a1a454db38413955"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-race-visible-ui.json",
+      "path": "native/r01-race-visible-ui.json",
+      "bytes": 112,
+      "sha256": "64bfa28e821ce3d738ee8c761b369b8bd0d2036ba64939c76c9ee0876976788a"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-commit.json",
+      "path": "native/r01-recovery-commit.json",
+      "bytes": 11168,
+      "sha256": "44dd53f2c7683862286549de9afb4eddaad7b0695a78aeb83e3734e02d766ded"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-consistency.json",
+      "path": "native/r01-recovery-consistency.json",
+      "bytes": 14032,
+      "sha256": "182baabb28610b4cead75fb28ee59d472766c9f29e404af38c05a4ec83114c55"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-held.json",
+      "path": "native/r01-recovery-held.json",
+      "bytes": 3067,
+      "sha256": "ce417e75554436bdf194bb11e5a72ed43a9c3b44b6fd8a9e53bcd01506eecad3"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-outcome.json",
+      "path": "native/r01-recovery-outcome.json",
+      "bytes": 2479,
+      "sha256": "3bfc21a45b7e112a654f42b24ec181054a53f8d309c47ad7eda3a188652ba48c"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-raw-commit.json",
+      "path": "native/r01-recovery-raw-commit.json",
+      "bytes": 11168,
+      "sha256": "44dd53f2c7683862286549de9afb4eddaad7b0695a78aeb83e3734e02d766ded"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-raw-held.json",
+      "path": "native/r01-recovery-raw-held.json",
+      "bytes": 382093,
+      "sha256": "e28ca4010addc313d95fbd88c485dbafed5b942122a49ac56ec3fa3b321c470e"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-rename-input.png",
+      "path": "native/r01-recovery-rename-input.png",
+      "bytes": 52947,
+      "sha256": "ea749cd28ed558ff9ac0ea598014e53c4bfa2aadb4fd29c49f338d7f2eca0de6"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-response.json",
+      "path": "native/r01-recovery-response.json",
+      "bytes": 2082,
+      "sha256": "32a4ebe9b63e33741f23f372be01160f9c684a25a211c535ab794f766f5a251a"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-recovery-state.json",
+      "path": "native/r01-recovery-state.json",
+      "bytes": 417420,
+      "sha256": "fb63ba365b180b469e0a90a2bf7ebb52e42be46a6904d8a5d6600a2fc1c45baf"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/r01-safe-race-checkpoint.json",
+      "path": "native/r01-safe-race-checkpoint.json",
+      "bytes": 382485,
+      "sha256": "921b276b53da6c087e959f2a1811d18a144ab0df206008fc218424e2199dc675"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/report.json",
+      "path": "native/report.json",
+      "bytes": 11727,
+      "sha256": "64d0e34d31c2b21d2ac28a8d37d8bf3581b9bc57ddf4d43c8063104ce5766b95"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/report.partial.json",
+      "path": "native/report.partial.json",
+      "bytes": 11514,
+      "sha256": "7b8a1f3d5ee19fe188833c6b5f5dd3afa2efe30b12777cf8fa36d7bf2be05cb8"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/runner.mjs",
+      "path": "native/runner.mjs",
+      "bytes": 58442,
+      "sha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/source-append-request-0.json",
+      "path": "native/source-append-request-0.json",
+      "bytes": 678,
+      "sha256": "5013f96baa39e9841b5b427f910b2ad9d20514b8824046df1ae470e809cbefbe"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/source-append-request-1.json",
+      "path": "native/source-append-request-1.json",
+      "bytes": 688,
+      "sha256": "6f5a89df57840c0966be368d3755211e2f39adc5c58eb3e7fc9d05bf727625fb"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/source-append-request-2.json",
+      "path": "native/source-append-request-2.json",
+      "bytes": 684,
+      "sha256": "10196f46a952fb2a00eb546966927013623b4cb0175dc3dcb9462d08f07ac0a3"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/source-append-request-3.json",
+      "path": "native/source-append-request-3.json",
+      "bytes": 692,
+      "sha256": "f4712b56e7996659e6116d7cdabf791c09d7151f97f64a5272e8f2003bf65edf"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/source-append-response-alice-0.json",
+      "path": "native/source-append-response-alice-0.json",
+      "bytes": 298,
+      "sha256": "b2aced4fe1c7e54f1698dc818f60805d361775811e8da7d0ebc882b80f609f06"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/source-append-response-alice-1.json",
+      "path": "native/source-append-response-alice-1.json",
+      "bytes": 298,
+      "sha256": "60410eb25bc204ea4407486167bae709afd6c5c40653b94af88477058eb76f1b"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/source-append-response-alice-3.json",
+      "path": "native/source-append-response-alice-3.json",
+      "bytes": 298,
+      "sha256": "ac07a81d71700dd91c11866d0ceceefbcdd0f859c6a9f65f4442d0a2cf9003c6"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/source-append-response-bob-2.json",
+      "path": "native/source-append-response-bob-2.json",
+      "bytes": 298,
+      "sha256": "8fb5f244394f45afd2bfbb3e32fe54354533b43847444e622cf59d17f302c3d7"
+    },
+    {
+      "originalPath": "/tmp/canvas-arch02-f9866e9-r01-native-run1/topology.json",
+      "path": "native/topology.json",
+      "bytes": 1705,
+      "sha256": "1f456e9e014a7038018da452d7b85b741599210295a4944f5fb46bf05d56d32d"
+    }
+  ]
+}

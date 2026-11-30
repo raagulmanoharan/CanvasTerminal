@@ -1,0 +1,7 @@
+V confirms independent exact-helper regressions and the bounded R01 prerequisite only. All76 Q payloads plus its manifest and 68 original references match their sealed hashes; source/helper/runner/codec/image/ready bindings checked.
+
+BUG-066/067 closure is supported only for proof helper16e: actual strictnone helper0, unchanged old Go template expected1 on absent bind Mount.Name, and the same pinned PG omitted configured User now emits empty/default userDefaulted:true. Effective process UID was not inspected.
+
+Native f986 with unchanged cf98 ran once,0/all3 checks. Positive rename committedhead3. Stale provider generated athead3 was rejected stale_source at peerhead4, with identical authority/projection/manifest/history/mounted bytes and no extra append. A fresh two-file rename then committedhead5; both native/plugin clients match canonical bytes and peer input is preserved. This satisfies only the diagnostic prerequisite for a separately owned fresh17/9/2 run, not ARCH-02 or BUG-061/full-matrix closure.
+
+Reviewed three retained screenshots of native rename input widgets. visibleNotifications[] supplies no stale-warning toast visibility or human comprehension evidence. Scripted principals are not human value evidence. No V live/fixture/browser/SQL/network/source/test action. Full original Q77-file seal remains separately preserved; this packet duplicates only curated evidence plus its complete hash ledger.

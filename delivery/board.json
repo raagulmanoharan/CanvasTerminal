@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 103,
+  "revision": 105,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-29T07:03:59.581281+00:00",
+    "updatedAt": "2026-11-30T06:14:25.897447+00:00",
     "releaseState": "not_ready",
-    "summary": "S0 prototype published as an UNACCEPTED owner-private fixture review:14model checks/source review pass;17browser cases NOT RUN after managed preview EPERM. Independent actual verifier regressions pass at16e. First genuine native rename stale-rejection/fresh-retry test passes atf986 (one run); full17+9+2 qualification still pending. Eight of54 cards accepted; no product/sprint gate passed. Live-provider acceptance deferred.",
+    "summary": "USER HOLD on real product implementation and runtime testing. Accepted helper repair remains saved; first real native rename R01 passed, but full17+9+2 has NOT run. New baseline fixture stopped with data/images retained, no Q handoff/test. Active work: plan a150second diegetic human-human-agent interaction vignette. Existing interaction prototype remains UNACCEPTED/browser-unverified. Eight of54 cards accepted; no product/sprint gate passed; live-provider acceptance deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -18,7 +18,7 @@
     "northStar": "A true human\u2013human and human\u2013agent collaboration surface, as approachable as FigJam for code.",
     "plan": {
       "document": "docs/north-star-delivery-plan.md",
-      "state": "executing_s0_preparation",
+      "state": "product_paused_vignette_planning",
       "flagship": "two_humans_two_agents",
       "chaining": "manual_per_card",
       "cardViews": [
@@ -27,12 +27,20 @@
         "Changes"
       ],
       "scope": "Existing 54 cards and 11 modules retained; no automatic graph scheduler.",
-      "execution": "User authorized scoped S0 interaction preparation and editing-safety verification; G0 and dependent production sprints remain unpassed.",
+      "execution": "Real product build/test work paused by user. Separate scripted vignette planning may continue; it cannot qualify any product, runtime, UX or sprint gate.",
       "interactionPrototype": {
         "url": "https://canvas-terminal-interaction-raagul.raagulmanoharan.chatgpt.site",
         "status": "unaccepted_browser_unverified",
         "candidateCommit": "b07b20c3c406a7bd9fb770203f9b0c3140e68db0",
         "productionCardsAdvanced": []
+      },
+      "vignette": {
+        "document": "prototypes/incident-lens-vignette/SCENARIO.md",
+        "storyboard": "prototypes/incident-lens-vignette/storyboard.json",
+        "title": "Incident Lens",
+        "durationSeconds": 150,
+        "state": "scenario_planned_not_implemented",
+        "productionAcceptance": false
       }
     }
   },
@@ -695,7 +703,7 @@
         "ARCH-01",
         "CID-005"
       ],
-      "status": "building",
+      "status": "verification",
       "reviewer": "V",
       "verifier": "Q",
       "gateStatus": "not_run",
@@ -796,7 +804,10 @@
         "EV-BUG067-integration-16e6712",
         "EV-BUG066-actual-verification-16e6712",
         "EV-BUG067-actual-verification-16e6712",
-        "EV-R01-native-after-f9866e9"
+        "EV-R01-native-after-f9866e9",
+        "EV-R01-retained-review-f9866e9",
+        "EV-VERIFIER-accepted-main-c2e0e53",
+        "EV-ARCH02-full17-not-run-user-hold"
       ],
       "type": "proof",
       "description": "Two clients preserve shared edits through formatting, code actions, renames, Unicode and CRLF.",
@@ -824,7 +835,12 @@
         "package.json",
         "packages/contracts/package.json"
       ],
-      "blocked": null,
+      "blocked": {
+        "reason": "User explicitly put the real product build on hold.",
+        "owner": "L",
+        "nextAction": "Do not run the fresh17baseline, mutants, scratch cases, production builds or new product implementation. Resume only on explicit user instruction. Current active work is the separate scripted interaction-video scenario.",
+        "since": "2026-11-30T06:14:25.897447+00:00"
+      },
       "review": {
         "actor": "V",
         "decision": "approved",
@@ -833,7 +849,7 @@
       },
       "verification": null,
       "integratedCommit": null,
-      "nextAction": "Retained independent review of first actual R01 and helper regressions, then fresh full17normal/9actual-variant/2scratch qualification. No full-card pass from bounded R01. Prototype UI remains independently blocked.",
+      "nextAction": "Do not run the fresh17baseline, mutants, scratch cases, production builds or new product implementation. Resume only on explicit user instruction. Current active work is the separate scripted interaction-video scenario.",
       "contributors": [
         "F",
         "I"
@@ -2505,7 +2521,10 @@
           "Starting dependent production feature sprints",
           "Live E2B/Anthropic/OpenAI acceptance or requesting their credentials"
         ],
-        "document": "docs/sprint-reviews/S0-execution-resumption.md"
+        "document": "docs/sprint-reviews/S0-execution-resumption.md",
+        "executionState": "paused_by_user",
+        "pausedAt": "2026-11-30T06:14:25.897447+00:00",
+        "pauseInstruction": "Put a hold on building the real project; prototype a diegetic collaborative-surface video vignette focused on interaction design."
       },
       "preparationPackets": [
         {
@@ -2542,7 +2561,8 @@
           "sourceRisks": [
             "Hidden-sidebar Cmd/Ctrl-K focus requires mounted observation.",
             "Tabs/drag/text-input/selection/responsive behavior remains unverified."
-          ]
+          ],
+          "pausedByUser": true
         }
       ]
     },
@@ -5034,7 +5054,7 @@
       "title": "Runtime preflight assumes named Docker volumes on bind mounts",
       "owner": "F",
       "severity": "S3",
-      "status": "fixed_pending_verification",
+      "status": "closed",
       "affectedCommit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
       "sourceUncommitted": true,
       "affectedScope": "Uncommitted verifier metadata query; application revision is the clean proof subject, not the defect source.",
@@ -5053,24 +5073,31 @@
       "evidence": [
         "EV-BUG066-verifier-preflight-f9866e9",
         "EV-R01-not-run-preservation-review-f9866e9",
-        "EV-BUG066-actual-verification-16e6712"
+        "EV-BUG066-actual-verification-16e6712",
+        "EV-R01-retained-review-f9866e9"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-066",
-      "fixCommit": null,
-      "verification": null,
+      "fixCommit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+      "verification": {
+        "actor": "Q",
+        "result": "passed",
+        "commit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+        "evidenceId": "EV-BUG066-actual-verification-16e6712"
+      },
       "candidateFixCommit": "16e6712d8b17ecb306f04600719d293c635a8e00",
       "remainingQualification": "Real helper914 stops at separate BUG067 before original-query replay/R01. Require independently reviewed successor actual metadata0 and original-query expected1 before closure.",
-      "nextAction": "Independent Q actual regression passed at exact helper16e; await retained V classification before closure/accepted merge."
+      "nextAction": "Closed at exact independently verified helperfix16e; actual sourceappf986 remains separately unaccepted.",
+      "closedAt": "2026-11-29T07:11:55.775407+00:00"
     },
     {
       "id": "BUG-067",
       "title": "Fixture inspector rejects PostgreSQL omitted default image user",
       "owner": "F",
       "severity": "S3",
-      "status": "fixed_pending_verification",
+      "status": "closed",
       "affectedCommit": "914dab6fa693aa305cd26a3d4eaa5ee9fe1be10c",
       "sourceUncommitted": false,
       "affectedScope": "Maintained verifier metadata inspector only; frozen Theia application is not implicated.",
@@ -5089,16 +5116,23 @@
       "evidence": [
         "EV-BUG067-preflight-before-914dab6",
         "EV-BUG067-retained-classification-914dab6",
-        "EV-BUG067-actual-verification-16e6712"
+        "EV-BUG067-actual-verification-16e6712",
+        "EV-R01-retained-review-f9866e9"
       ],
       "blocks": [
         "ARCH-02"
       ],
       "regressionScenario": "regression:BUG-067",
-      "fixCommit": null,
-      "verification": null,
+      "fixCommit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+      "verification": {
+        "actor": "Q",
+        "result": "passed",
+        "commit": "16e6712d8b17ecb306f04600719d293c635a8e00",
+        "evidenceId": "EV-BUG067-actual-verification-16e6712"
+      },
       "candidateFixCommit": "16e6712d8b17ecb306f04600719d293c635a8e00",
-      "nextAction": "Independent Q actual regression passed at exact helper16e; await retained V classification before closure/accepted merge."
+      "nextAction": "Closed at exact independently verified helperfix16e; actual sourceappf986 remains separately unaccepted.",
+      "closedAt": "2026-11-29T07:11:55.775407+00:00"
     }
   ],
   "evidence": [
@@ -20009,6 +20043,97 @@
           "sha256": "befc8c783e86f3ee9fbb63efc96eb292eb9fa765729a05e1df884b649fdcfa4c"
         }
       ]
+    },
+    {
+      "id": "EV-R01-retained-review-f9866e9",
+      "actor": "V",
+      "kind": "review",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "checks": [
+        "nativeR01:retained-prerequisite"
+      ],
+      "command": "Independent retained native/preflight classification;225comparisons, all76Qpayloads and68originalrefs.",
+      "environment": "Supports exact-helper16e BUG066/067 regressions and bounded nativef986/cf98 prerequisite only. No fixture/test calls; no toast/full17/9/2/BUG061/ARCH02/value approval. Full originalQ77file seal separately preserved.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/native-r01-retained-review-f9866e9/archive-index.json",
+          "sha256": "2d1c5415f8ceb77d3d80b6cd6eb7c5813ab0c2cf9d7a9a50e688ed1b9d230bab"
+        },
+        {
+          "path": "delivery/evidence/native-r01-retained-review-f9866e9/tmp/canvas-r01-v-retained-review-_62k17ud/manifest.json",
+          "sha256": "cbc98f7c0fb50216711ab22f4b2a7d1144afbe593aea89a6d239a82b173300ac"
+        },
+        {
+          "path": "delivery/evidence/native-r01-retained-review-f9866e9/tmp/canvas-r01-v-retained-review-_62k17ud/review.json",
+          "sha256": "813ef3b24ca774b93e75cd1910a50a65c067b280096a058398259dbc5ae628ad"
+        }
+      ],
+      "cardId": "ARCH-02",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": []
+    },
+    {
+      "id": "EV-VERIFIER-accepted-main-c2e0e53",
+      "actor": "L",
+      "kind": "integration",
+      "commit": "c2e0e53677857a3196befddc0e9b60ad45f45bd7",
+      "checks": [
+        "integration:verifier-inspection"
+      ],
+      "command": "Merge qualified helper16e with exact3blobs equal; npm run check.",
+      "environment": "146/146 tests plus board/catalog/contracts/delivery build0. Qualified helper16e retained as ancestor; frozen nativeappf986 separate and unchanged. No whole architecture/product acceptance.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/verifier-accepted-main-c2e0e53/archive-index.json",
+          "sha256": "3d88a75a158855e01813d852e355df09aa6b508c199b227d8735d14d524b2a43"
+        },
+        {
+          "path": "delivery/evidence/verifier-accepted-main-c2e0e53/tmp/canvas-verifier-accepted-main-integration/result.json",
+          "sha256": "38d2e6d71f287ec41bd99e985570935bb85b1a4fb323eef8285cc6b3c1e69050"
+        }
+      ],
+      "cardId": "ARCH-02",
+      "result": "passed",
+      "exitCode": 0,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": []
+    },
+    {
+      "id": "EV-ARCH02-full17-not-run-user-hold",
+      "cardId": "ARCH-02",
+      "actor": "L",
+      "kind": "preparation",
+      "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+      "result": "not_run",
+      "exitCode": null,
+      "signal": null,
+      "truncated": false,
+      "sourceDirty": false,
+      "boundary": "local",
+      "liveBoundaries": [],
+      "checks": [
+        "acceptance:ARCH-02"
+      ],
+      "command": "Full17 core command NOT launched: user product hold before Q READY/handoff.",
+      "environment": "Fresh baseline startup0; Q never received a test handoff. Root stopped exact owned fixture with data/volumes/images retained. No core browser/test/SQL run or matrix result. Prior R01/helper evidence unchanged.",
+      "artifacts": [
+        {
+          "path": "delivery/evidence/product-user-hold/archive-index.json",
+          "sha256": "203674c3eb64039a4a1c10dfd92214c6743721f6ae5b33aa048a0318acafead8"
+        },
+        {
+          "path": "delivery/evidence/product-user-hold/tmp/canvas-product-user-hold-fixture.json",
+          "sha256": "4e97fa3ccbdf1957c2e9f34b4e20fa2c846645b55a4638147c776ed43ed16ce9"
+        }
+      ]
     }
   ],
   "history": [
@@ -20754,6 +20879,36 @@
       "action": "first_native_protected_rejection_preserved",
       "cardId": "ARCH-02",
       "reason": "Q sealed one actual native R01 exit0 with protected rejection/no stale append and fresh control commit; helper16e actual0 and original template expected1 separately retained. Fixture explicitly released; no matrix or architecture/value acceptance."
+    },
+    {
+      "at": "2026-11-29T07:11:55.775407+00:00",
+      "actor": "L",
+      "id": "ARCH-02",
+      "from": "building",
+      "to": "review",
+      "reason": "Frozenf986 source/build already independently approved; real first R01 and preflight evidence retained/reviewed."
+    },
+    {
+      "at": "2026-11-29T07:11:55.775407+00:00",
+      "actor": "L",
+      "id": "ARCH-02",
+      "from": "review",
+      "to": "verification",
+      "reason": "Bounded native R01 prerequisite confirmed; fresh full17/9/2 acceptance remains to execute."
+    },
+    {
+      "at": "2026-11-29T07:11:55.775407+00:00",
+      "actor": "L",
+      "action": "metadata_verifier_regressions_closed",
+      "cardId": "ARCH-02",
+      "reason": "BUG066/067 closed only at exacthelper16e with independentQ actual0/originaltemplate expected1, V retained classification and main146integration0. No BUG061/card/sprint/value closure."
+    },
+    {
+      "at": "2026-11-30T06:14:25.897447+00:00",
+      "actor": "L",
+      "action": "user_product_hold_vignette_scope",
+      "cardId": "G0",
+      "reason": "Latest user explicitly pauses real product builds and requests an interaction-design scenario for a diegetic HTML/video prototype. No full17test was handed off or launched. Stop only the exact new baseline fixture, retain state/volumes/images and all prior evidence. Video is a scripted concept, outside product acceptance."
     }
   ]
 }

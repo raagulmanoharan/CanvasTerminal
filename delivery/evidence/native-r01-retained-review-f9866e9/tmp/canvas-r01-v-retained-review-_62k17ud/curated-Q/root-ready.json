@@ -1,0 +1,187 @@
+{
+  "at": "2026-11-29T06:53:14.189290+00:00",
+  "command": [
+    "node",
+    "scripts/proofs/source-collaboration.mjs",
+    "status",
+    "/workspace/canvas-ide-integration/.local/arch02-f9866e9-r01-resume1/state.json"
+  ],
+  "exitCode": 0,
+  "status": {
+    "runId": "arch02-abeaeb41dc",
+    "status": "ready",
+    "variant": "none",
+    "origin": "http://arch02-abeaeb41dc.ide.localhost:4342",
+    "scope": {
+      "tenantId": "t-arch02-abeaeb41dc",
+      "roomId": "r-arch02-abeaeb41dc",
+      "workspaceId": "w-arch02-abeaeb41dc"
+    },
+    "images": {
+      "source": {
+        "reference": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+        "id": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+        "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+        "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+      },
+      "theia": {
+        "reference": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+        "id": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+        "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+        "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+      },
+      "gateway": {
+        "reference": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+        "id": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+        "commit": "f9866e9b40188a6a9fc54d24749502afd60bbd9a",
+        "contextSha256": "c001b9a0a0f4fa0f7f2497e06a60ca9c7cdae952472f52ad17d8fad4fdf5cf77"
+      }
+    },
+    "containers": {
+      "postgres": {
+        "id": "436d2d0193d2d1d168c67de6e1a3293d23cf8718a873f7df225b06681f6f7d3a",
+        "image": "sha256:b13c09fd6715320d084ad6f6f91373d07129f4678d3776b63291f1354a838be3",
+        "running": true,
+        "pid": 4281,
+        "mounts": [
+          {
+            "Type": "bind",
+            "Destination": "/run/canvas/postgres-password",
+            "RW": false
+          },
+          {
+            "Type": "volume",
+            "Name": "arch02-abeaeb41dc-postgres",
+            "Destination": "/var/lib/postgresql",
+            "RW": true
+          }
+        ],
+        "ports": {
+          "5432/tcp": null
+        },
+        "networks": [
+          "arch02-abeaeb41dc-internal"
+        ]
+      },
+      "source": {
+        "id": "0e00212f5659cc9a6359fd1227cc2fc1531aa15796ea2c547f9ad02686fc2e8e",
+        "image": "sha256:15053f4dcc9f98bcbcb4e7efb48aa72a83707d3b9745cdcb597e093fb5762188",
+        "running": true,
+        "pid": 4539,
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "arch02-abeaeb41dc-projection",
+            "Destination": "/workspace/repo",
+            "RW": true
+          },
+          {
+            "Type": "bind",
+            "Destination": "/run/canvas/source.json",
+            "RW": false
+          },
+          {
+            "Type": "volume",
+            "Name": "arch02-abeaeb41dc-cas",
+            "Destination": "/var/lib/canvas/cas",
+            "RW": true
+          }
+        ],
+        "ports": {
+          "8080/tcp": null
+        },
+        "networks": [
+          "arch02-abeaeb41dc-internal"
+        ]
+      },
+      "gateway": {
+        "id": "eb17e06784ec4fc99d60601f860184708724b447e6d39b77ec0458b2a4feda8e",
+        "image": "sha256:c7f1585dcb79b4168d861918d95a9dadcc88121f606244596bba8f433932e8f4",
+        "running": true,
+        "pid": 4725,
+        "mounts": [
+          {
+            "Type": "bind",
+            "Destination": "/run/canvas/gateway.json",
+            "RW": false
+          }
+        ],
+        "ports": {
+          "4312/tcp": [
+            {
+              "HostIp": "127.0.0.1",
+              "HostPort": "4342"
+            }
+          ]
+        },
+        "networks": [
+          "arch02-abeaeb41dc-edge",
+          "arch02-abeaeb41dc-internal"
+        ]
+      },
+      "theia": {
+        "id": "856b203ea7f97c8ed089c86792bfdc96c25ec8b7fe5046cfdc099157915175d4",
+        "image": "sha256:a568f94ee1bfe950b22c51e2bf5c7c3b56e2527959caffc6fc59bc3c9cd7da2f",
+        "running": true,
+        "pid": 4845,
+        "mounts": [
+          {
+            "Type": "volume",
+            "Name": "arch02-abeaeb41dc-projection",
+            "Destination": "/workspace/repo",
+            "RW": false
+          }
+        ],
+        "ports": {
+          "3000/tcp": null,
+          "3001/tcp": null
+        },
+        "networks": [
+          "arch02-abeaeb41dc-internal"
+        ]
+      }
+    }
+  },
+  "sourceHeadCheck": {
+    "command": [
+      "docker",
+      "exec",
+      "436d2d0193d2d1d168c67de6e1a3293d23cf8718a873f7df225b06681f6f7d3a",
+      "psql",
+      "-X",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-U",
+      "canvas_admin",
+      "-d",
+      "canvas_source",
+      "-Atc",
+      "SELECT json_build_object('headSequence',head_sequence,'headRevision',head_revision,'commitCount',(SELECT count(*) FROM source_commits WHERE workspace_id=w.workspace_id),'operationIds',(SELECT json_agg(operation_id ORDER BY sequence) FROM source_commits WHERE workspace_id=w.workspace_id)) FROM source_workspaces w WHERE workspace_id='w-arch02-abeaeb41dc';"
+    ],
+    "exitCode": 0,
+    "result": {
+      "headSequence": 1,
+      "headRevision": {
+        "id": "bd8c61ff-58c0-4a3f-bb3e-87789b18ab16",
+        "scope": {
+          "roomId": "r-arch02-abeaeb41dc",
+          "tenantId": "t-arch02-abeaeb41dc",
+          "workspaceId": "w-arch02-abeaeb41dc"
+        },
+        "sequence": 1,
+        "writerEpoch": 1
+      },
+      "commitCount": 1,
+      "operationIds": [
+        "seed-arch02-abeaeb41dc"
+      ]
+    },
+    "unchanged": true
+  },
+  "helperCandidate": "16e6712d8b17ecb306f04600719d293c635a8e00",
+  "helperReview": "/tmp/canvas-bug067-v-composition-16e671-mllxxqut/review.json",
+  "R01sha256": "cf98a01f569100fa5b309aa02028df7ebc588c16593291f4470685d6c59e6914",
+  "coreSha256": "2fdeb464ed79f49b0005aca4298740b5bab0d5f09ab4c20704c3bec6e00c0c4f",
+  "fixtureOwner": "root until explicit Q READY handoff",
+  "boundary": "Renewed read-only readiness; previous metadata failure preserved. No repaired-helper or native R01 invocation by root."
+}

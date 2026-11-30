@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Group Split · CanvasTerminal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><b class="mark">✦</b><div><strong>CanvasTerminal</strong><small> / </small><span>Dinner Lab</span></div></div>
+    <nav id="modes" aria-label="Interaction mode"><button data-mode="Interact" aria-pressed="true">▷ Interact</button><button data-mode="Pin" aria-pressed="false">⊕ Pin</button><button data-mode="Annotate" aria-pressed="false">▤ Annotate</button></nav>
+    <div class="top-actions"><button class="environment" id="environment">◉ Mock data</button><button class="avatar maya" data-follow="Maya" aria-label="Follow Maya">M</button><button class="avatar leo" data-follow="Leo" aria-label="Follow Leo">L</button><button class="primary ship" id="ship">Ship</button></div>
+  </header>
+  <main class="workspace">
+    <aside class="context" aria-label="Context Spine">
+      <div class="sidebar-heading"><span class="kicker">ROOM CONTEXT</span><h2>Context Spine</h2></div>
+      <details open><summary>Intent &amp; specs</summary><div class="context-card"><strong>Smart Group Split</strong><p>Let people claim what they ordered, then split tax and tip fairly.</p></div><p class="rule" draggable="true">Tax follows each person's subtotal</p></details>
+      <details open><summary>Design system</summary><div class="swatches" aria-label="Design colors"><i></i><i></i><i></i><i></i></div><p class="rule" draggable="true">Use receipt paper and coral accents</p></details>
+      <details><summary>Data &amp; logic</summary><p class="rule" draggable="true">Dinner fixture · 4 guests · $62 subtotal</p></details>
+      <details open><summary>Guardrails</summary><p class="rule" draggable="true">Fit a 390px screen without horizontal scroll</p></details>
+      <button id="huddle" class="huddle">◌ Start scripted huddle</button>
+    </aside>
+    <section class="stage" aria-labelledby="stage-title">
+      <div class="stage-top"><div><span class="kicker">LIVE STAGE</span><h1 id="stage-title">Smart Group Split</h1><p id="chapter-description">Compare two ways to fit the new tax and tip controls.</p></div><button id="play">▷ Replay session</button></div>
+      <div id="canvas-scroll" class="canvas-scroll"><div id="artboards" class="artboards"></div></div>
+      <div class="stage-bottom">
+        <div class="history"><button id="back" aria-label="Previous scene">‹</button><label for="history">Session history</label><input id="history" type="range" min="0" max="4" value="2"><button id="next" aria-label="Next scene">›</button><button id="restore">Restore</button><button id="fork">Fork</button></div>
+        <div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-level">100%</output><button id="zoom-in" aria-label="Zoom in">+</button></div>
+      </div>
+      <form class="dock" id="prompt-form"><div class="agents" aria-label="Scripted agents"><button type="button" class="agent atlas" data-agent="Atlas" title="Atlas · Logic">A</button><button type="button" class="agent pixel" data-agent="Pixel" title="Pixel · Design">P</button><button type="button" class="agent chaos" data-agent="Chaos" title="Chaos · QA">C</button></div><input id="prompt" aria-label="Message the agents" placeholder="Message an agent… try @Pixel"><input type="file" id="attachment" accept="image/*" hidden><button type="button" id="attach" aria-label="Attach screenshot">＋</button><button class="send" type="submit" aria-label="Send message">↑</button></form>
+    </section>
+    <aside class="drawer" aria-labelledby="drawer-title">
+      <div class="sidebar-heading"><span class="kicker">REVIEW</span><h2 id="drawer-title">Decision Drawer</h2></div>
+      <div id="decision"></div>
+      <section class="activity"><h3>Room activity</h3><ol id="activity"></ol></section>
+    </aside>
+  </main>
+  <div id="toast" role="status"></div>
+  <dialog id="modal"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="modal-content"></div></dialog>
+</body>
+</html>

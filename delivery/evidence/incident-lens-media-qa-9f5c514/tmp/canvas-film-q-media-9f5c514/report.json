@@ -1,0 +1,606 @@
+{
+  "subjectSource": "9f5c514e2ced5fabf3f9d8a76d3fefcb307b2775",
+  "media": "/workspace/outputs/incident-lens/incident-lens.mp4",
+  "expectedHash": "20558943db61ed21ba568fc51feaeece0a7f81d49a381f28eec55d7358d85c58",
+  "scope": "Independent actual MP4 format, decode and bounded visual evidence only; not production or real multiplayer acceptance",
+  "commands": [
+    {
+      "name": "ffprobe",
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_format",
+        "-show_streams",
+        "-of",
+        "json",
+        "/workspace/outputs/incident-lens/incident-lens.mp4"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 0.086,
+      "stdout": "ffprobe.stdout",
+      "stderr": "ffprobe.stderr"
+    },
+    {
+      "name": "full-decode",
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        "/workspace/outputs/incident-lens/incident-lens.mp4",
+        "-map",
+        "0:v:0",
+        "-f",
+        "null",
+        "-",
+        "-progress",
+        "pipe:1",
+        "-nostats"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 2.258,
+      "stdout": "full-decode.stdout",
+      "stderr": "full-decode.stderr"
+    },
+    {
+      "name": "extract-decoded-frames",
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        "/workspace/outputs/incident-lens/incident-lens.mp4",
+        "-vf",
+        "select=eq(n\\,255)+eq(n\\,825)+eq(n\\,1124)+eq(n\\,1125)+eq(n\\,1126)+eq(n\\,1290)+eq(n\\,1458)+eq(n\\,1764)+eq(n\\,1833)+eq(n\\,1848)+eq(n\\,1875)+eq(n\\,2249)+eq(n\\,2250)+eq(n\\,2251)+eq(n\\,2595)+eq(n\\,2745)+eq(n\\,3015)+eq(n\\,3111)+eq(n\\,3255)+eq(n\\,3374)+eq(n\\,3375)+eq(n\\,3376)+eq(n\\,3546)+eq(n\\,3660)+eq(n\\,4005)+eq(n\\,4140)+eq(n\\,4275)+eq(n\\,4425)+eq(n\\,4497)",
+        "-fps_mode",
+        "passthrough",
+        "-start_number",
+        "0",
+        "/tmp/canvas-film-q-media-9f5c514/frames/selected-%02d.png"
+      ],
+      "exitCode": 0,
+      "wallSeconds": 2.55,
+      "stdout": "extract-decoded-frames.stdout",
+      "stderr": "extract-decoded-frames.stderr"
+    }
+  ],
+  "checks": [
+    {
+      "id": "movie-hash-before",
+      "status": "pass",
+      "evidence": {
+        "sha256": "20558943db61ed21ba568fc51feaeece0a7f81d49a381f28eec55d7358d85c58",
+        "bytes": 9990161
+      }
+    },
+    {
+      "id": "actual-metadata",
+      "status": "pass",
+      "evidence": {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1920,
+        "height": 1080,
+        "coded_width": 1920,
+        "coded_height": 1080,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 0,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "chroma_location": "center",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 2304000,
+        "duration": "150.000000",
+        "bit_rate": "531773",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "4500",
+        "extradata_size": 52,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.19.101 libx264"
+        }
+      }
+    },
+    {
+      "id": "full-decode-4500-frames",
+      "status": "pass",
+      "evidence": {
+        "exitCode": 0,
+        "finalProgress": {
+          "frame": "4500",
+          "fps": "2071.00",
+          "stream_0_0_q": "-0.0",
+          "bitrate": "N/A",
+          "total_size": "N/A",
+          "out_time_us": "150000000",
+          "out_time_ms": "150000000",
+          "out_time": "00:02:30.000000",
+          "dup_frames": "0",
+          "drop_frames": "0",
+          "speed": "  69x",
+          "progress": "end"
+        },
+        "stderr": ""
+      }
+    },
+    {
+      "id": "decoded-frame-extraction",
+      "status": "pass",
+      "evidence": {
+        "expected": 29,
+        "actual": 29,
+        "exitCode": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "id": "all-decoded-witnesses-1080p",
+      "status": "pass",
+      "evidence": {
+        "frames": 29
+      }
+    },
+    {
+      "id": "movie-hash-after-unchanged",
+      "status": "pass",
+      "evidence": {
+        "sha256": "20558943db61ed21ba568fc51feaeece0a7f81d49a381f28eec55d7358d85c58"
+      }
+    }
+  ],
+  "frames": [
+    {
+      "index": 255,
+      "time": 8.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-0255-t0008.500.png",
+      "sha256": "d159ec202289ac93aa6099167a0122e6bcfa25475b2a16eb7a9bb582c9e969f0",
+      "workerBoundary": false
+    },
+    {
+      "index": 825,
+      "time": 27.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-0825-t0027.500.png",
+      "sha256": "926a32eba6391ab56642e91c3329ffcbb1c15fabd66ef680ec92f23dab44c8ee",
+      "workerBoundary": false
+    },
+    {
+      "index": 1124,
+      "time": 37.46666666666667,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1124-t0037.467.png",
+      "sha256": "a4b37fd03d2c0ea01d5fde60faf2c586f06536002fa8ffdc96c8a535306acadf",
+      "workerBoundary": true
+    },
+    {
+      "index": 1125,
+      "time": 37.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1125-t0037.500.png",
+      "sha256": "2181c62bd7e5054cab902c6cce2c4a4fe95cbe0a9930a17b30424f3e84a4199d",
+      "workerBoundary": true
+    },
+    {
+      "index": 1126,
+      "time": 37.53333333333333,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1126-t0037.533.png",
+      "sha256": "e48469fa807d015b3408d5cfae90e35d420f563932e01bcdc53b687f1d415eb1",
+      "workerBoundary": true
+    },
+    {
+      "index": 1290,
+      "time": 43.0,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1290-t0043.000.png",
+      "sha256": "2085208c8be8d97358d871fdb95599988c370bb1a58756f4f283bc4fda128216",
+      "workerBoundary": false
+    },
+    {
+      "index": 1458,
+      "time": 48.6,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1458-t0048.600.png",
+      "sha256": "2ef7b6b639a8192f02c5321c33a98b47e51298e9068decc29711362cbd556103",
+      "workerBoundary": false
+    },
+    {
+      "index": 1764,
+      "time": 58.8,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1764-t0058.800.png",
+      "sha256": "c90c67b998a5150e3beabf724acdfb1c722c7f1554db8151fbe6c3fc73f80d03",
+      "workerBoundary": false
+    },
+    {
+      "index": 1833,
+      "time": 61.1,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1833-t0061.100.png",
+      "sha256": "c583dcd7f293ee871b7ee28c954290ca010d34791f2e001aa04d472e089dd5ca",
+      "workerBoundary": false
+    },
+    {
+      "index": 1848,
+      "time": 61.6,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1848-t0061.600.png",
+      "sha256": "6498efbc3055843777683df783a38f859477eb8827d2c0c5d1eef9b9e3add896",
+      "workerBoundary": false
+    },
+    {
+      "index": 1875,
+      "time": 62.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1875-t0062.500.png",
+      "sha256": "910dc63796a2e5ae13564cc1f9857949acaa0564a648aa4945d09d6bc4a1cdb9",
+      "workerBoundary": false
+    },
+    {
+      "index": 2249,
+      "time": 74.96666666666667,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-2249-t0074.967.png",
+      "sha256": "f8372726e0f26c6e7343947ea30ac720c4dc312317dc06d412f9178f6a64f0f4",
+      "workerBoundary": true
+    },
+    {
+      "index": 2250,
+      "time": 75.0,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-2250-t0075.000.png",
+      "sha256": "9eb9bd98d35e41b364be06daccc7cfd5818cb45212f2c6b7a22e2e10cc0d60a3",
+      "workerBoundary": true
+    },
+    {
+      "index": 2251,
+      "time": 75.03333333333333,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-2251-t0075.033.png",
+      "sha256": "dfdcd5749594eea1de6a8dfe52c8b3dfd2104e708c3cd4d9ddaea23f8618f82b",
+      "workerBoundary": true
+    },
+    {
+      "index": 2595,
+      "time": 86.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-2595-t0086.500.png",
+      "sha256": "1ecacd0fb8a3dcd865afbc47b32938c3eda93a7c10fac342f044deaef3da721b",
+      "workerBoundary": false
+    },
+    {
+      "index": 2745,
+      "time": 91.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-2745-t0091.500.png",
+      "sha256": "66bdc8df8c7b0e37a74a923ab34e6a2534a3da490f00234caa38968534f8225c",
+      "workerBoundary": false
+    },
+    {
+      "index": 3015,
+      "time": 100.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-3015-t0100.500.png",
+      "sha256": "a92857202aef82a2b172647ce3fba3d0dc5aa6d60e559db6264490454dc91caa",
+      "workerBoundary": false
+    },
+    {
+      "index": 3111,
+      "time": 103.7,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-3111-t0103.700.png",
+      "sha256": "9ecba5266667f962364abdf68ed464a102e684d4a391656ab454ee6597e08689",
+      "workerBoundary": false
+    },
+    {
+      "index": 3255,
+      "time": 108.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-3255-t0108.500.png",
+      "sha256": "af4b5a654ad314e56b21d5d2e9234574ee51193618c95eb949724f4d84e75736",
+      "workerBoundary": false
+    },
+    {
+      "index": 3374,
+      "time": 112.46666666666667,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-3374-t0112.467.png",
+      "sha256": "426fca6d215600e4b3a8f45397ad117fa9c3fad3fed8d2800c167d76e163f7df",
+      "workerBoundary": true
+    },
+    {
+      "index": 3375,
+      "time": 112.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-3375-t0112.500.png",
+      "sha256": "e4d7e1e785b8f288db82cef978040f62ceb1f7b4bd876dd61ae285dab5e92264",
+      "workerBoundary": true
+    },
+    {
+      "index": 3376,
+      "time": 112.53333333333333,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-3376-t0112.533.png",
+      "sha256": "acdee2d1e184b0fbbbed763a5ccaa8f35b0a45521cd40bf47de2f3de4e9992fb",
+      "workerBoundary": true
+    },
+    {
+      "index": 3546,
+      "time": 118.2,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-3546-t0118.200.png",
+      "sha256": "358ed9c60c604c057d99835d3f053730d4e302470e14111608245b90ab4d44ff",
+      "workerBoundary": false
+    },
+    {
+      "index": 3660,
+      "time": 122.0,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-3660-t0122.000.png",
+      "sha256": "596d7dc43e75ba4cee666b0890fd499a0714115117581a07c45909a7bbab0b69",
+      "workerBoundary": false
+    },
+    {
+      "index": 4005,
+      "time": 133.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-4005-t0133.500.png",
+      "sha256": "ef2da8f9fc96f6a6603f9f40b02e8860353d698ae66124f515222b984d58538f",
+      "workerBoundary": false
+    },
+    {
+      "index": 4140,
+      "time": 138.0,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-4140-t0138.000.png",
+      "sha256": "d020e6dc8a91e28914c17bbec44effa04f02409f38c26a8bbea8d1ccc8c37edb",
+      "workerBoundary": false
+    },
+    {
+      "index": 4275,
+      "time": 142.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-4275-t0142.500.png",
+      "sha256": "09b48e6f0465fbfdd29f5e1697831dd02da792b2eaa016427337e575dcaadf37",
+      "workerBoundary": false
+    },
+    {
+      "index": 4425,
+      "time": 147.5,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-4425-t0147.500.png",
+      "sha256": "1c047b623f274ab80403df4c5cad9073ec5f87c4847ccdc77ae59dc04ebd4928",
+      "workerBoundary": false
+    },
+    {
+      "index": 4497,
+      "time": 149.9,
+      "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-4497-t0149.900.png",
+      "sha256": "c895a7ae50223bab6ac686f8c180c69bb4cf664c499b5b626797e54a023dae23",
+      "workerBoundary": false
+    }
+  ],
+  "fatal": null,
+  "beforeHash": "20558943db61ed21ba568fc51feaeece0a7f81d49a381f28eec55d7358d85c58",
+  "bytes": 9990161,
+  "probe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 1920,
+        "height": 1080,
+        "coded_width": 1920,
+        "coded_height": 1080,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 0,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "pix_fmt": "yuv420p",
+        "level": 40,
+        "color_range": "tv",
+        "color_space": "bt709",
+        "color_transfer": "bt709",
+        "color_primaries": "bt709",
+        "chroma_location": "center",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "time_base": "1/15360",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 2304000,
+        "duration": "150.000000",
+        "bit_rate": "531773",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "4500",
+        "extradata_size": 52,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.19.101 libx264"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/workspace/outputs/incident-lens/incident-lens.mp4",
+      "nb_streams": 1,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "150.000000",
+      "size": "9990161",
+      "bit_rate": "532808",
+      "probe_score": 100,
+      "tags": {
+        "minor_version": "512",
+        "major_brand": "isom",
+        "compatible_brands": "isomiso2avc1mp41",
+        "hyperframes_version": "0.10.0",
+        "hyperframes_renderer": "hyperframes",
+        "encoder": "Lavf61.7.103"
+      }
+    }
+  },
+  "decodeProgress": {
+    "frame": "4500",
+    "fps": "2071.00",
+    "stream_0_0_q": "-0.0",
+    "bitrate": "N/A",
+    "total_size": "N/A",
+    "out_time_us": "150000000",
+    "out_time_ms": "150000000",
+    "out_time": "00:02:30.000000",
+    "dup_frames": "0",
+    "drop_frames": "0",
+    "speed": "  69x",
+    "progress": "end"
+  },
+  "boundaryContinuity": [
+    {
+      "boundarySeconds": 37.5,
+      "beforeToAt": {
+        "meanAbsoluteChannelDifference": [
+          0.18431037808641976,
+          0.2866782407407407,
+          0.38403742283950615
+        ],
+        "channelRMS": [
+          4.119274458918856,
+          6.465390334979164,
+          8.507227546309746
+        ],
+        "exactPixels": false
+      },
+      "atToAfter": {
+        "meanAbsoluteChannelDifference": [
+          0.16411554783950616,
+          0.24927806712962963,
+          0.32708863811728395
+        ],
+        "channelRMS": [
+          3.793628664136492,
+          5.933982266908242,
+          7.760760991615544
+        ],
+        "exactPixels": false
+      }
+    },
+    {
+      "boundarySeconds": 75,
+      "beforeToAt": {
+        "meanAbsoluteChannelDifference": [
+          0.44862172067901235,
+          0.2992896412037037,
+          0.40005015432098767
+        ],
+        "channelRMS": [
+          1.459468803988223,
+          1.0830477276654222,
+          1.3366913731899723
+        ],
+        "exactPixels": false
+      },
+      "atToAfter": {
+        "meanAbsoluteChannelDifference": [
+          0.031411554783950614,
+          0.027255015432098767,
+          0.036206114969135804
+        ],
+        "channelRMS": [
+          0.5975834663278387,
+          0.570856143096587,
+          0.5985575349832171
+        ],
+        "exactPixels": false
+      }
+    },
+    {
+      "boundarySeconds": 112.5,
+      "beforeToAt": {
+        "meanAbsoluteChannelDifference": [
+          0.006516203703703704,
+          0.005913869598765432,
+          0.007437789351851852
+        ],
+        "channelRMS": [
+          0.27118388993539755,
+          0.25969715416753425,
+          0.27140697795964125
+        ],
+        "exactPixels": false
+      },
+      "atToAfter": {
+        "meanAbsoluteChannelDifference": [
+          0.007100694444444444,
+          0.005848765432098765,
+          0.006832561728395061
+        ],
+        "channelRMS": [
+          0.30913465692333997,
+          0.27634177432043805,
+          0.26609639544095043
+        ],
+        "exactPixels": false
+      }
+    }
+  ],
+  "afterHash": "20558943db61ed21ba568fc51feaeece0a7f81d49a381f28eec55d7358d85c58",
+  "qualification": "Executed media checks only; decoded image witnesses await independent visual review record. No production/provider/real-user/Site claim."
+}

@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "ffmpeg",
+    "-hide_banner",
+    "-v",
+    "error",
+    "-xerror",
+    "-i",
+    "/workspace/outputs/incident-lens/incident-lens.mp4",
+    "-vf",
+    "select=eq(n\\,1929)",
+    "-frames:v",
+    "1",
+    "/tmp/canvas-film-q-media-9f5c514/frames/frame-1929-t0064.300.png"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "path": "/tmp/canvas-film-q-media-9f5c514/frames/frame-1929-t0064.300.png",
+  "sha256": "c58ea88f0651b35655403353cdd7009f918b4ff410cb326bb9bc48d235aafed6"
+}

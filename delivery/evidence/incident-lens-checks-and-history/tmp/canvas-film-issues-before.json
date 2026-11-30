@@ -1,0 +1,66 @@
+{
+  "at": "2026-11-30T06:44:25.060751+00:00",
+  "scope": "Scripted film only; not production bugs or runtime acceptance.",
+  "issues": [
+    {
+      "id": "FILM-01",
+      "kind": "visual",
+      "beforeCommit": "b2af4ca373a73e71176acce7445d767e7b15c729",
+      "status": "repair_requested",
+      "observation": "At86.5s Maya cursorlabel covers the changed-input explanation.",
+      "expected": "Read decision text unobscured; pointer parks clear of important copy.",
+      "evidence": "/tmp/canvas-film-b2af4ca-frames/frame-03-at-86.5s.png"
+    },
+    {
+      "id": "FILM-02",
+      "kind": "interaction_attribution",
+      "beforeCommit": "b2af4ca373a73e71176acce7445d767e7b15c729",
+      "status": "repair_requested",
+      "observation": "At103.7\u2013108.5s Leo pointer sits on Maya-owned Resume action while Maya edits.",
+      "expected": "Maya performs Resume afteredit; Leo comments/observes on preview.",
+      "evidence": "/tmp/canvas-film-b2af4ca-frames/frame-05-at-108.5s.png"
+    },
+    {
+      "id": "FILM-03",
+      "kind": "visual",
+      "beforeCommit": "b2af4ca373a73e71176acce7445d767e7b15c729",
+      "status": "repair_requested",
+      "observation": "Card expand action shows an unsupported glyph.",
+      "expected": "Recognizable inlineSVG expandicon independent of font coverage.",
+      "evidence": "/tmp/canvas-film-b2af4ca-frames/frame-03-at-86.5s.png"
+    },
+    {
+      "id": "FILM-04",
+      "kind": "story_state",
+      "beforeCommit": "b2af4ca373a73e71176acce7445d767e7b15c729",
+      "status": "repair_requested",
+      "observation": "APIv1 footer Recipient has not run persists until67.7s; receiving run starts45.75s.",
+      "expected": "Status follows real scripted run state or neutral published-output wording.",
+      "evidence": "V frozen-source review film.js31"
+    },
+    {
+      "id": "FILM-05",
+      "kind": "story_state",
+      "beforeCommit": "b2af4ca373a73e71176acce7445d767e7b15c729",
+      "status": "repair_requested",
+      "observation": "Regression-focus FAIL appears61.1s before explicitRun61.2s and running/failedevents.",
+      "expected": "Focusedcheckpane transitions ready\u2192running\u2192failed in order; no failure beforeRun.",
+      "evidence": "V frozen-source review film.js84/141"
+    },
+    {
+      "id": "FILM-06",
+      "kind": "layout",
+      "beforeCommit": "24380172ba210992d834e3dee44ad5ae0219dc7c",
+      "status": "repair_requested",
+      "observation": "Focused API publication-byline is clipped by its own actionfooter in43s view.",
+      "expected": "Byline fits inside publishedoutput body atfulltextsize.",
+      "evidence": "/tmp/canvas-film-2438017-full-check/report.json and V243retainedframes"
+    }
+  ],
+  "layoutTriage": {
+    "fullCheckExitCode": 1,
+    "sourceCommit": "24380172ba210992d834e3dee44ad5ae0219dc7c",
+    "inspectorUntruncated": "/tmp/canvas-film-2438017-inspect-full.json",
+    "notes": "Intentional infinitecanvasoffscreen panes/modalunderlays/crossfades require scopedmarkers and documentation; realclipping/pointercoverage mustbefixed, not ignored."
+  }
+}

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "revision": 106,
+  "revision": 107,
   "metadata": {
     "title": "Canvas IDE \u00b7 Delivery",
     "goal": "Ship a multiplayer IDE on existing foundations, advancing only through verified increments.",
-    "updatedAt": "2026-11-30T06:35:03.064590+00:00",
+    "updatedAt": "2026-11-30T07:36:42.100264+00:00",
     "releaseState": "not_ready",
-    "summary": "REAL PRODUCT REMAINS PAUSED. Active user-authorized work: make the scripted150second Incident Lens film and HTMLplayer. Visualidentity/CLI/fonts/localanimationassets prepared; composition being authored; frameQC/render/publication pending. No product builds/tests or sprint gates resumed. Eight of54 accepted; full17+9+2 unrun; live-provider acceptance deferred.",
+    "summary": "REAL PRODUCT REMAINS PAUSED. The separate Incident Lens scripted film is complete:150s1080p30fpsMP4, self-contained HTML player, independent source/media/package checks and private publication. Watch: https://canvas-terminal-film-raagul.raagulmanoharan.chatgpt.site. All people/agents/results are authored. Hosted browser QA unavailable after managed-preview EPERM. No product cards, builds, sprint/value gates or human-study results advanced;8of54 accepted, full17+9+2 unrun, live-provider acceptance deferred.",
     "verifiedProductBuilds": 0,
     "workingPolicy": [
       "One builder per packet; independent review and verification.",
@@ -18,7 +18,7 @@
     "northStar": "A true human\u2013human and human\u2013agent collaboration surface, as approachable as FigJam for code.",
     "plan": {
       "document": "docs/north-star-delivery-plan.md",
-      "state": "product_paused_vignette_planning",
+      "state": "product_paused_vignette_film_delivered",
       "flagship": "two_humans_two_agents",
       "chaining": "manual_per_card",
       "cardViews": [
@@ -27,7 +27,7 @@
         "Changes"
       ],
       "scope": "Existing 54 cards and 11 modules retained; no automatic graph scheduler.",
-      "execution": "Real product build/test work paused by user. Separate scripted vignette planning may continue; it cannot qualify any product, runtime, UX or sprint gate.",
+      "execution": "Real product build/test work paused by user. Separate scripted vignette delivered; it cannot qualify any product, runtime, UX or sprint gate.",
       "interactionPrototype": {
         "url": "https://canvas-terminal-interaction-raagul.raagulmanoharan.chatgpt.site",
         "status": "unaccepted_browser_unverified",
@@ -39,7 +39,7 @@
         "storyboard": "prototypes/incident-lens-vignette/storyboard.json",
         "title": "Incident Lens",
         "durationSeconds": 150,
-        "state": "film_authoring",
+        "state": "film_published",
         "productionAcceptance": false,
         "builder": "W",
         "reviewer": "V",
@@ -48,9 +48,50 @@
         "toolingCommit": "75dca338090593686861b2024018866f0d74c914",
         "project_id": "appgprj_6b0d18d41278819191f05f983c7393c0",
         "deliverables": {
-          "HTML": "building",
-          "MP4": "pending"
-        }
+          "HTML": "published_self_contained_player",
+          "MP4": "rendered_and_independently_verified"
+        },
+        "sourceCommit": "9f5c514e2ced5fabf3f9d8a76d3fefcb307b2775",
+        "url": "https://canvas-terminal-film-raagul.raagulmanoharan.chatgpt.site",
+        "siteSourceCommit": "4ab7c0095a229f396e2fd2b4151a3a1269a791e8",
+        "delivery": "prototypes/incident-lens-vignette/delivery.json",
+        "qa": "prototypes/incident-lens-vignette/QA.md",
+        "validation": {
+          "fullCompositionCheck": "pass_lint_runtime_layout_contrast",
+          "sourcePlayer": "pass_bounded_independent_checks",
+          "media": "pass_metadata_full_decode_and_sampled_visual_review",
+          "package": "pass_independent_hash_continuity",
+          "hostedBrowser": "unverified_managed_preview_EPERM",
+          "humanStudy": "not_run"
+        },
+        "evidence": [
+          {
+            "path": "delivery/evidence/incident-lens-source-qa-9f5c514/archive-index.json",
+            "sha256": "298603c13275e5b7e5b620bdf888a96364aa3278dccf1be1c430d34befd4a38b"
+          },
+          {
+            "path": "delivery/evidence/incident-lens-media-qa-9f5c514/archive-index.json",
+            "sha256": "7a65335ff9014da2e2f7f6bfb7c1ab7f7da4cd93dbac167d58608766f5a37223"
+          },
+          {
+            "path": "delivery/evidence/incident-lens-source-review-9f5c514/archive-index.json",
+            "sha256": "daa74ee6605a20365f6575b9ede6e99b4c7bcb9721f319fd19f4c8957ee3395b"
+          },
+          {
+            "path": "delivery/evidence/incident-lens-package-review-9f5c514/archive-index.json",
+            "sha256": "f64250db6f707d0080e7aec051248d101e8acbac2f6aeb53e8aecd253fbc2496"
+          },
+          {
+            "path": "delivery/evidence/incident-lens-checks-and-history/archive-index.json",
+            "sha256": "9d65373a0c08f0a97dd21ab29ee13ed0c612f7d86708eb0ccf6adb930d928410"
+          },
+          {
+            "path": "delivery/evidence/incident-lens-publication/archive-index.json",
+            "sha256": "742e79d44dbd9c9630c26267a7f1e4b6656da64b5c3a2175919720c42fb240f0"
+          }
+        ],
+        "productionCardsAdvanced": [],
+        "gatesAdvanced": []
       }
     }
   },
@@ -20926,6 +20967,13 @@
       "action": "vignette_film_authoring_authorized",
       "cardId": "G0",
       "reason": "User go ahead and make the film. Scope ONLY scriptedfilm/player/render, not the paused real product. Exact local film dependencies and typography pinned; new privateSite identity persisted, unpublished. Production54cards/gates remain unchanged."
+    },
+    {
+      "at": "2026-11-30T07:36:42.100264+00:00",
+      "actor": "L",
+      "action": "scripted_film_delivered",
+      "cardId": "G0",
+      "reason": "User-authorized film only. Exact9f source,150second1080p30fpsH264 export, independent source/media/package review and private Site publication complete. Managed Site browser QA remains unverified after infrastructure EPERM. No real product, human study, provider, sprint or value gate is advanced; actual product hold remains."
     }
   ]
 }

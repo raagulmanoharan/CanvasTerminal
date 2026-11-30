@@ -1,0 +1,99 @@
+{
+  "kind": "film_final_delivery_package_continuity_review",
+  "actor": "V",
+  "reviewedAt": "2026-11-30T07:32:50.671328+00:00",
+  "sourceCommit": "9f5c514e2ced5fabf3f9d8a76d3fefcb307b2775",
+  "result": "approved_bounded_package_continuity_only",
+  "project_id": "appgprj_6b0d18d41278819191f05f983c7393c0",
+  "staticDirectory": "dist",
+  "blockingFindings": [],
+  "continuity": {
+    "exactSevenRegularFilesNoSymlinksOrExtraPaths": true,
+    "files": {
+      "THIRD-PARTY-NOTICES.txt": {
+        "sha256": "b52f14c31bf11bf5867ce533fb06acd8e58f659724bedeefafc26360a94f427e",
+        "bytes": 10506
+      },
+      "composition.html": {
+        "sha256": "e0fc416e4f6ef1e3db61c7715e1dbf83635c280f1500e87ce15c5d38399c17eb",
+        "bytes": 273895
+      },
+      "incident-lens.html": {
+        "sha256": "437c3eb8fa2e878643e338faf545e2d89e8ae2831775eff99c06d28d393663aa",
+        "bytes": 368336
+      },
+      "incident-lens.mp4": {
+        "sha256": "20558943db61ed21ba568fc51feaeece0a7f81d49a381f28eec55d7358d85c58",
+        "bytes": 9990161
+      },
+      "index.html": {
+        "sha256": "437c3eb8fa2e878643e338faf545e2d89e8ae2831775eff99c06d28d393663aa",
+        "bytes": 368336
+      },
+      "poster.jpg": {
+        "sha256": "beb4a846527c0846b0e1a612bd19008743fe3cb17fcdc03e071b680450712e14",
+        "bytes": 155604
+      },
+      "provenance.json": {
+        "sha256": "07abf49579a55ed980cbcad38104fc625be75a11e904888fcb4601f308fa973c",
+        "bytes": 3318
+      }
+    },
+    "all13ProvenanceInputsMatchFrozenSourceAndLedger": true,
+    "all6DeclaredOutputHashesAndSizesMatch": true,
+    "provenanceItselfHasIndependentHash": "07abf49579a55ed980cbcad38104fc625be75a11e904888fcb4601f308fa973c",
+    "sourceLedgerSha256": "fa03bc3ae78e5b3f8ea3e7791a9e78c628c06db253d4c58e506776ced1cb847c",
+    "decodedSrcdocEqualsCompositionHTML": true,
+    "exactWrappedGSAPFilmPlayerScripts": true,
+    "exactFontInlinedCSS": true,
+    "verifiedFontReferences": 7,
+    "distinctOriginalFonts": 5,
+    "externalRuntimeReferences": 0,
+    "scriptExecutionOrderPreserved": true,
+    "HTMLPlayerDownloadAliasEqual": true,
+    "payloadHashesUnchangedOnFinalReread": true
+  },
+  "mediaBinding": {
+    "mp4Sha256": "20558943db61ed21ba568fc51feaeece0a7f81d49a381f28eec55d7358d85c58",
+    "mp4Bytes": 9990161,
+    "QReviewSha256": "b217ca0178aec5f5712d0bba48accdcac0bfb5d9c8568030ae14634d09a3e1ea",
+    "QManifestSha256": "41f873e0191e80acb51d1d10877105651734df960247586f214bf90fc893acc1",
+    "QManifestPayloadHashesVerified": 43,
+    "QMetadata": {
+      "codec": "H.264",
+      "durationSeconds": 150,
+      "width": 1920,
+      "height": 1080,
+      "frameRate": "30/1",
+      "frames": 4500,
+      "streams": 1
+    },
+    "QActualScriptExitCode": 0,
+    "attribution": "Q actual metadata/decode/decoded-frame checks inspected, not repeated by V."
+  },
+  "browserBoundary": {
+    "hostedBrowserQA": "unverified",
+    "compiledOpaqueFilePlayer": "not_run_due_policy per retained Q review",
+    "managedPreviewActualExitCode": 1,
+    "managedPreviewError": "listen EPERM 127.0.0.1:4173 before URL",
+    "workaroundUsedByV": false,
+    "HTMLParserUse": "Read-only structural/source decoding audit, not actual browser parsing or execution."
+  },
+  "limits": [
+    "Single-file HTML contains code/style/fonts and an iframe srcdoc; MP4/poster/notices/provenance are separate regular delivery files.",
+    "Site identity/configuration is bound to the known manifest only. No native Site/audience/source-push/publication verification performed by V.",
+    "No new source, runtime, server/browser, helper execution, media decode/render, product tests or publication.",
+    "Every person/agent/command/result is authored. This establishes no product, human value, usability, real multiplayer or provider gate. Real product remains paused."
+  ],
+  "VOperations": {
+    "sourceEdits": 0,
+    "runtime": 0,
+    "server": 0,
+    "browser": 0,
+    "publication": 0,
+    "mediaDecodeOrRender": 0,
+    "productTests": 0
+  },
+  "productGatesPassed": [],
+  "userOrValueGatesPassed": []
+}

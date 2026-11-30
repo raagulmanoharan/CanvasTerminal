@@ -1,0 +1,84 @@
+{
+  "subject": "9f5c514e2ced5fabf3f9d8a76d3fefcb307b2775",
+  "scope": "Independent bounded offline HyperFrames film QA; no overall film, hosted Site, product, real multiplayer or human UX acceptance claim",
+  "actualExitCode": 0,
+  "command": "HYPERFRAMES_BROWSER_PATH=/tmp/canvas-film-browser/chrome-headless-shell-linux64/chrome-headless-shell PUPPETEER_EXECUTABLE_PATH=/tmp/canvas-film-browser/chrome-headless-shell-linux64/chrome-headless-shell HYPERFRAMES_NO_TELEMETRY=1 node /tmp/canvas-film-q-9f5c514/verify.mjs > /tmp/canvas-film-q-9f5c514/command.log 2>&1",
+  "sdk": {
+    "package": "@hyperframes/producer",
+    "version": "0.10.0",
+    "serverUrl": "http://localhost:43841",
+    "options": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "format": "png"
+    },
+    "browser": "HeadlessChrome/158.0.8127.88",
+    "executablePath": "/tmp/canvas-film-browser/chrome-headless-shell-linux64/chrome-headless-shell"
+  },
+  "result": "pass for executed bounded checks",
+  "counts": {
+    "passed": 14,
+    "failed": 0,
+    "playerPassed": 8,
+    "playerFailed": 0
+  },
+  "storyInvariants": 8,
+  "gestureTargets": 14,
+  "reverseComparisons": 12,
+  "jumpComparisons": 12,
+  "runtimeErrors": [],
+  "trackedSourceFiles": 23,
+  "sourceUnchanged": true,
+  "visualReview": [
+    {
+      "time": 86.5,
+      "path": "frames/frame_008650.png",
+      "observed": "API v2 published, UI still v1 selected; explicit update dialog readable; cursor labels parked above cards and clear of dialog/footer/navigation; API publish byline readable."
+    },
+    {
+      "time": 103.7,
+      "path": "frames/frame_010370.png",
+      "observed": "Acknowledged Maya control and old code visible before edit; no Leo pointer on Maya Resume action."
+    },
+    {
+      "time": 108.5,
+      "path": "frames/frame_010850.png",
+      "observed": "Maya label edit and separate Failure events metric visible; no Leo pointer on Resume."
+    },
+    {
+      "time": 133.5,
+      "path": "frames/frame_013350.png",
+      "observed": "Authored checks show six passed; Apply remains a separate action; both cursors parked above content."
+    },
+    {
+      "time": 142.5,
+      "path": "frames/frame_014250.png",
+      "observed": "Expanded reviewed preview shows 73 customers, 286 events, Europe, INC-204; Maya label outside the preview and no obstruction of result or share control."
+    },
+    {
+      "time": 147.5,
+      "path": "frames/frame_014750.png",
+      "observed": "Wide final canvas shows the five connected cards, corrected metric and authored checks; cursors above work cards."
+    },
+    {
+      "time": 149.9,
+      "path": "frames/frame_014990.png",
+      "observed": "Final wide composition holds stable with same layout and corrected result."
+    }
+  ],
+  "preservedLimit": {
+    "name": "compiled-opaque-file",
+    "status": "not_run_due_policy",
+    "checks": [],
+    "errors": [],
+    "reason": "Prior 2438017 file:// load blocked by browser administration; root explicitly forbids retry or bypass."
+  },
+  "notRun": [
+    "Actual MP4 metadata/decode/frame verification pending render",
+    "Hosted Site browser QA pending separate managed URL/READY",
+    "Product behavior and human UX/value gates remain out of scope"
+  ],
+  "method": "Same meaningful 2438017 assertions rebound to frozen 9f5c514 source. Added actual HTTP/request/console URL diagnostics and two wide-hold captures. No source mutations. The previous 2438017 exit-1 report remains preserved independently.",
+  "next": "Await actual rendered MP4 for phase 2."
+}

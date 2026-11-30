@@ -1,0 +1,69 @@
+{
+  "kind": "film_only_packaging_source_artifact_review",
+  "actor": "V",
+  "reviewedAt": "2026-11-30T07:01:20.887365+00:00",
+  "result": "approved_current_bounded_source_and_artifact_transform_only",
+  "helper": {
+    "path": "/workspace/canvas-ide/prototypes/incident-lens-vignette/tools/package-film.mjs",
+    "sha256": "8ed2439461cb09feba22d081b751a26e08802f7957aa35e48f33c62ab4c2b3aa",
+    "commitStatus": "Root-owned uncommitted helper at review; exact bytes copied here."
+  },
+  "sourceCommit": "24380172ba210992d834e3dee44ad5ae0219dc7c",
+  "outputDirectory": "/tmp/canvas-film-2438017-web",
+  "verified": {
+    "all13InputHashesMatchFrozen243Ledger": true,
+    "all4DeclaredOutputHashesMatchBytes": true,
+    "playerAndDownloadAliasByteEqual": true,
+    "iframeSrcdocDecodesExactlyToCompositionHTML": true,
+    "compositionGSAPAndFilmScriptsExactWithWrapperEscaping": true,
+    "playerScriptExactWithWrapperEscaping": true,
+    "GSAPBeforeBodyFilmAfterApp": true,
+    "deferredPlayerMovedAfterControlsAndFooterBeforeBodyEnd": true,
+    "all7DataFontReferencesMatch5OriginalFonts": true,
+    "noExternalScriptStylesheetOrIframeSrcReferences": true,
+    "sameWindowCheckedPostMessageTimelineBridge": true,
+    "noticesCopiedWithOriginalHash": true
+  },
+  "provenanceSha256": "aadf601bb6c8e5bac54d06765cc291744469a586e22993990b08c17e67b0e628",
+  "outputs": {
+    "index.html": {
+      "sha256": "62d08b04b836a91d7af6b4f56a5e0624976c42ab1bd7d9ec08a929d04182972e",
+      "bytes": 361784
+    },
+    "incident-lens.html": {
+      "sha256": "62d08b04b836a91d7af6b4f56a5e0624976c42ab1bd7d9ec08a929d04182972e",
+      "bytes": 361784
+    },
+    "composition.html": {
+      "sha256": "1bad256f8d587d226a7e8948826412497d30222a886bfd2db082245c3565d51d",
+      "bytes": 267928
+    },
+    "THIRD-PARTY-NOTICES.txt": {
+      "sha256": "b52f14c31bf11bf5867ce533fb06acd8e58f659724bedeefafc26360a94f427e",
+      "bytes": 10506
+    }
+  },
+  "limits": [
+    "HTMLParser-based structure/data checks are read-only source analysis, not actual browser parsing, srcdoc execution or playback. Q owns those observations.",
+    "Approval is bounded to this known fixed input and exact helper bytes; the helper is not reviewed as a general-purpose HTML rewriter.",
+    "Optional MP4/poster inputs are absent in these actual outputs; render/media validation remains root-owned.",
+    "The243 authored film still has previously reported layout/render blockers; packaging does not clear them.",
+    "Real product build/testing remains paused; no product, harness, multiplayer or usability proof."
+  ],
+  "reviewToolObservation": {
+    "initialReaderExitCode": 1,
+    "classification": "V static reader Python regex quoting SyntaxError before any read/audit body executed; unrelated to helper or film.",
+    "correction": "Corrected the reader regex only; no source/helper/runtime was executed or changed.",
+    "correctedReaderExitCode": 0
+  },
+  "VOperations": {
+    "sourceEdits": 0,
+    "helperOrCompositionRuntime": 0,
+    "browser": 0,
+    "server": 0,
+    "productTests": 0,
+    "render": 0,
+    "publication": 0
+  },
+  "productGatesPassed": []
+}

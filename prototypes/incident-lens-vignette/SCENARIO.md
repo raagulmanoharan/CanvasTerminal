@@ -1,6 +1,6 @@
 # Incident Lens — a collaboration vignette
 
-Status: scenario and interaction design plan. The real product build and runtime tests are paused by the user. No composition HTML or video has been authored in this packet.
+Status: film authored, independently checked and published. [Watch Incident Lens](https://canvas-terminal-film-raagul.raagulmanoharan.chatgpt.site). A 150-second H.264 export and self-contained HTML player are complete; see [QA.md](QA.md) and [delivery.json](delivery.json) for results and exact hashes. The real product build and runtime tests remain paused by the user.
 
 ## The film
 

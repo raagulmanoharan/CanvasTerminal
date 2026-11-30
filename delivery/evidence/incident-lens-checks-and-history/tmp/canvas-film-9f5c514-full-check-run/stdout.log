@@ -1,0 +1,5945 @@
+
+> check
+> hyperframes check /tmp/canvas-film-source-9f5c514 --json --max-issues 1000 --at 4,13.5,18,27.5,43,45.45,58.8,61.1,61.6,62.5,75,86.5,90.45,98.15,100.5,103.7,108.5,116.15,122,129.15,133.5,136.95,140,142.5,147.5,149.5 --budget 4m
+
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 8,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 40.223,
+        "selector": "#handoff-summary > p:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 997.96,
+          "top": 527.41,
+          "right": 1549.8,
+          "bottom": 561.07,
+          "width": 551.84,
+          "height": 33.66
+        },
+        "containerSelector": "#maya > span:nth-of-type(2)",
+        "text": "Incident impact response for the summary view.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 997.96,
+          "y": 527.41,
+          "width": 551.84,
+          "height": 33.66
+        },
+        "firstSeen": 40.223,
+        "lastSeen": 40.223,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.223
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 44.413,
+        "selector": "#accept-input-run",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1054.06,
+          "top": 842.64,
+          "right": 1262.86,
+          "bottom": 873.23,
+          "width": 208.8,
+          "height": 30.59
+        },
+        "containerSelector": "#maya > span:nth-of-type(2)",
+        "text": "Accept input & Run",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1054.06,
+          "y": 842.64,
+          "width": 208.8,
+          "height": 30.59
+        },
+        "firstSeen": 44.413,
+        "lastSeen": 44.413,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          44.413
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 54.469,
+        "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 369.72,
+          "top": 532.3,
+          "right": 580.88,
+          "bottom": 562.9,
+          "width": 211.16,
+          "height": 30.6
+        },
+        "containerSelector": "#leo > span:nth-of-type(2)",
+        "text": "checkout_failed",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 369.72,
+          "y": 532.3,
+          "width": 211.16,
+          "height": 30.6
+        },
+        "firstSeen": 54.469,
+        "lastSeen": 54.469,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          54.469
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 57.821,
+        "selector": "#count-comment > p:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 914.32,
+          "top": 684.28,
+          "right": 1234.87,
+          "bottom": 717.94,
+          "width": 320.55,
+          "height": 33.66
+        },
+        "containerSelector": "#leo > span:nth-of-type(2)",
+        "text": "286 events. Only 73 people.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 914.32,
+          "y": 684.28,
+          "width": 320.55,
+          "height": 33.66
+        },
+        "firstSeen": 57.821,
+        "lastSeen": 57.821,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          57.821
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 60.335,
+        "selector": "#sample-reader > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 239.08,
+          "top": 268.63,
+          "right": 501.27,
+          "bottom": 303.31,
+          "width": 262.19,
+          "height": 34.68
+        },
+        "containerSelector": "#regression-focus > div:nth-of-type(1)",
+        "text": "checkout-retries.json ×",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 239.08,
+          "y": 268.63,
+          "width": 262.19,
+          "height": 34.68
+        },
+        "firstSeen": 60.335,
+        "lastSeen": 60.335,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          60.335
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 60.335,
+        "selector": "#sample-reader > div:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 832.1,
+          "top": 268.63,
+          "right": 848.02,
+          "bottom": 303.31,
+          "width": 15.92,
+          "height": 34.68
+        },
+        "containerSelector": "#regression-focus > div:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "×",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 832.1,
+          "y": 268.63,
+          "width": 15.92,
+          "height": 34.68
+        },
+        "firstSeen": 60.335,
+        "lastSeen": 60.335,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          60.335
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 83.799,
+        "selector": "#update-summary > p:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 997.96,
+          "top": 680.77,
+          "right": 1484.26,
+          "bottom": 714.43,
+          "width": 486.3,
+          "height": 33.66
+        },
+        "containerSelector": "#maya > span:nth-of-type(2)",
+        "text": "Count people once. Keep retries as events.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 997.96,
+          "y": 680.77,
+          "width": 486.3,
+          "height": 33.66
+        },
+        "firstSeen": 83.799,
+        "lastSeen": 83.799,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          83.799
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 110.615,
+        "selector": "#copy-comment > p:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 932.68,
+          "top": 668.98,
+          "right": 1384.68,
+          "bottom": 738.34,
+          "width": 452,
+          "height": 69.36
+        },
+        "containerSelector": "#leo > span:nth-of-type(2)",
+        "text": "Yes — keep events secondary. The main number should mean people.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 932.68,
+          "y": 668.98,
+          "width": 452,
+          "height": 69.36
+        },
+        "firstSeen": 110.615,
+        "lastSeen": 110.615,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          110.615
+        ]
+      }
+    ],
+    "duration": 150,
+    "samples": [
+      4,
+      13.5,
+      18,
+      27.5,
+      43,
+      45.45,
+      58.8,
+      61.1,
+      61.6,
+      62.5,
+      75,
+      86.5,
+      90.45,
+      98.15,
+      100.5,
+      103.7,
+      108.5,
+      116.15,
+      122,
+      129.15,
+      133.5,
+      136.95,
+      140,
+      142.5,
+      147.5,
+      149.5
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 8,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      4,
+      58.8,
+      90.45,
+      122,
+      149.5
+    ],
+    "checked": 198,
+    "passed": 198
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 13,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 150 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.51 s (8.01–11.52 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 8.013,
+        "seconds": 3.506,
+        "floorSeconds": 3,
+        "until": 11.519
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Sample events\" (2 words) is on screen 0.27 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Sample events",
+        "selector": "#sample-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 70,
+          "y": 655.73,
+          "width": 25.340000000000003,
+          "height": 31.980000000000018
+        },
+        "time": 12.38,
+        "words": 2,
+        "seconds": 0.266,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 11.77,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 12.02,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 12.27,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 12.521,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 12.771,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.022,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.272,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"impact-contract.json · v1\" (4 words) is on screen 0.70 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "impact-contract.json · v1",
+        "selector": "#drag-contract",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 927.08,
+          "y": 567.73,
+          "width": 263.56000000000006,
+          "height": 30.600000000000023
+        },
+        "time": 39.441,
+        "words": 4,
+        "seconds": 0.704,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 38.815,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.065,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.316,
+            "opacity": 0.22,
+            "heightPx": 31
+          },
+          {
+            "time": 39.566,
+            "opacity": 0.75,
+            "heightPx": 31
+          },
+          {
+            "time": 39.816,
+            "opacity": 0.99,
+            "heightPx": 31
+          },
+          {
+            "time": 40.067,
+            "opacity": 0.75,
+            "heightPx": 31
+          },
+          {
+            "time": 40.317,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.568,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 40.818,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Started explicitly by Leo.\" (4 words) is on screen 0.99 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Started explicitly by Leo.",
+        "selector": "#regression-running > div:nth-of-type(2) > p:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 200.32,
+          "y": 509.45,
+          "width": 381.89000000000004,
+          "height": 32.64000000000004
+        },
+        "time": 61.681,
+        "words": 4,
+        "seconds": 0.986,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 61.102,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 61.352,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 61.603,
+            "opacity": 0.37,
+            "heightPx": 33
+          },
+          {
+            "time": 61.853,
+            "opacity": 0.91,
+            "heightPx": 33
+          },
+          {
+            "time": 62.104,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 62.354,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 62.604,
+            "opacity": 0.63,
+            "heightPx": 33
+          },
+          {
+            "time": 62.855,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.105,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 63.356,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.26 s (68.61–72.87 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 68.614,
+        "seconds": 4.257,
+        "floorSeconds": 3,
+        "until": 72.871
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 636 text elements stay under it for 0.5 s or more, the smallest \"L\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "L",
+        "selector": "#api-v2 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 221.02,
+          "y": 359.92,
+          "width": 9.58,
+          "height": 23.46
+        },
+        "time": 75.876,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.25,
+          0.25,
+          0.501,
+          0.501,
+          0.501,
+          0.501,
+          0.501,
+          0.751,
+          0.751,
+          0.751,
+          0.751,
+          1.002,
+          1.002,
+          1.002,
+          1.002,
+          1.002,
+          1.002,
+          1.002,
+          1.002,
+          1.252,
+          1.753,
+          7.012,
+          7.012,
+          7.012,
+          7.012,
+          7.012,
+          7.012,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          13.022,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          17.028,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          20.785,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          26.043,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          29.549,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          31.302,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          36.811,
+          39.566,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.067,
+          40.317,
+          40.317,
+          40.317,
+          40.317,
+          40.317,
+          40.317,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          46.077,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          48.831,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          53.339,
+          57.346,
+          57.346,
+          57.346,
+          58.347,
+          60.351,
+          60.351,
+          60.351,
+          60.351,
+          60.351,
+          60.351,
+          60.351,
+          60.601,
+          60.601,
+          60.601,
+          60.601,
+          60.601,
+          60.601,
+          60.601,
+          60.601,
+          60.601,
+          60.601,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          61.853,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          62.604,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          68.114,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          73.122,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          75.876,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          77.129,
+          80.885,
+          80.885,
+          80.885,
+          80.885,
+          80.885,
+          80.885,
+          80.885,
+          80.885,
+          80.885,
+          80.885,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          91.152,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          98.915,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.169,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          101.669,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          105.426,
+          110.434,
+          110.434,
+          110.434,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          116.694,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          121.452,
+          122.955,
+          122.955,
+          123.205,
+          123.205,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          124.457,
+          127.212,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          127.462,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          129.716,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.471,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          132.972,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          137.479,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          140.735,
+          141.235,
+          143.99,
+          143.99,
+          143.99,
+          143.99,
+          145.242,
+          145.242,
+          146.244,
+          146.244,
+          146.745,
+          146.745,
+          146.995,
+          146.995,
+          146.995,
+          146.995,
+          146.995,
+          147.245
+        ],
+        "fontPx": 11.52,
+        "floorPx": 28,
+        "seconds": 47.079,
+        "elements": [
+          {
+            "selector": "#api-v2 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 11.52,
+            "time": 75.876,
+            "seconds": 47.079
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 11.52,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 11.52,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#brief-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Shared context",
+            "fontPx": 12.8,
+            "time": 1.002,
+            "seconds": 11.518
+          },
+          {
+            "selector": "#brief-card > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "Pinned by Maya",
+            "fontPx": 12.8,
+            "time": 1.002,
+            "seconds": 11.518
+          },
+          {
+            "selector": "#brief-card > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 12.8,
+            "time": 1.002,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#sample-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "checkout-retries.json",
+            "fontPx": 12.8,
+            "time": 7.012,
+            "seconds": 5.759
+          },
+          {
+            "selector": "pre.mini-file",
+            "text": "customer: C-104 customer: C-104 customer: C-209",
+            "fontPx": 12.8,
+            "time": 7.012,
+            "seconds": 5.508
+          },
+          {
+            "selector": "#sample-card > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Added by Leo",
+            "fontPx": 12.8,
+            "time": 7.012,
+            "seconds": 5.508
+          },
+          {
+            "selector": "#sample-card > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 12.8,
+            "time": 7.012,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#api-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Leo + Claude · separate workspace",
+            "fontPx": 12.8,
+            "time": 13.022,
+            "seconds": 110.433
+          },
+          {
+            "selector": "#ui-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Maya + Codex · separate workspace",
+            "fontPx": 12.8,
+            "time": 20.785,
+            "seconds": 129.215
+          },
+          {
+            "selector": "#checks-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Leo · terminal workspace",
+            "fontPx": 12.8,
+            "time": 60.601,
+            "seconds": 89.399
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Output v2 published",
+            "fontPx": 12.8,
+            "time": 75.876,
+            "seconds": 47.83
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 12.8,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 12.8,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "checkout-retries.json",
+            "fontPx": 12.8,
+            "time": 75.876,
+            "seconds": 47.579
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Existing inputs unchanged",
+            "fontPx": 12.8,
+            "time": 75.876,
+            "seconds": 47.579
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "6 checks passed",
+            "fontPx": 12.8,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 12.8,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Current changes",
+            "fontPx": 12.8,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Previous run · failed: 73 expected, 286 received",
+            "fontPx": 12.8,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Nothing applied automatically",
+            "fontPx": 12.8,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Changes applied",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "✓ Fresh preview · contract v2 + Maya’s edit",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Europe ▾",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "09:20",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "09:35",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(3)",
+            "text": "09:50",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Maya’s edit retained",
+            "fontPx": 12.8,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#brief-corrected > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Maya + Leo",
+            "fontPx": 12.8,
+            "time": 146.995,
+            "seconds": 3.005
+          },
+          {
+            "selector": "#brief-corrected > div:nth-of-type(2) > div:nth-of-type(4)",
+            "text": "Clarified by Leo",
+            "fontPx": 12.8,
+            "time": 146.995,
+            "seconds": 3.005
+          },
+          {
+            "selector": "#brief-corrected > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 12.8,
+            "time": 147.245,
+            "seconds": 2.755
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "impact-contract.json · v2",
+            "fontPx": 13.44,
+            "time": 75.876,
+            "seconds": 47.579
+          },
+          {
+            "selector": "#edge-v2",
+            "text": "API v2",
+            "fontPx": 13.44,
+            "time": 91.152,
+            "seconds": 58.848
+          },
+          {
+            "selector": "#edge-checks",
+            "text": "Changes",
+            "fontPx": 13.44,
+            "time": 127.212,
+            "seconds": 22.788
+          },
+          {
+            "selector": "#brief-card > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Show affected customers.",
+            "fontPx": 14.08,
+            "time": 1.002,
+            "seconds": 12.019
+          },
+          {
+            "selector": "#brief-card > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Keep the region filter.",
+            "fontPx": 14.08,
+            "time": 1.002,
+            "seconds": 11.769
+          },
+          {
+            "selector": "#brief-card > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Explain the event timeline.",
+            "fontPx": 14.08,
+            "time": 1.002,
+            "seconds": 12.019
+          },
+          {
+            "selector": "span.sample-note",
+            "text": "286 failed requests",
+            "fontPx": 14.08,
+            "time": 7.012,
+            "seconds": 5.508
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 14.08,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 14.08,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 14.08,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 14.08,
+            "time": 75.876,
+            "seconds": 47.579
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "div.checks-lines > div:nth-of-type(1)",
+            "text": "Unique customers",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "div.checks-lines > div:nth-of-type(2)",
+            "text": "Retry regression",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "div.checks-lines > div:nth-of-type(3)",
+            "text": "Region filter",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "div.checks-lines > div:nth-of-type(4)",
+            "text": "Maya’s labels retained",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "div.checks-lines > div:nth-of-type(5)",
+            "text": "API contract",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "div.checks-lines > div:nth-of-type(6)",
+            "text": "Production build",
+            "fontPx": 14.08,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 14.08,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 14.08,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 14.08,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 14.08,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "failure events",
+            "fontPx": 14.08,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "· retries included",
+            "fontPx": 14.08,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#brief-corrected > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "73 unique customers.",
+            "fontPx": 14.08,
+            "time": 146.745,
+            "seconds": 3.255
+          },
+          {
+            "selector": "#brief-corrected > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "286 events, retries included.",
+            "fontPx": 14.08,
+            "time": 146.995,
+            "seconds": 3.005
+          },
+          {
+            "selector": "#brief-corrected > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Keep the event count secondary.",
+            "fontPx": 14.08,
+            "time": 146.995,
+            "seconds": 3.005
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Published by Leo",
+            "fontPx": 14.72,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "· Claude turn 2",
+            "fontPx": 14.72,
+            "time": 75.876,
+            "seconds": 47.579
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Run again",
+            "fontPx": 14.72,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#checks-passed > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Checks complete",
+            "fontPx": 14.72,
+            "time": 132.471,
+            "seconds": 17.529
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1)",
+            "text": "Checkout impact",
+            "fontPx": 14.72,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Reviewed result",
+            "fontPx": 14.72,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(4) > pre:nth-of-type(1)",
+            "text": "{ : 73, : 286 }",
+            "fontPx": 15.36,
+            "time": 75.876,
+            "seconds": 47.579
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(4) > pre:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "uniqueCustomerCount",
+            "fontPx": 15.36,
+            "time": 75.876,
+            "seconds": 47.579
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(4) > pre:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "eventCount",
+            "fontPx": 15.36,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > strong:nth-of-type(1)",
+            "text": "286",
+            "fontPx": 15.36,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "div.world-heading",
+            "text": "Incident Lens / checkout impact",
+            "fontPx": 16,
+            "time": 0,
+            "seconds": 13.021
+          },
+          {
+            "selector": "#api-v2 > div:nth-of-type(4) > h3:nth-of-type(1)",
+            "text": "Published output",
+            "fontPx": 16,
+            "time": 75.876,
+            "seconds": 47.329
+          },
+          {
+            "selector": "#ui-applied > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "customers impacted",
+            "fontPx": 16,
+            "time": 137.479,
+            "seconds": 12.521
+          },
+          {
+            "selector": "#brief-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Brief",
+            "fontPx": 17.28,
+            "time": 1.002,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#brief-card > div:nth-of-type(2) > h3:nth-of-type(1)",
+            "text": "Make incident impact clear.",
+            "fontPx": 17.28,
+            "time": 1.002,
+            "seconds": 11.769
+          },
+          {
+            "selector": "#maya > span:nth-of-type(2)",
+            "text": "Maya",
+            "fontPx": 17.28,
+            "time": 1.252,
+            "seconds": 11.769
+          },
+          {
+            "selector": "#leo > span:nth-of-type(2)",
+            "text": "Leo",
+            "fontPx": 17.28,
+            "time": 1.753,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#sample-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Sample events",
+            "fontPx": 17.28,
+            "time": 7.012,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#ui-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Incident UI",
+            "fontPx": 17.28,
+            "time": 145.242,
+            "seconds": 4.758
+          },
+          {
+            "selector": "#checks-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Checks",
+            "fontPx": 17.28,
+            "time": 145.242,
+            "seconds": 4.758
+          },
+          {
+            "selector": "#api-card > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Impact API",
+            "fontPx": 17.28,
+            "time": 146.244,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#brief-corrected > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Brief · updated",
+            "fontPx": 17.28,
+            "time": 146.745,
+            "seconds": 3.255
+          },
+          {
+            "selector": "#brief-corrected > div:nth-of-type(2) > h3:nth-of-type(1)",
+            "text": "Count people once.",
+            "fontPx": 17.28,
+            "time": 146.995,
+            "seconds": 3.005
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.34,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 18.36,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 18.36,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "div.status-left",
+            "text": "2 people · 2 agents",
+            "fontPx": 19,
+            "time": 0,
+            "seconds": 150
+          },
+          {
+            "selector": "div.status-left > span:nth-of-type(1)",
+            "text": "/ Incident Lens",
+            "fontPx": 19,
+            "time": 0,
+            "seconds": 150
+          },
+          {
+            "selector": "#activity-start",
+            "text": "09:41 · Maya pinned the feature brief",
+            "fontPx": 19,
+            "time": 0,
+            "seconds": 26.293
+          },
+          {
+            "selector": "#activity-parallel",
+            "text": "09:43 · Maya and Leo started separate cards",
+            "fontPx": 19,
+            "time": 26.043,
+            "seconds": 20.033
+          },
+          {
+            "selector": "#activity-handoff",
+            "text": "09:45 · Maya accepted contract v1 and started turn 2",
+            "fontPx": 19,
+            "time": 46.077,
+            "seconds": 12.27
+          },
+          {
+            "selector": "#activity-correction",
+            "text": "09:48 · Leo clarified people versus retry events",
+            "fontPx": 19,
+            "time": 58.347,
+            "seconds": 18.781
+          },
+          {
+            "selector": "#activity-update",
+            "text": "09:51 · Contract v2 available · UI still using v1",
+            "fontPx": 19,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#activity-v2",
+            "text": "09:52 · Maya updated the input and started turn 3",
+            "fontPx": 19,
+            "time": 91.152,
+            "seconds": 10.016
+          },
+          {
+            "selector": "#activity-human",
+            "text": "09:53 · Codex yielded · Maya has control",
+            "fontPx": 19,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#activity-resume",
+            "text": "09:54 · Maya resumed with her edits · turn 4",
+            "fontPx": 19,
+            "time": 116.694,
+            "seconds": 13.272
+          },
+          {
+            "selector": "#activity-checks",
+            "text": "09:56 · Leo ran checks on the reviewed changes",
+            "fontPx": 19,
+            "time": 129.716,
+            "seconds": 8.013
+          },
+          {
+            "selector": "#activity-applied",
+            "text": "09:57 · Leo applied reviewed changes",
+            "fontPx": 19,
+            "time": 137.479,
+            "seconds": 6.761
+          },
+          {
+            "selector": "#activity-shared",
+            "text": "09:58 · Maya shared the reviewed preview in this room",
+            "fontPx": 19,
+            "time": 143.99,
+            "seconds": 6.01
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2 + Maya’s UI edit",
+            "fontPx": 19.38,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2 + Maya’s UI edit",
+            "fontPx": 19.38,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2 + Maya’s UI edit",
+            "fontPx": 19.38,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "span.preview-header-right > span:nth-of-type(1)",
+            "text": "Same reviewed preview",
+            "fontPx": 19.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.app-preview.large > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Europe ▾",
+            "fontPx": 19.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.presence > span:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 20,
+            "time": 0.501,
+            "seconds": 149.499
+          },
+          {
+            "selector": "div.presence > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 20,
+            "time": 0.501,
+            "seconds": 149.499
+          },
+          {
+            "selector": "div.small",
+            "text": "Maya + Leo · no deployment",
+            "fontPx": 20,
+            "time": 143.99,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Ready",
+            "fontPx": 20.38,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.38,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.38,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "checkout-retries.json",
+            "fontPx": 20.38,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Starts this card only",
+            "fontPx": 20.38,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Claude working",
+            "fontPx": 20.4,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "checkout-retries.json",
+            "fontPx": 20.4,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "09:42 · started by Leo",
+            "fontPx": 20.4,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Claude · turn 1",
+            "fontPx": 20.4,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Ready",
+            "fontPx": 20.4,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Separate workspace",
+            "fontPx": 20.4,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Codex working",
+            "fontPx": 20.4,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "09:43 · started by Maya",
+            "fontPx": 20.4,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Codex · turn 1",
+            "fontPx": 20.4,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Needs API input",
+            "fontPx": 20.4,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Required input not selected",
+            "fontPx": 20.4,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Ready to inspect",
+            "fontPx": 20.4,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "checkout-retries.json",
+            "fontPx": 20.4,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Reviewable output",
+            "fontPx": 20.4,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Output published",
+            "fontPx": 20.4,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "checkout-retries.json",
+            "fontPx": 20.4,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Published input · v1",
+            "fontPx": 20.4,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Input needs acceptance",
+            "fontPx": 20.4,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v1",
+            "fontPx": 20.4,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Scaffold ready",
+            "fontPx": 20.4,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#handoff-summary > span:nth-of-type(2)",
+            "text": "Connecting selected context. No turn started.",
+            "fontPx": 20.4,
+            "time": 40.317,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Codex working",
+            "fontPx": 20.4,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v1",
+            "fontPx": 20.4,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "09:45 · Accept input & Run by Maya",
+            "fontPx": 20.4,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Impact API · v1 selected",
+            "fontPx": 20.4,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Ready to review",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v1",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Europe ▾",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "09:20",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "09:35",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(3)",
+            "text": "09:50",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Impact API · v1 selected",
+            "fontPx": 20.4,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#count-comment > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 20.4,
+            "time": 57.346,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#regression-ready > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Leo starts this check",
+            "fontPx": 20.4,
+            "time": 60.351,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Retry regression",
+            "fontPx": 20.4,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Contract v1",
+            "fontPx": 20.4,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "09:48 · started by Leo",
+            "fontPx": 20.4,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#regression-running > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Regression run 1",
+            "fontPx": 20.4,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Contract v1",
+            "fontPx": 20.4,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(4) > div:nth-of-type(2)",
+            "text": "09:48 · regression run 1",
+            "fontPx": 20.4,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "09:48 · started by Leo",
+            "fontPx": 20.4,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Failed result retained",
+            "fontPx": 20.4,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Claude revising",
+            "fontPx": 20.4,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "checkout-retries.json",
+            "fontPx": 20.4,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(4) > div:nth-of-type(2)",
+            "text": "09:49 · explicitly started by Leo",
+            "fontPx": 20.4,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Claude · turn 2",
+            "fontPx": 20.4,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Revision ready",
+            "fontPx": 20.4,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "checkout-retries.json",
+            "fontPx": 20.4,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "UI keeps v1 until updated",
+            "fontPx": 20.4,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Ready to review",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v1",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "span.chip.update",
+            "text": "Update available",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Using contract v1 · Update available",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Europe ▾",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "09:20",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "09:35",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(3)",
+            "text": "09:50",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Impact API · v1 selected",
+            "fontPx": 20.4,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#update-summary > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "v1",
+            "fontPx": 20.4,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "div.compare-row.new > span:nth-of-type(1)",
+            "text": "v2",
+            "fontPx": 20.4,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "#update-summary > span:nth-of-type(2)",
+            "text": "Previous attempt stays on v1.",
+            "fontPx": 20.4,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Codex working",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "◷ Previous preview · updating",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Europe ▾",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "09:20",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "09:35",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(3)",
+            "text": "09:50",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Impact API · v2 selected",
+            "fontPx": 20.4,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Stopping Codex",
+            "fontPx": 20.4,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2",
+            "fontPx": 20.4,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Control handoff",
+            "fontPx": 20.4,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "span.status.maya",
+            "text": "You have control",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "◷ Previous preview · updating",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Europe ▾",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "09:20",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "09:35",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(3)",
+            "text": "09:50",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Impact API · v2 selected",
+            "fontPx": 20.4,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "div.editor-toolbar > span:nth-of-type(1)",
+            "text": "M",
+            "fontPx": 20.4,
+            "time": 101.669,
+            "seconds": 15.025
+          },
+          {
+            "selector": "#copy-comment > span:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "L",
+            "fontPx": 20.4,
+            "time": 110.434,
+            "seconds": 4.758
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Codex working",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(2) > span:nth-of-type(4)",
+            "text": "Maya edit retained",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "◷ Previous preview · updating",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Europe ▾",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "09:20",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "09:35",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(3)",
+            "text": "09:50",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Impact API · v2 selected",
+            "fontPx": 20.4,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Ready to review",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Brief",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Impact API · v2",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "✓ Fresh preview · contract v2 + Maya’s edit",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Europe ▾",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "09:20",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "09:35",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(5) > span:nth-of-type(3)",
+            "text": "09:50",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Maya’s edit retained",
+            "fontPx": 20.4,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Select changes first",
+            "fontPx": 20.4,
+            "time": 122.955,
+            "seconds": 4.507
+          },
+          {
+            "selector": "span.status.error",
+            "text": "Regression failed",
+            "fontPx": 20.4,
+            "time": 123.205,
+            "seconds": 4.257
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "+12 −3",
+            "fontPx": 20.4,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "+6 −2",
+            "fontPx": 20.4,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Run checks before applying",
+            "fontPx": 20.4,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Changes selected",
+            "fontPx": 20.4,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Current changes",
+            "fontPx": 20.4,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "UI v2 + Maya edit",
+            "fontPx": 20.4,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Previous run · failed: expected 73, got 286",
+            "fontPx": 20.4,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "New check run required",
+            "fontPx": 20.4,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(1) > span:nth-of-type(3)",
+            "text": "Checking changes",
+            "fontPx": 20.4,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Inputs",
+            "fontPx": 20.4,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Current changes",
+            "fontPx": 20.4,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(2) > span:nth-of-type(3)",
+            "text": "Maya + Leo",
+            "fontPx": 20.4,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Previous run · failed: expected 73, got 286",
+            "fontPx": 20.4,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(4) > div:nth-of-type(2)",
+            "text": "09:56 · explicitly started by Leo",
+            "fontPx": 20.4,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "New check run",
+            "fontPx": 20.4,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "+12 −3",
+            "fontPx": 20.4,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "+6 −2",
+            "fontPx": 20.4,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "6 checks passed",
+            "fontPx": 20.4,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "+12 −3",
+            "fontPx": 20.4,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "+6 −2",
+            "fontPx": 20.4,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Applied by Leo · 09:57",
+            "fontPx": 20.4,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "div.check-summary",
+            "text": "6 passed",
+            "fontPx": 20.48,
+            "time": 146.244,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#share-preview",
+            "text": "Share reviewed preview",
+            "fontPx": 20.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.app-preview.large > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "09:20",
+            "fontPx": 20.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.app-preview.large > div:nth-of-type(6) > span:nth-of-type(2)",
+            "text": "09:35",
+            "fontPx": 20.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.app-preview.large > div:nth-of-type(6) > span:nth-of-type(3)",
+            "text": "09:50",
+            "fontPx": 20.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.app-preview.large > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "Reviewed with Maya + Leo",
+            "fontPx": 20.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.app-preview.large > div:nth-of-type(7) > span:nth-of-type(2)",
+            "text": "Same selected preview",
+            "fontPx": 20.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.tool-actions > span:nth-of-type(1)",
+            "text": "Team files",
+            "fontPx": 21,
+            "time": 0.751,
+            "seconds": 149.249
+          },
+          {
+            "selector": "div.tool-actions > span:nth-of-type(2)",
+            "text": "＋ Work card",
+            "fontPx": 21,
+            "time": 0.751,
+            "seconds": 149.249
+          },
+          {
+            "selector": "div.tool-actions > span:nth-of-type(3)",
+            "text": "Share room",
+            "fontPx": 21,
+            "time": 0.751,
+            "seconds": 149.249
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "impact-contract.json · v1",
+            "fontPx": 21.42,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#edge-v1",
+            "text": "API v1",
+            "fontPx": 21.42,
+            "time": 40.067,
+            "seconds": 37.061
+          },
+          {
+            "selector": "#handoff-summary > span:nth-of-type(1)",
+            "text": "Published by Leo · impact-contract.json · v1",
+            "fontPx": 21.42,
+            "time": 40.317,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#handoff-summary > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Accept input",
+            "fontPx": 21.42,
+            "time": 40.317,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#sample-reader > div:nth-of-type(2)",
+            "text": "Team files / incident sample",
+            "fontPx": 21.42,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(1)",
+            "text": "Customer",
+            "fontPx": 21.42,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(2)",
+            "text": "Event",
+            "fontPx": 21.42,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(3)",
+            "text": "Time",
+            "fontPx": 21.42,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "#count-comment > span:nth-of-type(2)",
+            "text": "Leo · on the impact count",
+            "fontPx": 21.42,
+            "time": 57.346,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#regression-ready > div:nth-of-type(1)",
+            "text": "Leo’s terminal card · retry regression",
+            "fontPx": 21.42,
+            "time": 60.351,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#regression-running > div:nth-of-type(1)",
+            "text": "Leo’s terminal card · retry regression",
+            "fontPx": 21.42,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(1)",
+            "text": "Leo’s terminal card · regression run 1",
+            "fontPx": 21.42,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#edge-v2-available",
+            "text": "v2 ready",
+            "fontPx": 21.42,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#update-summary > span:nth-of-type(1)",
+            "text": "Impact API · published by Leo · v2",
+            "fontPx": 21.42,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "#update-summary > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Keep v1",
+            "fontPx": 21.42,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "div.editor-toolbar",
+            "text": "You have control · Codex stopped",
+            "fontPx": 21.42,
+            "time": 101.669,
+            "seconds": 15.025
+          },
+          {
+            "selector": "span.edit-attribution",
+            "text": "Edited by Maya",
+            "fontPx": 21.42,
+            "time": 101.669,
+            "seconds": 15.025
+          },
+          {
+            "selector": "#copy-comment > span:nth-of-type(2)",
+            "text": "Leo · on Customer impact",
+            "fontPx": 21.42,
+            "time": 110.434,
+            "seconds": 4.758
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Count distinct people",
+            "fontPx": 21.42,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Keep Maya’s UI contribution",
+            "fontPx": 21.42,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Maya’s edit retained after resume",
+            "fontPx": 21.42,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Count distinct people",
+            "fontPx": 21.42,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Keep Maya’s UI contribution",
+            "fontPx": 21.42,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Maya’s edit retained after resume",
+            "fontPx": 21.42,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "Count distinct people",
+            "fontPx": 21.42,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "Keep Maya’s UI contribution",
+            "fontPx": 21.42,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Maya’s edit retained after resume",
+            "fontPx": 21.42,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "div.zoom-controls > span:nth-of-type(1)",
+            "text": "Canvas",
+            "fontPx": 22,
+            "time": 0,
+            "seconds": 150
+          },
+          {
+            "selector": "div.presence > span:nth-of-type(1)",
+            "text": "Maya",
+            "fontPx": 22,
+            "time": 0.501,
+            "seconds": 149.499
+          },
+          {
+            "selector": "div.presence > span:nth-of-type(2)",
+            "text": "Leo",
+            "fontPx": 22,
+            "time": 0.501,
+            "seconds": 149.499
+          },
+          {
+            "selector": "div.presence > span:nth-of-type(4)",
+            "text": "Private room",
+            "fontPx": 22,
+            "time": 0.501,
+            "seconds": 149.499
+          },
+          {
+            "selector": "span.room-subtitle",
+            "text": "Checkout incident · INC-204",
+            "fontPx": 22,
+            "time": 0.751,
+            "seconds": 149.249
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.42,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.42,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.42,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.42,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(3)",
+            "text": "Based on failed checkout requests",
+            "fontPx": 22.44,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Based on failed checkout requests",
+            "fontPx": 22.44,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Based on failed checkout requests",
+            "fontPx": 22.44,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Based on failed checkout requests",
+            "fontPx": 22.44,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Based on failed checkout requests",
+            "fontPx": 22.44,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Maya controls",
+            "fontPx": 22.44,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "failure events",
+            "fontPx": 22.44,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "· retries included",
+            "fontPx": 22.44,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 122.955,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 123.205,
+            "seconds": 4.257
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(1) > div:nth-of-type(1) > code:nth-of-type(1)",
+            "text": "api/impact.ts",
+            "fontPx": 22.44,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(1) > div:nth-of-type(2) > code:nth-of-type(1)",
+            "text": "ui/ImpactSummary.tsx",
+            "fontPx": 22.44,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "+ uniqueCustomerCount: uniqueIds.size + eventCount: failedEvents.length",
+            "fontPx": 22.44,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "+ label=\"Customers impacted\" + secondary=\"286 failure events\"",
+            "fontPx": 22.44,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "Leo controls",
+            "fontPx": 22.44,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Terminal",
+            "fontPx": 22.44,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "Preview",
+            "fontPx": 22.44,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(3) > span:nth-of-type(3)",
+            "text": "Changes",
+            "fontPx": 22.44,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(1) > div:nth-of-type(1) > code:nth-of-type(1)",
+            "text": "api/impact.ts",
+            "fontPx": 22.44,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(1) > div:nth-of-type(2) > code:nth-of-type(1)",
+            "text": "ui/ImpactSummary.tsx",
+            "fontPx": 22.44,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "+ uniqueCustomerCount: uniqueIds.size + eventCount: failedEvents.length",
+            "fontPx": 22.44,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-checked > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "+ label=\"Customers impacted\" + secondary=\"286 failure events\"",
+            "fontPx": 22.44,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(1) > div:nth-of-type(1) > code:nth-of-type(1)",
+            "text": "api/impact.ts",
+            "fontPx": 22.44,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(1) > div:nth-of-type(2) > code:nth-of-type(1)",
+            "text": "ui/ImpactSummary.tsx",
+            "fontPx": 22.44,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "+ uniqueCustomerCount: uniqueIds.size + eventCount: failedEvents.length",
+            "fontPx": 22.44,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "+ label=\"Customers impacted\" + secondary=\"286 failure events\"",
+            "fontPx": 22.44,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#shared-note > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "Shared in the room",
+            "fontPx": 23,
+            "time": 143.99,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#shared-note > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Reviewed preview · Maya + Leo",
+            "fontPx": 23,
+            "time": 143.99,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#api-run-v1",
+            "text": "Run",
+            "fontPx": 23.44,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Take control",
+            "fontPx": 23.46,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#ui-run-scaffold",
+            "text": "Run",
+            "fontPx": 23.46,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Take control",
+            "fontPx": 23.46,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Run",
+            "fontPx": 23.46,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "impact-contract.json",
+            "fontPx": 23.46,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "· not published",
+            "fontPx": 23.46,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#publish-api-v1",
+            "text": "Publish contract v1",
+            "fontPx": 23.46,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Published by Leo",
+            "fontPx": 23.46,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "· Claude turn 1",
+            "fontPx": 23.46,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-run-v2",
+            "text": "Run again",
+            "fontPx": 23.46,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#drag-contract",
+            "text": "impact-contract.json · v1",
+            "fontPx": 23.46,
+            "time": 39.566,
+            "seconds": 0.751
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Accept input & Run",
+            "fontPx": 23.46,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#accept-input-run",
+            "text": "Accept input & Run",
+            "fontPx": 23.46,
+            "time": 40.317,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Take control",
+            "fontPx": 23.46,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > h3:nth-of-type(1)",
+            "text": "Checkout impact",
+            "fontPx": 23.46,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Open changes",
+            "fontPx": 23.46,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(1)",
+            "text": "C-104",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2)",
+            "text": "checkout_failed",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(3)",
+            "text": "09:24:02",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(1)",
+            "text": "C-104",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(2)",
+            "text": "checkout_failed",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(3)",
+            "text": "09:24:05",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(3) > td:nth-of-type(1)",
+            "text": "C-209",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(3) > td:nth-of-type(2)",
+            "text": "checkout_failed",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(3) > td:nth-of-type(3)",
+            "text": "09:24:06",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(4) > td:nth-of-type(1)",
+            "text": "C-104",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(4) > td:nth-of-type(2)",
+            "text": "checkout_failed",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "table.sample-table > tbody:nth-of-type(1) > tr:nth-of-type(4) > td:nth-of-type(3)",
+            "text": "09:24:09",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "div.data-summary > div:nth-of-type(1)",
+            "text": "failure events",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "div.data-summary > div:nth-of-type(2)",
+            "text": "unique customers",
+            "fontPx": 23.46,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "#run-regression",
+            "text": "Run regression",
+            "fontPx": 23.46,
+            "time": 60.351,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Run regression",
+            "fontPx": 23.46,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Running…",
+            "fontPx": 23.46,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#regression-running > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Running…",
+            "fontPx": 23.46,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Run checks",
+            "fontPx": 23.46,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Run regression",
+            "fontPx": 23.46,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Take control",
+            "fontPx": 23.46,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "Regression added",
+            "fontPx": 23.46,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#publish-api-v2",
+            "text": "Publish contract v2",
+            "fontPx": 23.46,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1)",
+            "text": "Checkout impact",
+            "fontPx": 23.46,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Open changes",
+            "fontPx": 23.46,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#update-summary > div:nth-of-type(1) > code:nth-of-type(1)",
+            "text": "affectedCount: 286",
+            "fontPx": 23.46,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "div.compare-row.new > code:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "uniqueCustomerCount: 73",
+            "fontPx": 23.46,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "div.compare-row.new > code:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "eventCount: 286",
+            "fontPx": 23.46,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "#update-input-run",
+            "text": "Update input & Run",
+            "fontPx": 23.46,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1)",
+            "text": "Checkout impact",
+            "fontPx": 23.46,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#take-control",
+            "text": "Take control",
+            "fontPx": 23.46,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Stopping…",
+            "fontPx": 23.46,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1)",
+            "text": "Checkout impact",
+            "fontPx": 23.46,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Resume with my changes",
+            "fontPx": 23.46,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "26",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "<ImpactMetric",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "27",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "label=\"Affected customers\"",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "28",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "value={impact.uniqueCustomerCount}",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "29",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "30",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#code-before > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "// Event count still needs a label.",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 3.756
+          },
+          {
+            "selector": "#resume-with-changes",
+            "text": "Resume with my changes",
+            "fontPx": 23.46,
+            "time": 101.669,
+            "seconds": 15.025
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "26",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "<ImpactMetric",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "27",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "label=\"Customers impacted\"",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "28",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "value={impact.uniqueCustomerCount}",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "29",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "30",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "<SecondaryMetric",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "31",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(6) > span:nth-of-type(2)",
+            "text": "label=\"Failure events\"",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "32",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#code-after > div:nth-of-type(7) > span:nth-of-type(2)",
+            "text": "value={impact.eventCount} />",
+            "fontPx": 23.46,
+            "time": 105.426,
+            "seconds": 11.268
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1)",
+            "text": "Checkout impact",
+            "fontPx": 23.46,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Working…",
+            "fontPx": 23.46,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > h3:nth-of-type(1)",
+            "text": "Checkout impact",
+            "fontPx": 23.46,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Open changes",
+            "fontPx": 23.46,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#review-unchecked > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Apply reviewed changes",
+            "fontPx": 23.46,
+            "time": 124.457,
+            "seconds": 8.514
+          },
+          {
+            "selector": "#run-final-checks",
+            "text": "Run checks",
+            "fontPx": 23.46,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Running…",
+            "fontPx": 23.46,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#apply-reviewed-changes",
+            "text": "Apply reviewed changes",
+            "fontPx": 23.46,
+            "time": 132.972,
+            "seconds": 4.757
+          },
+          {
+            "selector": "#review-applied > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Changes applied",
+            "fontPx": 23.46,
+            "time": 137.479,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Claude · Impact API",
+            "fontPx": 24.46,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Build the incident-impact endpoint.",
+            "fontPx": 24.46,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Use the brief and sample events.",
+            "fontPx": 24.46,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-idle > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Waiting for Leo to start.",
+            "fontPx": 24.46,
+            "time": 13.022,
+            "seconds": 4.256
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Claude · turn 1",
+            "fontPx": 24.48,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "› Add the impact endpoint.",
+            "fontPx": 24.48,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Reading the selected sample.",
+            "fontPx": 24.48,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Preparing an API contract…",
+            "fontPx": 24.48,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#api-running > div:nth-of-type(4) > p:nth-of-type(5)",
+            "text": "Incident UI is independent.",
+            "fontPx": 24.48,
+            "time": 17.028,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Codex · Incident UI",
+            "fontPx": 24.48,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Build the incident-impact view.",
+            "fontPx": 24.48,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Start with the brief.",
+            "fontPx": 24.48,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-idle > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Waiting for Maya to start.",
+            "fontPx": 24.48,
+            "time": 20.785,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Codex · turn 1",
+            "fontPx": 24.48,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "› Scaffold the incident view.",
+            "fontPx": 24.48,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Adding a region filter.",
+            "fontPx": 24.48,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-scaffold > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Preparing the impact summary…",
+            "fontPx": 24.48,
+            "time": 26.043,
+            "seconds": 3.506
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Codex · scaffold ready",
+            "fontPx": 24.48,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Incident view and filter added.",
+            "fontPx": 24.48,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Select the API contract before",
+            "fontPx": 24.48,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "the next implementation turn.",
+            "fontPx": 24.48,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#ui-waiting > div:nth-of-type(4) > p:nth-of-type(5)",
+            "text": "No next turn has started.",
+            "fontPx": 24.48,
+            "time": 29.549,
+            "seconds": 10.768
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "A count for the incident summary.",
+            "fontPx": 24.48,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(4) > pre:nth-of-type(1)",
+            "text": "{ : 286 }",
+            "fontPx": 24.48,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(4) > pre:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "affectedCount",
+            "fontPx": 24.48,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(4) > pre:nth-of-type(1)",
+            "text": "{ : 286 }",
+            "fontPx": 24.48,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(4) > pre:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "affectedCount",
+            "fontPx": 24.48,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Codex · waiting",
+            "fontPx": 24.48,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Contract v1 has been selected.",
+            "fontPx": 24.48,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "No next turn has started.",
+            "fontPx": 24.48,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#ui-linked > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Maya chooses when to run.",
+            "fontPx": 24.48,
+            "time": 40.067,
+            "seconds": 6.009
+          },
+          {
+            "selector": "#handoff-summary > pre:nth-of-type(1)",
+            "text": "affectedCount: 286",
+            "fontPx": 24.48,
+            "time": 40.317,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Codex · turn 2",
+            "fontPx": 24.48,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "› Use the selected API contract.",
+            "fontPx": 24.48,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Reading impact-contract.json v1.",
+            "fontPx": 24.48,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-running-v1 > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Connecting the summary view…",
+            "fontPx": 24.48,
+            "time": 46.077,
+            "seconds": 3.004
+          },
+          {
+            "selector": "p.panel-note",
+            "text": "The same customer retried. A failure event is not another person.",
+            "fontPx": 24.48,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "#regression-ready > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "$ pnpm test impact",
+            "fontPx": 24.48,
+            "time": 60.351,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#regression-ready > div:nth-of-type(2) > p:nth-of-type(2)",
+            "text": "Check distinct customer IDs.",
+            "fontPx": 24.48,
+            "time": 60.351,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#regression-ready > div:nth-of-type(2) > p:nth-of-type(3)",
+            "text": "Ready. Not started.",
+            "fontPx": 24.48,
+            "time": 60.351,
+            "seconds": 1.502
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "$ pnpm test impact",
+            "fontPx": 24.48,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "One focused regression.",
+            "fontPx": 24.48,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-idle > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Not started.",
+            "fontPx": 24.48,
+            "time": 60.601,
+            "seconds": 1.252
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "$ pnpm test impact",
+            "fontPx": 24.48,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failing > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Running…",
+            "fontPx": 24.48,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#regression-running > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "$ pnpm test impact",
+            "fontPx": 24.48,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#regression-running > div:nth-of-type(2) > p:nth-of-type(2)",
+            "text": "Running…",
+            "fontPx": 24.48,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#regression-running > div:nth-of-type(2) > p:nth-of-type(3)",
+            "text": "Started explicitly by Leo.",
+            "fontPx": 24.48,
+            "time": 61.853,
+            "seconds": 1.001
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "FAIL · counts people, not retries",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Expected: 73",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Received: 286",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Repeated customer IDs inflated",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#checks-failed > div:nth-of-type(4) > p:nth-of-type(5)",
+            "text": "the affected-customer count.",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 64.858
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(2) > p:nth-of-type(1)",
+            "text": "$ pnpm test impact",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(2) > p:nth-of-type(2)",
+            "text": "FAIL counts people, not retries",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(2) > p:nth-of-type(3)",
+            "text": "Expected: 73",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(2) > p:nth-of-type(4)",
+            "text": "Received: 286",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(2) > p:nth-of-type(5)",
+            "text": "Repeated customer IDs should",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#regression-failed > div:nth-of-type(2) > p:nth-of-type(6)",
+            "text": "only contribute once.",
+            "fontPx": 24.48,
+            "time": 62.604,
+            "seconds": 4.507
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Claude · turn 2",
+            "fontPx": 24.48,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Leo: Count distinct customer IDs.",
+            "fontPx": 24.48,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Keep eventCount separate.",
+            "fontPx": 24.48,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Adding the retry regression.",
+            "fontPx": 24.48,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-revision > div:nth-of-type(4) > p:nth-of-type(5)",
+            "text": "Revising the API contract…",
+            "fontPx": 24.48,
+            "time": 68.114,
+            "seconds": 5.258
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(4) > pre:nth-of-type(1)",
+            "text": "{ : 73, : 286 }",
+            "fontPx": 24.48,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(4) > pre:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "uniqueCustomerCount",
+            "fontPx": 24.48,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(4) > pre:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "eventCount",
+            "fontPx": 24.48,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Retries are events. People are counted once.",
+            "fontPx": 24.48,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "Codex · stopping",
+            "fontPx": 24.48,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Maya requested control.",
+            "fontPx": 24.48,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Finishing the current write…",
+            "fontPx": 24.48,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(4) > p:nth-of-type(4)",
+            "text": "Editing unlocks after the agent",
+            "fontPx": 24.48,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-stopping > div:nth-of-type(4) > p:nth-of-type(5)",
+            "text": "acknowledges the handoff.",
+            "fontPx": 24.48,
+            "time": 98.915,
+            "seconds": 2.253
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(3) > strong:nth-of-type(1)",
+            "text": "286",
+            "fontPx": 24.48,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "$ pnpm test && pnpm build",
+            "fontPx": 24.48,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Reviewed changes selected.",
+            "fontPx": 24.48,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-selected > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Connecting did not run checks.",
+            "fontPx": 24.48,
+            "time": 127.462,
+            "seconds": 2.504
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(4) > p:nth-of-type(1)",
+            "text": "$ pnpm test && pnpm build",
+            "fontPx": 24.48,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(4) > p:nth-of-type(2)",
+            "text": "Running six checks…",
+            "fontPx": 24.48,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#checks-running > div:nth-of-type(4) > p:nth-of-type(3)",
+            "text": "Applying is a separate choice.",
+            "fontPx": 24.48,
+            "time": 129.716,
+            "seconds": 2.754
+          },
+          {
+            "selector": "#expanded-preview > div:nth-of-type(1)",
+            "text": "Incident UI / Preview",
+            "fontPx": 24.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.incident-title",
+            "text": "Checkout failures / INC-204",
+            "fontPx": 24.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.app-preview.large > div:nth-of-type(4)",
+            "text": "failure events",
+            "fontPx": 24.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.app-preview.large > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "· retries included",
+            "fontPx": 24.99,
+            "time": 140.735,
+            "seconds": 5.759
+          },
+          {
+            "selector": "div.brand",
+            "text": "CanvasTerminalIncident Lens",
+            "fontPx": 25,
+            "time": 0.25,
+            "seconds": 149.75
+          },
+          {
+            "selector": "span.crumb",
+            "text": "Reliability /",
+            "fontPx": 25,
+            "time": 0.25,
+            "seconds": 149.75
+          },
+          {
+            "selector": "#api-ready > div:nth-of-type(4) > h3:nth-of-type(1)",
+            "text": "Impact response · proposed contract v1",
+            "fontPx": 25.5,
+            "time": 31.302,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#api-v1 > div:nth-of-type(4) > h3:nth-of-type(1)",
+            "text": "Published output",
+            "fontPx": 25.5,
+            "time": 36.811,
+            "seconds": 31.302
+          },
+          {
+            "selector": "#handoff-summary > p:nth-of-type(1)",
+            "text": "Incident impact response for the summary view.",
+            "fontPx": 25.5,
+            "time": 40.317,
+            "seconds": 5.759
+          },
+          {
+            "selector": "#ui-v1 > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "customers affected",
+            "fontPx": 25.5,
+            "time": 48.831,
+            "seconds": 28.297
+          },
+          {
+            "selector": "#count-comment > p:nth-of-type(1)",
+            "text": "286 events. Only 73 people.",
+            "fontPx": 25.5,
+            "time": 57.346,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#api-v2-ready > div:nth-of-type(4) > h3:nth-of-type(1)",
+            "text": "Corrected impact contract",
+            "fontPx": 25.5,
+            "time": 73.122,
+            "seconds": 3.004
+          },
+          {
+            "selector": "#ui-update > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "customers affected",
+            "fontPx": 25.5,
+            "time": 77.129,
+            "seconds": 14.023
+          },
+          {
+            "selector": "#update-summary > p:nth-of-type(1)",
+            "text": "Count people once. Keep retries as events.",
+            "fontPx": 25.5,
+            "time": 80.885,
+            "seconds": 10.016
+          },
+          {
+            "selector": "#ui-v2-running > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "customers affected",
+            "fontPx": 25.5,
+            "time": 91.152,
+            "seconds": 7.762
+          },
+          {
+            "selector": "#ui-human > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "customers affected",
+            "fontPx": 25.5,
+            "time": 101.169,
+            "seconds": 15.775
+          },
+          {
+            "selector": "#copy-comment > p:nth-of-type(1)",
+            "text": "Yes — keep events secondary. The main number should mean people.",
+            "fontPx": 25.5,
+            "time": 110.434,
+            "seconds": 4.758
+          },
+          {
+            "selector": "#ui-resumed > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "customers affected",
+            "fontPx": 25.5,
+            "time": 116.694,
+            "seconds": 5.008
+          },
+          {
+            "selector": "#ui-fresh > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "customers impacted",
+            "fontPx": 25.5,
+            "time": 121.452,
+            "seconds": 16.277
+          },
+          {
+            "selector": "#sample-reader > div:nth-of-type(1)",
+            "text": "checkout-retries.json",
+            "fontPx": 26.52,
+            "time": 53.339,
+            "seconds": 7.011
+          },
+          {
+            "selector": "#regression-focus > div:nth-of-type(1)",
+            "text": "Checks / retry regression",
+            "fontPx": 26.52,
+            "time": 60.351,
+            "seconds": 6.76
+          },
+          {
+            "selector": "#code-panel > div:nth-of-type(1)",
+            "text": "ImpactSummary.tsx",
+            "fontPx": 26.52,
+            "time": 101.669,
+            "seconds": 15.025
+          },
+          {
+            "selector": "#review-panel > div:nth-of-type(1)",
+            "text": "Review 2 files",
+            "fontPx": 26.52,
+            "time": 124.457,
+            "seconds": 14.524
+          },
+          {
+            "selector": "#maya-screen > span:nth-of-type(2)",
+            "text": "Maya",
+            "fontPx": 27,
+            "time": 141.235,
+            "seconds": 5.259
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.51 s (84.39–88.90 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 84.391,
+        "seconds": 4.507,
+        "floorSeconds": 3,
+        "until": 88.898
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 4.76 s (91.40–96.16 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 91.402,
+        "seconds": 4.758,
+        "floorSeconds": 3,
+        "until": 96.16
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.51 s (105.68–109.18 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 105.676,
+        "seconds": 3.506,
+        "floorSeconds": 3,
+        "until": 109.182
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.26 s (111.19–114.44 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 111.185,
+        "seconds": 3.256,
+        "floorSeconds": 3,
+        "until": 114.441
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.76 s (117.45–121.20 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 117.446,
+        "seconds": 3.756,
+        "floorSeconds": 3,
+        "until": 121.202
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Shared in the room Reviewed preview · Maya + Leo Maya + L...\" (12 words) is on screen 2.39 s (±0.01 s), under its 3.07 s floor: hold it about 0.5 s + 0.3 s a word (4.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Shared in the room Reviewed preview · Maya + Leo Maya + Leo · no deployment",
+        "selector": "#shared-note > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1252.18,
+          "y": 827.63,
+          "width": 202.3499999999999,
+          "height": 30
+        },
+        "time": 143.881,
+        "words": 12,
+        "seconds": 2.395,
+        "floorSeconds": 3.075,
+        "measured": [
+          {
+            "time": 143.239,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 143.489,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 143.74,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 143.99,
+            "opacity": 0.82,
+            "heightPx": 30
+          },
+          {
+            "time": 144.24,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 144.491,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 144.741,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 145.492,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 145.743,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 145.993,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 146.244,
+            "opacity": 0.55,
+            "heightPx": 30
+          },
+          {
+            "time": 146.494,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 146.745,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 146.995,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.25,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "_meta": {
+    "version": "0.10.0",
+    "updateAvailable": false
+  }
+}
